@@ -35,7 +35,7 @@ const QualityUI=(()=>{
    <div class="travel">${prev+next}</div>
    <details class="deeper"><summary>${t('Como repetir o laboratório fora do portal?','How do I run this outside the portal?')}</summary>
     <p>${t('O extrato de','The statement from')} ${relatedUnit('P04')} ${t('e os eventos de','and the events from')} ${relatedUnit('P05')} ${t('são fontes independentes. Use apenas exemplos sintéticos. Baixe o extrato e a suíte na mesma pasta. Execute python3 suite.py com Python 3.10 ou posterior. Para verificar uma cópia, rode python3 suite.py candidate.csv.','are independent sources. Use synthetic examples only. Save the statement and test suite together. Run python3 suite.py with Python 3.10 or later. To check a copy, run python3 suite.py candidate.csv.')}</p>
-    <div class="downloads"><a download href="trust/P08.zip">${t("Kit com solução","Kit with solution")} · P08.zip ↓</a> <a download href="caso/payments.csv">payments.csv ↓</a> <a download href="trust/suite.py">suite.py ↓</a></div>
+    <div class="downloads"><a download href="trust/${lang?'en/':''}P08.zip">${t("Kit com solução","Kit with solution")} · P08.zip ↓</a> <a download href="caso/payments.csv">payments.csv ↓</a> <a download href="trust/suite.py">suite.py ↓</a></div>
     <p>${t('Para aprofundar','Further reading')} · <a href="https://sre.google/workbook/implementing-slos/">Implementing SLOs</a> · <a href="https://sre.google/workbook/error-budget-policy/">Error Budget Policy</a></p>
    </details><div class="saved">${saved?t('Rascunhos e decisões salvos neste navegador.','Drafts and decisions saved in the browser.'):t('Dados temporários nesta aba.','Temporary data in this tab.')}</div></article></div>`
  }

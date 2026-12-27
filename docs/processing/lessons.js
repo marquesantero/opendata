@@ -72,8 +72,8 @@ work = [2, 2, 2, 14]
 print(schedule(work, 4))
 print(schedule(work, 2))
 print(schedule(sorted(work, reverse=True), 2))`
- const monthly=`WITH dim(store_id, name) AS (
-  VALUES ('007', 'Centro'), ('7', 'Praia')
+ const monthly=(downtown,beach)=>`WITH dim(store_id, name) AS (
+  VALUES ('007', '${downtown}'), ('7', '${beach}')
 )
 SELECT o.store_id, d.name, COUNT(*) AS n, SUM(o.amount) AS sales
 FROM orders o JOIN dim d USING (store_id)
@@ -135,6 +135,7 @@ SELECT p.delay, p.start, p.initial, p.corrections,
 FROM panels p JOIN batch b ON p.start = b.start_min
 ORDER BY p.delay, p.start;`
  function make(lang){
+  const downtown=lang?'Downtown':'Centro',beach=lang?'Beach':'Praia'
   const L=s=>s.split('|')[lang]
   const step=(label,title,body,tip,why,options={})=>({label:L(label),title:L(title),body:L(body),tip:L(tip),why:L(why),...options})
   const py=(code,checks,x={})=>({kind:'py',code,checks,...x})
@@ -202,7 +203,7 @@ assert schedule([4,2,1],1)==7`,{solution:slots}))
      'Calcule quantidade e receita por loja usando o cadastro no SQL. Depois duplique a linha de 007 no bloco VALUES. A soma continua fechando? Restaure a consulta e confirme os totais.|Compute order count and revenue by store with the SQL directory. Duplicate the 007 row inside VALUES. Does the sum still reconcile? Reset and verify the original amounts.',
      'O JOIN precisa de uma única linha de cadastro por código.|The join needs one directory row per store code.',
      'O plano físico decide como executar. O contrato define o resultado certo. O DuckDB aqui roda no navegador, sem o tráfego da simulação. Uma chave repetida prejudica as duas estratégias.|The physical plan decides how to execute. The contract defines correctness. DuckDB runs inside this browser without the simulated traffic. Duplicate directory keys affect both strategies.',
-     sql(monthly,[['007','Centro',4,420],['7','Praia',3,230]],csv,{files:['orders.csv']}))
+     sql(monthly(downtown,beach),[['007',downtown,4,420],['7',beach,3,230]],csv,{files:['orders.csv']}))
    ],
    [
     step('Sintoma|Symptom','Quatro workers pararam. Um continua ocupado.|Four workers stopped. One is still busy.',

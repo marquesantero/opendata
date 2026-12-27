@@ -54,7 +54,7 @@ try {
  assert.equal(await p.getAttribute('html','data-theme'),'pink')
  await shot('pink')
  await p.locator('[data-lang=en]').click()
- await p.waitForSelector('html[lang=en]')
+ await p.waitForSelector('html[lang=en-US]')
  assert.match(await menu.getAttribute('aria-label'),/Pink/)
  await p.goto(url+'#/en/grade/03.01')
  const editor=p.locator('.cm-content').first()

@@ -13,10 +13,10 @@ const PythonCourse=(()=>{
  const topics=['terminal caminho arquivo ambiente virtual python shell path variable print variável','git branch merge diff revert commit stage','if else for def função loop return cancelado status','dict dicionário index lista set complexidade','csv json decimal erros exception try except','unittest integração teste assert regressão','validação CLI duplicate replay pedidos validator']
  let active,editor,cancel,generated={},loaded,runId=0
  function data(key){
-  const n=units.findIndex(x=>x.id===key),list=Oficina.lessons(lang)[n]
+  const n=units.findIndex(x=>x.id===key),list=Oficina[lang].lessons()[n]
   const i=Math.min(3,Math.max(0,parseInt(get(key),10)||0)),item=list[i]
   const id=key+'-'+i
-  const slot=item.shared?'programa':id+'-'+lang
+  const slot=item.shared?(lang?'program-en':'programa'):id+'-'+lang
   const original=item.shared?list[1].code:item.code
   const choice=Number(get('choice'+id))||0
   return {n,i,list,item,key,id,slot,original,source:get(slot,original),choice}
@@ -24,24 +24,25 @@ const PythonCourse=(()=>{
  const btn=(id,label,cls='')=>`<button type="button" data-tool="${id}" class="${cls}">${label}</button>`
  const download=(id,label=id)=>`<button type="button" data-file="${id}">↓ ${label}</button>`
  function localGuide(){
+ const {input,script}=Oficina[lang].names,src=t('codigo','src'),out=t('saida','output')
  return `<details class="deeper"><summary>${t('Levar para o terminal do computador','Run in your own terminal')}</summary>
  <p>${t('Com Python 3.10 ou mais recente instalado, abra uma pasta nova para o projeto. O terminal executa uma linha de cada vez. Escolha o bloco do seu sistema.','Install Python 3.10 or later and open a fresh project folder. Run one line at a time in a terminal. Pick the block for your system.')}</p>
  <h3>macOS / Linux</h3><pre>python3 --version
-mkdir entrada codigo saida
+mkdir ${input} ${src} ${out}
 python3 -m venv .venv</pre>
  <h3>Windows PowerShell</h3><pre>py -3 --version
-mkdir entrada, codigo, saida
+mkdir ${input}, ${src}, ${out}
 py -3 -m venv .venv</pre>
- <div class="downloads">${download('source','programa.py')}${download('orders.csv')}</div>
- <p>${t('Coloque programa.py em codigo e orders.csv em entrada. Dentro da pasta do projeto, execute o bloco abaixo. No Windows, substitua .venv/bin/python por .venv/Scripts/python.exe na primeira linha e faça a mesma troca na última, mantendo ../ no início.','Place programa.py in codigo and orders.csv in entrada. From the project folder, run these commands. On Windows, replace .venv/bin/python with .venv/Scripts/python.exe in both commands, preserving ../ on the last line.')}</p>
- <pre>.venv/bin/python codigo/programa.py entrada/orders.csv
-cd codigo
-../.venv/bin/python programa.py ../entrada/orders.csv</pre>
+ <div class="downloads">${download('source',Oficina[lang].names.script)}${download('orders.csv')}</div>
+ <p>${t('Coloque programa.py em codigo e orders.csv em entrada. Dentro da pasta do projeto, execute o bloco abaixo. No Windows, substitua .venv/bin/python por .venv/Scripts/python.exe na primeira linha e faça a mesma troca na última, mantendo ../ no início.','Place program.py in src and orders.csv in input. From the project folder, run these commands. On Windows, replace .venv/bin/python with .venv/Scripts/python.exe in both commands, preserving ../ on the last line.')}</p>
+ <pre>.venv/bin/python ${src}/${script} ${input}/orders.csv
+cd ${src}
+../.venv/bin/python ${script} ../${input}/orders.csv</pre>
  <p>${t('As duas chamadas devem mostrar o mesmo pedido. Os dois pontos sobem uma pasta. O caminho até o interpretador usa o ambiente virtual sem exigir ativação.','Both runs should show the same order. Two dots mean one folder up. Calling the environment’s interpreter directly avoids a separate activation step.')}</p></details>`
  }
  function illustration(item){
   if(item.visual==='basket')return '<div class="basket">'+['book','pencil_case','backpack'].map((name,j)=>`<div>${Farol.art(j)}<span>${t(['Livro','Estojo','Mochila'][j],['Book','Pencil case','Backpack'][j])}<b>${CaseFormat.money([70,50,80][j],lang)}</b></span></div>`).join('')+'</div>'
-  if(item.visual==='folders')return `<div class="folders"><b>/farol</b><span>└─ entrada</span><span>　 ├─ orders.csv</span><span>　 └─ items.csv</span></div>`
+  if(item.visual==='folders')return `<div class="folders"><b>/farol</b><span>└─ ${Oficina[lang].names.input}</span><span>　 ├─ orders.csv</span><span>　 └─ items.csv</span></div>`
   return ''
  }
 
@@ -67,7 +68,7 @@ cd codigo
   if(kind==='limit'){
    return [3,4,5].map(day=>{
     const onTime=k?day<=4:day<4
-    return `<span class="${onTime===(day<=4)?'good':'bad'}">${t('Dia ','Day ')+day} · ${onTime?t('no prazo','on time'):t('atrasado','late')} ${onTime===(day<=4)?'✓':'×'}</span>`
+    return `<span class="${onTime===(day<=4)?'good':'bad'}">${t('Dia ','Day ')+day} · ${onTime?t('no prazo','on time'):Oficina[lang].names.late} ${onTime===(day<=4)?'✓':'×'}</span>`
    }).join('')+'<small>'+t('O prazo é dia 4. No Python, escreva ≤ como <=.','The due date is the 4th. In Python, write ≤ as <=.').replace('<=','&lt;=')+'</small>'
   }
   if(kind==='scan')return [1001,1002,1003].map((x,j)=>`<span class="${j===k?'good':''}">${x} ${j<k?'×':j===k?'✓':'—'}</span>`).join('')+'<small>'+t('Comparações feitas','Comparisons')+' · '+Math.min(3,k+1)+(k===3?t(' · ausente',' · absent'):'')+'</small>'
@@ -81,12 +82,12 @@ cd codigo
  const {item,choice,n,i}=d
  const file=item.choices?.[choice]?.[1]||item.file||'orders.csv'
  const choices=item.choices?`<label class="runnerArgs">${t('Pasta de partida e argumento','Working folder and argument')}<select id="pyArgs">${item.choices.map(([cwd,arg],j)=>`<option value="${j}" ${choice===j?'selected':''}>${cwd}　 ·　 ${arg}</option>`).join('')}</select></label>`:''
- const view=(n>1||i>0)&&Oficina.files[file]?`<details class="fileRead"><summary>${t('Ver dados de','Preview')} ${file}</summary><pre>${safe(Oficina.files[file])}</pre></details>`:''
+ const view=(n>1||i>0)&&Oficina[lang].files[file]?`<details class="fileRead"><summary>${t('Ver dados de','Preview')} ${file}</summary><pre>${safe(Oficina[lang].files[file])}</pre></details>`:''
  const review=item.memo?`<label class="msg">${t('Suas anotações','Your notes')}<textarea id="pyNotes" rows="4" maxlength="3000">${safe(get(item.memo+lang))}</textarea></label>`:''
- const delivery=item.delivery?`<section class="handoff"><h3>${t('Arquivos para entregar','Handoff files')}</h3><div class="downloads">${download('source','programa.py')+download('tests','teste.py')+download('lote.csv')+download('corrigido.csv')+download('falhas.csv')+download('report',t('relato.txt','report.txt'))}</div><details><summary>${t('Revisar sua decisão','Review your decision')}</summary><p>${fieldCases[1][2+lang]}</p></details></section>`:''
+ const delivery=item.delivery?`<section class="handoff"><h3>${t('Arquivos para entregar','Handoff files')}</h3><div class="downloads">${download('source',Oficina[lang].names.script)+download('tests',Oficina[lang].names.test)+download(Oficina[lang].names.batch)+download(Oficina[lang].names.corrected)+download(Oficina[lang].names.invalid)+download('report',t('relato.txt','report.txt'))}</div><details><summary>${t('Revisar sua decisão','Review your decision')}</summary><p>${fieldCases[1][2+lang]}</p></details></section>`:''
  return `${choices}${view}
  <div class="workbench">
- <div class="codeHead"><b><span aria-hidden="true">&gt;_</span> programa.py</b><div>${btn('undo',t('Restaurar','Reset'))}${download('source','.py')}</div></div>
+ <div class="codeHead"><b><span aria-hidden="true">&gt;_</span> ${Oficina[lang].names.script}</b><div>${btn('undo',t('Restaurar','Reset'))}${download('source','.py')}</div></div>
  ${CaseFormat.draftNotice(d.source,lang)}<div class="codeMount"><textarea aria-label="Python" autocapitalize="off" spellcheck="false">${safe(d.source)}</textarea></div>
  <div class="runline">${btn('run',`<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 2 16 9 3 16Z"/></svg>${t('Executar','Run')}`,'action')}<span class="shortcut">Ctrl / ⌘ + Enter</span>${btn('hint',t('Uma pista','Hint'))}</div>
  <div class="terminal"><div class="resultHead"><b>${t('Resultado','Output')}</b>${item.check?`<label><input type="checkbox" id="checkExercise" checked> ${t('Conferir exercício','Check exercise')}</label>`:''}</div><div class="pyResult" role="status" aria-live="polite">${t('Execute para ver o que o programa imprime.','Run the program to see its output.')}</div></div>
@@ -108,7 +109,7 @@ cd codigo
  <div class="pathway" role="group" aria-label="${t('Partes da aula','Lesson sections')}">${trail}</div>
  ${skillGuide(key)}<section class="activity">
  <h2>${item.title}</h2><p>${item.body}</p>${illustration(item)}${extra(d)}
- ${n===1?`<div class="gitArea">${GitLab.panel(i,gitState)}</div><p>${item.explain}</p>${GitLab.local(i)}`:panel(d)}
+ ${n===1?`<div class="gitArea">${GitLab[lang].panel(i,gitState)}</div><p>${item.explain}</p>${GitLab[lang].local(i)}`:panel(d)}
  </section>
  <div class="travel">${prev}${next}</div>
  <details class="deeper"><summary>${t('Como funciona esta aula?','How does this lesson work?')}</summary>
@@ -185,7 +186,7 @@ cd codigo
    const base=r.pass===false&&active.item.baseline&&r.out.trim()===active.item.baseline
    const msg=base?active.item.baselineText:r.pass===true?t('Conferiu. Os testes desta atividade passaram.','The checks for this exercise passed.'):r.pass===false?t('O código rodou. Para completar o exercício, confira esta pista. ','The code ran. Here is a hint for the exercise. ')+active.item.tip:t('Execução concluída.','Finished running.')
    el.innerHTML=out+`<div class="reason ${base?'take':r.pass===false?'retry':'yes'}">${msg}${r.hint&&!base?'<pre>'+safe(r.hint)+'</pre>':''}</div>`+
-    Object.entries(generated).filter(([name])=>['aceitos.json','erros.json','pedidos.json'].includes(name)).map(([name,body])=>`<details class="outFile"><summary>${name}</summary><pre>${safe(body)}</pre>${download(name)}</details>`).join('')
+    Object.entries(generated).filter(([name])=>[Oficina[lang].names.accepted,Oficina[lang].names.errors,Oficina[lang].names.ordersFile].includes(name)).map(([name,body])=>`<details class="outFile"><summary>${name}</summary><pre>${safe(body)}</pre>${download(name)}</details>`).join('')
   }
  }
  function execute(){
@@ -197,7 +198,7 @@ cd codigo
   run.textContent=t('■ Parar','■ Stop')
   $('.pyResult').textContent=t('Preparando o Python no navegador…','Starting Python in your browser…')
   generated={}
-  cancel=PythonRunner.launch({source:d.source,checks:$('#checkExercise')?.checked?d.item.check:'',args:[arg],cwd,files:Oficina.files},response=>{
+  cancel=PythonRunner.launch({source:d.source,checks:$('#checkExercise')?.checked?d.item.check:'',args:[arg],cwd,files:Oficina[lang].files},response=>{
    if(id!==runId||d!==active)return
    if(response.kind==='ready'){$('.pyResult').textContent=t('Executando…','Running…');return}
    cancel=null
@@ -209,10 +210,10 @@ cd codigo
  }
  function saveFile(key){
   const content={
-    source:['programa.py',active.source],tests:['teste.py',Oficina.tests],git:['programa.py',GitLab.script],ignore:['.gitignore',GitLab.ignore],
+    source:[Oficina[lang].names.script,active.source],tests:[Oficina[lang].names.test,Oficina[lang].tests],git:[Oficina[lang].names.script,GitLab[lang].script],ignore:['.gitignore',GitLab[lang].ignore],
     report:[t('relato.txt','report.txt'),[t('Análise do lote','Batch review'),get('review'+lang),fieldCases[1][lang],get('handoff'+lang)].join('\n\n')]
   }
-  const [name,body]=content[key]||[key,Oficina.files[key]??generated[key]]
+  const [name,body]=content[key]||[key,Oficina[lang].files[key]??generated[key]]
   if(typeof body!=='string')return
   const a=document.createElement('a')
   a.download=name
@@ -264,7 +265,7 @@ cd codigo
    const k='git'+active.i
    gitState[k]=tool==='gitStep'?(gitState[k]||0)+1:0
    if(!active.i&&tool==='gitReset')for(let i=0;i<5;i++)gitState['pick'+i]=false
-   $('.gitArea').innerHTML=GitLab.panel(active.i,gitState)
+   $('.gitArea').innerHTML=GitLab[lang].panel(active.i,gitState)
    const next=$('[data-tool="gitStep"]')||$('[data-tool="gitReset"]')
    next.focus({preventScroll:true})
   }

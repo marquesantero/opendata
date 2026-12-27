@@ -15,7 +15,7 @@ try{
    if(!other.title||!other.body||!other.tip||!other.why)problems.push([k,'EN'])
    // Monetary contracts switch accepted and foreign currencies together.
    for(const field of ['code','solution','checks']){
-    const en=item[field]?.replace(/\b(BRL|USD)\b/g,code=>code==='BRL'?'USD':'BRL')
+    const en=item[field]?.replace(/\b(BRL|USD)\b/g,code=>code==='BRL'?'USD':'BRL').replace('aceitos.json','accepted.json')
     if(en!==other[field])problems.push([k,'EN',field])
    }
    if(!item.kind)continue

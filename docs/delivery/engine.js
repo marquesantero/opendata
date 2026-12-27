@@ -83,9 +83,9 @@ const Ops=(()=>{
   return p
  }
  const completed=get=>restore(get).attempts.length===5
- function files(){
+ function files(english=false){
   const versions=[1,2].map(i=>({edition:'v'+i,...snapshot(i)}))
-  return {...jobFiles,'ingest.py':ingestFiles['ingest.py'],'events.jsonl':ingestFiles['events.jsonl'],
+  return {...jobFiles,'README.md':english?jobGuideEN:jobFiles['README.md'],'ingest.py':ingestFiles['ingest.py'],'events.jsonl':ingestFiles['events.jsonl'],
    'versions.json':JSON.stringify(versions.map(x=>({edition:x.edition,after_a:x.a,after_b:x.b,conflicts:x.conflicts.length})),null,2)}
  }
  return {events,waves,dagState,retry,snapshot,project,act,sequence,restore,completed,files}

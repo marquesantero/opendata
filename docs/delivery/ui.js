@@ -7,7 +7,7 @@ const OpsUI=(()=>{
  const pick=(s,key,names)=>group(names.map((name,i)=>b(key+'-'+i,name,false,i===s[key])).join(''))
  const note=text=>`<div class="opsNotice" role="status">${text}</div>`
  const file=name=>`<details class="fileRead"><summary>${name}</summary><pre>${esc(jobFiles[name])}</pre></details>`
- const kit=()=>`<a class="opsKit" download href="delivery/P07.zip">${t('Baixar projeto Python','Download Python project')} · P07.zip ↓</a>`
+ const kit=()=>`<a class="opsKit" download href="delivery/${lang?'en/':''}P07.zip">${t('Baixar projeto Python','Download Python project')} · P07.zip ↓</a>`
  function data(key,get){
   const n=units.findIndex(u=>u.id===key),list=OpsLessons.make(lang)[n],i=[0,1,2,3][+get(key)]??0,item=list[i],id=key+'-'+i
   if(!states.has(id))states.set(id,{live:{rows:[]},mode:i,fail:i===2?1:0,tick:0,task:'receive',
@@ -218,5 +218,5 @@ const OpsUI=(()=>{
  function hub(){
   return `<section class="sqFurther"><h2>${t('O job das 7h','The 7 am job')}</h2><p>${t('A gravação aconteceu ou só a resposta se perdeu? Confira o recibo antes de repetir a carga.','Did the write fail or was the reply lost? Inspect the receipt before retrying.')}</p><div class="sqLabs">${['07.01','07.03','07.04','P07'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Montar o DAG','Plan the DAG'),t('Testar retries','Test retries'),t('Refazer um lote','Rebuild a batch'),t('Assumir o plantão','Take the shift')][i]} →</a>`).join('')}</div></section>`
  }
- return {page,data,panel,mount,hub,files:Ops.files}
+ return {page,data,panel,mount,hub,files:()=>Ops.files(lang)}
 })()

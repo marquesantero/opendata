@@ -37,9 +37,9 @@ Execute os arquivos SQL a partir desta pasta. Cada um prepara seus próprios dad
 Unzip the kit and open a terminal in the extracted folder. Run the three commands above with Python 3.9 or later. The script uses the standard library. First it checks the orders, access window and incident. The next two commands compare the example files with the approved outputs. To check your download, copy it here and replace the example filename with `partner-report.csv`.
 
 - `no-prior` — the carrier has no previous store report. Only a network aggregate may be shared.
-- `prior` — the carrier already has Centro's figures for the same period. Use `WITHHELD` and leave both counts empty. Zero would be a measurement.
+- `prior` — the carrier already has Downtown's figures for the same period. Use `WITHHELD` and leave both counts empty. Zero would be a measurement.
 
-Try `python3 review.py network-example.csv prior`. It should fail. Centro had 2 on-time deliveries out of 4 eligible orders. Subtracting those counts from the network figures (4 out of 7) reveals Praia's figures (2 out of 3). The five-order threshold is a fictional policy. It cannot guarantee anonymity. This checker covers only this dataset and the two stated scenarios.
+Try `python3 review.py network-example.csv prior`. It should fail. Downtown had 2 on-time deliveries out of 4 eligible orders. Subtracting those counts from the network figures (4 out of 7) reveals Beach's figures (2 out of 3). The five-order threshold is a fictional policy. It cannot guarantee anonymity. This checker covers only this dataset and the two stated scenarios.
 
 ## Inspect the evidence with DuckDB
 

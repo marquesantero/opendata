@@ -19,15 +19,28 @@ python3 job.py rollback
 
 Se o conteúdo, os parâmetros ou o recibo divergirem, pare e confira a origem. A substituição local do arquivo protege a troca em uma única máquina com um escritor. Para escritores concorrentes use controle transacional de versão no destino. A ordem das etapas segue o DAG. Tarefas independentes rodam em sequência neste exemplo.
 
-## English
+### Docker e Terraform
+
+Exemplo opcional. Monte entrada e parâmetros somente para leitura, com uma pasta de saída gravável. O exemplo usa seu UID local. A primeira construção pode baixar a imagem base. Troque `status` por uma ação do roteiro. Revise periodicamente o digest fixado.
+
+Opcionalmente, use `terraform init -backend=false`, `terraform validate` e `terraform plan` para inspecionar dois recursos locais de metadados. Nenhum job em nuvem é criado. Não inclua credenciais nem publique o estado local.
+
+# P07 · Recovering a failed job
 
 Use Python 3.11 or later in the extracted directory. Only the standard library and the bundled modules are required. Use a fresh directory to start over. The source date is February 3, 2026, UTC−03. The on-call shift starts at 7 am the next day.
 
-Run `python3 -m unittest -v` first. Tests use temporary storage. Run the six commands above individually. The first two deliberately exit with code 75. Check `out/dev/state.json` after each. There is no edition after `before`. The lost reply in `after` leaves v1 active. Resume verifies its receipt. Backfill creates v2 while preserving v1 and the source. Rollback switches the active edition and retains the history. Stop if input, parameters or the receipt differ. The local file replacement assumes a single writer. Concurrent writers need transactional version checks at the destination. Independent DAG tasks run sequentially here.
+Run `python3 -m unittest -v` first. Tests use temporary storage. Run the six commands below one at a time. The first two deliberately exit with code 75. Check `out/dev/state.json` after each. There is no edition after `before`. The lost reply in `after` leaves v1 active. Resume verifies its receipt. Backfill creates v2 while preserving v1 and the source. Rollback switches the active edition and retains the history. Stop if input, parameters or the receipt differ. The local file replacement assumes a single writer. Concurrent writers need transactional version checks at the destination. Independent DAG tasks run sequentially here.
+
+```sh
+python3 job.py before
+python3 job.py after
+python3 job.py status
+python3 job.py resume
+python3 job.py backfill
+python3 job.py rollback
+```
 
 ## Docker · Linux / macOS
-
-Exemplo opcional. Monte entrada e parâmetros somente para leitura, com uma pasta de saída gravável. O exemplo usa seu UID local. A primeira construção pode baixar a imagem base. Troque `status` por uma ação do roteiro. Revise periodicamente o digest fixado.
 
 Optional example. Mount inputs read-only and provide a writable output directory. The example uses your local UID. The first build may fetch the base image. Replace `status` with a lab action. Review the pinned digest periodically.
 
@@ -41,7 +54,5 @@ docker run --rm --network none --read-only --user "$(id -u):$(id -g)" \
 ```
 
 ## Terraform
-
-Opcionalmente, use `terraform init -backend=false`, `terraform validate` e `terraform plan` para inspecionar dois recursos locais de metadados. Nenhum job em nuvem é criado. Não inclua credenciais nem publique o estado local.
 
 Optionally run `terraform init -backend=false`, `terraform validate` and `terraform plan` to inspect two local metadata resources. No cloud jobs are provisioned. Keep credentials out and local state private.

@@ -184,7 +184,7 @@ In-browser Python and a Git simulation. For local practice, use Python 3.10 or l
 
 Isolate code and keep source files intact.
 
-- **Guided practice** — Create input, code and output folders. Locate Python 3 in the shell and create a virtual environment.
+- **Guided practice** — Create three folders named input, src and output. Locate Python 3 in the shell and create a virtual environment.
 - **Independent problem** — Run a script that accepts the path to orders.csv from two different directories.
 - **Check** — The script opens the supplied path, reports which file it used and handles missing files clearly.
 

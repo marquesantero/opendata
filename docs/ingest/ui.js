@@ -11,7 +11,11 @@ const IngestCourse=(()=>{
  const prefix='open-data.ingestion.1.'
  let active,editor,saved=true
  // The two currency contracts have different starter code and acceptance tests.
- const storageKey=k=>lang&&/^draft-(05\.06|11\.04)-/.test(k)?k+'-USD':k
+ const storageKey=k=>{
+  if(!lang)return k
+  if(/^draft-(05\.06|11\.04)-/.test(k))return k+'-USD'
+  return /^(draft-(06\.03-|P05-)|verified-source$|proof-v2$|ok-(py|sql)$)/.test(k)?k+'-en':k
+ }
  function get(k,def=''){
   k=storageKey(k)
   if(mem.has(k))return mem.get(k)
@@ -143,8 +147,8 @@ const IngestCourse=(()=>{
   const rows=[[get('incident')==='ok',t('Queda e dois reenvios','Crash and two replays')],[!!report,t('Código aprovado nos testes','Code passed the checks')],[!!report&&get('ok-sql')==='1',t('Consulta conferida no seu resultado','Query checked against your result')],[!!get('handoff'+lang).trim(),t('Instruções registradas','Handoff instructions saved')]]
   return `<div class="igList">${rows.map(([ok,label],i)=>`<button data-ig-step="${i}">${ok?'✓':'○'} ${label} ${i<3?'↗':''}</button>`).join('')}</div>
    <p>${t('Cada link volta à etapa correspondente. A revisão das instruções cabe a outra pessoa.','Each link returns to its step. A person should review the handoff text.')}</p>
-   ${group(dl('events.jsonl')+dl('programa.py')+dl('audit.sql')+dl('runbook.md')+(report?dl('aceitos.json')+dl('quarantine.json')+dl('history.json')+dl('current.json'):''))}
-   <details><summary>${t('O que entregar e como repetir','What to hand over and how to replay')}</summary><p>${t('Guarde events.jsonl e programa.py juntos. Execute python programa.py. O arquivo aceitos.json inclui estado, histórico e quarentena. Para repetir a auditoria em um banco DuckDB novo, baixe também os três JSONs separados e rode audit.sql na mesma pasta.','Save events.jsonl and programa.py together. Run python programa.py. The aceitos.json report contains state, history and quarantine. To repeat the audit in a new DuckDB database, also download the three separate JSON files and run audit.sql in that folder.')}</p><p>${fieldCases[4][2+lang]}</p></details>`
+   ${group(dl('events.jsonl')+dl(t('programa.py','program.py'))+dl('audit.sql')+dl('runbook.md')+(report?dl(t('aceitos.json','accepted.json'))+dl('quarantine.json')+dl('history.json')+dl('current.json'):''))}
+   <details><summary>${t('O que entregar e como repetir','What to hand over and how to replay')}</summary><p>${t('Guarde events.jsonl e programa.py juntos. Execute python programa.py. O arquivo aceitos.json inclui estado, histórico e quarentena. Para repetir a auditoria em um banco DuckDB novo, baixe também os três JSONs separados e rode audit.sql na mesma pasta.','Save events.jsonl and program.py together. Run python program.py. The accepted.json report contains state, history and quarantine. To repeat the audit in a new DuckDB database, also download the three separate JSON files and run audit.sql in that folder.')}</p><p>${fieldCases[4][2+lang]}</p></details>`
  }
  function panel(d){
   if(d.workshop)return d.workshop.panel(d,get)
@@ -167,7 +171,7 @@ const IngestCourse=(()=>{
  function desk(d){
   const it=d.item
   const preview=d.workshop?(it.files??[]):d.bench||d.n===3?[]:it.panel==='live'?['directory.json']:d.n===2?['orders.csv']:d.n===1?['A.jsonl','B.jsonl']:['events.jsonl',...(it.kind==='py'&&!it.project?['ingest.py']:[])]
-  const files=preview.filter(name=>name!=='directory.json').map(name=>`<details class="fileRead"><summary>${name}</summary><pre>${esc(d.workshop?d.workshop.files(get)[name]:Delivery.files[name])}</pre>${dl(name)}</details>`).join('')
+  const files=preview.filter(name=>name!=='directory.json').map(name=>`<details class="fileRead"><summary>${name}</summary><pre>${esc(d.workshop?d.workshop.files(get)[name]:Delivery.filesFor(lang)[name])}</pre>${dl(name)}</details>`).join('')
   const src=it.kind==='sql'?`<details class="fileRead"><summary>${t('Ver SQL de preparação','View setup SQL')}</summary><pre>${esc(it.extra)}</pre></details>`:''
   const note=it.memo?`<label class="msg">${it.memo==='handoff'?t('Instruções para o plantão','Handoff instructions'):t('Suas anotações','Your notes')}<textarea rows="5" id="igMemo" maxlength="5000">${esc(get(it.memo+lang))}</textarea></label>`:''
   const editorTitle=it.kind==='py'?'Python':'DuckDB SQL'
@@ -200,7 +204,7 @@ const IngestCourse=(()=>{
   <p>${t('Se precisar, revise','If needed, review')} ${relatedUnit('P02')} · ${relatedUnit('P03')}.</p>
   <p>${t('Python e DuckDB executam no navegador com cópias novas a cada tentativa. As falhas e o relógio da Farol são simulações. Só a etapa API real consulta um serviço externo. Os arquivos do laboratório ficam no navegador. Evite dados confidenciais.','Python and DuckDB run in your browser with fresh copies per attempt. Farol’s failures and clock are simulations. Only the Live API step contacts an external service. Lab files stay in your browser. Avoid sensitive data.')}</p>
   <p>${t('O editor carrega o motor na primeira execução. Em “Testar arquivo”, a entrada, as decisões e o checkpoint persistem no IndexedDB. Limites após a inicialização de 7 segundos em Python e 9 em SQL. O SQL mostra até 100 linhas. Use Esc e Tab para sair do editor.','The first run loads the engine. In “Test a file”, input, decisions and progress persist in IndexedDB. After startup, Python allows 7 seconds and SQL 9 seconds. SQL shows up to 100 rows. Press Esc then Tab to leave the editor.')}</p>
-  <div class="downloads">${Object.keys(Delivery.files).map(k=>dl(k)).join('')}</div></details>
+  <div class="downloads">${Object.keys(Delivery.filesFor(lang)).map(k=>dl(k)).join('')}</div></details>
   <div class="saved">${saved?t('Rascunhos salvos neste navegador.','Drafts saved in your browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div></article></div>`
  }
  function refresh(d){
@@ -271,7 +275,7 @@ const IngestCourse=(()=>{
   $('[data-ing="run"]').textContent='■ '+t('Parar','Stop')
   $('.pyResult').textContent=t('Preparando a execução…','Preparing to run…')
   if(it.kind==='py'){
-   d.cancel=PythonRunner.launch({source,checks:checked?it.checks:'',files:d.workshop?d.workshop.files(get):Delivery.files,args:[]},res=>{
+   d.cancel=PythonRunner.launch({source,checks:checked?it.checks:'',files:d.workshop?d.workshop.files(get):Delivery.filesFor(lang),args:[]},res=>{
     if(active!==d)return
     if(res.kind==='ready'){$('.pyResult').textContent=t('Executando…','Running…');return}
     if(res.kind!=='done')return finish(d,res.kind==='timeout'?t('Tempo esgotado. Revise o laço.','Timed out. Check your loop.'):res.kind==='stopped'?t('Execução interrompida.','Stopped.'):t('Falha ao iniciar o Python. Tente novamente.','Python could not start. Try again.'))
@@ -283,7 +287,7 @@ const IngestCourse=(()=>{
     }
     if(it.project&&checked&&r.pass){
      try{
-      const doc=JSON.parse(r.files['aceitos.json'])
+      const doc=JSON.parse(r.files[t('aceitos.json','accepted.json')])
       if(!equalReport(doc,Delivery.report))throw Error()
       set('verified-source',source);set('draft-'+d.id,source);set('proof-v2',JSON.stringify(doc));set('ok-py','1')
      }catch{r.pass=false}
@@ -336,9 +340,9 @@ const IngestCourse=(()=>{
  }
  function download(d,name){
   const s=d.state,report=proof(),p=IngestLessons.make(lang)[6]
-  let content=d.workshop?d.workshop.files(get)[name]:Delivery.files[name]
-  if(name==='source'){name=d.item.kind==='py'?'programa.py':'consulta.sql';content=d.source}
-  else if(name==='programa.py')content=get('draft-P05-1',p[1].code)
+  let content=d.workshop?d.workshop.files(get)[name]:Delivery.filesFor(lang)[name]
+  if(name==='source'){name=d.item.kind==='py'?t('programa.py','program.py'):t('consulta.sql','query.sql');content=d.source}
+  else if(name===t('programa.py','program.py'))content=get('draft-P05-1',p[1].code)
   if(name==='audit.sql')content=Delivery.sqlSetup+'\n'+get('draft-P05-2',p[2].code)
   if(name==='runbook.md')content=['# '+unitText(units[6])[0],get('handoff'+lang),t('## Conflito e versão posterior','## Conflict and later revision'),get('conflict'+lang)].join('\n\n')
   if(name==='faults.jsonl')content=IngestBench.example(lang)
@@ -346,7 +350,7 @@ const IngestCourse=(()=>{
   if(name==='decisions.json')content=JSON.stringify(s.record.history)
   if(name==='directory.json')content=JSON.stringify(s.live.rows,null,2)
   if(name==='incident.json')content=JSON.stringify(Delivery.ledger(s.passes),null,2)
-  if(name==='aceitos.json'&&report)content=JSON.stringify(report,null,2)
+  if(name===t('aceitos.json','accepted.json')&&report)content=JSON.stringify(report,null,2)
   if(report&&['current.json','history.json','quarantine.json'].includes(name))content=Delivery.sqlFilesFor(report)[name]
   if(name==='incoming'){
    const a=ingestFiles['A.jsonl']

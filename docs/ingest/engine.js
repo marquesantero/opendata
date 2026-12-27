@@ -76,5 +76,7 @@ CREATE VIEW rejected AS SELECT * FROM read_json_auto('quarantine.json');`
   if(done?rows.length!==+meta.total:rows.length>=+meta.total)throw Error('total')
   return {rows,next:current+1,done,pages:+meta.pages,total:+meta.total}
  }
- return {source,corrected,ledger,report,sqlFilesFor,sqlSetup,files,manifest,api,endpoint,page}
+ const ptFiles={...files,'ingest.py':files['ingest.py'].replace('"accepted.json"','"aceitos.json"')}
+ const filesFor=lang=>lang?files:ptFiles
+ return {source,corrected,ledger,report,sqlFilesFor,sqlSetup,files,filesFor,manifest,api,endpoint,page}
 })()

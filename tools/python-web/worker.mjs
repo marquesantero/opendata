@@ -16,15 +16,17 @@ self.onmessage = async ({data:{runtime}})=>{
       throw Error('Offline')
     }
     const py=await loadPyodide({indexURL:local,createPyodideModule,lockFileContents:runtime.lock,stdin:()=>null})
-    const {files,source,checks,args,cwd}=await task
+    const {files,source,checks,args,cwd,english}=await task
     const fs=py.FS
-    fs.mkdirTree('/farol/entrada')
+    const folder=english?'input':'entrada',script=english?'program.py':'programa.py'
+    fs.mkdirTree('/farol/'+folder)
     fs.chdir('/farol')
     for(const [name,text] of Object.entries(files)){
       fs.writeFile(name,text)
-      fs.writeFile('entrada/'+name,text)
+      fs.writeFile(folder+'/'+name,text)
     }
-    fs.writeFile('programa.py',source)
+    fs.writeFile(script,source)
+    py.globals.set('_script',script)
     fs.chdir(cwd||'/farol')
     py.globals.set('_args',JSON.stringify(args))
     py.globals.set('_checks',checks)
@@ -39,17 +41,17 @@ class Console(io.StringIO):
         return super().write(s)
 def evaluate():
     buf = Console()
-    sys.argv = ['programa.py', *json.loads(_args)]
-    scope = {'__name__':'__main__','__file__':'/farol/programa.py'}
-    src = Path('/farol/programa.py').read_text(encoding='utf-8')
-    linecache.cache['programa.py']=(len(src),None,src.splitlines(True),'programa.py')
+    sys.argv = [_script, *json.loads(_args)]
+    scope = {'__name__':'__main__','__file__':'/farol/'+_script}
+    src = Path('/farol/'+_script).read_text(encoding='utf-8')
+    linecache.cache[_script]=(len(src),None,src.splitlines(True),_script)
     report = {}
     with contextlib.redirect_stdout(buf),contextlib.redirect_stderr(buf):
         try:
-            exec(compile(src,'programa.py','exec'),scope)
+            exec(compile(src,_script,'exec'),scope)
         except BaseException as ex:
             if not isinstance(ex,SystemExit) or ex.code not in (None,0):
-                lines = [x.lineno for x in traceback.extract_tb(ex.__traceback__) if x.filename=='programa.py']
+                lines = [x.lineno for x in traceback.extract_tb(ex.__traceback__) if x.filename==_script]
                 report.update(error=type(ex).__name__,line=getattr(ex,'lineno',None) or (lines[-1] if lines else None),detail=str(ex)[:450])
         report['out']=buf.getvalue()
         if _checks and not report.get('error'):
@@ -62,7 +64,7 @@ def evaluate():
 evaluate()
 `))
     result.files={}
-    for (const name of ['aceitos.json','erros.json','pedidos.json']){
+    for (const name of english?['accepted.json','errors.json','orders.json']:['aceitos.json','erros.json','pedidos.json']){
       const path='/farol/'+name
       if(fs.analyzePath(path).exists&&fs.stat(path).size<=100000)result.files[name]=fs.readFile(path,{encoding:'utf8'})
     }

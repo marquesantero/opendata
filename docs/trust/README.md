@@ -11,7 +11,7 @@ O banco e a loja fecharam o período em R$ 630. Oito lançamentos aparecem nos d
 5. Compare todas as combinações de cenário e ID em `cases.csv` com a referência. Tente escrever a consulta antes de abrir `audit.sql`. Execute o arquivo em DuckDB na pasta dos CSVs. A consulta de referência retorna oito ocorrências. Ela inclui a chave ausente que acompanha a duplicata. A suíte Python exige corrigir a duplicata antes da próxima verificação.
 6. Registre a edição segura, a hora da próxima atualização, o responsável e quando encerrar o incidente. Para avaliar o custo mensal, use `costs.csv`. Multiplique a quantidade de defeitos perdidos pelo impacto unitário e some o custo de controle e a revisão de alarmes falsos. Essa comparação vale para controles opcionais.
 
-## Two disputed payments
+# P08 · Two disputed payments
 
 The bank and store both closed at $630 across eight entries. Customers disputed E01 and E02. Extract the kit to its own folder. Keep `payments.csv` unchanged as the reference. All data is synthetic. The altered file is `candidate.csv`.
 
