@@ -63,8 +63,8 @@ const ProcessUI=(()=>{
   const all=project?[result]:Object.values(result)
   const parts=all.flatMap(r=>r.parts.map(p=>[r.workers+' · '+(p.part?'B':'A'),p.rows,...(project?p.windows:[p.count,num(p.amount/100)]),num(p.ms)+' ms']))
   const sum=(r,key)=>r.parts.reduce((n,p)=>n+p[key],0)
-  const totals=all.map(r=>`<div class="igReceipt"><span>${r.workers} × worker · ${project?[0,1].map(j=>r.parts.reduce((n,p)=>n+p.windows[j],0)).join(' + ')+' = '+sum(r,'count'):'R$ '+num(sum(r,'amount')/100)}</span><b>${num(r.elapsed)} ms</b></div>`).join('')
-  return head+totals+table([t('Teste · tarefa','Run · task'),t('Linhas','Rows'),...(project?['10:00','10:10']:[t('Válidas','Valid'),'BRL']),t('Cálculo','Compute')],parts)+`<p>${t('Um tempo de 0 ms indica que o relógio não distinguiu o início do fim. Repita antes de tirar conclusões.','0 ms means the timer could not distinguish start from finish. Repeat before drawing conclusions.')}</p>`
+  const totals=all.map(r=>`<div class="igReceipt"><span>${r.workers} × worker · ${project?[0,1].map(j=>r.parts.reduce((n,p)=>n+p.windows[j],0)).join(' + ')+' = '+sum(r,'count'):CaseFormat.money(sum(r,'amount')/100,lang)}</span><b>${num(r.elapsed)} ms</b></div>`).join('')
+  return head+totals+table([t('Teste · tarefa','Run · task'),t('Linhas','Rows'),...(project?['10:00','10:10']:[t('Válidas','Valid'),CaseFormat.currency(lang)]),t('Cálculo','Compute')],parts)+`<p>${t('Um tempo de 0 ms indica que o relógio não distinguiu o início do fim. Repita antes de tirar conclusões.','0 ms means the timer could not distinguish start from finish. Repeat before drawing conclusions.')}</p>`
  }
  function schedule(s){
   const {lanes,total,idle}=E.schedule(s.slots,s.long,s.split,s.overhead)

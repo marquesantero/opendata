@@ -40,7 +40,7 @@ const QualityUI=(()=>{
    </details><div class="saved">${saved?t('Rascunhos e decisões salvos neste navegador.','Drafts and decisions saved in the browser.'):t('Dados temporários nesta aba.','Temporary data in this tab.')}</div></article></div>`
  }
  const num=x=>x.toLocaleString(lang?'en-US':'pt-BR',{maximumFractionDigits:2})
- const money=x=>'R$ '+num(x)
+ const money=x=>CaseFormat.money(x,lang,Number.isInteger(x)?0:2)
  const stats=rows=>`<div class="igNumbers">${rows.map(([label,v])=>`<div>${label}<b>${v}</b></div>`).join('')}</div>`
  const outcome=code=>({release:t('Publicar','Release'),isolate:t('Isolar','Isolate'),block:t('Bloquear','Block'),hold:t('Aguardar confirmação','Await confirmation'),empty:t('Registrar movimento zero','Record zero activity')})[code]
  function balance(s){
@@ -48,10 +48,10 @@ const QualityUI=(()=>{
   const receipt=(name,list)=>`<div><strong>${name}</strong><b>${money(sum(list))}</b><small>${list.length} ${t('lançamentos','entries')}</small></div>`
   return `<div class="dqPair">${receipt(t('Banco','Bank'),Q.lines)}<span>=</span>${receipt(t('Loja','Store'),rows)}</div>`+
    pick(s,'show',[t('Resumo','Summary'),t('Por pagamento','By payment'),t('Só diferenças','Mismatches only')])+
-   (s.show?`<div class="dqAmounts"><div><b>ID</b><b>${t('Banco','Bank')}</b><b>${t('Loja','Store')}</b><b>Δ (R$)</b></div>${rows.map(([id,,,amount],j)=>{
+   (s.show?`<div class="dqAmounts"><div><b>ID</b><b>${t('Banco','Bank')}</b><b>${t('Loja','Store')}</b><b>Δ (${CaseFormat.currency(lang)})</b></div>${rows.map(([id,,,amount],j)=>{
     const original=Q.lines[j][3],delta=amount-original
     return delta||s.show===1?`<div class="${delta?'mismatch':''}"><b>${id}</b><span>${original}</span><span>${amount}</span><b>${delta>0?'+':''}${delta}</b></div>`:''
-   }).join('')}</div>`:note(t('As duas somas incluem uma devolução de R$ 20. Você liberaria essa cópia?','Both totals include a R$20 refund. Would you release this copy?')))
+   }).join('')}</div>`:note(t('As duas somas incluem uma devolução de R$ 20. Você liberaria essa cópia?','Both totals include a $20 refund. Would you release this copy?')))
  }
  function risk(s){
   return pick(s,'who',[t('Financeiro','Finance'),t('Analista autorizada','Authorized analyst')])+pick(s,'risk',[t('Usar a nova edição','Use new release'),t('Investigar em separado','Investigate separately'),t('Manter a anterior','Keep prior release')])+
@@ -59,7 +59,7 @@ const QualityUI=(()=>{
  }
  function source(s){
   const id=s.source?'E02':'E01'
-  return pick(s,'source',['E01','E02'])+table([t('Fonte','Source'),'ID',t('Operação','Action'),'R$'],[['payments.csv',id,t('Recebimento','Receipt'),Q.lines[s.source][3]],...Delivery.source.filter(x=>x.id===id).map(x=>['events.jsonl',id,x.op+' v'+x.version,x.amount_brl??'—'])])+
+  return pick(s,'source',['E01','E02'])+table([t('Fonte','Source'),'ID',t('Operação','Action'),CaseFormat.currency(lang)],[['payments.csv',id,t('Recebimento','Receipt'),Q.lines[s.source][3]],...Delivery.source.filter(x=>x.id===id).map(x=>['events.jsonl',id,x.op+' v'+x.version,x.amount??'—'])])+
    note(t('Compare as versões dentro de cada arquivo. O nome do ID não liga as duas fontes.','Compare versions inside each file. The shared label does not link the sources.'))
  }
  const choices=(s,k)=>pick(s,k,['release','isolate','block'].map(outcome))
@@ -88,8 +88,9 @@ const QualityUI=(()=>{
   return pick(s,'scenario',names())+stats([[t('Linhas','Rows'),rows.length],[t('IDs distintos','Distinct IDs'),new Set(rows.map(x=>x[0])).size],['Total',money(rows.reduce((n,r)=>n+ +r[3],0))]])+
    (diff.length?table(['ID',t('Motivo','Reason'),t('Banco','Bank'),t('Cópia','Copy')],diff.map(([id,why,a,c])=>{
     const col=why==='order'?1:why==='date'?2:3
-    return [id,why,col===3?a:Q.lines.find(x=>x[0]===id)[col],col===3?c:rows.find(x=>x[0]===id)[col]]
-   })):note(t('✓ Oito eventos conferidos.','✓ Eight events checked.')))+`<details><summary>${t('Conferir as linhas','Inspect rows')}</summary>${table(['ID',t('Pedido','Order'),t('Data','Date'),'R$'],rows)}</details>`
+    const show=source=>{const value=source.find(x=>x[0]===id)[col];return col===2?CaseFormat.date(value,lang):value}
+    return [id,why,col===3?a:show(Q.lines),col===3?c:show(rows)]
+   })):note(t('✓ Oito eventos conferidos.','✓ Eight events checked.')))+`<details><summary>${t('Conferir as linhas','Inspect rows')}</summary>${table(['ID',t('Pedido','Order'),t('Data','Date'),CaseFormat.currency(lang)],rows.map(([id,order,date,amount])=>[id,order,CaseFormat.date(date,lang),amount]))}</details>`
  }
  function workbench(s){
   return pick(s,'scenario',names())+`<label class="dqUpload">${t('CSV sintético · UTF-8 · até 128 KiB','Synthetic CSV · UTF-8 · up to 128 KiB')}<input type="file" accept=".csv,text/csv" id="dqUpload"></label>
@@ -195,7 +196,7 @@ const QualityUI=(()=>{
   const {loss,alarms,review}=s
   const content={...Q.files(),'audit.sql':QualityLessons.auditSetup+'\n'+get('dq-pass-0'),
    'review.json':JSON.stringify({active:'v2',preserved:'v1',decisions:Q.progress(get),late_minutes:18,disputes:Q.issues('offset'),
-    monthly_brl:{loss,alarms,review,...Q.tax(loss,alarms,review),choice:['A','B'][s.plan]},notice:get('dq-notice'+lang),python:get('dq-pass-1')},null,2)}
+    currency:CaseFormat.currency(lang),monthly_cost:{loss,alarms,review,...Q.tax(loss,alarms,review),choice:['A','B'][s.plan]},notice:get('dq-notice'+lang),python:get('dq-pass-1')},null,2)}
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([content[name]],{type:'text/plain;charset=utf-8'}))
   a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)

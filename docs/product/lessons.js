@@ -6,14 +6,14 @@ CREATE VIEW bank AS SELECT * FROM read_csv('payments.csv');
 CREATE VIEW candidate AS SELECT * FROM read_csv('offset.csv');`
  const metrics=`SELECT COUNT(*) AS valid_orders,
        COUNT(*) FILTER (WHERE canceled = 0) AS sold,
-       SUM(amount_brl) FILTER (WHERE canceled = 0) AS sales,
-       (SELECT SUM(amount_brl) FROM bank) AS net_cash
+       SUM(amount) FILTER (WHERE canceled = 0) AS sales,
+       (SELECT SUM(amount) FROM bank) AS net_cash
 FROM orders;`
  const compare=`SELECT COALESCE(b.event_id, c.event_id) AS event_id,
-       b.amount_brl AS expected, c.amount_brl AS received,
-       c.amount_brl - b.amount_brl AS delta
+       b.amount AS expected, c.amount AS received,
+       c.amount - b.amount AS delta
 FROM bank b FULL OUTER JOIN candidate c USING (event_id)
-WHERE b.amount_brl IS DISTINCT FROM c.amount_brl
+WHERE b.amount IS DISTINCT FROM c.amount
    OR b.order_id IS DISTINCT FROM c.order_id
    OR b.posted_on IS DISTINCT FROM c.posted_on
 ORDER BY event_id;`
@@ -80,10 +80,10 @@ for rate in [300, 450, 600]:
     'Veja os itens do pedido 1001 e some os valores. Depois injete uma chave repetida e uma diferença de valor em cópias separadas. Veja por que conferir apenas o número de linhas não basta.|Inspect order 1001 and add its items. Inject a duplicate key and a value mismatch in separate copies. See why counting rows is insufficient.',
     'A chave de um item combina order_id e line_id. Agrupe os itens por pedido antes de comparar a soma com o cabeçalho.|An item key combines order_id and line_id. Group items by order before checking the header total.',
     'O cancelamento é um estado válido. O pedido 1003 precisa passar pela validação e depois ficar fora da métrica de vendas.|Cancellation is a valid state. Order 1003 must pass validation and then be excluded from sales.','intake'),
-   step('SQL|SQL','Por que vendas e caixa diferem em R$ 20?|Why do sales and cash differ by R$20?',
+   step('SQL|SQL','Por que vendas e caixa diferem em R$ 20?|Why do sales and cash differ by $20?',
     'Use o corte de 8 de fevereiro de 2026. A consulta conta corretamente os pedidos, mas inclui o cancelado na soma. Corrija a receita sem excluir o registro da contagem de entrada.|Use the February 8, 2026 cutoff. The query counts orders correctly but includes a cancellation in sales. Correct revenue while retaining all input records in the count.',
     'Use FILTER na soma da venda. Os movimentos do extrato já têm sinal e usam a data de lançamento.|Apply FILTER to the sales sum. Statement entries are signed and use posting date.',
-    'Oito registros válidos representam sete vendas que somam R$ 650. A devolução de R$ 20 em E09 reduz o caixa para R$ 630. Os eventos de P05 pertencem a outro teste.|Eight valid records yield seven sales totaling R$650. A R$20 refund in E09 reduces cash to R$630. P05 events belong to a separate test.',sql(metrics.replace('SUM(amount_brl) FILTER (WHERE canceled = 0)','SUM(amount_brl)'),metrics,[[8,7,650,630]],['orders.csv','payments.csv'])),
+    'Oito registros válidos representam sete vendas que somam R$ 650. A devolução de R$ 20 em E09 reduz o caixa para R$ 630. Os eventos de P05 pertencem a outro teste.|Eight valid records yield seven sales totaling $650. A $20 refund in E09 reduces cash to $630. P05 events belong to a separate test.',sql(metrics.replace('SUM(amount) FILTER (WHERE canceled = 0)','SUM(amount)'),metrics,[[8,7,650,630]],['orders.csv','payments.csv'])),
    step('Edição|Edition','Se eu rodar de novo, o caixa dobra?|Will a rerun double the balance?',
     'Publique v1 e repita o envio. Agora tente reutilizar o ID com duas linhas alteradas. Compare a edição disponível antes e depois de cada tentativa.|Publish v1 and repeat it. Now try reusing its ID with two changed rows. Compare the visible edition before and after each attempt.',
     'A identidade da entrega e o conteúdo devem ser verificados juntos. Uma repetição idêntica pode devolver a mesma referência.|Check identity and content together. An identical repeat can return the same reference.',
@@ -115,12 +115,12 @@ assert result["offset"]==["E01","E02"]`,null,['release.py','orders.csv','items.c
   ],[
    step('Alerta|Alert','O total bateu. Por que duas pessoas reclamaram?|The total matches. Why did two people complain?',
     'O arquivo da edição v2 foi recebido às 17h40. Compare a referência do banco com a cópia do fornecedor. Alterne entre total e movimentos. Escolha a ação enquanto a equipe investiga.|The v2 file arrived at 17:40. Compare the bank reference with the supplier copy. Switch between totals and movements. Choose an action while the team investigates.',
-    'Uma diferença de R$ 10 pode esconder outra de sinal contrário. Procure os eventos E01 e E02.|One R$10 difference can hide an opposite one. Look for E01 and E02.',
+    'Uma diferença de R$ 10 pode esconder outra de sinal contrário. Procure os eventos E01 e E02.|One $10 difference can hide an opposite one. Look for E01 and E02.',
     'O total é um controle rápido. Ele não identifica quem teve o valor alterado. A edição anterior continua disponível como referência histórica.|The total is a quick control. It cannot identify whose amount changed. The prior edition remains available as a historical reference.','alert'),
    step('Investigação|Investigation','Mostre o desvio sem esconder uma das pontas|Show both sides of the discrepancy',
     'As chaves desta amostra já foram verificadas como únicas. O SQL compara data e pedido. Acrescente o teste do valor e devolva as diferenças em ordem de evento.|Keys in this fixture are already unique. The query compares date and order. Add an amount check and return differences in event order.',
     'Use uma condição adicional com OR e IS DISTINCT FROM. O FULL OUTER JOIN também preserva chaves que só aparecem em um dos lados.|Add an OR condition with IS DISTINCT FROM. FULL OUTER JOIN also preserves keys present on just one side.',
-    'E01 recebeu R$ 10 a mais e E02, R$ 10 a menos. Isso demonstra o efeito. A causa ainda precisa ser investigada com o produtor.|E01 is R$10 high and E02 R$10 low. That establishes impact. Investigate the cause with the producer.',sql(compare.replace('b.amount_brl IS DISTINCT FROM c.amount_brl\n   OR ',''),compare,[['E01',120,130,10],['E02',80,70,-10]],['payments.csv','offset.csv'])),
+    'E01 recebeu R$ 10 a mais e E02, R$ 10 a menos. Isso demonstra o efeito. A causa ainda precisa ser investigada com o produtor.|E01 is $10 high and E02 $10 low. That establishes impact. Investigate the cause with the producer.',sql(compare.replace('b.amount IS DISTINCT FROM c.amount\n   OR ',''),compare,[['E01',120,130,10],['E02',80,70,-10]],['payments.csv','offset.csv'])),
    step('Aviso|Notice','O que a gerente precisa saber agora?|What does the manager need to know now?',
     'Escreva um aviso curto para as equipes. Diga o que foi suspenso, se o painel de pedidos continua utilizável, qual edição do caixa é segura e quando você voltará com notícias.|Write a short team update. Say what is on hold, whether the order dashboard remains usable, which cash edition is safe and when you will follow up.',
     'Evite nomes, números de pedido e explicações de causa ainda não confirmadas. O leitor precisa saber qual decisão pode tomar.|Exclude names, order numbers and unverified explanations. Readers need to know what they can decide.',

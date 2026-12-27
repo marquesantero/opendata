@@ -57,7 +57,7 @@ def prepare(raw, params, edition, audit_ok=True):
                     arrival = datetime.fromisoformat(params["source_day"]+"T"+row["arrival"])
                     if start <= arrival.replace(tzinfo=start.tzinfo) < end:
                         if edition == "v2" and row["id"] == "E02" and row["version"] == 1:
-                            row["amount_brl"] = 85
+                            row["amount"] = 85
                         selected.append(json.dumps(row))
             elif task == "apply":
                 a = process(selected, [3])
@@ -70,7 +70,7 @@ def prepare(raw, params, edition, audit_ok=True):
                 # Compare with the reconciled contract for this fixture.
                 expected = {"E01": ("DELETE", 2, None),
                             "E02": ("UPSERT", 2, 90), "E03": ("UPSERT", 1, 50)}
-                actual = {r["id"]: (r["op"], r["version"], r["amount_brl"])
+                actual = {r["id"]: (r["op"], r["version"], r["amount"])
                           for r in both["state"]}
                 if (actual != expected or both["balance"] != 140
                         or a["balance"] != (200 if edition == "v1" else 205)

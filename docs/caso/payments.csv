@@ -1,4 +1,4 @@
-event_id,order_id,posted_on,amount_brl
+event_id,order_id,posted_on,amount
 E01,1001,2026-01-30,120
 E02,1002,2026-02-01,80
 E04,1004,2026-02-01,150

@@ -24,19 +24,19 @@ times = [datetime(2026, 2, 1, h, m)
          for h, m in [(10,10), (10,30), (11,5)]]
 print(meets(*times))`
  const rates=`SELECT setup, workers, MAX(seconds) AS slowest,
-       ROUND(SUM(seconds * workers * brl_per_worker_hour) / 3600, 2) AS brl
+       ROUND(SUM(seconds * workers * rate_per_worker_hour) / 3600, 2) AS cost
 FROM runs
 GROUP BY setup, workers ORDER BY setup;`
- const contract=`SELECT event_id, order_id,
-       CAST(ROUND(amount_brl * 100) AS BIGINT) AS amount_cents,
-       'BRL' AS currency
+ const contractFor=currency=>`SELECT event_id, order_id,
+       CAST(ROUND(amount * 100) AS BIGINT) AS amount_cents,
+       '${currency}' AS currency
 FROM payments
 WHERE posted_on = DATE '2026-02-01'
 ORDER BY event_id;`
  const audit=`WITH variants AS (
-  SELECT id, version, op, amount_brl, event_time, COUNT(*) AS copies
+  SELECT id, version, op, amount, event_time, COUNT(*) AS copies
   FROM events
-  GROUP BY id, version, op, amount_brl, event_time
+  GROUP BY id, version, op, amount, event_time
 )
 SELECT id, version, SUM(copies) AS arrivals, COUNT(*) AS payloads
 FROM variants
@@ -45,6 +45,7 @@ HAVING SUM(copies) > 1
 ORDER BY id, version;`
  const sources={runs:"CREATE VIEW runs AS SELECT * FROM read_csv('runs.csv');",payments:"CREATE VIEW payments AS SELECT * FROM read_csv('payments.csv');",events:"LOAD json;\nCREATE VIEW events AS SELECT * FROM read_json_auto('events.jsonl',format='newline_delimited');"}
  function make(lang){
+  const currency=lang?'USD':'BRL',contract=contractFor(currency)
   const L=x=>x.split('|')[lang]
   const step=(label,title,body,tip,why,extra)=>({label:L(label),title:L(title),body:L(body),tip:L(tip),why:L(why),...(typeof extra==='string'?{panel:extra}:extra)})
   const py=(code,checks,solution)=>({kind:'py',code,checks,solution})
@@ -112,21 +113,21 @@ ORDER BY id, version;`
     'Combine o formato de entrega com o trabalho de cada equipe. A operação quer reagir a mudanças, o financeiro quer conferir o dia inteiro e o atendimento precisa localizar um pedido por vez.|Fit the delivery interface to the work. Operations reacts to changes, Finance checks an entire day and Support looks up one order at a time.',
     'Uma API atende uma consulta pontual. Uma tabela facilita filtros e agregações. Um evento avisa que algo mudou. Um arquivo fechado pode viajar com contagem, total e identificação da versão.|An API serves a lookup. Tables support filtering and aggregation. An event announces a change. A sealed file can carry a count, total and version identifier.',
     'O mesmo domínio pode oferecer várias interfaces sob uma regra comum. Documente versão, permissões, como repetir a leitura e qual é o corte de cada entrega.|One domain may offer multiple interfaces under a common rule. Document version, access, how to retry and the cutoff of each delivery.','interfaces'),
-   step('Migração|Migration','Um ajuste fez R$ 80 virar R$ 8.000|A change turned R$80 into R$8,000',
-    'Um produtor quer trocar reais por centavos. Teste a troca no mesmo campo. Depois publique uma versão paralela, migre os dois leitores e só retire a versão antiga quando houver evidência de que ninguém mais a usa.|A producer wants to switch from reais to cents. Try changing the same field. Then publish a parallel version, migrate both readers and retire the old one only after verifying no users remain.',
-    'A versão 1 lê amount_brl. A versão 2 lê amount_cents e currency. Um número pode continuar sendo inteiro e mudar completamente de sentido.|Version 1 reads amount_brl. Version 2 reads amount_cents and currency. An integer can keep its type while its meaning changes completely.',
+   step('Migração|Migration','Um ajuste fez R$ 80 virar R$ 8.000|A change turned $80 into $8,000',
+    'Um produtor quer trocar reais por centavos. Teste a troca no mesmo campo. Depois publique uma versão paralela, migre os dois leitores e só retire a versão antiga quando houver evidência de que ninguém mais a usa.|A producer wants to switch from dollars to cents. Try changing the same field. Then publish a parallel version, migrate both readers and retire the old one only after verifying no users remain.',
+    'A versão 1 lê amount. A versão 2 lê amount_cents e currency. Um número pode continuar sendo inteiro e mudar completamente de sentido.|Version 1 reads amount. Version 2 reads amount_cents and currency. An integer can keep its type while its meaning changes completely.',
     'Mesmo sem erro de schema, a mudança pode quebrar a conta. Compare os valores normalizados, monitore leituras antigas por uma janela combinada e mantenha um caminho de volta.|Even with a valid schema the numbers can break. Compare normalized amounts, monitor old readers for an agreed window and retain a rollback path.','migration'),
    step('Contrato SQL|SQL contract','Gere a versão em centavos|Produce the version in cents',
     'Prepare a v2 de 1º de fevereiro de 2026. A consulta inicial apenas muda o nome. Converta o valor para centavos inteiros, preserve as duas chaves e ordene por event_id.|Prepare v2 for February 1, 2026. The starter simply renames a field. Convert values to integer cents, preserve both keys and order by event_id.',
-    'Multiplique por 100 antes do arredondamento. Usamos valores exatos em reais inteiros nesta amostra. Para frações, combine escala decimal e regra de arredondamento.|Multiply by 100 before rounding. The fixture contains exact whole reais. Agree on decimal scale and rounding for fractional values.',
-    'O financeiro recebe três movimentos, com 8.000, 15.000 e 9.000 centavos. A soma de 32.000 centavos corresponde a R$ 320.|Finance receives three movements of 8,000, 15,000 and 9,000 cents. Together 32,000 cents equals R$320.',sql('payments',contract.replace(' * 100',''),contract,[['E02',1002,8000,'BRL'],['E04',1004,15000,'BRL'],['E05',1005,9000,'BRL']]))
+    'Multiplique por 100 antes do arredondamento. Usamos valores exatos em reais inteiros nesta amostra. Para frações, combine escala decimal e regra de arredondamento.|Multiply by 100 before rounding. The fixture contains exact whole dollars. Agree on decimal scale and rounding for fractional values.',
+    'O financeiro recebe três movimentos, com 8.000, 15.000 e 9.000 centavos. A soma de 32.000 centavos corresponde a R$ 320.|Finance receives three movements of 8,000, 15,000 and 9,000 cents. Together 32,000 cents equals $320.',sql('payments',contract.replace(' * 100',''),contract,[['E02',1002,8000,currency],['E04',1004,15000,currency],['E05',1005,9000,currency]]))
   ],[
-   step('Réplicas|Replicas','O painel mostra R$ 200. Posso confiar?|The dashboard says R$200. Can I trust it?',
-    'Às 10h03, a réplica que atende o painel perde contato com a origem. Na origem, um pagamento passa de R$ 80 para R$ 90 às 10h15. Avance o relógio e escolha como apresentar a última cópia ao time de operação.|At 10:03 the dashboard replica loses its connection to the source. A payment changes from R$80 to R$90 at 10:15 at the source. Advance time and decide how to present the last copy to operations.',
+   step('Réplicas|Replicas','O painel mostra R$ 200. Posso confiar?|The dashboard says $200. Can I trust it?',
+    'Às 10h03, a réplica que atende o painel perde contato com a origem. Na origem, um pagamento passa de R$ 80 para R$ 90 às 10h15. Avance o relógio e escolha como apresentar a última cópia ao time de operação.|At 10:03 the dashboard replica loses its connection to the source. A payment changes from $80 to $90 at 10:15 at the source. Advance time and decide how to present the last copy to operations.',
     'Uma réplica é uma cópia do estado. A ausência de mensagens pode significar uma falha de comunicação, mesmo quando nada parece ter mudado.|A replica holds a copy of the state. Silence can indicate a broken connection even if nothing appears to change.',
     'A política desta tela aceita consulta histórica com o horário do último corte. Suspenda decisões que exigem valor atualizado. Esta simulação tem dois pagamentos e uma correção, separados do replay a seguir.|This screen allows historical reads with a visible cutoff. Pause decisions requiring fresh data. This two-payment example is independent of the replay that follows.','replica'),
    step('Pagamento|Payment','A cobrança foi aceita, mas a resposta sumiu|The charge succeeded but the reply vanished',
-    'O caixa pediu uma cobrança de R$ 80. A confirmação se perdeu. Tente novamente com a mesma chave ou crie outra. Compare com uma tentativa feita enquanto a autoridade de pagamento está inacessível.|Checkout requested an R$80 charge. The response was lost. Retry with the same key or create another. Compare with an attempt while the payment authority is unavailable.',
+    'O caixa pediu uma cobrança de R$ 80. A confirmação se perdeu. Tente novamente com a mesma chave ou crie outra. Compare com uma tentativa feita enquanto a autoridade de pagamento está inacessível.|Checkout requested an $80 charge. The response was lost. Retry with the same key or create another. Compare with an attempt while the payment authority is unavailable.',
     'A chave de idempotência identifica uma intenção. O serviço grava a chave, o conteúdo e a decisão de forma atômica. Repetir a mesma intenção deve devolver a decisão já registrada.|An idempotency key identifies one intent. The service atomically stores the key, payload and decision. Repeating the same intent should return the recorded outcome.',
     'Uma chave nova pode gerar outra cobrança. Reutilizar a chave com valor diferente deve causar recusa. O prazo de retenção das chaves precisa cobrir a janela de tentativas.|A new key can cause a second charge. Reusing a key with a changed amount must fail. Retain keys throughout the retry window.','charge'),
    step('Replay|Replay','O que volta quando a conexão é restabelecida?|What returns after reconnection?',
@@ -176,5 +177,5 @@ for before, after in [(20,35),(15,45),(12,46),(16,28)]:
     'Leve os dois desenhos, a curva da fila e a decisão para a revisão. Os cálculos podem ser reproduzidos. Cabe à equipe avaliar a justificativa e testar as hipóteses com uma carga representativa.|Bring both designs, the queue trace and the record to review. Calculations are reproducible. The team must evaluate the rationale and test the assumptions with a representative workload.',{panel:'defense',memo:'p11-memo'})
   ]]
  }
- return {make,topics,sources,rates,contract,audit}
+ return {make,topics,sources,rates,contractFor,audit}
 })()

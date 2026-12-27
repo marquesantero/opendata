@@ -50,7 +50,7 @@ For the capstone, provide evidence for all four dimensions and demonstrate recov
 
 ## The Farol case
 
-Use the synthetic data in a working folder. Keep the originals and inject faults into copies. Exercises that specify other figures or deadlines are independent scenarios. CSV dates use year-month-day. Amounts are in Brazilian reais.
+Use the synthetic data in a working folder. Keep the originals and inject faults into copies. Exercises that specify other figures or deadlines are independent scenarios. In a CSV, 2026-02-03 means February 3, 2026. The English case uses US dollars (USD). Read amount as dollars and amount_cents as cents. Both editions use the same fictional prices without applying an exchange rate.
 
 Orders and items. Each orders.csv row is an order. Keep store_id as text. A canceled flag of 1 excludes an order from sales and delivery metrics. At the February 8, 2026 cutoff, a delivery on or before due_on is on time. Each items.csv row holds a line total keyed by order_id and line_id.
 
@@ -232,7 +232,7 @@ Choose lists, sets or dictionaries for a specific question.
 
 Stream CSV rows and write JSON without losing precision.
 
-- **Guided practice** — Read the header, keep codes as strings and convert reais to integer centavos using decimal arithmetic.
+- **Guided practice** — Read the header, keep codes as strings and convert dollars to integer cents using decimal arithmetic.
 - **Independent problem** — Add an impossible date and an invalid amount on different rows. Record line numbers and reasons without copying entire rows.
 - **Check** — Two rows reach the error output. The others are processed and the source stays intact.
 
@@ -288,7 +288,7 @@ DuckDB in your browser with two sessions, query plans and CSV, JSON and Parquet 
 
 Create a local SQL database and translate row meaning into types and keys.
 
-- **Guided practice** — Import orders and items. Use text for stores and decimals or integer centavos for money.
+- **Guided practice** — Import orders and items. Use text for stores and decimals or integer cents for money.
 - **Independent problem** — Define primary and foreign keys. Try inserting an orphan item in a test database.
 - **Check** — The database rejects orphan and duplicate items. Both stores remain distinct.
 
@@ -326,7 +326,7 @@ Predict row multiplication in one-to-many joins.
 
 - **Guided practice** — Join the first two orders to items. Sum the order amount before and after.
 - **Independent problem** — Aggregate items by order before joining. Use a left join to detect an order missing its items in a copy.
-- **Check** — Explain R$320 versus R$200 and detect the missing lines without merging equal-value orders.
+- **Check** — Explain $320 versus $200 and detect the missing lines without merging equal-value orders.
 
 <a id="u-03-05"></a>
 
@@ -338,7 +338,7 @@ Separate calculation steps and compare rows without losing detail.
 
 - **Guided practice** — Organize payments in a common table expression (CTE). Compute a running balance with SUM OVER and a ROWS frame.
 - **Independent problem** — Show changes with LAG. Order by date and ID and explain same-day ties.
-- **Check** — The closing balance is R$630. Shuffling the source rows does not change the sequence.
+- **Check** — The closing balance is $630. Shuffling the source rows does not change the sequence.
 
 <a id="u-03-06"></a>
 
@@ -386,7 +386,7 @@ The retailer needs sales by store and an explanation of the difference from cash
 
 **Independent challenge**
 
-The register closed, but one store’s dashboard is R$40 short. What would you ask before editing the query?
+The register closed, but one store’s dashboard is $40 short. What would you ask before editing the query?
 
 <details><summary>Review your answer</summary>
 
@@ -396,7 +396,7 @@ Confirm store, period and cancellation rules. Simulate the missing item for 1006
 
 - **Deliverable** — Deliver a schema, load script, store report and per-order diagnostics. Compare two read strategies.
 - **Change of scenario** — Remove an item in a copy. In a separate test insert two fictitious orders at the same price.
-- **Acceptance criteria** — The original seven sales total R$650. The check catches the missing item and both equal-price sales count.
+- **Acceptance criteria** — The original seven sales total $650. The check catches the missing item and both equal-price sales count.
 
 ## Build data products
 
@@ -480,7 +480,7 @@ Explain differences between releases while preserving the original.
 
 - **Guided practice** — Publish one edition without E09 and another with the refund. Identify changed keys.
 - **Independent problem** — Record the version, cutoff and reason for the change. Reproduce the first edition after the second.
-- **Check** — February cash changes by −R$20. Gross order sales stay unchanged.
+- **Check** — February cash changes by −$20. Gross order sales stay unchanged.
 
 <a id="u-p04"></a>
 
@@ -502,7 +502,7 @@ Identify which decisions depend on each date. Reconcile amounts using source eve
 
 - **Deliverable** — Deliver a model, definitions, monthly totals and a reconciliation that traces back to source events.
 - **Change of scenario** — Start with February orders, add payment for the January purchase and deduct the refund. Simulate a cutoff revision separately.
-- **Acceptance criteria** — January sales and cash are R$200 and R$120. February shows R$450 and R$510. E02 and E09 explain the R$60 difference.
+- **Acceptance criteria** — January sales and cash are $200 and $120. February shows $450 and $510. E02 and E09 explain the $60 difference.
 
 <a id="ingestion"></a>
 
@@ -860,7 +860,7 @@ Separate volume, distribution and schema changes.
 
 Test presence, uniqueness and amount against independent evidence.
 
-- **Guided practice** — Use payments.csv as reference. In a copy add R$10 to E01 and subtract R$10 from E02.
+- **Guided practice** — Use payments.csv as reference. In a copy add $10 to E01 and subtract $10 from E02.
 - **Independent problem** — Replace one ID with an unknown key while keeping counts and totals unchanged.
 - **Check** — Amount checks find both errors. Coverage checks identify both the missing and unexpected keys.
 
@@ -884,9 +884,9 @@ Choose an operator, denominator and policy for missing input.
 
 Measure the costs of both missed defects and excessive controls.
 
-- **Guided practice** — Compare monthly controls. A costs R$100 and misses 8 defects. B costs R$400 and misses 2. Each miss costs R$80.
-- **Independent problem** — Add ten false alarms at R$20 each to B. Recompute the break-even loss per miss.
-- **Check** — Initially A costs R$740 and B R$560. B rises to R$760. Break-even moves from R$50 to roughly R$83.33.
+- **Guided practice** — Compare monthly controls. A costs $100 and misses 8 defects. B costs $400 and misses 2. Each miss costs $80.
+- **Independent problem** — Add ten false alarms at $20 each to B. Recompute the break-even loss per miss.
+- **Check** — Initially A costs $740 and B $560. B rises to $760. Break-even moves from $50 to roughly $83.33.
 
 <a id="u-08-06"></a>
 
@@ -1060,7 +1060,7 @@ Compute cost per run and per unit of useful work.
 
 - **Guided practice** — In runs.csv multiply workers, seconds and hourly rate, then divide by 3,600.
 - **Independent problem** — Sum the three runs for A and B separately. Normalize per million output rows.
-- **Check** — A costs R$0.95 in total and B costs R$1.30. Use 2,997,000 output rows for each setup.
+- **Check** — A costs $0.95 in total and B costs $1.30. Use 2,997,000 output rows for each setup.
 
 <a id="u-10-03"></a>
 
@@ -1106,9 +1106,9 @@ Decide when extra capacity is worth paying for.
 
 Attribute costs without hiding shared capacity.
 
-- **Guided practice** — Split R$300 of shared costs between products using 20% and 80% of resources.
-- **Independent problem** — Add R$40 of unassigned charges. Propose ownership, a budget and an alert. Require an allocation rule.
-- **Check** — R$60, R$240 and R$40 pending reconcile to the full bill. Document assumptions.
+- **Guided practice** — Split $300 of shared costs between products using 20% and 80% of resources.
+- **Independent problem** — Add $40 of unassigned charges. Propose ownership, a budget and an alert. Require an allocation rule.
+- **Check** — $60, $240 and $40 pending reconcile to the full bill. Document assumptions.
 
 <a id="u-p10"></a>
 
@@ -1280,7 +1280,7 @@ Build a small first release from ingestion through publication.
 
 - **Guided practice** — Integrate the validator, sales model and reconciliation. Publish an edition with ID and cutoff.
 - **Independent problem** — Rerun the same input. Compare keys and contents before comparing totals.
-- **Check** — Eight valid records include seven noncanceled orders totaling R$650. Explain R$630 net cash without mixing in the CDC scenario.
+- **Check** — Eight valid records include seven noncanceled orders totaling $650. Explain $630 net cash without mixing in the CDC scenario.
 
 <a id="u-12-04"></a>
 

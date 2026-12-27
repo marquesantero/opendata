@@ -8,7 +8,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-FIELDS = ["event_id", "order_id", "posted_on", "amount_brl"]
+FIELDS = ["event_id", "order_id", "posted_on", "amount"]
 
 
 def read_csv(text):

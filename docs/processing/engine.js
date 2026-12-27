@@ -76,7 +76,7 @@ const ProcessEngine=(()=>{
     let count=0,amount=0
     for(let n=0;n<data.repeat;n++)for(const row of data.rows){
      if(data.project){windows[Math.floor(row.when/10)]++;count++}
-     else if(row.canceled==='0'){amount+=Math.round(Number(row.amount_brl)*100);count++}
+     else if(row.canceled==='0'){amount+=Math.round(Number(row.amount)*100);count++}
     }
     postMessage({ms:performance.now()-start,rows:data.rows.length*data.repeat,count,amount,windows})
   }`

@@ -4,12 +4,12 @@ const CloudLessons=(()=>{
  const sample="CREATE VIEW sample AS SELECT * FROM read_csv('sample.csv');"
  const costs=`WITH usage AS (
   SELECT setup, rows_out,
-         workers * seconds * brl_per_worker_hour / 3600.0 AS brl
+         workers * seconds * rate_per_worker_hour / 3600.0 AS cost
   FROM runs
 )
 SELECT setup, SUM(rows_out) AS useful,
-       ROUND(SUM(brl), 2) AS total_brl,
-       ROUND(SUM(brl) * 1000000 / SUM(rows_out), 4) AS per_million
+       ROUND(SUM(cost), 2) AS total_cost,
+       ROUND(SUM(cost) * 1000000 / SUM(rows_out), 4) AS per_million
 FROM usage GROUP BY setup ORDER BY setup;`
  const diff=`WITH a AS (SELECT id, cents FROM sample WHERE side = 'A'),
      b AS (SELECT id, cents FROM sample WHERE side = 'B')
@@ -21,7 +21,7 @@ ORDER BY side, id;`
        COUNT(*) FILTER (WHERE seconds + startup <= 150) AS met_150,
        COUNT(*) FILTER (WHERE seconds + startup <= 210) AS met_210,
        ROUND(SUM(workers * (seconds + startup)
-                 * brl_per_worker_hour) / 3600.0, 4) AS brl
+                 * rate_per_worker_hour) / 3600.0, 4) AS cost
 FROM runs CROSS JOIN (VALUES (0), (25)) AS scenarios(startup)
 GROUP BY setup, startup ORDER BY setup, startup;`
  const formulas=`def cost(workers, seconds, hourly):
@@ -72,11 +72,11 @@ print(allocate(101, 0, 50))`
    step('Medição|Meter','Por que a execução mais curta custa mais?|Why does the shorter run cost more?',
     'Um worker é uma unidade de trabalho que a Farol aluga por tempo de uso. Compare a primeira execução de A com a de B. Cada faixa representa um worker ocupado durante toda a execução.|A worker is a unit of compute Farol rents by time. Compare the first A and B runs. Each strip represents one worker allocated throughout the run.',
     'O relógio mede segundos. A fatura soma o tempo de todos os workers. Uma hora tem 3.600 segundos.|The clock measures seconds. The bill adds up seconds across all workers. An hour has 3,600 seconds.',
-    'Aqui a tarifa é de R$ 3 por worker por hora, proporcional ao segundo. runs.csv traz três repetições de cada configuração, sem inicialização nem custo fixo.|The synthetic rate is R$3 per worker-hour, prorated by the second. runs.csv contains three repeats per setup, excluding startup and fixed costs.','workers'),
+    'Aqui a tarifa é de R$ 3 por worker por hora, proporcional ao segundo. runs.csv traz três repetições de cada configuração, sem inicialização nem custo fixo.|The synthetic rate is $3 per worker-hour, prorated by the second. runs.csv contains three repeats per setup, excluding startup and fixed costs.','workers'),
    step('Python|Python','O relatório cobrou 3.600 vezes o esperado|The report charged 3,600 times too much',
     'A função recebeu segundos e aplicou uma tarifa horária. Execute como está e corrija a conversão. Mantenha o resultado numérico para poder somar as execuções.|The function took seconds and used an hourly rate. Run it as written and fix the conversion. Keep the result numeric so you can add runs.',
     'Use uma divisão comum por 3600. A divisão inteira apagaria as frações de hora.|Use regular division by 3600. Integer division would drop partial hours.',
-    'A primeira execução de A custa R$ 0,30. B termina um minuto antes por mais R$ 0,10. A decisão depende do que muda para quem está esperando.|The first A run costs R$0.30. B saves one minute for an extra R$0.10. The decision depends on what that minute means for the person waiting.',py(formulas.replace(' / 3600',''),`for w,s,h in [(2,180,3),(4,120,3),(1,0,7),(3,1800,5)]:
+    'A primeira execução de A custa R$ 0,30. B termina um minuto antes por mais R$ 0,10. A decisão depende do que muda para quem está esperando.|The first A run costs $0.30. B saves one minute for an extra $0.10. The decision depends on what that minute means for the person waiting.',py(formulas.replace(' / 3600',''),`for w,s,h in [(2,180,3),(4,120,3),(1,0,7),(3,1800,5)]:
     assert abs(cost(w,s,h)-w*s*h/3600) < 1e-8`,formulas)),
    step('Unidade|Unit','Um milhão de linhas de quê?|One million rows of what?',
     'Cada execução recebe um milhão de linhas e entrega 999 mil. Alterne o denominador e veja o efeito no custo. Depois simule uma falha que consome compute e não entrega nenhuma linha útil na última tentativa de B.|Each run receives a million rows and delivers 999,000. Switch denominators and watch the cost change. Then simulate the final B run consuming compute but delivering no useful rows.',
@@ -112,8 +112,8 @@ print(allocate(101, 0, 50))`
     'Compare três layouts com filtro de um dia. Faça a primeira leitura e repita sem limpar o cache. Depois descarte a cópia local e tente outra vez.|Compare three layouts with a one-day filter. Read once, repeat without clearing the cache, then discard the local copy and try again.',
     'Aqui cada layout tem seu próprio cache, com espaço para toda a leitura. Só repetições do mesmo filtro e da mesma versão aproveitam a cópia.|Each layout has an independent cache large enough for its read. Only the identical filter and version can reuse the copy.',
     'O modelo conta acessos ao armazenamento remoto. Zero bytes remotos ainda pode exigir CPU, memória e tempo de leitura local. Um teste com cache quente não mede o ganho de reorganizar arquivos frios.|The model counts remote storage access. Zero remote bytes can still require CPU, memory and local reads. A warm run cannot measure the gain from reorganizing cold files.','cache'),
-   step('Retorno|Payback','Vale gastar R$ 0,652 para reescrever os dados?|Is rewriting the data worth R$0.652?',
-    'Parta dos 120 arquivos misturados. Cada abertura remota custa R$ 0,001 e cada MB lido custa R$ 0,0001. Altere o filtro e a frequência de leitura até recuperar o investimento. Repita com cache persistente.|Start with 120 mixed files. Each remote open costs R$0.001 and each MB read costs R$0.0001. Change the filter and read frequency until the rewrite pays for itself. Repeat with persistent caching.',
+   step('Retorno|Payback','Vale gastar R$ 0,652 para reescrever os dados?|Is rewriting the data worth $0.652?',
+    'Parta dos 120 arquivos misturados. Cada abertura remota custa R$ 0,001 e cada MB lido custa R$ 0,0001. Altere o filtro e a frequência de leitura até recuperar o investimento. Repita com cache persistente.|Start with 120 mixed files. Each remote open costs $0.001 and each MB read costs $0.0001. Change the filter and read frequency until the rewrite pays for itself. Repeat with persistent caching.',
     'Compare os custos acumulados para a mesma quantidade de consultas. A reescrita é paga uma vez. Com cache persistente, apenas a primeira consulta vai à origem.|Compare cumulative costs for the same number of queries. The rewrite is billed once. With persistent caching only the first query reaches storage.',
     'Esses preços são hipóteses da aula. Para aprovar uma mudança real, estime quantas leituras frias acontecem antes de a próxima atualização invalidar o layout ou o cache.|Prices are hypothetical. Before approving a real change, count cold reads before an update invalidates the layout or cache.','payback'),
    step('Python|Python','E se cada leitura nova custar mais?|What if each new read costs more?',
@@ -142,11 +142,11 @@ assert readings(50,60,20) is None`,pay))
     'Aos 210 segundos, A com partida de 25 segundos perde duas entregas. Não transfira a recomendação do cenário sem partida para o cenário frio.|At 210 seconds, A with 25 seconds of startup misses two deliveries. Revisit the baseline recommendation for a cold start.',sql(deadlines.replaceAll('seconds + startup <=','seconds <='),deadlines,[['A',0,0,3,0.95],['A',25,0,1,1.075],['B',0,3,3,1.3],['B',25,1,3,1.55]]))
   ],[
    step('Conta|Bill','Quem paga pelo serviço compartilhado?|Who pays for a shared service?',
-    'A fatura mensal é de R$ 340. Vendas usou 20% dos recursos medidos e Entregas, 80%. A regra aprovada cobre R$ 300. Os outros R$ 40 vieram sem identificação. Compare as propostas de rateio.|The monthly bill is R$340. Sales used 20% of measured resources and Delivery used 80%. The approved rule covers R$300. Another R$40 arrived without identification. Compare allocation proposals.',
+    'A fatura mensal é de R$ 340. Vendas usou 20% dos recursos medidos e Entregas, 80%. A regra aprovada cobre R$ 300. Os outros R$ 40 vieram sem identificação. Compare as propostas de rateio.|The monthly bill is $340. Sales used 20% of measured resources and Delivery used 80%. The approved rule covers $300. Another $40 arrived without identification. Compare allocation proposals.',
     'Fechar a soma é necessário. Confira também se a base de cada parcela foi aprovada.|The sum must reconcile. Check whether the basis for each share was approved too.',
     'FinOps reúne engenharia, produto e finanças para decidir como usar e pagar pela infraestrutura. O valor pendente continua na conta e precisa de alguém que investigue sua origem.|FinOps brings engineering, product and finance together to decide how to use and pay for infrastructure. Pending charges remain on the bill and need an investigator.','allocation'),
    step('Alerta|Alert','Ainda dá tempo de agir neste mês?|Can the team still act this month?',
-    'Agora acompanhe outro mês. No décimo dia de um mês de 30 dias, Entregas já gastou R$ 120. Ajuste o orçamento e o threshold de alerta. Compare o gasto realizado com a projeção em ritmo constante.|Now look at a different month. Delivery has spent R$120 by day ten of a 30-day month. Adjust the budget and alert threshold. Compare actual spend with a constant-rate forecast.',
+    'Agora acompanhe outro mês. No décimo dia de um mês de 30 dias, Entregas já gastou R$ 120. Ajuste o orçamento e o threshold de alerta. Compare o gasto realizado com a projeção em ritmo constante.|Now look at a different month. Delivery has spent $120 by day ten of a 30-day month. Adjust the budget and alert threshold. Compare actual spend with a constant-rate forecast.',
     'O alerta dispara quando o valor atinge o percentual configurado. A projeção é o gasto médio diário multiplicado por 30.|The alert fires when the value reaches the selected percentage. Forecast daily average spend over 30 days.',
     'Um alerta avisa a equipe. Ele não desliga o serviço. Antes de intervir, confira se houve backfill, crescimento da demanda ou uma execução repetida por engano.|An alert notifies the team. It does not stop the service. Check for backfills, demand growth or accidental retries before intervening.','budget'),
    step('Python|Python','Onde foi parar o último centavo?|Where did the last cent go?',
@@ -155,7 +155,7 @@ assert readings(50,60,20) is None`,pay))
     'Quem recebe o centavo residual é uma escolha da política deste laboratório. Guarde a regra junto da conciliação para que outra pessoa consiga reproduzir a conta.|Which team receives the spare cent is a policy choice in this lab. Keep the rule with the reconciliation so someone else can reproduce it.',py(split.replace('shared - first','shared * (100 - pct) // 100'),`for a,b,p in [(30000,4000,20),(101,0,50),(317,23,17),(10,2,100)]:
     x,y,z = allocate(a,b,p)
     assert (x,y,z)==(a*p//100,a-a*p//100,b)`,split)),
-   step('Ação|Action','A fatura fecha amanhã. O que fazer com os R$ 40?|The invoice closes tomorrow. What about the R$40?',
+   step('Ação|Action','A fatura fecha amanhã. O que fazer com os R$ 40?|The invoice closes tomorrow. What about the $40?',
     'Retome a primeira fatura. Escolha quem deve investigar o valor pendente, que evidência pedir e como tratar o gasto enquanto a origem não aparece. Escreva a mensagem com prazo e responsável.|Return to the first bill. Choose who investigates the pending charge, what evidence to request and how to treat it until its origin is known. Write a message including an owner and due date.',
     'A equipe de plataforma tem acesso aos registros de uso dos recursos. Quem investiga um gasto pode ser diferente de quem vai pagá-lo.|The platform team has access to resource usage logs. The investigator and the team ultimately paying can differ.',
     'Inclua o período da fatura, ID do recurso, centro de custo e data de revisão. Uma tag nova ajuda nas próximas faturas. Para atribuir uma despesa antiga ainda é preciso evidência daquele período.|Include the billing period, resource ID, cost center and review date. A new tag helps future bills. Historical attribution still needs evidence from that period.',{panel:'owner',memo:'cloud-cost'})

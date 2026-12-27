@@ -13,15 +13,15 @@ def read(path):
 
 
 def calculate(row, startup):
-    w, rate = int(row["workers"]), int(row["brl_per_worker_hour"])
+    w, rate = int(row["workers"]), int(row["rate_per_worker_hour"])
     seconds, useful = int(row["seconds"]), int(row["rows_out"])
     elapsed = seconds + startup
     cost = D(w * rate * elapsed) / 3600
     return dict(setup=row["setup"], run=int(row["run"]), workers=w,
-                rate_brl_hour=rate, rows_in=int(row["rows_in"]), rows_out=useful,
+                hourly_rate=rate, rows_in=int(row["rows_in"]), rows_out=useful,
                 startup_s=startup, compute_s=seconds, elapsed_s=elapsed,
-                billed_s=elapsed, cost_brl=cost,
-                brl_per_million_out=cost * 1000000 / useful,
+                billed_s=elapsed, cost=cost,
+                cost_per_million_out=cost * 1000000 / useful,
                 met_150=int(elapsed <= 150), met_210=int(elapsed <= 210))
 
 
@@ -32,7 +32,7 @@ def review(rows):
             valid = []
             for name in ("A", "B"):
                 group = [r for r in rows if r["setup"] == name and r["startup_s"] == startup]
-                cost = sum(r["cost_brl"] for r in group)
+                cost = sum(r["cost"] for r in group)
                 volume = sum(r["rows_out"] for r in group)
                 times = [r["elapsed_s"] for r in group]
                 hits = sum(t <= limit for t in times)
@@ -40,8 +40,8 @@ def review(rows):
                 if hits == len(group):
                     valid.append((cost, name))
                 print(f"{name} | startup {startup:2} | limit {limit} | {hits}/3 | "
-                      f"median {median(times)} | BRL {cost:.4f} | "
-                      f"BRL/M {cost * 1000000 / volume:.4f}")
+                      f"median {median(times)} | cost {cost:.4f} | "
+                      f"cost/M {cost * 1000000 / volume:.4f}")
             selection = min(valid)[1] if valid else "none"
             cases.append((startup, limit, selection))
             print("=>", selection)

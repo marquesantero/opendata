@@ -10,13 +10,16 @@ const IngestCourse=(()=>{
  const stats=rows=>`<div class="igNumbers">${rows.map(([label,v])=>`<div>${label}<b>${esc(v)}</b></div>`).join('')}</div>`
  const prefix='open-data.ingestion.1.'
  let active,editor,saved=true
+ // The two currency contracts have different starter code and acceptance tests.
+ const storageKey=k=>lang&&/^draft-(05\.06|11\.04)-/.test(k)?k+'-USD':k
  function get(k,def=''){
+  k=storageKey(k)
   if(mem.has(k))return mem.get(k)
   try{return localStorage.getItem(prefix+k)??def}catch{return def}
  }
- function set(k,v){mem.set(k,v);try{localStorage.setItem(prefix+k,v)}catch{saved=false}}
+ function set(k,v){k=storageKey(k);mem.set(k,v);try{localStorage.setItem(prefix+k,v)}catch{saved=false}}
  const read=(k,def)=>{try{return JSON.parse(get(k))??def}catch{return def}}
- const proof=()=>get('ok-py')==='1'&&get('draft-P05-1')===get('verified-source')?read('proof',null):null
+ const proof=()=>get('ok-py')==='1'&&get('draft-P05-1')===get('verified-source')?read('proof-v2',null):null
  const emptyLive=()=>({rows:[],next:1})
  function data(key){
   if(syllabus.product.units.some(u=>u.id===key))return ProductUI.data(key,get)
@@ -27,9 +30,9 @@ const IngestCourse=(()=>{
   if(syllabus.delivery.units.some(u=>u.id===key))return OpsUI.data(key,get)
   if(syllabus.processing.units.some(u=>u.id===key))return ProcessUI.data(key,get)
   const bench=location.hash.split('/')[4]==='files'
-  const n=units.findIndex(u=>u.id===key),list=IngestLessons.make(lang)[n],i=key==='05.03'&&location.hash.split('/')[4]==='api'?3:Math.min(3,Math.max(0,+get(key)||0)),item=bench?IngestBench.lesson():list[i],id=bench?'files':key+'-'+i
+  const n=units.findIndex(u=>u.id===key),list=IngestLessons.make(lang)[n],i=key==='05.03'&&location.hash.split('/')[4]==='api'?3:Math.min(3,Math.max(0,+get(key)||0)),item=bench?IngestBench.lesson():list[i],id=bench?'files-'+lang:key+'-'+i
   if(!states.has(id)){
-   const initial={line:0,scenario:'copy',passes:[item.start||0],api:Delivery.api('init'),live:emptyLive()}
+   const initial={currency:CaseFormat.currency(lang),line:0,scenario:'copy',passes:[item.start||0],api:Delivery.api('init'),live:emptyLive()}
    if(item.panel==='incident'&&get('incident')==='ok')initial.passes=[5,8,8]
    states.set(id,initial)
   }
@@ -38,7 +41,7 @@ const IngestCourse=(()=>{
  function raw(s){
   const e=Delivery.source[s.line]
   return `<div class="igStrip">${Delivery.source.map((x,i)=>pill('line-'+i,`<small>${x.batch} · ${i+1}</small>${x.id}`,s.line===i)).join('')}</div>
-   <div class="igReceipt"><div><strong>${e.op}</strong> · ${e.id} v${e.version}</div><b>${e.amount_brl==null?'—':'R$ '+e.amount_brl}</b></div>
+   <div class="igReceipt"><div><strong>${e.op}</strong> · ${e.id} v${e.version}</div><b>${e.amount==null?'—':CaseFormat.money(e.amount,lang)}</b></div>
    <div class="igClock">${t('Evento','Event')} <b>${e.event_time}</b> → ${t('Chegada','Arrival')} <b>${e.arrival}</b> ${s.line===2?t(' · Reenvio da linha 1',' · Retry of line 1'):''}</div>
    <details><summary>${t('Linha original','Raw line')} ${s.line+1}</summary><pre>${esc(ingestFiles['events.jsonl'].split('\n')[s.line])}</pre></details>`
  }
@@ -48,7 +51,7 @@ const IngestCourse=(()=>{
   const v={copy:a,change:a.replace('120','125'),cut:a.split('\n')[0]+'\n',empty:'',none:null}[s.scenario]
   const actual=v==null?null:Delivery.manifest(v)
   return `<div class="sqTabs">${Object.entries(scenarios()).map(([k,name])=>pill('scenario-'+k,name,s.scenario===k)).join('')}</div>
-   ${table(['A.jsonl',t('Linhas','Rows'),'Bytes'],[[t('Manifesto','Manifest'),3,320],[t('Recebido','Received'),actual?.rows??null,actual?.bytes??null]])}
+   ${table(['A.jsonl',t('Linhas','Rows'),'Bytes'],[[t('Manifesto','Manifest'),3,308],[t('Recebido','Received'),actual?.rows??null,actual?.bytes??null]])}
    ${group(btn('compare',t('Comparar conteúdo','Compare contents'))+(actual?dl('incoming','A.jsonl'):''))}
    ${s.checked?`<p>${v===a?t('Cópia idêntica. Preserve a edição já publicada.','Identical copy. Keep the published edition.'):v==null?t('Nada chegou. Solicite o envio.','No delivery. Request the file.'):t('Bloqueie a substituição. ','Block replacement. ')+(s.scenario==='change'?t('A linha 1 passou de 120 para 125.','Line 1 changed from 120 to 125.'):t('A contagem diverge.','The count differs.'))}</p>`:''}`
  }
@@ -81,9 +84,9 @@ const IngestCourse=(()=>{
   const choice=isProject?group(btn('drop',t('1 · Cair após o DELETE','1 · Crash after DELETE'),last!==0)+btn('resume',t('2 · Retomar da linha 1','2 · Restart at line 1'),last!==5)+btn('replay',t('3 · Repetir tudo','3 · Replay all'),last!==8||s.passes.length>=3)+btn('reset',t('Reiniciar teste','Restart test'))):
    group(btn('tick',t('Ler linha ','Read row ')+Math.min(limit,last+1),last>=limit)+btn('finish',t('Até a linha ','Through row ')+limit,last>=limit)+(item.forget?pill('forget',t('Apagar sem marcador','Remove without marker'),!!s.forget):'')+(item.correction?btn('fix',t('Aplicar versão 3','Apply version 3'),last!==8||s.fixed):'')+btn('reset',t('Reiniciar','Reset')))
   return `<div class="igTrack">${Delivery.source.map((x,i)=>`<span class="${i<last?'filled':''}" ${last===i+1?'aria-current="step"':''}>${i+1}</span>`).join('')}</div>`+
-   stats([[t('Tentativas de linha','Row attempts'),r.history.length],[t('Saldo ativo','Active balance'),'R$ '+r.balance],[t('Em quarentena','Quarantined'),r.quarantine.length]])+choice+
+   stats([[t('Tentativas de linha','Row attempts'),r.history.length],[t('Saldo ativo','Active balance'),CaseFormat.money(r.balance,lang)],[t('Em quarentena','Quarantined'),r.quarantine.length]])+choice+
    `<p role="status">${e?`<b>${e.id} · ${explain()[e.decision]}</b> · ${t('linha','row')} ${e.line_no}`:t('Nenhuma linha processada.','No rows processed yet.')}${s.forget?t(' · Sem proteção contra reenvio antigo.',' · Old retries are unprotected.'):''}</p>`+
-   (r.state.length?table(['ID','v',t('Operação','Operation'),'R$'],r.state.map(x=>[x.id,x.version,x.op,x.amount_brl])):'')+
+   (r.state.length?table(['ID','v',t('Operação','Operation'),CaseFormat.currency(lang)],r.state.map(x=>[x.id,x.version,x.op,x.amount])):'')+
    (isProject&&last===5?`<p>${t('A escrita está confirmada. O cursor se perdeu.','The write committed. The cursor was lost.')}</p>`:'')+
    (r.history.length?`<details><summary>${t('Histórico das decisões','Decision log')} · ${r.history.length}</summary>${table([t('Tentativa','Attempt'),t('Linha','Row'),'ID',t('Decisão','Decision')],r.history.map(x=>[x.attempt,x.line_no,x.id,explain()[x.decision]]))}</details>`:'')+
    (isProject&&s.passes.length===3?group(dl('incident.json')):'')
@@ -96,12 +99,13 @@ const IngestCourse=(()=>{
   if(!r)return `${group(btn('db-sample',t('Abrir A e B','Open A and B'))+btn('db-faults',t('Incluir falhas de formato','Include malformed data')))}
   <label>${t('Ou envie um JSONL de teste','Or choose a test JSONL file')}<input id="igUpload" type="file" accept=".jsonl,.ndjson,.txt"></label>
   <p>${t('Até 1.000 linhas e 256 KiB em UTF-8. O arquivo fica salvo no IndexedDB deste navegador até você remover a base. Use só dados de teste.','Up to 1,000 UTF-8 lines and 256 KiB. The file stays in this browser’s IndexedDB until you remove the database. Use test data only.')}</p>
-  <details><summary>${t('Formato e arquivos de exemplo','Format and sample files')}</summary><pre>${esc(ingestFiles['events.jsonl'].split('\n')[0])}</pre><p>${t('Use o contrato da aula 05.01. A bancada aceita números inteiros em reais. A opção com falhas acrescenta um valor em objeto, um zero válido e um JSON cortado.','Use the contract from 05.01. The workbench accepts whole BRL amounts. The faulty sample adds an amount object, a valid zero and a truncated JSON object.')}</p>${group(dl('events.jsonl')+dl('faults.jsonl'))}</details>${info}`
+  <details><summary>${t('Formato e arquivos de exemplo','Format and sample files')}</summary><pre>${esc(ingestFiles['events.jsonl'].split('\n')[0])}</pre><p>${t('Use o contrato da aula 05.01. Use inteiros em amount. Os exemplos usam reais. Cada idioma tem seu próprio checkpoint. A opção com falhas acrescenta um valor em objeto, um zero válido e um JSON cortado.','Use the contract from 05.01. Use whole numbers in amount. The examples use US dollars. Each language has its own checkpoint. The faulty sample adds an amount object, a valid zero and a truncated JSON object.')}</p>${group(dl('events.jsonl')+dl('faults.jsonl'))}</details>${info}`
+  const balance=r.state.reduce((v,x)=>v+(x.amount||0),0)
   return `<b>${esc(r.name)} · ${t('Passagem','Pass')} ${r.attempt}</b>`+
-   stats([['Checkpoint',r.pos+' / '+r.total],[t('Saldo ativo','Active balance'),'R$ '+r.state.reduce((v,x)=>v+(x.amount_brl||0),0)],[t('Quarentena','Quarantine'),r.quarantine.length]])+
+   stats([['Checkpoint',r.pos+' / '+r.total],[t('Saldo ativo','Active balance'),r.currency?CaseFormat.money(balance,lang):balance.toLocaleString(lang?'en-US':'pt-BR')],[t('Quarentena','Quarantine'),r.quarantine.length]])+
    group(btn('db-commit',t('Gravar até 3 linhas','Commit up to 3 rows'),r.pos===r.total)+btn('db-abort',t('Abortar próxima gravação','Abort next write'),r.pos===r.total)+btn('db-all',t('Concluir carga','Finish load'),r.pos===r.total)+btn('db-replay',t('Repetir arquivo','Replay file'),r.pos!==r.total||r.attempt>=10))+
    info+`<details><summary>${t('Estado e rejeições','State and rejects')}</summary>
-   ${table(['ID','v','op','R$'],r.state.slice(0,100).map(x=>[x.id,x.version,x.op,x.amount_brl]))}
+   ${table(['ID','v','op',r.currency||'amount'],r.state.slice(0,100).map(x=>[x.id,x.version,x.op,x.amount]))}
    ${table([t('Linha','Row'),t('Motivo','Reason')],r.quarantine.slice(0,100).map(x=>[x.line_no,x.decision]))}
    <p>${t('Amostras de até 100 linhas. A exportação inclui tudo. Máximo de dez passagens por arquivo.','Previews show up to 100 rows. The export includes all rows. Each file allows up to ten passes.')}</p></details>`+
    group(dl('checkpoint.json')+(r.history.length?dl('decisions.json'):'')+btn(s.confirm?'db-delete':'db-confirm',s.confirm?t('Confirmar remoção','Confirm removal'):t('Remover base de teste','Remove test database'))+(s.confirm?btn('db-keep',t('Cancelar','Cancel')):''))
@@ -115,16 +119,16 @@ const IngestCourse=(()=>{
    let input
    if(['sample','faults','upload'].includes(action)){
     if(file&&file.size>262144)throw Error('file')
-    input={name:file?.name||(action==='sample'?'events.jsonl':'faults.jsonl'),
-     text:file?new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer()):action==='sample'?ingestFiles['events.jsonl']:IngestBench.example}
+    input={currency:file?null:CaseFormat.currency(lang),name:file?.name||(action==='sample'?'events.jsonl':'faults.jsonl'),
+     text:file?new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer()):action==='sample'?ingestFiles['events.jsonl']:IngestBench.example(lang)}
     action='new'
    }
-   s.record=await IngestBench.operate(action,input,s.record?.revision)
+   s.record=await IngestBench.operate(action,input,s.record?.revision,s.currency)
    s.info=action==='read'?(s.record?t('Checkpoint recuperado.','Checkpoint restored.'):''):action==='new'?t('Original salvo. Nenhuma linha processada.','Original saved. No rows processed yet.'):action==='delete'?t('Base removida.','Database cleared.'):t('Gravação confirmada. Consulte as decisões abaixo.','Committed. Query the decisions below.')
   }catch(err){
    const messages={aborted:t('Transação abortada. A posição, o saldo e o histórico anteriores foram preservados.','Write aborted. Previous position, balance and history preserved.'),file:t('Use um arquivo de teste não vazio de até 256 KiB e 1.000 linhas.','Use a nonempty file with up to 256 KiB and 1,000 rows.'),stale:t('Outra aba alterou a base. Recarregue para ver a nova posição.','Another tab changed this database. Reload to see the new position.')}
    s.info=messages[err.message]||t('A operação falhou. Confira a codificação UTF-8 e o armazenamento local disponível.','Operation failed. Check UTF-8 encoding and browser storage availability.')
-   if(err.message==='aborted')s.record=await IngestBench.operate('read').catch(()=>s.record)
+   if(err.message==='aborted')s.record=await IngestBench.operate('read',null,null,s.currency).catch(()=>s.record)
   }finally{
    s.pending=false
    if(active===d){refresh(d);clearResult(d)}
@@ -169,7 +173,7 @@ const IngestCourse=(()=>{
   const editorTitle=it.kind==='py'?'Python':'DuckDB SQL'
   const code=it.kind?`<div class="workbench">
    <div class="codeHead"><b><span>❯</span>${editorTitle}</b><div>${btn('reset-code',t('Restaurar','Reset'))}${dl('source',it.kind==='py'?'.py':'.sql')}</div></div>
-   <div class="codeMount"><textarea spellcheck="false" aria-label="${editorTitle}">${esc(d.source)}</textarea></div>
+   ${CaseFormat.draftNotice(d.source,lang)}<div class="codeMount"><textarea spellcheck="false" aria-label="${editorTitle}">${esc(d.source)}</textarea></div>
    <div class="runline">${btn('run','▶  '+t('Executar','Run'),false,'class="action"')}<span class="shortcut">Ctrl / ⌘ + Enter</span>${btn('hint',t('Uma pista','Hint'))}</div>
    <div class="terminal"><div class="resultHead"><b>${t('Resultado','Result')}</b><label><input type="checkbox" checked id="igCheck"> ${t('Conferir exercício','Check exercise')}</label></div><div class="pyResult" role="status">${t('Execute para conferir o resultado.','Run to check the result.')}</div></div>
   </div><div class="hintBox take" hidden>${it.tip}</div>
@@ -281,7 +285,7 @@ const IngestCourse=(()=>{
      try{
       const doc=JSON.parse(r.files['aceitos.json'])
       if(!equalReport(doc,Delivery.report))throw Error()
-      set('verified-source',source);set('draft-'+d.id,source);set('proof',JSON.stringify(doc));set('ok-py','1')
+      set('verified-source',source);set('draft-'+d.id,source);set('proof-v2',JSON.stringify(doc));set('ok-py','1')
      }catch{r.pass=false}
     }
     finish(d,`<pre>${esc(r.out)}</pre>`+(r.error?`<b>${esc(r.error)} · ${t('linha','line')} ${Number(r.line)||'—'}</b><pre>${esc(r.detail)}</pre>${it.tip}`:status(d,r.pass,checked)))
@@ -337,7 +341,7 @@ const IngestCourse=(()=>{
   else if(name==='programa.py')content=get('draft-P05-1',p[1].code)
   if(name==='audit.sql')content=Delivery.sqlSetup+'\n'+get('draft-P05-2',p[2].code)
   if(name==='runbook.md')content=['# '+unitText(units[6])[0],get('handoff'+lang),t('## Conflito e versão posterior','## Conflict and later revision'),get('conflict'+lang)].join('\n\n')
-  if(name==='faults.jsonl')content=IngestBench.example
+  if(name==='faults.jsonl')content=IngestBench.example(lang)
   if(name==='checkpoint.json')content=JSON.stringify(s.record,null,2)
   if(name==='decisions.json')content=JSON.stringify(s.record.history)
   if(name==='directory.json')content=JSON.stringify(s.live.rows,null,2)

@@ -25,10 +25,10 @@ def parse(raw):
     if row["op"] not in ("UPSERT", "DELETE"):
         return None, "invalid_op"
     if row["op"] == "UPSERT":
-        amount = row.get("amount_brl")
+        amount = row.get("amount")
         if type(amount) is not int or not 0 <= amount <= 10**9:
             return None, "invalid_amount"
-    elif row.get("amount_brl") is not None:
+    elif row.get("amount") is not None:
         return None, "unexpected_amount"
     return row, None
 
@@ -37,15 +37,15 @@ def decide(state, event):
     key = event["id"]
     old = state.get(key)
     version = event["version"]
-    value = (event["op"], event.get("amount_brl"), event["event_time"])
+    value = (event["op"], event.get("amount"), event["event_time"])
     if old:
         if version < old["version"]:
             return "stale"
         if version == old["version"]:
-            prior = (old["op"], old.get("amount_brl"), old["event_time"])
+            prior = (old["op"], old.get("amount"), old["event_time"])
             return "retry" if prior == value else "conflict"
     state[key] = {field: event.get(field) for field in
-                  ("id", "op", "version", "amount_brl", "event_time")}
+                  ("id", "op", "version", "amount", "event_time")}
     return "deleted" if event["op"] == "DELETE" else "applied"
 
 
@@ -65,7 +65,7 @@ def process(lines, passes):
     active = [x for x in state.values() if x["op"] == "UPSERT"]
     return {"state": list(state.values()), "history": history,
             "quarantine": list(quarantine.values()),
-            "balance": sum(x["amount_brl"] for x in active)}
+            "balance": sum(x["amount"] for x in active)}
 
 
 if __name__ == "__main__":
@@ -74,4 +74,4 @@ if __name__ == "__main__":
     Path("aceitos.json").write_text(json.dumps(report, ensure_ascii=False,
                                     indent=2), encoding="utf-8")
     print(report["state"])
-    print("BRL", report["balance"], "· quarantine", len(report["quarantine"]))
+    print("balance", report["balance"], "· quarantine", len(report["quarantine"]))

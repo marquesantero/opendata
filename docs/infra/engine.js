@@ -18,7 +18,7 @@ const CloudLab=(()=>{
   const rows=compare(start,true,0,limit)
   return {start,limit,rows,best:rows.filter(x=>x.met===3).sort((a,b)=>a.cost-b.cost)[0]?.setup||'none'}
  })
- // Fixed teaching model. Units of 0.0001 BRL keep the break-even boundary exact.
+ // Fixed teaching model. Units of 0.0001 keep the break-even boundary exact.
  function scan(layout,days,warm){
   const files=[120,12,days][layout],mb=layout===2?40*days:480
   return {files,mb,remote:warm?0:files,read:warm?0:mb,units:warm?0:10*files+mb}
@@ -36,14 +36,14 @@ const CloudLab=(()=>{
  }
  const ready=p=>p.check===1&&p.experiment===1&&scenarios.every((r,i)=>r.best===p.answers[i])
  function report(){
-  const lines=['setup,run,workers,rate_brl_hour,rows_in,rows_out,startup_s,compute_s,elapsed_s,billed_s,cost_brl,brl_per_million_out,met_150,met_210']
+  const lines=['setup,run,workers,hourly_rate,rows_in,rows_out,startup_s,compute_s,elapsed_s,billed_s,cost,cost_per_million_out,met_150,met_210']
   for(const startup of [0,25])for(const r of measure(startup))
    lines.push([r.setup,r.run,r.workers,r.rate,r.input,r.output,startup,r.seconds,r.elapsed,r.billed,r.cost.toFixed(8),(r.cost*1e6/r.output).toFixed(8),Number(r.elapsed<=150),Number(r.elapsed<=210)].join(','))
   return lines.join('\n')+'\n'
  }
- function brief(p,reason){
+ function brief(p,reason,currency='BRL'){
   if(!ready(p)||!reason.trim())throw Error('incomplete')
-  return {fixture:'runs.csv',currency:'BRL',source:'synthetic',clock:'request to completion',billing:'startup and compute, prorated per second',queue_s:0,
+  return {fixture:'runs.csv',currency,source:'synthetic',clock:'request to completion',billing:'startup and compute, prorated per second',queue_s:0,
    rule:'lowest observed compute cost among setups meeting all three deadlines',recommendations:scenarios.map((s,i)=>({startup_s:s.start,deadline_s:s.limit,selection:p.answers[i],measurements:s.rows})),
    caveat:'Three observations per setup. Output counts match. Full content parity remains unverified.',
    next_test:'Alternate AB and BA on the same snapshot. Control cache and concurrency. Compare values and duplicate counts. Record queue and startup.',

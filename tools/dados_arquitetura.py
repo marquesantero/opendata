@@ -14,8 +14,12 @@ const names=['sql/files','ingest/data','ingest/engine','infra/data','arch/engine
 const code=names.map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')
 const {E,L}=vm.runInNewContext(code+'\n;({E:Architecture,L:ArchLessons})')
 const files=E.files()
-for(const [query,source] of [['contract','payments'],['audit','events'],['rates','runs']]){
+for(const [query,source] of [['audit','events'],['rates','runs']]){
  files[query+'.sql']=L.sources[source].replace('CREATE VIEW','CREATE OR REPLACE VIEW')+'\n'+L[query]+'\n'
+}
+for(const currency of ['BRL','USD']){
+ const file=currency==='USD'?'contract-usd.sql':'contract.sql'
+ files[file]=L.sources.payments.replace('CREATE VIEW','CREATE OR REPLACE VIEW')+'\n'+L.contractFor(currency)+'\n'
 }
 const cases=[]
 for(const design of [0,1])for(const speed of [0,1,2])for(const freq of [0,1,2])for(const outage of [0,240,480]){

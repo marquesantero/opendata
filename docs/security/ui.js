@@ -52,7 +52,7 @@ const SecurityUI=(()=>{
  const decision=ok=>ok?t('Permitido','Allowed'):t('Negado','Denied')
  const storeTable=()=>table([t('Loja','Store'),t('Elegíveis','Eligible'),t('No prazo','On time')],S.stores.map(x=>[x.code+(x.code==='007'?' · Centro':' · Praia'),x.n,x.hits]))
  const label=key=>({
-  order_id:t('Pedido','Order'),store_id:t('Loja','Store'),ordered_on:t('Data da venda','Order date'),amount_brl:t('Valor','Amount'),canceled:t('Cancelado','Canceled'),due_on:t('Prazo','Deadline'),delivered_on:t('Entrega','Delivery'),contact:t('Contato','Contact')
+  order_id:t('Pedido','Order'),store_id:t('Loja','Store'),ordered_on:t('Data da venda','Order date'),amount:t('Valor','Amount'),canceled:t('Cancelado','Canceled'),due_on:t('Prazo','Deadline'),delivered_on:t('Entrega','Delivery'),contact:t('Contato','Contact')
  })[key]
  function fields(s){
   const kept=s.fields,missing=S.minimum.filter(f=>!kept.includes(f)),extra=kept.filter(f=>!S.minimum.includes(f))
@@ -64,7 +64,7 @@ const SecurityUI=(()=>{
  }
  function classify(s){
   const key=S.fields[s.field],kind=key==='contact'?0:key==='order_id'?1:2
-  const team=key==='contact'?t('Atendimento','Support'):key==='amount_brl'?t('Financeiro','Finance'):['order_id','ordered_on','store_id','due_on'].includes(key)?t('Pedidos','Orders'):t('Logística','Logistics')
+  const team=key==='contact'?t('Atendimento','Support'):key==='amount'?t('Financeiro','Finance'):['order_id','ordered_on','store_id','due_on'].includes(key)?t('Pedidos','Orders'):t('Logística','Logistics')
   return pick(s,'field',S.fields.map(label))+card(key,S.orders[0][key],t('Responsável','Owner')+' · '+team)+pick(s,'answer',[t('Contato direto','Direct contact'),t('Chave de ligação','Linking key'),t('Atributo da operação','Operational attribute')])+
    (s.answer<0?note(t('Escolha a categoria pelo uso principal do campo nesta tarefa.','Classify by the field’s main use in this task.')):note((s.answer===kind?'✓ ':t('Tente outra categoria. ','Try another category. '))+[t('Permite falar com a pessoa.','Reaches a person directly.'),t('Localiza a compra em outros sistemas.','Locates the purchase in other systems.'),t('Descreve a operação. Mesmo assim, pode ser sensível em combinação.','Describes the operation. It can still be sensitive in combination.')][kind]+' '+(S.minimum.includes(key)?t('Entra no cálculo por loja.','Used in the store metric.'):t('Fica fora desse cálculo.','Excluded from this metric.'))))
  }
@@ -148,7 +148,7 @@ const SecurityUI=(()=>{
  function retention(s,i){
   const r=S.retention(s.day,s.hold,s.restore>0),clock=new Date(Date.UTC(2026,1,9+s.day,12))
   const status=exists=>exists?t('Disponível','Present'):t('Descartado','Removed')
-  return options(s,'day',[0,29,30,31,35,37])+`<p>${t('Dia','Day')} ${s.day} · ${clock.toLocaleDateString(lang?'en-GB':'pt-BR',{timeZone:'UTC'})} · 12:00 UTC</p>`+
+  return options(s,'day',[0,29,30,31,35,37])+`<p>${t('Dia','Day')} ${s.day} · ${CaseFormat.date(clock.toISOString().slice(0,10),lang)} · 12:00 UTC</p>`+
    (i===2?pick(s,'hold',[t('Sem exceção','No exception'),t('Exceção aprovada','Approved hold')]):'')+
    table([t('Local','Location'),t('Situação','Status')],[[t('Chamado','Case'),status(r.working)],['Cache',status(r.cache)],[t('Exportação','Export'),status(r.exported)],['Backup',r.backup?t('Isolado','Isolated'):t('Expirado','Expired')],[t('Arquivo restrito','Restricted archive'),r.archive?t('Só um caso','One case only'):'—']])+
    (i===2?group(b('recover',t('Restaurar em isolamento','Restore in isolation'),s.day<30||!r.backup||s.restore>0)+b('open',t('Testar reabertura','Test reopening'),!s.restore)+b('purge',t('Reaplicar descartes','Reapply removals'),s.restore!==1))+
@@ -156,7 +156,7 @@ const SecurityUI=(()=>{
  }
  function evidence(s){
   const valid=S.auditFields.every(k=>s.audit.includes(k))&&s.audit.length===7
-  return chips([...S.auditFields,'contact','amount_brl'],s.audit,'audit')+
+  return chips([...S.auditFields,'contact','amount'],s.audit,'audit')+
    table([t('Campo','Field'),t('Exemplo','Example')],s.audit.map(k=>[k,S.trace[1][S.auditFields.indexOf(k)]??t('Conteúdo do pedido','Order content')]))+
    note(valid?t('✓ A investigação pode usar os sete campos técnicos.','✓ Seven technical fields are available for the investigation.'):t('Confira os sete campos técnicos. Retire os dados da compra e do contato.','Check all seven technical fields. Remove purchase and contact information.'))
  }

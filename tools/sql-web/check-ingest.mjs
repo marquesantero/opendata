@@ -12,7 +12,12 @@ try{
   if(online)while(!dir.done)dir=await Delivery.page(dir,AbortSignal.timeout(20000))
   for(const [i,group] of suite.entries())for(const [j,item] of group.entries()){
    const other=english[i][j],k=[i,j]
-   if(!other.title||!other.body||item.code!==other.code||other.solution!==item.solution||!other.tip||!other.why)problems.push([k,'EN'])
+   if(!other.title||!other.body||!other.tip||!other.why)problems.push([k,'EN'])
+   // Monetary contracts switch accepted and foreign currencies together.
+   for(const field of ['code','solution','checks']){
+    const en=item[field]?.replace(/\b(BRL|USD)\b/g,code=>code==='BRL'?'USD':'BRL')
+    if(en!==other[field])problems.push([k,'EN',field])
+   }
    if(!item.kind)continue
    if(item.kind==='sql'){
     if(item.panel==='live'&&!online)continue
@@ -42,12 +47,12 @@ try{
   const all=await db.operate('all',null,restored.revision)
   const repeat=await db.operate('replay',null,all.revision)
   await db.operate('delete',null,repeat.revision)
-  const fault=db.advance(db.example,db.empty(),11)
+  const fault=db.advance(db.example(),db.empty(),11)
   const sequence=actions=>actions.reduce((s,a)=>Delivery.api(a,s),Delivery.api('init'))
   const api=sequence(['commit','crash','lost','commit','commit'])
   const limit=sequence(['limit','wait','limit','wait','limit'])
   return [first.pos,abort,JSON.stringify(restored)===JSON.stringify(first),repeat.quarantine.length,repeat.history.length,
-   repeat.state.reduce((a,x)=>a+(x.amount_brl||0),0),fault.quarantine.map(x=>x.decision),api.rows.length,api.cursor,limit.clock,limit.tries,limit.cursor]
+   repeat.state.reduce((a,x)=>a+(x.amount||0),0),fault.quarantine.map(x=>x.decision),api.rows.length,api.cursor,limit.clock,limit.tries,limit.cursor]
  })
  assert.deepEqual(e2e,[3,true,true,1,16,140,['conflict','invalid_amount','invalid_json'],8,3,7,3,0])
  for(const width of [320,375,600,801,980,1280]){

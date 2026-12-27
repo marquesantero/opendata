@@ -22,7 +22,7 @@ const Architecture=(()=>{
   const compute=24*3*(rate/100),fixed=id?50:20,cycles=86400/period,dispatch=cycles*(id?0.005:0.02)
   return {design:id?'B':'A',events_per_s:rate,poll_s:period,disconnect_s:loss,held:q.buffer,peak:q.high,backlog_at_600:q.atEnd,
    drain_s:q.drain,wait_s:q.wait,processing_s:240,retry_s:180,budget_s:q.wait+period+240+180,
-   worker_brl:compute,fixed_brl:fixed,trigger_brl:dispatch,daily_brl:compute+fixed+dispatch}
+   worker_cost:compute,fixed_cost:fixed,trigger_cost:dispatch,daily_cost:compute+fixed+dispatch}
  }
  function replay(stage){
   const passes=[[3],[3,8],[3,8,8],[3,8,8]][stage]
@@ -66,13 +66,13 @@ const Architecture=(()=>{
  }
  const labels=[['Payments','Retained raw files','SQL warehouse','Ops dashboard','Finance ledger'],['Payments','Durable event log','Versioned tables','Ops dashboard','Finance ledger']]
  const steps=['link_down','label_last_cutoff','resume_from_checkpoint','repeat_delivery','resolve_conflict_v3','reconcile_independent_statement']
- function evidence(p,notes){
+ function evidence(p,notes,currency='BRL'){
   if(!passed(p)||!notes.trim())throw Error('incomplete')
   return {scenario:'Farol P11',assumptions:{normal_eps:100,burst_eps:300,burst_s:600,bytes_per_event:1000,daily_gb_with_one_peak:8.76,deadline_s:900,
-   pricing:'Fictional. BRL 3 per worker-hour, 100 events/s per worker, 24h. A: 20/day + 0.02/poll, B: 50/day + 0.005/poll. Payments path only.'},
+   pricing:'Fictional. '+currency+' 3 per worker-hour, 100 events/s per worker, 24h. A: 20/day + 0.02/poll, B: 50/day + 0.005/poll. Payments path only.'},
    proposals:designs(p).map((x,i)=>({...x,path:labels[i]})),selected:['A','B'][p.choice],
    incident:{buffer_events:buffers[p.buffer],measurements:designs(p,true),actions:steps,orders:'current',payments:'last verified cutoff, stale label',daily_close:'hold until reconciled and approved by Finance'},
-   replay:[0,1,2,3].map(i=>replay(i).amount),statement:{date:'2026-02-01',currency:'BRL',...match(p.book)},
+   replay:[0,1,2,3].map(i=>replay(i).amount),statement:{date:'2026-02-01',currency,...match(p.book)},
    recovery:{rpo_min:15,rto_min:45,restore_point:'10:20',failure:'10:30',verified:'11:10',owners:['Payments: replay and resolve','Platform: restore and validate','Finance: approve close']},review:notes}
  }
  return {buffers,safe,files,second,peak,periods,rates,estimate,replay,match,init,read,designs,qualifies,passed,incident,chart,labels,steps,evidence}

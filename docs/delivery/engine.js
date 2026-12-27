@@ -43,16 +43,16 @@ const Ops=(()=>{
   return steps
  }
  function snapshot(edition){
-  const data=events.map((x,i)=>edition===2&&i===1?{...x,amount_brl:85}:x)
+  const data=events.map((x,i)=>edition===2&&i===1?{...x,amount:85}:x)
   const state=new Map(),conflicts=[]
   let a
   for(const [i,e] of data.entries()){
    const old=state.get(e.id)
    if(!old||old.version<e.version)state.set(e.id,e)
-   else if(old.version===e.version&&old.amount_brl!==e.amount_brl)conflicts.push(i+1)
-   if(i===2)a=[...state.values()].reduce((v,x)=>v+(x.amount_brl||0),0)
+   else if(old.version===e.version&&old.amount!==e.amount)conflicts.push(i+1)
+   if(i===2)a=[...state.values()].reduce((v,x)=>v+(x.amount||0),0)
   }
-  return {a,b:[...state.values()].reduce((v,x)=>v+(x.amount_brl||0),0),conflicts,rows:[...state.values()]}
+  return {a,b:[...state.values()].reduce((v,x)=>v+(x.amount||0),0),conflicts,rows:[...state.values()]}
  }
  const project=()=>({attempts:[],active:null,editions:[],confirmed:false,preview:false,staged:false,blocked:false})
  function act(p,action){

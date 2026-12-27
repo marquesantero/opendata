@@ -1,8 +1,8 @@
-{"batch":"A","id":"E01","version":1,"op":"UPSERT","amount_brl":120,"event_time":"10:01","arrival":"10:02"}
-{"batch":"A","id":"E02","version":1,"op":"UPSERT","amount_brl":80,"event_time":"10:02","arrival":"10:03"}
-{"batch":"A","id":"E01","version":1,"op":"UPSERT","amount_brl":120,"event_time":"10:01","arrival":"10:04"}
-{"batch":"B","id":"E02","version":2,"op":"UPSERT","amount_brl":90,"event_time":"10:14","arrival":"10:15"}
+{"batch":"A","id":"E01","version":1,"op":"UPSERT","amount":120,"event_time":"10:01","arrival":"10:02"}
+{"batch":"A","id":"E02","version":1,"op":"UPSERT","amount":80,"event_time":"10:02","arrival":"10:03"}
+{"batch":"A","id":"E01","version":1,"op":"UPSERT","amount":120,"event_time":"10:01","arrival":"10:04"}
+{"batch":"B","id":"E02","version":2,"op":"UPSERT","amount":90,"event_time":"10:14","arrival":"10:15"}
 {"batch":"B","id":"E01","version":2,"op":"DELETE","event_time":"10:16","arrival":"10:17"}
-{"batch":"B","id":"E01","version":1,"op":"UPSERT","amount_brl":120,"event_time":"10:01","arrival":"10:18"}
-{"batch":"B","id":"E02","version":2,"op":"UPSERT","amount_brl":95,"event_time":"10:14","arrival":"10:19"}
-{"batch":"B","id":"E03","version":1,"op":"UPSERT","amount_brl":50,"event_time":"10:05","arrival":"10:28"}
+{"batch":"B","id":"E01","version":1,"op":"UPSERT","amount":120,"event_time":"10:01","arrival":"10:18"}
+{"batch":"B","id":"E02","version":2,"op":"UPSERT","amount":95,"event_time":"10:14","arrival":"10:19"}
+{"batch":"B","id":"E03","version":1,"op":"UPSERT","amount":50,"event_time":"10:05","arrival":"10:28"}

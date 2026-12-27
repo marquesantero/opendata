@@ -43,7 +43,7 @@ def isolated_events():
     rows = [json.loads(x) for x in Path("events.jsonl").read_text().splitlines()]
     for line in rows + rows:
         key, version = line["id"], line["version"]
-        body = (line["op"], line.get("amount_brl"), line["event_time"])
+        body = (line["op"], line.get("amount"), line["event_time"])
         if key not in current or version > current[key][0]:
             current[key] = (version, body)
         elif current[key][0] == version and body != current[key][1]:
@@ -60,11 +60,12 @@ if __name__ == "__main__":
     print("Sales, cash, replay, interruption, lost response and isolated CDC OK")
     if Path("P12.json").exists():
         doc = json.loads(Path("P12.json").read_text(encoding="utf-8"))
+        assert doc["currency"] in ("BRL", "USD") and doc["as_of"] == "2026-02-08"
         assert doc["metrics"] == r["metrics"] and doc["history"] == r["history"]
         assert doc["offset"] == r["offset"] and doc["unconfirmed"] == r["unconfirmed"]
         assert doc["scenario"]["close"] == "17:45" and doc["scenario"]["decision"] == "hold"
         assert doc["scenario"]["check_again"] == "17:43" and doc["scenario"]["visible"] == "v1"
-        assert doc["access"] == "aggregates_only" and doc["cost"]["daily_brl"] == 273.2
+        assert doc["access"] == "aggregates_only" and doc["cost"]["daily_cost"] == 273.2
         assert doc["rubric"] and len(doc["rubric"]) == 4
         assert all(x in ("missing","partial","demonstrated") for x in doc["rubric"].values())
         assert all(doc["writing"].get(k, "").strip() for k in ("impact","evidence","notice","decision","executive"))

@@ -1,4 +1,4 @@
-order_id,store_id,ordered_on,amount_brl,canceled,due_on,delivered_on
+order_id,store_id,ordered_on,amount,canceled,due_on,delivered_on
 1001,007,2026-01-30,120.00,0,2026-02-02,2026-02-02
 1002,7,2026-01-31,80.00,0,2026-02-03,2026-02-02
 1003,007,2026-01-31,50.00,1,2026-02-02,

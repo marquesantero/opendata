@@ -40,7 +40,7 @@ cd codigo
  <p>${t('As duas chamadas devem mostrar o mesmo pedido. Os dois pontos sobem uma pasta. O caminho até o interpretador usa o ambiente virtual sem exigir ativação.','Both runs should show the same order. Two dots mean one folder up. Calling the environment’s interpreter directly avoids a separate activation step.')}</p></details>`
  }
  function illustration(item){
-  if(item.visual==='basket')return '<div class="basket">'+['book','pencil_case','backpack'].map((name,j)=>`<div>${Farol.art(j)}<span>${t(['Livro','Estojo','Mochila'][j],['Book','Pencil case','Backpack'][j])}<b>R$ ${[70,50,80][j]}</b></span></div>`).join('')+'</div>'
+  if(item.visual==='basket')return '<div class="basket">'+['book','pencil_case','backpack'].map((name,j)=>`<div>${Farol.art(j)}<span>${t(['Livro','Estojo','Mochila'][j],['Book','Pencil case','Backpack'][j])}<b>${CaseFormat.money([70,50,80][j],lang)}</b></span></div>`).join('')+'</div>'
   if(item.visual==='folders')return `<div class="folders"><b>/farol</b><span>└─ entrada</span><span>　 ├─ orders.csv</span><span>　 └─ items.csv</span></div>`
   return ''
  }
@@ -62,7 +62,7 @@ cd codigo
   if(kind==='price'){
    if(!/^[0-9]{1,12}(\.[0-9]{1,2})?$/.test(k))return t('Preço recusado. Experimente 12.50, sem o símbolo de moeda.','Invalid price. Try 12.50 without a currency symbol.')
    const [a,b='']=k.split('.')
-   return `<b>${Number(a+b.padEnd(2,'0'))} ${t('centavos','centavos')}</b>`
+   return `<b>${Number(a+b.padEnd(2,'0'))} ${t('centavos','cents')}</b>`
   }
   if(kind==='limit'){
    return [3,4,5].map(day=>{
@@ -87,7 +87,7 @@ cd codigo
  return `${choices}${view}
  <div class="workbench">
  <div class="codeHead"><b><span aria-hidden="true">&gt;_</span> programa.py</b><div>${btn('undo',t('Restaurar','Reset'))}${download('source','.py')}</div></div>
- <div class="codeMount"><textarea aria-label="Python" autocapitalize="off" spellcheck="false">${safe(d.source)}</textarea></div>
+ ${CaseFormat.draftNotice(d.source,lang)}<div class="codeMount"><textarea aria-label="Python" autocapitalize="off" spellcheck="false">${safe(d.source)}</textarea></div>
  <div class="runline">${btn('run',`<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 2 16 9 3 16Z"/></svg>${t('Executar','Run')}`,'action')}<span class="shortcut">Ctrl / ⌘ + Enter</span>${btn('hint',t('Uma pista','Hint'))}</div>
  <div class="terminal"><div class="resultHead"><b>${t('Resultado','Output')}</b>${item.check?`<label><input type="checkbox" id="checkExercise" checked> ${t('Conferir exercício','Check exercise')}</label>`:''}</div><div class="pyResult" role="status" aria-live="polite">${t('Execute para ver o que o programa imprime.','Run the program to see its output.')}</div></div>
  </div>

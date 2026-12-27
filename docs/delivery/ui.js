@@ -44,7 +44,7 @@ const OpsUI=(()=>{
    <div class="opsGraph"><svg aria-hidden="true"></svg>
     ${Object.keys(names).map(k=>`<button data-ops="task-${k}" class="${k} ${status[k]}" aria-pressed="${s.task===k}"><b>${names[k]}</b><small>${labels[status[k]]}</small></button>`).join('')}
    </div>`+group(b('tick','+ 1 min',s.tick===g.end)+b('finish',t('Rodar até o fim','Run to end'),s.tick===g.end)+b('reset',t('Reiniciar','Restart')))+
-   note(bad?t('Publicado cedo demais. O painel exibe R$ 90 e falta E03.','Published too early. The dashboard shows R$90 without E03.'):done?t('Publicado · R$ 140','Published · R$140'):status.audit==='failed'?t('Auditoria reprovada. A edição anterior continua ativa.','Audit failed. The previous edition remains active.'):t('O painel ainda exibe a edição anterior.','Readers still see the previous edition.'))+
+   note(bad?t('Publicado cedo demais. O painel exibe R$ 90 e falta E03.','Published too early. The dashboard shows $90 without E03.'):done?t('Publicado · R$ 140','Published · $140'):status.audit==='failed'?t('Auditoria reprovada. A edição anterior continua ativa.','Audit failed. The previous edition remains active.'):t('O painel ainda exibe a edição anterior.','Readers still see the previous edition.'))+
    `<p><b>${names[s.task]}</b> · ${info[s.task]}<br>${t('Depende de','Depends on')} ${g.dag[s.task].map(x=>names[x]).join(' + ')||'—'} · ${g.schedule[s.task].end-g.schedule[s.task].start} min</p>`
  }
  function interval(s){
@@ -52,7 +52,7 @@ const OpsUI=(()=>{
   const selected=Ops.events.map((e,j)=>[j+1,e.arrival,e.id,e.batch]).filter(x=>day===3&&+x[1].slice(3)>=a&&+x[1].slice(3)<b)
   return pick(s,'interval',['10:00 – 10:30','10:00 – 10:15','10:15 – 10:30'])+
    pick(s,'day',[t('4 fev · 7h','Feb 4 · 7 am'),t('5 fev · 7h','Feb 5 · 7 am')])+pick(s,'relative',[t('Dia fixo','Fixed date'),t('Ontem','Yesterday')])+
-   note(`R${s.day+1} · 2026-02-0${day} · [${ProcessEngine.clock(a)}, ${ProcessEngine.clock(b)}) UTC−03 · ${selected.length} ${t('linhas','rows')}`)+
+   note(`R${s.day+1} · ${CaseFormat.date("2026-02-0"+day,lang)} · [${ProcessEngine.clock(a)}, ${ProcessEngine.clock(b)}) UTC−03 · ${selected.length} ${t('linhas','rows')}`)+
    (selected.length?table(['#',t('Chegada','Arrival'),'ID',t('Lote','Batch')],selected):`<p>${t('Não há arquivo desse dia. Confira os parâmetros.','No file for this day. Check the parameters.')}</p>`)
  }
  function lock(s){
@@ -84,13 +84,13 @@ const OpsUI=(()=>{
  function diff(){
   return table([t('Edição','Edition'),t('Após A','After A'),t('Após B','After B'),t('Conflito na linha','Conflict at row')],[1,2].map(i=>{
    const x=Ops.snapshot(i)
-   return ['v'+i,'R$ '+x.a,'R$ '+x.b,'#'+x.conflicts[0]]
+   return ['v'+i,CaseFormat.money(x.a,lang),CaseFormat.money(x.b,lang),'#'+x.conflicts[0]]
   }))
  }
  function rebuild(s){
   return group(b('build',t('Calcular v2','Build v2'),!!s.phase)+b('promote',t('Publicar v2','Publish v2'),s.phase!==1)+b('rollback',t('Voltar a v1','Restore v1'),s.phase!==2)+b('reset',t('Reiniciar','Reset')))+
    note(t('Painel','Dashboard')+' · '+(s.phase===2?'v2':'v1')+' · '+[t('Original','Original'),t('Cópia pronta','Candidate ready'),t('Publicado','Published'),t('Restaurado','Restored')][s.phase])+
-   (s.phase?diff()+`<details><summary>${t('Linha do tempo de E02','E02 timeline')}</summary>${table(['#',t('Versão','Version'),'v1 · R$','v2 · R$'],[[2,1,80,85],[4,2,90,90],[7,2,t('95 · conflito','95 · conflict'),t('95 · conflito','95 · conflict')]])}</details>`:'')
+   (s.phase?diff()+`<details><summary>${t('Linha do tempo de E02','E02 timeline')}</summary>${table(['#',t('Versão','Version'),'v1 · '+CaseFormat.currency(lang),'v2 · '+CaseFormat.currency(lang)],[[2,1,80,85],[4,2,90,90],[7,2,t('95 · conflito','95 · conflict'),t('95 · conflito','95 · conflict')]])}</details>`:'')
  }
  function environment(s,i){
   return pick(s,'shared',[t('Pastas separadas','Separate paths'),t('Usar prod nos dois','Both use prod')])+
@@ -103,7 +103,7 @@ const OpsUI=(()=>{
   return pick(s,'image',[t('1.1 · remove a chave','1.1 · drop key'),t('1.2 · guarda DELETE','1.2 · keep DELETE')])+
    group(b('test',t('Rodar CI','Run CI'))+(i===2?b('approve',t('Aprovar','Approve'),s.approved||!s.tested||!ok)+b('deploy',t('Promover','Promote'),!s.approved||s.deployed):''))+
    (s.tested?table([t('Teste','Test'),t('Esperado','Expected'),t('Obtido','Actual')],[
-    ['E01 · #5','deleted',r.history[4].decision],['E01 · #6','stale',r.history[10].decision],['BRL',140,r.balance],[t('Conflitos','Conflicts'),1,r.quarantine.length]])+note(!ok?t('Falhou. Promoção bloqueada.','Failed. Promotion blocked.'):s.deployed?t('Versão 1.2 promovida.','Released 1.2.'):s.approved?t('Aprovado para publicar.','Approved for release.'):t('Testes aprovados.','Checks passed.')):note(t('Esta versão ainda não foi testada.','This build has not been tested yet.')))
+    ['E01 · #5','deleted',r.history[4].decision],['E01 · #6','stale',r.history[10].decision],[CaseFormat.currency(lang),140,r.balance],[t('Conflitos','Conflicts'),1,r.quarantine.length]])+note(!ok?t('Falhou. Promoção bloqueada.','Failed. Promotion blocked.'):s.deployed?t('Versão 1.2 promovida.','Released 1.2.'):s.approved?t('Aprovado para publicar.','Approved for release.'):t('Testes aprovados.','Checks passed.')):note(t('Esta versão ainda não foi testada.','This build has not been tested yet.')))
  }
  const passed=get=>Ops.completed(get)&&get('ops-pass')&&get('ops-pass')===get('draft-P07-2')
  function incident(d,get){
@@ -112,7 +112,7 @@ const OpsUI=(()=>{
   const history=n?table(['#',t('Ação','Action'),t('Registro','Record'),t('Ativa','Active'),t('Escritas','Writes')],p.attempts.map(r=>[r.attempt,r.action,r.status,r.active||'—',r.writes])):''
   const first=t('Termine a etapa Plantão primeiro.','Complete Incident first.')
   if(k==='incident'){
-   const messages=[t('Destino ainda não consultado.','Destination not checked yet.'),t('Nenhum recibo. A primeira escrita não aconteceu.','No receipt. The first write did not happen.'),t('Recibo v1 encontrado. Saldo R$ 140, duas chaves ativas, E01 excluída.','Found receipt v1. Balance R$140, two active keys, E01 deleted.')]
+   const messages=[t('Destino ainda não consultado.','Destination not checked yet.'),t('Nenhum recibo. A primeira escrita não aconteceu.','No receipt. The first write did not happen.'),t('Recibo v1 encontrado. Saldo R$ 140, duas chaves ativas, E01 excluída.','Found receipt v1. Balance $140, two active keys, E01 deleted.')]
    return file('params.json')+group(b('before',t('Falhar antes','Fail before'),!!n)+b('inspect',t('Conferir destino','Check target'),!n||p.confirmed)+b('after',t('Perder resposta','Lose reply'),n!==1||!s.checked)+b('resume',t('Confirmar recibo','Confirm receipt'),n!==2||!s.checked))+
     note(p.confirmed?t('v1 confirmada na tentativa 3.','v1 confirmed on attempt 3.'):messages[s.checked?n:0])+history+
     `<details><summary>${t('Reiniciar o incidente','Reset incident')}</summary><p>${t('Apaga as tentativas e a validação do projeto. Mantém seus rascunhos.','Clears attempts and project verification. Keeps your drafts.')}</p>${group(b('clear',t('Apagar tentativas','Clear attempts')))}</details>`
@@ -139,7 +139,7 @@ const OpsUI=(()=>{
    case 'env':return environment(s,d.i)
    case 'container':return pick(s,'mount',[t('Sem saída externa','No output mount'),t('Montar out/','Mount out/')])+group(b('simulate',t('Executar','Run'))+b('remove',t('Remover container','Remove container'),s.phase!==1))+note(!s.phase?t('Arquivo de entrada somente para leitura.','Read-only input.'):!s.mount?t('Falha na gravação. Pasta de saída indisponível.','Write failed. No writable output directory.'):s.phase===1?t('Estado gravado em out/dev/state.json.','Saved out/dev/state.json.'):t('Container removido. O arquivo externo continua disponível.','Container removed. External file still available.'))+file('Dockerfile')+kit()
    case 'ci':return ci(s,d.i)
-   case 'rollback':return group(b('code',t('Voltar código','Revert code'),s.codeBack)+b('restore',t('Voltar dados','Restore data'),s.dataBack)+b('reset',t('Reiniciar','Reset')))+note(`${t('Código','Code')} ${s.codeBack?'1.0':'1.1'} · ${t('Painel','Dashboard')} R$ ${s.dataBack?140:260} · ${s.dataBack&&s.codeBack?t('Conferir antes de retomar','Reconcile before resuming'):t('Agenda suspensa','Schedule paused')}`)
+   case 'rollback':return group(b('code',t('Voltar código','Revert code'),s.codeBack)+b('restore',t('Voltar dados','Restore data'),s.dataBack)+b('reset',t('Reiniciar','Reset')))+note(`${t('Código','Code')} ${s.codeBack?'1.0':'1.1'} · ${t('Painel','Dashboard')} ${CaseFormat.money(s.dataBack?140:260,lang)} · ${s.dataBack&&s.codeBack?t('Conferir antes de retomar','Reconcile before resuming'):t('Agenda suspensa','Schedule paused')}`)
    default:return incident(d,get)
   }
  }

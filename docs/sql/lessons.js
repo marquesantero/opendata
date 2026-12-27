@@ -4,7 +4,7 @@ const setup=`CREATE TABLE orders (
   order_id INTEGER PRIMARY KEY,
   store_id VARCHAR NOT NULL,
   ordered_on DATE NOT NULL,
-  amount_brl DECIMAL(12,2) NOT NULL CHECK (amount_brl >= 0),
+  amount DECIMAL(12,2) NOT NULL CHECK (amount >= 0),
   canceled INTEGER NOT NULL CHECK (canceled IN (0, 1)),
   due_on DATE NOT NULL,
   delivered_on DATE
@@ -13,14 +13,14 @@ CREATE TABLE items (
   order_id INTEGER REFERENCES orders(order_id),
   line_id INTEGER,
   sku VARCHAR NOT NULL,
-  amount_brl DECIMAL(12,2) NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
   PRIMARY KEY (order_id, line_id)
 );
 CREATE TABLE payments (
   event_id VARCHAR PRIMARY KEY,
   order_id INTEGER REFERENCES orders(order_id),
   posted_on DATE NOT NULL,
-  amount_brl DECIMAL(12,2) NOT NULL
+  amount DECIMAL(12,2) NOT NULL
 );
 INSERT INTO orders SELECT * FROM read_csv('orders.csv', header=true, all_varchar=true);
 INSERT INTO items SELECT * FROM read_csv('items.csv', header=true, all_varchar=true);
@@ -40,7 +40,7 @@ ANALYZE tickets;`
 const index='CREATE INDEX ticket_id ON tickets(id);'
 const single='SELECT ref FROM tickets WHERE id = 72459;'
 const broad='SELECT count(*) FROM tickets WHERE id < 99000;'
-const original=`SELECT order_id, store_id, amount_brl
+const original=`SELECT order_id, store_id, amount
 FROM orders
 ORDER BY order_id
 LIMIT 2;`
@@ -67,7 +67,7 @@ const joined=`FROM orders o
 JOIN items i ON i.order_id = o.order_id
 WHERE o.order_id IN (1001, 1002)`
 const grouped=`WITH lines AS (
-  SELECT order_id, SUM(amount_brl) AS line_total
+  SELECT order_id, SUM(amount) AS line_total
   FROM items
   GROUP BY order_id
 )`
@@ -77,25 +77,25 @@ const duplicate=`INSERT INTO orders VALUES
   (1010, '7', DATE '2026-02-04', 60, 0, DATE '2026-02-09', NULL);
 INSERT INTO items VALUES (1009, 1, 'X', 60), (1010, 1, 'Y', 60);`
 const diagnostic=`${grouped}
-SELECT o.order_id, o.amount_brl, l.line_total
+SELECT o.order_id, o.amount, l.line_total
 FROM orders o
 LEFT JOIN lines l ON o.order_id = l.order_id
 WHERE o.canceled = 0
-  AND (l.order_id IS NULL OR l.line_total <> o.amount_brl)
+  AND (l.order_id IS NULL OR l.line_total <> o.amount)
 ORDER BY o.order_id;`
-const report=`SELECT store_id, COUNT(*) AS sales, SUM(amount_brl) AS sales_brl
+const report=`SELECT store_id, COUNT(*) AS sales, SUM(amount) AS sales
 FROM orders
 WHERE canceled = 0
 GROUP BY store_id
 ORDER BY store_id;`
 const storeTotals=[['007',4,420],['7',3,230]]
 const recon=`SELECT
-  (SELECT SUM(amount_brl) FROM orders WHERE canceled = 0) AS sales,
-  (SELECT SUM(amount_brl) FROM payments) AS cash,
-  (SELECT SUM(amount_brl) FROM payments WHERE amount_brl < 0) AS refunds;`
+  (SELECT SUM(amount) FROM orders WHERE canceled = 0) AS sales,
+  (SELECT SUM(amount) FROM payments) AS cash,
+  (SELECT SUM(amount) FROM payments WHERE amount < 0) AS refunds;`
 const flow=`WITH movements AS (
-  SELECT event_id, posted_on, amount_brl,
-         SUM(amount_brl) OVER (
+  SELECT event_id, posted_on, amount,
+         SUM(amount) OVER (
            ORDER BY posted_on, event_id
            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
          ) AS balance
@@ -110,22 +110,22 @@ const lag=`${flow}
 SELECT event_id, balance,
        balance - LAG(balance, 1, 0) OVER (
          ORDER BY posted_on, event_id
-       ) AS change_brl
+       ) AS change_cost
 FROM movements
 ORDER BY posted_on, event_id;`
 const delta=balances.map(([id,b],i)=>[id,b,b-(balances[i-1]?.[1]||0)])
 const months=source=>`SELECT strftime(ordered_on, '%Y-%m') AS period,
-       SUM(amount_brl) AS sales_brl
+       SUM(amount) AS sales
 FROM ${source}
 WHERE canceled = 0
 GROUP BY period
 ORDER BY period;`
-const csv="read_csv('orders.csv', types = {'store_id':'VARCHAR', 'amount_brl':'DECIMAL(12,2)'})"
+const csv="read_csv('orders.csv', types = {'store_id':'VARCHAR', 'amount':'DECIMAL(12,2)'})"
 const parquet="read_parquet('orders.parquet')"
 const doc=`LOAD json;
 SELECT json_object(
   'order_id', order_id, 'store', store_id,
-  'amount_brl', amount_brl
+  'amount', amount
 ) AS document
 FROM orders WHERE order_id = 1001;`
 const sessionActions=[
@@ -134,13 +134,13 @@ const sessionActions=[
  ['Confirmar A|Commit A','A','COMMIT;\n'+inspect,[[670,1]]],
  ['Reler em B|Read B again','B',inspect,[[670,1]]]
 ]
-const scenarios=[['Base original|Original data','',storeTotals],['Sem item 1006|Missing item 1006',missing,storeTotals],['Duas vendas de R$ 60|Two R$60 sales',duplicate,[['007',5,480],['7',4,290]]]]
+const scenarios=[['Base original|Original data','',storeTotals],['Sem item 1006|Missing item 1006',missing,storeTotals],['Duas vendas de R$ 60|Two $60 sales',duplicate,[['007',5,480],['7',4,290]]]]
 const topic=['primary key foreign key create table insert restrição chave estrangeira','select where null projeção filtro sort','group by having count case taxa','join left cardinalidade fanout 320','cte over sum lag janela window','commit rollback begin transação isolation concorrência','index explain analyze plano scan','parquet csv json nosql objetos leitura','receita caixa 650 630 relatório']
 function make(lang){
  const L=s=>s.split('|')[lang]??s
  const step=(label,title,task,sql,expected,tip,why,options={})=>({label:L(label),title:L(title),task:L(task),sql,expected,tip:L(tip),why:L(why),...options})
  const wrongKey=`INSERT INTO items VALUES (9999, 1, 'Z', 12);`
- const checkJoin=`SELECT o.order_id, i.sku, o.amount_brl
+ const checkJoin=`SELECT o.order_id, i.sku, o.amount
 ${joined}
 ORDER BY o.order_id, i.line_id;`
  const noBase=`WITH sample(store_id, canceled, delivered) AS (
@@ -239,7 +239,7 @@ FROM orders WHERE canceled = 0;`}),
  step('Lojas|Stores','Qual loja tem pelo menos quatro vendas?|Which store has at least four sales?',
  'Primeiro, veja o total das duas lojas. Depois inclua <code>HAVING COUNT(*) >= 4</code> entre GROUP BY e ORDER BY. Observe quem saiu.|Look at both stores first. Insert <code>HAVING COUNT(*) >= 4</code> between GROUP BY and ORDER BY. See which store disappears.',
  report,[storeTotals[0]],'WHERE age antes de agrupar. HAVING testa o resultado de cada grupo.|WHERE acts before grouping. HAVING checks the result for each group.',
- 'O GROUP BY reúne os pedidos por loja. Somamos R$ 420 e R$ 230, total de R$ 650. Aplicar HAVING esconde o grupo menor no relatório. O faturamento da loja continua o mesmo.|GROUP BY collects orders by store. R$420 plus R$230 gives R$650. HAVING hides the smaller group in this report. The underlying sales stay the same.',
+ 'O GROUP BY reúne os pedidos por loja. Somamos R$ 420 e R$ 230, total de R$ 650. Aplicar HAVING esconde o grupo menor no relatório. O faturamento da loja continua o mesmo.|GROUP BY collects orders by store. $420 plus $230 gives $650. HAVING hides the smaller group in this report. The underlying sales stay the same.',
  {baseline:storeTotals,answer:report.replace('ORDER BY','HAVING COUNT(*) >= 4\nORDER BY')}),
  step('Taxas|Rates','Por que 80% e 57,1% podem estar certos?|How can 80% and 57.1% both be right?',
  'Leia o CASE como uma pergunta por pedido. Se a entrega chegou até o prazo, some 1. Caso contrário, some 0. Rode as contagens e use “Calcular as taxas” para comparar os três denominadores.|Read CASE as a question for each order. Add 1 if it arrived by the deadline, otherwise 0. Run the counts and choose “Calculate rates” to compare the three denominators.',
@@ -258,27 +258,27 @@ GROUP BY store_id ORDER BY store_id;`,moreLabel:L('Conferir as contagens por loj
  ],
  [
  step('Pares|Pairs','Como dois pedidos viraram três linhas?|How did two orders become three rows?',
- 'O pedido 1001 tem um livro e um estojo. O 1002 tem uma mochila. Antes de executar, selecione um pedido para ver seus pares. Depois procure os dois R$ 120 na tabela.|Order 1001 has a book and pencil case. Order 1002 has a backpack. Before running, pick an order to see its matches. Then look for the two R$120 values.',
+ 'O pedido 1001 tem um livro e um estojo. O 1002 tem uma mochila. Antes de executar, selecione um pedido para ver seus pares. Depois procure os dois R$ 120 na tabela.|Order 1001 has a book and pencil case. Order 1002 has a backpack. Before running, pick an order to see its matches. Then look for the two $120 values.',
  checkJoin,[[1001,'A',120],[1001,'B',120],[1002,'C',80]],'O pedido 1001 encontra A e B. O 1002 encontra C.|1001 matches A and B. 1002 matches C.',
  'Os apelidos <code>o</code> e <code>i</code> indicam a tabela de cada coluna. JOIN combina as linhas em que a condição ON é verdadeira. A quantidade de correspondências é a <b>cardinalidade</b> da relação. Aqui um pedido pode ter vários itens.|Aliases <code>o</code> and <code>i</code> identify the source of each column. JOIN matches rows where ON is true. <b>Cardinality</b> describes how many rows can match. One order can have many items.',{visual:'join'}),
- step('Soma|Sum','De onde vieram os R$ 120 a mais?|Where did the extra R$120 come from?',
- 'Some a coluna que veio de orders. Depois, troque <code>o.amount_brl</code> por <code>i.amount_brl</code>. Por que a soma mudou se o JOIN é o mesmo?|Sum the column from orders. Now replace <code>o.amount_brl</code> with <code>i.amount_brl</code>. Why did the sum change with the same join?',
- `SELECT SUM(o.amount_brl) AS total
+ step('Soma|Sum','De onde vieram os R$ 120 a mais?|Where did the extra $120 come from?',
+ 'Some a coluna que veio de orders. Depois, troque <code>o.amount</code> por <code>i.amount</code>. Por que a soma mudou se o JOIN é o mesmo?|Sum the column from orders. Now replace <code>o.amount</code> with <code>i.amount</code>. Why did the sum change with the same join?',
+ `SELECT SUM(o.amount) AS total
 ${joined};`,[[200]],'A conta por item é 70 + 50 + 80. A outra é 120 + 120 + 80.|Line amounts give 70 + 50 + 80. The other calculation is 120 + 120 + 80.',
  'A coluna de pedidos guarda o total da compra. O primeiro total se repetiu ao lado de cada produto. Se faltasse um item, a soma dos itens também perderia dinheiro. Precisamos conferir as duas fontes.|The first order total was repeated alongside its products. A missing item would also make the sum of line amounts unreliable. We need to reconcile both sources.',
- {baseline:[[320]],answer:`SELECT SUM(i.amount_brl) AS total
+ {baseline:[[320]],answer:`SELECT SUM(i.amount) AS total
 ${joined};`}),
  step('Grão|Grain','Como comparar totais sem repetir pedidos?|How do we compare totals once per order?',
  'Leia primeiro o trecho entre parênteses. Ele cria um resultado com uma linha por pedido. Depois veja o que o JOIN recebe. Amplie de dois pedidos para todos os não cancelados.|Start inside the parentheses. They produce one row per order. See what the JOIN receives, then expand from two orders to all noncanceled orders.',
  `${grouped}
-SELECT o.order_id, o.amount_brl, l.line_total
+SELECT o.order_id, o.amount, l.line_total
 FROM orders o JOIN lines l ON l.order_id = o.order_id
 WHERE o.order_id IN (1001,1002)
 ORDER BY o.order_id;`,[[1001,120,120],[1002,80,80],[1004,150,150],[1005,90,90],[1006,40,40],[1007,60,60],[1008,110,110]],
  'Troque a condição depois de WHERE por o.canceled = 0.|Change the WHERE condition to o.canceled = 0.',
  'A soma dos itens já está na granularidade do pedido. Um JOIN simples retorna apenas pares encontrados. Se o pedido existir só de um lado, ele poderá sumir da conferência.|The items now have the same grain as orders. An inner join returns matching pairs only. An order present on only one side could disappear from this check.',
  {baseline:[[1001,120,120],[1002,80,80]],answer:`${grouped}
-SELECT o.order_id, o.amount_brl, l.line_total
+SELECT o.order_id, o.amount, l.line_total
 FROM orders o JOIN lines l ON l.order_id = o.order_id
 WHERE o.canceled = 0 ORDER BY o.order_id;`}),
  step('Ausente|Missing','Um item sumiu. Qual venda ficou sem par?|An item vanished. Which order lost its match?',
@@ -291,9 +291,9 @@ WHERE o.canceled = 0 ORDER BY o.order_id;`}),
  step('Etapas|Steps','Qual lançamento reduziu o caixa?|Which entry reduced the balance?',
  'O caixa registra pagamentos positivos e estornos negativos. Dê um nome ao conjunto de estornos com WITH. Rode e localize o pedido, a data e o valor da devolução.|Payments are positive and refunds negative. Use WITH to name the refunds. Find the order, date and refunded amount.',
  `WITH refunds AS (
-  SELECT * FROM payments WHERE amount_brl < 0
+  SELECT * FROM payments WHERE amount < 0
 )
-SELECT order_id, posted_on, amount_brl
+SELECT order_id, posted_on, amount
 FROM refunds ORDER BY posted_on, event_id;`,[[1001,'2026-02-06',-20]],'Procure o evento E09 na tabela payments.|Look for E09 in payments.',
  'Esse resultado nomeado é uma <b>CTE</b>. Ele existe dentro da instrução que começa em WITH. A venda foi feita em janeiro. O estorno entrou no caixa em fevereiro.|This named result is a <b>CTE</b>. It exists within the statement starting with WITH. The sale happened in January. The refund affected February cash.'),
  step('Saldo|Balance','Quanto havia no caixa depois de cada evento?|What was the balance after each event?',
@@ -315,7 +315,7 @@ FROM refunds ORDER BY posted_on, event_id;`,[[1001,'2026-02-06',-20]],'Procure o
 
  [
  step('Desfazer|Undo','O caixa mudou, mas o lançamento falhou|The balance changed but the entry failed',
- 'A conta de teste tem R$ 630. Vamos simular um depósito de R$ 40 e uma desistência antes da confirmação. O que deve sobrar depois de ROLLBACK?|The test account holds R$630. Simulate a R$40 deposit and a cancellation before confirmation. What should remain after ROLLBACK?',
+ 'A conta de teste tem R$ 630. Vamos simular um depósito de R$ 40 e uma desistência antes da confirmação. O que deve sobrar depois de ROLLBACK?|The test account holds $630. Simulate a $40 deposit and a cancellation before confirmation. What should remain after ROLLBACK?',
  deposit+'\nROLLBACK;\n'+inspect,[[630,0]],'Confira o saldo e a quantidade de lançamentos. Ambos devem voltar ao ponto de partida.|Check the balance and the entry count. Both should return to their starting values.',
  'Uma <b>transação</b> agrupa mudanças que precisam acontecer juntas. BEGIN abre o grupo. ROLLBACK desfaz tudo desde o início da transação. Aqui testamos a desistência de propósito.|A <b>transaction</b> groups changes that must happen together. BEGIN starts the group. ROLLBACK undoes the whole group. Here we explicitly chose to cancel.',
  {extra:bank}),
@@ -330,7 +330,7 @@ FROM refunds ORDER BY posted_on, event_id;`,[[1001,'2026-02-06',-20]],'Procure o
  'O DuckDB usa isolamento por snapshot. A lê o que acabou de escrever. B faz uma nova consulta em cada leitura e enxerga a última versão confirmada. Uma leitura bloqueada ficaria esperando. Aqui B recebe a versão anterior.|DuckDB uses snapshot isolation. A can read its own writes. B starts a fresh query for each read and sees the latest committed version. A blocked reader would wait. Here B reads the previous version.',
  {extra:bank,sessions:true}),
  step('Falha|Failure','Como evitar meio depósito?|How do you prevent a half-posted deposit?',
- 'O lançamento 1 já existe. Tente repetir o mesmo depósito. O banco rejeita a chave duplicada. Refaça o exemplo com o código 2 para um depósito novo de R$ 40.|Entry 1 already exists. Try the same deposit again. The database rejects the duplicate key. Use ID 2 for a new R$40 deposit.',
+ 'O lançamento 1 já existe. Tente repetir o mesmo depósito. O banco rejeita a chave duplicada. Refaça o exemplo com o código 2 para um depósito novo de R$ 40.|Entry 1 already exists. Try the same deposit again. The database rejects the duplicate key. Use ID 2 for a new $40 deposit.',
  deposit+'\nCOMMIT;\n'+inspect,[[670,2]],
  'Troque apenas o primeiro valor em VALUES (1, 40). O saldo inicial já inclui o lançamento antigo.|Change only the first value in VALUES (1, 40). The starting balance already includes the old entry.',
  'O erro impede o COMMIT. Nesta etapa, o laboratório descarta a conexão ao reiniciar o exemplo. Em uma aplicação, trate a exceção, execute ROLLBACK e verifique se a operação original já foi confirmada antes de tentar de novo.|The error prevents COMMIT. This lab discards the connection when resetting the example. In an application, catch the error, roll back and verify whether the original operation committed before retrying.',
@@ -385,24 +385,24 @@ FROM orders GROUP BY prefix ORDER BY prefix;`,[['orders/year=2026/month=01/',3],
  [
  step('Vendas|Sales','Quanto cada loja vendeu?|How much did each store sell?',
  'A gerência pediu um relatório com três colunas, nesta ordem. Código da loja, quantidade de vendas e valor vendido. Exclua cancelados, ordene por loja e conserve os zeros à esquerda. Escreva a consulta a partir da tabela orders.|Management needs three columns in order. Return store code, sales count and sales amount. Exclude cancellations, sort by store and preserve leading zeros. Start from orders.',
- 'SELECT *\nFROM orders;',storeTotals,'Use COUNT(*), SUM(amount_brl) e GROUP BY store_id. A fonte contém uma linha por pedido.|Use COUNT(*), SUM(amount_brl) and GROUP BY store_id. There is one source row per order.',
- 'A conferência deve fechar em sete vendas e R$ 650. Guarde a consulta. Na terceira etapa ela será testada sem um item e com duas compras de mesmo valor.|Reconcile to seven sales and R$650. Keep your query. Step three tests it against a missing item and two equal-price sales.',{answer:report,shared:true}),
- step('Auditoria|Audit','O painel de uma loja perdeu R$ 40|A store dashboard is R$40 short',
+ 'SELECT *\nFROM orders;',storeTotals,'Use COUNT(*), SUM(amount) e GROUP BY store_id. A fonte contém uma linha por pedido.|Use COUNT(*), SUM(amount) and GROUP BY store_id. There is one source row per order.',
+ 'A conferência deve fechar em sete vendas e R$ 650. Guarde a consulta. Na terceira etapa ela será testada sem um item e com duas compras de mesmo valor.|Reconcile to seven sales and $650. Keep your query. Step three tests it against a missing item and two equal-price sales.',{answer:report,shared:true}),
+ step('Auditoria|Audit','O painel de uma loja perdeu R$ 40|A store dashboard is $40 short',
  'Na cópia há uma venda sem itens. Retorne só divergências, com código do pedido, valor da venda e soma dos itens. Confira também o que acontece ao voltar para a base intacta.|One sale in this copy has no items. Return discrepancies only, showing order ID, sale amount and line total. Check the intact data too.',
- 'SELECT order_id, amount_brl FROM orders ORDER BY order_id;',[[1006,40,null]],
+ 'SELECT order_id, amount FROM orders ORDER BY order_id;',[[1006,40,null]],
  'Agrupe items antes de ligar com orders. Preserve a venda mesmo sem par. Trate o NULL explicitamente.|Group items before joining orders. Keep unmatched orders and test NULL explicitly.',
- 'O 1006 é uma explicação possível neste teste. Uma diferença de R$ 40, sozinha, não prova a causa em outro sistema. Pergunte pela loja, pelo período e pelas regras de cancelamento.|1006 explains this exercise. A R$40 discrepancy alone does not establish the cause in another system. Ask about store, period and cancellation policy.',{answer:diagnostic,scenario:'audit'}),
+ 'O 1006 é uma explicação possível neste teste. Uma diferença de R$ 40, sozinha, não prova a causa em outro sistema. Pergunte pela loja, pelo período e pelas regras de cancelamento.|1006 explains this exercise. A $40 discrepancy alone does not establish the cause in another system. Ask about store, period and cancellation policy.',{answer:diagnostic,scenario:'audit'}),
  step('Pressão|Stress test','O relatório sobrevive a duas vendas iguais?|Can the report handle two equal-price sales?',
- 'Trouxemos sua consulta da primeira etapa. Execute nos três cenários. A falta de um item não deve reduzir vendas. Duas compras novas de R$ 60 devem acrescentar R$ 120 ao total.|Your report from step one is back. Run it in all three scenarios. A missing line must not lower sales. Two new R$60 sales should add R$120.',
- 'SELECT *\nFROM orders;',storeTotals,'Não use SUM(DISTINCT amount_brl). O identificador distingue compras com preços iguais.|Avoid SUM(DISTINCT amount_brl). IDs distinguish purchases with the same price.',
+ 'Trouxemos sua consulta da primeira etapa. Execute nos três cenários. A falta de um item não deve reduzir vendas. Duas compras novas de R$ 60 devem acrescentar R$ 120 ao total.|Your report from step one is back. Run it in all three scenarios. A missing line must not lower sales. Two new $60 sales should add $120.',
+ 'SELECT *\nFROM orders;',storeTotals,'Não use SUM(DISTINCT amount). O identificador distingue compras com preços iguais.|Avoid SUM(DISTINCT amount). IDs distinguish purchases with the same price.',
  'Uma fonte com uma linha por pedido simplifica a soma. Compare com agregar itens e reconciliar por pedido. A segunda leitura ajuda a localizar falhas. Explique em que situação usaria cada caminho.|One row per order simplifies the total. Compare this with aggregating lines and reconciling each order. The second approach helps locate issues. Explain when you would use each.',
  {answer:report,shared:true,scenario:'report',memo:'strategies'}),
- step('Entrega|Handoff','Como explicar R$ 650 em vendas e R$ 630 em caixa?|Why R$650 in sales and R$630 in cash?',
+ step('Entrega|Handoff','Como explicar R$ 650 em vendas e R$ 630 em caixa?|Why $650 in sales and $630 in cash?',
  'Volte à base original. Em uma linha, mostre vendas válidas, lançamentos líquidos e a soma dos lançamentos negativos, nessa ordem. Explique a diferença à gerência e diga se liberaria o relatório com o item ausente.|Use the original data. Return one row with eligible sales, net payments and the sum of negative postings, in that order. Explain the difference and decide whether to release the report with a missing item.',
- `SELECT SUM(amount_brl) AS sales
+ `SELECT SUM(amount) AS sales
 FROM orders WHERE canceled = 0;`,[[650,630,-20]],
  'Some cada tabela separadamente. Use uma subconsulta entre parênteses por medida para evitar multiplicar vendas.|Sum each table separately. One parenthesized subquery per measure avoids multiplying sales.',
- 'A diferença no caixa vem do estorno E09 de R$ 20 no pedido 1001. O item ausente era um incidente simulado em outra cópia. São duas investigações diferentes. Sua justificativa fica para revisão humana.|The cash difference comes from refund E09 for R$20 on order 1001. The missing item was a simulated incident in another copy. These are separate investigations. A human reviewer should evaluate your rationale.',
+ 'A diferença no caixa vem do estorno E09 de R$ 20 no pedido 1001. O item ausente era um incidente simulado em outra cópia. São duas investigações diferentes. Sua justificativa fica para revisão humana.|The cash difference comes from refund E09 for $20 on order 1001. The missing item was a simulated incident in another copy. These are separate investigations. A human reviewer should evaluate your rationale.',
  {answer:recon,memo:'handoff',deliver:true})
  ]
  ]

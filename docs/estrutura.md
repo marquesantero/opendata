@@ -2,6 +2,12 @@
 
 Proposta de arquitetura da informação e de formação. O nome ainda é provisório. [Abrir o protótipo](navegacao.html) · [Mapa da formação](navegacao.html#/pt/map) · [Guia de linguagem](guia-editorial.md) · [Pesquisa e decisões](referencias.md) · [Acervo de notebooks](modulos.md)
 
+## Moedas e datas nas duas edições
+
+Use [CaseFormat](locale.js) nas telas. Na Farol, `amount` indica o preço na moeda da edição e `amount_cents` indica centavos. Consulte o [guia editorial](guia-editorial.md) para dados de fontes externas. Mantenha os campos dos arquivos e do código iguais nos dois idiomas.
+
+Com o servidor local e o Chromium configurados como nos testes de SQL, execute `node tools/sql-web/check-locale.mjs`. O teste percorre as aulas, alterna idiomas e executa os contratos de moeda em Python e SQL.
+
 ## Uma entrada para cada intenção
 
 Quem precisa entender por que a receita dobrou pode desconhecer a palavra *fanout*. Quem pesquisa *fanout* talvez já conheça SQL e queira apenas um contraexemplo. Os dois precisam chegar à mesma situação com o menor número possível de desvios.
@@ -132,7 +138,7 @@ A [área 11](navegacao.html#/pt/grade/11.01) retoma [orquestração](navegacao.h
 - Em [Requisitos](navegacao.html#/pt/grade/11.01), transforme uma solicitação de atualização em um prazo. O [simulador de filas](navegacao.html#/pt/grade/11.02) separa espera de um evento e tempo para drenar a fila. Em [Armazenamento](navegacao.html#/pt/grade/11.03), leia durante uma publicação parcial e compare com um snapshot.
 - Pratique [contratos](navegacao.html#/pt/grade/11.04) com uma migração para centavos, [consistência](navegacao.html#/pt/grade/11.05) com uma resposta de cobrança perdida e [recuperação](navegacao.html#/pt/grade/11.06) com dois limites de tempo e um registro de decisão.
 - No [P11](navegacao.html#/pt/grade/P11), configure dois desenhos, escolha um que atenda à meta com o link ativo e simule a interrupção. Alterar a capacidade ou a frequência invalida o ensaio anterior. A entrega inclui diagramas em SVG, curvas de fila em CSV e decisões em JSON. O registro de justificativa pede revisão humana. Os eventos de replay são independentes do extrato financeiro e do modelo de volume.
-- O [kit de estudo](arch/P11.zip) traz [instruções](arch/README.md), um [ensaio SQLite](arch/recovery_lab.py), três consultas, três entradas e um verificador. Execute `python3 tools/dados_arquitetura.py --write` na raiz para gerar o kit com Node instalado. Sem `--write`, o comando confere o ZIP, cruza 54 cenários de capacidade com uma segunda implementação e testa cinco interrupções de transação. Execute `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-arch.mjs` com a configuração da área 07 para testar o portal.
+- O [kit de estudo](arch/P11.zip) traz [instruções](arch/README.md), um [ensaio SQLite](arch/recovery_lab.py), quatro consultas (incluindo os contratos BRL e USD), três entradas e um verificador. Execute `python3 tools/dados_arquitetura.py --write` na raiz para gerar o kit com Node instalado. Sem `--write`, o comando confere o ZIP, cruza 54 cenários de capacidade com uma segunda implementação e testa cinco interrupções de transação. Execute `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-arch.mjs` com a configuração da área 07 para testar o portal.
 
 ## Produto, comunicação e projeto final
 

@@ -1,4 +1,4 @@
-setup,run,workers,seconds,brl_per_worker_hour,rows_in,rows_out
+setup,run,workers,seconds,rate_per_worker_hour,rows_in,rows_out
 A,1,2,180,3,1000000,999000
 A,2,2,190,3,1000000,999000
 A,3,2,200,3,1000000,999000

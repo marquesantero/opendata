@@ -1,5 +1,5 @@
 const Capstone=(()=>{
- const asCSV=rows=>['event_id,order_id,posted_on,amount_brl',...rows.map(r=>r.join(','))].join('\n')+'\n'
+ const asCSV=rows=>['event_id,order_id,posted_on,amount',...rows.map(r=>r.join(','))].join('\n')+'\n'
  const files=()=>({...Architecture.files(),'orders.csv':sqlFiles['orders.csv'],'items.csv':sqlFiles['items.csv'],'delivery.csv':Quality.csv('clean'),'offset.csv':Quality.csv('offset'),'resend.csv':asCSV(Quality.copy('clean').reverse()),'release.py':productKit['release.py']})
  const parse=name=>files()[name].trim().split('\n').slice(1).map(row=>row.split(','))
  const orders=parse('orders.csv'),items=parse('items.csv'),entries=parse('payments.csv')
@@ -40,9 +40,9 @@ const Capstone=(()=>{
  const writing=(get,lang)=>Object.fromEntries(keys.map(k=>[k,get('p12-'+k+lang).trim()]))
  const complete=(p,text)=>final(p)&&keys.every(k=>text[k]?.trim())
  const labels=['correctness','failure','reproduction','decision']
- function evidence(p,text){
+ function evidence(p,text,currency='BRL'){
   if(!complete(p,text))throw Error('incomplete')
-  return {case:'P12 · Farol',as_of:'2026-02-08',currency:'BRL',metrics,history:facts,offset,
+  return {case:'P12 · Farol',as_of:'2026-02-08',currency,metrics,history:facts,offset,
    access:'aggregates_only',cost:Architecture.estimate(1,1,1),architecture:'Independent Orders and Payments. Durable log, versioned tables, per-key checks, atomic release pointer.',
    initial:{at:'17:40',decision:'hold',visible:'v1',close:'18:00',confirmed_at:'17:50',technical_result:'v3',approval:'Finance required'},
    unconfirmed:['v3','hold','v1'],scenario:{close:'17:45',decision:'hold',visible:'v1',check_again:'17:43',notify:['Finance','Operations','provider'],requires:'replacement confirmation and reconciliation'},

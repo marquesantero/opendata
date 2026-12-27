@@ -40,15 +40,15 @@ const SqlCourse=(()=>{
  function preview(name='orders'){
   const [columns,...rows]=sqlFiles[name+'.csv'].trim().split('\n').map(s=>s.split(','))
   const desc={orders:t('Uma linha por pedido. canceled vale 1 quando a compra foi cancelada.','One row per order. A canceled purchase has canceled = 1.'),items:t('Uma linha por posição do pedido.','One row per order line.'),payments:t('Uma linha por lançamento. Um valor negativo reduz o caixa.','One row per posting. Negative values reduce cash.')}
-  return `<div class="sqTabs">${Object.keys(desc).map(x=>pair('data-'+x,x,x===name)).join('')}</div><p>${desc[name]}</p>${table({columns,rows:rows.map(r=>r.map(x=>x||null))})}${file(name+'.csv')}`
+  return `<div class="sqTabs">${Object.keys(desc).map(x=>pair('data-'+x,x,x===name)).join('')}</div><p>${desc[name]}</p>${table({columns,rows:rows.map(r=>r.map((x,i)=>x&&columns[i].endsWith('_on')?CaseFormat.date(x,lang):x||null))})}${file(name+'.csv')}`
  }
  function join(i=0){
-  return `<div class="sqTabs">${[1001,1002].map((n,j)=>pair('order-'+j,t('Pedido ','Order ')+n,i===j)).join('')}</div><div class="sqItems"><strong>R$ ${i?80:120}</strong><span>→</span>${(i?[2]:[0,1]).map(x=>`<div>${Farol.art(x)}<b>${['A','B','C'][x]} · R$ ${[70,50,80][x]}</b></div>`).join('')}</div>`
+  return `<div class="sqTabs">${[1001,1002].map((n,j)=>pair('order-'+j,t('Pedido ','Order ')+n,i===j)).join('')}</div><div class="sqItems"><strong>${CaseFormat.money(i?80:120,lang)}</strong><span>→</span>${(i?[2]:[0,1]).map(x=>`<div>${Farol.art(x)}<b>${['A','B','C'][x]} · ${CaseFormat.money([70,50,80][x],lang)}</b></div>`).join('')}</div>`
  }
  function visual(s){
   const band=x=>`<div class="sqBand">${x.map(([k,v])=>`<div><strong>${k}</strong>${v}</div>`).join('')}</div>`
   switch(s.visual){
-   case 'labels':return band([['order_id',t('Pedido','Order')],['store_id',t('Loja','Store')],['amount_brl',t('Valor em reais','Amount in BRL')]])
+   case 'labels':return band([['order_id',t('Pedido','Order')],['store_id',t('Loja','Store')],['amount',t('Valor em reais','Amount in USD')]])
    case 'rates':return band([['5 / 7',t('Entregues','Delivered')],['4 / 5',t('No prazo entre entregues','On time among deliveries')],['4 / 7',t('No prazo entre válidos','On time among eligible')]])
    case 'scale':return band([['100 000',t('Registros','Records')],['1',t('Busca por ID','ID lookup')],['99%',t('Filtro amplo','Broad filter')]])
    case 'join':return `<div class="sqJoin">${join()}</div>`
@@ -87,7 +87,7 @@ const SqlCourse=(()=>{
   return `${inputs(d)}${extras(d)}
   <div class="workbench">
    <div class="codeHead"><b><span aria-hidden="true">❯</span> DuckDB SQL</b><div>${btn('undo',s.sessions?t('Reiniciar sessões','Reset sessions'):t('Restaurar','Reset'))}${file('source','.sql')}</div></div>
-   <div class="codeMount"><textarea spellcheck="false" aria-label="SQL">${esc(d.source)}</textarea></div>
+   ${CaseFormat.draftNotice(d.source,lang)}<div class="codeMount"><textarea spellcheck="false" aria-label="SQL">${esc(d.source)}</textarea></div>
    <div class="runline">${btn('run',play(d),'class="action"')}<span class="shortcut">Ctrl / ⌘ + Enter</span>${s.tip?btn('hint',t('Uma pista','Hint')):''}</div>
    <div class="terminal"><div class="resultHead"><b>${t('Resultado','Result')}</b>${s.sessions||!s.expected&&!s.loader?'':`<label><input type="checkbox" id="sqCheck" checked> ${t('Conferir exercício','Check exercise')}</label>`}</div><div class="pyResult" role="status" aria-live="polite">${t('Execute a consulta para ver o resultado aqui.','Run the query to see the result here.')}</div></div>
   </div>
@@ -129,7 +129,7 @@ const SqlCourse=(()=>{
   if(expected==='json'||expected==='json2'){
    try{
     const v=JSON.parse(rows[0][0])
-    return count===1&&columns.length===1&&(expected==='json'?v.order_id===1001&&v.store==='007'&&v.amount_brl===120:v.order_id===1002&&v.store==='7'&&v.amount_brl===80)
+    return count===1&&columns.length===1&&(expected==='json'?v.order_id===1001&&v.store==='007'&&v.amount===120:v.order_id===1002&&v.store==='7'&&v.amount===80)
    }catch{return false}
   }
   if(item.tie&&!/OVER\s*\([^)]*ORDER\s+BY[^)]*\bevent_id\b/i.test(sql.replace(/--[^\n]*|\/\*[\s\S]*?\*\//g,'')))return false
@@ -245,7 +245,7 @@ const SqlCourse=(()=>{
     timer=setTimeout(()=>d.controller.abort(),25000)
     loading=true
     d.pack=await s.loader(d.controller.signal)
-    d.pack.time=new Date().toLocaleString(lang?'en-US':'pt-BR')
+    d.pack.time=CaseFormat.timestamp(new Date(),lang)
     if(active!==d)return
     clearTimeout(timer)
     loading=false
@@ -278,7 +278,7 @@ const SqlCourse=(()=>{
     }
     if(expected){
      const ok=matches(expected,r,sql,s)
-     reviews.push(`<details><summary>${ok?'✓':'△'} ${L(label)}${ok?' · R$ '+r.rows.reduce((v,row)=>v+row[2],0):''}</summary>${table(r)}${ok?'':feedback({...d,item:{...s,expected}},r,sql)}</details>`)
+     reviews.push(`<details><summary>${ok?'✓':'△'} ${L(label)}${ok?' · '+CaseFormat.money(r.rows.reduce((v,row)=>v+row[2],0),lang):''}</summary>${table(r)}${ok?'':feedback({...d,item:{...s,expected}},r,sql)}</details>`)
      out.innerHTML=reviews.join('')
     }else if(s.sessions){
      const ok=matches(SqlLessons.sessionActions[d.turn][3],r,sql,s)

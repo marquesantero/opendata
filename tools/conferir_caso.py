@@ -18,7 +18,7 @@ eligible = [x for x in orders if x['canceled']=='0']
 def totals(rows,col):
     d=Counter()
     for x in rows:
-        d[x[col][:7]]+=D(x['amount_brl'])
+        d[x[col][:7]]+=D(x['amount'])
     return dict(d)
 
 def replay(messages):
@@ -26,7 +26,7 @@ def replay(messages):
     conflicts=set()
     for evt in messages:
         key=evt['id']
-        record=(evt['version'],evt['op'],evt.get('amount_brl'))
+        record=(evt['version'],evt['op'],evt.get('amount'))
         if key not in state or record[0]>state[key][0]:
             state[key]=record
         elif record[0]==state[key][0] and record!=state[key]:
@@ -46,16 +46,16 @@ class Farol(unittest.TestCase):
         self.assertEqual([statistics.mean([1,2,2,3,n]) for n in (42,92)],[10,20])
     def test_fanout(self):
         self.assertEqual(len({(x['order_id'],x['line_id']) for x in items}),len(items))
-        self.assertEqual(sum(D(o['amount_brl']) for o in orders[:2]),200)
-        self.assertEqual(sum(D(o['amount_brl']) for o in orders[:2] for i in items if i['order_id']==o['order_id']),320)
+        self.assertEqual(sum(D(o['amount']) for o in orders[:2]),200)
+        self.assertEqual(sum(D(o['amount']) for o in orders[:2] for i in items if i['order_id']==o['order_id']),320)
         for o in orders:
-            self.assertEqual(D(o['amount_brl']),sum(D(i['amount_brl']) for i in items if i['order_id']==o['order_id']))
+            self.assertEqual(D(o['amount']),sum(D(i['amount']) for i in items if i['order_id']==o['order_id']))
     def test_close(self):
         self.assertEqual(totals(eligible,'ordered_on'),{'2026-01':200,'2026-02':450})
         self.assertEqual(totals(payments,'posted_on'),{'2026-01':120,'2026-02':510})
-        self.assertEqual(sum(D(x['amount_brl']) for x in payments if x['event_id']!='E09'),650)
-        self.assertEqual(sum(D(x['amount_brl']) for x in payments),630)
-        ref={e['event_id']:D(e['amount_brl']) for e in payments}
+        self.assertEqual(sum(D(x['amount']) for x in payments if x['event_id']!='E09'),650)
+        self.assertEqual(sum(D(x['amount']) for x in payments),630)
+        ref={e['event_id']:D(e['amount']) for e in payments}
         corrupt={**ref,'E01':ref['E01']+10,'E02':ref['E02']-10}
         self.assertEqual(sum(corrupt.values()),sum(ref.values()))
         self.assertEqual([k for k in corrupt if corrupt[k]!=ref[k]],['E01','E02'])
@@ -83,7 +83,7 @@ class Farol(unittest.TestCase):
     def test_cost(self):
         for key,total,median,ontime in [('A','0.95',190,[0,0]),('B','1.30',130,[3,1])]:
             batch=[r for r in runs if r['setup']==key]
-            cost=sum(D(r['seconds'])*D(r['workers'])*D(r['brl_per_worker_hour']) for r in batch)/3600
+            cost=sum(D(r['seconds'])*D(r['workers'])*D(r['rate_per_worker_hour']) for r in batch)/3600
             self.assertEqual(cost,D(total))
             self.assertEqual(sum(int(r['rows_out']) for r in batch),2997000)
             seconds=[int(r['seconds']) for r in batch]
