@@ -15,9 +15,9 @@ A marca volta ao início. A busca e o idioma ficam sempre acessíveis. O rodapé
 
 ## Leitura de dia e à noite
 
-O botão com sol e lua fica entre a busca e os idiomas. Na primeira visita, o portal segue a preferência do sistema. Ao escolher um tema, o navegador guarda a opção em `open-data.theme` quando o armazenamento local está disponível. A mudança preserva o exercício e a posição na aula.
+O seletor entre a busca e os idiomas mostra uma paisagem para cada tema. Escolha Claro, Escuro ou Rosa. Na primeira visita, o portal segue a preferência do sistema. Ao escolher um tema, o navegador guarda a opção em `open-data.theme` quando o armazenamento local está disponível. A mudança preserva o exercício e a posição na aula.
 
-As cores dos dois temas ficam em [temas.css](temas.css). Nas próximas aulas, use as variáveis das superfícies, do texto, das seleções e dos avisos. Mantenha os rótulos de acerto e erro legíveis mesmo sem cor. A [ilustração da costa](assets/farol.js) é vetorial e funciona offline.
+As cores dos três temas ficam em [temas.css](temas.css). Nas próximas aulas, use as variáveis das superfícies, do texto, das seleções e dos avisos. Mantenha os rótulos de acerto e erro legíveis mesmo sem cor. A [ilustração da costa](assets/farol.js) é vetorial e funciona offline.
 
 ## Primeiros passos com dados
 
