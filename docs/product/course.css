@@ -1,0 +1,36 @@
+.pdCourse .pdScreen{background:var(--panel);border:1px solid var(--control);border-radius:12px;overflow:hidden}
+.pdTop,.pdRead,.pdRail,.pdDays{display:flex;align-items:center;gap:10px}
+.pdTop{justify-content:space-between;padding:9px 15px;background:var(--deep);color:#fff;font-size:13px}
+.pdCourse .igPanel .pdTop b{color:#fff;font:700 19px Space,Arial}
+.pdRead{align-items:stretch;gap:0}
+.pdRead section{flex:1;min-width:0;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.pdRead section+section{border-left:1px dashed var(--control)}
+.pdRead strong{font:700 26px Space,Arial;color:var(--ink)}
+.pdRead span,.pdRead small{font-size:14px}
+.pdAnswer{display:grid;gap:6px;font-weight:650}
+.pdAnswer textarea{resize:vertical;min-width:0;width:100%;font:400 16px/1.5 Sans,Arial;color:var(--ink);background:var(--panel);border:1px solid var(--control);padding:10px 12px;border-radius:8px}
+.pdRail{gap:0;align-items:flex-start;margin-block:16px}
+.pdRail small{flex:1;position:relative;display:grid;text-align:center;gap:6px;isolation:isolate;font:600 13px Space,Arial}
+.pdRail small:before{content:"";height:12px;width:12px;border-radius:50%;margin:auto;background:var(--panel);border:2px solid var(--control)}
+.pdRail small+small:after{content:"";height:2px;background:var(--control);position:absolute;width:calc(100% - 16px);left:calc(-50% + 8px);top:7px;z-index:-1}
+.pdRail .done:before,.pdRail small+small.done:after{background:var(--accent);border-color:var(--accent)}
+.pdDays i{height:20px;border-radius:4px;background:var(--panel);flex:1}
+.pdDays .used{background:var(--accent)}
+.pdDays .over{background:var(--logo-accent)}
+.pdLinks{display:grid;gap:6px}
+.pdLinks a{color:var(--accent);text-decoration:underline}
+.pdCourse .igPanel .pdStatus{margin-bottom:12px}
+.pdCourse .igPanel .igControls button:disabled{opacity:1;cursor:default}
+.pdCourse .deeper pre{white-space:pre-wrap}
+@media(max-width:560px){
+ .pdRead{flex-direction:column}
+ .pdRead section+section{border:0;border-top:1px dashed var(--control)}
+ .pdRead section{padding:10px 12px}
+ .pdRead strong{font-size:22px}
+ .pdRail small{font-size:11px}
+ .pdTop{flex-wrap:wrap;padding:8px 10px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .pdFerry{animation:ferryCrossing 45s ease-in-out infinite alternate}
+ @keyframes ferryCrossing{from{transform:translateX(-33px)}to{transform:translateX(18px)}}
+}

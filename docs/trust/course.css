@@ -1,0 +1,56 @@
+.dqCourse .igPanel{font-variant-numeric:tabular-nums}
+.dqCourse .igPanel .igControls button[aria-pressed=false]{background:var(--panel);color:var(--accent)}
+.dqCourse .igPanel .igControls button{white-space:normal;text-align:left;line-height:1.45}
+.dqCourse .igPanel .igControls strong{font-size:14px}
+.dqCourse .igPanel button:disabled{opacity:1}
+.dqCourse .igPanel summary,.dqCourse .downloads a{cursor:pointer;color:var(--accent);font-weight:650}
+.dqNotice,.dqRule{background:var(--panel);padding:12px;border-radius:8px;border-inline-start:3px solid var(--accent);font-weight:550;overflow-wrap:anywhere}
+.dqRule{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.dqRule strong{color:var(--accent)}
+.dqPair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;margin:6px auto 22px;max-width:560px}
+.dqPair>div{color:var(--ink);background:var(--panel);display:grid;text-align:center;gap:4px;padding:14px 6px 24px;mask:linear-gradient(#000 0 0) top/100% calc(100% - 8px) no-repeat,linear-gradient(135deg,#000 50%,transparent 51%) left bottom/16px 9px repeat-x,linear-gradient(225deg,#000 50%,transparent 51%) right bottom/16px 9px repeat-x}
+.dqPair strong{font-size:16px;padding-bottom:9px;border-bottom:1px dashed var(--control);margin:0 12px}
+.dqPair b,.dqPair>span{font:700 clamp(21px,3vw,36px)/1.4 Space,Arial}
+.dqPair>span{color:var(--accent)}
+.dqPair small{font-size:14px;color:var(--sub)}
+.dqAmounts{background:var(--panel);border-radius:10px;overflow:hidden}
+.dqAmounts>div{display:grid;grid-template-columns:1fr repeat(3,1.25fr);padding:6px 14px;text-align:right}
+.dqAmounts>div+div{border-top:1px solid var(--line)}
+.dqAmounts>div>:first-child{text-align:left}
+.dqAmounts .mismatch{background:color-mix(in srgb,#f1a335 20%,var(--panel));box-shadow:inset 4px 0 #da8025}
+.dqFreq,.dqCost{display:grid;grid-template-columns:45px 1fr 80px;align-items:center;gap:8px}
+.dqCost{margin:12px 0;grid-template-columns:20px 1fr 90px}
+.dqFreq>div,.dqCost>div{display:flex;background:var(--line);height:18px;border-radius:4px;overflow:hidden}
+.dqCost>div{height:28px}
+.dqFreq i,.dqCost i{background:var(--accent)}
+.dqCost i:nth-child(2){background:#dd8135}
+.dqCost i:nth-child(3){background:repeating-linear-gradient(-45deg,#637a98 0 4px,#c7d8e7 4px 7px)}
+.dqCost b:last-child,.dqFreq span{text-align:right}
+.dqViz{margin-block:18px}
+.dqGrid{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:440px;margin:18px auto}
+.dqGrid span{background:var(--accent);border-radius:3px;aspect-ratio:1}
+.dqGrid span.late{border:3px solid #d67527;background:var(--panel);border-radius:50%}
+.dqUpload,.dqUpload input{display:block;max-width:100%;line-height:1.5}
+.dqUpload input{font-size:14px;margin-block:6px}
+#dqCSV{display:block;width:100%;resize:vertical;white-space:pre;background:var(--panel);color:var(--ink);border:1px solid var(--control);border-radius:8px;padding:12px;font:14px/1.65 monospace}
+.dqCourse .igNumbers{grid-template-columns:repeat(3,minmax(0,1fr));overflow-wrap:anywhere}
+@media(max-width:540px){
+ .dqCourse .igPanel{padding:12px 10px}
+ .dqCourse .igPanel .igControls strong{flex-basis:100%}
+ .dqAmounts>div{padding:6px;font-size:13px}
+ .dqPair{gap:6px}
+ .dqPair strong{font-size:14px;margin:0 5px}
+ .dqPair small{font-size:12px}
+ .dqGrid{gap:3px}
+ .dqGrid span.late{border-width:2px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .dqScope{transform-origin:92px 54px;animation:dqScan 24s ease-in-out alternate infinite}
+ @keyframes dqScan{from{transform:rotate(-4deg)}to{transform:rotate(7deg)}}
+}
+.dqLegend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px}
+.dqLegend span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:4px;border-radius:2px;background:var(--accent);vertical-align:-1px}
+.dqLegend span:nth-child(2):before{background:#dd8135}
+.dqLegend span:nth-child(3):before{background:repeating-linear-gradient(-45deg,#637a98 0 4px,#c7d8e7 4px 7px)}
+.dqCourse .downloads{flex-wrap:wrap}
+.dqCourse .downloads a{overflow-wrap:anywhere}

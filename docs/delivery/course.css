@@ -1,0 +1,47 @@
+.study details.skillGuide{margin:16px 0 20px;font-size:15px;line-height:1.55}
+.study details.skillGuide summary,.opsKit,.opsCourse .igPanel summary{color:var(--accent);font-weight:650;cursor:pointer}
+.study details.skillGuide p{margin:10px 0;font-size:16px}
+.study .skillGuide pre{padding:10px 14px;border-left:3px solid var(--accent);background:var(--panel);overflow:auto}
+.opsCourse .igPanel .igControls button[aria-pressed=false]{color:var(--accent);background:var(--panel)}
+.opsCourse .igPanel .fileRead pre{max-height:300px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere}
+.opsCourse .igPanel .igControls button:disabled{opacity:1;color:var(--sub);background:transparent}
+.opsKit{display:inline-block;margin:8px 0}
+.opsClock{display:flex;justify-content:space-between;align-items:baseline;border-block-start:1px dashed var(--control);padding-top:8px}
+.opsClock b{font:700 24px Space,Arial;font-variant-numeric:tabular-nums}
+.opsNotice{padding:10px 12px;border-left:3px solid var(--accent);background:var(--panel);border-radius:0 8px 8px 0;font-weight:600;overflow-wrap:anywhere}
+.opsGraph{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:92px 92px;align-items:center;justify-items:center;background:radial-gradient(var(--line) 1px,transparent 1px) 0 0/13px 13px}
+.opsGraph svg{width:100%;height:100%;position:absolute;inset:0;pointer-events:none;fill:none;stroke:var(--sub);stroke-width:1.65;stroke-linejoin:round}
+.opsCourse .opsGraph button{line-height:1.25;display:grid;gap:4px;justify-items:center;position:relative;width:78%;background:var(--panel);border:1px solid var(--control);border-radius:10px;color:var(--ink);padding:10px 1px;grid-row:1/3}
+.opsCourse .opsGraph button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:3px}
+.opsCourse .opsGraph small{font-size:12px}
+.opsGraph .receive{grid-column:1}
+.opsGraph .validate{grid-column:2}
+.opsCourse .opsGraph .apply{grid-column:3;grid-row:1}
+.opsCourse .opsGraph .audit{grid-column:3;grid-row:2}
+.opsGraph .publish{grid-column:4}
+.opsGraph .running{background:#ffcf78!important;color:#173a48!important}
+.opsGraph .done{background:var(--accent)!important;color:var(--on-accent)!important}
+.opsGraph .failed{background:#a53322!important;color:#fff!important}
+.opsGraph .blocked{border-style:dashed!important}
+.opsCourse .igPanel ul{list-style:none;padding:0}
+.opsCourse .igPanel th{white-space:nowrap}
+.opsCourse .opsGraph button b{color:inherit}
+@media(max-width:1040px){
+ .opsCourse .opsGraph button{font-size:13px;width:82%}
+}
+@media(max-width:590px){
+ .opsGraph{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,83px)}
+ .opsCourse .opsGraph button{grid-column:1/3;width:42%;font-size:14px}
+ .opsCourse .opsGraph .receive{grid-row:1}
+ .opsCourse .opsGraph .validate{grid-row:2}
+ .opsCourse .opsGraph .apply,.opsCourse .opsGraph .audit{grid-row:3;width:86%}
+ .opsCourse .opsGraph .apply{grid-column:1}
+ .opsCourse .opsGraph .audit{grid-column:2}
+ .opsCourse .opsGraph .publish{grid-row:4}
+ .opsGraph button{z-index:1}
+}
+@media(prefers-reduced-motion:no-preference){
+ .stationSignal{animation:stationSignal 7s ease-in-out infinite alternate}
+ @keyframes stationSignal{to{fill:#60b18f}}
+ .opsGraph button{transition:background-color .25s}
+}

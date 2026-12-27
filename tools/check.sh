@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+node tools/grade.cjs
+node tools/conferir_mapa.cjs
+node tools/conferir_aulas.cjs
+node tools/conferir_python.cjs
+python3 tools/conferir_caso.py
+for script in tools/dados_*.py; do
+  python3 "$script"
+done

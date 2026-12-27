@@ -1,0 +1,41 @@
+.processingCourse .igPanel{font-variant-numeric:tabular-nums}
+.processingCourse .igPanel .igControls button[aria-pressed=false]{color:var(--accent);background:var(--panel)}
+.processingCourse .igPanel .igControls strong{margin-right:4px}
+.processingCourse .igPanel h3{margin-block:20px 8px;font-size:19px}
+.processingCourse .igNumbers{grid-template-columns:repeat(3,minmax(0,1fr));overflow-wrap:anywhere}
+.procGantt{display:grid;gap:6px;padding:12px 0}
+.procGantt>div{display:grid;grid-template-columns:26px 1fr;align-items:center}
+.procAxis,.procLane,.procTime,.procBars>div,.procBins strong{display:flex;align-items:center}
+.procAxis,.procBins strong{justify-content:space-between}
+.procAxis{font:13px monospace}
+.procLane,.procTime{background:repeating-linear-gradient(120deg,transparent 0 5px,var(--line) 5px 7px);border-radius:6px;overflow:hidden}
+.procLane span,.procTime span{line-height:32px;font-weight:700;text-align:center;color:var(--on-accent);background:linear-gradient(to right,#f6ba63 0 var(--setup,0%),var(--accent) var(--setup,0%));box-shadow:inset -2px 0 var(--tone1)}
+.procLane span:nth-child(even),.procTime span:nth-child(2){background:linear-gradient(to right,#f6ba63 0 var(--setup,0%),#316374 var(--setup,0%));color:white}
+.procTime span:last-child{background:#f6ba63;color:#173c4a}
+.procLane span{font-size:13px;text-shadow:0 1px 2px #18384366}
+.procBars>div{gap:8px;margin-bottom:6px;display:grid;grid-template-columns:26px 1fr 38px}
+.procBars span{height:14px;border-radius:0 4px 4px 0;background:var(--accent)}
+.procBars>div:first-child span{background:#db803a}
+#procHot{width:100%;accent-color:var(--accent);margin:10px 0;cursor:pointer}
+.procBins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.procBins>div{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px}
+.procBins strong{padding-bottom:6px;margin-bottom:6px;border-bottom:1px dashed var(--control)}
+.procBins strong b{color:var(--accent)}
+.procBins span{display:block;padding:4px 7px;font-size:14px;border-radius:5px}
+.procBins .new{background:var(--accent);color:var(--on-accent)}
+.procHistory summary{cursor:pointer;color:var(--accent);font-weight:650}
+.procChecklist{padding:0;list-style:none}
+.processingCourse .igPanel p{margin-bottom:4px}
+@media(max-width:540px){
+ .processingCourse .igPanel{padding:12px 10px}
+ .processingCourse .igPanel .igControls strong{flex-basis:100%}
+ .procBins>div{padding:6px 4px}
+ .procBins span,.procBins strong{padding:3px 0;font-size:12px;text-align:center}
+ .procLane span{font-size:11px}
+ .processingCourse .igPanel .igTrack span{padding:5px 1px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .procBoxes{animation:moveParcel 20s ease-in-out alternate infinite}
+ @keyframes moveParcel{from{transform:translateX(-42px)}to{transform:translateX(2px)}}
+ .procBars span{transition:width .12s ease-out}
+}

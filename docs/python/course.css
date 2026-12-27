@@ -1,0 +1,92 @@
+
+:is(.pythonCourse,.sqlCourse,.ingestCourse){--keyword:#873452;--string:#176a52;--num:#984710}
+[data-theme=dark] :is(.pythonCourse,.sqlCourse,.ingestCourse){--keyword:#ffaeaa;--string:#9de2bf;--num:#ffd087}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .activity{min-width:0}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .activity p{max-width:67ch}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .kicker{scroll-margin-top:20px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .basket{display:flex;align-items:center;gap:6%;padding:13px 22px;border-radius:12px;background:var(--tone1);justify-content:space-around}
+.basket>div{display:flex;align-items:center;gap:10px;font-size:15px}
+.basket b{display:block;font:700 21px Space}
+.basket svg{width:48px;height:48px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) pre,.folders,.codeMount textarea,:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-scroller{font:15px/1.6 ui-monospace,'DejaVu Sans Mono',Consolas,monospace;font-variant-ligatures:none}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) pre,.folders{margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere;padding:16px 18px;border-radius:9px;background:var(--wash);color:var(--ink);max-height:370px;overflow:auto;text-align:left}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) pre.chosen{box-shadow:inset 4px 0 var(--accent)}
+.folders span{display:block}
+.workbench,.gitlab{border:1px solid var(--control);border-radius:14px;background:var(--panel);overflow:hidden;margin:18px 0;min-width:0}
+.codeHead,.runline,.gitHead{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;padding:9px 17px;flex-wrap:wrap}
+.codeHead,.gitHead{background:var(--wash);border-bottom:1px solid var(--line)}
+.codeHead span{color:var(--accent);margin-right:7px;font-weight:800}
+.codeHead>div,.runline{display:flex;gap:16px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) :is(.workbench,.deeper,.gitlab,.handoff) button:not(.action){font-size:14px;color:var(--accent);font-weight:700;padding:5px 0}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .downloads button{padding:7px 12px!important;background:var(--panel);border-radius:8px;border:1px solid var(--line)}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) button:not(.action):hover{text-decoration:underline;text-underline-offset:4px}
+.codeMount{min-height:110px}
+.codeMount textarea{border:0;width:100%;min-height:167px;resize:vertical;display:block;padding:14px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-editor{color:var(--ink);background:var(--panel);font-size:16px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-scroller{max-height:clamp(265px,50vh,485px);overflow:auto;overscroll-behavior:auto}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-gutters{color:var(--sub);background:var(--panel);border:0;border-right:1px solid var(--line)}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-lineNumbers .cm-gutterElement{padding:0 11px;min-width:42px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-activeLine,:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-activeLineGutter{background:color-mix(in srgb,var(--tone1) 32%,transparent)}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-focused .cm-activeLineGutter{color:var(--accent);font-weight:700}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-content{padding:13px 0;caret-color:var(--ink)}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-editor.cm-focused{outline:2px solid var(--accent);outline-offset:-2px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-line{padding:0 14px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-cursor{border-color:var(--ink)}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-editor .cm-selectionBackground,:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-editor.cm-focused .cm-selectionBackground{background:var(--pick)}
+.runline{border-top:1px solid var(--line);justify-content:start;padding:12px 18px}
+.runline button:last-child{margin-left:auto}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .runline .action{display:flex;align-items:center;gap:8px;border-radius:9px;font-size:15px}
+.shortcut{font-size:13px;color:var(--sub)}
+.terminal{padding:14px 18px 17px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--wash) 60%,var(--panel));font-size:15px;line-height:1.55}
+.pyResult{color:var(--sub);margin-top:4px}
+.pyResult .reason{color:var(--ink);font-size:16px;max-width:none}
+.pyResult pre{padding:0;margin:6px 0 0;background:none;max-height:230px;tab-size:4}
+.pyResult .reason pre{font-size:14px;margin-bottom:5px}
+.pyResult .reason button{margin-left:8px}.pyResult details{margin-top:10px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .fileRead{margin:12px 0;font-size:15px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .fileRead pre{white-space:pre;font-size:14px}
+.runnerArgs{display:grid;gap:6px;font-size:15px;font-weight:600}
+.runnerArgs select{width:100%;max-width:100%}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .deeper h3{margin-top:15px;font-size:18px}
+:is(.pythonCourse,.sqlCourse,.ingestCourse) .explain{margin:16px 0}
+.gitFiles{display:grid;gap:8px;padding:16px 20px}
+.gitFiles label{display:flex;gap:10px;align-items:center;font-size:16px;cursor:pointer}
+.gitFiles input{width:18px;height:18px}
+.gitlab :is(.gitGraph,.gitCode,p,.action){margin:16px 20px}
+.gitlab .action{max-width:calc(100% - 40px);overflow-wrap:anywhere}
+.gitHead{font-weight:700}
+.gitGraph{display:flex;align-items:center;gap:0;font-size:16px}
+.gitGraph span{border-radius:50%;background:var(--wash);color:var(--ink);width:35px;line-height:35px;text-align:center;font-weight:700}
+.gitGraph .here{background:var(--accent);color:var(--on-accent)}
+.gitGraph b{margin-left:14px}
+.gitGraph i{width:30px;height:2px;background:var(--control)}
+.gitCode del{color:var(--warn-text);background:var(--warn);text-decoration:none}
+.gitCode ins{color:var(--good-text);background:var(--good);text-decoration:none}
+@media(prefers-reduced-motion:no-preference){.workshop .cursor{animation:typeHere 3.8s ease-in-out infinite}@keyframes typeHere{0%,30%,60%,100%{opacity:1}45%{opacity:.12}}}
+@media(max-width:650px){
+ :is(.pythonCourse,.sqlCourse,.ingestCourse) .basket{gap:4px;padding:10px 5px}.basket>div{flex-direction:column;gap:2px;text-align:center;font-size:14px}
+ .basket svg{width:39px;height:39px}.basket b{font-size:18px}
+ .shortcut{display:none}.codeHead,.runline,.gitHead{gap:8px;padding:9px 12px}.codeHead>div{gap:10px}
+ :is(.pythonCourse,.sqlCourse,.ingestCourse) pre,:is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-scroller{font-size:14px}
+ :is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-lineNumbers .cm-gutterElement{min-width:30px;padding:0 6px}
+ :is(.pythonCourse,.sqlCourse,.ingestCourse) .cm-line{padding:0 8px}
+ :is(.pythonCourse,.sqlCourse,.ingestCourse) .pathway button{overflow-wrap:anywhere;font-size:clamp(11px,3.15vw,15px)}
+ .gitlab :is(.gitGraph,.gitCode,p,.action){margin:12px}
+ .terminal{padding:12px}
+}
+
+
+.pyStart{display:inline-block;padding:12px 0 3px;font-size:16px;font-weight:700;color:var(--accent)}
+.pyStart:hover{text-decoration:underline}
+.resultHead,.resultHead label,.trace label{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.resultHead label{font-size:14px;color:var(--sub);cursor:pointer}
+.resultHead input{width:16px;height:16px;cursor:pointer}
+.trace{padding:15px 19px;border-radius:13px;background:var(--wash);font-size:16px}
+.trace .picks{margin-top:10px}
+.trace .picks button{padding:6px 12px;min-height:36px}
+.trace .traceResult{display:flex;align-items:center;flex-wrap:wrap;gap:8px 17px;margin-top:12px}
+.trace .traceResult small{display:block;width:100%;font-size:15px}
+.trace .traceResult code{padding:0}
+.trace input{max-width:135px}
+.recovery button{color:var(--accent);font-size:15px;font-weight:700}
+

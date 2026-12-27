@@ -1,0 +1,82 @@
+.secCourse .igPanel{font-variant-numeric:tabular-nums}
+.secCourse .igPanel summary,.secKit,.secHead button{cursor:pointer;color:var(--accent);font-weight:650}
+.secCourse .igPanel .igControls button{white-space:normal;text-align:left;line-height:1.4}
+.secCourse .igPanel .igControls button[aria-pressed=false]{background:var(--panel);color:var(--accent)}
+.secCourse .igPanel .igControls button:disabled{background:transparent;color:var(--sub);opacity:1}
+.secHead,.secRoute,.secPath{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.secHead button{padding:6px 0;font-size:14px}
+.secInput>.igControls{margin:6px 0 12px}
+.secNotice,.secCard{padding:12px 14px;background:var(--panel);border-radius:9px;overflow-wrap:anywhere}
+.secNotice{border-left:3px solid var(--accent);font-weight:550}
+.secCard{display:grid;gap:2px;flex:1;min-width:0}
+.secCard small,.secCard span{font-size:14px}
+.secCard strong{font:700 20px/1.3 Space,Arial}
+.secRoute{margin:18px 0 14px;color:var(--ink)}
+.secManifest{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.secCourse .secManifest button{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:7px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--control);border-radius:9px;padding:10px 12px;min-width:0;line-height:1.25;color:var(--ink)}
+.secManifest button span{font-size:14px;width:19px;height:19px;border-radius:5px;border:1px solid var(--control);display:grid;place-items:center;font-weight:700;grid-row:1/-1}
+.secManifest button[aria-pressed=true] span{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.secManifest button[aria-pressed=false]{border-style:dashed;background:transparent}
+.secManifest small,.secChecks button,.secPath span,.secLineage span{font:13px/1.5 monospace;overflow-wrap:anywhere}
+.secManifest small{color:var(--sub)}
+.secManifest button:hover,.secChecks button:hover{border-color:var(--accent)}
+.secChecks{display:flex;flex-wrap:wrap;gap:6px}
+.secChecks button,.secPath span,.secLineage span{background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:7px 11px;border-radius:8px}
+.secChecks button[aria-pressed=true],.secMatrix button.yes{background:var(--accent);color:var(--on-accent)}
+.secPath{justify-content:center;flex-wrap:wrap}
+.secMatrix{padding:10px 12px;border-radius:10px;background:var(--panel)}
+.secMatrix>div{display:grid;grid-template-columns:minmax(120px,1.6fr) repeat(3,1fr);gap:8px;text-align:center;align-items:center;font-size:14px;padding:5px 0}
+.secMatrix>div>:first-child{text-align:left;overflow-wrap:anywhere}
+.secCourse .secMatrix button{border:1px solid var(--line);border-radius:6px;font-size:19px;line-height:1.8}
+.secMatrix button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.secRedact{display:grid;gap:6px}
+.secCourse .secRedact button{display:grid;grid-template-columns:1fr 2fr;gap:10px;background:var(--panel);border-radius:8px;padding:12px;text-align:left;align-items:center}
+.secRedact button span{font:14px monospace;overflow-wrap:anywhere}
+.secRedact button[aria-pressed=true]{border:1px dashed var(--control);background:transparent}
+.secLineage>div{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center;position:relative}
+.secLineage>div+div{margin-top:26px}
+.secLineage>div+div:before{content:'↓';position:absolute;left:136px;top:-26px;font-size:17px}
+.secLineage>div>div{display:flex;gap:6px;flex-wrap:wrap}
+.secLineage span{font-weight:bold}
+.secLineage>div:first-child span{color:var(--on-accent);background:var(--accent)}
+.secCourse .igPanel ul{list-style:none;padding:0}
+.secCourse .igPanel pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:1050px){
+ .secCourse .secManifest button{grid-template-columns:22px minmax(0,1fr);gap:2px 5px}
+ .secManifest button span{grid-row:1/3}
+ .secManifest small{grid-column:2}
+}
+@media(max-width:560px){
+ .secCourse .igPanel{padding:10px}
+ .secHead,.secRoute{gap:5px}
+ .secCourse .secManifest button{padding:8px 4px;font-size:13px;overflow-wrap:anywhere}
+ .secHead button,.secManifest small{font-size:11px}
+ .secManifest small{grid-column:1/3;text-align:center}
+ .secManifest button span{grid-row:1}
+ .secCard{padding:9px}
+ .secCard strong{font-size:16px}
+ .secCard span,.secCard small{font-size:12px}
+ .secMatrix{padding:6px}
+ .secMatrix>div{grid-template-columns:minmax(76px,1.65fr) repeat(3,1fr);font-size:11px;gap:5px}
+ .secLineage>div{grid-template-columns:73px 1fr;gap:5px}
+ .secLineage>div+div:before{left:99px}
+ .secCourse .igPanel button{max-width:100%;overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:no-preference){
+ .bridgeSpan{transform-origin:116px 96px;animation:raiseBridge 32s ease-in-out infinite alternate}
+ @keyframes raiseBridge{0%,12%{transform:rotate(-2deg)}85%,100%{transform:rotate(-20deg)}}
+}
+.secDiff{background:var(--panel);border-radius:9px;padding:10px}
+.secDiff>div{display:grid;grid-template-columns:1.4fr repeat(3,1fr);align-items:center;padding:7px 2px;text-align:center;gap:5px}
+.secDiff>div>:first-child{text-align:left}
+.secDiff>div+div{border-top:1px solid var(--line)}
+.secDiff strong{color:var(--accent)}
+.secCourse .secMatrix button:not(.yes){color:var(--sub);background:var(--panel)}
+@media(max-width:540px){.secDiff{padding:6px;font-size:12px}}
+@media(prefers-reduced-motion:no-preference){
+ .bridgeCables{animation:liftCables 32s ease-in-out infinite alternate}
+ @keyframes liftCables{
+  0%,12%{d:path("M116 26 188.82 89.45M116 26 143.88 92.02")}
+  85%,100%{d:path("M116 26 183.23 67.28M116 26 141.29 83.60")}
+ }
+}

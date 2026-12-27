@@ -1,0 +1,85 @@
+/* A sala de SQL compartilha a bancada e o editor da oficina de programação. */
+.sqlCourse .unit-index a{padding-block:8px}
+.sqlCourse .kicker,.sqInfo,.sqOptions,.sqTabs,.sqLabs,.sqItems,.sqBand,.sqBars{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sqlCourse .kicker,.sqInfo{justify-content:space-between}
+.sqlCourse .kicker a,.sqlCourse .sqOptions,.sqlCourse .sqTabs,.sqSource,.sqFurther p,.sqLabs{font-size:15px}
+.sqlCourse .kicker a{font-weight:600}
+.sqlCourse button[hidden],.sqlCourse [hidden],.sqOptions:not(:has(button:not([hidden]))){display:none!important}
+.sqlCourse .coast{border-radius:9px}
+.sqlCourse .sqBand,.sqJoin,.sqBars{padding:15px 20px;background:var(--tone1);border-radius:12px;font-size:14px;line-height:1.45}
+.sqBand>div{flex:1;min-width:max-content}
+.sqBand strong,.sqItems strong{display:block;font:700 17px/1.55 Space,Arial}
+.sqBand strong,.sqBand button,.sqOptions button,.sqPreview>button{font-weight:700;color:var(--accent)}
+.sqBand strong{letter-spacing:.01em}
+.sqOptions,.sqPreview>button{margin:8px 0}
+.sqOptions select{padding:5px 12px}
+.sqTabs,.sqLabs{gap:6px}
+.sqLabs{margin:16px 0 23px}
+.sqTabs button,.sqlCourse .sqLabs a{padding:6px 13px;font-weight:650;border-radius:9px;background:var(--wash);color:var(--accent);border:1px solid var(--line)}
+.sqTabs [aria-pressed=true],.sqlCourse .sqLabs [aria-current]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.sqPreview{margin:10px 0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.sqPreview p,.sqFurther p{margin:10px 0}
+.sqItems{margin-top:7px;justify-content:center;gap:18px;min-height:66px}
+.sqItems>div{display:flex;align-items:center;gap:6px}
+.sqItems svg{width:54px}
+.sqBars{flex-wrap:nowrap;justify-content:space-between;align-items:flex-end;font-size:13px;font-variant-numeric:tabular-nums;text-align:center}
+.sqBars div{flex:1}
+.sqBars span{display:block;border-radius:4px 4px 0 0;background:var(--accent);margin:6px auto;max-width:37px}
+.sqBars div:last-child span{background:var(--num)}
+:is(.sqlCourse,.ingestCourse) .sqTable{width:100%;overflow:auto;max-height:360px;border-radius:8px;border:1px solid var(--line);background:var(--panel);margin:7px 0 10px;color:var(--ink)}
+:is(.sqlCourse,.ingestCourse) .sqTable table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font:14px/1.55 ui-monospace,Consolas,monospace;white-space:pre}
+.sqTable td,.sqTable th{padding:8px 14px;border-bottom:1px solid var(--line)}
+.sqTable th{background:var(--tone1);color:var(--ink);position:sticky;top:0}
+.sqTable tr:last-child td{border:0}
+.sqTable tbody tr:hover{background:var(--wash)}
+.sqTable .numeric{text-align:right}
+.sqTable i{color:var(--keyword);font-weight:600}
+.sqlCourse .sqPlan{white-space:pre;font:13px/1.32 monospace;max-height:440px;background:var(--panel);padding:10px;overflow:auto}
+.sqlCourse .pyResult .sqOK{font-weight:700;color:var(--accent);margin-top:6px}
+.sqlCourse .sqInfo{font-size:14px;min-height:27px}
+.sqlCourse .sqTimeline{display:grid;grid-template-columns:repeat(4,1fr);list-style:none;gap:8px;padding:0;margin-top:5px}
+.sqTimeline li{border:1px solid var(--line);background:var(--wash);padding:9px 12px;border-radius:8px;font-size:14px}
+.sqTimeline [aria-current]{border-color:var(--accent);background:var(--tone1)}
+.sqTimeline span{display:block;font:700 18px/1.5 Space}
+.sqSource,.sqFurther{padding:16px 20px;border-radius:12px;background:var(--tone1);margin-bottom:18px}
+.sqSource input{display:block;max-width:100%;margin:8px 0}
+.sqSource small{display:block;font-size:14px}
+.sqSource #apiState{margin-top:5px}
+.sqFurther h3{font-size:20px}
+.sqFurther .sqLabs{margin:10px 0 0}
+.sqlCourse .sqHistory details{margin:12px 0}
+.sqlCourse .sqHistory button{font-weight:650;color:var(--accent)}
+.sqlCourse details>summary{cursor:pointer}
+.sqlCourse .activity .hintBox{font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+ .quay .ferry{animation:sqTide 14s ease-in-out infinite alternate}
+ @keyframes sqTide{0%{transform:translate(-15px,1px)}48%{transform:translate(-5px,-1px)}100%{transform:translate(5px,1px)}}
+}
+@media(max-height:815px){.sqlCourse aside{position:static}}
+@media(max-width:950px){
+ .sqlCourse .sqTimeline{grid-template-columns:1fr 1fr}
+ .sqBars{gap:4px;padding:12px;font-size:12px}
+ .sqlCourse .sqBand{gap:10px;padding:12px 14px}
+ .sqlCourse .sqBand strong{font-size:15px}
+}
+@media(max-width:520px){
+ .sqBand>div{min-width:0;flex:1 0 25%}
+ .sqlCourse .sqBand{font-size:12px;gap:7px;overflow-wrap:anywhere}
+ .sqlCourse .sqBand strong{font-size:13px}
+ .sqItems{gap:7px;font-size:12px}
+ .sqItems svg{width:38px}
+ .sqItems>div{flex-direction:column}
+ .sqLabs a,.sqlCourse .sqLabs a,.sqTabs button{font-size:14px;padding:6px 9px}
+ .sqSource,.sqFurther,.sqJoin{padding:12px}
+ .sqTable td,.sqTable th{padding:7px 10px}
+ .sqlCourse .kicker a{font-size:14px}
+ .sqlCourse .workbench .codeHead,.sqlCourse .terminal{padding-inline:12px}
+ .sqlCourse .workbench .codeHead>div{gap:10px}
+ .sqlCourse .workbench .codeHead b span{display:none}
+}
+.sqLabs a{display:inline-block;padding:7px 12px;border:1px solid var(--line);border-radius:9px;font-size:15px;font-weight:700;color:var(--accent);background:var(--panel)}
+.sqlCourse .sqInfo button:disabled{opacity:.5;cursor:default;text-decoration:none}
+.sqChart{color:var(--ink);margin:9px 0 14px}
+.sqChart>div{display:grid;grid-template-columns:1fr auto;gap:5px 12px;margin:12px 2px;font-size:14px;font-variant-numeric:tabular-nums}
+.sqChart i{grid-column:1 / -1;height:8px;border-radius:0 6px 6px 0;background:var(--accent)}
+.sectioncover .pyStart{margin-right:18px}

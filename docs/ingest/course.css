@@ -1,0 +1,74 @@
+/* O cais e a área de conferência usam as cores da própria loja. */
+.ingestCourse .kicker,.igReceipt,.igControls,.igClock{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ingestCourse .kicker,.igReceipt{justify-content:space-between}
+.ingestCourse .unit-index a{padding-block:9px}
+.ingestCourse .kicker button,.ingestCourse .fileRead button,.ingestCourse .igList button{color:var(--accent);font-size:15px;font-weight:700}
+.ingestCourse .coast{border-radius:9px}
+.ingestCourse [hidden],.igControls:not(:has(button:not([hidden]))){display:none!important}
+.igPanel{border:1px solid var(--line);padding:16px 18px;border-radius:15px;background:var(--tone1);font-size:15px;line-height:1.5}
+.igPanel>*+*{margin-top:13px}
+.igPanel p{font-size:15px}
+.igPanel .sqTable{max-height:267px}
+.igPanel summary,.igPanel button{font-size:15px}
+.igPanel .sqTabs{gap:6px}
+.igPanel .sqTabs button{padding:7px 10px}
+.igStrip,.igTrack{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.igStrip button,.igTrack span{font-size:15px;color:var(--ink);background:var(--panel);border-radius:8px;line-height:1.5;border:1px solid var(--line);text-align:center;padding:10px 2px;font-weight:700}
+.igStrip small{display:block;font-weight:550;font-size:12px;margin-bottom:2px}
+.igStrip button[aria-pressed=true],.igTrack .filled{color:var(--on-accent);background:var(--accent)}
+.igTrack [aria-current]{box-shadow:inset 0 -4px 0 #f6ab53}
+.igReceipt{font:700 19px Space,Arial;border-top:1px dashed var(--control);padding-top:12px}
+.igReceipt b{font-size:24px;color:var(--accent)}
+.igClock{margin-top:7px;font-variant-numeric:tabular-nums}
+.igControls{gap:8px;margin-bottom:9px}
+.igControls button{padding:8px 12px;background:var(--panel);border:1px solid var(--line);font-size:14px;font-weight:650;color:var(--accent);border-radius:9px}
+.igControls button:hover{border-color:var(--accent)}
+.igControls button[aria-pressed=true],.igControls button:first-child:not([data-ing^=file-]){color:var(--on-accent);background:var(--accent)}
+.igControls button:disabled{opacity:.52;cursor:default;text-decoration:none!important}
+.igNumbers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.igNumbers>div{padding:5px 12px;border-left:2px solid color-mix(in srgb,var(--accent) 40%,transparent);font-size:14px}
+.igNumbers b{display:block;color:var(--ink);font:700 20px/1.5 Space,Arial}
+.igList{display:grid;gap:8px;margin-bottom:16px}
+.igList button{text-align:left}
+.igFeedback{margin:10px 0 0;color:var(--ink);font-weight:600}
+.ingestCourse .pyResult pre{white-space:pre-wrap;max-height:330px}
+.ingestCourse .fileRead pre{white-space:pre-wrap}
+.ingestCourse .fileRead summary{cursor:pointer}
+.ingestCourse .activity .igPanel pre{font-size:14px}
+.ingestCourse .deeper pre{white-space:pre}
+.ingestCourse .igPanel .sqTable table{font-size:14px}
+@media(prefers-reduced-motion:no-preference){
+ .portLift{animation:hoist 16s ease-in-out infinite alternate}
+ .portShip{animation:tidal 10s ease-in-out infinite alternate}
+ @keyframes hoist{0%,16%{transform:translateY(-6px)}86%,100%{transform:translateY(4px)}}
+ @keyframes tidal{to{transform:translate(3px,1.5px)}}
+}
+@media(max-width:970px){
+ .igStrip{grid-template-columns:repeat(4,1fr)}
+ .igStrip button{padding:6px 2px}
+}
+@media(max-width:530px){
+ .igPanel{padding:12px}
+ .igNumbers{gap:4px}
+ .igNumbers>div{font-size:12px;padding:2px 6px}
+ .igNumbers b{font-size:15px}
+ .igClock{font-size:13px;gap:6px}
+ .igReceipt{font-size:16px}
+ .igReceipt b{font-size:19px}
+ .igTrack{gap:4px}
+ .igTrack span{font-size:13px;padding:6px 0}
+ .igControls button{font-size:13px;padding:8px}
+ .ingestCourse .codeHead,.ingestCourse .terminal{padding-inline:12px}
+ .ingestCourse .codeHead>div{gap:10px}
+ .ingestCourse .igPanel .sqTable table{font-size:13px}
+}
+.ingestCourse .igBenchLink{margin-left:auto;margin-right:8px}
+.ingestCourse #igUpload{margin:8px 0;display:block;width:100%}
+.ingestCourse .igPanel label{display:block}
+.ingestCourse .igPanel details>pre{white-space:pre-wrap}
+.ingestCourse .igControls button:disabled{opacity:.72}
+@media(max-width:520px){.ingestCourse .kicker,.ingestCourse .kicker button{font-size:13px}.ingestCourse .igBenchLink{margin-right:0}.ingestCourse .kicker{gap:6px}}
+
+.ingestCourse .pathway[hidden]+.activity{margin-top:26px}
+.ingestCourse .igControls button:disabled{color:var(--sub);opacity:1;background:transparent;border-color:var(--control);border-style:dashed}
+.ingestCourse .igControls button:first-child:disabled{color:var(--sub);background:transparent}

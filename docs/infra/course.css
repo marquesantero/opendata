@@ -1,0 +1,51 @@
+.clCourse .igPanel{font-variant-numeric:tabular-nums}
+.clCourse .igControls button{line-height:1.35;text-align:left;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+.clCourse .igPanel .igControls button[aria-pressed=false]{background:var(--panel);color:var(--accent)}
+.clCourse .igPanel .igControls button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.clCourse .igPanel button:disabled{opacity:1;color:var(--sub);background:transparent}
+.clSel .igControls{margin-top:6px}
+.clKit,.clHead button{font-weight:650;color:var(--accent)}
+.clHead,.clStats,.clRoute{display:flex;gap:9px;align-items:center;justify-content:space-between}
+.clStats,.clRoute{align-items:stretch;flex-wrap:wrap}
+.clStats>div,.clNote,.clBars{background:var(--panel);border-radius:10px;padding:12px 14px}
+.clStats>div{flex:1 1 120px}
+.clStats small{font-size:14px}
+.clStats strong{display:block;font:700 20px/1.4 Space,Arial}
+.clNote{border-left:3px solid var(--accent);font-weight:550}
+.clRoute>div{display:flex;flex-direction:column;align-items:center;gap:6px;flex:1 1 0;min-width:0;position:relative;font-weight:600;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+.clRoute>div+div:before{content:"";position:absolute;height:2px;background:var(--control);top:17px;width:calc(100% - 26px);right:calc(50% + 17px)}
+.clRoute span{line-height:34px;width:34px;border-radius:50%;color:var(--sub);background:var(--panel);font-weight:bold}
+.clRoute .done span{background:var(--accent);color:var(--on-accent)}
+.clRoute .stop span,.clBars .late{background:var(--warn);color:var(--warn-text)}
+.clBars>div:not(.clKey){display:grid;grid-template-columns:30px 1fr 76px;gap:7px;align-items:center;margin:8px 0}
+.clBars strong{font-size:14px;text-align:center;border-radius:6px;background:var(--good);color:var(--good-text)}
+.clBars span,.clShares{display:flex;position:relative;height:17px;background:var(--wash);border-radius:4px}
+.clBars i,.clShares i{background:var(--accent)}
+.clBars .boot,.clShares i:nth-child(2){background:var(--logo-accent)}
+.clBars .wait,.clShares i:last-child{background:var(--sub)}
+.clBars em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink);outline:1px solid var(--panel)}
+.clFiles{display:grid;grid-template-columns:repeat(12,1fr);gap:5px}
+.clFiles span{height:44px;background:var(--panel);border:1px solid var(--control);border-radius:4px}
+.clFiles.small span{height:10px;border-radius:2px}
+.clFiles .read{background:var(--accent);border-color:var(--accent)}
+.clCourse .igPanel pre{font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:540px){
+ .clCourse .igPanel{padding:12px}
+ .clStats>div{padding:9px;flex-basis:100px}
+ .clStats strong{font-size:16px}
+ .clBars{padding:9px}
+ .clRoute{display:grid;grid-template-columns:1fr}
+ .clRoute>div{flex-direction:row;text-align:left;gap:12px}
+ .clRoute>div+div:before{top:-10px;left:16px;width:2px;height:10px}
+ .clFiles{gap:3px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .clHoist{animation:moveHoist 36s ease-in-out alternate infinite}
+ @keyframes moveHoist{0%,10%{transform:translateX(14px)}90%,100%{transform:translateX(-36px)}}
+}
+
+.clBars .clKey{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;padding-bottom:5px}
+.clKey small{display:flex;gap:5px;align-items:center;font-size:13px}
+.clKey i{display:inline-block;width:11px;height:11px;border-radius:3px}
+.clBars .clKey b{font-size:14px}
+.clCourse .igPanel .igControls button[aria-pressed=false]:disabled{color:var(--sub);background:transparent}

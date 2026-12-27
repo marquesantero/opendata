@@ -1,0 +1,236 @@
+# Open Data · Como o aluno encontra seu caminho
+
+Proposta de arquitetura da informação e de formação. O nome ainda é provisório. [Abrir o protótipo](navegacao.html) · [Mapa da formação](navegacao.html#/pt/map) · [Guia de linguagem](guia-editorial.md) · [Pesquisa e decisões](referencias.md) · [Acervo de notebooks](modulos.md)
+
+## Uma entrada para cada intenção
+
+Quem precisa entender por que a receita dobrou pode desconhecer a palavra *fanout*. Quem pesquisa *fanout* talvez já conheça SQL e queira apenas um contraexemplo. Os dois precisam chegar à mesma situação com o menor número possível de desvios.
+
+- **Quero aprender com orientação → [Trilhas](navegacao.html#/pt/base).** Mapa da formação, conhecimentos prévios, sequência sugerida e resultado a demonstrar. Quem está começando pode entrar direto em [Da linha ao indicador](navegacao.html#/pt/start).
+- **Quero tentar resolver → [Laboratório](navegacao.html#/pt/lab).** A atividade começa por uma situação. O aluno testa uma hipótese e recebe uma explicação que muda de acordo com a resposta.
+- **Quero consultar ou estudar a fundo → [Biblioteca](navegacao.html#/pt/library).** Conceitos para consulta rápida e cursos para estudo longo. A entrada de um curso mostra nível, ambiente, como começar e módulos. Seus arquivos ficam na fonte de origem.
+- **Quero implementar → [Tecnologias](navegacao.html#/pt/platforms).** Abre um guia da ferramenta ou plataforma. Cada exemplo aponta para o conceito que explica seu comportamento.
+
+A marca volta ao início. A busca e o idioma ficam sempre acessíveis. O rodapé dá acesso à contribuição e ao repositório. Sobre, política editorial e relato de erros devem ganhar páginas próprias quando houver operação pública.
+
+## Leitura de dia e à noite
+
+O botão com sol e lua fica entre a busca e os idiomas. Na primeira visita, o portal segue a preferência do sistema. Ao escolher um tema, o navegador guarda a opção em `open-data.theme` quando o armazenamento local está disponível. A mudança preserva o exercício e a posição na aula.
+
+As cores dos dois temas ficam em [temas.css](temas.css). Nas próximas aulas, use as variáveis das superfícies, do texto, das seleções e dos avisos. Mantenha os rótulos de acerto e erro legíveis mesmo sem cor. A [ilustração da costa](assets/farol.js) é vetorial e funciona offline.
+
+## Primeiros passos com dados
+
+[A primeira aula](navegacao.html#/pt/grade/01.01) começa com duas compras na loja Farol. As seis aulas e o [projeto](navegacao.html#/pt/grade/P01) têm quatro partes cada, em português e inglês. As escolhas e a parte atual de cada aula ficam no navegador. A mensagem final é separada por idioma. A ficha em texto registra as respostas do aluno, que podem estar incompletas.
+
+Para testar sem servidor, abra o arquivo [navegacao.html](navegacao.html). A aula funciona sem login e sem instalar uma planilha. O armazenamento local pode ser restrito pelo navegador. Nesse caso, baixe a ficha antes de fechar ou recarregar a página.
+
+Os exemplos estão em [aulas](aulas/). Os pedidos vêm dos dois CSVs do caso. Se os dados mudarem, execute `python3 tools/dados_aula.py --write` e revise os enunciados. Para conferir a sincronização, use `python3 tools/dados_aula.py`. Execute `node tools/conferir_aulas.cjs` para validar as 28 partes nos dois idiomas, inclusive os cálculos, a classificação dos pedidos e a ficha do projeto.
+
+## Programação e ferramentas
+
+A [oficina de Python](navegacao.html#/pt/grade/02.01) parte do caixa da loja e termina com [um validador](navegacao.html#/pt/grade/P02). São 24 práticas em Python e quatro etapas de simulação de Git. O roteiro de terminal é opcional. O editor funciona nos dois temas e salva os rascunhos localmente. No projeto, as três últimas etapas compartilham o mesmo programa. A revisão da mensagem para a equipe é humana.
+
+O [editor CodeMirror](https://codemirror.net/) é carregado ao abrir a primeira atividade de programação. A primeira execução carrega o [Pyodide](https://pyodide.org/en/stable/usage/webworker.html) local, cerca de 17 MB. Um worker executa o código em um iframe com origem isolada, sem acesso de rede para os programas. O interpretador recebe cópias dos arquivos da aula. A saída exibida tem limite de 16 mil caracteres e o tempo de execução é de sete segundos após o carregamento. Depois de cada tentativa, um novo interpretador pode ficar preparado por até 90 segundos. Evite colar informações pessoais ou código desconhecido. Os testes são formativos e não constituem um sistema antifraude.
+
+Para reproduzir os exemplos no computador, baixe os arquivos do projeto na mesma pasta e execute `python programa.py lote.csv` e `python teste.py`. O projeto verifica IDs presentes, a data de compra, o formato do preço e a primeira ocorrência válida por ID. É um exercício com arquivos locais. Não cobre publicação atômica nem todo o contrato de um serviço real.
+
+### Manutenção da área 02
+
+- Edite os [exemplos e verificações](python/lessons.js), o [simulador Git](python/git.js) e a [interface](python/ui.js). Os dados de exercício derivam de [pedidos](caso/orders.csv) e [itens](caso/items.csv).
+- Para recriar os pacotes do editor e do interpretador, entre em `tools/python-web`, execute `npm ci` e depois `node build.mjs`. As versões estão fixadas no lockfile. Preserve [os avisos das dependências](python/NOTICE.txt). Não é preciso instalar Node para estudar.
+- Na raiz, `node tools/conferir_python.cjs` executa as soluções em Python local, os testes do projeto e as duas versões do lote. Confira também no navegador a execução sem internet, a interrupção de laços, o download e a troca de tema durante uma edição.
+
+## SQL, bancos e armazenamento
+
+A [primeira consulta](navegacao.html#/pt/grade/03.01) usa as mesmas compras da área 01. A oficina tem oito aulas de quatro etapas e um [projeto](navegacao.html#/pt/grade/P03) em quatro partes. A conferência compara os resultados na ordem solicitada e aceita consultas diferentes. Na janela com empate, também procura o código do evento na ordenação da janela. Nos planos de consulta, a escolha do índice e a interpretação ficam para o aluno justificar.
+
+O [laboratório livre](navegacao.html#/pt/grade/03.01/lab) mantém duas conexões abertas no mesmo banco enquanto a página está ativa. Os três CSVs da Farol vêm carregados. Um arquivo CSV, JSON ou Parquet de até 16 MB pode substituir a tabela `imported`. O leitor infere tipos. Para preservar códigos em CSV, experimente `SELECT * FROM read_csv('input.csv', all_varchar=true)`. O editor guarda o texto SQL neste navegador. Evite dados confidenciais. Os arquivos pessoais ficam na memória da sessão.
+
+Em [Localidades do IBGE](navegacao.html#/pt/grade/03.01/ibge), o aluno conta UFs e municípios, investiga a multiplicação de linhas e compara as três maiores listas. Em [População do Banco Mundial](navegacao.html#/en/grade/03.01/world), compara o indicador de 2023 ao cadastro de economias, identifica agregados e mede a diferença para o valor mundial publicado. Os dois casos têm quatro etapas e estão nos dois idiomas. A primeira execução consulta as APIs diretamente. Os testes usam a mesma coleta das consultas e calculam a referência em JavaScript. Uma nova visita pode receber números revisados. A publicação do portal precisa permitir conexões HTTPS a `servicodados.ibge.gov.br` e `api.worldbank.org`.
+
+### Manutenção da área 03
+
+- Edite [aulas](sql/lessons.js), [fontes públicas](sql/lab.js) e [interface](sql/ui.js). A execução usa [DuckDB-Wasm](https://duckdb.org/docs/stable/clients/wasm/overview) e CodeMirror. O portal carrega o motor sob demanda. A consulta do aluno roda em um worker isolado. As APIs são lidas pela página. Apenas as listas de registros chegam ao banco.
+- Na raiz, rode `python3 tools/dados_sql.py`. Para recriar os dados a partir dos CSVs, adicione `--write` com PyArrow instalado. Em `tools/sql-web`, rode `npm ci` e `node build.mjs` para empacotar o motor. Preserve [as licenças](sql/NOTICE.txt). Ao atualizar o DuckDB, confira a versão do motor, a arquitetura e as extensões assinadas de JSON e Parquet em `https://extensions.duckdb.org/v1.4.3/wasm_eh/`.
+- Na raiz do projeto, sirva o portal com `python3 -m http.server 18746 --bind 127.0.0.1 --directory docs`. Em outro terminal, use `CHROMIUM=/caminho/do/chromium node tools/sql-web/check.mjs --online`. Sem a opção `--online`, o teste dispensa chamadas às APIs. O roteiro confere os exemplos nos dois idiomas, erros de integridade, duas conexões, variações do relatório e a apresentação em quatro larguras de tela.
+
+
+## Modelagem e métricas
+
+A [área 04](navegacao.html#/pt/grade/04.01) retoma o projeto P03. Em seis aulas, o aluno define vendas e caixa, verifica a granularidade dos fatos, compara cortes e testa versões da dimensão de loja. Depois recalcula indicadores e reproduz publicações. A chegada do estorno E09 em 9 de fevereiro, a troca de região e os incidentes de cobertura são cenários didáticos. O arquivo original de pagamentos informa a data do lançamento.
+
+O [projeto P04](navegacao.html#/pt/grade/P04) reúne quatro consultas, o modelo e a justificativa de negócio. A conferência executa os rascunhos separadamente e verifica o preenchimento dos campos. A justificativa é avaliada por uma pessoa. O arquivo SQL exportado inclui a carga dos três CSVs em uma base DuckDB nova. O relatório Markdown traz o diagrama em Mermaid. O [laboratório da área](navegacao.html#/pt/grade/04.01/lab) inclui os fatos, as dimensões e as edições da publicação.
+
+Os [exercícios](model/lessons.js) e [controles](model/ui.js) compartilham o editor e o motor da área 03. O mesmo teste em `tools/sql-web/check.mjs` cobre as soluções, os cenários alternativos e a navegação nos dois idiomas.
+
+## Ingestão e integração
+
+A [área 05](navegacao.html#/pt/grade/05.01) vem depois de P02 e P03. Os eventos são atualizações de saldo de uma fonte sintética independente dos pagamentos da área 04. Cada arquivo representa a sequência física da entrega. No laboratório, os valores são reais inteiros, com zero permitido. Uma exclusão deixa gravada a versão da chave. O conteúdo de negócio inclui operação, valor e hora do evento. O horário de entrega e o lote fazem parte do transporte.
+
+- A [bancada de arquivos](navegacao.html#/pt/grade/05.02/files) usa IndexedDB. A chave do arquivo preserva o bruto, e uma transação por gravação confirma estado, decisões, quarentena e posição. Uma escrita abortada não muda o checkpoint. O navegador mantém uma base de teste por origem até sua remoção ou limpeza do armazenamento. Use apenas dados sintéticos. A bancada aceita JSONL UTF-8 de até 256 KiB e 1.000 linhas, com dez passagens por arquivo. O exercício de quarentena inclui um campo objeto, um zero válido e uma linha truncada.
+- A [coleta pública](navegacao.html#/pt/grade/05.03/api) lê o [cadastro do Banco Mundial](https://datahelpdesk.worldbank.org/knowledgebase/articles/898590-country-api-queries) em páginas de cem registros. A página mantém o cursor em memória. A simulação separada da Farol permite repetir erros de entrega e [HTTP 429](https://www.rfc-editor.org/rfc/rfc6585#section-4) sem sobrecarregar o serviço público.
+- No [projeto P05](navegacao.html#/pt/grade/P05), o script Python interrompe uma passagem depois da linha 5 e faz dois replays completos em memória. A execução aprovada fornece os dados da auditoria DuckDB. Se não existir um resultado do aluno, o painel identifica o exemplo de referência. O relatório inclui as 21 decisões, duas chaves ativas, um marcador de exclusão e uma rejeição única. O procedimento de plantão requer revisão humana.
+
+Para atualizar o pacote após mudar o arquivo de eventos ou [o script de referência](ingest/pipeline.py), rode `python3 tools/dados_ingestao.py --write`. Sem a opção de escrita, o comando verifica se o pacote está atualizado. A suíte `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-ingest.mjs --online` usa o servidor e as dependências da área 03. A opção `--online` inclui o acesso público. Os [exercícios](ingest/lessons.js) usam os mesmos ambientes de Python e SQL das áreas anteriores.
+
+## Processamento e sistemas distribuídos
+
+A [área 06](navegacao.html#/pt/grade/06.01) começa com o arquivo de pedidos. A medição em Python usa o sistema de arquivos em memória. O cronômetro dos Web Workers inclui inicialização, cópia e retorno dos dados. Só o cálculo interno se repete. A fila, o tráfego de shuffle e broadcast e a concentração de carga são simulações locais com hipóteses explícitas.
+
+O [projeto P06](navegacao.html#/pt/grade/P06) usa as mensagens da área 05. Cada posição do arquivo conta uma vez, inclusive reenvios físicos. Os horários pertencem à mesma hora. Um watermark global segue a ordem do arquivo. Uma janela fecha quando seu fim é menor ou igual ao maior horário de evento menos a tolerância. O encerramento manual só existe porque o arquivo é finito. A atualização provisória a cada cinco minutos independe desse fechamento.
+
+Os dois checkpoints ficam no armazenamento local do navegador. O teste reabre cada estado após a posição 5 e compara a sequência completa com o replay. Até os dois fechamentos, o SQL usa dados de referência identificados na tela. Para reproduzir a entrega, mantenha os seis downloads na mesma pasta. Rode `python3 stream.py` e execute `audit.sql` em DuckDB com suporte a JSON. Consulte `profile.json` para os tempos e as decisões por posição. A interpretação escrita pede revisão humana.
+
+Com as dependências e o servidor da área 03, execute `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-processing.mjs`. O teste cobre o fluxo da entrega, código e layouts dos dois idiomas.
+
+## Orquestração e entrega de software
+
+A [área 07](navegacao.html#/pt/grade/07.01) retoma [P05](navegacao.html#/pt/grade/P05). O mapa recomenda concluir os projetos de Python e SQL antes da ingestão. A navegação é livre. Quem nunca programou pode começar pela [primeira conta da área 02](navegacao.html#/pt/grade/02.01). Antes dos exercícios com código, o aluno encontra uma revisão curta e links para as aulas de apoio. A oficina de programação aborda também Git, arquivos e testes. Uma formação introdutória de Python para dados merece um percurso próprio.
+
+O diagrama calcula os tempos com duas vagas e simula a perda da última mensagem. O relógio do job dispara às 7h de 4 de fevereiro de 2026, em UTC−03. A janela de chegada dos dados vai das 10h às 10h30 do dia anterior, com fim exclusivo. A demonstração de concorrência compara duas escritas baseadas na mesma versão. O job Python usa um escritor local por vez. A infraestrutura e os ambientes na página são simulações.
+
+No [plantão P07](navegacao.html#/pt/grade/P07), o histórico de ações salvo no navegador permite retomar uma ocorrência após recarregar a página. O aluno consulta o recibo, recupera a execução e reconcilia o backfill. O kit tem uma cópia do [processador de ingestão](ingest/pipeline.py), os dados, o DAG, os testes e as definições de Docker e Terraform. O [guia de reprodução](delivery/README.md) explica como rodar o [kit](delivery/P07.zip) localmente. Python e DuckDB também executam no navegador. Os testes automáticos não avaliam a interpretação escrita.
+
+Para atualizar os arquivos após alterações, execute `python3 tools/dados_ingestao.py --write` e `python3 tools/dados_entrega.py --write`. Execute os mesmos comandos sem `--write` para conferir se os dados e o pacote estão sincronizados. A suíte `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-delivery.mjs` usa o servidor e as dependências da área 03. Se o Chromium estiver instalado via Snap, defina `PLAYWRIGHT_DOWNLOADS` com uma pasta acessível pelo navegador e pelo Node.
+
+## Qualidade e observabilidade
+
+A [área 08](navegacao.html#/pt/grade/08.01) compara o extrato de [P04](navegacao.html#/pt/grade/P04) com cópias sintéticas preparadas para o exercício. O fluxo de [P05](navegacao.html#/pt/grade/P05) é independente. Mesmo quando os IDs coincidem, não há chave comum entre os dois produtos.
+
+- A [bancada de conciliação](navegacao.html#/pt/grade/08.03) aceita uma cópia CSV de até 128 KiB em UTF-8. Escolha a etapa Bancada. A verificação usa Python no navegador. O conteúdo enviado à bancada não entra no armazenamento de rascunhos e se perde ao recarregar a página. A referência permanece intacta.
+- O [threshold](navegacao.html#/pt/grade/08.04) compara o número de linhas não críticas afetadas com o total recebido antes de isolar. O simulador de [Data Quality Tax](navegacao.html#/pt/grade/08.05) usa custos mensais hipotéticos, perdas por defeito e revisões de falsos positivos. O painel de [SLO](navegacao.html#/pt/grade/08.06) usa as janelas previstas no denominador, inclusive quando a entrega ainda não ocorreu.
+- No [projeto P08](navegacao.html#/pt/grade/P08), o aluno verifica seis cópias com DuckDB, dez cenários com Python e toma oito decisões. A publicação simulada de v2 exige as duas verificações e todas as decisões. Alterar o código invalida a liberação. A justificativa e o comunicado pedem revisão humana. A entrega inclui os rascunhos aprovados e as hipóteses de custo. O [kit de referência](trust/P08.zip) inclui a solução e o [guia de reprodução](trust/README.md).
+
+Para regenerar a suíte do navegador e o kit, execute `python3 tools/dados_qualidade.py --write` na raiz com Node instalado. Sem `--write`, o comando compara os arquivos publicados com as fontes. Para conferir o fluxo de entrega, upload e os dois idiomas, execute `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-trust.mjs` com a mesma configuração de navegador da área 07.
+
+## Segurança, privacidade e governança
+
+A [área 09](navegacao.html#/pt/grade/09.01) retoma os pedidos da Farol após o [P01](navegacao.html#/pt/grade/P01). As seis aulas e o projeto têm quatro etapas cada. Os exercícios com código são opcionais. Há exemplos executáveis em Python e DuckDB. As identidades, permissões, sessões e referências de segredos são simuladas. Use apenas dados fictícios e mantenha as notas internas fora do arquivo do parceiro.
+
+- [Finalidade e classificação](navegacao.html#/pt/grade/09.01) separa os campos necessários para calcular entregas no prazo dos campos que o destinatário pode ver. A [matriz de acesso](navegacao.html#/pt/grade/09.02) testa o papel de cada identidade, o recorte por loja e a validade do acesso.
+- Em [Segredos e ambientes](navegacao.html#/pt/grade/09.03), simule uma troca de credencial com falha e revise o que fica no log. Em [Catálogo e lineage](navegacao.html#/pt/grade/09.04), acompanhe os efeitos de renomear uma coluna.
+- Em [Privacidade e retenção](navegacao.html#/pt/grade/09.05), restaure um backup após o descarte e confira o que ainda está acessível. Na [auditoria](navegacao.html#/pt/grade/09.06), investigue por que uma leitura foi concluída depois do vencimento.
+- Para concluir o [P09](navegacao.html#/pt/grade/P09), teste dois históricos de envio, confira três tentativas de leitura e registre a decisão de descarte. O último cenário aprovado determina o CSV externo. O JSON interno inclui a justificativa para revisão humana. Não há envio automático. O threshold de cinco pedidos e os prazos são regras deste cenário.
+
+O [kit interno](security/P09.zip) contém os dados, quatro consultas, dois exemplos de saída e um verificador em Python. Veja o [guia de reprodução](security/README.md). Para reconstruir o ZIP, use `python3 tools/dados_seguranca.py --write` com Node instalado. Sem `--write`, o comando verifica a sincronização. Para testar a interação, os downloads e a renderização em português e inglês, use `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-security.mjs` com a configuração da área 07.
+
+## Nuvem, desempenho e FinOps
+
+A [área 10](navegacao.html#/pt/grade/10.01) retoma [processamento](navegacao.html#/pt/grade/P06) e [acesso mínimo](navegacao.html#/pt/grade/P09). As seis aulas e o projeto usam dados sintéticos. A rede, as faturas e o cache no navegador são simulações. Os exercícios de Python e SQL são opcionais e executáveis.
+
+- Na [rede privada](navegacao.html#/pt/grade/10.01), verifique resolução de nome, rota e autorização. Em [consumo](navegacao.html#/pt/grade/10.02), use [runs.csv](caso/runs.csv) para comparar gasto e linhas entregues. O [benchmark](navegacao.html#/pt/grade/10.03) usa outra amostra para demonstrar diferenças de conteúdo com totais idênticos.
+- Compare [layouts e cache](navegacao.html#/pt/grade/10.04) e reproduza as leituras com [files_lab.py](infra/files_lab.py) no computador. O experimento local mede bytes de aplicação e preserva o cache do sistema operacional. Na [linha do tempo](navegacao.html#/pt/grade/10.05), separe espera, inicialização e execução. No [rateio](navegacao.html#/pt/grade/10.06), concilie uma fatura independente do benchmark.
+- No [P10](navegacao.html#/pt/grade/P10), escolha uma configuração para cada equipe com e sem inicialização. Os downloads incluem doze registros no CSV e quatro decisões no JSON. A justificativa pede revisão humana. O [kit](infra/P10.zip) inclui um [guia de reprodução](infra/README.md), os CSVs, três consultas e dois scripts Python.
+
+Execute `python3 tools/dados_infra.py --write` na raiz para sincronizar os dados e o kit com Node instalado. Sem `--write`, o comando compara as fontes e testa a conferência dos arquivos do projeto. Para validar os laboratórios no navegador, use `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-infra.mjs` com a configuração da área 07.
+
+## Arquitetura de dados e system design
+
+A [área 11](navegacao.html#/pt/grade/11.01) retoma [orquestração](navegacao.html#/pt/grade/P07), [qualidade](navegacao.html#/pt/grade/P08) e [custos](navegacao.html#/pt/grade/P10). Os casos são fictícios e os códigos em Python e SQL são opcionais.
+
+- Em [Requisitos](navegacao.html#/pt/grade/11.01), transforme uma solicitação de atualização em um prazo. O [simulador de filas](navegacao.html#/pt/grade/11.02) separa espera de um evento e tempo para drenar a fila. Em [Armazenamento](navegacao.html#/pt/grade/11.03), leia durante uma publicação parcial e compare com um snapshot.
+- Pratique [contratos](navegacao.html#/pt/grade/11.04) com uma migração para centavos, [consistência](navegacao.html#/pt/grade/11.05) com uma resposta de cobrança perdida e [recuperação](navegacao.html#/pt/grade/11.06) com dois limites de tempo e um registro de decisão.
+- No [P11](navegacao.html#/pt/grade/P11), configure dois desenhos, escolha um que atenda à meta com o link ativo e simule a interrupção. Alterar a capacidade ou a frequência invalida o ensaio anterior. A entrega inclui diagramas em SVG, curvas de fila em CSV e decisões em JSON. O registro de justificativa pede revisão humana. Os eventos de replay são independentes do extrato financeiro e do modelo de volume.
+- O [kit de estudo](arch/P11.zip) traz [instruções](arch/README.md), um [ensaio SQLite](arch/recovery_lab.py), três consultas, três entradas e um verificador. Execute `python3 tools/dados_arquitetura.py --write` na raiz para gerar o kit com Node instalado. Sem `--write`, o comando confere o ZIP, cruza 54 cenários de capacidade com uma segunda implementação e testa cinco interrupções de transação. Execute `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-arch.mjs` com a configuração da área 07 para testar o portal.
+
+## Produto, comunicação e projeto final
+
+A [área 12](navegacao.html#/pt/grade/12.01) acompanha um plantão da Rede Farol. Operações precisa acompanhar os pedidos e o Financeiro precisa conferir o caixa. Um mesmo painel atende aos dois times, mas cada um tem seu próprio prazo e sua própria decisão.
+
+- Comece pelas [entrevistas](navegacao.html#/pt/grade/12.01). Leve os compromissos para o [plano de testes](navegacao.html#/pt/grade/12.02). Na [entrega de ponta a ponta](navegacao.html#/pt/grade/12.03), use SQL para explicar por que sete vendas somam R$ 650 e o caixa registra R$ 630.
+- Faça uma [revisão independente](navegacao.html#/pt/grade/12.04) com um arquivo ausente. Em [Comunicação de incidente](navegacao.html#/pt/grade/12.05), descubra como duas cobranças erradas passam pela conferência do total. Prepare a [defesa](navegacao.html#/pt/grade/12.06) e estime o que muda se o pico dobrar.
+- No [P12](navegacao.html#/pt/grade/P12), investigue o reenvio, recupere uma publicação interrompida e confira o histórico depois de perder a resposta. Repita a decisão com o prazo antecipado e sem confirmação do fornecedor. Os dados são fictícios. Os avisos ficam no navegador e a aprovação do fechamento cabe ao Financeiro.
+- Extraia o [kit de referência](product/P12.zip) e siga o [roteiro](product/README.md) para reproduzir o caso com Python 3.10 ou posterior. O ZIP gerado pelo aluno acrescenta `P12.json` e `P12.txt` aos 13 arquivos do kit. O verificador confere os números e a sequência de eventos. As justificativas e a autoavaliação precisam de revisão humana.
+- Para atualizar o kit, execute `python3 tools/dados_produto.py --write` na raiz. Sem `--write`, o script verifica os arquivos e testa a detecção de uma entrega inválida. Rode `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-product.mjs` com a configuração da área 07 para testar o portal.
+
+## Grade detalhada
+
+A [grade curricular](navegacao.html#/pt/grade) apresenta 74 aulas interativas, 148 exercícios e 12 projetos. Consulte também as edições em [português](grade-curricular.md) e [inglês](curriculum.md). O material de referência é independente dos notebooks. A sequência pedagógica e os exercícios são novos. Os 61 módulos dos cursos existentes permanecem no índice da Biblioteca.
+
+A fonte de cada área fica em [grade](grade/). Primeiro ajuste os dois idiomas, depois execute `node tools/grade.cjs --write` na raiz para gerar os documentos. Para validar, use `node tools/grade.cjs`, `node tools/conferir_mapa.cjs` e `python3 tools/conferir_caso.py`. O primeiro comando confere a ordem e as dependências, o segundo verifica o catálogo e o terceiro recalcula resultados da Rede Farol.
+
+## O que já existe e o que o mapa propõe
+
+A formação completa tem quatro etapas e doze áreas. O [mapa interativo](navegacao.html#/pt/map) lista temas previstos, pré-requisitos recomendados, uma tarefa que demonstra a competência e os materiais já disponíveis. Um exemplo de Python cobre apenas parte de programação. O sistema não pode marcar a área inteira como concluída por causa desse exemplo.
+
+Além das aulas, o portal tem seis percursos curtos, dez explicações, nove atividades com resposta comentada e quatro páginas de tecnologias. São amostras para validar a navegação e o tom. As fichas dos cursos apontam para notebooks externos. Os 61 módulos formam um índice de consulta, sem equivalência automática com os tópicos do currículo.
+
+### Etapa 1 · Ler e transformar dados
+
+**Dados e raciocínio quantitativo.** Começar com uma lista de pedidos. Descobrir o que identifica cada linha. Diferenciar ausência, zero e valor desconhecido. Aprender a ler frequências, distribuições e amostras. O primeiro produto é uma métrica com denominador justificável.
+
+**Programação e ferramentas.** Partir de um arquivo pequeno, construir uma transformação, testá-la, versioná-la e entregá-la para outra pessoa executar. Python é uma aplicação inicial. Lógica, complexidade, estruturas de dados, terminal, Git e testes continuam úteis em outras linguagens.
+
+**SQL, bancos e armazenamento.** Relacionar dados, prever a cardinalidade de um JOIN e trabalhar com transações. Comparar plano, índice, banco relacional, armazenamento de objetos e formatos conforme o padrão de leitura. SQL básico deve vir antes de qualquer material avançado.
+
+### Etapa 2 · Construir produtos de dados
+
+**Modelagem e métricas.** Descobrir o que a área usuária quer medir. Construir fatos, dimensões, calendários e regras de agregação. A evidência de aprendizagem é explicar a diferença entre vendas e caixa com eventos e datas.
+
+**Ingestão e integração.** Tratar arquivos, APIs, bancos e eventos como fontes com contratos distintos. Definir identidade, paginação, tratamento de exclusões, mudanças de schema, CDC e replay. Demonstrar o que acontece ao repetir uma entrega.
+
+**Processamento e sistemas distribuídos.** Relacionar memória, CPU, disco e rede com o trabalho observado. Investigar partições, shuffle e skew. Comparar batch e streaming sob o mesmo prazo. Tratar chegada tardia e estado em janelas.
+
+### Etapa 3 · Operar com confiança
+
+**Orquestração e entrega de software.** Transformar uma execução manual numa rotina reproduzível. Introduzir dependências, parâmetros, retries, testes de integração, CI/CD, infraestrutura, backfill e rollback. O aluno precisa saber onde retomar após uma falha.
+
+**Qualidade e observabilidade.** Definir critérios de publicação, reconciliar fontes, calibrar thresholds e planejar a resposta a alertas. Medir tanto o custo de um defeito que escapou quanto o de bloquear dados corretos.
+
+**Segurança, privacidade e governança.** Praticar classificação, acesso mínimo, gestão de segredos, lineage, catálogo, retenção e auditoria. Os cuidados começam no primeiro arquivo de exemplo. Esta área aprofunda como operar e demonstrar os controles.
+
+### Etapa 4 · Projetar e justificar soluções
+
+**Nuvem, desempenho e FinOps.** Medir custo por execução e por consumidor. Comparar recursos, redes, cache e armazenamento com a mesma carga. Registrar onde a conclusão deixa de valer.
+
+**Arquitetura e system design.** Comparar warehouse, lake, lakehouse e outras alternativas com requisitos explícitos de latência, custo, disponibilidade e recuperação. A decisão deve dizer quando valeria rever a escolha.
+
+**Produto, comunicação e projeto final.** Negociar critérios de aceite, explicar impacto a públicos distintos e entregar documentação operacional. Outra pessoa precisa conseguir reproduzir, questionar e recuperar a solução.
+
+A ordem é uma recomendação. Por exemplo, programação e bancos podem ser estudados em paralelo depois que o aluno entende o que uma linha representa. A equipe não precisa concluir o bloco de nuvem para discutir uma decisão simples sobre latência.
+
+## Onde publicar um conteúdo novo
+
+Cada material tem um endereço principal. Trilhas e índices apontam para ele. A escolha depende do que a pessoa faz ao abrir a página.
+
+- **Aprender um mecanismo** → Biblioteca / Conceitos. Inclui fundamentos, glossário, padrões, comparações e explicações de falhas. O glossário é um índice de termos para essas páginas.
+- **Estudar uma sequência com começo e fim** → Biblioteca / Cursos. Um curso contém módulos e aulas. Pode usar vários formatos e ambientes. Não precisa ter um notebook.
+- **Decidir, testar ou construir** → Laboratório. Usar experimento para variar uma condição, incidente para diagnosticar, simulado para verificar várias competências e projeto para integrar decisões. Se a pessoa precisa produzir algo, oferecer critérios de aceite.
+- **Executar em uma tecnologia** → Tecnologias / ferramenta / tarefa. Se o material exigir uma versão ou uma permissão, registrar no guia. O conceito independente fica na Biblioteca.
+- **Organizar a sequência para um objetivo** → Trilhas. Reutilizar conceitos, atividades, módulos e guias. Indicar pré-requisitos, primeira etapa, próximo passo e evidência final. A trilha não precisa repetir a teoria.
+- **Orientar sobre a comunidade ou manutenção** → Rodapé. Guias de contribuição, licenças, política editorial, acessibilidade e registro de correções.
+
+### Teste de classificação com um assunto inédito
+
+Se amanhã alguém trouxer conteúdo de Kafka, comece pelo que o aluno quer entender. A diferença entre tempo do evento e tempo de processamento fica no conceito de janelas. A chegada fora de ordem vira um experimento. A configuração específica do consumidor fica no guia de Kafka. A trilha de eventos aponta para os três. Um curso de streaming só se justifica quando houver uma sequência com objetivo próprio e entrega final.
+
+Um material pode atender mais de uma área. O custo de falsos positivos pertence a qualidade e também pode aparecer em FinOps. O texto tem uma fonte editorial e dois caminhos de descoberta.
+
+## Como navegar quando o acervo crescer
+
+- **No início**, manter um caso em destaque, um convite para iniciantes, o mapa e um atalho por problema. Alternar o destaque entre áreas, inclusive longe de SQL. Não presumir que a simulação principal seja a primeira aula obrigatória.
+- **Na trilha**, mostrar as etapas e uma orientação para quem ainda não domina os pré-requisitos. Permitir abrir uma aula isolada e voltar ao percurso. Os links atuais registram a trilha na URL.
+- **Na busca**, ordenar primeiro títulos e termos exatos, depois sinônimos e descrições. Distinguir conceito, prática, curso, módulo e tópico previsto. Uma busca como “a receita duplicou” precisa alcançar JOIN, cardinalidade e granularidade. Hoje há correspondência textual e aliases, sem interpretação semântica.
+- **Nos índices**, filtrar por área, nível, formato, ambiente e idioma quando houver opções suficientes. Mostrar títulos reais e contagem de resultados. Uma opção sem conteúdo entra no mapa editorial, nunca numa lista de atividades executáveis.
+- **Em Tecnologias**, distinguir linguagem, banco, mecanismo de processamento, ferramenta de orquestração e plataforma. Não multiplicar tópicos por fornecedor. Criar uma comparação apenas se houver entradas e critérios equivalentes.
+- **No acompanhamento futuro**, distinguir “abriu”, “praticou”, “resolveu sem ajuda” e “revisou em outro contexto”. Uma resposta certa isolada não demonstra domínio. O protótipo preserva a decisão durante a navegação na aba, sem histórico permanente de aluno.
+
+## Contrato editorial e organização técnica
+
+Separar ID estável, versão, tipo, área principal, áreas relacionadas, resultado esperado, pré-requisitos, estimativa testada, formato, ambiente, idiomas, autores, fontes, revisão técnica e estado editorial. IDs relacionam os itens. Títulos e slugs são próprios de cada idioma. Uma trilha registra uma sequência de IDs, sem duplicar as páginas.
+
+Em produção, usar caminhos relativos à raiz do GitHub Pages como `pt/trilhas/eventos/`, `pt/laboratorio/reenvio/`, `pt/biblioteca/conceitos/idempotencia/` e `pt/tecnologias/python/`. O protótipo usa fragmentos de URL e preserva a página, a etapa, a área ou o módulo quando muda o idioma. Se faltar tradução no futuro, identificar o idioma do original e deixar a escolha com o leitor.
+
+- [Mapa curricular](mapa.js) contém os 12 domínios e suas dependências. Uma relação de pré-requisito não deve criar ciclos.
+- [Percursos e exemplos](curriculo.js) reúne as sequências bilíngues, parte dos conceitos, exercícios e guias. O [protótipo](navegacao.html) conserva o exemplo visual e os primeiros casos.
+- [Índice dos módulos](modulos.md) documenta os notebooks e revisões usadas. O índice em JavaScript é gerado pelo mesmo [script](../tools/indexar_modulos.py). Verificar o mapeamento quando a sequência ou o significado de um módulo mudar.
+- Na futura implementação, extrair os conteúdos restantes do HTML, validar o esquema de cada tipo no build e gerar as páginas a partir do catálogo. Manter os dois idiomas ligados pelos IDs. O fluxo deve rejeitar IDs repetidos, referências inexistentes, dependências circulares e exercícios sem explicação para cada opção.
+
+## Prioridade para a próxima rodada
+
+1. **Testar a passagem entre áreas.** Observe se um aluno consegue recuperar uma decisão de um projeto anterior e explicar como ela afeta a entrega do P12.
+2. **Testar a passagem de plantão.** Peça a outra pessoa que reproduza o caso apenas com o ZIP do aluno. Registre em qual etapa ela precisou de ajuda.
+3. **Diversificar implementações.** Usar uma mesma entrada para comparar duas ferramentas. Documentar o resultado equivalente e as diferenças de operação. Só então ampliar o catálogo de plataformas.
+
+Antes de avançar, pedir a um iniciante que encontre a primeira atividade, a um profissional que investigue “receita duplicada” e a alguém que use outra stack que encontre uma prática sem Databricks. Observar o primeiro clique, onde houve dúvida e se conseguem justificar uma decisão nova. São testes propostos. A validação em navegador não substitui essas sessões.

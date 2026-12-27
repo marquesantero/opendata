@@ -1,0 +1,37 @@
+# Open Data
+
+[![Open Data · Engenharia de dados · Data engineering](docs/assets/open-data.png)](https://marquesantero.github.io/opendata/)
+
+**[Estudar em português](https://marquesantero.github.io/opendata/#/pt/home) · [Study in English](https://marquesantero.github.io/opendata/#/en/home)**
+
+Como duas cobranças erradas podem passar pela conferência do caixa? A Rede Farol, uma loja fictícia, acompanha você da leitura de um arquivo até a investigação de um incidente em produção. São 12 áreas, 74 aulas e 12 projetos. Os laboratórios de Python e SQL rodam no navegador, sem cadastro.
+
+- [Primeira aula](https://marquesantero.github.io/opendata/#/pt/grade/01.01) · Descubra o que cada linha de um pedido representa.
+- [Grade curricular](https://marquesantero.github.io/opendata/#/pt/grade) · Consulte pré-requisitos, exercícios e projetos.
+- [Laboratório](https://marquesantero.github.io/opendata/#/pt/lab) · Escreva consultas SQL e confira os resultados.
+- [Projeto final](https://marquesantero.github.io/opendata/#/pt/grade/P12) · Investigue o fechamento, decida o que publicar e prepare uma entrega para revisão.
+
+Use dados fictícios nos exercícios. Parte do progresso fica no navegador. Baixe seus projetos antes de limpar os dados do site ou mudar de dispositivo. Os exemplos com APIs públicas dependem dos serviços externos.
+
+## In English
+
+How can two incorrect charges go unnoticed when the cash total is right? Follow Farol, a fictional retailer, from a first look at an order file to a production incident. Work through 12 areas, 74 lessons and 12 projects. Run Python and SQL directly in your browser without signing up.
+
+[First lesson](https://marquesantero.github.io/opendata/#/en/grade/01.01) · [Curriculum](https://marquesantero.github.io/opendata/#/en/grade) · [SQL lab](https://marquesantero.github.io/opendata/#/en/lab) · [Final project](https://marquesantero.github.io/opendata/#/en/grade/P12)
+
+Use fictional data. Some progress is stored in your browser. Download your work before switching devices or clearing site data. Live API exercises rely on external services.
+
+## Desenvolvimento local / Local development
+
+Use Python 3.10+ e Node.js 22 para as verificações. Para abrir o portal localmente, basta servir a pasta `docs` com Python.
+
+```sh
+python3 -m http.server 18746 --bind 127.0.0.1 --directory docs
+```
+
+[Portal local](http://127.0.0.1:18746/navegacao.html) · [Estrutura e testes](docs/estrutura.md) · [Grade em português](docs/grade-curricular.md) · [English curriculum](docs/curriculum.md)
+
+Run `bash tools/check.sh` from the repository root to validate the curriculum, example programs, datasets and project kits. The [Pages workflow](.github/workflows/pages.yml) runs those checks on pull requests and publishes successful builds of `main`. It copies `docs/navegacao.html` to `index.html` in the deployment artifact, keeping both addresses available.
+
+[Como contribuir / Contributing](CONTRIBUTING.md) · [Reportar um problema / Report an issue](https://github.com/marquesantero/opendata/issues) · [Discussões / Discussions](https://github.com/marquesantero/opendata/discussions)
+

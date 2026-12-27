@@ -1,0 +1,124 @@
+/* Superfícies, tintas e estados das atividades. */
+:root{
+ color-scheme:light;
+ --page:#f6f9f8;--panel:#fff;--ink:#152f36;--body:#2c4650;--sub:#4a646c;
+ --accent:#00695e;--strong:#065b51;--on-accent:#fff;--line:#d1dfdc;--control:#829c99;
+ --wash:#e6efee;--pick:#d5efe7;--bar:#0d776e;--track:#dceae8;--focus:#a54b0d;
+ --good:#d7f2df;--good-text:#15563d;--warn:#ffe8c3;--warn-text:#75410b;--mark:#ffe199;--mark-ink:#3a2a10;
+ --tone1:#d8eeed;--tone2:#ede7f9;--tone3:#fceccb;--tone4:#def0dd;
+ --desk:#cfe6df;--grain:#91b8ae;--paper:#fffdf5;--logo-accent:#e87544;
+ --sky:#ade0e6;--sea:#479fa9;--bank:#79b5b4;--spume:#d8f9f0;--reflection:#ffdd8c;
+ --deep:#17505b;--grass:#759a60;--rock:#30777c;--limewash:#fff7da;--shade:#b5d4c6;--lamp:#ffdc8b;
+ --hero:#d9edec;--chart-ink:#173943;--chart-copy:#234753;--chart-edge:#2b5961;
+ --order-a:#91deca;--order-b:#aebfea;--order-c:#ffb48a;--total:#fff9e9;
+ --chart-line:#356e70;--night:0;--day:1;--code:#16363b;--code-text:#d1f5dd
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --page:#13232b;--panel:#1d3039;--ink:#edf3ec;--body:#d2e1e2;--sub:#abc2c7;
+ --accent:#8ad9cc;--strong:#a8e9dd;--on-accent:#102f34;--line:#36505a;--control:#688992;
+ --wash:#253d48;--pick:#244c4c;--bar:#70cfc0;--track:#375159;--focus:#ffc075;
+ --good:#21473e;--good-text:#a1ebc8;--warn:#543e2c;--warn-text:#ffcf8b;--mark:#654e2d;--mark-ink:#ffe1a5;
+ --tone1:#203f47;--tone2:#363550;--tone3:#453932;--tone4:#25423c;
+ --desk:#213f46;--grain:#38626b;--paper:#e4dfcb;--logo-accent:#ffc078;
+ --sky:#233c5b;--sea:#25536b;--bank:#365877;--spume:#8acbc9;--reflection:#e6b371;
+ --deep:#102c3f;--grass:#487262;--rock:#266173;--limewash:#f4deae;--shade:#84a5a7;--lamp:#ffcc5b;
+ --hero:#1c3540;--chart-ink:#162f38;--chart-copy:#d6e7e6;--chart-edge:#0e242c;
+ --order-a:#8ad7c4;--order-b:#b1bff2;--order-c:#ffb083;--total:#f4e5c4;
+ --chart-line:#82ccc2;--night:1;--day:0;--code:#0d1b22;--code-text:#bce8d6
+}
+html{background:var(--page);accent-color:var(--accent)}
+::selection{color:var(--mark-ink);background:var(--mark)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+.daylight{opacity:var(--day)}.moonlight{opacity:var(--night)}
+.coast{display:block;max-width:100%;width:100%}
+.farol aside{overflow:hidden;padding:0 12px 12px;border-radius:16px}
+.farol aside .coast{width:calc(100% + 24px);max-width:none;margin:0 -12px}
+.farol .sideTitle{padding-top:20px;line-height:1.16;font-size:20px}
+.study aside .unit-index a[aria-current]{background:var(--pick);color:var(--accent)}
+.study aside .unit-index a[aria-current] span{color:inherit}
+.farol .pathway button{border-top-width:3px}
+.farol .activity h2{letter-spacing:-.04em}
+.activity .receipt{border-radius:14px;background:var(--desk);position:relative;isolation:isolate;overflow:hidden}
+.receipt:before,.hero:before{content:"";position:absolute;inset:0;z-index:-1}
+.receipt:before{background:repeating-linear-gradient(115deg,transparent 0 5px,var(--grain) 5px 6px);opacity:.34;clip-path:polygon(0 53%,36% 100%,0 100%,0 0,100% 0,100% 50%,68% 0,0 0)}
+.selection button{border-radius:10px;box-shadow:0 2px 0 #15363924}
+.activity .slip{color:#15333b}
+.activity .slip b{color:inherit}
+.slip .slipTop b:before{content:"";display:inline-block;background:#e2653f;width:9px;height:15px;margin-right:7px;clip-path:polygon(50% 0,100% 23%,78% 23%,100% 100%,0% 100%,22% 23%,0 23%)}
+.farol .take,.farol .reason{border-radius:5px 12px 12px 5px;border-left:4px solid var(--bar)}
+.farol .retry{border-color:var(--warn-text)}
+.farol .yes{border-color:var(--good-text)}
+.farol input::placeholder,.farol textarea::placeholder,dialog input::placeholder{color:var(--sub);opacity:1}
+dialog,dialog input{background:var(--panel);color:var(--ink)}
+.themeSwitch{display:grid;place-items:center;height:44px;width:54px;border-radius:12px;flex-shrink:0}
+.themeSwitch svg{width:52px;height:30px}
+.themeSwitch:hover{transform:translateY(-1px)}
+.sunDisc{transform:translateX(0)}
+[data-theme=dark] .sunDisc{transform:translateX(22px)}
+@media(prefers-reduced-motion:no-preference){
+ .daylight,.moonlight{transition:opacity .24s ease-out}
+ .sunDisc{transition:transform .26s cubic-bezier(.4,0,.2,1)}
+}
+header{gap:clamp(20px,3.3vw,48px)}
+.tools{gap:14px}
+.logo path:first-child{fill:var(--ink)}.logo path:nth-child(2){fill:var(--accent)}.logo path:last-child{fill:var(--logo-accent)}
+header .search{border-radius:10px}
+.hero:before{background:repeating-radial-gradient(ellipse 33% 70% at 103% 110%,transparent 0 19px,var(--grain) 19px 20px,transparent 20px 24px);opacity:.5;mask-image:linear-gradient(110deg,transparent 28%,black 90%)}
+.live:before{content:"";background:var(--accent);width:18px;height:9px;border-radius:0;clip-path:polygon(0 10%,100% 10%,100% 38%,0 38%,0 62%,70% 62%,70% 90%,0 90%)}
+.hero .btn{background:var(--accent);color:var(--on-accent)}
+.hero .btn:hover{background:var(--strong)}
+.entryLesson{position:relative;overflow:hidden;display:grid;grid-template-columns:min(225px,25%) 1fr auto;gap:clamp(12px,2.3vw,30px);padding:0 26px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.entryLesson span{font:700 clamp(19px,2vw,25px)/1.15 Space;letter-spacing:-.04em}
+.entryLesson a{padding:12px 0}.entryLesson a:after{content:"";position:absolute;inset:0}.entryLesson:focus-within{outline:3px solid var(--focus);outline-offset:4px}.entryLesson a:focus-visible{outline:none}.entryLesson:hover a{text-decoration:underline;text-underline-offset:5px}
+.shelf{gap:0}
+.shelf .tile{background:none;border-radius:0;padding:10px 26px 14px;overflow:visible}
+.shelf .tile+.tile{border-left:1px solid var(--line)}
+.shelf .tile .ico{width:90px;height:78px;margin:0 0 16px -4px}
+.shelf .tile .arrow{top:24px;color:var(--sub)}
+.shelf .tile:hover{transform:none;color:var(--accent)}
+.shelf .tile p{color:var(--body)}
+.ico{stroke:var(--chart-ink)}
+@media(max-width:1110px){header .tools{gap:10px}header .search span,kbd{display:none}header{gap:20px}}
+@media(max-width:1000px){
+ .shelf .tile:nth-child(3){border-left:0}.shelf{row-gap:20px}
+ .entryLesson{grid-template-columns:200px 1fr;gap:3px 22px}
+ .entryLesson .coastPanel{grid-row:span 2}.entryLesson span{align-self:end}.entryLesson a{align-self:start;padding:0}
+}
+@media(max-width:870px){header{flex-wrap:wrap;gap:15px;padding:15px 0}nav{order:3;width:100%;justify-content:space-between}header .tools{gap:8px}}
+@media(max-width:800px){.farol aside .coast{max-height:205px}.farol aside .sideTitle{padding-top:16px}}
+@media(max-width:680px){
+ .entryLesson{grid-template-columns:32% 1fr;padding-right:12px;gap:3px 15px}
+ .entryLesson .coastPanel{min-height:110px;position:relative;overflow:hidden;align-self:stretch}.entryLesson .coast{position:absolute;top:0;left:-24%;width:210%;max-width:none;height:100%}
+ .entryLesson span{padding-top:10px}.entryLesson a{font-size:14px;padding-bottom:10px}
+}
+@media(max-width:520px){
+ .logo{font-size:21px;gap:6px}.themeSwitch{width:44px}.themeSwitch svg{width:43px}
+ .shelf{gap:0}.shelf .tile{padding:16px 24px 16px 0}.shelf .tile+.tile{border-left:0;border-top:1px solid var(--line)}
+ .shelf .tile .ico{height:auto;width:66px;margin:0}
+ .shelf .tile .arrow{right:5px}
+ .themeSwitch{min-height:44px}.lang button{min-height:40px}
+ .activity .slip{transform:none}
+ .hero:before{background:repeating-radial-gradient(circle at 115% 98%,transparent 0 20px,var(--grain) 20px 21px,transparent 21px 26px)}
+}
+@media(max-width:380px){header{gap:10px}.logo{font-size:19px}.logo svg{width:26px}header .tools{gap:3px}.tools .lang button{padding:8px 5px}.tools .search{padding:7px}.entryLesson .coastPanel{min-height:126px}}
+
+/* Rotação em torno da torre. O alcance aparente diminui quando a lente aponta para quem lê. */
+@keyframes lighthouseTurn{
+  from{transform:rotateX(6deg) rotateY(0turn)}
+  to{transform:rotateX(6deg) rotateY(1turn)}
+}
+@keyframes lighthouseLight{
+  0%,12%,38%,62%,88%,100%{opacity:.12}
+  25%{opacity:.9}
+  75%{opacity:.47}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-theme=dark] .coast .beacon{
+  animation:lighthouseTurn 32s linear var(--phase) infinite;
+ }
+ [data-theme=dark] .coast .beaconGlow{
+  animation:lighthouseLight 32s ease-in-out var(--phase) infinite;
+ }
+}
+
