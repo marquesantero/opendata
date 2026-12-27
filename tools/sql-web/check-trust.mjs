@@ -83,7 +83,7 @@ try{
  for await(const part of await file.createReadStream())chunks.push(part)
  const report=JSON.parse(Buffer.concat(chunks))
  assert.equal(report.decisions.length,8)
- assert.deepEqual([report.monthly_brl.a,report.monthly_brl.b,report.active,report.monthly_brl.choice],[740,760,'v2','A'])
+ assert.deepEqual([report.monthly_cost.a,report.monthly_cost.b,report.active,report.monthly_cost.choice],[740,760,'v2','A'])
  await step(0);await p.click('[data-ing="reset-code"]');await step(3)
  assert.ok(await p.isDisabled('[data-dq="file-review.json"]'))
 

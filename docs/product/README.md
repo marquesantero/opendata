@@ -55,7 +55,7 @@ Extract the ZIP into a new directory. Open a terminal there with Python 3.10 or 
 
 The first command outputs JSON. The second checks the release, injects in-memory failures and runs a separate event replay. It also checks `P12.json` when present in a personal submission. The reference kit contains no student responses.
 
-- Expect eight valid orders, seven sales totaling R$650 and net cash of R$630 after refund E09. JSON monetary measures use cents.
+- Expect eight valid orders, seven sales totaling $650 and net cash of $630 after refund E09. JSON monetary measures use cents.
 - Expect `published → replay → hold → interrupted → ack_lost → replay`. Readers see `v1, v1, v1, v1, v3, v3`.
 - The alternate case ends on hold with historical v1. Matching the bank does not prove the resend replaces its predecessor.
 
@@ -66,14 +66,14 @@ In a separate copy, rename `items.csv`. Run `python3 release.py` and check the m
 Data is synthetic and cumulative through February 8, 2026. Shift times use UTC−03. Business dates differ from simulated release times.
 
 1. Orders owns `orders.csv` with one row per `order_id`. Keep store IDs as text to preserve 007 and 7. The item key combines `order_id` and `line_id`. Item amounts must reconcile to each order.
-2. The bank provides `payments.csv`. Compare `event_id`, order, posting date and signed BRL amount. `delivery.csv` is the first submission, `offset.csv` the faulty copy and `resend.csv` the correction in reverse order. These copies derive from the reference for teaching. In production obtain independent evidence and verify supplier identity.
+2. The bank provides `payments.csv`. Compare `event_id`, order, posting date and signed USD amount. `delivery.csv` is the first submission, `offset.csv` the faulty copy and `resend.csv` the correction in reverse order. These copies derive from the reference for teaching. In production obtain independent evidence and verify supplier identity.
 3. Engineering validates inputs, stages an edition and updates the read pointer after checks. Operations sees aggregate metrics and a cutoff. Finance owns detail and closing authority. The in-memory exercise does not enforce real access, durable storage or distributed transaction guarantees.
-4. P11 design B uses an event log and versioned tables. Three workers at R$3/hour for 24 hours plus R$50 fixed and 1,440 triggers at R$0.005 cost R$273.20 per day for Payments. The estimated bound at 300 events/s is eight minutes. Double arrivals for ten minutes and it rises to 18. Four workers cost R$345.20 and reduce the bound to 13 minutes. Measure first. `runs.csv` is the independent P10 benchmark.
-5. `events.jsonl` belongs to P05. The isolated replay retains the E01 tombstone, records the E02 conflict and yields R$140. Never add this balance to cash or join by similar IDs.
+4. P11 design B uses an event log and versioned tables. Three workers at $3/hour for 24 hours plus $50 fixed and 1,440 triggers at $0.005 cost $273.20 per day for Payments. The estimated bound at 300 events/s is eight minutes. Double arrivals for ten minutes and it rises to 18. Four workers cost $345.20 and reduce the bound to 13 minutes. Measure first. `runs.csv` is the independent P10 benchmark.
+5. `events.jsonl` belongs to P05. The isolated replay retains the E01 tombstone, records the E02 conflict and yields $140. Never add this balance to cash or join by similar IDs.
 
 ## Operator runbook
 
-At 17:30 publish v1 and verify replay. At 17:40 compare v2 by key. Two R$10 discrepancies cancel out. Preserve historical v1, keep Orders available if current, and notify Operations, Finance and the supplier. Avoid speculation about the cause.
+At 17:30 publish v1 and verify replay. At 17:40 compare v2 by key. Two $10 discrepancies cancel out. Preserve historical v1, keep Orders available if current, and notify Operations, Finance and the supplier. Avoid speculation about the cause.
 
 With replacement confirmed at 17:50, reconcile the correction. An interruption before commit leaves v1 live. For a lost response after commit, inspect v3 before retrying. Submit to Finance at 18:00. To withdraw v3, restore the v1 pointer, label the cutoff, preserve the evidence and suspend closing until verified again.
 

@@ -50,7 +50,7 @@ No projeto final, reúna evidência das quatro dimensões e demonstre a recupera
 
 ## O caso da Rede Farol
 
-Use dados sintéticos em uma pasta de trabalho. Guarde os originais e injete falhas em cópias. Os exercícios que propõem outros números ou prazos são cenários independentes. As datas dos CSVs seguem ano-mês-dia. Os valores estão em reais.
+Use dados sintéticos em uma pasta de trabalho. Guarde os originais e injete falhas em cópias. Os exercícios que propõem outros números ou prazos são cenários independentes. Nos CSVs, 2026-02-03 significa 3 de fevereiro de 2026. Os valores da edição em português estão em reais (BRL). O campo amount traz o valor em reais e amount_cents, em centavos.
 
 Pedidos e itens. Em orders.csv cada linha é um pedido. store_id é texto. canceled igual a 1 exclui o pedido das vendas e entregas. No corte de 8 de fevereiro de 2026, uma entrega até due_on, inclusive, é pontual. Em items.csv cada linha traz o valor total de um item, identificado pelo par order_id e line_id.
 

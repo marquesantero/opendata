@@ -1,7 +1,7 @@
 const ProcessLessons=(()=>{
  const topics=['medição memória CPU profiling benchmark materialização worker','partição slot agendamento escalonamento parallelism tarefa worker','shuffle broadcast rede join memória plano dimensão','skew hot key pré-agregação partial sum count salting','streaming microbatch batch event time arrival tempo janela','watermark estado atraso late data checkpoint recuperação flush','painel revisão reconciliação SLA política dashboard reconciliation']
  const csv=`CREATE VIEW orders AS SELECT * FROM read_csv('orders.csv',
- types={'store_id':'VARCHAR','amount_brl':'DECIMAL(12,2)'});`
+ types={'store_id':'VARCHAR','amount':'DECIMAL(12,2)'});`
  const events=`LOAD json;
 CREATE VIEW events AS SELECT row_number() OVER () AS pos, *
 FROM read_json_auto('events.jsonl',format='newline_delimited');`
@@ -34,14 +34,14 @@ raw = Path("input.csv").read_bytes()
 rows = list(csv.DictReader(io.StringIO(raw.decode())))
 t1 = now()
 valid = [r for r in rows if r["canceled"] == "0"]
-total = sum(Decimal(r["amount_brl"]) for r in valid)
+total = sum(Decimal(r["amount"]) for r in valid)
 t2 = now()
 Path("total.txt").write_text(str(total))
 t3 = now()
 print(len(rows), "rows", len(raw), "bytes")
 print("read / compute / write (ms)")
 print([round(b-a, 3) for a, b in [(t0,t1),(t1,t2),(t2,t3)]])
-print("BRL", total)`
+print("total", total)`
  const compare=`import csv, time, sys
 from decimal import Decimal
 
@@ -52,7 +52,7 @@ def measure(materialize):
     stream = (dict(r, order_id=f"{n}-{r['order_id']}")
               for n in range(500) for r in base)
     rows = list(stream) if materialize else stream
-    total = sum(Decimal(r["amount_brl"]) for r in rows
+    total = sum(Decimal(r["amount"]) for r in rows
                 if r["canceled"] == "0")
     ms = (time.perf_counter()-start)*1000
     print("list" if materialize else "generator",
@@ -75,7 +75,7 @@ print(schedule(sorted(work, reverse=True), 2))`
  const monthly=`WITH dim(store_id, name) AS (
   VALUES ('007', 'Centro'), ('7', 'Praia')
 )
-SELECT o.store_id, d.name, COUNT(*) AS n, SUM(o.amount_brl) AS sales
+SELECT o.store_id, d.name, COUNT(*) AS n, SUM(o.amount) AS sales
 FROM orders o JOIN dim d USING (store_id)
 WHERE canceled=0 GROUP BY o.store_id, d.name
 ORDER BY o.store_id;`
@@ -220,7 +220,7 @@ assert schedule([4,2,1],1)==7`,{solution:slots}))
      'De mil compras saem 20 resumos. A queda de 98% é em linhas. Para estimar tráfego, meça os bytes de cada representação. O SQL mostra o resultado lógico da redução, sem exigir uma execução distribuída.|One thousand purchases become 20 summaries. The 98% reduction is in rows. Measure bytes per representation to estimate traffic. SQL demonstrates the logical reduction without a distributed engine.',
      sql(partial,[[20,1000,14000]],hot)),
     step('Média|Mean','Qual informação a média perdeu?|What did the mean lose?',
-     'Uma loja vendeu 800 itens a R$ 10. As outras quatro venderam 50 cada a R$ 30. A consulta dá o mesmo peso às cinco lojas. Corrija o preço médio por venda a partir dos componentes.|One store sold 800 items for R$10 each. The other four sold 50 each for R$30. This query weights stores equally. Fix the average per sale using the components.',
+     'Uma loja vendeu 800 itens a R$ 10. As outras quatro venderam 50 cada a R$ 30. A consulta dá o mesmo peso às cinco lojas. Corrija o preço médio por venda a partir dos componentes.|One store sold 800 items for $10 each. The other four sold 50 each for $30. This query weights stores equally. Fix the average per sale using the components.',
      'Some as receitas e divida pela soma das contagens.|Divide total revenue by total count.',
      'A média das lojas é 26. A média por venda é 14. Ao distribuir uma média, transporte soma e contagem até o último agrupamento. Contagens distintas pedem outro cuidado porque dois grupos podem compartilhar IDs.|The store mean is 26. The per-sale mean is 14. Carry sums and counts to the final grouping. Distinct counts need special handling because groups may share IDs.',
      sql(avg.replace('SUM(revenue)/SUM(n)','AVG(revenue/n)'),[[14]],hot,{solution:avg}))

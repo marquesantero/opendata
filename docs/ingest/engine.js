@@ -1,17 +1,17 @@
 const Delivery=(()=>{
  const source=ingestFiles['events.jsonl'].trimEnd().split('\n').map(s=>JSON.parse(s))
- const corrected={batch:'C',id:'E02',version:3,op:'UPSERT',event_time:'10:31',arrival:'10:35',amount_brl:95}
+ const corrected={batch:'C',id:'E02',version:3,op:'UPSERT',event_time:'10:31',arrival:'10:35',amount:95}
  function ledger(passes,fix=false,forget=false){
   const state=new Map(),history=[],quarantine=new Map()
   const commit=(row,line,attempt)=>{
-   const {id,version,op,event_time,amount_brl=null}=row
+   const {id,version,op,event_time,amount=null}=row
    const old=state.get(id)
    let decision
    if(old&&version<old.version)decision='stale'
-   else if(old&&version===old.version)decision=op===old.op&&amount_brl===old.amount_brl&&event_time===old.event_time?'retry':'conflict'
+   else if(old&&version===old.version)decision=op===old.op&&amount===old.amount&&event_time===old.event_time?'retry':'conflict'
    else{
     if(forget&&op==='DELETE')state.delete(id)
-    else state.set(id,{id,op,version,amount_brl,event_time})
+    else state.set(id,{id,op,version,amount,event_time})
     decision=op==='DELETE'?'deleted':'applied'
    }
    const entry={attempt,line_no:line,id,decision}
@@ -21,7 +21,7 @@ const Delivery=(()=>{
   passes.forEach((n,j)=>source.slice(0,n).forEach((r,i)=>commit(r,i+1,j+1)))
   if(fix)commit(corrected,9,passes.length+1)
   const rows=[...state.values()]
-  return {state:rows,history,quarantine:[...quarantine.values()],balance:rows.reduce((s,x)=>s+(x.amount_brl??0),0)}
+  return {state:rows,history,quarantine:[...quarantine.values()],balance:rows.reduce((s,x)=>s+(x.amount??0),0)}
  }
  const report=ledger([5,8,8])
  function sqlFilesFor(report){

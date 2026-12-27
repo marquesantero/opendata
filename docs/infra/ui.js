@@ -34,10 +34,10 @@ python3 files_lab.py --days 12</pre><p>${t('A coluna application_bytes mostra os
    </details><div class="saved">${saved?t('Rascunhos e decisões salvos neste navegador.','Drafts and decisions saved in this browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div></article></div>`
  }
  function guide(d){
-  return `<details class="skillGuide"><summary>${t('Antes de começar · sem conta de nuvem','Before you start · no cloud account needed')}</summary><p>${t('A Farol é uma rede de lojas fictícia. Você pode resolver o projeto pelos controles visuais. As tarifas são inventadas e todos os valores estão em reais. Para rever processamento e acesso, consulte','Farol is a fictional retail chain. You can complete the project with visual controls. Prices are invented and expressed in Brazilian reais. For processing and access, review')} ${relatedUnit('P06')} · ${relatedUnit('P09')}.</p><p>${t('Os exercícios com código são opcionais. Se precisar, comece por','The coding exercises are optional. For a refresher, see')} ${relatedUnit('02.01')} · ${relatedUnit('03.01')}.</p></details>`
+  return `<details class="skillGuide"><summary>${t('Antes de começar · sem conta de nuvem','Before you start · no cloud account needed')}</summary><p>${t('A Farol é uma rede de lojas fictícia. Você pode resolver o projeto pelos controles visuais. As tarifas são inventadas e todos os valores estão em reais. Para rever processamento e acesso, consulte','Farol is a fictional retail chain. You can complete the project with visual controls. Prices are fictional and expressed in US dollars. For processing and access, review')} ${relatedUnit('P06')} · ${relatedUnit('P09')}.</p><p>${t('Os exercícios com código são opcionais. Se precisar, comece por','The coding exercises are optional. For a refresher, see')} ${relatedUnit('02.01')} · ${relatedUnit('03.01')}.</p></details>`
  }
  const num=(x,n=0)=>x.toLocaleString(lang?'en-US':'pt-BR',{minimumFractionDigits:n,maximumFractionDigits:n})
- const cash=(x,n=2)=>'R$ '+num(x,n)
+ const cash=(x,n=2)=>CaseFormat.money(x,lang,n)
  const sel=(s,k,label,options)=>`<div class="clSel"><b>${label}</b>${pick(s,k,options)}</div>`
  const tile=(label,value)=>`<div><small>${label}</small><strong>${value}</strong></div>`
  const stats=(...arr)=>`<div class="clStats">${arr.map(v=>tile(...v)).join('')}</div>`
@@ -71,7 +71,7 @@ python3 files_lab.py --days 12</pre><p>${t('A coluna application_bytes mostra os
   const rate=[0,0.1,0.3][s.rate],raw=2400*rate,near=60*rate+90
   return sel(s,'rate',t('Tarifa por GB transferido','Transfer fee per GB'),[0,.1,.3].map(x=>cash(x)))+
    table([t('Cálculo','Compute'),t('Tráfego','Traffic'),t('Extra','Extra'),t('Total mensal','Monthly total')],[[t('Na filial','At branch'),num(2400)+' GB',cash(0),cash(raw)],[t('Na origem','At source'),'60 GB',cash(90),cash(near)]])+
-   note(t('O compute na origem acrescenta R$ 90 por mês. Menor gasto neste cenário','Source compute adds R$90 a month. Lower cost here')+' · '+(near<raw?t('origem','source'):t('filial','branch'))+' · Δ '+cash(Math.abs(near-raw)))
+   note(t('O compute na origem acrescenta R$ 90 por mês. Menor gasto neste cenário','Source compute adds $90 a month. Lower cost here')+' · '+(near<raw?t('origem','source'):t('filial','branch'))+' · Δ '+cash(Math.abs(near-raw)))
  }
  function consumption(k,s){
   if(k==='workers'){
@@ -130,14 +130,14 @@ python3 files_lab.py --days 12</pre><p>${t('A coluna application_bytes mostra os
   if(k==='allocation'){
    const shares=[[150,150,40],[60,240,40],[68,272,0]][s.allocation]
    return sel(s,'allocation',t('Proposta','Proposal'),[t('Dividir 300 ao meio','Split 300 evenly'),t('Ratear 300 pelo uso','Split 300 by usage'),t('Ratear 340 pelo uso','Split 340 by usage')])+
-    (!shares?note(t('Escolha uma proposta e compare com o consumo de 20% e 80%.','Choose a proposal and compare it with 20% and 80% consumption.')):`<div class="clShares" aria-hidden="true">${shares.map(x=>`<i style="width:${x/340*100}%"></i>`).join('')}</div>`+stats(...shares.map((x,i)=>[[t('Vendas','Sales'),t('Entregas','Delivery'),t('Pendente','Pending')][i],cash(x)]))+note([t('A soma fecha. Dividir ao meio ignora o consumo medido.','It adds up, but an even split ignores metered usage.'),t('✓ Soma conferida. A pendência permanece visível para investigação.','✓ Reconciled. The pending amount is visible for investigation.'),t('Os R$ 40 entraram no rateio sem aprovação.','The R$40 was allocated without approval.')][s.allocation]))
+    (!shares?note(t('Escolha uma proposta e compare com o consumo de 20% e 80%.','Choose a proposal and compare it with 20% and 80% consumption.')):`<div class="clShares" aria-hidden="true">${shares.map(x=>`<i style="width:${x/340*100}%"></i>`).join('')}</div>`+stats(...shares.map((x,i)=>[[t('Vendas','Sales'),t('Entregas','Delivery'),t('Pendente','Pending')][i],cash(x)]))+note([t('A soma fecha. Dividir ao meio ignora o consumo medido.','It adds up, but an even split ignores metered usage.'),t('✓ Soma conferida. A pendência permanece visível para investigação.','✓ Reconciled. The pending amount is visible for investigation.'),t('Os R$ 40 entraram no rateio sem aprovação.','The $40 was allocated without approval.')][s.allocation]))
   }
   if(k==='budget'){
    const budget=[150,300,400,500][s.budget],threshold=[50,80,100][s.threshold],cut=budget*threshold/100
    return sel(s,'budget',t('Orçamento mensal','Monthly budget'),[150,300,400,500].map(x=>cash(x,0)))+sel(s,'threshold','Threshold',['50%','80%','100%'])+stats([t('Alerta a partir de','Alert at'),cash(cut)],[t('Ritmo diário','Daily rate'),cash(12)])+
     table([t('Janela','Window'),t('Valor','Amount'),t('Orçamento usado','Budget used'),t('Alerta','Alert')],[120,360].map((v,i)=>[i?t('Projeção','Forecast'):t('Realizado','Actual'),cash(v),num(v/budget*100,1)+'%',yn()[Number(v>=cut)]]))
   }
-  return sel(s,'owner',t('Responsável pela investigação','Investigator'),[t('Plataforma','Platform'),t('Primeira loja da lista','First store listed')])+sel(s,'proof',t('Evidência','Evidence'),[t('Estimativa de vendas','Sales estimate'),t('Fatura e logs de uso','Bill and usage logs')])+sel(s,'pending',t('Até a revisão','Until review'),[t('Manter pendente','Keep pending'),t('Ignorar os R$ 40','Ignore R$40')])+
+  return sel(s,'owner',t('Responsável pela investigação','Investigator'),[t('Plataforma','Platform'),t('Primeira loja da lista','First store listed')])+sel(s,'proof',t('Evidência','Evidence'),[t('Estimativa de vendas','Sales estimate'),t('Fatura e logs de uso','Bill and usage logs')])+sel(s,'pending',t('Até a revisão','Until review'),[t('Manter pendente','Keep pending'),t('Ignorar os R$ 40','Ignore $40')])+
    status(s.owner===0&&s.proof===1&&s.pending===0,t('A plataforma confere os recursos e preserva a pendência. Registre quando vai cobrar a resposta.','Platform checks usage and keeps the pending amount. Record a follow-up date.'),t('Escolha alguém com acesso às evidências. Preserve a conta inteira até esclarecer o consumo.','Choose someone who can inspect the evidence. Keep the bill intact until usage is understood.'))
  }
  const choice=()=>['A','B',t('Nenhuma','Neither')]
@@ -145,7 +145,7 @@ python3 files_lab.py --days 12</pre><p>${t('A coluna application_bytes mostra os
  function project(k,s,p,memo){
   if(k==='criteria')return table([setupName(),'Workers',t('Tempos em segundos','Times in seconds'),t('Saída por execução','Output per run')],['A','B'].map(x=>{const rows=C.runs.filter(r=>r.setup===x);return [x,rows[0].workers,rows.map(r=>r.seconds).join(' / '),num(rows[0].output)]}))+
     sel({criterion:p.check?1:s.answer},'criterion',t('Regra de aceite','Acceptance rule'),[t('Menor mediana','Lowest median'),t('3 de 3 no prazo, depois menor custo','3 of 3 on time, then lowest cost'),t('Menor tarifa horária','Lowest hourly rate')])+
-    note(p.check?t('✓ Agora faça a escolha para os quatro casos.','✓ Now make a choice for all four cases.'):t('Cada worker custa R$ 3 por hora. O prazo vale para cada entrega.','Each worker costs R$3 per hour. The deadline applies to every delivery.'))
+    note(p.check?t('✓ Agora faça a escolha para os quatro casos.','✓ Now make a choice for all four cases.'):t('Cada worker custa R$ 3 por hora. O prazo vale para cada entrega.','Each worker costs $3 per hour. The deadline applies to every delivery.'))
   if(k==='decide'){
    const x=scenario(s.case),selected=p.answers[s.case],index=['A','B','none'].indexOf(selected),valid=selected===x.best
    return sel(s,'case',t('Equipe e partida','Team and startup'),C.scenarios.map((v,i)=>(p.answers[i]===v.best?'✓ ':'')+name(i)))+timeline(x.start,0,x.limit)+
@@ -197,7 +197,7 @@ python3 files_lab.py --days 12</pre><p>${t('A coluna application_bytes mostra os
      if(!C.ready(p)||!memo.trim())return
      const link=document.createElement('a'),csv=k==='csv'
      link.download='P10-'+(csv?'runs.csv':'review.json')
-     link.href=URL.createObjectURL(new Blob([csv?C.report():JSON.stringify(C.brief(p,memo),null,2)],{type:csv?'text/csv':'application/json'}))
+     link.href=URL.createObjectURL(new Blob([csv?C.report():JSON.stringify(C.brief(p,memo,CaseFormat.currency(lang)),null,2)],{type:csv?'text/csv':'application/json'}))
      link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
      return
     }else s[k]=i

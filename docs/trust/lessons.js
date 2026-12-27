@@ -6,9 +6,9 @@ CREATE VIEW candidate AS SELECT * FROM read_csv('candidate.csv');`
  const profile=`SELECT store_id, COUNT(*) AS orders,
        COUNT(*) FILTER (WHERE delivered_on IS NULL) AS missing
 FROM orders GROUP BY store_id ORDER BY store_id;`
- const compare=`SELECT event_id, c.amount_brl - b.amount_brl AS delta
+ const compare=`SELECT event_id, c.amount - b.amount AS delta
 FROM bank b JOIN candidate c USING (event_id)
-WHERE c.amount_brl <> b.amount_brl
+WHERE c.amount <> b.amount
 ORDER BY event_id;`
  const coverage=`SELECT event_id,
        CASE WHEN b.event_id IS NULL THEN 'unexpected'
@@ -47,7 +47,7 @@ CREATE VIEW copies AS SELECT * FROM read_csv('cases.csv');`
 ), counts AS (
   SELECT scenario, event_id, COUNT(*) AS n,
          MIN(order_id) AS order_id, MIN(posted_on) AS posted_on,
-         MIN(amount_brl) AS amount_brl
+         MIN(amount) AS amount
   FROM copies GROUP BY scenario, event_id
 ), checks AS (
   SELECT scenario, event_id,
@@ -56,7 +56,7 @@ CREATE VIEW copies AS SELECT * FROM read_csv('cases.csv');`
          WHEN c.n > 1 THEN 'duplicate'
          WHEN b.order_id IS DISTINCT FROM c.order_id THEN 'order'
          WHEN b.posted_on IS DISTINCT FROM c.posted_on THEN 'date'
-         WHEN b.amount_brl IS DISTINCT FROM c.amount_brl THEN 'amount'
+         WHEN b.amount IS DISTINCT FROM c.amount THEN 'amount'
     END AS issue
   FROM ref b FULL OUTER JOIN counts c USING (scenario, event_id)
 )
@@ -78,10 +78,10 @@ assert reports["revised"]["action"] == "release"`
   const sql=(code,solution,extra,expected,files,x={})=>({kind:'sql',code,solution,extra,expected,files,...x})
   return [
    [
-    step('Fechamento|Closing','Os R$ 630 estão certos?|Is R$630 correct?',
+    step('Fechamento|Closing','Os R$ 630 estão certos?|Is $630 correct?',
      'Faltam dez minutos para fechar o caixa da Farol. O banco enviou oito lançamentos. A cópia da loja também tem oito. Dois clientes contestaram os valores. Comece pelo total e depois abra cada pagamento.|Ten minutes before closing, the bank sent eight entries. The store’s copy also has eight. Two customers dispute the amounts. Compare totals first, then open individual payments.',
      'Procure diferenças com sinais opostos. Veja quanto entrou a mais em E01 e quanto faltou em E02.|Look for opposite signs. Compare the excess in E01 with the shortfall in E02.',
-     'O total do período continua correto, mas a loja atribuiu R$ 10 a mais a um cliente e R$ 10 a menos a outro. O contrato do fechamento exige que cada pagamento corresponda ao extrato.|The period total is correct, yet the store attributed R$10 too much to one customer and R$10 too little to another. The closing contract requires each payment to match the statement.','balance'),
+     'O total do período continua correto, mas a loja atribuiu R$ 10 a mais a um cliente e R$ 10 a menos a outro. O contrato do fechamento exige que cada pagamento corresponda ao extrato.|The period total is correct, yet the store attributed $10 too much to one customer and $10 too little to another. The closing contract requires each payment to match the statement.','balance'),
     step('Risco|Risk','Quem pode usar esta edição?|Who can use this edition?',
      'Uma analista quer investigar o problema. O financeiro quer receber o arquivo para fechar as contas. Escolha o que liberar para cada pessoa e veja o efeito.|An analyst wants to investigate. Finance wants the file for closing. Decide what each person can use and see the outcome.',
      'Separe acesso para investigação da autorização de usar uma edição como oficial.|Separate investigative access from authorization to use an official edition.',
@@ -89,7 +89,7 @@ assert reports["revised"]["action"] == "release"`
     step('Origens|Sources','E01 aparece em dois arquivos. É a mesma coisa?|Is E01 the same in both sources?',
      'O extrato de pagamentos e o fluxo de atualizações usam nomes parecidos. Selecione E01 e E02. Compare o histórico de cada fonte. Você usaria o DELETE de uma para apagar um pagamento da outra?|The payment statement and update stream use similar names. Select E01 and E02. Compare each source’s history. Would you use a DELETE in one to remove a payment from the other?',
      'O extrato pertence a P04. O fluxo de atualizações de P05 é uma simulação independente.|The statement belongs to P04. The P05 update stream is an independent simulation.',
-     'Os IDs só identificam registros dentro da fonte que os definiu. O fechamento do extrato é R$ 630. O saldo ativo do fluxo é R$ 140. Esses números respondem a perguntas diferentes.|IDs identify records within the source that defined them. Statement cash is R$630. The active stream balance is R$140. They answer different questions.','source'),
+     'Os IDs só identificam registros dentro da fonte que os definiu. O fechamento do extrato é R$ 630. O saldo ativo do fluxo é R$ 140. Esses números respondem a perguntas diferentes.|IDs identify records within the source that defined them. Statement cash is $630. The active stream balance is $140. They answer different questions.','source'),
     step('Contrato|Contract','Quem assume quando uma regra falha?|Who acts on a failed check?',
      'Defina a resposta para três problemas. Um pagamento mudou de valor, uma etiqueta opcional veio vazia ou o extrato ainda não chegou. Escolha a ação antes de consultar a orientação.|Set the response to three problems. An amount changed, an optional label is blank or a statement has not arrived. Choose an action before reading the guidance.',
      'Para a etiqueta, há uma única falha em 500 registros auxiliares. A equipe consegue recuperar esse campo em separado.|For labels, one of 500 auxiliary records failed. The team can recover it independently.',
@@ -118,10 +118,10 @@ assert reports["revised"]["action"] == "release"`
      'Altere apenas a cópia. Troque E02 por E99 e observe o que acontece com o total. Depois use E01 duas vezes. Compare quantidade de linhas, soma, chaves únicas e diferenças por ID.|Change the copy only. Replace E02 with E99 and check the total. Then use E01 twice. Compare row count, sum, unique keys and differences by ID.',
      'Mesmo com oito chaves distintas, pode faltar uma chave esperada e sobrar outra.|Even with eight distinct keys, one expected key can be missing and another unexpected.',
      'Cobertura pergunta se os dois lados contêm as mesmas chaves. Unicidade pergunta se cada chave ocorre uma vez. Só então faz sentido comparar valores um a um.|Coverage asks whether both sides have the same keys. Uniqueness checks that each occurs once. Then amounts can be compared one to one.','coverage'),
-    step('Valores|Amounts','Quem recebeu a diferença de R$ 10?|Which payments shifted by R$10?',
+    step('Valores|Amounts','Quem recebeu a diferença de R$ 10?|Which payments shifted by $10?',
      'Use o extrato bank e a cópia candidate. Devolva apenas os IDs divergentes e a diferença entre cópia e banco, nessa ordem. Ordene por event_id.|Use bank and candidate. Return only mismatched IDs and the difference between copy and bank, in that order. Sort by event_id.',
      'O sinal importa. A primeira linha deve mostrar +10. Neste cenário todas as chaves existem uma vez em cada lado.|The sign matters. The first row should show +10. Here all keys occur once on both sides.',
-     'A diferença líquida é zero. A soma das diferenças absolutas é R$ 20. Isso mede o valor total das divergências, sem estimar uma perda financeira.|Net difference is zero. Absolute differences sum to R$20. This measures discrepancy size without estimating financial loss.',sql('SELECT SUM(amount_brl) FROM candidate;',compare,payments,[['E01',10],['E02',-10]],['payments.csv','candidate.csv'])),
+     'A diferença líquida é zero. A soma das diferenças absolutas é R$ 20. Isso mede o valor total das divergências, sem estimar uma perda financeira.|Net difference is zero. Absolute differences sum to $20. This measures discrepancy size without estimating financial loss.',sql('SELECT SUM(amount) FROM candidate;',compare,payments,[['E01',10],['E02',-10]],['payments.csv','candidate.csv'])),
     step('Bancada|Workbench','Que erro você consegue esconder do total?|What can you hide from a sum?',
      'Edite a cópia, carregue um CSV sintético ou escolha uma falha pronta. Mantenha o cabeçalho e compare com payments.csv. Tente alterar só o pedido ou a data, conservando IDs e valores.|Edit the copy, load a synthetic CSV or choose a planted fault. Keep the header and compare against payments.csv. Try changing only the order or date while preserving IDs and amounts.',
      'No campo de valor, use ponto decimal e até duas casas. Os IDs de eventos começam com E e têm de dois a doze dígitos.|Use a decimal point and at most two decimal places. Event IDs start with E followed by two to twelve digits.',
@@ -154,17 +154,17 @@ assert decision(3,150)=="isolate"`,rule))
    ],
    [
     step('Escapes|Misses','O controle mais barato custa menos no fim do mês?|Is the cheapest check cheaper by month end?',
-     'A custa R$ 100 por mês e deixa oito defeitos passarem. B custa R$ 400 e perde dois. Comece com R$ 80 de prejuízo por defeito. Varie essa perda e compare também com a opção sem controle.|A costs R$100 a month and misses eight defects. B costs R$400 and misses two. Start with R$80 loss per miss. Change the loss and compare with the option of running no checks.',
-     'Some o custo fixo à perda dos defeitos que passaram. Em A, são oito vezes R$ 80, mais R$ 100.|Add fixed cost to losses from missed defects. For A that is eight times R$80 plus R$100.',
-     'A custa R$ 740 e B custa R$ 560 neste cenário. Aqui usamos Data Quality Tax para discutir o custo dos erros e o custo de evitá-los. Os valores são hipóteses da loja.|A costs R$740 and B costs R$560 here. We use Data Quality Tax to discuss both defects and the cost of preventing them. The amounts are store assumptions.','tax'),
+     'A custa R$ 100 por mês e deixa oito defeitos passarem. B custa R$ 400 e perde dois. Comece com R$ 80 de prejuízo por defeito. Varie essa perda e compare também com a opção sem controle.|A costs $100 a month and misses eight defects. B costs $400 and misses two. Start with $80 loss per miss. Change the loss and compare with the option of running no checks.',
+     'Some o custo fixo à perda dos defeitos que passaram. Em A, são oito vezes R$ 80, mais R$ 100.|Add fixed cost to losses from missed defects. For A that is eight times $80 plus $100.',
+     'A custa R$ 740 e B custa R$ 560 neste cenário. Aqui usamos Data Quality Tax para discutir o custo dos erros e o custo de evitá-los. Os valores são hipóteses da loja.|A costs $740 and B costs $560 here. We use Data Quality Tax to discuss both defects and the cost of preventing them. The amounts are store assumptions.','tax'),
     step('Alarmes|Alarms','Quanto custa parar para olhar?|What does it cost to stop and check?',
-     'Cada alerta indevido de B toma R$ 20 de tempo da equipe. Acrescente dez falsos positivos. Quantos alertas bastam para consumir a vantagem inicial?|Each false B alert costs R$20 of staff time. Add ten false positives. How many erase the initial savings?',
-     'A vantagem de R$ 180 equivale a nove revisões. Compare nove e dez.|R$180 saved equals nine reviews. Compare nine and ten.',
-     'Com nove alertas os custos empatam. Com dez, B chega a R$ 760. Um alerta sem ação clara interrompe a equipe e pode tirar atenção do próximo incidente.|Nine alarms bring a tie. At ten, B reaches R$760. An alert without a clear response interrupts work and can distract from the next incident.','tax'),
+     'Cada alerta indevido de B toma R$ 20 de tempo da equipe. Acrescente dez falsos positivos. Quantos alertas bastam para consumir a vantagem inicial?|Each false B alert costs $20 of staff time. Add ten false positives. How many erase the initial savings?',
+     'A vantagem de R$ 180 equivale a nove revisões. Compare nove e dez.|$180 saved equals nine reviews. Compare nine and ten.',
+     'Com nove alertas os custos empatam. Com dez, B chega a R$ 760. Um alerta sem ação clara interrompe a equipe e pode tirar atenção do próximo incidente.|Nine alarms bring a tie. At ten, B reaches $760. An alert without a clear response interrupts work and can distract from the next incident.','tax'),
     step('Equilíbrio|Break-even','Quanto um defeito precisa custar para justificar B?|When is a missed defect expensive enough to justify B?',
      'B evita seis defeitos por mês. Varie o custo de revisão e os falsos positivos. Veja a perda por defeito em que os dois controles empatam. Registre a hipótese que mais afeta sua decisão.|B avoids six defects per month. Change review cost and false alarms. Find the loss per defect that makes both plans equal. Record the assumption that matters most.',
      'Divida o custo adicional de B pelo número de defeitos que ele evita.|Divide the additional cost of B by the number of defects prevented.',
-     'O ponto de equilíbrio sobe de R$ 50 para cerca de R$ 83,33 com dez alarmes de R$ 20. Use a análise para controles ajustáveis. Uma exigência obrigatória de segurança continua valendo.|Break-even rises from R$50 to about R$83.33 with ten R$20 alarms. This comparison applies to adjustable controls. Mandatory safety requirements still apply.',{panel:'tax',memo:'dq-cost-note'}),
+     'O ponto de equilíbrio sobe de R$ 50 para cerca de R$ 83,33 com dez alarmes de R$ 20. Use a análise para controles ajustáveis. Uma exigência obrigatória de segurança continua valendo.|Break-even rises from $50 to about $83.33 with ten $20 alarms. This comparison applies to adjustable controls. Mandatory safety requirements still apply.',{panel:'tax',memo:'dq-cost-note'}),
     step('Cálculo|Calculation','A planilha esqueceu uma parcela|The estimate missed a cost',
      'O código soma o custo de uma única revisão, qualquer que seja a quantidade de alertas. Corrija o cálculo de B e confira os dois cenários.|The code charges for one review regardless of alarm count. Fix B and verify both scenarios.',
      'Multiplique alarms por review. Com zero alarmes a parcela é zero.|Multiply alarms by review. With zero alarms this term is zero.',
@@ -193,7 +193,7 @@ assert decision(3,150)=="isolate"`,rule))
     step('Auditoria|Audit','De onde vieram as contestações?|What triggered the disputes?',
      'Seis cópias do extrato estão em cases.csv. Confronte cada uma com o banco. A consulta inicial confere só os totais. Complete a auditoria para devolver cenário, ID e motivo em ordem de cenário e ID. Abra a pista para consultar os rótulos.|Six statement copies are in cases.csv. Compare each against the bank. The starter checks totals only. Return scenario, ID and issue ordered by scenario and ID. Open the hint for the labels.',
      'Use missing, unexpected, duplicate, order, date e amount. Conte por cenário e ID antes do FULL OUTER JOIN. Para uma chave duplicada, reporte apenas duplicate.|Use missing, unexpected, duplicate, order, date and amount. Count by scenario and ID before the full outer join. For duplicates return duplicate only.',
-     'As cópias têm oito linhas e o mesmo total. O SQL identifica oito ocorrências. Arquivos ausentes precisam de um controle separado porque não produzem linhas em copies.|The copies each have eight rows and matching totals. SQL identifies eight issues. Missing files require a separate check because they produce no rows in copies.',sql('SELECT scenario, COUNT(*), SUM(amount_brl) FROM copies GROUP BY scenario ORDER BY scenario;',audit,auditSetup,Quality.cases.slice().sort().flatMap(k=>Quality.issues(k).map(([id,reason])=>[k,id,reason])),['payments.csv','cases.csv'],{panel:'qaSQL'})),
+     'As cópias têm oito linhas e o mesmo total. O SQL identifica oito ocorrências. Arquivos ausentes precisam de um controle separado porque não produzem linhas em copies.|The copies each have eight rows and matching totals. SQL identifies eight issues. Missing files require a separate check because they produce no rows in copies.',sql('SELECT scenario, COUNT(*), SUM(amount) FROM copies GROUP BY scenario ORDER BY scenario;',audit,auditSetup,Quality.cases.slice().sort().flatMap(k=>Quality.issues(k).map(([id,reason])=>[k,id,reason])),['payments.csv','cases.csv'],{panel:'qaSQL'})),
     step('Suíte|Suite','O que acontece se o arquivo nem chegar?|What if no file arrives?',
      'Execute as dez situações em Python. Veja a diferença entre absent, empty e late. O último representa uma entrega íntegra que já chegou fora do prazo. Consulte suite.py para ver como cada cópia é produzida.|Run ten cases in Python. Compare absent, empty and late. Late is an intact file that arrived after the deadline. Open suite.py to see how each copy is built.',
      'O for percorre os relatórios. Cada assert exige que a condição seja verdadeira para o teste passar.|The loop visits each report. Each assert requires a true condition to pass.',

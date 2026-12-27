@@ -6,6 +6,15 @@ const assert=require('node:assert/strict')
 const read=f=>readFileSync(resolve(__dirname,'../docs',f),'utf8')
 const scripts=[...read('navegacao.html').matchAll(/<script src="([^"]+)"><\/script>/g)]
 const src=scripts.map(m=>read(m[1])).join('\n')
+const format=runInNewContext(read('locale.js')+'\n;CaseFormat')
+assert.equal(format.money(1234.5,0,2),'R$ 1.234,50')
+assert.equal(format.money(-1234.5,1,2),'-$1,234.50')
+assert.equal(format.date('2026-02-03',0),'03/02/2026')
+assert.equal(format.date('2026-02-03',1),'Feb 3, 2026')
+assert.equal(format.date('2026-01-30',1,true),'Jan 30')
+assert.equal(format.date('2024-02-29',0,true),'29/02')
+assert.equal(format.date('2026-02-30',1),'2026-02-30')
+assert.equal(format.date(null,0),'—')
 const defs=`
 const t=(pt,en)=>lang?en:pt
 const url=key=>'#/'+(lang?'en':'pt')+'/'+key

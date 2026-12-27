@@ -36,18 +36,18 @@ const ModelUI=(()=>{
   const select=(name,opts)=>`<select data-contract="${name}" aria-label="${name}"><option value="">—</option>${opts.map(x=>`<option ${get('model-'+name)===x?'selected':''}>${x}</option>`).join('')}</select>`
   return `<div class="contractForm">${['sales','cash'].map((m,i)=>`<div><b>${i?t('Caixa','Cash'):t('Vendas','Sales')}</b><label>${t('Uma linha por','One row per')}${select(m+'-key',['event_id','order_id','store_id'])}</label><label>${t('Data','Date')}${select(m+'-date',['available_on','ordered_on','posted_on'])}</label></div>`).join('')}<output id="modelReview"></output></div>`
  }
- const bridge=()=>`<div class="bridgeModel"><div><b>${t('Vendas de fevereiro','February sales')} · R$ 450</b>
- <label><input type="checkbox" value="80"> E02 · + R$ 80</label>
- <label><input type="checkbox" value="-20"> E09 · − R$ 20</label>
- <label><input type="checkbox" value="150"> E04 · + R$ 150</label></div><output id="modelSum"></output></div>`
+ const bridge=()=>`<div class="bridgeModel"><div><b>${t('Vendas de fevereiro','February sales')} · ${CaseFormat.money(450,lang)}</b>
+ <label><input type="checkbox" value="80"> E02 · + ${CaseFormat.money(80,lang)}</label>
+ <label><input type="checkbox" value="-20"> E09 · − ${CaseFormat.money(20,lang)}</label>
+ <label><input type="checkbox" value="150"> E04 · + ${CaseFormat.money(150,lang)}</label></div><output id="modelSum"></output></div>`
  function panel(d,get){
   const v=d.variant
   let content=''
   switch(d.item.panel){
-   case 'compare':content=`<div class="metricPair">${[t('Janeiro','January'),t('Fevereiro','February')].map((month,i)=>`<div><b>${month}</b><strong>R$ ${[[200,450],[120,510]][v][i]}</strong><i style="width:${[[200,450],[120,510]][v][i]/5.1}%"></i></div>`).join('')}</div>`;break
-   case 'dates':content=dim(t('31 jan · Compra','Jan 31 · Order'),t('1 fev · Caixa','Feb 1 · Cash'),'E02 · R$ 80');break
-   case 'delay':content=dim(t('6 fev · Estorno','Feb 6 · Refund'),t('9 fev · Chegada','Feb 9 · Arrival'),'E09 · − R$ 20');break
-   case 'cut':content=dim(t('6 fev · E09','Feb 6 · E09'),v?t('9 fev · Incluído','Feb 9 · Included'):t('8 fev · Ainda ausente','Feb 8 · Missing'),v?'− R$ 20':'—');break
+   case 'compare':content=`<div class="metricPair">${[t('Janeiro','January'),t('Fevereiro','February')].map((month,i)=>`<div><b>${month}</b><strong>${CaseFormat.money([[200,450],[120,510]][v][i],lang)}</strong><i style="width:${[[200,450],[120,510]][v][i]/5.1}%"></i></div>`).join('')}</div>`;break
+   case 'dates':content=dim(t('31 jan · Compra','Jan 31 · Order'),t('1 fev · Caixa','Feb 1 · Cash'),'E02 · '+CaseFormat.money(80,lang));break
+   case 'delay':content=dim(t('6 fev · Estorno','Feb 6 · Refund'),t('9 fev · Chegada','Feb 9 · Arrival'),'E09 · − '+CaseFormat.money(20,lang));break
+   case 'cut':content=dim(t('6 fev · E09','Feb 6 · E09'),v?t('9 fev · Incluído','Feb 9 · Included'):t('8 fev · Ainda ausente','Feb 8 · Missing'),v?'− '+CaseFormat.money(20,lang):'—');break
    case 'star':content=`<div class="modelStar">${star()}</div>`;break
    case 'contract':content=contract(get);break
    case 'span':content=`<div class="modelSpan"><span></span>${(lang?['Jan 30','Jan 31','Feb 1','Feb 2']:['30 jan','31 jan','1 fev','2 fev']).map(x=>`<b>${x}</b>`).join('')}<span>Norte</span><i style="grid-column:2/${v===1?5:4}"></i><span>Sul</span><i style="grid-column:${v===2?5:4}/6"></i></div>`;break
@@ -71,8 +71,8 @@ const ModelUI=(()=>{
   function update(){
    if($('#batchCopies')){
     const n=Number($('#batchCopies').value)
-    const br=x=>x.toLocaleString(lang?'en-US':'pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})
-    $('#weights').innerHTML=dim(n+'× · '+(4+3*n)+t(' compras',' orders'),'R$ '+(420+230*n),t('Por pedido','Per order')+' · R$ '+br((420+230*n)/(4+3*n)))+t('Média simples das lojas','Simple store average')+' · R$ '+br((105+230/3)/2)
+    const br=x=>CaseFormat.money(x,lang,2)
+    $('#weights').innerHTML=dim(n+'× · '+(4+3*n)+t(' compras',' orders'),CaseFormat.money((420+230*n),lang),t('Por pedido','Per order')+' · '+br((420+230*n)/(4+3*n)))+t('Média simples das lojas','Simple store average')+' · '+br((105+230/3)/2)
    }
    if($('#modelReview')){
     const fields=[...box.querySelectorAll('select')]
@@ -83,7 +83,7 @@ const ModelUI=(()=>{
    if($('#modelSum')){
     const selected=[...box.querySelectorAll('input:checked')].map(x=>+x.value)
     const total=450+selected.reduce((a,b)=>a+b,0)
-    $('#modelSum').innerHTML=`<b>R$ ${total}</b>${selected.includes(150)?t('E04 já faz parte das vendas de fevereiro.','E04 is already in February sales.'):total===510?t('✓ Caixa reconciliado.','✓ Cash reconciled.'):t('Faltam ajustar R$ ','Remaining adjustment in BRL · ')+(510-total)}`
+    $('#modelSum').innerHTML=`<b>${CaseFormat.money(total,lang)}</b>${selected.includes(150)?t('E04 já faz parte das vendas de fevereiro.','E04 is already in February sales.'):total===510?t('✓ Caixa reconciliado.','✓ Cash reconciled.'):t('Falta ajustar ','Remaining adjustment · ')+CaseFormat.money(510-total,lang)}`
    }
   }
   box.oninput=e=>{if(e.target.dataset.contract)set('model-'+e.target.dataset.contract,e.target.value);update()}

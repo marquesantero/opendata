@@ -12,12 +12,12 @@ for n, e in enumerate(events, 1):
  const contract=load+`
 def valid(e):
     if e["op"] == "DELETE":
-        return e.get("amount_brl") is None
-    value = e.get("amount_brl")
+        return e.get("amount") is None
+    value = e.get("amount")
     return (e["op"] == "UPSERT" and type(value) is int
             and 0 <= value <= 10**9)
 
-test = events + [dict(events[0], amount_brl=None)]
+test = events + [dict(events[0], amount=None)]
 bad = [n for n, e in enumerate(test, 1) if not valid(e)]
 print(bad)`
  const manifest=`from pathlib import Path
@@ -103,18 +103,29 @@ CREATE TABLE change_log AS SELECT * FROM (VALUES
  QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY seq DESC) = 1
 )
 SELECT id, total FROM latest WHERE op <> 'DELETE' ORDER BY id;`
+ const py=ingestFiles['ingest.py']
+ const solution=py.slice(py.indexOf('def decide'),py.indexOf('def process')).trim()
+ const replay=load+`from ingest import process
+
+for limits in ([3], [5], [8], [5, 8, 8]):
+    result = process(lines, limits)
+    print(limits, result["balance"], len(result["quarantine"]))`
+ const answer=`SELECT id, version, op, amount
+FROM positions ORDER BY id;`
+ function make(lang){
+  const currency=lang?'USD':'BRL',foreign=lang?'BRL':'USD'
  const normalize=`def amount(x):
     if type(x) is int and 0 <= x <= 10**9:
         return x
-    if isinstance(x, dict) and x.get("currency") == "BRL":
+    if isinstance(x, dict) and x.get("currency") == "${currency}":
         value = x.get("value")
         if type(value) is int and 0 <= value <= 10**9:
             return value
     raise ValueError("invalid_amount")`
  const samples=`
 
-for v in [0, 35, {"value": 75, "currency": "BRL"},
-          {"value": 75, "currency": "USD"}, True, None]:
+for v in [0, 35, {"value": 75, "currency": "${currency}"},
+          {"value": 75, "currency": "${foreign}"}, True, None]:
     try:
         print(amount(v))
     except ValueError as error:
@@ -123,31 +134,22 @@ for v in [0, 35, {"value": 75, "currency": "BRL"},
 from ingest import process
 `+normalize+`
 
-raw = '{"batch":"C","id":"E04","version":1,"op":"UPSERT","amount_brl":{"value":75,"currency":"BRL"},"event_time":"10:33","arrival":"10:34"}'
+raw = '{"batch":"C","id":"E04","version":1,"op":"UPSERT","amount":{"value":75,"currency":"${currency}"},"event_time":"10:33","arrival":"10:34"}'
 before = process([raw], [1])
 rejected = before["quarantine"][0]
 fixed = json.loads(rejected["raw"])
-fixed["amount_brl"] = amount(fixed["amount_brl"])
+fixed["amount"] = amount(fixed["amount"])
 after = process([json.dumps(fixed)], [1, 1])
 print(rejected["decision"], after["balance"])
 print([x["decision"] for x in after["history"]])`
- const py=ingestFiles['ingest.py']
- const solution=py.slice(py.indexOf('def decide'),py.indexOf('def process')).trim()
- const replay=load+`from ingest import process
 
-for limits in ([3], [5], [8], [5, 8, 8]):
-    result = process(lines, limits)
-    print(limits, result["balance"], len(result["quarantine"]))`
- const answer=`SELECT id, version, op, amount_brl
-FROM positions ORDER BY id;`
- function make(lang){
   const L=x=>x.split('|')[lang]
   const step=(label,title,body,tip,why,opt={})=>({label:L(label),title:L(title),body:L(body),tip:L(tip),why:L(why),...opt})
   const python=(code,checks,other={})=>({kind:'py',code,checks,...other})
   const sql=(code,expected,extra='',other={})=>({kind:'sql',code,expected,extra,...other})
   const testAmount=`assert amount(0)==0 and amount(35)==35
-assert amount({"currency":"BRL","value":75})==75
-for v in (False, None, -1, 4.5, "5", {}, {"currency":"USD","value":1}):
+assert amount({"currency":"${currency}","value":75})==75
+for v in (False, None, -1, 4.5, "5", {}, {"currency":"${foreign}","value":1}):
     try:
         amount(v)
     except ValueError:
@@ -170,11 +172,11 @@ FROM events WHERE delay_min > 10 ORDER BY line_no;`})),
     step('Contrato|Contract','Excluir também exige um valor?|Does a deletion need an amount?',
      'O parceiro usa UPSERT para definir o novo saldo e DELETE para excluir uma chave. Acrescentamos uma nona linha sem valor. O validador rejeitou também a linha 5. Corrija a regra para distinguir as operações.|The partner uses UPSERT to set a new balance and DELETE to remove a key. A ninth line has no amount. The validator also rejected line 5. Fix the operation-specific rule.',
      'Teste DELETE antes de exigir o inteiro. Um saldo zero é válido.|Check DELETE before requiring an integer. A zero balance is valid.',
-     'Aqui os valores são reais inteiros de 0 a um bilhão. Em contratos com centavos, defina a escala e use centavos inteiros ou decimal. O validador completo de ingest.py também verifica chave, versão e horários.|This feed uses whole reais from zero to one billion. For fractional amounts, specify the scale and use integer cents or a decimal type. The full ingest.py validator checks keys, versions and timestamps too.',
-     python(contract.replace('return e.get("amount_brl") is None','return False'),`assert bad==[9]
-assert valid({"op":"UPSERT","amount_brl":0})
-assert not valid({"op":"UPSERT","amount_brl":True})
-assert not valid({"op":"DELETE","amount_brl":2})`,{solution:contract})),
+     'Aqui os valores são reais inteiros de 0 a um bilhão. Em contratos com centavos, defina a escala e use centavos inteiros ou decimal. O validador completo de ingest.py também verifica chave, versão e horários.|This feed uses whole dollars from zero to one billion. For fractional amounts, specify the scale and use integer cents or a decimal type. The full ingest.py validator checks keys, versions and timestamps too.',
+     python(contract.replace('return e.get("amount") is None','return False'),`assert bad==[9]
+assert valid({"op":"UPSERT","amount":0})
+assert not valid({"op":"UPSERT","amount":True})
+assert not valid({"op":"DELETE","amount":2})`,{solution:contract})),
     step('Evidência|Evidence','Qual linha você devolveria ao fornecedor?|Which line would you send back?',
      'Simule um corte no fim de uma linha e uma mensagem sem ID. Execute o parser e localize cada rejeição pelo nome do arquivo e pela linha. Confira se o original continua igual.|Simulate a truncated line and a missing ID. Run the parser and trace each rejection to the source file and line. Check the original is unchanged.',
      'Abra ingest.py e procure parse. A evidência precisa apontar para o texto anterior à conversão.|Open ingest.py and find parse. Evidence must point to the original text before conversion.',
@@ -198,8 +200,8 @@ print(lines == Path("events.jsonl").read_text().splitlines())`,'assert issues ==
      'Antes de abrir o lote, o parceiro manda um manifesto. É uma lista com o nome de cada arquivo, o lote, o número de registros e o tamanho em bytes. Complete a última medida e confira A e B.|Before the batch, the partner sends a manifest with file name, batch ID, record count and size in bytes. Complete the final measure and check A and B.',
      'read_bytes preserva inclusive o último caractere de quebra de linha. Conte os bytes de raw.|read_bytes includes even the final line break. Count the bytes in raw.',
      'O manifesto esperado deve vir de uma fonte confiável. Calcular o esperado a partir do arquivo já cortado faria a validação passar. Aqui as referências foram calculadas antes das falhas.|The expected manifest must come from a trusted source. Deriving expectations from a truncated file would let it pass. Here references were computed before faults were introduced.',
-     python(manifest.replace('len(raw))','0)'),`assert describe("A")==("A","A.jsonl",3,320)
-assert describe("B")==("B","B.jsonl",5,515)`,{solution:manifest,panel:'manifest'})),
+     python(manifest.replace('len(raw))','0)'),`assert describe("A")==("A","A.jsonl",3,308)
+assert describe("B")==("B","B.jsonl",5,499)`,{solution:manifest,panel:'manifest'})),
     step('Reenvio|Resend','Mesmo nome, mesmo tamanho. É o mesmo lote?|Same name, same size. Same batch?',
      'O parceiro reenviou A.jsonl. Experimente a cópia idêntica, a troca de valor e o corte do arquivo. Antes de comparar o conteúdo, veja se só o tamanho e a contagem ajudam a decidir.|The partner resent A.jsonl. Try an identical copy, an amount change and a truncated file. Decide whether size and row count alone are enough before comparing content.',
      'Trocar 120 por 125 ocupa os mesmos três bytes.|Changing 120 to 125 still takes three bytes.',
@@ -276,9 +278,9 @@ assert fetch([403,200])==("stop",[])`,{solution:retries,panel:'limit'})),
      'Chamamos o marcador de tombstone. Ele guarda a versão da exclusão para impedir a volta de uma mensagem antiga. Só descarte esse marcador quando houver garantia de que nenhuma versão antiga pode voltar, inclusive em um replay.|A tombstone records the delete version and blocks stale updates. Retire it only when older versions cannot return, including during a replay.',
      {panel:'queue',start:3,limit:6,forget:true}),
     step('Conflito|Conflict','O fornecedor insiste que o valor é 95|The supplier insists the value is 95',
-     'Receba a linha 7. Ela disputa a mesma versão que os R$ 90 já aceitos. Conclua B, registre a decisão e depois teste uma correção autorizada com versão 3. A correção é um cenário à parte.|Receive line 7. It competes with the accepted R$90 at the same version. Finish B, record a decision, then test an approved version 3 correction. This correction is a separate scenario.',
+     'Receba a linha 7. Ela disputa a mesma versão que os R$ 90 já aceitos. Conclua B, registre a decisão e depois teste uma correção autorizada com versão 3. A correção é um cenário à parte.|Receive line 7. It competes with the accepted $90 at the same version. Finish B, record a decision, then test an approved version 3 correction. This correction is a separate scenario.',
      'Uma versão igual com outro conteúdo exige investigação. Não escolha pelo maior valor.|The same version with a different payload needs investigation. Avoid choosing by amount.',
-     'O acordo da Farol conserva a primeira mudança válida e isola a divergência. Outra política poderia bloquear a chave inteira. Guarde as duas evidências e solicite uma versão superior ao responsável pela origem. A versão 3 leva o total a R$ 145.|Farol keeps the first valid change and quarantines the conflict. Another policy could block the key. Keep both records and request a higher version from the source owner. Version 3 brings the total to R$145.',
+     'O acordo da Farol conserva a primeira mudança válida e isola a divergência. Outra política poderia bloquear a chave inteira. Guarde as duas evidências e solicite uma versão superior ao responsável pela origem. A versão 3 leva o total a R$ 145.|Farol keeps the first valid change and quarantines the conflict. Another policy could block the key. Keep both records and request a higher version from the source owner. Version 3 brings the total to $145.',
      {panel:'queue',start:6,limit:8,correction:true,memo:'conflict'}),
     step('Replay|Replay','Repetir dá o mesmo resultado?|Does replay give the same result?',
      'Execute quatro cenários independentes. Em [5, 8, 8], o processo para depois da linha 5 e relê o arquivo inteiro duas vezes, preservando o estado. Compare os saldos e o número de rejeições únicas.|Run four independent scenarios. In [5, 8, 8], processing stops after line 5 and rereads the whole file twice while retaining state. Compare balances and unique quarantined lines.',
@@ -304,18 +306,18 @@ print(strict, view == old, new["source"])`,'assert not strict and view==old and 
      'Examine state e quarantine. Um estado vazio é diferente de um saldo aceito com valor zero.|Check state and quarantine. Empty state is different from an accepted zero balance.',
      'Uma quarentena útil preserva a referência ao original, a razão e a versão do leitor. Defina quem corrige o problema e até quando. O exemplo conserva a linha original e a decisão. Você vai registrar a versão da correção na próxima atividade.|Useful quarantine retains the source reference, reason and reader version. Assign an owner and a deadline. Here we preserve the raw row and decision. Record the adapter version in the next exercise.',
      python(repair.slice(0,repair.indexOf('fixed =')).replace(normalize,'')+'print(before["state"])\nprint(rejected)', 'assert not before["state"] and rejected["decision"]=="invalid_amount" and rejected["raw"]==raw')),
-    step('Adaptação|Adapter','Como aceitar BRL sem converter USD por engano?|How do we accept BRL without treating USD as reais?',
-     'O adaptador recebe inteiros antigos e objetos novos. Corrija a validação para aceitar apenas inteiros em BRL, incluindo zero. Recuse booleanos, texto, moeda ausente e valores negativos. Anote qual versão da regra aprovaria.|The adapter receives old integers and new objects. Fix validation to accept only whole BRL amounts including zero. Reject booleans, strings, missing currency and negatives. Record which rule version you would approve.',
-     'Em Python, True é uma instância de int. Verifique o tipo exato. A moeda precisa ser BRL.|In Python True is an instance of int. Check its exact type. Currency must be BRL.',
-     'O contrato da loja usa reais inteiros. Um valor em dólares exige outra regra de negócio, com fonte e data de câmbio. Uma conversão silenciosa alteraria o significado do saldo.|The contract uses whole reais. A dollar amount needs a separate business rule including the rate source and date. A silent conversion would change the balance’s meaning.',
-     python(normalize.replace(' and x.get("currency") == "BRL"','').replace('type(x) is int','isinstance(x, int)')+samples,testAmount,{solution:normalize+samples,memo:'adapter'})),
+    step('Adaptação|Adapter','Como aceitar BRL sem converter USD por engano?|How do we accept USD without treating BRL as dollars?',
+     'O adaptador recebe inteiros antigos e objetos novos. Corrija a validação para aceitar apenas inteiros em BRL, incluindo zero. Recuse booleanos, texto, moeda ausente e valores negativos. Anote qual versão da regra aprovaria.|The adapter receives old integers and new objects. Fix validation to accept only whole USD amounts including zero. Reject booleans, strings, missing currency and negatives. Record which rule version you would approve.',
+     'Em Python, True é uma instância de int. Verifique o tipo exato. A moeda precisa ser BRL.|In Python True is an instance of int. Check its exact type. Currency must be USD.',
+     'O contrato da loja usa reais inteiros. Um valor em dólares exige outra regra de negócio, com fonte e data de câmbio. Uma conversão silenciosa alteraria o significado do saldo.|The contract uses whole dollars. An amount in reais needs a separate business rule including the rate source and date. A silent conversion would change the balance’s meaning.',
+     python(normalize.replace(` and x.get("currency") == "${currency}"`,'').replace('type(x) is int','isinstance(x, int)')+samples,testAmount,{solution:normalize+samples,memo:'adapter'})),
     step('Reprocessar|Redrive','Como liberar apenas a linha corrigida?|How can we redrive just the repaired row?',
      'Reabra o original da quarentena, aplique o adaptador aprovado e reenvie a linha normalizada duas vezes. Observe o primeiro crédito e o segundo processamento. Confira o valor preservado na evidência.|Read the quarantined original, apply the approved adapter and send the normalized row twice. Inspect the first credit and the second attempt. Check the retained evidence.',
      'O exemplo isola E04 em um cenário separado de A e B.|This example isolates E04 in a separate scenario from A and B.',
      'A correção preserva a chave e a versão de origem. O adaptador tem versão própria. Registre a ligação entre a rejeição e o reprocessamento e só resolva o alerta quando o destino confirmar a escrita.|The repair preserves the source key and version. The adapter has its own version. Link the rejection to the redrive and resolve the alert only after the destination confirms the write.',
      python(repair,`assert after["balance"]==75
 assert [x["decision"] for x in after["history"]]==["applied","retry"]
-assert json.loads(rejected["raw"])["amount_brl"]["value"]==75`))
+assert json.loads(rejected["raw"])["amount"]["value"]==75`))
    ],
    [
     step('Incidente|Incident','A carga caiu às 10h17. De onde você retoma?|The load crashed at 10:17. Where do you resume?',
@@ -323,7 +325,7 @@ assert json.loads(rejected["raw"])["amount_brl"]["value"]==75`))
      'A interrupção acontece depois da gravação da linha 5. Preserve o estado ao retomar.|The interruption occurs after line 5 commits. Preserve state on recovery.',
      'Aqui o destino preserva as escritas confirmadas e o consumidor perde o cursor. Essa escolha é proposital. Em produção, teste também falhas na gravação do histórico e do próprio checkpoint.|Here the destination retains committed writes while the consumer loses its cursor. In production also test failures during audit logging and checkpoint persistence.',
      {panel:'incident'}),
-    step('Código|Code','Conserte a regra que deixou o saldo em R$ 145|Fix the rule that left R$145 in the account',
+    step('Código|Code','Conserte a regra que deixou o saldo em R$ 145|Fix the rule that left $145 in the account',
      'O código aceita qualquer atualização de versão igual. Corrija decide para distinguir reenvio de conflito. Execute os testes. O relatório só fica disponível para a próxima etapa quando os controles passam.|The code accepts any same-version update. Fix decide so it distinguishes a retry from a conflict. Run the tests. The report is passed to the next step only after validation.',
      'Use a comparação de versão menor para atraso e de igualdade para decidir entre retry e conflict. O restante de ingest.py já está preparado.|Handle older versions as stale and use equality to distinguish retry from conflict. The rest of ingest.py is ready.',
      'O script combina interrupção e replay na memória de uma execução. O teste cobre todos os pontos de interrupção da amostra. Persistência real exigiria guardar estado e histórico em armazenamento durável.|The script combines a crash and replay in memory in one run. Tests cover every interruption point in this sample. Production needs durable storage for state and history.',
@@ -333,7 +335,7 @@ assert report["quarantine"][0]["line_no"]==7
 for n in range(9):
     r = process(lines, [n,8,8])
     assert r["balance"]==140 and len(r["quarantine"])==1
-    assert sorted((x["id"],x["version"],x["op"],x["amount_brl"]) for x in r["state"]) == [
+    assert sorted((x["id"],x["version"],x["op"],x["amount"]) for x in r["state"]) == [
         ("E01",2,"DELETE",None),("E02",2,"UPSERT",90),("E03",1,"UPSERT",50)]`,{solution:py,project:true})),
     step('Auditoria|Audit','O que o destino gravou de fato?|What actually reached the destination?',
      'Use SQL para auditar o relatório. Liste chave, versão, operação e valor por ID, em ordem. Inclua o marcador de exclusão. Depois confronte a linha em quarentena com o arquivo recebido.|Audit the report with SQL. Return ID, version, operation and amount in ID order. Include the deletion marker. Compare the quarantined line with the original file.',
@@ -343,7 +345,7 @@ for n in range(9):
     step('Plantão|Handoff','Você libera o saldo para a equipe?|Would you release the balance?',
      'Registre o último ponto confirmado, o que pode ser publicado e como repetir a carga. Nomeie quem deve resolver a divergência de E02. Diga o que faria se chegasse uma versão superior. Reúna as evidências para quem assume o plantão.|Document the last confirmed point, what can be published and how to replay the load. Name the owner of the E02 dispute. Explain how to handle a higher version. Hand over the evidence to the next shift.',
      'Separe o saldo utilizável do valor contestado. Registre quando bloquearia a publicação.|Separate usable state from disputed data. State when you would block publication.',
-     'O caso permite publicar R$ 140 com o conflito isolado. Outra organização pode exigir bloqueio por completo. Justifique a decisão com a política acordada e as evidências, além da soma final.|This policy allows publishing R$140 with the conflict isolated. Another organization might block the whole release. Justify the decision using the agreed policy and evidence along with the total.',
+     'O caso permite publicar R$ 140 com o conflito isolado. Outra organização pode exigir bloqueio por completo. Justifique a decisão com a política acordada e as evidências, além da soma final.|This policy allows publishing $140 with the conflict isolated. Another organization might block the whole release. Justify the decision using the agreed policy and evidence along with the total.',
      {panel:'handoff',memo:'handoff'})
    ]
   ]

@@ -11,7 +11,12 @@ try{
   let count=0
   for(const [i,group] of suite.entries())for(const [j,item] of group.entries()){
    const other=english[i][j],k=[i,j]
-   if(!other.title||!other.body||item.code!==other.code||other.solution!==item.solution||!other.tip||!other.why)problems.push([k,'EN'])
+   if(!other.title||!other.body||!other.tip||!other.why)problems.push([k,'EN'])
+   // Monetary contracts switch accepted and foreign currencies together.
+   for(const field of ['code','solution','checks']){
+    const en=item[field]?.replace(/\b(BRL|USD)\b/g,code=>code==='BRL'?'USD':'BRL')
+    if(en!==other[field])problems.push([k,'EN',field])
+   }
    if(!item.kind)continue
    if(item.kind==='sql'){
     const data=await SqlEngine.run({files:Architecture.files(),setup:item.extra,sql:item.solution||item.code})

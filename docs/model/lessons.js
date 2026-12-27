@@ -6,15 +6,15 @@ FROM generate_series(DATE '2026-01-30', DATE '2026-02-09', INTERVAL 1 DAY) cal(d
 CREATE TABLE d_store (store_id VARCHAR PRIMARY KEY, store_name VARCHAR);
 INSERT INTO d_store VALUES ('007','Farol Centro'),('7','Farol Praia'),('?','?');
 CREATE VIEW f_order AS
-SELECT order_id, store_id, ordered_on, amount_brl AS sales
+SELECT order_id, store_id, ordered_on, amount AS sales
 FROM orders WHERE canceled = 0;
 CREATE VIEW f_item AS
-SELECT i.order_id, i.line_id, i.sku, i.amount_brl AS line_amount,
+SELECT i.order_id, i.line_id, i.sku, i.amount AS line_amount,
        o.store_id, o.ordered_on
 FROM items i JOIN f_order o USING (order_id);
 CREATE VIEW f_cash AS
 SELECT p.event_id, p.order_id, o.store_id, p.posted_on,
-       p.amount_brl AS cash,
+       p.amount AS cash,
        CASE WHEN p.event_id = 'E09' THEN DATE '2026-02-09'
             ELSE p.posted_on END AS available_on
 FROM payments p JOIN orders o USING (order_id);`
@@ -32,10 +32,10 @@ INSERT INTO releases VALUES
 CREATE TABLE published AS
 SELECT r.edition, r.cutoff, c.event_id, c.order_id, c.posted_on, c.cash
 FROM releases r JOIN f_cash c ON c.available_on <= r.cutoff;`
- const sales=`SELECT strftime(ordered_on, '%Y-%m') AS period, SUM(amount_brl) AS sales
+ const sales=`SELECT strftime(ordered_on, '%Y-%m') AS period, SUM(amount) AS sales
 FROM orders WHERE canceled = 0
 GROUP BY period ORDER BY period;`
- const cash=`SELECT strftime(posted_on, '%Y-%m') AS period, SUM(amount_brl) AS cash
+ const cash=`SELECT strftime(posted_on, '%Y-%m') AS period, SUM(amount) AS cash
 FROM payments GROUP BY period ORDER BY period;`
  const asof=`FROM f_order o
 LEFT JOIN store_history h ON h.store_id = o.store_id
@@ -106,22 +106,22 @@ WHERE o.order_id = 1001`
   return [
    [
     step('Pergunta|Question','Quanto vendemos em fevereiro?|How much did we sell in February?',
-     'Na reunião da Farol, Vendas anotou R$ 450 e o Financeiro, R$ 510. Antes de escolher um número, veja o que cada equipe contou. Execute as duas consultas, uma de cada vez.|At Farol’s meeting, Sales wrote down R$450 and Finance reported R$510. Before choosing a number, check what each team counted. Run both queries, one at a time.',
+     'Na reunião da Farol, Vendas anotou R$ 450 e o Financeiro, R$ 510. Antes de escolher um número, veja o que cada equipe contou. Execute as duas consultas, uma de cada vez.|At Farol’s meeting, Sales wrote down $450 and Finance reported $510. Before choosing a number, check what each team counted. Run both queries, one at a time.',
      sales,amount,'Veja qual coluna de data aparece em cada consulta.|Look at the date column used by each query.',
      'Vendas acompanha os pedidos válidos pela data da compra. O Financeiro acompanha o dinheiro que entrou e saiu pela data do lançamento. O mês tem o mesmo nome nos dois relatórios, mas a data que coloca uma linha nele muda.|Sales tracks eligible orders by purchase date. Finance tracks money in and out by posting date. Both reports say February, yet different dates decide which rows belong there.',
      {variants:[toggle('Vendas|Sales',sales,amount),toggle('Caixa|Cash',cash,money)],panel:'compare'}),
     step('Compra|Purchase','A compra foi em janeiro. E o pagamento?|The order came in January. What about the payment?',
      'Siga o pedido 1002. Localize a data da compra, o código do lançamento, a data em que o dinheiro entrou e o valor. Em qual relatório de janeiro ele aparece?|Trace order 1002. Find its purchase date, posting ID, payment date and amount. Which January report includes it?',
-     `SELECT o.ordered_on, p.event_id, p.posted_on, p.amount_brl
+     `SELECT o.ordered_on, p.event_id, p.posted_on, p.amount
 FROM orders o JOIN payments p USING (order_id)
 WHERE o.order_id = 1002;`,[['2026-01-31','E02','2026-02-01',80]],
      'O último dia de janeiro e o primeiro de fevereiro são meses diferentes.|January 31 and February 1 belong to different months.',
-     'Os R$ 80 entram em vendas de janeiro e em caixa de fevereiro. Se a pergunta for sobre demanda, use a data da compra. Para saber quanto entrou no banco, use a do lançamento.|R$80 goes into January sales and February cash. Purchase dates help measure demand. Posting dates answer how much arrived in the bank.',{panel:'dates'}),
+     'Os R$ 80 entram em vendas de janeiro e em caixa de fevereiro. Se a pergunta for sobre demanda, use a data da compra. Para saber quanto entrou no banco, use a do lançamento.|$80 goes into January sales and February cash. Purchase dates help measure demand. Posting dates answer how much arrived in the bank.',{panel:'dates'}),
     step('Estorno|Refund','Um pedido pode movimentar o caixa duas vezes?|Can one order move cash twice?',
      'O pedido 1001 foi pago e depois teve um estorno parcial. A consulta só mostra entradas. Remova o filtro de valor para enxergar os dois movimentos. Quanto ficou no caixa dessa compra?|Order 1001 was paid and later partially refunded. This query shows inflows only. Remove the amount filter to see both postings. How much cash remains from this order?',
-     'SELECT event_id, amount_brl FROM payments\nWHERE order_id = 1001 AND amount_brl > 0\nORDER BY event_id;',[['E01',120],['E09',-20]],'Mantenha o filtro por pedido. Retire apenas AND amount_brl > 0.|Keep the order filter. Remove only AND amount_brl > 0.',
-     'O caixa líquido dessa compra é R$ 100. Para esta loja, o estorno afeta o caixa no dia do lançamento. O valor bruto da venda continua em janeiro. Outra definição, como vendas líquidas de devoluções, exigiria outra regra.|This order leaves R$100 in cash. Farol records refunds on their posting date and keeps gross sales in January. A measure such as sales net of returns would need its own rule.',
-     {answer:'SELECT event_id, amount_brl FROM payments\nWHERE order_id = 1001 ORDER BY event_id;',baseline:[['E01',120]]}),
+     'SELECT event_id, amount FROM payments\nWHERE order_id = 1001 AND amount > 0\nORDER BY event_id;',[['E01',120],['E09',-20]],'Mantenha o filtro por pedido. Retire apenas AND amount > 0.|Keep the order filter. Remove only AND amount > 0.',
+     'O caixa líquido dessa compra é R$ 100. Para esta loja, o estorno afeta o caixa no dia do lançamento. O valor bruto da venda continua em janeiro. Outra definição, como vendas líquidas de devoluções, exigiria outra regra.|This order leaves $100 in cash. Farol records refunds on their posting date and keeps gross sales in January. A measure such as sales net of returns would need its own rule.',
+     {answer:'SELECT event_id, amount FROM payments\nWHERE order_id = 1001 ORDER BY event_id;',baseline:[['E01',120]]}),
     step('Contrato|Definition','Como outra pessoa repetiria sua conta?|Could a colleague repeat your calculation?',
      'Registre as regras de vendas e caixa. Para cada medida, escolha a unidade de contagem e a data. Complete as notas com filtro, sinal, corte e quem aprova. Confira os totais até 9 de fevereiro, inclusive.|Write down both definitions. Pick the grain and date for each measure. In your notes record the filter, sign convention, cutoff and approver. Check both totals through February 9.',
      `SELECT (SELECT SUM(sales) FROM f_order WHERE ordered_on <= DATE '2026-02-09') AS sales,
@@ -134,11 +134,11 @@ WHERE o.order_id = 1002;`,[['2026-01-31','E02','2026-02-01',80]],
      'Uma compra pode ter vários itens e lançamentos. Selecione cada fato no desenho e confira as chaves. Depois execute a consulta. Compare o número de linhas com o de chaves distintas.|A purchase can have several items and postings. Pick each fact in the diagram and inspect its keys. Run the query. Compare row counts with distinct key counts.',
      model,keys,'Os itens do pedido cancelado ficaram fora de f_item. Cada posição é única dentro de um pedido.|The canceled order’s items are excluded from f_item. Each position is unique within an order.',
      'O <b>grão</b> diz o que uma linha representa. A tabela fato registra algo que aconteceu. Uma dimensão descreve o contexto, como loja ou dia. As dimensões podem servir a vários fatos com datas de papéis diferentes.|The <b>grain</b> defines one row. A fact table records what happened. A dimension describes context such as store or day. Multiple facts can share dimensions while using dates in different roles.',{panel:'star'}),
-    step('Pares|Pairs','Como R$ 120 viraram R$ 480?|How did R$120 turn into R$480?',
+    step('Pares|Pairs','Como R$ 120 viraram R$ 480?|How did $120 turn into $480?',
      'O pedido 1001 tem dois itens e dois lançamentos. Confira os pares e depois some os valores. Quantas vezes o total da compra apareceu?|Order 1001 has two items and two postings. Inspect the pairs and then sum the amounts. How many times did the order total appear?',
      'SELECT i.sku, c.event_id, o.sales, c.cash\n'+pairs+' ORDER BY i.sku, c.event_id;',[['A','E01',120,120],['A','E09',120,-20],['B','E01',120,120],['B','E09',120,-20]],
      'Procure o mesmo lançamento ao lado de A e de B.|Look for the same posting next to A and B.',
-     'Cada combinação repete R$ 120. O caixa líquido também dobra para R$ 200. A chave do pedido sozinha não identifica uma linha em nenhum dos dois lados do cruzamento.|Every pair repeats R$120. Net cash also doubles to R$200. Order ID alone does not identify a row on either side of this join.',{moreSQL:'SELECT o.order_id, SUM(o.sales) AS sales, SUM(c.cash) AS cash\n'+pairs+' GROUP BY o.order_id;',moreExpected:[[1001,480,200]],moreLabel:L('Somar os pares|Sum the pairs')}),
+     'Cada combinação repete R$ 120. O caixa líquido também dobra para R$ 200. A chave do pedido sozinha não identifica uma linha em nenhum dos dois lados do cruzamento.|Every pair repeats $120. Net cash also doubles to $200. Order ID alone does not identify a row on either side of this join.',{moreSQL:'SELECT o.order_id, SUM(o.sales) AS sales, SUM(c.cash) AS cash\n'+pairs+' GROUP BY o.order_id;',moreExpected:[[1001,480,200]],moreLabel:L('Somar os pares|Sum the pairs')}),
     step('Correção|Repair','Como colocar os três valores lado a lado?|How can we align all three amounts?',
      'Leia as duas consultas dentro de WITH. Cada uma resume um fato por pedido. Desça até o SELECT final e compare a venda, os itens e o caixa do 1001.|Read both queries inside WITH. Each summarizes one fact by order. Find the final SELECT and compare sales, lines and cash for 1001.',
      `WITH receipts AS (
@@ -150,9 +150,9 @@ SELECT o.order_id, o.sales, l.subtotal, r.cash
 FROM f_order o LEFT JOIN lines l USING (order_id)
 LEFT JOIN receipts r USING (order_id)
 WHERE o.order_id = 1001;`,[[1001,120,120,100]],'Observe as duas cláusulas GROUP BY order_id.|Look for both GROUP BY order_id clauses.',
-     'O livro de R$ 70 e o estojo de R$ 50 explicam a venda. O estorno explica os R$ 20 a menos em caixa. Para abrir por produto, volte aos itens. O pagamento não informa qual deles teve o estorno.|The R$70 book and R$50 case explain the sale. The refund explains the R$20 cash gap. Use lines to break down products. The payment record cannot tell you which product was refunded.'),
+     'O livro de R$ 70 e o estojo de R$ 50 explicam a venda. O estorno explica os R$ 20 a menos em caixa. Para abrir por produto, volte aos itens. O pagamento não informa qual deles teve o estorno.|The $70 book and $50 case explain the sale. The refund explains the $20 cash gap. Use lines to break down products. The payment record cannot tell you which product was refunded.'),
     step('Sem loja|Unknown','A loja nova ainda não chegou ao cadastro|A new store is missing from the directory',
-     'Incluímos uma venda de R$ 35 da loja 009. Um INNER JOIN a elimina. Troque JOIN por LEFT JOIN e mantenha a venda com a chave provisória ?. Como você a identificaria para corrigir depois?|We added a R$35 order from store 009. An inner join hides it. Change JOIN to LEFT JOIN and keep the sale under temporary key ?. How will you find it later?',
+     'Incluímos uma venda de R$ 35 da loja 009. Um INNER JOIN a elimina. Troque JOIN por LEFT JOIN e mantenha a venda com a chave provisória ?. Como você a identificaria para corrigir depois?|We added a $35 order from store 009. An inner join hides it. Change JOIN to LEFT JOIN and keep the sale under temporary key ?. How will you find it later?',
      orphan,[[1011,'009','?',35]],'Preserve a tabela batch à esquerda.|Keep batch on the left.',
      'A chave ? aponta para o membro desconhecido. Guarde 009 e 1011 para reprocessar depois do cadastro e monitore o total pendente. Se o contrato exigir loja reconhecida, separe a linha e informe o valor retido.|Key ? points to the unknown member. Keep 009 and 1011 to retry once the directory catches up and monitor pending amounts. If only known stores are allowed, quarantine the row and disclose the amount held back.',
      {baseline:[],answer:orphan.replace('JOIN','LEFT JOIN')})
@@ -191,7 +191,7 @@ FROM f_cash WHERE available_on > posted_on;`,[['E09','2026-02-06','2026-02-09',3
     step('Corte|Cutoff','O que sabíamos no dia 8?|What did we know on the 8th?',
      'Feche o caixa de fevereiro duas vezes. Escolha o corte, execute e veja em qual dia aparece a linha nova. Todos os demais eventos chegaram na própria data.|Close February cash twice. Switch the cutoff, run the query and find the date of the new row. Every other event arrived on its posting day.',
      when('08'),before,'O filtro usa available_on e o agrupamento usa posted_on.|Filter on available_on and group by posted_on.',
-     'O dia 8 termina com R$ 530 conhecidos em fevereiro. No dia 9 o total revisto é R$ 510. Guarde o corte em cada publicação. Aqui o corte inclui o dia inteiro, no calendário local.|February cash known by the 8th totals R$530. On the 9th the revised figure is R$510. Store the cutoff with each release. It includes the entire local day.',
+     'O dia 8 termina com R$ 530 conhecidos em fevereiro. No dia 9 o total revisto é R$ 510. Guarde o corte em cada publicação. Aqui o corte inclui o dia inteiro, no calendário local.|February cash known by the 8th totals $530. On the 9th the revised figure is $510. Store the cutoff with each release. It includes the entire local day.',
      {panel:'cut',variants:[toggle('8 de fevereiro|February 8',when('08'),before),toggle('9 de fevereiro|February 9',when('09'),[...before,['2026-02-06',-20]])]})
    ],
    [
@@ -238,7 +238,7 @@ FROM store_metrics ORDER BY store_id;`,[['007',420,4,105],['7',230,3,76.67]],
     step('Rede|All stores','As duas lojas têm o mesmo peso?|Should both stores get equal weight?',
      'A primeira consulta dá o mesmo peso a cada loja. A gerência quer o valor médio por pedido da rede. Refaça o cálculo usando as duas somas. Experimente mudar o volume no simulador antes de executar.|The starter query gives each store equal weight. Management wants the average per order across both stores. Recalculate using both sums. Change the volume in the simulator before running.',
      'SELECT ROUND(AVG(revenue / orders_sold), 2) AS ticket\nFROM store_metrics;',[[92.86]],'Use SUM(revenue) dividido por SUM(orders_sold).|Divide SUM(revenue) by SUM(orders_sold).',
-     'R$ 90,83 responde pela média dos tickets das lojas. Para dar um voto a cada compra, divida R$ 650 por sete. O simulador repete todo o conjunto da segunda loja e mantém o SQL na base original.|R$90.83 averages the two store averages. For one vote per purchase, divide R$650 by seven. The simulator repeats the second store’s whole batch. SQL keeps the original data.',
+     'R$ 90,83 responde pela média dos tickets das lojas. Para dar um voto a cada compra, divida R$ 650 por sete. O simulador repete todo o conjunto da segunda loja e mantém o SQL na base original.|$90.83 averages the two store averages. For one vote per purchase, divide $650 by seven. The simulator repeats the second store’s whole batch. SQL keeps the original data.',
      {...metrics,baseline:[[90.83]],answer:'SELECT ROUND(SUM(revenue) / NULLIF(SUM(orders_sold),0),2) AS ticket\nFROM store_metrics;',panel:'weight'}),
     step('Taxa|Rate','Qual foi a pontualidade da rede?|How often were deliveries on time?',
      'Entre pedidos entregues, a loja 007 cumpriu dois de três prazos. A loja 7 cumpriu os dois. Compare a média simples das taxas com a taxa da rede. Qual delas você publicaria como percentual de entregas pontuais?|Among completed deliveries, store 007 met two of three deadlines. Store 7 met both. Compare the average of the two rates with the overall rate. Which would you publish as the percentage of deliveries on time?',
@@ -263,7 +263,7 @@ FROM stores;`,[[83.33,80]],
 )
 SELECT SUM(balance), MAX(balance), arg_max(balance, posted_on)
 FROM balances;`,[[2860,650,630]],
-     'O estorno vem depois do pico de R$ 650.|The refund comes after the R$650 peak.',
+     'O estorno vem depois do pico de R$ 650.|The refund comes after the $650 peak.',
      'O fluxo de caixa pode ser somado ao longo do tempo. O saldo já inclui dias anteriores. Neste exemplo arg_max escolhe o valor da última data. Com mais de uma conta, alinhe os cortes antes de combinar saldos.|Cash flow adds across time. A balance already includes prior days. Here arg_max picks the value at the latest date. With multiple accounts, align cutoffs before combining balances.')
    ],
    [
@@ -272,11 +272,11 @@ FROM balances;`,[[2860,650,630]],
      'SELECT edition, cutoff, reason FROM releases ORDER BY edition;',[['v1','2026-02-08','initial'],['v2','2026-02-09','late E09']],
      'Cada edição tem sua própria chave.|Each release has its own key.',
      'Cada snapshot guarda os registros conhecidos até o corte. O mesmo evento pode aparecer nas duas edições. A chave da publicação é o par edição e evento. Abra o SQL de carga para ver a cópia de cada edição.|Each snapshot keeps rows known by its cutoff. An event can appear in both releases. The published key is the pair of release and event. Open setup SQL to see how each copy was created.',release),
-    step('Valores|Amounts','Por que o caixa passou de mil reais?|Why did cash go over a thousand reais?',
+    step('Valores|Amounts','Por que o caixa passou de mil reais?|Why did cash go over a thousand dollars?',
      'Alguém somou as duas versões de fevereiro. Separe as edições e mostre o código e o total de cada uma, na ordem de publicação.|Someone summed both February versions. Separate them and return each release code and its total in publication order.',
      "SELECT SUM(cash) FROM published\nWHERE posted_on >= DATE '2026-02-01';",[['v1',530],['v2',510]],
      'Inclua edition no SELECT, GROUP BY e ORDER BY.|Include edition in SELECT, GROUP BY and ORDER BY.',
-     'R$ 1.040 soma duas leituras do mesmo período. O painel deve indicar a edição consultada. Neste caso, R$ 530 reproduz o primeiro envio e R$ 510 mostra a revisão.|R$1,040 adds two readings of the same period. Label the dashboard with its release. Here R$530 reproduces the first report and R$510 shows the revision.',{...release,baseline:[[1040]],answer:compare}),
+     'R$ 1.040 soma duas leituras do mesmo período. O painel deve indicar a edição consultada. Neste caso, R$ 530 reproduz o primeiro envio e R$ 510 mostra a revisão.|$1,040 adds two readings of the same period. Label the dashboard with its release. Here $530 reproduces the first report and $510 shows the revision.',{...release,baseline:[[1040]],answer:compare}),
     step('Diferença|Changes','Qual linha mudou de uma edição para a outra?|Which row changed between releases?',
      'Compare as edições pelo código do evento. Rode a consulta com FULL JOIN e depois com INNER JOIN. Qual delas deixa uma inclusão desaparecer?|Compare editions by event ID. Run the full join and then try an inner join. Which hides an added event?',
      `WITH a AS (SELECT * FROM published WHERE edition = 'v1'),
@@ -288,8 +288,8 @@ WHERE a.cash IS DISTINCT FROM b.cash ORDER BY event_id;`,[['E09',null,-20,-20]],
      'Um evento novo não tem par em v1. Mantenha os dois lados.|A new event has no match in v1. Keep both sides.',
      'NULL em old_amount significa que E09 ainda não estava na cópia. Usamos zero apenas na conta da diferença. Se uma data também puder mudar, inclua essa coluna na comparação.|NULL in old_amount means E09 was missing from the earlier copy. Zero is used only for the difference. If dates can change, compare them too.',release),
     step('Reprodução|Replay','E se a origem mudar depois do envio?|What if the source changes after publication?',
-     'Na cópia de teste, altere o estorno para −R$ 30. Confira as duas edições já fechadas e o saldo da fonte atual. Escreva uma nota curta sobre o que exigiria uma terceira edição.|In a test copy change the refund to −R$30. Inspect the closed editions and the current source. Write a brief note about what would justify a third release.',
-     `UPDATE payments SET amount_brl = -30 WHERE event_id = 'E09';
+     'Na cópia de teste, altere o estorno para −R$ 30. Confira as duas edições já fechadas e o saldo da fonte atual. Escreva uma nota curta sobre o que exigiria uma terceira edição.|In a test copy change the refund to −$30. Inspect the closed editions and the current source. Write a brief note about what would justify a third release.',
+     `UPDATE payments SET amount = -30 WHERE event_id = 'E09';
 SELECT (SELECT SUM(cash) FROM published WHERE edition='v1') AS first_total,
        (SELECT SUM(cash) FROM published WHERE edition='v2') AS revised_total,
        (SELECT SUM(cash) FROM f_cash) AS current_total;`,[[650,630,620]],
@@ -306,8 +306,8 @@ SELECT (SELECT SUM(cash) FROM published WHERE edition='v1') AS first_total,
      'Entregue mês no formato AAAA-MM, vendas, caixa e a diferença caixa menos vendas. Use os dados completos, ordene por mês e preserve as datas próprias de cada medida.|Return month in YYYY-MM form, sales, cash and cash minus sales. Use the complete dataset, order by month and respect each measure’s own date.',
      'SELECT * FROM d_day ORDER BY day_id;',[['2026-01',200,120,-80],['2026-02',450,510,60]],
      'Some cada fato por mês antes de uni-los. Use d_day.period para alinhar os dois calendários.|Aggregate each fact by month before joining. Use d_day.period to align the two calendars.',
-     'A diferença de janeiro e a de fevereiro somam −R$ 20. Verifique se isso bate com os dois meses juntos. Se faltar um mês de algum lado, investigue a cobertura antes de assumir zero.|The two gaps add up to −R$20. Reconcile this with the full period. If a month is missing from either side, investigate coverage before assuming zero.',{...release,answer:reconcile}),
-    step('Ponte|Bridge','Quais eventos explicam os R$ 60?|Which events explain the R$60?',
+     'A diferença de janeiro e a de fevereiro somam −R$ 20. Verifique se isso bate com os dois meses juntos. Se faltar um mês de algum lado, investigue a cobertura antes de assumir zero.|The two gaps add up to −$20. Reconcile this with the full period. If a month is missing from either side, investigate coverage before assuming zero.',{...release,answer:reconcile}),
+    step('Ponte|Bridge','Quais eventos explicam os R$ 60?|Which events explain the $60?',
      'Uma ponte de reconciliação mostra os ajustes que levam de um total ao outro. Selecione os movimentos que transformam as vendas de fevereiro no caixa do mês. Depois liste os lançamentos que vieram de vendas anteriores ou são estornos. Mostre evento, pedido, data de compra, data de lançamento e valor. Ordene por evento.|A reconciliation bridge shows how one total leads to another. Choose the adjustments that turn February sales into February cash. Then list postings for earlier sales or refunds. Return event, order, purchase date, posting date and amount. Sort by event.',
      'SELECT * FROM f_cash ORDER BY event_id;',[['E02',1002,'2026-01-31','2026-02-01',80],['E09',1001,'2026-01-30','2026-02-06',-20]],
      'Filtre fevereiro por posted_on. Entre parênteses, use OR para unir as duas razões.|Filter February by posted_on. Use OR inside parentheses to combine both reasons.',
@@ -316,7 +316,7 @@ SELECT (SELECT SUM(cash) FROM published WHERE edition='v1') AS first_total,
      'Compare o caixa de fevereiro das duas edições. Mostre a edição e o total, em ordem. Escreva uma mensagem de três frases para a diretoria. Explique as duas datas, o efeito do E09 e como recuperar a primeira edição.|Compare February cash across releases. Show each release and amount in order. Write three sentences to management explaining both dates, the impact of E09 and how to retrieve the first edition.',
      'SELECT * FROM releases ORDER BY edition;',[['v1',530],['v2',510]],
      'Use published, agrupe por edition e filtre o mês do lançamento.|Use published, group by edition and filter the posting month.',
-     'Separe as duas comparações. Os R$ 60 comparam caixa e vendas de fevereiro na edição revista. Os −R$ 20 comparam duas edições do caixa. A mensagem e a escolha de publicação ficam para revisão humana.|Keep both comparisons separate. R$60 compares revised February cash to sales. −R$20 compares two cash releases. A person should review your message and publication decision.',{...release,memo:'model-handoff',answer:compare,modelDelivery:true})
+     'Separe as duas comparações. Os R$ 60 comparam caixa e vendas de fevereiro na edição revista. Os −R$ 20 comparam duas edições do caixa. A mensagem e a escolha de publicação ficam para revisão humana.|Keep both comparisons separate. $60 compares revised February cash to sales. −$20 compares two cash releases. A person should review your message and publication decision.',{...release,memo:'model-handoff',answer:compare,modelDelivery:true})
    ]
   ]
  }

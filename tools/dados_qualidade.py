@@ -25,7 +25,7 @@ console.log(JSON.stringify({...files,'audit.sql':sql+'\\n'}))
 """
 data = json.loads(subprocess.check_output(["node", "-e", script], cwd=folder.parent))
 data["README.md"] = (folder / "README.md").read_text(encoding="utf-8")
-data["costs.csv"] = ("control,fixed_brl,misses,loss_per_miss_brl,false_alarms,review_brl\n"
+data["costs.csv"] = ("control,fixed_cost,misses,loss_per_miss,false_alarms,review_cost\n"
                      "A,100,8,80,0,20\nB,400,2,80,0,20\nB_with_reviews,400,2,80,10,20\n")
 assert data["payments.csv"] == (folder.parent / "caso/payments.csv").read_text()
 if "--write" in sys.argv:

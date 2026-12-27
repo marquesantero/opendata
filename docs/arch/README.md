@@ -57,11 +57,11 @@ Run `python3 review.py` for the starting designs with zero, four and eight minut
 - On reconnect the retained buffer transfers instantly to the intake queue. The model assumes FIFO service, equal event sizes, fixed capacity and an empty starting queue.
 - Maximum wait in seconds is the greater of disconnection time and peak queue divided by capacity, rounded up. After the burst, divide remaining backlog by capacity minus 100 to calculate drain time.
 - Allow one full publication interval, 240 seconds for processing and 180 seconds for one retry on top of wait. This is a conservative bound. Measure per-event latency, contention, skew and transfer speed before committing.
-- Only Payments varies. Each worker costs R$3/hour and handles an assumed 100 events/s. For A, add R$20/day and R$0.02 per trigger. For B, add R$50/day and R$0.005 per trigger. Buffer space is included. The model omits additional retry, network and retention charges.
+- Only Payments varies. Each worker costs $3/hour and handles an assumed 100 events/s. For A, add $20/day and $0.02 per trigger. For B, add $50/day and $0.005 per trigger. Buffer space is included. The model omits additional retry, network and retention charges.
 
 ## 2. Interrupt a transaction
 
-Run `python3 recovery_lab.py --crash 5` and repeat with a line from 4 to 8. The script creates temporary SQLite databases, copies the state after line 3 of `events.jsonl` and interrupts a transaction before checkpoint commit. Restore uses a new database and preserves the tombstone. The saved balance is R$200. Resume yields R$140 and a full replay still yields R$140. The E02 v2 conflict remains recorded. A synthetic E02 v3 correction to R$95 brings the balance to R$145.
+Run `python3 recovery_lab.py --crash 5` and repeat with a line from 4 to 8. The script creates temporary SQLite databases, copies the state after line 3 of `events.jsonl` and interrupts a transaction before checkpoint commit. Restore uses a new database and preserves the tombstone. The saved balance is $200. Resume yields $140 and a full replay still yields $140. The E02 v2 conflict remains recorded. A synthetic E02 v3 correction to $95 brings the balance to $145.
 
 The state and checkpoint commit in a single local transaction. Separate systems require their own guarantees. This exercise cannot predict production recovery time.
 
@@ -69,4 +69,4 @@ The state and checkpoint commit in a single local transaction. Separate systems 
 
 Copy `P11.json` and `P11.csv` here and open `P11.svg` in your browser. Run `python3 review.py P11.json P11.csv` to check 41 samples on four curves, pricing, delay bounds, buffer, recovery and settlement. Review the rationale and diagrams with a teammate. Who signs off? Which requirement would reverse your decision? When will you retest?
 
-Run each SQL file separately from this directory with DuckDB. `rates.sql` revisits P10 timings. `contract.sql` converts the February 1, 2026 statement to cents. `audit.sql` separates retries and conflicts. The three input fixtures are independent. Never join `events.jsonl` and `payments.csv` by matching IDs.
+Run each SQL file separately from this directory with DuckDB. `rates.sql` revisits P10 timings. `contract-usd.sql` expresses the February 1, 2026 statement in US cents. The Portuguese example in `contract.sql` uses BRL. The two exercises have the same fictional prices. No currency conversion is involved. `audit.sql` separates retries and conflicts. The three input fixtures are independent. Never join `events.jsonl` and `payments.csv` by matching IDs.

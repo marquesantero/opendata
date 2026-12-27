@@ -46,7 +46,7 @@ try{
  }
  await p.setViewportSize({width:1350,height:1050})
  await go('09.01');await p.evaluate(()=>document.fonts.ready);await shot('first')
- for(const k of ['contact','ordered_on','order_id','amount_brl'])await press('field-'+k)
+ for(const k of ['contact','ordered_on','order_id','amount'])await press('field-'+k)
  assert.match(await panel(),/Só os quatro/)
  await press('field-due_on');assert.match(await panel(),/Faltam campos/)
  await step(1);await press('field-7');await press('answer-0');assert.match(await panel(),/✓/)

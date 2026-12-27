@@ -46,9 +46,9 @@ To check your work, copy both project downloads into this folder and run `python
 
 Run each script from this folder. Each prepares its own data.
 
-1. `costs.sql` — three runs cost R$0.95 for A and R$1.30 for B. Without startup the extra cost per run averages about R$0.1167 per minute saved.
+1. `costs.sql` — three runs cost $0.95 for A and $1.30 for B. Without startup the extra cost per run averages about $0.1167 per minute saved.
 2. `diff.sql` — `sample.csv` is an independent example. Counts and totals agree. Comparing contents including duplicates still reveals two unmatched rows on each side.
-3. `deadlines.sql` — billed startup raises total spend to R$1.075 for A and R$1.55 for B. The source file provides timings and counts but lacks full outputs for checking content parity.
+3. `deadlines.sql` — billed startup raises total spend to $1.075 for A and $1.55 for B. The source file provides timings and counts but lacks full outputs for checking content parity.
 
 ## Measure real files locally
 

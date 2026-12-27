@@ -24,7 +24,7 @@ def simulate(name, capacity, interval, outage):
     result = dict(held=outage*300, peak=peak, backlog_at_600=unread(600),
                   drain_s=ceil(unread(600)/(capacity-100)), wait_s=wait,
                   processing_s=240, retry_s=180, budget_s=wait+interval+420,
-                  worker_brl=worker, fixed_brl=fixed, trigger_brl=86400/interval*price, daily_brl=daily)
+                  worker_cost=worker, fixed_cost=fixed, trigger_cost=86400/interval*price, daily_cost=daily)
     return result, [unread(t) for t in range(0, 2401, 60)]
 
 
@@ -58,7 +58,7 @@ def check(report, trace):
             [i*60, *values] for i, values in enumerate(zip(*columns))]
     assert doc["replay"] == drill(5)
     with Path("payments.csv").open(encoding="utf-8", newline="") as stream:
-        entries = [[r["event_id"], int(r["amount_brl"]), int(r["amount_brl"])]
+        entries = [[r["event_id"], int(r["amount"]), int(r["amount"])]
                    for r in csv.DictReader(stream) if r["posted_on"] == "2026-02-01"]
     assert doc["statement"]["rows"] == entries
     assert doc["statement"]["gross"] == doc["statement"]["book"] == sum(r[1] for r in entries)
@@ -78,4 +78,4 @@ if __name__ == "__main__":
         for name, rate, interval in [("A",200,600), ("B",300,60)]:
             for loss in [0,240,480]:
                 x, _ = simulate(name,rate,interval,loss)
-                print(name, "link down (s)", loss, "peak", x["peak"], "budget (s)", x["budget_s"], "BRL/day", round(x["daily_brl"], 2))
+                print(name, "link down (s)", loss, "peak", x["peak"], "budget (s)", x["budget_s"], "cost/day", round(x["daily_cost"], 2))

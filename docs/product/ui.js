@@ -35,10 +35,10 @@ python3 verify.py</pre>
    </details><div class="saved">${saved?t('Rascunhos e decisões salvos neste navegador.','Drafts and decisions saved in this browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div></article></div>`
  }
  function guide(d){
-  return `<details class="skillGuide"><summary>${t('Antes de começar · sem conta de nuvem','Before you start · no cloud account needed')}</summary><p>${t('A Farol é uma rede de lojas fictícia. O projeto usa controles visuais e executa o programa de referência no navegador. As tarifas são inventadas e todos os valores estão em reais. Para rever qualidade, acesso e arquitetura, consulte','Farol is a fictional retail chain. The project uses visual controls and runs the reference program in your browser. Prices are invented and expressed in Brazilian reais. For quality, access and architecture, review')} ${relatedUnit('P08')} · ${relatedUnit('P09')} · ${relatedUnit('P11')}.</p><p>${t('Os exercícios com código são opcionais. Se precisar, comece por','The coding exercises are optional. For a refresher, see')} ${relatedUnit('02.01')} · ${relatedUnit('03.01')}.</p></details>`
+  return `<details class="skillGuide"><summary>${t('Antes de começar · sem conta de nuvem','Before you start · no cloud account needed')}</summary><p>${t('A Farol é uma rede de lojas fictícia. O projeto usa controles visuais e executa o programa de referência no navegador. As tarifas são inventadas e todos os valores estão em reais. Para rever qualidade, acesso e arquitetura, consulte','Farol is a fictional retail chain. The project uses visual controls and runs the reference program in your browser. Prices are fictional and expressed in US dollars. For quality, access and architecture, review')} ${relatedUnit('P08')} · ${relatedUnit('P09')} · ${relatedUnit('P11')}.</p><p>${t('Os exercícios com código são opcionais. Se precisar, comece por','The coding exercises are optional. For a refresher, see')} ${relatedUnit('02.01')} · ${relatedUnit('03.01')}.</p></details>`
  }
  const num=(x,n=0)=>x.toLocaleString(lang?'en-US':'pt-BR',{minimumFractionDigits:n,maximumFractionDigits:n})
- const cash=(x,n=2)=>'R$ '+num(x,n)
+ const cash=(x,n=2)=>CaseFormat.money(x,lang,n)
  const sel=(s,k,label,options)=>`<div class="clSel"><b>${label}</b>${pick(s,k,options)}</div>`
  const tile=(label,value)=>`<div><small>${label}</small><strong>${value}</strong></div>`
  const stats=(...arr)=>`<div class="clStats">${arr.map(v=>tile(...v)).join('')}</div>`
@@ -75,7 +75,7 @@ python3 verify.py</pre>
  function acceptance(k,s){
   const options=statesOfTest()
   if(k==='matrix')return choices(s,'answer',t('Painel com 8 min · sem extrato','8-minute dashboard · no statement'),[t('Fechar os dois','Close both'),t('Manter o painel e avisar o Financeiro','Keep dashboard, alert Finance'),t('Ocultar os dois','Hide both')],1,t('A gerente pode consultar pedidos. O financeiro segura a assinatura.','Dispatch can view orders. Finance withholds approval.'),t('Quais decisões dependem do extrato?','Which decisions rely on the statement?'))+
-   table([t('Entrega','Output'),t('Entrada','Input'),t('Esperado','Expected')],E.criteria.map(([area,age,ref,ok,result])=>[teams()[+(area==='cash')],area==='ops'?age+' min':!ref?t('Ausente','Missing'):ok?t('Conciliado','Matched'):t('± R$ 10','± R$10'),options[result]]))
+   table([t('Entrega','Output'),t('Entrada','Input'),t('Esperado','Expected')],E.criteria.map(([area,age,ref,ok,result])=>[teams()[+(area==='cash')],area==='ops'?age+' min':!ref?t('Ausente','Missing'):ok?t('Conciliado','Matched'):t('± R$ 10','± $10'),options[result]]))
   const ops=k==='boardTests',index=(ops?0:3)+s.test,[,age,ref,match,expected]=E.criteria[index]
   const input=ops?stats([t('Consulta','Read'),'17:40'],[t('Último corte','Last cutoff'),'17:'+String(40-age).padStart(2,'0')]):stats([t('Banco','Bank'),ref?cash(630):'—'],[t('Fornecedor','Supplier'),cash(630)],[t('Diferenças','Differences'),ref?match?'0':'2':'?'])
   const score=s.answers[s.test]
@@ -94,9 +94,9 @@ python3 verify.py</pre>
    if(s.mistake===1)rows[1][1]='1'
    if(s.mistake===2)rows[1][3]='55'
    const unique=new Set(rows.map(r=>r[1])).size===rows.length
-   return sel(s,'mistake',t('Pedido 1001','Order 1001'),[t('Original','Original'),t('Repetir chave','Duplicate key'),t('Alterar valor','Change amount')])+table(['order_id','line_id','SKU','BRL'],rows)+
+   return sel(s,'mistake',t('Pedido 1001','Order 1001'),[t('Original','Original'),t('Repetir chave','Duplicate key'),t('Alterar valor','Change amount')])+table(['order_id','line_id','SKU',CaseFormat.currency(lang)],rows)+
     stats([t('Pedido','Order'),cash(+E.orders[0][3])],[t('Soma dos itens','Item sum'),cash(E.sum(rows)/100)])+
-    note(!unique?t('Bloqueado. Há dois itens com a chave (1001, 1), mesmo com a soma correta.','Blocked. Two items share (1001, 1) even though the sum matches.'):s.mistake?t('Bloqueado. As chaves são únicas, mas sobram R$ 5.','Blocked. Keys are unique but the sum is R$5 high.'):t('✓ Duas linhas distintas explicam os R$ 120.','✓ Two distinct items account for R$120.'))
+    note(!unique?t('Bloqueado. Há dois itens com a chave (1001, 1), mesmo com a soma correta.','Blocked. Two items share (1001, 1) even though the sum matches.'):s.mistake?t('Bloqueado. As chaves são únicas, mas sobram R$ 5.','Blocked. Keys are unique but the sum is $5 high.'):t('✓ Duas linhas distintas explicam os R$ 120.','✓ Two distinct items account for $120.'))
   }
   return group(b('write',t('Publicar v1','Publish v1'),s.edition>0)+b('again',t('Reenviar v1','Resend v1'),!s.edition)+b('mutate',t('Tentar alterar v1','Try changing v1'),!s.edition)+b('reset',t('Reiniciar','Reset')))+
    stats([t('Visível','Visible'),s.edition?'v1':'—'],[t('Vendas','Sales'),s.edition?cash(650):'—'],[t('Caixa','Cash'),s.edition?cash(630):'—'])+note([t('Nenhuma edição disponível.','No edition yet.'),t('v1 · 08/02/2026 · oito registros válidos.','v1 · Feb 8, 2026 · eight valid records.'),t('✓ Replay reconhecido. Uma única edição.','✓ Replay recognized. One edition.'),t('Bloqueado. A cópia mudou. Preserve a edição original.','Blocked. Content changed. Keep the original edition.')][s.edition])+(s.edition===3?discrepancy():'')
@@ -125,7 +125,7 @@ python3 verify.py</pre>`
   }
   if(k==='capacity'){
    const rate=[300,450,600][s.rate],cap=s.workers?400:300,q=Math.max(0,rate-cap)*600,delay=480+q/cap
-   return sel(s,'rate',t('Eventos por segundo','Events per second'),[300,450,600])+sel(s,'workers','Workers',[3,4])+stats([t('Fila no pico','Peak queue'),num(q)],[t('Limite','Bound'),num(delay/60,1)+' min'],[t('Custo por dia','Daily cost'),cash(Architecture.estimate(1,s.workers+1,1).daily_brl)])+
+   return sel(s,'rate',t('Eventos por segundo','Events per second'),[300,450,600])+sel(s,'workers','Workers',[3,4])+stats([t('Fila no pico','Peak queue'),num(q)],[t('Limite','Bound'),num(delay/60,1)+' min'],[t('Custo por dia','Daily cost'),cash(Architecture.estimate(1,s.workers+1,1).daily_cost)])+
     msg(delay<=900,t('O cenário cabe nos 15 minutos do modelo.','Within the modeled 15 minutes.'),t('Não prometa 15 minutos com esta capacidade. Teste mais um worker.','Do not promise 15 minutes at this capacity. Try another worker.'))
   }
   return choices(s,'choice',t('Confirmação → validação → aceite','Confirmation → validation → approval'),[t('Engenharia faz tudo','Engineering handles everything'),t('Fornecedor → Engenharia → Financeiro','Supplier → Engineering → Finance')],1,t('Registre o escalonamento se uma etapa atrasar.','Record who to escalate to if a step runs late.'),t('Quem tem autoridade para substituir o arquivo?','Who can authorize the replacement?'))
@@ -143,7 +143,7 @@ python3 verify.py</pre>`
  const field=(i,text)=>`<label class="pdAnswer">${prompts()[i]}<textarea data-writing="${E.keys[i]}" rows="3" maxlength="2400">${esc(text[E.keys[i]])}</textarea></label>`
  function windowView(stage){
   const ok=stage>=7,id=ok?'v3':'v1'
-  return `<div class="pdScreen"><div class="pdTop"><b>Farol</b><span>${t('08/02/2026','Feb 8, 2026')} · UTC−03</span></div>
+  return `<div class="pdScreen"><div class="pdTop"><b>Farol</b><span>${CaseFormat.date('2026-02-08',lang)} · UTC−03</span></div>
    <div class="pdRead"><section><small>${teams()[0]} · ${t('pedidos','orders')}</small><strong>${E.metrics.sold} ${t('vendas','sales')}</strong><span>${cash(E.metrics.sales_cents/100)} · ${t('corte','as of')} ${stage>=3?'17:40':'17:30'}</span></section>
    <section><small>${teams()[1]} · ${id} · ${ok?'17:40':'17:30'}</small><strong>${cash(E.metrics.cash_cents/100)}</strong><span>${ok?t('Conciliado · aguarda aceite','Matched · pending sign-off'):stage>=3?t('Histórico · fechamento suspenso','Historical · closing on hold'):t('Edição conferida','Verified edition')}</span></section></div></div>`
  }
@@ -170,8 +170,8 @@ python3 verify.py</pre>`
    msg(E.response(p),t('O fechamento aguarda confirmação. Às 17h43, reavalie e comunique se a pendência continuar.','Closing awaits confirmation. Reassess at 17:43 and communicate any continuing hold.'),t('Proteja o caixa, inclua quem decide e quem confirma a origem. Reserve tempo antes do novo fechamento.','Protect closing, include decision makers and the supplier. Review before the new deadline.'))+field(2,text)+field(3,text)
   if(!E.response(p))return note(t('Registre a nova decisão em Mudança antes da defesa.','Record the revised decision in Change before your defense.'))
   return `<p><b>${t('Referência B · P11','P11 · Design B')}</b></p>`+
-   stats([t('Pico de referência','Reference peak'),'300/s'],[t('Limite calculado','Modeled bound'),'8 min'],[t('Custo diário','Daily cost'),cash(Architecture.estimate(1,1,1).daily_brl)])+
-   choices(p,'mode',t('E se o pico dobrar?','What if peak demand doubles?'),[t('Manter a promessa sem testar','Keep the promise without tests'),t('Medir com quatro workers antes de assumir o prazo','Measure with four workers before committing')],1,t('O modelo passa de 18 para 13 minutos e o custo de R$ 273,20 para R$ 345,20 por dia. Valide a hipótese.','The model moves from 18 to 13 minutes and from R$273.20 to R$345.20 per day. Test the assumption.'),t('Confira a nova fila na aula 12.06.','Check the changed queue in lesson 12.06.'))+
+   stats([t('Pico de referência','Reference peak'),'300/s'],[t('Limite calculado','Modeled bound'),'8 min'],[t('Custo diário','Daily cost'),cash(Architecture.estimate(1,1,1).daily_cost)])+
+   choices(p,'mode',t('E se o pico dobrar?','What if peak demand doubles?'),[t('Manter a promessa sem testar','Keep the promise without tests'),t('Medir com quatro workers antes de assumir o prazo','Measure with four workers before committing')],1,t('O modelo passa de 18 para 13 minutos e o custo de R$ 273,20 para R$ 345,20 por dia. Valide a hipótese.','The model moves from 18 to 13 minutes and from $273.20 to $345.20 per day. Test the assumption.'),t('Confira a nova fila na aula 12.06.','Check the changed queue in lesson 12.06.'))+
    field(4,text)+sel(p,'method',t('Como a entrega foi revisada?','How was the release reviewed?'),reviewMode())+
    `<p>${t('Avalie a evidência disponível. Marcar uma pendência permite baixar um rascunho para revisão.','Rate the available evidence. Open issues allow a draft download for further review.')}</p>`+
    rubric().map((q,i)=>sel({['score'+i]:p.ratings[i]},'score'+i,q,rating())).join('')+
@@ -185,11 +185,11 @@ python3 verify.py</pre>`
  const draft=p=>p.method===2||p.ratings.some(x=>x!==2)
  function handoff(p,text,get){
   if(!E.complete(p,text))return
-  const record=E.evidence(p,text)
+  const record=E.evidence(p,text,CaseFormat.currency(lang))
   record.language=lang?'en':'pt-BR'
   record.status=draft(p)?'draft':'submitted_for_review'
   record.course_notes=Object.fromEntries(['brief','review','alert','tech','transfer'].map(k=>[k,get('p12-'+k+lang)]))
-  const report=['Farol · P12',draft(p)?t('Rascunho','Draft'):t('Para revisão','For review'),reviewMode()[p.method],'',
+  const report=['Farol · P12',CaseFormat.date(record.as_of,lang)+' · '+record.currency,draft(p)?t('Rascunho','Draft'):t('Para revisão','For review'),reviewMode()[p.method],'',
    ...prompts().flatMap((q,i)=>[q,text[E.keys[i]],'']),...rubric().map((q,i)=>q+' — '+rating()[p.ratings[i]]),'',
    ...Object.entries(record.course_notes).filter(([,v])=>v).flatMap(([k,v])=>[k,v,''])].join('\n')
   const zip=E.zip({...productKit,...E.files(),'P12.json':JSON.stringify(record,null,2),'P12.txt':report})
@@ -208,7 +208,7 @@ python3 verify.py</pre>`
    if(r.kind==='done'&&!r.result.error)try{result=JSON.parse(r.result.out)}catch{}
    const ok=result&&JSON.stringify(result.metrics)===JSON.stringify(E.metrics)&&JSON.stringify(result.history)===JSON.stringify(E.facts)&&JSON.stringify(result.offset)===JSON.stringify(E.offset)&&result.unconfirmed?.[2]==='v1'
    if(ok&&!missing){
-    s.result=t('✓ Ambiente novo conferido. 8 pedidos, 7 vendas, R$ 650 em vendas e R$ 630 de caixa.','✓ Fresh run verified. 8 orders, 7 sales, R$650 sales and R$630 cash.')
+    s.result=t('✓ Ambiente novo conferido. 8 pedidos, 7 vendas, R$ 650 em vendas e R$ 630 de caixa.','✓ Fresh run verified. 8 orders, 7 sales, $650 sales and $630 cash.')
     if(action==='publish'){
      const p=E.read(get)
      if(E.advance(p,'publish'))set('p12-release',JSON.stringify(p))

@@ -9,7 +9,7 @@ const Farol = (() => {
  const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(S))}catch{storage=false}}
  const escape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const pct=(n,d)=>d?(100*n/d).toLocaleString(lang?'en-US':'pt-BR',{maximumFractionDigits:1})+'%':'—'
- const day=s=>!s?'—':lang?'Feb '+Number(s.slice(-2)):s.slice(-2)+'/02'
+ const day=s=>CaseFormat.date(s,lang,true)
  const status=o=>o.canceled==='1'?0:!o.delivered_on?1:o.delivered_on<=o.due_on?2:3
  const names=()=>t(['Cancelado','Em aberto','No prazo','Com atraso'],['Canceled','Open','On time','Late'])
  const text=(a,b)=>'<p>'+t(a,b)+'</p>'
@@ -35,12 +35,12 @@ const Farol = (() => {
  const basket=items.filter(x=>x.order_id===current.order_id)
  const names=t(['Livro','Estojo','Mochila'],['Book','Pencil case','Backpack'])
  return `<div class="receipt">
- <div class="selection">${orders.slice(0,2).map((o,i)=>`<button data-set="receipt" data-num="${i}" aria-pressed="${i===index}"><span>${orderLabel()} <strong>${o.order_id}</strong></span><b>R$ ${+o.amount_brl}</b></button>`).join('')}</div>
+ <div class="selection">${orders.slice(0,2).map((o,i)=>`<button data-set="receipt" data-num="${i}" aria-pressed="${i===index}"><span>${orderLabel()} <strong>${o.order_id}</strong></span><b>${CaseFormat.money(+o.amount,lang)}</b></button>`).join('')}</div>
  <div class="slip" aria-live="polite"><div class="slipTop"><b>${t('Loja Farol','Farol Store')}</b><span>#${current.order_id}</span></div>
- ${basket.map(x=>{const j='ABC'.indexOf(x.sku);return `<div class="product">${art(j)}<span>${names[j]}</span><b>R$ ${+x.amount_brl}</b></div>`}).join('')}
- <div class="slipSum"><span>${t('Total pago','Amount paid')}</span><strong>R$ ${basket.reduce((n,x)=>n+Number(x.amount_brl),0)}</strong></div></div></div>`
+ ${basket.map(x=>{const j='ABC'.indexOf(x.sku);return `<div class="product">${art(j)}<span>${names[j]}</span><b>${CaseFormat.money(+x.amount,lang)}</b></div>`}).join('')}
+ <div class="slipSum"><span>${t('Total pago','Amount paid')}</span><strong>${CaseFormat.money(basket.reduce((n,x)=>n+Number(x.amount),0),lang)}</strong></div></div></div>`
  }
- function orderTable(byItem,first){return (byItem?table([orderLabel(),t('Item','Item'),t('Preço','Price')],items.slice(0,3).map((x,j)=>[x.order_id,t(['Livro','Estojo','Mochila'],['Book','Pencil case','Backpack'])[j],'R$ '+x.amount_brl])):table([orderLabel(),t('Loja','Store'),'Total'],first.map(x=>[x.order_id,x.store_id,'R$ '+Number(x.amount_brl)])))}
+ function orderTable(byItem,first){return (byItem?table([orderLabel(),t('Item','Item'),t('Preço','Price')],items.slice(0,3).map((x,j)=>[x.order_id,t(['Livro','Estojo','Mochila'],['Book','Pencil case','Backpack'])[j],CaseFormat.money(x.amount,lang)])):table([orderLabel(),t('Loja','Store'),'Total'],first.map(x=>[x.order_id,x.store_id,CaseFormat.money(Number(x.amount),lang)])))}
  function lesson1(i){
  const byItem=S.perItem===1
  const first=orders.slice(0,2)
@@ -48,7 +48,7 @@ const Farol = (() => {
  case 0:return head('Dois pedidos, três produtos','Two orders, three products')+
  text('Na loja Farol, a Ana comprou um livro e um estojo. O Pedro levou uma mochila. No fim do dia, a loja registrou três linhas de venda. Será que alguém contou uma compra a mais?','Ana bought a book and a pencil case at Farol. Pedro bought a backpack. At closing time the sales file had three rows. Did someone count an extra purchase?')+
  text('Selecione cada pedido e veja o que veio nele.','Select each order to see what was in it.')+receipt()+
- question('q10',t('Quantas vezes a Ana passou pelo caixa?','How many times did Ana check out?'),t(['Uma vez','Duas vezes'],['Once','Twice']),0,t(['O livro e o estojo aparecem no mesmo comprovante. Os dois juntos custaram R$ 120.','Conte os comprovantes, não os produtos. O livro e o estojo têm o mesmo número de pedido.'],['The book and pencil case share one receipt. Together they cost R$120.','Count receipts, not products. The book and pencil case share an order number.']))
+ question('q10',t('Quantas vezes a Ana passou pelo caixa?','How many times did Ana check out?'),t(['Uma vez','Duas vezes'],['Once','Twice']),0,t(['O livro e o estojo aparecem no mesmo comprovante. Os dois juntos custaram R$ 120.','Conte os comprovantes, não os produtos. O livro e o estojo têm o mesmo número de pedido.'],['The book and pencil case share one receipt. Together they cost $120.','Count receipts, not products. The book and pencil case share an order number.']))
  case 1:return head('A mesma venda, vista de dois jeitos','Two ways to record the same sale')+
  text('Leia a tabela da esquerda para a direita para ver uma <b>linha</b>. Agora leia de cima para baixo para acompanhar uma <b>coluna</b>. Use os botões para destacar cada uma.','Read across the table to see one <b>row</b>. Read down it to follow a <b>column</b>. Use the buttons to highlight each one.')+
  pick('axis',t(['Destacar a primeira linha','Destacar a coluna de pedidos'],['Highlight the first row','Highlight the order column']))+
@@ -57,19 +57,19 @@ const Farol = (() => {
  pick('perItem',t(['Uma linha por pedido','Uma linha por item'],['One row per order','One row per item']))+
  note(byItem?'Três linhas. O 1001 se repete porque o livro e o estojo ocupam linhas separadas.':'Duas linhas. O pedido 1001 ocupa uma só, com o total da compra.',byItem?'Three rows. Order 1001 repeats because each product has its own row.':'Two rows. Order 1001 has one row showing the whole purchase.')+
  text('Esse nível de detalhe se chama <b>granularidade</b>. Um jeito de descobri-lo é completar a frase “cada linha desta tabela representa…”.','We call that level of detail the <b>grain</b>. To find it, finish the sentence “each row in this table represents…”.')+
- more(t('Como isso aparece nos arquivos?','What do the files look like?'),text('Em <code>orders.csv</code>, o campo <code>amount_brl</code> é o total da compra. Em <code>items.csv</code>, o mesmo nome indica o valor de uma linha de item. Os nomes dos produtos aqui são exemplos para os códigos A, B e C.','In <code>orders.csv</code>, <code>amount_brl</code> is the order total. In <code>items.csv</code>, it is the line amount. Product names here illustrate codes A, B and C.'))
- case 2:return head('De onde vieram os R$ 120 a mais?','Where did the extra R$120 come from?')+
- text('Alguém colocou o total de cada compra ao lado dos produtos. Escolha uma coluna para somar. A loja só recebeu R$ 200.','Someone put the full order total next to each product. Choose a column to add up. The store only received R$200.')+
+ more(t('Como isso aparece nos arquivos?','What do the files look like?'),text('Em <code>orders.csv</code>, o campo <code>amount</code> é o total da compra. Em <code>items.csv</code>, o mesmo nome indica o valor de uma linha de item. Os nomes dos produtos aqui são exemplos para os códigos A, B e C.','In <code>orders.csv</code>, <code>amount</code> is the order total. In <code>items.csv</code>, it is the line amount. Product names here illustrate codes A, B and C.'))
+ case 2:return head('De onde vieram os R$ 120 a mais?','Where did the extra $120 come from?')+
+ text('Alguém colocou o total de cada compra ao lado dos produtos. Escolha uma coluna para somar. A loja só recebeu R$ 200.','Someone put the full order total next to each product. Choose a column to add up. The store only received $200.')+
  pick('sumCol',t(['Somar os itens','Somar o total repetido'],['Add line amounts','Add repeated totals']))+
- table([orderLabel(),t('Valor do item','Line amount'),t('Total do pedido','Order total')],[[1001,70,120],[1001,50,120],[1002,80,80]].map(r=>r.map((x,j)=>!j?x:j===1+(S.sumCol??0)?'<mark>R$ '+x+'</mark>':'R$ '+x)))+
- note(S.sumCol?'120 + 120 + 80 = R$ 320. O pedido 1001 entrou duas vezes na conta.':'70 + 50 + 80 = R$ 200. Cada produto entrou uma vez.',S.sumCol?'120 + 120 + 80 = R$320. Order 1001 was counted twice.':'70 + 50 + 80 = R$200. Each item was counted once.')+
+ table([orderLabel(),t('Valor do item','Line amount'),t('Total do pedido','Order total')],[[1001,70,120],[1001,50,120],[1002,80,80]].map(r=>r.map((x,j)=>!j?x:j===1+(S.sumCol??0)?'<mark>'+CaseFormat.money(x,lang)+'</mark>':CaseFormat.money(x,lang))))+
+ note(S.sumCol?'120 + 120 + 80 = R$ 320. O pedido 1001 entrou duas vezes na conta.':'70 + 50 + 80 = R$ 200. Cada produto entrou uma vez.',S.sumCol?'120 + 120 + 80 = $320. Order 1001 was counted twice.':'70 + 50 + 80 = $200. Each item was counted once.')+
  text('Se você só tem os totais, conte cada <b>pedido</b> uma vez. Duas compras diferentes podem ter o mesmo preço.','If all you have is the totals, count each <b>order</b> once. Different purchases can have identical prices.')+
- question('q12',t('Dois pedidos diferentes custam R$ 60 cada. Quanto entrou no caixa?','Two different orders cost R$60 each. How much came in?'),['R$ 60','R$ 120'],1,t(['O preço se repete, mas os pedidos são diferentes. Some os dois.','A identidade da venda vem do pedido. O valor sozinho não identifica uma venda.'],['The price repeats, but the orders are different. Add both.','Order IDs tell sales apart. An amount alone cannot identify a sale.']))
+ question('q12',t('Dois pedidos diferentes custam R$ 60 cada. Quanto entrou no caixa?','Two different orders cost $60 each. How much came in?'),[60,120].map(x=>CaseFormat.money(x,lang)),1,t(['O preço se repete, mas os pedidos são diferentes. Some os dois.','A identidade da venda vem do pedido. O valor sozinho não identifica uma venda.'],['The price repeats, but the orders are different. Add both.','Order IDs tell sales apart. An amount alone cannot identify a sale.']))
  case 3:return head('Agora você está na bilheteria','Now you run the box office')+
  text('Uma linha para cada ingresso vendido. Repare no código da reserva antes de responder.','One row per ticket sold. Look at the booking reference before answering.')+
- table(t(['Reserva','Assento','Preço'],['Booking','Seat','Price']),[['F8','A1','R$ 30'],['F8','A2','R$ 30'],['F9','C4','R$ 30'],['G2','A3','R$ 30']])+
+ table(t(['Reserva','Assento','Preço'],['Booking','Seat','Price']),[['F8','A1',CaseFormat.money(30,lang)],['F8','A2',CaseFormat.money(30,lang)],['F9','C4',CaseFormat.money(30,lang)],['G2','A3',CaseFormat.money(30,lang)]])+
  question('q13',t('Quantas reservas foram feitas?','How many bookings were made?'),['2','3','4'],1,t(['Procure os códigos diferentes. Além de F8 e F9, há G2.','F8 comprou dois ingressos. F9 e G2 compraram um cada. São três reservas e quatro ingressos.','Você contou os ingressos. A reserva F8 inclui dois lugares.'],['Look for distinct codes. Besides F8 and F9 there is G2.','F8 covers two tickets. F9 and G2 cover one each. Three bookings, four tickets.','You counted tickets. F8 includes two seats.']))+
- question('q14',t('Que conta dá o total recebido pelos ingressos?','How would you calculate ticket revenue?'),t(['3 × R$ 30','4 × R$ 30'],['3 × R$30','4 × R$30']),1,t(['Cada ingresso tem preço próprio, mesmo quando dois estão na mesma reserva.','São R$ 120. A coluna de preço descreve um ingresso, por isso entram as quatro linhas.'],['Each ticket has a price even if two share one booking.','R$120. Each price describes one ticket, so all four rows count.']))
+ question('q14',t('Que conta dá o total recebido pelos ingressos?','How would you calculate ticket revenue?'),t(['3 × R$ 30','4 × R$ 30'],['3 × $30','4 × $30']),1,t(['Cada ingresso tem preço próprio, mesmo quando dois estão na mesma reserva.','São R$ 120. A coluna de preço descreve um ingresso, por isso entram as quatro linhas.'],['Each ticket has a price even if two share one booking.','$120. Each price describes one ticket, so all four rows count.']))
  }
 }
 
@@ -84,12 +84,12 @@ const Farol = (() => {
  text('O <b>tipo</b> diz ao programa como tratar o valor. Você faria uma conta com um CEP? Guarde como texto os códigos em que cada dígito importa.','A <b>data type</b> tells software how to handle a value. Would you add up postal codes? Keep codes as text when every digit matters.')+
  more(t('Posso pôr os zeros de volta?','Can I put the zeros back?'),text('Formatar tudo com três dígitos faria as duas lojas virarem 007. Reabra o arquivo original e escolha texto antes de importar a coluna.','Formatting every code with three digits would turn both stores into 007. Open the original file and choose text before importing the column.'))
  case 1:return head('Quanto custa um produto de “1250”?','How much does “1250” cost?')+
- text('O sistema do caixa grava o preço em centavos. O relatório da loja usa reais. Escolha como interpretar o número que veio do caixa.','The register records prices in centavos. The report uses reais. Choose how to interpret the number from the register.')+
- pick('money',['1250 '+t('reais','reais'),'1250 '+t('centavos','centavos')])+
- note(S.money?'R$ 12,50. Dividimos 1250 por 100 porque há 100 centavos em um real.':'R$ 1.250,00. O relatório ficou cem vezes mais caro do que a etiqueta.',S.money?'R$12.50. Divide 1250 by 100 because there are 100 centavos in a real.':'R$1,250.00. The report shows a price a hundred times too high.')+
- text('A <b>unidade</b> dá sentido ao número. No arquivo de pedidos, <code>amount_brl</code> já está em reais. O ponto separa os centavos.','The <b>unit</b> gives a number meaning. In the orders file, <code>amount_brl</code> is already in reais. A dot separates whole reais from centavos.')+
- table(t(['Campo','Exemplo','Como ler'],['Field','Example','Meaning']),[['store_id','007',t('Código da loja','Store code')],['amount_brl','120.00','R$ 120'],['ordered_on','2026-01-30',t('30 de janeiro de 2026','January 30, 2026')]])+
- question('q21',t('As datas seguem ano, mês e dia. Qual é 2026-02-03?','Dates use year, month, day. What is 2026-02-03?'),t(['2 de março','3 de fevereiro'],['March 2','February 3']),1,t(['O mês está no meio. 02 é fevereiro.','O último par, 03, é o dia. Esse formato evita a dúvida entre 03/02 e 02/03.'],['The month is in the middle. 02 means February.','The last pair, 03, gives the day. This avoids confusion between 03/02 and 02/03.']))
+ text('O sistema do caixa grava o preço em centavos. O relatório da loja usa reais. Escolha como interpretar o número que veio do caixa.','The register records prices in cents. The report uses dollars. Choose how to interpret the number from the register.')+
+ pick('money',['1250 '+t('reais','dollars'),'1250 '+t('centavos','cents')])+
+ note(S.money?'R$ 12,50. Dividimos 1250 por 100 porque há 100 centavos em um real.':'R$ 1.250,00. O relatório ficou cem vezes mais caro do que a etiqueta.',S.money?'$12.50. Divide 1250 by 100 because there are 100 cents in a dollar.':'$1,250.00. The report shows a price a hundred times too high.')+
+ text('A <b>unidade</b> dá sentido ao número. No arquivo de pedidos, <code>amount</code> já está em reais. O ponto separa os centavos.','The <b>unit</b> gives a number meaning. In the orders file, <code>amount</code> is already in dollars. A decimal point separates dollars from cents.')+
+ table(t(['Campo','Exemplo','Como ler'],['Field','Example','Meaning']),[['store_id','007',t('Código da loja','Store code')],['amount','120.00',CaseFormat.money(120,lang)],['ordered_on','2026-01-30',CaseFormat.date('2026-01-30',lang)]])+
+ question('q21',t('As datas seguem ano, mês e dia. Qual é 2026-02-03?','Dates use year, month, day. What is 2026-02-03?'),t(['2 de março','3 de fevereiro'],['March 2','February 3']),1,t(['O mês está no meio. 02 é fevereiro.','O último par, 03, é o dia. Esse formato evita a dúvida entre 03/02 e 02/03.'],['The month is in the middle. 02 means February.','The last pair, 03, gives the day. Writing Feb 3 avoids confusion with Mar 2.']))
  case 2:return head('Como localizar o estojo sem confundir com o livro?','Which row is the pencil case?')+
  text('O caixa numera os itens a partir de 1 em cada pedido. Tente criar uma etiqueta diferente para cada linha.','The register numbers items starting at 1 for each order. Try making a unique label for every row.')+
  pick('key',t(['Só pedido','Só posição','Pedido + posição'],['Order only','Position only','Order + position']))+
@@ -123,7 +123,7 @@ const Farol = (() => {
  switch(i){
  case 0:return head('Frete grátis ou preço desconhecido?','Free shipping or an unknown price?')+
  text('Você recebeu três pedidos. O que dá para afirmar sobre o frete de cada um?','Three orders just came in. What can you say about the shipping fee for each one?')+
- table(t(['Compra','Frete','O que sabemos'],['Order','Shipping','What we know']),[[1,'R$ 0',t('A loja pagou o envio.','The store covered shipping.')],[2,'—',t('A transportadora ainda vai calcular.','The carrier will quote a price.')],[3,'—',t('A pessoa retirou na loja.','The customer picked it up.')]])+
+ table(t(['Compra','Frete','O que sabemos'],['Order','Shipping','What we know']),[[1,CaseFormat.money(0,lang),t('A loja pagou o envio.','The store covered shipping.')],[2,'—',t('A transportadora ainda vai calcular.','The carrier will quote a price.')],[3,'—',t('A pessoa retirou na loja.','The customer picked it up.')]])+
  question('q30',t('Em qual compra o envio custou zero ao cliente, com certeza?','Which order definitely shipped at zero cost to the customer?'),t(['Na primeira','Nas três'],['The first','All three']),0,t(['O segundo frete ainda pode ser cobrado. No terceiro pedido nem houve envio.','No segundo, o preço ainda não chegou. No terceiro, não houve envio.'],['The second fee could still be charged. The third order never shipped.','The second fee is unknown. The third order never shipped.']))+
  note('Zero é um valor conhecido. O traço indica que falta um valor. Em bancos de dados, você vai encontrar <b>NULL</b> para representar essa ausência. O motivo depende do contexto.','Zero is a known value. A dash means a value is missing here. In databases, <b>NULL</b> represents a missing value. The reason depends on the context.')
  case 1:return head('Dois espaços vazios, duas histórias','Two blanks, two different stories')+

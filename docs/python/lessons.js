@@ -2,11 +2,11 @@
 const Oficina=(()=>{
  const {orders,items}=farolData
  const asCSV=rows=>[Object.keys(rows[0]).join(','),...rows.map(row=>Object.values(row).join(','))].join('\n')+'\n'
- const damaged=orders.map((o,i)=>({...o,...(i===1?{ordered_on:'2026-02-30'}:i===4?{amount_brl:'?'}:{})}))
- const lot=[...orders,orders[0],{...orders[0],order_id:'1009',amount_brl:'?'}]
+ const damaged=orders.map((o,i)=>({...o,...(i===1?{ordered_on:'2026-02-30'}:i===4?{amount:'?'}:{})}))
+ const lot=[...orders,orders[0],{...orders[0],order_id:'1009',amount:'?'}]
  const files={
   'orders.csv':asCSV(orders),'items.csv':asCSV(items),'falhas.csv':asCSV(damaged),
-  'lote.csv':asCSV(lot),'corrigido.csv':asCSV(lot.map(o=>o.order_id==='1004'?{...o,amount_brl:'155.00'}:o))
+  'lote.csv':asCSV(lot),'corrigido.csv':asCSV(lot.map(o=>o.order_id==='1004'?{...o,amount:'155.00'}:o))
  }
  const classify=`def status(cancel, due, delivered):
     if cancel == "1":
@@ -25,7 +25,7 @@ import re
 
 def cents(text):
     if not re.fullmatch(r"[0-9]{1,12}(?:\.[0-9]{1,2})?", text):
-        raise ValueError("amount_brl")
+        raise ValueError("amount")
     return int(Decimal(text) * 100)`
  const validate=`import csv
 import json
@@ -42,14 +42,14 @@ def parse(row):
     except (TypeError, ValueError):
         raise ValueError("ordered_on")
     return {"id": row["order_id"], "store": row["store_id"],
-            "cents": cents(row.get("amount_brl") or "")}
+            "cents": cents(row.get("amount") or "")}
 
 def validate(path):
     accepted, errors = [], []
     seen = set()
     with open(path, encoding="utf-8", newline="") as f:
         rows = csv.DictReader(f)
-        required = {"order_id", "store_id", "ordered_on", "amount_brl"}
+        required = {"order_id", "store_id", "ordered_on", "amount"}
         if not required.issubset(rows.fieldnames or []):
             raise ValueError("header")
         for row in rows:
@@ -86,7 +86,7 @@ assert len(a)==8 and len(e)==2, "lote.csv → 8 + 2"
 assert [x["id"] for x in a]==[str(i) for i in range(1001,1009)], "1001 … 1008"
 assert [x["store"] for x in a[:2]]==["007","7"], "007 ≠ 7"
 assert [x["cents"] for x in a]==[12000,8000,5000,15000,9000,4000,6000,11000], "cents"
-assert e==[{"line":10,"reason":"duplicate"},{"line":11,"reason":"amount_brl"}], "10 → duplicate, 11 → amount_brl"
+assert e==[{"line":10,"reason":"duplicate"},{"line":11,"reason":"amount"}], "10 → duplicate, 11 → amount"
 with tempfile.TemporaryDirectory() as tmp:
     probe=pathlib.Path(tmp)/"probe.csv"
     lines=pathlib.Path("lote.csv").read_text().splitlines()
@@ -151,7 +151,7 @@ with open("falhas.csv", encoding="utf-8", newline="") as f:
         field = "ordered_on"
         try:
             date.fromisoformat(row[field])
-            field = "amount_brl"
+            field = "amount"
             value = cents(row[field])
         except ValueError:
             errors.append({"line": rows.line_num, "field": field})
@@ -169,11 +169,11 @@ print("OK")`
  
  return [
  [
- step('Caixa|Register','O caixa fechou em R$ 200?|Did the register total R$200?',
+ step('Caixa|Register','O caixa fechou em R$ 200?|Did the register total $200?',
  'A Ana levou um livro e um estojo. O Pedro comprou uma mochila. Execute o programa para conferir o total. Depois, troque o preço da mochila de <b>80 para 95</b> e rode de novo.|Ana bought a book and a pencil case. Pedro bought a backpack. Run the program to check the total. Then change the backpack price <b>from 80 to 95</b> and run it again.',
  first,'assert backpack == 95 and total == 215 and _out.strip()=="215", "95 → 215"',
  'Na linha 3, substitua 80 por 95. O Python lê de cima para baixo e recalcula o total quando você executa.|Replace 80 with 95 on line 3. Python reads from top to bottom and recalculates the total when you run it.',
- {explain:L('O sinal <code>=</code> guarda um valor sob um nome. Chamamos esse nome de <b>variável</b>. Aqui, <code>book</code> é livro, <code>pencil_case</code> é estojo e <code>backpack</code> é mochila. A função <code>print</code> mostra o resultado.|The <code>=</code> sign assigns a value to a name. We call the name a <b>variable</b>. The <code>print</code> function shows the result.'),solution:first.replace('= 80','= 95'),visual:'basket',baseline:'200',baselineText:L('R$ 200, como no caixa. Agora faça a segunda parte. Quanto vai dar com a mochila a R$ 95?|R$200, just like the register. Now try the second part. What happens if the backpack costs R$95?')}),
+ {explain:L('O sinal <code>=</code> guarda um valor sob um nome. Chamamos esse nome de <b>variável</b>. Aqui, <code>book</code> é livro, <code>pencil_case</code> é estojo e <code>backpack</code> é mochila. A função <code>print</code> mostra o resultado.|The <code>=</code> sign assigns a value to a name. We call the name a <b>variable</b>. The <code>print</code> function shows the result.'),solution:first.replace('= 80','= 95'),visual:'basket',baseline:'200',baselineText:L('R$ 200, como no caixa. Agora faça a segunda parte. Quanto vai dar com a mochila a R$ 95?|$200, just like the register. Now try the second part. What happens if the backpack costs $95?')}),
  step('Pastas|Folders','Onde o programa procura o arquivo?|Where does Python look for the file?',
  'Pense numa pasta com gavetas. Dentro de <code>farol</code>, a gaveta <code>entrada</code> guarda os pedidos. Descubra a pasta atual com <code>cwd()</code>. Depois troque <code>orders.csv</code> por <code>items.csv</code>.|Think of the project as a filing cabinet. Inside <code>farol</code>, the <code>entrada</code> folder holds incoming files. Find your working directory with <code>cwd()</code>. Then change <code>orders.csv</code> to <code>items.csv</code>.',
  `from pathlib import Path
@@ -227,7 +227,7 @@ if delivered < due:
     print("pontual")
 else:
     print("atrasado")`,
- 'assert _out.strip()=="pontual", "02/02 = 02/02"',dueTest,
+ 'assert _out.strip()=="pontual", "2026-02-02 = 2026-02-02"',dueTest,
  {explain:L('Depois de <code>if</code>, o Python avalia uma condição. Os dois pontos abrem o bloco. Os quatro espaços indicam o que pertence a ele. Datas válidas em AAAA-MM-DD têm a mesma ordem no calendário e como texto.|After <code>if</code>, Python evaluates a condition. The colon starts a block. Four spaces show which instructions belong to it. Valid YYYY-MM-DD dates sort the same way as text and calendar dates.')}),
  step('Função|Function','Uma regra que você pode usar oito vezes|One rule you can use eight times',
  'O 1003 não tem data de entrega porque foi cancelado. O 1007 também não tem data, mas continua em aberto. Troque a ordem das duas primeiras verificações para que o cancelamento tenha prioridade.|1003 has no delivery date because it was canceled. 1007 also lacks a date but is open. Swap the first two checks so cancellation takes priority.',
@@ -311,7 +311,7 @@ else:
 
  [
  step('Leitura|Read','Por que 007 ainda precisa de aspas?|Why does 007 still need quotes?',
- 'O CSV da Farol usa a primeira linha para dar nome às colunas. Rode o leitor. Depois mostre também <code>amount_brl</code> na mesma linha do pedido e da loja.|The first row of Farol’s CSV names the columns. Run the reader, then print <code>amount_brl</code> beside each order and store ID.',
+ 'O CSV da Farol usa a primeira linha para dar nome às colunas. Rode o leitor. Depois mostre também <code>amount</code> na mesma linha do pedido e da loja.|The first row of Farol’s CSV names the columns. Run the reader, then print <code>amount</code> beside each order and store ID.',
  `import csv
 
 with open("orders.csv", encoding="utf-8", newline="") as f:
@@ -320,10 +320,10 @@ with open("orders.csv", encoding="utf-8", newline="") as f:
     for row in rows:
         print(row["order_id"], row["store_id"])`,
  `assert "1001 007 120.00" in _out and "1002 7 80.00" in _out, "1001 007 120.00"`,
- 'Adicione uma vírgula e row["amount_brl"] dentro do último print.|Add a comma followed by row["amount_brl"] inside the last print.',
+ 'Adicione uma vírgula e row["amount"] dentro do último print.|Add a comma followed by row["amount"] inside the last print.',
  {explain:L('<code>with</code> fecha o arquivo ao fim do bloco. A codificação UTF-8 cuida dos acentos. <code>newline=""</code> deixa o leitor de CSV tratar as quebras de linha. <code>DictReader</code> entrega um dicionário por vez e preserva os valores como texto.|<code>with</code> closes the file after its block. UTF-8 handles accented text. <code>newline=""</code> lets the CSV reader handle line endings. <code>DictReader</code> yields one dictionary at a time and keeps values as strings.')}),
- step('Dinheiro|Money','Para onde foi o último centavo?|Where did the last centavo go?',
- 'Um real tem 100 centavos. Veja o que acontece com 0,29 ao converter para um número binário com <code>float</code>. Compare com a conta feita a partir do texto original.|One real is 100 centavos. Convert 0.29 to a binary floating-point number using <code>float</code>. Compare it with a calculation starting from the original text.',
+ step('Dinheiro|Money','Para onde foi o último centavo?|Where did the last cent go?',
+ 'Um real tem 100 centavos. Veja o que acontece com 0,29 ao converter para um número binário com <code>float</code>. Compare com a conta feita a partir do texto original.|One dollar is 100 cents. Convert 0.29 to a binary floating-point number using <code>float</code>. Compare it with a calculation starting from the original text.',
  `from decimal import Decimal
 
 text = "0.29"
@@ -353,7 +353,7 @@ for bad in ["?", "-1", "NaN", "1.001"]:
  'Abra a prévia de <code>falhas.csv</code>. Há uma data impossível e um preço inválido. Antes de rodar, localize os dois problemas. Depois abra o JSON produzido e verifique os pedidos preservados.|Preview <code>falhas.csv</code>. Find an impossible date and an invalid amount before running. Then open the generated JSON to inspect the surviving orders.',
  parseCSV,
  `assert [r["line"] for r in errors]==[3,6], "3, 6"
-assert [r["field"] for r in errors]==["ordered_on","amount_brl"]
+assert [r["field"] for r in errors]==["ordered_on","amount"]
 assert len(json.loads(Path("pedidos.json").read_text()))==6, "6"`,
  'A linha 1 é o cabeçalho. A data 30/02 está na linha 3 e o preço inválido na 6.|Line 1 is the header. February 30 is on line 3 and the bad price on line 6.',
  {file:'falhas.csv',explain:L('<code>fromisoformat</code> valida a data no calendário. <code>continue</code> pula para o próximo pedido. Com uma linha física por pedido, <code>line_num</code> localiza a falha. <code>json.dumps</code> transforma a lista em texto JSON. Só gravamos o campo e a linha do erro.|<code>fromisoformat</code> checks the calendar. <code>continue</code> skips to the next order. With one physical line per order, <code>line_num</code> identifies the bad line. <code>json.dumps</code> turns a list into JSON text. Error reports contain only field and line.')})
@@ -426,7 +426,7 @@ assert "atrasado" in open("programa.py").read().split("class DeliveryTest")[-1],
 
 with open("lote.csv", encoding="utf-8", newline="") as f:
     for row in csv.DictReader(f):
-        print(row["order_id"], row["store_id"], row["amount_brl"])`,
+        print(row["order_id"], row["store_id"], row["amount"])`,
  '', 'Considere o cabeçalho como linha 1. O pedido 1001 aparece de novo e o preço do 1009 é um ponto de interrogação.|Count the header as line 1. Order 1001 repeats and the price of 1009 is a question mark.',
  {file:'lote.csv',memo:'review',explain:L('A primeira ocorrência válida de cada pedido fica. Um cancelamento é um estado possível e não invalida o registro. Neste projeto verificamos presença dos IDs, data da compra e preço. O resultado é uma visão reduzida para auditoria.|Keep the first valid occurrence of each order. Cancellation is a legitimate status. This project checks IDs for presence, the order date and the price. The output is a small audit extract.')}),
  step('Validador|Validator','Separe pedidos válidos e erros|Separate valid orders from errors',
@@ -449,7 +449,7 @@ new=validate("corrigido.csv")[0]
 assert [x["id"] for x,y in zip(old,new) if x!=y]==["1004"], "1004"
 assert new[3]["cents"]==15500, "15500"`,
  'Se usar append no arquivo, a segunda execução acumula dados. Grave uma nova versão inteira a cada vez.|Appending to the output duplicates data on rerun. Write a complete version each time.',
- {choices:[['/farol','lote.csv'],['/farol','corrigido.csv']],shared:true,file:'lote.csv',explain:L('Essa propriedade é a <b>idempotência</b>. Repetir a mesma entrada produz o mesmo estado final. Com a correção, só o pedido 1004 deve mudar de 15000 para 15500 centavos. Os arquivos desta demonstração são locais e não têm publicação atômica.|This property is <b>idempotence</b>. Repeating an input yields the same final state. With the correction, only order 1004 should change from 15000 to 15500 centavos. These local demo files are not published atomically.')}),
+ {choices:[['/farol','lote.csv'],['/farol','corrigido.csv']],shared:true,file:'lote.csv',explain:L('Essa propriedade é a <b>idempotência</b>. Repetir a mesma entrada produz o mesmo estado final. Com a correção, só o pedido 1004 deve mudar de 15000 para 15500 centavos. Os arquivos desta demonstração são locais e não têm publicação atômica.|This property is <b>idempotence</b>. Repeating an input yields the same final state. With the correction, only order 1004 should change from 15,000 to 15,500 cents. These local demo files are not published atomically.')}),
  step('Entrega|Handoff','Outra pessoa conseguiria rodar seu programa?|Could someone else run your program?',
  'A filial corrigiu só o preço de um pedido e reenviou o arquivo inteiro. Você autorizaria uma nova execução? Escreva a resposta com a evidência, o comando para reproduzir e uma condição que faria você parar.|The branch corrected one price and resent the whole file. Would you approve a rerun? Give the evidence, a reproduction command and one condition that would make you stop.',
  validate,checkLot+checkFiles,'Confira o cabeçalho e os dois arquivos JSON. Registre por que dois registros ficaram de fora e o que mudou para o 1004.|Check the header and both JSON files. Explain the two exclusions and the change to 1004.',

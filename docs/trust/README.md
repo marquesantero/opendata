@@ -13,7 +13,7 @@ O banco e a loja fecharam o período em R$ 630. Oito lançamentos aparecem nos d
 
 ## Two disputed payments
 
-The bank and store both closed at R$630 across eight entries. Customers disputed E01 and E02. Extract the kit to its own folder. Keep `payments.csv` unchanged as the reference. All data is synthetic. The altered file is `candidate.csv`.
+The bank and store both closed at $630 across eight entries. Customers disputed E01 and E02. Extract the kit to its own folder. Keep `payments.csv` unchanged as the reference. All data is synthetic. The altered file is `candidate.csv`.
 
 1. Inspect both CSVs. What would a check of totals miss? Use event ID as the key. One order can have several entries.
 2. Run `python3 suite.py candidate.csv` with Python 3.10 or later. Two mismatched amounts trigger exit code 1. Run `python3 suite.py payments.csv` as a positive control. Approval returns 0.

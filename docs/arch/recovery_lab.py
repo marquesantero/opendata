@@ -13,7 +13,7 @@ def balance(db):
 def apply(db, event, seq, fail=False):
     key = event["id"]
     version = event["version"]
-    content = (event["op"], event.get("amount_brl"), event["event_time"])
+    content = (event["op"], event.get("amount"), event["event_time"])
     with db:
         old = db.execute("SELECT version, op, amount, created FROM current_state WHERE id=?", (key,)).fetchone()
         if not old or old[0] < version:
@@ -67,11 +67,11 @@ def drill(crash):
                 totals.append(balance(restored))
             assert restored.execute("SELECT op FROM current_state WHERE id='E01'").fetchone() == ("DELETE",)
             assert restored.execute("SELECT seq FROM conflicts").fetchall() == [(7,)]
-            fix = {"id": "E02", "op": "UPSERT", "version": 3, "amount_brl": 95, "event_time": "10:31"}
+            fix = {"id": "E02", "op": "UPSERT", "version": 3, "amount": 95, "event_time": "10:31"}
             apply(restored, fix, 9)
             totals.append(balance(restored))
             assert totals == [200, 140, 140, 145]
-            print("Balances in BRL", totals)
+            print("Balances in whole currency units", totals)
             return totals
         finally:
             primary.close()

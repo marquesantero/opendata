@@ -1,6 +1,6 @@
 const Safeguards=(()=>{
  const orders=farolData.orders.map((r,i)=>({...r,contact:'demo-'+(i+1)+'@example.invalid'}))
- const fields=['order_id','store_id','ordered_on','amount_brl','canceled','due_on','delivered_on','contact']
+ const fields=['order_id','store_id','ordered_on','amount','canceled','due_on','delivered_on','contact']
  const minimum=['store_id','canceled','due_on','delivered_on']
  const eligible=orders.filter(x=>x.canceled==='0')
  const onTime=x=>!!x.delivered_on&&x.delivered_on<='2026-02-08'&&x.delivered_on<=x.due_on

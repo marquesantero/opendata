@@ -8,9 +8,9 @@ from pathlib import Path
 
 CUTOFF = "2026-02-08"
 SCHEMA = {
-    "orders": "order_id,store_id,ordered_on,amount_brl,canceled,due_on,delivered_on",
-    "items": "order_id,line_id,sku,amount_brl",
-    "payments": "event_id,order_id,posted_on,amount_brl",
+    "orders": "order_id,store_id,ordered_on,amount,canceled,due_on,delivered_on",
+    "items": "order_id,line_id,sku,amount",
+    "payments": "event_id,order_id,posted_on,amount",
 }
 
 
@@ -37,7 +37,7 @@ def records(text, kind):
                 dt = date.fromisoformat(row[field])
                 if field != "due_on" and dt > date.fromisoformat(CUTOFF):
                     raise ValueError("after cutoff")
-        row["amount_cents"] = cents(row.pop("amount_brl"))
+        row["amount_cents"] = cents(row.pop("amount"))
         if kind == "orders" and row["canceled"] not in {"0", "1"}:
             raise ValueError("status")
         result[key] = row

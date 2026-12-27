@@ -35,10 +35,10 @@ const ArchUI=(()=>{
    </details><div class="saved">${saved?t('Rascunhos e decisões salvos neste navegador.','Drafts and decisions saved in this browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div></article></div>`
  }
  function guide(d){
-  return `<details class="skillGuide"><summary>${t('Antes de começar · sem conta de nuvem','Before you start · no cloud account needed')}</summary><p>${t('A Farol é uma rede de lojas fictícia. Você pode resolver o projeto pelos controles visuais. As tarifas são inventadas e todos os valores estão em reais. Para rever orquestração, qualidade e custos, consulte','Farol is a fictional retail chain. You can complete the project with visual controls. Prices are invented and expressed in Brazilian reais. For orchestration, quality and costs, review')} ${relatedUnit('P07')} · ${relatedUnit('P08')} · ${relatedUnit('P10')}.</p><p>${t('Os exercícios com código são opcionais. Se precisar, comece por','The coding exercises are optional. For a refresher, see')} ${relatedUnit('02.01')} · ${relatedUnit('03.01')}.</p></details>`
+  return `<details class="skillGuide"><summary>${t('Antes de começar · sem conta de nuvem','Before you start · no cloud account needed')}</summary><p>${t('A Farol é uma rede de lojas fictícia. Você pode resolver o projeto pelos controles visuais. As tarifas são inventadas e todos os valores estão em reais. Para rever orquestração, qualidade e custos, consulte','Farol is a fictional retail chain. You can complete the project with visual controls. Prices are fictional and expressed in US dollars. For orchestration, quality and costs, review')} ${relatedUnit('P07')} · ${relatedUnit('P08')} · ${relatedUnit('P10')}.</p><p>${t('Os exercícios com código são opcionais. Se precisar, comece por','The coding exercises are optional. For a refresher, see')} ${relatedUnit('02.01')} · ${relatedUnit('03.01')}.</p></details>`
  }
  const num=(x,n=0)=>x.toLocaleString(lang?'en-US':'pt-BR',{minimumFractionDigits:n,maximumFractionDigits:n})
- const cash=(x,n=2)=>'R$ '+num(x,n)
+ const cash=(x,n=2)=>CaseFormat.money(x,lang,n)
  const sel=(s,k,label,options)=>`<div class="clSel"><b>${label}</b>${pick(s,k,options)}</div>`
  const tile=(label,value)=>`<div><small>${label}</small><strong>${value}</strong></div>`
  const stats=(...arr)=>`<div class="clStats">${arr.map(v=>tile(...v)).join('')}</div>`
@@ -117,7 +117,7 @@ const ArchUI=(()=>{
  function contracts(k,s){
   if(k==='domains')return table(['event_id','order_id',t('Caixa','Cash')],E.files()['payments.csv'].trim().split('\n').filter(x=>x.includes(',1001,')).map(x=>{const a=x.split(',');return [a[0],a[1],cash(+a[3])]}))+
    opts(s,'key',t('Chaves de Pedidos e Pagamentos','Orders and Payments keys'),['order_id / order_id','order_id / event_id'],1,t('As duas movimentações ficam distintas.','Each movement keeps a distinct key.'),t('O estorno e a cobrança têm o mesmo order_id.','The charge and refund share an order_id.'))+
-   opts(s,'owner',t('Quem confere o estorno?','Who checks the refund?'),[t('Pedidos','Orders'),t('Pagamentos','Payments')],1,t('Pagamentos registra BRL com sinal por evento no extrato diário. Pedidos publica uma venda em BRL por pedido em até 15 min.','Payments publishes signed BRL per event on a daily statement. Orders publishes a sale in BRL per order within 15 min.'),t('O estorno é um movimento de caixa.','A refund is a cash movement.'))
+   opts(s,'owner',t('Quem confere o estorno?','Who checks the refund?'),[t('Pedidos','Orders'),t('Pagamentos','Payments')],1,t('Pagamentos registra BRL com sinal por evento no extrato diário. Pedidos publica uma venda em BRL por pedido em até 15 min.','Payments publishes signed USD per event on a daily statement. Orders publishes a sale in USD per order within 15 min.'),t('O estorno é um movimento de caixa.','A refund is a cash movement.'))
   if(k==='interfaces'){
    const i=s.consumer,a=s.interfaces[i]
    return sel(s,'consumer',t('Consumidor','Consumer'),[t('Expedição','Dispatch'),t('Financeiro','Finance'),t('Atendimento','Support'),t('Auditoria externa','External audit')].map((x,j)=>(s.interfaces[j]===[2,0,3,1][j]?'✓ ':'')+x))+
@@ -125,15 +125,15 @@ const ArchUI=(()=>{
   }
   const parallel=s.migration===2,done=s.migration===3
   return group(b('break',t('Trocar no mesmo campo','Change in place'),parallel||done)+b('parallel',t('Publicar v1 e v2','Publish v1 and v2'),parallel||done)+b('reset',t('Reiniciar','Reset')))+
-   table([t('Leitor','Reader'),t('Campo','Field'),t('Valor exibido','Displayed')],s.clients.map((m,i)=>[[t('Painel','Dashboard'),t('Caixa','Cash')][i],m?'amount_cents':'amount_brl',cash(s.migration===1?8000:80)]))+
+   table([t('Leitor','Reader'),t('Campo','Field'),t('Valor exibido','Displayed')],s.clients.map((m,i)=>[[t('Painel','Dashboard'),t('Caixa','Cash')][i],m?'amount_cents':'amount',cash(s.migration===1?8000:80)]))+
    group(s.clients.map((m,i)=>b('client-'+i,t('Migrar ','Migrate ')+[t('painel','dashboard'),t('caixa','cash')][i],!parallel||m)).join('')+b('observe',t('Verificar últimos 7 dias','Check last 7 days'),!parallel||s.proof)+b('retire',t('Desativar v1','Retire v1'),!parallel))+
-   note(s.problem?t('Bloqueado. Migre os dois leitores e confirme uma semana simulada sem leitura da v1.','Blocked. Migrate both readers and confirm a simulated week with no v1 traffic.'):done?t('✓ v1 retirada após a verificação. Ambos usam 8.000 centavos em BRL.','✓ v1 retired after verification. Both use 8,000 cents in BRL.'):s.proof?t('Sete dias simulados sem tráfego na v1.','Seven simulated days with no v1 traffic.'):s.migration===1?t('A unidade mudou sem aviso. Publique em paralelo para restaurar a v1.','Unit changed silently. Publish in parallel to restore v1.'):parallel?'v1 · 80 BRL / v2 · 8000 cents · BRL':'v1 · 80 BRL')
+   note(s.problem?t('Bloqueado. Migre os dois leitores e confirme uma semana simulada sem leitura da v1.','Blocked. Migrate both readers and confirm a simulated week with no v1 traffic.'):done?t('✓ v1 retirada após a verificação. Ambos usam 8.000 centavos em BRL.','✓ v1 retired after verification. Both use 8,000 cents in USD.'):s.proof?t('Sete dias simulados sem tráfego na v1.','Seven simulated days with no v1 traffic.'):s.migration===1?t('A unidade mudou sem aviso. Publique em paralelo para restaurar a v1.','Unit changed silently. Publish in parallel to restore v1.'):parallel?t('v1 · R$ 80 / v2 · 8.000 centavos (BRL)','v1 · $80 / v2 · 8,000 cents (USD)'):'v1 · '+cash(80))
  }
 
  function replayView(stage){
   const r=E.replay(stage)
   return stats([t('Saldo do fluxo','Stream balance'),cash(r.amount)],[t('Conflitos no histórico','Historical conflicts'),r.quarantined])+
-   table(['ID','v',t('Estado','State'),'BRL'],r.state.map(x=>[x.id,x.version,x.op,x.amount_brl??'—']))+
+   table(['ID','v',t('Estado','State'),CaseFormat.currency(lang)],r.state.map(x=>[x.id,x.version,x.op,x.amount??'—']))+
    (stage?note([null,t('A linha 7 diverge da 4. E02 v2 fica em 90 e a divergência vai para revisão.','Line 7 conflicts with 4. E02 v2 stays at 90 and the discrepancy goes to review.'),t('✓ Repetir o arquivo mantém o saldo. E01 continua excluído.','✓ Replaying the file preserves the balance. E01 stays deleted.'),t('✓ O produtor confirmou 95 em E02 v3. A decisão anterior continua auditável.','✓ The producer confirmed 95 in E02 v3. Earlier decisions remain auditable.')][stage]):'')+
    `<details><summary>${t('Ver decisões por tentativa','Inspect decisions by attempt')}</summary>${table([t('Tentativa','Attempt'),t('Linha','Line'),'ID',t('Decisão','Decision')],r.actions.map(x=>[x.attempt,x.line_no,x.id,x.decision]))}</details>`
  }
@@ -148,8 +148,8 @@ const ArchUI=(()=>{
   if(k==='charge'){
    const prompts={lost:t('A autoridade gravou K1, mas o caixa não recebeu resposta. O resultado ainda é incerto para o caixa.','The authority stored K1 but checkout received no response. The outcome is still unknown to checkout.'),duplicate:t('✓ K1 já existe. O serviço devolveu a decisão gravada.','✓ K1 already exists. Service returned the saved decision.'),changed:t('Recusado. A chave é a mesma, mas o valor mudou.','Rejected. Same key, different amount.'),extra:t('K2 criou outra cobrança para a mesma intenção. A equipe precisa tratar a duplicidade.','K2 created a second charge for one intent. The team must resolve the duplicate.'),offline:t('Decisão pendente. Sem acesso à autoridade, o caixa não confirma nem repete a cobrança localmente.','Pending. Without the authority, checkout cannot confirm or reissue the charge locally.')}
    return sel(s,'online',t('Autoridade acessível','Authority reachable'),yn())+
-    group(b('lost',t('Cobrar e perder resposta','Charge, lose reply'),s.charges.size>0)+b('same',t('Repetir K1','Retry K1'),!s.charges.size)+b('changed','K1 · R$ 90',!s.charges.size)+b('extra','K2 · R$ 80',!s.charges.size||s.charges.has('K2'))+b('reset',t('Reiniciar','Reset')))+
-    stats([t('Registros na autoridade','Authority records'),[...s.charges.keys()].join(', ')||'—'],[t('Total gravado','Recorded total'),cash(s.charges.size*80)])+note(prompts[s.action]||t('Você vê os dois lados do incidente. Comece com K1 e R$ 80.','You can see both sides. Start with K1 and R$80.'))
+    group(b('lost',t('Cobrar e perder resposta','Charge, lose reply'),s.charges.size>0)+b('same',t('Repetir K1','Retry K1'),!s.charges.size)+b('changed','K1 · '+CaseFormat.money(90,lang),!s.charges.size)+b('extra','K2 · '+CaseFormat.money(80,lang),!s.charges.size||s.charges.has('K2'))+b('reset',t('Reiniciar','Reset')))+
+    stats([t('Registros na autoridade','Authority records'),[...s.charges.keys()].join(', ')||'—'],[t('Total gravado','Recorded total'),cash(s.charges.size*80)])+note(prompts[s.action]||t('Você vê os dois lados do incidente. Comece com K1 e R$ 80.','You can see both sides. Start with K1 and $80.'))
   }
   return sel(s,'replay',t('Estado depois de','State after'),[t('3 linhas','3 rows'),t('Arquivo inteiro','Full file'),t('Reenvio','Redelivery'),t('Correção v3','Correction v3')])+replayView(s.replay)
  }
@@ -163,17 +163,17 @@ const ArchUI=(()=>{
   const [copy,verified,loss,down]=restoreRows()[s.restore]
   const compare=sel(s,'restore',t('Ensaio das 10h30','10:30 drill'),plans())+flow([copy,'10:30',verified])+
    stats([t('Perda potencial','Potential loss'),loss+' min / 15 min'],[t('Retomada','Recovery'),down+' min / 45 min'])+msg(s.restore===1,t('Os dois objetivos foram atendidos.','Both objectives met.'),s.restore===0?t('A recuperação terminou a tempo. A cópia deixa uma lacuna grande demais.','Recovery finished on time. The copy gap is too large.'):t('A cópia protege os dados recentes, mas a validação terminou tarde.','The copy protects recent data, but verification ran late.'))
-  return compare+(k==='adr'?`<label class="arDate">${t('Data da próxima revisão','Next review date')} <input type="date" data-review value="${s.date||''}"></label>`+group(b('adr',t('Baixar registro','Download record')+' · JSON ↓',!memo.trim()||!s.date)):'')
+  return compare+(k==='adr'?`<label class="arDate">${t('Data da próxima revisão','Next review date')} <input type="date" lang="${t('pt-BR','en-US')}" data-review value="${s.date||''}">${s.date?' · '+CaseFormat.date(s.date,lang):''}</label>`+group(b('adr',t('Baixar registro','Download record')+' · JSON ↓',!memo.trim()||!s.date)):'')
  }
  const pathNames=i=>[t('Pagamentos','Payments'),i?t('Log durável','Durable log'):t('Arquivos brutos','Raw files'),i?t('Tabelas versionadas','Versioned tables'):'Warehouse SQL',t('Painel · 15 min','Dashboard · 15 min'),t('Fechamento diário','Daily close')]
  function schematic(p,id){
   const d=E.designs(p)[id],n=pathNames(id)
-  return `<div class="arPlan"><strong>${d.design} · ${n[2]}</strong>${flow(n.slice(0,3))}<div class="arFork"><b>${n[3]}</b><b>${n[4]}</b></div><small>${d.events_per_s}/s · ${sec(d.poll_s)} · ${cash(d.daily_brl)}/${t('dia','day')}</small></div>`
+  return `<div class="arPlan"><strong>${d.design} · ${n[2]}</strong>${flow(n.slice(0,3))}<div class="arFork"><b>${n[3]}</b><b>${n[4]}</b></div><small>${d.events_per_s}/s · ${sec(d.poll_s)} · ${cash(d.daily_cost)}/${t('dia','day')}</small></div>`
  }
  function drawing(p){
   const designs=E.designs(p)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="520" viewBox="0 0 1060 520" font-family="Arial, sans-serif" fill="#183844"><rect width="1060" height="520" fill="#f7faf9"/><text x="36" y="42" font-size="24" font-weight="bold">Farol · P11 · ${t('Arquitetura de dados','Data architecture')}</text>
-   ${designs.map((d,i)=>`<g transform="translate(36 ${68+i*213})"><text y="25" font-size="18" font-weight="bold">${d.design} · ${d.events_per_s}/s · ${sec(d.poll_s)} · ${cash(d.daily_brl)}/${t('dia','day')} · ${t('Limite','Bound')} ${sec(d.budget_s)} ${p.choice===i?'✓':''}</text>
+   ${designs.map((d,i)=>`<g transform="translate(36 ${68+i*213})"><text y="25" font-size="18" font-weight="bold">${d.design} · ${d.events_per_s}/s · ${sec(d.poll_s)} · ${cash(d.daily_cost)}/${t('dia','day')} · ${t('Limite','Bound')} ${sec(d.budget_s)} ${p.choice===i?'✓':''}</text>
    <path fill="none" d="M80 108H725V72H855M725 108V145H855" stroke="#16685f" stroke-width="3"/>
    ${pathNames(i).map((x,j)=>`<g transform="translate(${[0,242,484,760,760][j]} ${[80,80,80,44,117][j]})"><rect width="216" height="56" rx="8" stroke="#16685f" fill="${j>2?'#ffdda5':'#d6eee9'}"/><text x="108" y="34" font-size="16" text-anchor="middle">${x}</text></g>`).join('')}</g>`).join('')}<text x="36" y="495" font-size="15">${t('Dimensionamento de Pagamentos. Pedidos segue por uma rota independente. Valores fictícios.','Payments sizing. Orders follows a separate path. Fictional prices.')}</text></svg>`
  }
@@ -185,10 +185,10 @@ const ArchUI=(()=>{
    return sel(s,'tab',t('Editar proposta','Edit design'),['A · Warehouse','B · Lakehouse'])+schematic(p,i)+
     sel({speed:p.speed[i]},'speed',t('Entrada de Pagamentos · eventos/s','Payment intake · events/s'),E.rates)+
     sel({freq:p.freq[i]},'freq',t('Intervalo entre publicações','Publish interval'),E.periods[i].map(sec))+
-    `<details><summary>${t('Como estimamos o custo?','How is cost estimated?')}</summary><p>${t('Só o caminho de Pagamentos varia. Cada worker opera 24 h, custa R$ 3/h e admite 100 eventos/s por hipótese. A custa mais R$ 20/dia e R$ 0,02 por disparo. B acrescenta R$ 50/dia e R$ 0,005 por disparo. Divida 86.400 segundos pelo intervalo para contar disparos.','Only Payments varies. Each worker runs 24 h at R$3/hour and is assumed to admit 100 events/s. Add R$20/day and R$0.02 per trigger for A or R$50/day and R$0.005 per trigger for B. Divide 86,400 seconds by the interval for trigger count.')}</p><p>${t('Os preços são fictícios. Processamento e publicação usam recursos isolados e podem se sobrepor. A edição de um desenho invalida o ensaio anterior.','Prices are fictional. Processing and publication use isolated resources and may overlap. Editing a design invalidates the previous drill.')}</p></details>`+
-    table([t('Rota','Path'),'Compute',t('Fixo','Fixed'),t('Disparos','Triggers'),t('Dia','Day')],rows.map(r=>[r.design,...[r.worker_brl,r.fixed_brl,r.trigger_brl,r.daily_brl].map(x=>cash(x))]))
+    `<details><summary>${t('Como estimamos o custo?','How is cost estimated?')}</summary><p>${t('Só o caminho de Pagamentos varia. Cada worker opera 24 h, custa R$ 3/h e admite 100 eventos/s por hipótese. A custa mais R$ 20/dia e R$ 0,02 por disparo. B acrescenta R$ 50/dia e R$ 0,005 por disparo. Divida 86.400 segundos pelo intervalo para contar disparos.','Only Payments varies. Each worker runs 24 h at $3/hour and is assumed to admit 100 events/s. Add $20/day and $0.02 per trigger for A or $50/day and $0.005 per trigger for B. Divide 86,400 seconds by the interval for trigger count.')}</p><p>${t('Os preços são fictícios. Processamento e publicação usam recursos isolados e podem se sobrepor. A edição de um desenho invalida o ensaio anterior.','Prices are fictional. Processing and publication use isolated resources and may overlap. Editing a design invalidates the previous drill.')}</p></details>`+
+    table([t('Rota','Path'),'Compute',t('Fixo','Fixed'),t('Disparos','Triggers'),t('Dia','Day')],rows.map(r=>[r.design,...[r.worker_cost,r.fixed_cost,r.trigger_cost,r.daily_cost].map(x=>cash(x))]))
   }
-  if(k==='budget')return rows.map((d,i)=>`<div class="arPlan"><b>${d.design} · ${cash(d.daily_brl)}/${t('dia','day')}</b>${flow([t('Fila ','Wait ')+sec(d.wait_s),t('Coleta ','Poll ')+sec(d.poll_s),'+ 4 min + 3 min'])}<strong>${sec(d.budget_s)} ${d.budget_s<=900?'✓':'×'}</strong><small>${t('Fila máxima','Peak queue')} · ${num(d.peak)} · ${t('Até zerar','Drain')} · ${sec(d.drain_s)}</small></div>`).join('')+
+  if(k==='budget')return rows.map((d,i)=>`<div class="arPlan"><b>${d.design} · ${cash(d.daily_cost)}/${t('dia','day')}</b>${flow([t('Fila ','Wait ')+sec(d.wait_s),t('Coleta ','Poll ')+sec(d.poll_s),'+ 4 min + 3 min'])}<strong>${sec(d.budget_s)} ${d.budget_s<=900?'✓':'×'}</strong><small>${t('Fila máxima','Peak queue')} · ${num(d.peak)} · ${t('Até zerar','Drain')} · ${sec(d.drain_s)}</small></div>`).join('')+
    sel(p,'choice',t('Levar ao plantão','Use for drill'),['A','B'])+note(ok?t('✓ Prazo atendido no modelo. Provoque a falha no Plantão.','✓ Meets the modeled deadline. Trigger the incident next.'):selected?t('O limite passa de 15 minutos. Volte aos desenhos e reduza a espera ou o intervalo.','Bound exceeds 15 minutes. Reduce queue wait or the interval in Designs.'):t('Escolha uma das duas opções.','Choose a proposal.'))
   if(k==='oncall'){
    if(!ok)return note(t('Primeiro selecione uma opção viável em Orçamento.','Select a viable proposal in Budget first.'))
@@ -205,7 +205,7 @@ const ArchUI=(()=>{
     (r===1?sel(p,'policy',t('O que fazer durante a queda?','During disconnection'),[t('Mostrar zero pagamentos','Show zero payments'),t('Manter Pedidos, marcar o corte de Pagamentos e suspender o fechamento','Keep Orders, mark Payments cutoff and hold close'),t('Fechar com o último total','Close with the last total')])+(p.policy!==-1&&p.policy!==1?note(t('Sem conexão, o total novo é desconhecido. Preserve o corte anterior e segure o fechamento.','With the link down the new total is unknown. Preserve the cutoff and hold close.')):''):'')+
     (r>=2?note(t('Durante a queda · Pedidos continua disponível. Pagamentos até 09h59. Fechamento suspenso até a conferência e o aceite.','During outage · Orders live. Payments through 09:59. Hold close until reconciliation and approval.')):'')+
     (r>=3?replayView(Math.min(3,r-2)):'')+
-    (r>=5?`<p>${t('Conferência separada · extrato de 01/02/2026 em BRL. Escolha um livro interno para testar.','Separate check · statement for Feb 1, 2026 in BRL. Choose an internal ledger to test.')}</p>`+
+    (r>=5?`<p>${t('Conferência separada · extrato de 01/02/2026 em BRL. Escolha um livro interno para testar.','Separate check · statement for Feb 1, 2026 in USD. Choose an internal ledger to test.')}</p>`+
      (r===5?sel(p,'book',t('Cópia contábil','Ledger copy'),[t('Primeiro envio','First delivery'),t('Incompleta','Incomplete'),t('Corrigida','Corrected')]):'')+
      (p.book>=0?table(['ID',t('Extrato','Statement'),t('Livro','Ledger')],book.rows.map(([a,b,c])=>[a,b,c??'—']).concat([[t('Total','Total'),book.gross,book.book]]))+note(book.mismatch?t('Há divergência por chave. Não aprove pelo total.','Per-key mismatch. Do not approve on total alone.'):t('✓ Cada movimento confere. O financeiro ainda precisa aprovar.','✓ Every entry matches. Finance approval is still required.')):''):'')+
     group((r<6?b(['cut','isolate','connect','repeat','correct','reconcile'][r],buttons[r],!E.safe(p)||r===1&&p.policy!==1||r===5&&p.book!==2):'')+b('restart',t('Reiniciar ensaio','Reset drill')))
@@ -262,7 +262,7 @@ const ArchUI=(()=>{
      if(!E.passed(p)||!memo.trim())return
      if(k==='svg')download('P11.svg','image/svg+xml',drawing(p))
      if(k==='csv')download('P11.csv','text/csv',E.chart(p))
-     if(k==='json')download('P11.json','application/json',JSON.stringify(E.evidence(p,memo),null,2))
+     if(k==='json')download('P11.json','application/json',JSON.stringify(E.evidence(p,memo,CaseFormat.currency(lang)),null,2))
      return
     }else E.incident(p,k)
     set('p11-state',JSON.stringify(p))

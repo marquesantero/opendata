@@ -12,7 +12,7 @@ if "--write" in sys.argv:
     import pyarrow.parquet as pq
     schema = pa.schema([
         ("order_id",pa.int32()),("store_id",pa.string()),("ordered_on",pa.date32()),
-        ("amount_brl",pa.decimal128(12,2)),("canceled",pa.int8()),
+        ("amount",pa.decimal128(12,2)),("canceled",pa.int8()),
         ("due_on",pa.date32()),("delivered_on",pa.date32())])
     table=csv.read_csv(root / "caso" / names[0],convert_options=csv.ConvertOptions(column_types=schema))
     assert table.schema==schema and table.column("store_id")[0].as_py()=="007"

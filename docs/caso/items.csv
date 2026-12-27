@@ -1,4 +1,4 @@
-order_id,line_id,sku,amount_brl
+order_id,line_id,sku,amount
 1001,1,A,70
 1001,2,B,50
 1002,1,C,80

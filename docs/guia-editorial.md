@@ -28,7 +28,9 @@ O conceito termina com uma pergunta que o aluno consegue testar. Na consulta rá
 
 ## Uma aula, duas línguas
 
-O caso, as chaves, a ordem dos eventos e o critério de sucesso precisam coincidir. Escreva cada idioma com naturalidade. Preserve a moeda do cenário. Não converta reais em dólares ao trocar o idioma.
+O caso, as chaves, a ordem dos eventos e o critério de sucesso precisam coincidir. Escreva cada idioma com naturalidade. Na Farol, os preços são fictícios. Use R$ 200 (BRL) em português e $200 (USD) em inglês. Os números do exercício são os mesmos nas duas edições, sem conversão de câmbio. Confira também os gráficos, contratos, testes e arquivos para download. Em dados de fontes reais, preserve a moeda e a unidade de origem.
+
+Escreva a mesma data como 03/02/2026 em português e Feb 3, 2026 em inglês. Em títulos curtos, use 03/02 e Feb 3. Mantenha 2026-02-03 em código, dados brutos e arquivos de intercâmbio. Uma data de calendário deve continuar no mesmo dia em qualquer fuso horário.
 
 - Em português, “O lote fechou no total, mas dois pedidos estão errados. Você liberaria os dados?”
 - Em inglês, “The batch total matches, but two orders are wrong. Would you release the data?”
