@@ -17,14 +17,22 @@ const appearance=(()=>{
  const preference=window.matchMedia('(prefers-color-scheme: dark)')
  let selected
  try{selected=localStorage.getItem(key)}catch{}
- const mode=()=>['light','dark'].includes(selected)?selected:preference.matches?'dark':'light'
+ const themes=['light','dark','pink']
+ const mode=()=>themes.includes(selected)?selected:preference.matches?'dark':'light'
  function apply(){
-  root.dataset.theme=mode()
-  const button=document.querySelector('.themeSwitch')
-  if(button){
-   button.setAttribute('aria-pressed',String(mode()==='dark'))
-   button.title=button.dataset[mode()==='dark'?'light':'dark']
-  }
+  const current=mode()
+  root.dataset.theme=current
+  const summary=document.querySelector('.themeSwitch summary')
+  if(!summary)return
+  document.querySelectorAll('.themeSwitch [data-choice-theme]').forEach(option=>{
+   const active=option.dataset.choiceTheme===current
+   option.setAttribute('aria-pressed',String(active))
+   if(active){
+    summary.title=summary.dataset.label+' · '+option.textContent.trim()
+    summary.setAttribute('aria-label',summary.title)
+    summary.querySelector('svg').replaceWith(option.querySelector('svg').cloneNode(true))
+   }
+  })
  }
  apply()
  preference.addEventListener?.('change',apply)
@@ -33,8 +41,9 @@ const appearance=(()=>{
  })
  return {
   apply,
-  toggle(){
-   selected=mode()==='light'?'dark':'light'
+  choose(value){
+   if(!themes.includes(value))return
+   selected=value
    try{localStorage.setItem(key,selected)}catch{}
    apply()
   }
@@ -88,7 +97,7 @@ dialog{width:min(650px,95%);padding:24px;border:none;color:var(--ink);border-rad
 @media(max-width:370px){nav{font-size:11.8px;gap:2px}}
 .phase{margin-bottom:34px;border-left:4px solid #8ca6ff;padding-left:22px}.phase:nth-of-type(2){border-color:#bea0f8}.phase:nth-of-type(3){border-color:#f6b760}.phase:nth-of-type(4){border-color:#65c3a2}.phase h2{font-size:clamp(22px,3vw,28px);padding:4px 0 12px}.phase summary{padding:14px 0;font-size:18px;color:var(--ink)}.phase summary:hover,.phase details[open] summary{color:var(--accent)}.phase details{border-top:1px solid var(--line);scroll-margin-top:20px}.phase p{max-width:70ch;margin-bottom:14px;color:var(--sub)}.phase a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.chips a{background:var(--tone1);padding:9px 14px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600}.chips a:hover{background:var(--pick)}
 @media(max-width:480px){.phase{padding-left:12px}.phase summary{font-size:16px}}
-</style><link rel="stylesheet" href="grade/grade.css"><link rel="stylesheet" href="aulas/aulas.css"><link rel="stylesheet" href="temas.css"><link rel="stylesheet" href="python/course.css"><link rel="stylesheet" href="sql/course.css"><link rel="stylesheet" href="model/course.css"><link rel="stylesheet" href="ingest/course.css"><link rel="stylesheet" href="processing/course.css"><link rel="stylesheet" href="delivery/course.css"><link rel="stylesheet" href="trust/course.css"><link rel="stylesheet" href="security/course.css"><link rel="stylesheet" href="infra/course.css"><link rel="stylesheet" href="arch/course.css"><link rel="stylesheet" href="product/course.css"></head>
+</style><link rel="stylesheet" href="grade/grade.css"><link rel="stylesheet" href="aulas/aulas.css"><link rel="stylesheet" href="temas.css?v=3.1"><link rel="stylesheet" href="python/course.css"><link rel="stylesheet" href="sql/course.css"><link rel="stylesheet" href="model/course.css"><link rel="stylesheet" href="ingest/course.css"><link rel="stylesheet" href="processing/course.css"><link rel="stylesheet" href="delivery/course.css"><link rel="stylesheet" href="trust/course.css"><link rel="stylesheet" href="security/course.css"><link rel="stylesheet" href="infra/course.css"><link rel="stylesheet" href="arch/course.css"><link rel="stylesheet" href="product/course.css"></head>
 <body><div class="wrap"><header></header><main></main><footer class="foot"></footer></div>
 <dialog><form class="bar" method="dialog"><input type="search" autocomplete="off"><button type="submit">×</button></form><div class="results"></div></dialog>
 <script src="mapa.js"></script>
@@ -177,10 +186,10 @@ const url=k=>'#/'+t('pt','en')+'/'+k
 function icon(i){
  const cube=(x,y,a,b,c)=>'<g transform="translate('+x+' '+y+')"><path fill="'+a+'" d="m0 0 19-10L38 0 19 10Z"/><path fill="'+b+'" d="M0 0v21l19 10V10Z"/><path fill="'+c+'" d="M19 10v21l19-10V0Z"/></g>'
  const drawings=[
- cube(8,40,'#fff','#849fff','#3a62e5')+cube(48,40,'#cde1ff','#6589f8','#234ad2')+cube(28,9,'#f4fbff','#a8c4ff','#3c63ef'),
- '<path fill="#ae88ff" d="m10 49 34-18 45 22v8L55 79 10 57Z"/><path fill="#e7dbff" d="m10 49 34-18 45 22-34 18Z"/><path fill="#fff" d="M40 11h22v5h-4v16l15 21c3 10-49 10-45 0l16-21V16h-4Z"/><path fill="#9766ee" d="M38 42q8-5 13 0t13 0l9 11c3 10-49 10-45 0Z"/><circle cx="48" cy="48" r="2" fill="#fff"/><circle cx="55" cy="37" r="2" fill="#b498fd"/>',
- '<path fill="#ff9f52" d="m10 24 31-16 46 22v33L55 79 10 56Z"/><path fill="#fff3cc" d="m10 24 31-16 46 22-32 17Z"/><path fill="#fff" d="m55 47 32-17v33L55 79Z"/><path d="m10 35 45 23 32-17M10 45l45 23 32-17M55 47v32M27 23l26 13m-15-18 21 10" fill="none"/>',
- '<path fill="#96e5c4" d="m7 52 40-20 44 21-40 22Z"/><path fill="#3eba94" d="m7 52 44 23 40-22v6L51 82 7 58Z"/><path fill="#69d4ad" d="M24 17v35c1 15 51 15 51 0V17Z"/><ellipse cx="49.5" cy="17" rx="25.5" ry="11" fill="#effff8"/><path d="M24 29c0 15 51 15 51 0M24 41c0 15 51 15 51 0" fill="none"/><path d="M34 34v4m0 8v4m0-27v3" stroke="#fff" stroke-width="3"/>']
+ cube(8,40,'var(--icon-top,#fff)','var(--icon-left,#849fff)','var(--icon-right,#3a62e5)')+cube(48,40,'var(--icon-top,#cde1ff)','var(--icon-left,#6589f8)','var(--icon-right,#234ad2)')+cube(28,9,'var(--icon-top,#f4fbff)','var(--icon-left,#a8c4ff)','var(--icon-right,#3c63ef)'),
+ '<path fill="var(--icon-lab,#ae88ff)" d="m10 49 34-18 45 22v8L55 79 10 57Z"/><path fill="var(--icon-top,#e7dbff)" d="m10 49 34-18 45 22-34 18Z"/><path fill="var(--icon-top,#fff)" d="M40 11h22v5h-4v16l15 21c3 10-49 10-45 0l16-21V16h-4Z"/><path fill="var(--icon-lab,#9766ee)" d="M38 42q8-5 13 0t13 0l9 11c3 10-49 10-45 0Z"/><circle cx="48" cy="48" r="2" fill="var(--icon-top,#fff)"/><circle cx="55" cy="37" r="2" fill="var(--icon-lab,#b498fd)"/>',
+ '<path fill="var(--icon-books,#ff9f52)" d="m10 24 31-16 46 22v33L55 79 10 56Z"/><path fill="#fff3cc" d="m10 24 31-16 46 22-32 17Z"/><path fill="var(--icon-top,#fff)" d="m55 47 32-17v33L55 79Z"/><path d="m10 35 45 23 32-17M10 45l45 23 32-17M55 47v32M27 23l26 13m-15-18 21 10" fill="none"/>',
+ '<path fill="var(--icon-db,#96e5c4)" d="m7 52 40-20 44 21-40 22Z"/><path fill="var(--icon-db,#3eba94)" d="m7 52 44 23 40-22v6L51 82 7 58Z"/><path fill="var(--icon-db,#69d4ad)" d="M24 17v35c1 15 51 15 51 0V17Z"/><ellipse cx="49.5" cy="17" rx="25.5" ry="11" fill="var(--icon-top,#effff8)"/><path d="M24 29c0 15 51 15 51 0M24 41c0 15 51 15 51 0" fill="none"/><path d="M34 34v4m0 8v4m0-27v3" stroke="var(--icon-top,#fff)" stroke-width="3"/>']
  return '<svg class="ico" viewBox="0 0 100 85" stroke="#16254b" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true">'+drawings[i]+'</svg>'
 }
 function diagram(){
@@ -230,15 +239,30 @@ function hero(){
  <div class="scene" aria-live="polite">${diagram()}<div class="switch" aria-label="JOIN"><button data-join="0" aria-pressed="${!joined}">${t('Antes do JOIN','Before JOIN')}</button><button data-join="1" aria-pressed="${joined}">${t('Depois do JOIN','After JOIN')}</button></div></div></section>`
 }
 function themeControl(){
- return `<button class="themeSwitch" type="button" aria-label="${t('Tema escuro','Dark theme')}" data-light="${t('Usar tema claro','Use light theme')}" data-dark="${t('Usar tema escuro','Use dark theme')}">
- <svg viewBox="0 0 54 30" aria-hidden="true">
- <rect x="1" y="1" width="52" height="28" rx="14" fill="var(--sky)" stroke="var(--control)" stroke-width="1.25"/>
- <path fill="var(--sea)" d="M3 19q10-6 18-1t15 0q7-5 15 0Q48 28 39 28H15Q6 28 3 19Z"/>
- <path d="M6 22q8-4 15 0t15 0q8-4 13-1Q45 28 39 28H15Q9 28 6 22Z" fill="var(--deep)"/>
- <path class="daylight" d="M30 13q4-1 6 2 0-3 4-4m1-3q2-1 3 1 0-2 2-2" fill="none" stroke="#204452" stroke-width="1.5" stroke-linecap="round"/>
- <path class="moonlight" d="m13 6 1 3 3 1-3 1-1 3-1-3-3-1 3-1Zm9 6 1 2 2 1-2 .5-1 2-1-2-2-.5 2-1Z" fill="#fff3b6"/>
- <g class="sunDisc"><circle cx="16" cy="15" r="11" fill="#fff9e8"/><circle class="daylight" cx="16" cy="15" r="7.5" fill="#f9ad32"/>
- <path class="moonlight" fill="#2b5262" d="M17 7a8 8 0 1 0 6 12q-10 2-6-12Z"/></g></svg></button>`
+ const label=t('Escolher tema','Choose theme')
+ const choices=[
+  ['light',t('Claro','Light'),'#ade0e6','#479fa9','#17505b',
+   '<circle cx="15" cy="13" r="8" fill="#fff6da"/><circle cx="15" cy="13" r="6" fill="#ffb02b"/><path d="M29 12q3-2 5 1 0-3 4-4m1-3q2-1 3 1 0-2 2-2" fill="none" stroke="#204452" stroke-width="1.5"/>'],
+  ['dark',t('Escuro','Dark'),'#35313b','#665651','#231e20',
+   '<path fill="#ffebbc" d="M40 5a9 9 0 1 0 6 12q-11 1-6-12ZM12 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1Zm10 5 1 2 2 1-2 .5-1 2-1-2-2-.5 2-1Z"/>'],
+  ['pink',t('Rosa','Pink'),'#ffc3d5','#de7797','#90335e',
+   '<circle cx="27" cy="17" r="10" fill="#fff0c6"/><path d="M7 13h14m13 2h14M16 9h8" stroke="#fff7ee" stroke-width="1.6" stroke-linecap="round"/>']
+ ]
+ const options=choices.map(([key,name,sky,sea,coast,detail])=>`<button type="button" data-choice-theme="${key}">
+  <svg viewBox="0 0 54 30" aria-hidden="true">
+   <rect x="1" y="1" width="52" height="28" rx="14" fill="${sky}" stroke="var(--control)" stroke-width="1.2"/>
+   ${detail}
+   <path fill="${sea}" d="M3 19q10-6 18-1t15 0q7-5 15 0Q48 28 39 28H15Q6 28 3 19Z"/>
+   <path fill="${coast}" d="M6 22q8-4 15 0t15 0q8-4 13-1Q45 28 39 28H15Q9 28 6 22Z"/>
+  </svg>${name}</button>`).join('')
+ return `<details class="themeSwitch"><summary data-label="${label}"><svg aria-hidden="true"></svg></summary>
+  <div class="themeChoices" role="group" aria-label="${label}">${options}</div></details>`
+}
+function closeThemes(restoreFocus=false){
+ const menu=document.querySelector('.themeSwitch[open]')
+ if(!menu)return
+ menu.open=false
+ if(restoreFocus)menu.querySelector('summary').focus({preventScroll:true})
 }
 function home(p){
  const subtitles=[t('Do primeiro arquivo às decisões de arquitetura.','From your first file to architecture decisions.'),t('Teste uma hipótese e veja por que ela funciona ou falha.','Test an idea and see why it works or fails.'),t('Consulte conceitos, cursos e módulos de notebooks.','Explore concepts, courses and notebook modules.'),t('Aplique um conceito em Python, PostgreSQL, Spark ou Databricks.','Apply a concept in Python, PostgreSQL, Spark or Databricks.')]
@@ -330,13 +354,16 @@ document.addEventListener('toggle',e=>{
  if(e.target.open)history.replaceState(null,'',url('map')+'/'+key)
 },true)
 function search(){input.value='';results();modal.showModal();input.focus()}
+document.addEventListener('focusin',e=>{if(!e.target.closest('.themeSwitch'))closeThemes()})
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeThemes(true)})
 input.oninput=results
 $('.bar').onsubmit=e=>{if(document.activeElement===input){e.preventDefault();$('.results a')?.click()}}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
+ if(!e.target.closest('.themeSwitch'))closeThemes()
  if(e.target.closest('dialog a')){modal.close();if(e.target.closest('a').hash===location.hash)position()}
  if(!b)return
- if(b.classList.contains('themeSwitch'))appearance.toggle()
+ if(b.dataset.choiceTheme){appearance.choose(b.dataset.choiceTheme);closeThemes(true)}
  if(b.classList.contains('search'))search()
  if(b.dataset.lang)location.hash='/'+b.dataset.lang+'/'+id+(location.hash.split('/').slice(3).map(x=>'/'+x).join(''))
  if(b.dataset.join){joined=!!Number(b.dataset.join);$('.scene>svg').outerHTML=diagram();document.querySelectorAll('[data-join]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
