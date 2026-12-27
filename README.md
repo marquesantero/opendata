@@ -35,3 +35,11 @@ Run `bash tools/check.sh` from the repository root to validate the curriculum, e
 
 [Como contribuir / Contributing](CONTRIBUTING.md) · [Reportar um problema / Report an issue](https://github.com/marquesantero/opendata/issues) · [Discussões / Discussions](https://github.com/marquesantero/opendata/discussions)
 
+
+## Evolução e licenças / Roadmap and licenses
+
+[Plano](PLANO.md) · [Roadmap](ROADMAP.md) · [Verificações locais / Local checks](CONTRIBUTING.md)
+
+O [código próprio usa MIT](LICENSE). O [material didático próprio usa CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Cite o Open Data e a fonte, indique as alterações, mantenha a mesma licença nas adaptações e respeite a restrição de uso não comercial. Dependências, dados de APIs e cursos externos seguem os respectivos termos.
+
+Original code uses MIT. Original educational content uses [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit Open Data, link to the source and license, disclose changes and share adaptations under the same terms for noncommercial use. External materials retain their own terms.

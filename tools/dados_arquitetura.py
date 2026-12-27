@@ -43,6 +43,7 @@ for name in ("events.jsonl", "payments.csv", "runs.csv"):
 for name in ("README.md", "review.py", "recovery_lab.py"):
     files[name] = (folder / name).read_text(encoding="utf-8")
 kit = folder / "P11.zip"
+files["LICENSE"] = (folder.parents[1] / "LICENSE").read_text(encoding="utf-8")
 if "--write" in sys.argv:
     with ZipFile(kit, "w") as archive:
         for name, content in files.items():

@@ -25,6 +25,7 @@ console.log(JSON.stringify({sql,inputs:E.files(),record}))
 bundle = json.loads(subprocess.check_output(["node", "-e", script], cwd=docs,
                                           input=json.dumps(source).encode()))
 source.update(bundle["sql"])
+source["LICENSE"] = (folder.parents[1] / "LICENSE").read_text(encoding="utf-8")
 js = "// tools/dados_produto.py --write\nconst productKit = " + json.dumps(source, ensure_ascii=False) + "\n"
 js += "const productGuideEN = " + json.dumps(english_guide(source["README.md"], "P12"), ensure_ascii=False) + "\n"
 data = source | bundle["inputs"]

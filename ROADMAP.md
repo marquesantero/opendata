@@ -4,8 +4,8 @@
 
 ## Entregas locais
 
-- [ ] A1 · CI de navegador, APIs e reprodutibilidade
-- [ ] A2 · Licenças, kits, manutenção e dependências
+- [x] A1 · Makefile, tools/browser.py e workflows de PR, publicação e APIs. Runtimes reconstruídos sem diferenças.
+- [x] A2 · LICENSE, Dependabot e make kits. Doze pacotes regenerados e conferidos.
 - [ ] B1 · Segurança, acessibilidade e navegação
 - [ ] B2 · Persistência e carregamento do portal
 - [ ] C1 · Fundamentos executáveis de Python e SQL
