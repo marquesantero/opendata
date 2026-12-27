@@ -17,7 +17,10 @@ try{
  await p.locator('dialog input').fill('03.01')
  await p.waitForSelector('.results a[href$="03.01"]')
  assert.match(await p.innerText('.count'),/resultado/)
+ await p.locator('dialog input').fill('LGPD')
+ await p.waitForSelector('.results a[href$="09.05"]')
  await p.keyboard.press('Escape')
+ assert.equal(await p.locator('dialog[open]').count(),0)
  await p.evaluate(readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8'))
  const violations=[]
  for(const theme of ['light','dark','pink']){
@@ -52,6 +55,12 @@ try{
   try{await Progress.restore({...b,values:{unrelated:'bad'}});throw Error('accepted')}catch(e){if(e.message==='accepted')throw e}
   if(localStorage.getItem('unrelated')!=='ignore')throw Error('invalid backup')
  })
+ await p.goto(base+'#/en/grade/03.01/world')
+ await p.waitForSelector('#sample')
+ await p.check('#sample')
+ await p.click('[data-sql=run]')
+ await p.waitForSelector('.pyResult table',{timeout:45000})
+ assert.match(await p.innerText('#apiState'),/snapshot/)
  await p.goto(base+'#/en/grade/03.01/lab')
  await p.waitForSelector('#sqlFile')
  const tag='<b data-od-marker>literal</b>'

@@ -184,6 +184,7 @@ function render(){
   if(id==="grade")Basics.mount(path)
   if(id==="grade")Review.mount(path)
   if(id==="grade")Field.mount(path)
+  if(id==="grade"&&path==="08.06")Incident.mount()
  }
  if(id==='grade'&&findUnit(path))document.title=unitText(findUnit(path))[0]+' · Open Data'
  $('.foot').innerHTML='<div>Open Data · '+t('Engenharia de dados','Data engineering')+'</div><div class="inline"><a href="'+portalRepo+'/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">'+t('Contribuir','Contribute')+' ↗</a><a href="'+portalRepo+'" target="_blank" rel="noopener">GitHub ↗</a></div>'
@@ -213,7 +214,11 @@ document.addEventListener('toggle',e=>{
 function search(){input.value='';results();modal.showModal();input.focus()
  if(!loaded)loadWorkshops().then(()=>{if(modal.open)results()},()=>{$('.count').textContent=t('Busca parcial. Recarregue a página para incluir as aulas.','Partial search. Reload to include lessons.')})}
 document.addEventListener('focusin',e=>{if(!e.target.closest('.themeSwitch'))closeThemes()})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeThemes(true)})
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return
+ if(modal.open){e.preventDefault();modal.close()}
+ else closeThemes(true)
+})
 input.oninput=results
 $('.bar').onsubmit=e=>{if(document.activeElement===input){e.preventDefault();$('.results a')?.click()}}
 document.addEventListener('click',e=>{
@@ -245,6 +250,6 @@ function announce(){
  main.focus({preventScroll:true})
  $('#route-status').textContent=main.querySelector('h1')?.textContent||document.title
 }
-window.onhashchange=e=>{const previous=e.oldURL.split('#')[1]?.split('/'),next=location.hash.split('/');if(render())return;announce();if(id==='grade'||paths[id]&&next[3]||previous?.[2]!==next[2]||previous?.[3]!==next[3])position()}
+window.onhashchange=e=>{if(modal.open)modal.close();const previous=e.oldURL.split('#')[1]?.split('/'),next=location.hash.split('/');if(render())return;announce();if(id==='grade'||paths[id]&&next[3]||previous?.[2]!==next[2]||previous?.[3]!==next[3])position()}
 window.addEventListener('load',position)
 render()

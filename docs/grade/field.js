@@ -85,7 +85,8 @@ const Field=(()=>{
     }else{
      const source=code.value
      out.textContent=t('Rodando os testes…','Running tests…')
-     const result=await new Promise(done=>PythonRunner.launch({args:[],files:data,source:source+'\nfrom acceptance import check\ncheck(reconcile)\n',checks:''},m=>{if(m.kind!=='ready')done(m)}))
+     const inputs=Object.fromEntries(['acceptance.py','trips.csv','bank.csv'].map(k=>[k,data[k]]))
+     const result=await new Promise(done=>PythonRunner.launch({args:[],files:inputs,source:source+'\nfrom acceptance import check\ncheck(reconcile)\n',checks:''},m=>{if(m.kind!=='ready')done(m)}))
      if(source!==code.value)return
      const r=result.result
      out.textContent=r?(r.error?r.error+' · '+r.detail:r.out):t('Execução interrompida.','Run interrupted.')

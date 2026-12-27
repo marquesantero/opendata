@@ -9,17 +9,19 @@ Como duas cobranças erradas podem passar pela conferência do caixa? A Rede Far
 - [Primeira aula](https://marquesantero.github.io/opendata/#/pt/grade/01.01) · Descubra o que cada linha de um pedido representa.
 - [Grade curricular](https://marquesantero.github.io/opendata/#/pt/grade) · Consulte pré-requisitos, exercícios e projetos.
 - [Laboratório](https://marquesantero.github.io/opendata/#/pt/lab) · Escreva consultas SQL e confira os resultados.
-- [Projeto final](https://marquesantero.github.io/opendata/#/pt/grade/P12) · Investigue o fechamento, decida o que publicar e prepare uma entrega para revisão.
+- [Plantão das 8h17](https://marquesantero.github.io/opendata/#/pt/grade/08.06) · Investigue uma queda de 12% nos pedidos com todos os jobs verdes.
+- [LGPD na prática](https://marquesantero.github.io/opendata/#/pt/grade/09.05) · Decida como encaminhar um pedido de exclusão.
+- [Projeto final](https://marquesantero.github.io/opendata/#/pt/grade/P12) · Investigue o fechamento, decida o que publicar e prepare uma entrega para revisão. Em seguida, programe a conciliação da Giro e leve seus testes no ZIP.
 
-Use dados fictícios nos exercícios. Parte do progresso fica no navegador. Baixe seus projetos antes de limpar os dados do site ou mudar de dispositivo. Os exemplos com APIs públicas dependem dos serviços externos.
+Use dados fictícios nos exercícios. Abra **Meu progresso e privacidade** no rodapé para guardar uma cópia dos rascunhos e das cargas locais. Baixe seus projetos antes de limpar os dados do site ou mudar de dispositivo. Os exemplos com APIs públicas dependem dos serviços externos.
 
 ## In English
 
 How can two incorrect charges go unnoticed when the cash total is right? Follow Farol, a fictional retailer, from a first look at an order file to a production incident. Work through 12 areas, 74 lessons and 12 projects. Run Python and SQL directly in your browser without signing up.
 
-[First lesson](https://marquesantero.github.io/opendata/#/en/grade/01.01) · [Curriculum](https://marquesantero.github.io/opendata/#/en/grade) · [SQL lab](https://marquesantero.github.io/opendata/#/en/lab) · [Final project](https://marquesantero.github.io/opendata/#/en/grade/P12)
+[First lesson](https://marquesantero.github.io/opendata/#/en/grade/01.01) · [Curriculum](https://marquesantero.github.io/opendata/#/en/grade) · [SQL lab](https://marquesantero.github.io/opendata/#/en/lab) · [Incident investigation](https://marquesantero.github.io/opendata/#/en/grade/08.06) · [Privacy case](https://marquesantero.github.io/opendata/#/en/grade/09.05) · [Final project and Giro coding challenge](https://marquesantero.github.io/opendata/#/en/grade/P12)
 
-Use fictional data. Some progress is stored in your browser. Download your work before switching devices or clearing site data. Live API exercises rely on external services.
+Use fictional data. Use **My progress and privacy** in the footer to back up saved drafts and ingestion files. Download your work before switching devices or clearing site data. Live API exercises rely on external services.
 
 ## Desenvolvimento local / Local development
 
