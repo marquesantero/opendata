@@ -7,6 +7,7 @@ try{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto(base+'#/en/home')
+ await p.evaluate(()=>loadWorkshops())
  await p.evaluate(()=>document.fonts.ready)
  assert.match(await p.innerText('h1'),/\$200.*\$320/s)
  assert.doesNotMatch(await p.innerText('main'),/R\$/)

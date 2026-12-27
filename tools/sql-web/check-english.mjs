@@ -14,6 +14,7 @@ try{
  const p=await browser.newPage({locale:'pt-BR'})
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto(base+'#/en/home')
+ await p.evaluate(()=>loadWorkshops())
  const scan=await p.evaluate(()=>{
   const pages={},links=new Set()
   function read(id){

@@ -1,0 +1,35 @@
+const Teacher=(()=>{
+ function guide(){
+  return `<details class="material teaching"><summary>${t('Para quem vai conduzir uma turma','Teaching a class')}</summary>
+  <div class="worksheet">
+  <h2>${t('A soma está certa. Você publicaria?','The total matches. Would you publish?')}</h2>
+  <p>${t('Oficina de 50 minutos · edição de 27/12/2026. A dupla precisa descobrir uma divergência e defender uma decisão. Antes da aula, abra a atividade e confira se o SQL carrega. Para a prática com APIs, marque a cópia local antes de executar.','50-minute workshop · December 27, 2026 edition. Pairs find a discrepancy and defend a decision. Before class, open the activity and check that SQL loads. For API exercises, select the local snapshot before running.')}</p>
+  <ol>
+   <li>${t('5 min · Peça uma previsão individual antes de mostrar qualquer consulta.','5 min · Ask for an individual prediction before showing a query.')}</li>
+   <li>${t('15 min · Trabalhem em duplas. Uma pessoa escreve a consulta e a outra tenta encontrar um contraexemplo.','15 min · Work in pairs. One person writes a query and the other looks for a counterexample.')} ${relatedUnit('03.04')}</li>
+   <li>${t('15 min · Troquem os papéis e comparem as fontes por chave.','15 min · Switch roles and compare the sources by key.')} ${relatedUnit('08.03')}</li>
+   <li>${t('10 min · Cada dupla entrega a decisão com uma evidência e uma condição para reabrir a publicação.','10 min · Each pair submits a decision, evidence and a condition for resuming publication.')}</li>
+   <li>${t('5 min · Troque os valores e peça uma explicação individual. Repita com outra amostra três dias depois.','5 min · Change the values and ask for an individual explanation. Repeat with a fresh sample three days later.')}</li>
+  </ol>
+  <h3>${t('Ficha individual','Individual worksheet')}</h3>
+  <pre>order   bank   report
+A       75     70
+B       25     30</pre>
+  ${[t('Qual é a chave e o que cada linha representa?','What is the key and what does each row represent?'),t('Quais diferenças você encontrou?','Which differences did you find?'),t('Quem deve agir e em que condição você liberaria o relatório?','Who should act, and when would you release the report?')].map(q=>'<p class="writeLine">'+q+'</p>').join('')}
+  </div>
+  <button type="button" data-print>${t('Imprimir ficha sem o gabarito','Print worksheet without answers')}</button>
+  <details><summary>${t('Critérios e respostas comentadas','Rubric and sample responses')}</summary>
+  <p><b>${t('Parcial','Partial')}</b> · ${t('“As duas somas dão 100. Eu aguardaria.” A conta está certa. Ainda faltam a chave, a evidência e a condição de liberação.','“Both totals are 100. I would wait.” The arithmetic is correct. The key, supporting evidence and release condition are missing.')}</p>
+  <p><b>${t('Demonstrado','Demonstrated')}</b> · ${t('“Cada linha é um pedido. A está 5 abaixo e B está 5 acima do banco. Suspendo a publicação, envio as duas chaves ao responsável pela carga e só libero depois de refazer a conferência sem divergências.”','“Each row is an order. A is 5 below the bank and B is 5 above. I hold publication, send both keys to the ingestion owner and release only after a clean reconciliation.”')}</p>
+  <p>${t('Avalie o cálculo, a tentativa de provocar uma falha, a reprodução e a justificativa separadamente. Peça o comando e uma segunda execução antes de marcar reprodução. Uma frase bem escrita sozinha não comprova os quatro itens.','Score the calculation, failure test, reproduction and reasoning separately. Ask for the command and a second run before crediting reproduction. A polished sentence alone cannot demonstrate all four.')}</p></details>
+  </details>`
+ }
+ function print(){
+  const copy=document.querySelector('.worksheet').cloneNode(true)
+  copy.className='printOnly'
+  document.body.append(copy)
+  window.addEventListener('afterprint',()=>copy.remove(),{once:true})
+  window.print()
+ }
+ return {guide,print}
+})()

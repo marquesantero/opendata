@@ -14,6 +14,7 @@ src += "const jobGuideEN = " + json.dumps(english_guide(files["README.md"], "P07
 files["events.jsonl"] = (docs / "caso/events.jsonl").read_text()
 files["ingest.py"] = (docs / "ingest/pipeline.py").read_text()
 files[".dockerignore"] = "*\n!job.py\n!ingest.py\n!Dockerfile\n"
+files["LICENSE"] = (folder.parents[1] / "LICENSE").read_text(encoding="utf-8")
 if "--write" in sys.argv:
     (folder / "data.js").write_text(src, encoding="utf8")
     with ZipFile(folder / "P07.zip", "w") as z:

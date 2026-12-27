@@ -29,6 +29,7 @@ data = bundle["entries"]
 for name in ("README.md", "review.py", "files_lab.py"):
     data[name] = (folder / name).read_text(encoding="utf-8")
 kit = folder / "P10.zip"
+data["LICENSE"] = (folder.parents[1] / "LICENSE").read_text(encoding="utf-8")
 if "--write" in sys.argv:
     with ZipFile(kit, "w") as archive:
         for name, content in data.items():

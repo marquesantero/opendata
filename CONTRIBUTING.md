@@ -25,3 +25,16 @@ When reporting a problem, include the lesson link, step, language, steps to repr
 4. Run `bash tools/check.sh`. Explain the change and what you tested in your pull request. Leave local dependencies and portal archives out of the PR.
 
 GitHub Pages publishes after a merge to `main` passes validation. Report security concerns privately as described in [SECURITY.md](SECURITY.md).
+
+## Verificação de uma versão / Release checks
+
+Use Node 22.22.1, Python 3.13 e GNU Make. Execute na raiz.
+
+- `make setup` instala os dois lockfiles e o Chromium. Para um navegador já instalado, use `CHROMIUM=/caminho/do/chromium make browser` após instalar as dependências npm.
+- `make kits` regenera os arquivos em ordem de dependência, inclusive os ZIPs em inglês. Revise o diff e rode `make check`.
+- Ao atualizar um runtime, fixe a versão no pacote e no lockfile, confira as licenças e extensões e rode `make runtimes`. Revise o diff antes do commit. Use `make verify` para reconstruir em uma pasta temporária, comparar com os arquivos do portal e rodar os testes de navegador. O JavaScript e os avisos são conferidos byte a byte. A verificação do DuckDB compara o SHA-256 de cada módulo WebAssembly descompactado, pois distribuições da mesma versão do Node podem usar compactadores diferentes.
+- `make online` também consulta IBGE e Banco Mundial. Essa etapa roda semanalmente, separada da publicação. Registre serviço e horário quando uma consulta falhar.
+- Os antigos Open-Data-*.zip na raiz são cópias locais ignoradas. Confira o conteúdo de cada cópia antes de removê-la manualmente. Preserve os kits versionados dentro de docs.
+- Ao contribuir, confirme que pode disponibilizar seu trabalho nos termos de [LICENSE](LICENSE). Não inclua dados de alunos ou segredos.
+
+Run `make setup`, then `make verify` on a clean checkout. Use `make kits` for fixtures and `make runtimes` for editor and runtime updates. Review generated changes before committing. The separate `make online` check uses live public APIs. Contributions must be compatible with [LICENSE](LICENSE).

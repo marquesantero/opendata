@@ -1336,6 +1336,6 @@ Record your decision at 5:40, the missing information and what finance will see 
 
 </details>
 
-- **Deliverable** — Submit code, tests, contracts, metrics, architecture, access and cost decisions, an operations guide and an executive summary. Keep P05 events as an isolated test.
+- **Deliverable** — Submit code, tests, contracts, metrics, architecture, access and cost decisions, an operations guide and an executive summary. Keep P05 events as an isolated test. In part 2, build the Giro reconciliation, add two tests and submit your code with reproduction evidence.
 - **Change of scenario** — Demonstrate a clean run, replay, offsetting discrepancy and recovery after failure. Show what consumers see at each step.
 - **Acceptance criteria** — Replay does not duplicate sales. The discrepancy blocks the affected edition, the last safe release stays accessible and recovery reconciles by key. After the demo, move closing 15 minutes earlier and remove confirmation that the resend replaces the earlier file. Reassess your decision, say who needs an update and when you will review it again. Apply the curriculum rubric.

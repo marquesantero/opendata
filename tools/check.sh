@@ -9,3 +9,5 @@ python3 tools/conferir_caso.py
 for script in tools/dados_*.py; do
   python3 "$script"
 done
+python3 tools/check_field.py
+python3 tools/check_portal.py

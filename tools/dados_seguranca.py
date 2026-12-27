@@ -21,6 +21,7 @@ for name in ("README.md", "review.py"):
     data[name] = (folder / name).read_text(encoding="utf-8")
 assert data["orders.csv"] == (folder.parent / "caso/orders.csv").read_text(encoding="utf-8")
 kit = folder / "P09.zip"
+data["LICENSE"] = (folder.parents[1] / "LICENSE").read_text(encoding="utf-8")
 if "--write" in sys.argv:
     with ZipFile(kit, "w") as archive:
         for name, value in data.items():

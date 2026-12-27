@@ -22,9 +22,9 @@ FROM read_json_auto('uf.json');
 CREATE OR REPLACE TABLE municipalities AS
 SELECT "municipio-id" AS city_id, "municipio-nome" AS name, "UF-id" AS uf_id
 FROM read_json_auto('${en?'municipalities':'municipios'}.json');`
- async function fetchIBGE(signal,en){
+ async function fetchIBGE(signal,en,local){
   const read=async path=>{
-   const response=await fetch(api+path,{credentials:'omit',signal})
+   const response=await fetch(local?'samples/'+(path.startsWith('estados')?'states':'cities')+'.json':api+path,{credentials:'omit',signal})
    if(!response.ok)throw Error('HTTP '+response.status)
    const rows=await response.json()
    if(!Array.isArray(rows)||!rows.length)throw Error('JSON')
@@ -75,9 +75,9 @@ JOIN economies e ON p.code = e.code
 WHERE e.region_id <> 'NA'
 GROUP BY e.region
 ORDER BY people DESC, e.region;`
- async function fetchWorld(signal){
+ async function fetchWorld(signal,local){
   const read=async path=>{
-   const response=await fetch('https://api.worldbank.org/v2/'+path,{credentials:'omit',signal})
+   const response=await fetch(local?'samples/'+(path.startsWith('country/all')?'population':'country')+'.json':'https://api.worldbank.org/v2/'+path,{credentials:'omit',signal})
    if(!response.ok)throw Error('HTTP '+response.status)
    const [meta,rows]=await response.json()
    if(!rows?.length||+meta.pages!==1||rows.length!==+meta.total)throw Error('incomplete')
@@ -117,7 +117,7 @@ ORDER BY people DESC, e.region;`
   const en=!!lang
   return {title:t('Por que o Brasil ganhou tantas UFs?','How did Brazil get so many states?'),
    task:t('O IBGE publica uma lista de unidades da Federação (UFs) e outra de municípios. O relatório precisa mostrar, por região, quantas UFs e quantos registros municipais vieram da API. Rode a consulta. Como duas contagens diferentes ficaram iguais?', 'IBGE, Brazil’s statistics agency, publishes lists of federal units (states and the Federal District) and municipalities. Count both by region. Run the query. Why did two different counts come out the same?'),
-   sql:starter,answer:aggregate,loader:signal=>fetchIBGE(signal,en),loadSQL:ibgeSQL(en),
+   sql:starter,answer:aggregate,loader:(signal,local)=>fetchIBGE(signal,en,local),loadSQL:ibgeSQL(en),
    tip:t('Em COUNT(u.uf_id), conte cada código uma única vez com DISTINCT.','Count each code once using DISTINCT inside COUNT(u.uf_id).'),
    why:t('Uma UF aparece em várias linhas depois do JOIN. Use o código, pois o nome de uma localidade pode se repetir em outra UF. Confira as duas somas com os tamanhos das listas que você recebeu.','A federal unit appears on several rows after the join. Use its code since locality names can repeat across states. Reconcile both totals with the source counts.'),
    inspect:"SELECT u.uf, u.uf_id, m.name FROM uf u\nJOIN municipalities m ON u.uf_id = m.uf_id\nWHERE u.uf = 'CE' ORDER BY m.name LIMIT 5;",

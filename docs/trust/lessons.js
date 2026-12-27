@@ -1,5 +1,5 @@
 const QualityLessons=(()=>{
- const topics=['contrato risco severidade quarentena contract severity owner','perfil nulos drift schema distribuição identity missing','reconciliação cobertura chave CSV reconciliation coverage duplicate','threshold igualdade fronteira limite denominador boundary','data quality tax custo falso positivo break even cost control','SLO SLI incidentes alerta error budget observabilidade freshness','P08 auditoria publicação incidente pagamentos release audit payments']
+ const topics=['contrato risco severidade quarentena contract severity owner','perfil nulos drift schema distribuição identity missing','reconciliação cobertura chave CSV reconciliation coverage duplicate','threshold igualdade fronteira limite denominador boundary','data quality tax custo falso positivo break even cost control','SLO SLI incidentes alerta error budget observabilidade freshness plantão 8h17 manifesto missing file coverage incident','P08 auditoria publicação incidente pagamentos release audit payments']
  const orders=`CREATE VIEW orders AS SELECT * FROM read_csv('orders.csv', types={'store_id':'VARCHAR'});`
  const payments=`CREATE VIEW bank AS SELECT * FROM read_csv('payments.csv');
 CREATE VIEW candidate AS SELECT * FROM read_csv('candidate.csv');`

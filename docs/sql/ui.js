@@ -62,7 +62,7 @@ const SqlCourse=(()=>{
  }
  function inputs(d){
   const s=d.item
-  if(s.loader)return `<div class="sqSource"><a href="${s.link}" target="_blank" rel="noopener">${s.credit} ↗</a><div id="apiState">${t('A primeira execução busca duas listas públicas. As próximas usam a mesma cópia.','The first run fetches two public lists. Later runs reuse that snapshot.')}</div></div>
+  if(s.loader)return `<div class="sqSource"><a href="${s.link}" target="_blank" rel="noopener">${s.credit} ↗</a><label><input type="checkbox" id="sample"> ${t('Usar os dados de 27/12/2026 sem chamar a API','Use the Dec 27, 2026 snapshot without contacting the API')}</label><div id="apiState">${t('A primeira execução busca duas listas públicas. As próximas usam a mesma cópia.','The first run fetches two public lists. Later runs reuse that snapshot.')}</div></div>
    <details class="fileRead"><summary>${t('Como os dados da API viram tabelas?','How do API records become tables?')}</summary><p>${t('O navegador separa as listas de dados da resposta JSON. O DuckDB lê cada lista com este SQL.','The browser extracts the data arrays from the JSON responses. DuckDB reads each array using this SQL.')}${lang&&d.mode==='ibge'?' IBGE uses Portuguese field names. For example, sigla is the state abbreviation and regiao.nome is the region name. The query translates the five region labels and preserves official place names.':''}</p><pre>${esc(s.loadSQL)}</pre></details>`
   return `<details class="fileRead"><summary>${t('Ver tabelas de partida e SQL de carga','Preview source tables and setup SQL')}</summary><div class="sqPreview">${preview()}</div>
    <details><summary>${t('Como montamos a base deste exercício?','How did we prepare this exercise?')}</summary><pre>${esc(setup(d))}</pre></details></details>
@@ -244,8 +244,10 @@ const SqlCourse=(()=>{
     out.textContent=t('Buscando as duas listas na API…','Fetching both lists from the API…')
     timer=setTimeout(()=>d.controller.abort(),25000)
     loading=true
-    d.pack=await s.loader(d.controller.signal)
-    d.pack.time=CaseFormat.timestamp(new Date(),lang)
+    const local=$('#sample').checked
+    d.pack=await s.loader(d.controller.signal,local)
+    d.pack.local=local
+    d.pack.time=local?t('Cópia de 27/12/2026','Dec 27, 2026 snapshot'):CaseFormat.timestamp(new Date(),lang)
     if(active!==d)return
     clearTimeout(timer)
     loading=false
@@ -351,6 +353,14 @@ const SqlCourse=(()=>{
    editor=window.createSqlEditor(parent,d.source,'SQL',sql=>change(d,sql),()=>run(d))
    fallback.remove()
   }).catch(()=>{})
+  if(d.item.loader){
+   const sample=$('#sample')
+   sample.checked=!!d.pack?.local
+   sample.onchange=()=>{
+    d.controller?.abort();d.pack=null
+    $('#apiState').textContent=sample.checked?t('A próxima execução usa os arquivos locais.','The next run uses local files.'):t('A próxima execução consulta a API pública.','The next run contacts the public API.')
+   }
+  }
   if(d.modeling&&!d.mode)ModelUI.mount(d,get,set)
   if(d.item.memo)$('#sqNotes').oninput=e=>set(d.item.memo+lang,e.target.value)
   if(d.mode==='lab'){

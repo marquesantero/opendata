@@ -1336,6 +1336,6 @@ Registre a decisão às 17h40, os dados que faltam e o que o financeiro verá à
 
 </details>
 
-- **Entrega** — Entregue código, testes, contratos, indicadores, arquitetura, decisões de acesso e custo, roteiro de operação e resumo executivo. Mantenha os eventos de P05 como teste isolado.
+- **Entrega** — Entregue código, testes, contratos, indicadores, arquitetura, decisões de acesso e custo, roteiro de operação e resumo executivo. Mantenha os eventos de P05 como teste isolado. Na parte 2, implemente a conciliação da Giro, crie dois testes adicionais e entregue o código com as evidências de reprodução.
 - **Mudança de cenário** — Demonstre uma execução limpa, um replay, uma divergência que se anula no total e uma retomada após falha. Mostre o que o consumidor vê em cada etapa.
 - **Critérios de aceite** — O replay não duplica vendas. A divergência bloqueia a edição afetada, a última edição segura permanece acessível e a recuperação reconcilia por chave. Depois da demonstração, antecipe o fechamento em 15 minutos e retire a confirmação de que o reenvio substitui o arquivo anterior. Reavalie sua decisão, diga quem avisaria e quando voltaria a avaliar. Aplique a rubrica da grade.

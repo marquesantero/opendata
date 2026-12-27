@@ -28,6 +28,7 @@ data["README.md"] = (folder / "README.md").read_text(encoding="utf-8")
 data["costs.csv"] = ("control,fixed_cost,misses,loss_per_miss,false_alarms,review_cost\n"
                      "A,100,8,80,0,20\nB,400,2,80,0,20\nB_with_reviews,400,2,80,10,20\n")
 assert data["payments.csv"] == (folder.parent / "caso/payments.csv").read_text()
+data["LICENSE"] = (folder.parents[1] / "LICENSE").read_text(encoding="utf-8")
 if "--write" in sys.argv:
     with ZipFile(folder / "P08.zip", "w") as z:
         for name, content in data.items():

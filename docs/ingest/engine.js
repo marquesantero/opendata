@@ -62,11 +62,15 @@ CREATE VIEW rejected AS SELECT * FROM read_json_auto('quarantine.json');`
   return s
  }
  const endpoint='https://api.worldbank.org/v2/country?format=json&per_page=100&page='
- async function page(snapshot,signal){
+ async function page(snapshot,signal,local=false){
   const current=snapshot.next
-  const response=await fetch(endpoint+current,{signal,credentials:'omit'})
+  const response=await fetch(local?'samples/country.json':endpoint+current,{signal,credentials:'omit'})
   if(!response.ok)throw Error('HTTP '+response.status)
-  const [meta,items]=await response.json()
+  let [meta,items]=await response.json()
+  if(local){
+   meta={...meta,page:current,pages:Math.ceil(items.length/100)}
+   items=items.slice((current-1)*100,current*100)
+  }
   if(!items?.length||Number(meta.page)!==current||!Number.isInteger(+meta.pages)||+meta.pages<current||
    !Number.isInteger(+meta.total)||+meta.total<=0||snapshot.total&&snapshot.total!==+meta.total)throw Error('pagination')
   const incoming=items.map(({id,name,region})=>({id,name,region:region?.value?.trim(),page:current}))

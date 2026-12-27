@@ -1,5 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' 'wasm-unsafe-eval' blob: 'sha256-rFZENdX+e8Js0cBguQRuizkXnsdf7dE6I2BL7T/TYdY=' 'sha256-a260RjZf52sbXEWH2ZT3nJ5nY6FASZ2o+dgGQ5NsfVw='; worker-src blob:; connect-src 'self' blob: https://servicodados.ibge.gov.br https://api.worldbank.org; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; form-action 'self'">
 <title>Open Data · Engenharia de dados</title>
 <link rel="icon" type="image/svg+xml" href="assets/icon.svg">
 <meta name="description" content="Aprenda engenharia de dados com 12 projetos, aulas em português e inglês e laboratórios de Python e SQL no navegador.">
@@ -11,95 +13,10 @@
 <meta property="og:image:alt" content="Open Data · Engenharia de dados · Data engineering">
 <meta name="twitter:card" content="summary_large_image">
 
-<script>
-const appearance=(()=>{
- const key='open-data.theme',root=document.documentElement
- const preference=window.matchMedia('(prefers-color-scheme: dark)')
- let selected
- try{selected=localStorage.getItem(key)}catch{}
- const themes=['light','dark','pink']
- const mode=()=>themes.includes(selected)?selected:preference.matches?'dark':'light'
- function apply(){
-  const current=mode()
-  root.dataset.theme=current
-  const summary=document.querySelector('.themeSwitch summary')
-  if(!summary)return
-  document.querySelectorAll('.themeSwitch [data-choice-theme]').forEach(option=>{
-   const active=option.dataset.choiceTheme===current
-   option.setAttribute('aria-pressed',String(active))
-   if(active){
-    summary.title=summary.dataset.label+' · '+option.textContent.trim()
-    summary.setAttribute('aria-label',summary.title)
-    summary.querySelector('svg').replaceWith(option.querySelector('svg').cloneNode(true))
-   }
-  })
- }
- apply()
- preference.addEventListener?.('change',apply)
- window.addEventListener('storage',e=>{
-  if(e.key===key||e.key===null){selected=e.newValue;apply()}
- })
- return {
-  apply,
-  choose(value){
-   if(!themes.includes(value))return
-   selected=value
-   try{localStorage.setItem(key,selected)}catch{}
-   apply()
-  }
- }
-})()
-</script>
-<style>
-@font-face{font-family:Space;src:url(assets/space-grotesk.woff2);font-weight:300 700;font-display:swap}
-@font-face{font-family:Sans;src:url(assets/dm-sans.woff2);font-weight:100 1000;font-display:swap}
-*{box-sizing:border-box}body{color:var(--ink);background:var(--page);margin:0;font:16px/1.55 Sans,Arial,sans-serif}button,input{font:inherit;color:inherit}a{color:inherit;text-decoration:none}button{cursor:pointer;border:0;background:none;padding:0}svg{display:block}h1,h2,h3,p{margin:0}h1,h2,h3,.logo,.big{font-family:Space,Arial,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.045em}h1{font-size:clamp(38px,5.2vw,72px)}h2{font-size:clamp(26px,3vw,36px)}h3{font-size:22px}a,button{transition:transform .2s,background .2s,color .2s}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
-.wrap{width:min(1240px,92%);margin:auto}
-header{display:flex;align-items:center;gap:clamp(18px,4vw,65px);min-height:90px}
-.logo{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:26px;letter-spacing:-1.6px}
-nav,.tools,.inline,.btn,.search,.lang,.foot,.crumb{display:flex;align-items:center}nav{gap:clamp(16px,2.5vw,35px);font-weight:600;font-size:15px}nav a:hover,.current,.foot a:hover,.crumb a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:6px}
-.tools{margin-left:auto;gap:18px}.lang{gap:2px;font-weight:700;font-size:13px}.lang button{padding:6px 8px;border-radius:8px}.lang [aria-pressed=true]{background:var(--ink);color:var(--page)}.search{padding:8px 11px;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:11px;color:var(--sub);font-size:14px}kbd{font:13px Sans;border:1px solid var(--line);border-radius:4px;padding:0 6px;margin-left:18px}
-.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;display:grid;align-items:center;grid-template-columns:46% 54%;background:var(--hero);color:var(--ink)}
-.copy{padding:clamp(32px,4.2vw,60px) 0 clamp(32px,4.2vw,60px) clamp(28px,4.4vw,65px)}
-.copy h1{margin:23px 0 19px;line-height:1.03;font-size:clamp(36px,5.05vw,69px);letter-spacing:-.055em}
-.copy p{color:var(--chart-copy);max-width:390px;font-size:clamp(16px,1.42vw,19px);text-wrap:pretty}
-.live{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--chart-copy);font-weight:600}
-.btn{width:fit-content;padding:13px 20px;border-radius:13px;gap:20px;font-weight:700;font-size:15px;background:var(--accent);color:var(--on-accent)}
-.btn:hover{transform:translateY(-2px);background:var(--strong)}.hero .btn{margin-top:30px;}
-.scene{padding:14px 4% 26px 0;display:grid;justify-items:center;align-self:center}
-.scene>svg{width:100%;height:auto;max-height:395px}
-.switch{display:flex;border:1px solid var(--line);padding:4px;border-radius:13px;background:var(--panel);gap:5px}
-.switch button{padding:8px 17px;border-radius:9px;font-size:14px;font-weight:600;color:var(--body)}.switch button[aria-pressed=true]{background:var(--ink);color:var(--page)}
-.titles{margin:43px 0 20px;display:flex;align-items:center;gap:16px;justify-content:space-between}
-.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.tile{display:flex;flex-direction:column;position:relative;overflow:hidden;padding:24px;border-radius:21px}
-.tile .ico{width:111px;height:83px;margin:0 0 23px -6px;transition:transform .25s}.tile:hover .ico{transform:rotate(-6deg) scale(1.06)}.tile h3{font-size:clamp(21px,1.8vw,25px)}.tile p{margin-top:10px;color:var(--body);font-size:15px;line-height:1.45}.tile>.arrow{position:absolute;right:21px;top:24px}
-.list{display:grid}.row{display:flex;align-items:center;gap:20px;border-top:1px solid var(--line);padding:22px 3px}.row:hover{color:var(--accent)}.row .arrow{margin-left:auto;flex-shrink:0}.row small{font-size:14px;color:var(--sub)}.row h3{margin:4px 0;line-height:1.2}.row p{color:var(--sub);max-width:72ch}
-.foot{border-top:1px solid var(--line);margin:54px 0 28px;justify-content:space-between;font-size:14px;color:var(--sub);gap:12px;flex-wrap:wrap}
-.foot>*{padding-top:20px}.inline{gap:18px;flex-wrap:wrap}.crumb{font-size:14px;color:var(--sub);gap:12px;margin:10px 0 27px;flex-wrap:wrap}
-.sheet{max-width:950px;margin:auto}.sheet h1{font-size:clamp(36px,4.6vw,60px);max-width:22ch;text-wrap:balance}
-.lead{font-size:19px;color:var(--sub);max-width:66ch;margin:18px 0 28px}
-.topic{background:var(--tone1);padding:clamp(22px,4vw,46px);border-radius:22px;margin:24px 0}.topic h2{margin-bottom:14px;font-size:26px}.topic p{max-width:68ch;font-size:18px}.topic p+p,.topic .btn{margin-top:18px}
-.quiz{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}.quiz button{background:var(--panel);border-radius:12px;border:1px solid var(--control);padding:10px 16px;font-weight:650}.quiz [aria-pressed=true]{background:var(--ink);color:var(--page)}.feedback:not(:empty){margin-top:22px;font-size:17px}.details{margin-top:30px;max-width:70ch;font-size:18px}.details h2{font-size:25px;margin:26px 0 10px}.pill{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:12px}
-dialog{width:min(650px,95%);padding:24px;border:none;color:var(--ink);border-radius:20px;max-height:80vh}dialog::backdrop{background:#08151bcc}dialog .bar{display:flex;gap:15px;margin-bottom:24px}dialog input{min-width:0;flex:1;border:1px solid var(--line);border-radius:10px;padding:12px}dialog .row h3{font-size:19px}dialog .row{padding:12px 0}.bar button{font-size:24px;padding:0 8px}
-@media(max-width:1000px){.search span,kbd{display:none}.shelf{grid-template-columns:repeat(2,1fr)}header{gap:24px}.tools{gap:10px}nav{gap:17px}.tile .ico{height:68px;width:92px;margin-bottom:15px}}
-@media(max-width:840px){header{flex-wrap:wrap;padding:18px 0;gap:16px}.logo{font-size:24px}nav{order:3;width:100%;justify-content:space-between;gap:6px;font-size:clamp(12px,3.45vw,15px)}.hero{grid-template-columns:1fr}.copy{padding:32px 6% 0}.copy h1{font-size:clamp(37px,8vw,53px);margin:17px 0 14px}.copy p{max-width:520px}.hero .btn{margin-top:20px}.scene{width:100%;padding:0 1% 22px}.scene>svg{max-width:530px}.titles{margin:30px 0 16px}.shelf{gap:12px}.tile{padding:18px}.switch button{font-size:13px;padding:8px 12px}}
-@media(max-width:520px){.hero{border-radius:21px}.shelf{grid-template-columns:1fr}.tile{display:grid;grid-template-columns:68px 1fr;column-gap:13px;padding:20px 30px 20px 14px;align-items:center}.tile .ico{margin:0;width:100%;grid-row:span 2}.tile>.arrow{width:17px;top:19px;right:12px}.tile p{margin-top:6px;font-size:14px}.tile h3{font-size:20px}.row h3{font-size:19px}.logo svg{width:31px}.tools{gap:6px}.search{padding:8px}.foot{gap:0}.lead{font-size:17px}.topic p{font-size:16px}.lang button{padding:8px}.scene>svg{margin:6px 0}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.sectioncover{display:grid;grid-template-columns:1fr 22%;gap:20px;align-items:center;background:var(--tone);border-radius:24px;padding:clamp(21px,4vw,44px);margin-bottom:28px}.sectioncover .ico{width:94%;max-height:146px;justify-self:center}.sectioncover .lead{margin-bottom:0;color:var(--body)}.sectioncover h1{font-size:clamp(33px,4vw,52px)}
-.sectioncover .pill{color:var(--ink)}
-.sheet .topic{background:color-mix(in srgb,var(--tone) 60%,var(--panel));border:1px solid var(--tone)}
-.routebadge{flex-shrink:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--tone1);color:var(--accent);font-weight:700}
-.demo{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;background:var(--panel);padding:16px;border-radius:14px;margin-top:18px}.demo div{flex:1;display:grid;gap:6px;min-width:0}.demo b{font:700 21px Space;white-space:nowrap}
-@media(max-width:600px){.demo{padding:10px;gap:6px}.demo b{font-size:clamp(13px,4vw,19px)}.sectioncover{display:flex;flex-direction:column-reverse;gap:14px;align-items:flex-start}.sectioncover .ico{width:80px}.sectioncover .lead{margin-top:12px}.sheet .row{gap:11px}.routebadge{width:31px;height:31px}.scene{padding-top:12px}.scene text{font-weight:700}.scene svg>g:first-child text,.scene svg>text{font-size:20px}}
-.guide,.modules{padding:22px 0;margin:12px 0 24px}.guide p{color:var(--sub);max-width:68ch;margin-bottom:14px}.guide b{font-size:18px}.guide>a:first-child,summary,.sample a,.modules a{font-weight:700;color:var(--accent)}.steps{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 20px;counter-reset:step}.steps a{background:var(--wash);border-radius:10px;padding:10px 14px;font-size:14px}.steps a:before{counter-increment:step;content:counter(step) ". "}.steps [aria-current]{background:var(--ink);color:var(--page)}.modules{background:var(--panel);border-radius:16px;border:1px solid var(--line);padding:20px}summary{cursor:pointer}.modules p{color:var(--sub);margin:12px 0}.modules div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;padding:12px;border-top:1px solid var(--line)}.modules a,.guide a:first-child{font-size:15px}.found{background:var(--warn)}.sample pre{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);color:var(--code-text);padding:18px;border-radius:12px}.sample a{display:inline-block;margin-top:10px}.crumb{gap:8px}.crumb a{min-height:24px}.row:focus-visible{outline-offset:0}
-@media(max-width:370px){nav{font-size:11.8px;gap:2px}}
-.phase{margin-bottom:34px;border-left:4px solid #8ca6ff;padding-left:22px}.phase:nth-of-type(2){border-color:#bea0f8}.phase:nth-of-type(3){border-color:#f6b760}.phase:nth-of-type(4){border-color:#65c3a2}.phase h2{font-size:clamp(22px,3vw,28px);padding:4px 0 12px}.phase summary{padding:14px 0;font-size:18px;color:var(--ink)}.phase summary:hover,.phase details[open] summary{color:var(--accent)}.phase details{border-top:1px solid var(--line);scroll-margin-top:20px}.phase p{max-width:70ch;margin-bottom:14px;color:var(--sub)}.phase a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}.chips a{background:var(--tone1);padding:9px 14px;border-radius:10px;text-decoration:none;font-size:15px;font-weight:600}.chips a:hover{background:var(--pick)}
-@media(max-width:480px){.phase{padding-left:12px}.phase summary{font-size:16px}}
-</style><link rel="stylesheet" href="grade/grade.css"><link rel="stylesheet" href="aulas/aulas.css"><link rel="stylesheet" href="temas.css?v=3.1"><link rel="stylesheet" href="python/course.css"><link rel="stylesheet" href="sql/course.css"><link rel="stylesheet" href="model/course.css"><link rel="stylesheet" href="ingest/course.css"><link rel="stylesheet" href="processing/course.css"><link rel="stylesheet" href="delivery/course.css"><link rel="stylesheet" href="trust/course.css"><link rel="stylesheet" href="security/course.css"><link rel="stylesheet" href="infra/course.css"><link rel="stylesheet" href="arch/course.css"><link rel="stylesheet" href="product/course.css"></head>
-<body><div class="wrap"><header></header><main></main><footer class="foot"></footer></div>
-<dialog><form class="bar" method="dialog"><input type="search" autocomplete="off"><button type="submit">×</button></form><div class="results"></div></dialog>
+<script src="appearance.js"></script>
+<link rel="stylesheet" href="portal.css"><link rel="stylesheet" href="grade/grade.css"><link rel="stylesheet" href="aulas/aulas.css"><link rel="stylesheet" href="temas.css?v=3.1"><link rel="stylesheet" href="python/course.css"><link rel="stylesheet" href="sql/course.css"><link rel="stylesheet" href="model/course.css"><link rel="stylesheet" href="ingest/course.css"><link rel="stylesheet" href="processing/course.css"><link rel="stylesheet" href="delivery/course.css"><link rel="stylesheet" href="trust/course.css"><link rel="stylesheet" href="security/course.css"><link rel="stylesheet" href="infra/course.css"><link rel="stylesheet" href="arch/course.css"><link rel="stylesheet" href="product/course.css"></head>
+<body><a class="skip" href="#content">Pular para o conteúdo</a><div id="route-status" role="status" class="sr"></div><div class="wrap"><header></header><main id="content" tabindex="-1"></main><footer class="foot"></footer></div>
+<dialog aria-label="Buscar"><form class="bar" method="dialog"><input type="search" autocomplete="off"><button type="submit">×</button></form><div class="count" role="status"></div><div class="results"></div></dialog>
 <script src="locale.js"></script>
 <script src="mapa.js"></script>
 <script src="curriculo.js"></script>
@@ -119,6 +36,13 @@ dialog{width:min(650px,95%);padding:24px;border:none;color:var(--ink);border-rad
 <script src="grade/12-product.js"></script>
 <script src="grade/ui.js"></script>
 <script src="assets/farol.js"></script>
+<script src="grade/study.js"></script>
+<script src="grade/teacher.js"></script>
+<script src="grade/review.js"></script>
+<script src="grade/field.js"></script>
+<script src="grade/incident.js"></script>
+<script src="grade/basics.js"></script>
+<template id="workshops">
 <script src="aulas/dados.js"></script>
 <script src="aulas/area1.js"></script>
 <script src="assets/oficina.js"></script>
@@ -172,217 +96,6 @@ dialog{width:min(650px,95%);padding:24px;border:none;color:var(--ink);border-rad
 <script src="product/engine.js"></script>
 <script src="product/lessons.js"></script>
 <script src="product/ui.js"></script>
-<script>
-const $=s=>document.querySelector(s), main=$('main'), modal=$('dialog'), input=$('input')
-let lang=0,id='home',joined=true,answer={}
-const t=(a,b)=>lang?b:a
-const arrow='<svg class="arrow" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>'
-const logo='<svg width="37" height="38" viewBox="0 0 40 40" aria-hidden="true"><path fill="#202d58" d="M1 13 20 3l19 10-19 10zM1 20l6-3 13 7 13-7 6 3-19 10z"/><path fill="#3655ee" d="M1 27l6-3 13 7 13-7 6 3-19 10z"/><path fill="#53e7c6" d="M12 13l8-4 8 4-8 4z"/></svg>'
-const tones=['var(--tone1)','var(--tone2)','var(--tone3)','var(--tone4)']
-const topKeys=['base','lab','library','platforms']
-const paths=Object.fromEntries(Object.entries(modulesByCourse).map(([key,d])=>[key,d.source.map(path=>path.split('/')[0])]))
-const portalRepo='https://github.com/marquesantero/opendata'
-const git=()=>'https://github.com/marquesantero/'+t('Cursos','DataCourses')
-const url=k=>'#/'+t('pt','en')+'/'+k
-function icon(i){
- const cube=(x,y,a,b,c)=>'<g transform="translate('+x+' '+y+')"><path fill="'+a+'" d="m0 0 19-10L38 0 19 10Z"/><path fill="'+b+'" d="M0 0v21l19 10V10Z"/><path fill="'+c+'" d="M19 10v21l19-10V0Z"/></g>'
- const drawings=[
- cube(8,40,'var(--icon-top,#fff)','var(--icon-left,#849fff)','var(--icon-right,#3a62e5)')+cube(48,40,'var(--icon-top,#cde1ff)','var(--icon-left,#6589f8)','var(--icon-right,#234ad2)')+cube(28,9,'var(--icon-top,#f4fbff)','var(--icon-left,#a8c4ff)','var(--icon-right,#3c63ef)'),
- '<path fill="var(--icon-lab,#ae88ff)" d="m10 49 34-18 45 22v8L55 79 10 57Z"/><path fill="var(--icon-top,#e7dbff)" d="m10 49 34-18 45 22-34 18Z"/><path fill="var(--icon-top,#fff)" d="M40 11h22v5h-4v16l15 21c3 10-49 10-45 0l16-21V16h-4Z"/><path fill="var(--icon-lab,#9766ee)" d="M38 42q8-5 13 0t13 0l9 11c3 10-49 10-45 0Z"/><circle cx="48" cy="48" r="2" fill="var(--icon-top,#fff)"/><circle cx="55" cy="37" r="2" fill="var(--icon-lab,#b498fd)"/>',
- '<path fill="var(--icon-books,#ff9f52)" d="m10 24 31-16 46 22v33L55 79 10 56Z"/><path fill="#fff3cc" d="m10 24 31-16 46 22-32 17Z"/><path fill="var(--icon-top,#fff)" d="m55 47 32-17v33L55 79Z"/><path d="m10 35 45 23 32-17M10 45l45 23 32-17M55 47v32M27 23l26 13m-15-18 21 10" fill="none"/>',
- '<path fill="var(--icon-db,#96e5c4)" d="m7 52 40-20 44 21-40 22Z"/><path fill="var(--icon-db,#3eba94)" d="m7 52 44 23 40-22v6L51 82 7 58Z"/><path fill="var(--icon-db,#69d4ad)" d="M24 17v35c1 15 51 15 51 0V17Z"/><ellipse cx="49.5" cy="17" rx="25.5" ry="11" fill="var(--icon-top,#effff8)"/><path d="M24 29c0 15 51 15 51 0M24 41c0 15 51 15 51 0" fill="none"/><path d="M34 34v4m0 8v4m0-27v3" stroke="var(--icon-top,#fff)" stroke-width="3"/>']
- return '<svg class="ico" viewBox="0 0 100 85" stroke="#16254b" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true">'+drawings[i]+'</svg>'
-}
-function diagram(){
- const out=joined?320:200, a='var(--order-a)',b='var(--order-b)',c='var(--order-c)'
- const node=(x,y,name,value,color)=>`<g transform="translate(${x} ${y})"><rect x="0" y="7" width="135" height="66" rx="8" fill="var(--chart-edge)" stroke="${color}" stroke-width="2"/><rect width="135" height="65" rx="8" stroke="var(--chart-edge)" stroke-width="1.5" fill="${color}"/><text x="14" y="23" font-size="15" font-weight="600">${name}</text><text x="13" y="50" font-size="24" font-weight="700">${CaseFormat.money(value,lang)}</text></g>`
- const flow=(d,color,time)=>`<path d="${d}" fill="none" stroke="var(--chart-line)" stroke-width="2.5"/>`+(matchMedia('(prefers-reduced-motion: reduce)').matches?'':`<circle r="4.5" fill="${color}"><animateMotion dur="${time}s" path="${d}" repeatCount="indefinite"/></circle>`)
- const rows=joined?[[40,'A',120,a],[150,'B',120,c],[260,'C',80,b]]:[[95,'1001',120,a],[206,'1002',80,b]]
- return `<svg viewBox="0 0 610 378" role="img" aria-label="${t('Dois pedidos, ','Two orders, ')+(joined?t('três linhas','three rows'):t('duas linhas','two rows'))+' · '+CaseFormat.money(out,lang)}" font-family="Space,Arial" fill="var(--chart-ink)">
- <g fill="var(--chart-copy)" font-size="17" font-weight="500" text-anchor="middle"><text x="93" y="23">${t('Pedidos','Orders')}</text><text x="316" y="23">${joined?t('Por item','By item'):t('Por pedido','By order')}</text><text x="536" y="23">${t('Soma','Total')}</text></g>
- ${rows.map(([y,n,v,col],j)=>flow('M160 '+(v===120?128:239)+' C210 '+(v===120?128:239)+' 196 '+(y+33)+' 248 '+(y+33),col,1.7+j*.25)+flow('M383 '+(y+33)+' C440 '+(y+33)+' 408 184 470 184',col,2+j*.2)).join('')}
- ${node(25,95,'#1001',120,a)+node(25,206,'#1002',80,b)}
- ${rows.map(([y,n,v,col])=>node(248,y,joined?'#'+(v===120?1001:1002)+'  /  '+n:'#'+n,v,col)).join('')}
- <g transform="translate(465 133)"><rect y="9" width="137" height="102" rx="10" fill="var(--chart-edge)" stroke="var(--chart-edge)" stroke-width="2"/><rect width="137" height="102" rx="10" stroke="var(--chart-edge)" stroke-width="1.5" fill="var(--total)"/><text x="68" y="37" fill="var(--chart-ink)" text-anchor="middle" font-size="17">SUM</text><text x="68" y="76" text-anchor="middle" font-size="32" font-weight="700">${CaseFormat.money(out,lang)}</text></g>
- <text x="308" y="363" font-size="18" fill="var(--chart-copy)" text-anchor="middle">${joined?t('3 linhas · O pedido 1001 se repete','3 rows · Order 1001 appears twice'):t('2 linhas · Uma por pedido','2 rows · One per order')}</text></svg>`
-}
-function catalog(){
- const p={}
- const add=(k,parent,title,summary,keys='',related=[],ex='')=>p[k]={parent,title,summary,keys,related,ex}
- add('lab',null,t('Laboratório','Lab'),t('Investigue uma venda duplicada ou consulte dados públicos de verdade.','Investigate a duplicate sale or run queries on real public data.'),'',['join','money','replay'])
- add('courses',null,t('Cursos','Courses'),t('Estude no seu ritmo com exemplos executáveis, exercícios e soluções comentadas.','Learn at your own pace with runnable examples, exercises and worked solutions.'),'',['model','quality','ingest','sql'])
- add('grain','base',t('O que uma linha representa?','What does one row represent?'),t('Uma linha pode ser um pedido inteiro ou só um item dele. Essa diferença define a granularidade.','A row can stand for an entire order or one of its items. This is the grain of the data.'),'grain granularidade chave cardinalidade',['join','model'],t('Imagine um pedido de R$ 120 com dois itens. Na tabela de pedidos, o código 1001 aparece uma vez. Na tabela de itens, aparece duas. Para somar a receita, você precisa contar o total de cada pedido uma única vez.','Imagine a $120 order with two items. Order 1001 appears once in the orders table and twice in the items table. For revenue, count each order total exactly once.'))
- add('check','base',t('Conciliação por chave','Reconciliation by key'),t('Como verificar se o dinheiro foi registrado no pedido certo?','How can you tell whether each payment was credited to the right order?'),'qualidade reconciliation conciliacao',['money','quality'],t('Compare primeiro quais pedidos aparecem em cada fonte. Depois, confira o valor por pedido. Se um recebeu R$ 10 a mais e outro R$ 10 a menos, a soma geral esconde as duas divergências.','First compare the set of order IDs in each source. Then compare amounts per order. An extra $10 on one and a missing $10 on another cancel out in the total.'))
- add('repeat','base',t('Idempotência','Idempotency'),t('O que deve acontecer quando o mesmo lote chega duas vezes?','What should happen if the same batch arrives twice?'),'reprocessar reprocessamento duplicado replay backfill',['replay','ingest'],t('Uma operação idempotente produz o mesmo estado de negócio quando repetida com a mesma entrada. Um pagamento reenviado deve contar só uma vez. Para isso, precisamos distinguir uma repetição de um novo pagamento legítimo.','Repeating an idempotent operation with the same input leaves the business state unchanged. A retried payment should count once. You need to distinguish a retry from a new payment.'))
- add('join','lab',t('Como R$ 200 viraram R$ 320?','How did $200 become $320?'),t('Dois pedidos, três itens. A receita aumentou quando usamos um JOIN para juntar as tabelas. De onde vieram os R$ 120 a mais?','Two orders, three items. Revenue went up after we used a JOIN to combine the tables. Where did the extra $120 come from?'),'fanout join receita duplicada duplicou dobrou double counting revenue doubled granularidade cardinalidade',['money','grain','sql'])
- add('money','lab',t('O total bateu. Você libera o lote?','The totals match. Would you release the batch?'),t('O extrato é a referência. Para publicar, cada pedido precisa ter o mesmo valor nas duas fontes.','The bank statement is the reference. Each order must match across both sources before release.'),'pagamentos conciliação simulado reconciliation',['check','quality'])
- add('replay','lab',t('O mesmo evento chegou de novo','The same event arrived twice'),t('O pagamento E07 de R$ 50 já entrou no saldo. A origem reenviou E07 com a mesma versão e o mesmo conteúdo.','Payment E07 for $50 has already been credited. The source resent E07 with the same version and payload.'),'idempotência replay reprocessar backfill',['repeat','ingest'])
- add('db','platforms','Databricks',t('Escolha o que precisa fazer. Para ler e praticar os conceitos no portal, você pode começar sem workspace.','Choose a task. You can read and practice the concepts on this portal without a workspace.'),'spark sql pyspark delta lake',['ingest','sql','quality','model'])
- add('sql','courses',t('Databricks SQL na prática','Advanced Databricks SQL in Practice'),t('Entenda um JOIN que multiplica a receita e aprenda a trabalhar com Delta Lake, CDC e planos de execução.','Trace a JOIN that inflates revenue and work with Delta Lake, CDC and query plans.'),'fanout advanced sql join',['join','grain'],t('Requer familiaridade com SQL, CTEs e funções de janela. Prepare os dados no módulo 0 e abra a seção 2.07 para reproduzir a diferença entre R$ 200 e R$ 320.','You should know SQL, CTEs and window functions. Run module 0, then open section 2.07 to reproduce the difference between $200 and $320.'))
- add('model','courses',t('Modelagem de dados e métricas no Databricks','Data Modeling and Metrics with Databricks'),t('Investigue por que Vendas e Financeiro publicam números diferentes para o mesmo mês.','Find out why Sales and Finance report different figures for the same month.'),'métricas fact dimension modelagem caixa vendas',['grain','check'],t('É preciso saber agrupar e juntar tabelas em SQL. No módulo 0, escolha um schema de laboratório. Compare a data do pedido no módulo 1 com a movimentação financeira no módulo 3.','You should know how to join tables and group rows in SQL. Choose a practice schema in module 0. Compare order dates in module 1 with cash flow in module 3.'))
- add('quality','courses',t('Qualidade de dados na prática','Data Quality in Practice'),t('Concilie pagamentos, calibre thresholds e calcule quanto custa validar de menos ou em excesso.','Reconcile payments, calibrate thresholds and measure the costs of too few or too many checks.'),'data quality tax contratos qualidade',['money','check'],t('Use o notebook principal de SQL. Depois da preparação, estude conciliação no módulo 5, Data Quality Tax no 7 e thresholds no 10. Os laboratórios de PySpark são opcionais.','Start with the main SQL notebook. After setup, see module 5 for reconciliation, 7 for Data Quality Tax and 10 for thresholds. The PySpark labs are optional.'))
- add('ingest','courses',t('Ingestão de dados no Databricks com SQL e PySpark','Data Ingestion with Databricks SQL and PySpark'),t('Receba arquivos, reprocesse lotes e publique uma tabela de pedidos com histórico de mudanças.','Ingest files, replay batches and publish an orders table with change history.'),'reprocessar reprocessamento idempotencia CDC pipeline jobs bundles',['repeat','replay'],t('Escolha a trilha SQL ou PySpark no guia do curso. Preserve a estrutura das pastas. Para reprocessamento, veja os módulos 5, 7 e 8. Os módulos 11 a 13 tratam de jobs e deploy.','Choose SQL or PySpark in the course guide. Keep the folder structure intact. For replay, see modules 5, 7 and 8. Modules 11 to 13 cover jobs and deployment.'))
- extendCatalog(p,add,t,lang)
- add('map','base',t('Mapa da formação','Curriculum map'),t('Conheça as 12 áreas da engenharia de dados e decida o que estudar primeiro.','Explore 12 areas of data engineering and choose what to study first.'),'roadmap currículo curriculum')
- add('grade','base',t('Grade curricular','Curriculum'),t('Nas 12 áreas, você trabalha com os dados da Farol, programa em Python, cria métricas em SQL, recupera cargas, orquestra pipelines, revisa acessos, compara custos e testa arquiteturas. No projeto final, você investiga uma divergência de caixa e prepara a passagem de plantão.','Across 12 areas, investigate Farol’s data, write Python, build metrics in SQL, recover interrupted loads, orchestrate pipelines, review permissions, compare costs and test architectures. In the capstone, investigate a cash discrepancy and hand the service over to the next shift.'),'formação currículo syllabus projetos')
- p.base.related.unshift('grade','map')
- return p
-}
-function rows(keys,step=false,compact=false){
- const p=catalog()
- return keys.map((k,i)=>`<a class="row" href="${url(k)}${step?"/"+id:""}">${step?'<span class="routebadge" aria-hidden="true">'+(i+1)+'</span>':''}<div>${step?'<small>'+t('Passo ','Step ')+(i+1)+'</small>':compact?'<small>'+(p[p[k].parent]?.title||'Open Data')+'</small>':''}<h3>${p[k].title}</h3>${compact?'':'<p>'+p[k].summary+'</p>'}</div>${arrow}</a>`).join('')
-}
-const cta=(k,title)=>`<a class="btn" href="${url(k)}">${title}${arrow}</a>`
-const title=s=>'<div class="titles"><h2>'+s+'</h2></div>'
-function hero(){
- const d=catalog().join
- return `<section class="hero"><div class="copy"><span class="live">${id==='home'?t('Experimento em destaque','Featured experiment'):t('Simulação de um JOIN','JOIN simulation')}</span><h1>${d.title}</h1><p>${d.summary}</p>${id==='home'?cta('join',t('Investigar o caso','Investigate the case')):cta('grain',t('Entender a granularidade','Understand grain'))}</div>
- <div class="scene" aria-live="polite">${diagram()}<div class="switch" aria-label="JOIN"><button data-join="0" aria-pressed="${!joined}">${t('Antes do JOIN','Before JOIN')}</button><button data-join="1" aria-pressed="${joined}">${t('Depois do JOIN','After JOIN')}</button></div></div></section>`
-}
-function themeControl(){
- const label=t('Escolher tema','Choose theme')
- const choices=[
-  ['light',t('Claro','Light'),'#ade0e6','#479fa9','#17505b',
-   '<circle cx="15" cy="13" r="8" fill="#fff6da"/><circle cx="15" cy="13" r="6" fill="#ffb02b"/><path d="M29 12q3-2 5 1 0-3 4-4m1-3q2-1 3 1 0-2 2-2" fill="none" stroke="#204452" stroke-width="1.5"/>'],
-  ['dark',t('Escuro','Dark'),'#35313b','#665651','#231e20',
-   '<path fill="#ffebbc" d="M40 5a9 9 0 1 0 6 12q-11 1-6-12ZM12 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1Zm10 5 1 2 2 1-2 .5-1 2-1-2-2-.5 2-1Z"/>'],
-  ['pink',t('Rosa','Pink'),'#ffc3d5','#de7797','#90335e',
-   '<circle cx="27" cy="17" r="10" fill="#fff0c6"/><path d="M7 13h14m13 2h14M16 9h8" stroke="#fff7ee" stroke-width="1.6" stroke-linecap="round"/>']
- ]
- const options=choices.map(([key,name,sky,sea,coast,detail])=>`<button type="button" data-choice-theme="${key}">
-  <svg viewBox="0 0 54 30" aria-hidden="true">
-   <rect x="1" y="1" width="52" height="28" rx="14" fill="${sky}" stroke="var(--control)" stroke-width="1.2"/>
-   ${detail}
-   <path fill="${sea}" d="M3 19q10-6 18-1t15 0q7-5 15 0Q48 28 39 28H15Q6 28 3 19Z"/>
-   <path fill="${coast}" d="M6 22q8-4 15 0t15 0q8-4 13-1Q45 28 39 28H15Q9 28 6 22Z"/>
-  </svg>${name}</button>`).join('')
- return `<details class="themeSwitch"><summary data-label="${label}"><svg aria-hidden="true"></svg></summary>
-  <div class="themeChoices" role="group" aria-label="${label}">${options}</div></details>`
-}
-function closeThemes(restoreFocus=false){
- const menu=document.querySelector('.themeSwitch[open]')
- if(!menu)return
- menu.open=false
- if(restoreFocus)menu.querySelector('summary').focus({preventScroll:true})
-}
-function home(p){
- const subtitles=[t('Do primeiro arquivo às decisões de arquitetura.','From your first file to architecture decisions.'),t('Teste uma hipótese e veja por que ela funciona ou falha.','Test an idea and see why it works or fails.'),t('Consulte conceitos, cursos e módulos de notebooks.','Explore concepts, courses and notebook modules.'),t('Aplique um conceito em Python, PostgreSQL, Spark ou Databricks.','Apply a concept in Python, PostgreSQL, Spark or Databricks.')]
- return hero()+ '<div class="entryLesson"><div class="coastPanel">'+coast()+'</div><span>'+t('É sua primeira aula?','First lesson?')+'</span><a href="'+courseLink('01.01')+'">'+t('Comece com duas compras na loja Farol','Start with two purchases at Farol')+' →</a></div>' +'<div class="shelf">'+topKeys.map((k,i)=>`<a class="tile" href="${url(k)}">${icon(i)}${arrow}<h3>${p[k].title}</h3><p>${subtitles[i]}</p></a>`).join('')+'</div>'+title(t('Por onde começar?','Where should I start?'))+rows(['start','grade','map'])
-}
-function quiz(k){
- const qs={
- join:[t('Qual ajuste preserva o valor real dos pedidos que têm itens?','How can you preserve the actual total of orders with items?'),[t('Somar só valores diferentes','Sum only distinct amounts'),t('Contar cada pedido uma vez','Count each order once')],1,[t('Imagine dois pedidos de R$ 120. Somar valores distintos daria R$ 120 em vez de R$ 240. O que identifica uma venda é o pedido.','Imagine two orders worth $120 each. DISTINCT on the amount only counts $120. Use the order ID to identify a sale.'),t('Na lista de itens, mantenha apenas um registro por código de pedido antes de juntar as tabelas. Assim cada venda entra uma vez. Em SQL, você também pode usar um semi join.','Join orders with the distinct order IDs from the items table. Each order counts once. A semi join also works here.')]],
- money:[t('Banco e loja somam R$ 200','Bank and store both total $200'),[t('Liberar','Release'),t('Bloquear','Block')],1,[t('Confira o pedido 101. O total certo pode esconder duas diferenças.','Check order 101. Matching totals can hide two discrepancies.'),t('O pedido 101 está R$ 10 acima do extrato e o 102 está R$ 10 abaixo. No total, os erros se anulam.','Order 101 is $10 over and order 102 is $10 under. The errors cancel out in the total.')]],
- replay:[t('Qual deve ser o efeito no saldo?','What should happen to the balance?'),[t('Manter o saldo','Keep the balance'),t('Somar R$ 50','Add $50')],0,[t('O evento já foi contabilizado. Você pode registrar a nova tentativa sem gerar outro crédito.','The event was already counted. Log the retry without crediting the payment again.'),t('Isso contaria duas vezes o mesmo pagamento. Examine o ID e a versão antes de atualizar o saldo.','That counts one payment twice. Check the ID and version before updating the balance.')]]
- }
- const a=tasks[k]
- const [question,choices,correct,why]=a?[a[4+lang],a[6+lang],a[8],a[9+lang]]:qs[k],x=answer[k]
- return `<section class="topic"><h2>${question}</h2>${k==='money'?'<div class="demo"><div><span>'+t('Pedido','Order')+'</span><b>#101</b><b>#102</b></div><div><span>'+t('Banco','Bank')+'</span><b>'+CaseFormat.money(110,lang)+'</b><b>'+CaseFormat.money(90,lang)+'</b></div><div><span>'+t('Loja','Store')+'</span><b>'+CaseFormat.money(120,lang)+'</b><b>'+CaseFormat.money(80,lang)+'</b></div></div>':''}<div class="quiz">${choices.map((c,j)=>`<button data-choice="${j}" aria-pressed="${x===j}">${c}</button>`).join('')}</div><div class="feedback" role="status">${x===undefined?'':'<strong>'+(x===correct?t('Acertou! ','Correct! '):t('Tente de novo. ','Try again. '))+'</strong>'+why[x]}</div></section>`
-}
-let activeTrack=null
-function sectionOf(key,p){
- while(p[key]?.parent)key=p[key].parent
- return key
-}
-function crumbs(p){
- const links=['<a href="'+url('home')+'">'+t('Início','Home')+'</a>']
- let key=p[id].parent
- const levels=[]
- while(key){levels.unshift('<a href="'+url(key)+'">'+p[key].title+'</a>');key=p[key].parent}
- if(!levels.length)levels.push(p[id].title)
- return '<div class="crumb">'+[...links,...levels].join(' / ')+'</div>'
-}
-function trackGuide(p){
- if(tracks[id]){
-  const a=tracks[id]
-  return '<div class="guide"><b>'+t('Antes de começar','Before you start')+'</b><p>'+a[4+lang]+'</p><b>'+t('Para concluir','To finish')+'</b><p>'+a[7+lang]+'</p></div>'+title(t('Passo a passo','Steps'))
- }
- if(!activeTrack)return ''
- const list=tracks[activeTrack][6],i=list.indexOf(id),k=list[i+1]
- return '<div class="guide"><a href="'+url(activeTrack)+'">'+p[activeTrack].title+' · '+t('Etapa ','Step ')+(i+1)+' / '+list.length+'</a><div class="steps">'+list.map((x,j)=>'<a href="'+url(x)+'/'+activeTrack+'" '+(i===j?'aria-current="step"':'')+'>'+p[x].title+'</a>').join('')+'</div>'+(k?'<a class="btn" href="'+url(k)+'/'+activeTrack+'">'+t('Continuar','Continue')+arrow+'</a>':'<b>'+t('Para concluir, responda com suas palavras','To finish, explain in your own words')+'</b><p>'+tracks[activeTrack][7+lang]+'</p>'+cta('base',t('Ver outras trilhas','Explore more paths')))+'</div>'
-}
-function courseIndex(k){
- const x=modulesByCourse[k]
- return '<details class="modules" '+(location.hash.split('/')[3]?.startsWith('m')?'open':'')+'><summary>'+t('Ver os ','Browse all ')+x.modules.length+t(' módulos',' modules')+'</summary><p>'+t('Use o número para localizar a aula no notebook. Os links à direita sugerem uma revisão no portal.','Find a lesson by number in the notebook. The links suggest related material on the portal.')+'</p>'+x.modules.map(m=>'<div id="m'+m[0]+'"><b>'+m[0]+' · '+m[lang+1]+'</b><a href="'+url(m[3])+'">'+catalog()[m[3]].title+' ↗</a></div>').join('')+'</details>'
-}
-function sample(k){
- const a=toolsByTopic[k]
- if(!a)return ''
- return '<div class="sample">'+(k==='sqlguide'?'<a class="pyStart" href="'+courseLink('03.01')+'">'+t('Consultar em SQL','Run SQL in your browser')+' ↗</a>':'')+(k==='python'?'<a class="pyStart" href="'+courseLink('02.01')+'">'+t('Programar no navegador','Write Python in your browser')+' ↗</a>':'')+(a[5]?'<pre><code>'+a[5]+'</code></pre><p>'+t('Resultado esperado','Expected result')+' · <code>'+a[6]+'</code></p>':'')+'<a href="'+a[7]+'" target="_blank" rel="noopener">'+t('Documentação oficial','Official documentation')+' ↗</a></div>'
-}
-function inside(p){
- const d=p[id],course=paths[id]
- const crumb=crumbs(p)
- const labels={sql:t('Avançado','Advanced'),quality:t('Intermediário a avançado','Intermediate to advanced'),model:t('SQL intermediário','Intermediate SQL'),ingest:'SQL · PySpark'}
- const index=topKeys.indexOf(sectionOf(id,p))
- const head=(course?'<div class="pill">Databricks · '+labels[id]+'</div>':'')+'<h1>'+d.title+'</h1><p class="lead">'+d.summary+'</p>'
- const panel=d.ex?`<section class="topic"><h2>${course?t('Como estudar','How to study'):toolsByTopic[id]?t('No seu ambiente','In your environment'):t('Um exemplo','An example')}</h2><p>${d.ex}</p>${sample(id)}${course?`<a class="btn" href="${git()}/tree/main/${course[lang]}/" target="_blank" rel="noopener">${t('Abrir curso no GitHub','Open course on GitHub')} ↗</a>`:''}</section>`:''
- const db=id==='db'?'<div class="topic"><h2>'+t('Primeira execução','First run')+'</h2><p>'+t('Leia o guia do curso antes de importar o notebook. Use um schema separado para os exercícios que criam tabelas. Se o desafio é reprocessar arquivos, comece por Ingestão.','Read the course guide before importing the notebook. Use a separate schema for exercises that create tables. Start with Ingestion if you need to replay files.')+'</p></div>':''
- return crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+panel+db+(id==='lab'?SqlCourse.hub()+IngestCourse.hub()+ProcessUI.hub()+OpsUI.hub()+QualityUI.hub()+SecurityUI.hub()+CloudUI.hub()+ArchUI.hub()+ProductUI.hub():'')+(id==='map'?fieldMap(p):'')+(course?courseIndex(id):'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
-}
-function render(){
- const [,l,k,path]=location.hash.split('/');lang=l==='en'?1:0
- const p=catalog();id=Object.hasOwn(p,k)?k:'home'
- activeTrack=Object.hasOwn(tracks,path)&&tracks[path][6].includes(id)?path:null
- document.documentElement.lang=t('pt-BR','en-US')
- document.querySelector('meta[name="description"]').content=t('Aprenda engenharia de dados com 12 projetos, aulas em português e inglês e laboratórios de Python e SQL no navegador.','Learn data engineering with 12 projects, lessons in English and Portuguese, and hands-on Python and SQL labs in your browser.')
- document.title=(p[id]?.title||t('Engenharia de dados','Data engineering'))+' · Open Data'
- $('header').innerHTML=`<a class="logo" href="${url('home')}">${logo}Open Data</a><nav>${topKeys.map(i=>`<a href="${url(i)}" class="${sectionOf(id,p)===i?'current':''}">${p[i].title}</a>`).join('')}</nav><div class="tools"><button class="search" aria-label="${t('Buscar','Search')}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.3" cy="8.3" r="6.5"/><path d="m13.2 13.2 5 5"/></svg><span>${t('Buscar','Search')}</span><kbd>/</kbd></button>${themeControl()}<div class="lang"><button data-lang="pt" aria-label="Português" aria-pressed="${!lang}">PT</button><button data-lang="en" aria-label="English" aria-pressed="${!!lang}">EN</button></div></div>`
- appearance.apply()
- main.innerHTML=id==='home'?home(p):id==='grade'?gradePage(p):inside(p)
- PythonCourse.mount()
- SqlCourse.mount()
- IngestCourse.mount()
- if(id==='grade'&&findUnit(path))document.title=unitText(findUnit(path))[0]+' · Open Data'
- $('.foot').innerHTML='<div>Open Data · '+t('Engenharia de dados','Data engineering')+'</div><div class="inline"><a href="'+portalRepo+'/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">'+t('Contribuir','Contribute')+' ↗</a><a href="'+portalRepo+'" target="_blank" rel="noopener">GitHub ↗</a></div>'
- input.placeholder=t('Buscar assunto, problema ou comando','Search for a topic, issue or command');input.setAttribute('aria-label',input.placeholder);$('.bar button').setAttribute('aria-label',t('Fechar','Close'))
-}
-const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-function results(){
- const p=catalog(),query=norm(input.value.trim())
- const words=query.split(/\s+/).filter(w=>!['a','o','de','do','da','the','my','minha'].includes(w))
- if(!words.length)words.push(query)
- const planned=words[0]?fields.filter(a=>words.every(w=>norm(a.slice(1,7).join(' ')).includes(w))).map(a=>'<a class="row" href="'+url('map')+'/area-'+a[0]+'"><div><small>'+t('Mapa da formação','Curriculum map')+'</small><h3>'+a[lang+1]+'</h3></div>'+arrow+'</a>').join(''):''
- const matches=words[0]?Object.entries(modulesByCourse).flatMap(([key,d])=>d.modules.filter(m=>words.every(w=>norm(m[1]+' '+m[2]).includes(w))).map(m=>'<a class="row" href="'+url(key)+'/m'+m[0]+'"><div><small>'+p[key].title+'</small><h3>'+m[0]+' · '+m[1+lang]+'</h3></div>'+arrow+'</a>')).join(''):''
- const keys=Object.keys(p).filter(k=>words.every(w=>norm([p[k].title,p[k].summary,p[k].keys,p[k].ex,p[k].parent==='courses'?'curso course':'',p[k].parent==='base'?'trilha path':''].join(' ')).includes(w)))
- const score=k=>{const name=norm(p[k].title);return name===query?3:name.startsWith(query)?2:name.includes(query)?1:0}
- if(query)keys.sort((a,b)=>score(b)-score(a))
- $('.results').innerHTML=rows(keys,false,true)+matches+searchGrade(words)+planned||t('Nenhum resultado. Experimente “JOIN” ou “CDC”.','No matches. Try “JOIN” or “CDC”.')
-}
-document.addEventListener('toggle',e=>{
- if(id!=='map'||!e.target.id?.startsWith('area-'))return
- const key=e.target.id
- if(!e.target.open&&location.hash.endsWith('/'+key))history.replaceState(null,'',url('map'))
- if(e.target.open)history.replaceState(null,'',url('map')+'/'+key)
-},true)
-function search(){input.value='';results();modal.showModal();input.focus()}
-document.addEventListener('focusin',e=>{if(!e.target.closest('.themeSwitch'))closeThemes()})
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeThemes(true)})
-input.oninput=results
-$('.bar').onsubmit=e=>{if(document.activeElement===input){e.preventDefault();$('.results a')?.click()}}
-document.addEventListener('click',e=>{
- const b=e.target.closest('button')
- if(!e.target.closest('.themeSwitch'))closeThemes()
- if(e.target.closest('dialog a')){modal.close();if(e.target.closest('a').hash===location.hash)position()}
- if(!b)return
- if(b.dataset.choiceTheme){appearance.choose(b.dataset.choiceTheme);closeThemes(true)}
- if(b.classList.contains('search'))search()
- if(b.dataset.lang)location.hash='/'+b.dataset.lang+'/'+id+(location.hash.split('/').slice(3).map(x=>'/'+x).join(''))
- if(b.dataset.join){joined=!!Number(b.dataset.join);$('.scene>svg').outerHTML=diagram();document.querySelectorAll('[data-join]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
- if(b.dataset.choice){answer[id]=Number(b.dataset.choice);$('.topic').outerHTML=quiz(id);document.querySelector('[data-choice="'+answer[id]+'"]').focus({preventScroll:true})}
-})
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,select,textarea,[contenteditable]')&&!modal.open&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search()}})
-function position(){
- const anchor=location.hash.split('/')[3]
- if(id==='map'&&/^area-[a-z]+$/.test(anchor)){
-  const part=document.getElementById(anchor)
-  if(part){part.open=true;part.scrollIntoView({block:'center'});return}
- }
- const row=paths[id]&&/^m[0-9]+$/.test(anchor)?document.getElementById(anchor):null
- if(row){row.parentElement.open=true;row.classList.add('found');row.scrollIntoView({block:'center'})}
- else window.scrollTo(0,0)
-}
-window.onhashchange=e=>{const previous=e.oldURL.split('#')[1]?.split('/'),next=location.hash.split('/');render();if(id==='grade'||paths[id]&&next[3]||previous?.[2]!==next[2]||previous?.[3]!==next[3])position()}
-window.addEventListener('load',position)
-render()
-</script></body></html>
+</template>
+<script src="progress.js"></script>
+<script src="portal.js"></script></body></html>

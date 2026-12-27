@@ -51,9 +51,9 @@ SELECT 'são;dois';`,[['são;dois']])
     for(const v of item.variants?.slice(1)||[])await exercise({...item,extra:v.extra||item.extra},v.sql,v.expected)
    }
   }
-  if(online)for(const k of ['ibge','world']){
+  for(const k of ['ibge','world']){
    const series=SqlLab.series(k)
-   const pack=await series[0].loader(AbortSignal.timeout(25000))
+   const pack=await series[0].loader(AbortSignal.timeout(25000),!online)
    const answers=[[[pack.states,pack.cities]],[[pack.cities,pack.cities]],pack.expected,pack.review]
    for(const [i,s] of series.entries())await exercise(s,s.answer||s.sql,answers[i],{extra:pack.sql,files:pack.files})
   }
