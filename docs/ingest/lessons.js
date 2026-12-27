@@ -103,8 +103,6 @@ CREATE TABLE change_log AS SELECT * FROM (VALUES
  QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY seq DESC) = 1
 )
 SELECT id, total FROM latest WHERE op <> 'DELETE' ORDER BY id;`
- const py=ingestFiles['ingest.py']
- const solution=py.slice(py.indexOf('def decide'),py.indexOf('def process')).trim()
  const replay=load+`from ingest import process
 
 for limits in ([3], [5], [8], [5, 8, 8]):
@@ -113,6 +111,7 @@ for limits in ([3], [5], [8], [5, 8, 8]):
  const answer=`SELECT id, version, op, amount
 FROM positions ORDER BY id;`
  function make(lang){
+  const py=Delivery.filesFor(lang)['ingest.py']
   const currency=lang?'USD':'BRL',foreign=lang?'BRL':'USD'
  const normalize=`def amount(x):
     if type(x) is int and 0 <= x <= 10**9:
@@ -309,7 +308,7 @@ print(strict, view == old, new["source"])`,'assert not strict and view==old and 
     step('Adaptação|Adapter','Como aceitar BRL sem converter USD por engano?|How do we accept USD without treating BRL as dollars?',
      'O adaptador recebe inteiros antigos e objetos novos. Corrija a validação para aceitar apenas inteiros em BRL, incluindo zero. Recuse booleanos, texto, moeda ausente e valores negativos. Anote qual versão da regra aprovaria.|The adapter receives old integers and new objects. Fix validation to accept only whole USD amounts including zero. Reject booleans, strings, missing currency and negatives. Record which rule version you would approve.',
      'Em Python, True é uma instância de int. Verifique o tipo exato. A moeda precisa ser BRL.|In Python True is an instance of int. Check its exact type. Currency must be USD.',
-     'O contrato da loja usa reais inteiros. Um valor em dólares exige outra regra de negócio, com fonte e data de câmbio. Uma conversão silenciosa alteraria o significado do saldo.|The contract uses whole dollars. An amount in reais needs a separate business rule including the rate source and date. A silent conversion would change the balance’s meaning.',
+     'O contrato da loja usa reais inteiros. Um valor em dólares exige outra regra de negócio, com fonte e data de câmbio. Uma conversão silenciosa alteraria o significado do saldo.|The contract uses whole dollars. An amount in BRL needs a separate rule specifying the exchange rate source and date. A silent conversion would change the balance’s meaning.',
      python(normalize.replace(` and x.get("currency") == "${currency}"`,'').replace('type(x) is int','isinstance(x, int)')+samples,testAmount,{solution:normalize+samples,memo:'adapter'})),
     step('Reprocessar|Redrive','Como liberar apenas a linha corrigida?|How can we redrive just the repaired row?',
      'Reabra o original da quarentena, aplique o adaptador aprovado e reenvie a linha normalizada duas vezes. Observe o primeiro crédito e o segundo processamento. Confira o valor preservado na evidência.|Read the quarantined original, apply the approved adapter and send the normalized row twice. Inspect the first credit and the second attempt. Check the retained evidence.',

@@ -26,6 +26,9 @@ const CaseFormat=(()=>{
  const timestamp=(d,lang)=>d.toLocaleString(locales[lang],{year:'numeric',month:lang?'short':'2-digit',day:lang?'numeric':'2-digit',hour:'2-digit',minute:'2-digit'})
  // Help returning students without rewriting their saved code.
  function draftNotice(source,lang){
+  if(lang&&/\b(?:entrada|programa\.py|(?:lote|corrigido|falhas)\.csv|(?:pedidos|aceitos|erros)\.json|pontual|atrasado|aberto|cancelado)\b/.test(source)){
+   return '<p class="take">Your saved draft uses names from an earlier edition. Download a copy before choosing Reset to see the current English example.</p>'
+  }
   if(!/\b(?:[a-z_]*_brl(?:_hour)?|brl(?:_per_worker_hour|_per_million_out)?)\b/.test(source))return ''
   return '<p class="take">'+(lang?
    'This draft may use older column names. Check the current example before running it. For example, amount_brl is now amount. Download your code before resetting the editor.':

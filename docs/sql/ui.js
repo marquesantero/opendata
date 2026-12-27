@@ -26,11 +26,11 @@ const SqlCourse=(()=>{
   const choice=base.variants?.[variant]
   const item=choice?{...base,...choice,extra:choice.extra||base.extra}:base
   if(modeling&&mode==='lab'){
-   item.extra=[ModelLessons.core,ModelLessons.versions,ModelLessons.regions(),ModelLessons.components].join('\n')
+   item.extra=[ModelLessons.coreFor(lang),ModelLessons.versions,ModelLessons.regionsFor(lang)(),ModelLessons.components].join('\n')
    item.sql='SELECT * FROM f_cash ORDER BY posted_on, event_id;'
   }
   const slot=online?mode+'-'+i:(modeling&&mode?'model-lab':mode)||(item.shared?'report':key+'-'+i+(variant?'-'+variant:''))
-  return {n,i,list,mode,units,modeling,variant,item,key,slot,source:item.sessions?item.sql:get(slot,item.sql),turn:0,history:[],session:'A',results:[]}
+  return {language:lang,n,i,list,mode,units,modeling,variant,item,key,slot,source:item.sessions?item.sql:get(slot,item.sql),turn:0,history:[],session:'A',results:[]}
  }
  function table({columns,rows}){
   if(!columns.length)return ''
@@ -63,7 +63,7 @@ const SqlCourse=(()=>{
  function inputs(d){
   const s=d.item
   if(s.loader)return `<div class="sqSource"><a href="${s.link}" target="_blank" rel="noopener">${s.credit} ↗</a><div id="apiState">${t('A primeira execução busca duas listas públicas. As próximas usam a mesma cópia.','The first run fetches two public lists. Later runs reuse that snapshot.')}</div></div>
-   <details class="fileRead"><summary>${t('Como os dados da API viram tabelas?','How do API records become tables?')}</summary><p>${t('O navegador separa as listas de dados da resposta JSON. O DuckDB lê cada lista com este SQL.','The browser extracts the data arrays from the JSON responses. DuckDB reads each array using this SQL.')}</p><pre>${esc(s.loadSQL)}</pre></details>`
+   <details class="fileRead"><summary>${t('Como os dados da API viram tabelas?','How do API records become tables?')}</summary><p>${t('O navegador separa as listas de dados da resposta JSON. O DuckDB lê cada lista com este SQL.','The browser extracts the data arrays from the JSON responses. DuckDB reads each array using this SQL.')}${lang&&d.mode==='ibge'?' IBGE uses Portuguese field names. For example, sigla is the state abbreviation and regiao.nome is the region name. The query translates the five region labels and preserves official place names.':''}</p><pre>${esc(s.loadSQL)}</pre></details>`
   return `<details class="fileRead"><summary>${t('Ver tabelas de partida e SQL de carga','Preview source tables and setup SQL')}</summary><div class="sqPreview">${preview()}</div>
    <details><summary>${t('Como montamos a base deste exercício?','How did we prepare this exercise?')}</summary><pre>${esc(setup(d))}</pre></details></details>
    ${d.mode?`<div class="sqSource"><label>${t('Abrir CSV, JSON ou Parquet em','Open CSV, JSON or Parquet as')} <code>imported</code> <input type="file" id="sqlFile" accept=".csv,.json,.parquet"></label><small>${t('Até 16 MB. O novo arquivo substitui imported. Os dados ficam no navegador.','Up to 16 MB. A new file replaces imported. Data stays in this browser.')}</small></div>`:''}`
@@ -339,7 +339,7 @@ const SqlCourse=(()=>{
   }
   if(!root)return
   const d=active=lesson(root.dataset.unit),parent=$('.codeMount')
-  if(d.item.loader&&previous?.mode===d.mode&&previous.pack){
+  if(d.item.loader&&previous?.mode===d.mode&&previous.pack&&previous.item.loadSQL===d.item.loadSQL&&previous.language===lang){
    d.pack=previous.pack
    showSource(d)
   }

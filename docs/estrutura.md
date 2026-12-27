@@ -2,11 +2,15 @@
 
 Proposta de arquitetura da informação e de formação. O nome ainda é provisório. [Abrir o protótipo](navegacao.html) · [Mapa da formação](navegacao.html#/pt/map) · [Guia de linguagem](guia-editorial.md) · [Pesquisa e decisões](referencias.md) · [Acervo de notebooks](modulos.md)
 
-## Moedas e datas nas duas edições
+## Idiomas, moedas e datas
 
 Use [CaseFormat](locale.js) nas telas. Na Farol, `amount` indica o preço na moeda da edição e `amount_cents` indica centavos. Consulte o [guia editorial](guia-editorial.md) para dados de fontes externas. Mantenha os campos dos arquivos e do código iguais nos dois idiomas.
 
 Com o servidor local e o Chromium configurados como nos testes de SQL, execute `node tools/sql-web/check-locale.mjs`. O teste percorre as aulas, alterna idiomas e executa os contratos de moeda em Python e SQL.
+
+Para verificar a versão em inglês, execute `node tools/sql-web/check-english.mjs` com o mesmo servidor e Chromium. O teste percorre as telas, lê exemplos e executa as soluções de Python e SQL. Acrescente `--online` para consultar também as APIs do IBGE e do Banco Mundial. Os campos originais do IBGE ficam no SQL de preparação. A consulta apresenta os nomes das regiões em inglês.
+
+Depois de regenerar qualquer kit de P07 a P12, rode `python3 tools/dados_zips_en.py --write`. O kit em inglês usa os mesmos dados e programas e inclui só a seção em inglês do README. Essa seção começa no segundo título de nível 1 e deve conter todos os comandos necessários.
 
 ## Uma entrada para cada intenção
 
@@ -39,7 +43,7 @@ A [oficina de Python](navegacao.html#/pt/grade/02.01) parte do caixa da loja e t
 
 O [editor CodeMirror](https://codemirror.net/) é carregado ao abrir a primeira atividade de programação. A primeira execução carrega o [Pyodide](https://pyodide.org/en/stable/usage/webworker.html) local, cerca de 17 MB. Um worker executa o código em um iframe com origem isolada, sem acesso de rede para os programas. O interpretador recebe cópias dos arquivos da aula. A saída exibida tem limite de 16 mil caracteres e o tempo de execução é de sete segundos após o carregamento. Depois de cada tentativa, um novo interpretador pode ficar preparado por até 90 segundos. Evite colar informações pessoais ou código desconhecido. Os testes são formativos e não constituem um sistema antifraude.
 
-Para reproduzir os exemplos no computador, baixe os arquivos do projeto na mesma pasta e execute `python programa.py lote.csv` e `python teste.py`. O projeto verifica IDs presentes, a data de compra, o formato do preço e a primeira ocorrência válida por ID. É um exercício com arquivos locais. Não cobre publicação atômica nem todo o contrato de um serviço real.
+Para reproduzir os exemplos no computador, baixe os arquivos do projeto na mesma pasta e execute `python programa.py lote.csv` e `python teste.py`. Na edição em inglês, use `python program.py batch.csv` e `python test.py`. O projeto verifica IDs presentes, a data de compra, o formato do preço e a primeira ocorrência válida por ID. É um exercício com arquivos locais. Não cobre publicação atômica nem todo o contrato de um serviço real.
 
 ### Manutenção da área 02
 

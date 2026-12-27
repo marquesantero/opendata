@@ -4,6 +4,7 @@ import subprocess
 import sys
 import tempfile
 from pathlib import Path
+from dados_zips_en import english_guide
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 docs = Path(__file__).resolve().parents[1] / "docs"
@@ -25,6 +26,7 @@ bundle = json.loads(subprocess.check_output(["node", "-e", script], cwd=docs,
                                           input=json.dumps(source).encode()))
 source.update(bundle["sql"])
 js = "// tools/dados_produto.py --write\nconst productKit = " + json.dumps(source, ensure_ascii=False) + "\n"
+js += "const productGuideEN = " + json.dumps(english_guide(source["README.md"], "P12"), ensure_ascii=False) + "\n"
 data = source | bundle["inputs"]
 for name in ("orders.csv", "items.csv", "payments.csv", "events.jsonl", "runs.csv"):
     assert data[name] == (docs / "caso" / name).read_text(encoding="utf-8")

@@ -11,7 +11,7 @@ try{
   let count=0
   for(const [i,group] of suite.entries())for(const [j,item] of group.entries()){
    const other=english[i][j],k=[i,j]
-   if(!other.title||!other.body||item.code!==other.code||other.solution!==item.solution||!other.tip||!other.why)problems.push([k,'EN'])
+   if(!other.title||!other.body||item.code?.replaceAll("'Centro'","'Downtown'").replaceAll("'Praia'","'Beach'")!==other.code||other.solution!==item.solution||!other.tip||!other.why)problems.push([k,'EN'])
    if(!item.kind)continue
    if(item.kind==='sql'){
     const data=await SqlEngine.run({files:ProcessUI.files(()=>null),setup:item.extra,sql:item.solution||item.code})

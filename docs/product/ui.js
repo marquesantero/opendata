@@ -31,7 +31,7 @@ const ProductUI=(()=>{
     <p>${t('Extraia o kit em uma pasta nova. Com Python 3.10 ou posterior, rode os comandos abaixo nessa pasta. É uma simulação com dados sintéticos. Nada é enviado a terceiros.','Unzip the kit into a fresh folder. Run the commands below there using Python 3.10 or later. This is a synthetic simulation. Nothing is sent to third parties.')}</p>
     <pre>python3 release.py
 python3 verify.py</pre>
-    <a class="clKit" download href="product/P12.zip">${t('Baixar o kit de referência','Download the reference kit')} · P12.zip ↓</a>
+    <a class="clKit" download href="product/${lang?'en/':''}P12.zip">${t('Baixar o kit de referência','Download the reference kit')} · P12.zip ↓</a>
    </details><div class="saved">${saved?t('Rascunhos e decisões salvos neste navegador.','Drafts and decisions saved in this browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div></article></div>`
  }
  function guide(d){
@@ -192,7 +192,8 @@ python3 verify.py</pre>`
   const report=['Farol · P12',CaseFormat.date(record.as_of,lang)+' · '+record.currency,draft(p)?t('Rascunho','Draft'):t('Para revisão','For review'),reviewMode()[p.method],'',
    ...prompts().flatMap((q,i)=>[q,text[E.keys[i]],'']),...rubric().map((q,i)=>q+' — '+rating()[p.ratings[i]]),'',
    ...Object.entries(record.course_notes).filter(([,v])=>v).flatMap(([k,v])=>[k,v,''])].join('\n')
-  const zip=E.zip({...productKit,...E.files(),'P12.json':JSON.stringify(record,null,2),'P12.txt':report})
+  const guide=lang?productGuideEN:productKit['README.md']
+  const zip=E.zip({...productKit,...E.files(),'README.md':guide,'P12.json':JSON.stringify(record,null,2),'P12.txt':report})
   const link=document.createElement('a')
   link.download=draft(p)?'P12-draft.zip':'P12-Farol.zip'
   link.href=URL.createObjectURL(zip);link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)

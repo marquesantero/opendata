@@ -1,10 +1,10 @@
 const ModelLessons=(()=>{
  const topic=['contrato grão estorno grain refund','fato dimensão estrela star schema unknown key','corte calendário atraso cutoff calendar late data','scd type 1 type 2 intervalos vigência gaps overlaps','indicador camada semântica ticket médio saldo razão semantic layer weighted average','revisão snapshot versão fechamento restatement','reconciliação ponte relatório reconciliation bridge']
- const core=`CREATE VIEW d_day AS
+ const coreFor=lang=>`CREATE VIEW d_day AS
 SELECT d::DATE AS day_id, strftime(d, '%Y-%m') AS period
 FROM generate_series(DATE '2026-01-30', DATE '2026-02-09', INTERVAL 1 DAY) cal(d);
 CREATE TABLE d_store (store_id VARCHAR PRIMARY KEY, store_name VARCHAR);
-INSERT INTO d_store VALUES ('007','Farol Centro'),('7','Farol Praia'),('?','?');
+INSERT INTO d_store VALUES ('007','Farol ${lang?'Downtown':'Centro'}'),('7','Farol ${lang?'Beach':'Praia'}'),('?','?');
 CREATE VIEW f_order AS
 SELECT order_id, store_id, ordered_on, amount AS sales
 FROM orders WHERE canceled = 0;
@@ -18,14 +18,14 @@ SELECT p.event_id, p.order_id, o.store_id, p.posted_on,
        CASE WHEN p.event_id = 'E09' THEN DATE '2026-02-09'
             ELSE p.posted_on END AS available_on
 FROM payments p JOIN orders o USING (order_id);`
- const regions=(start='02-01',end='02-01')=>`CREATE TABLE store_history (
+ const regionsFor=lang=>(start='02-01',end='02-01')=>`CREATE TABLE store_history (
   version_id INTEGER PRIMARY KEY, store_id VARCHAR, region VARCHAR,
   valid_from DATE, valid_to DATE
 );
 INSERT INTO store_history VALUES
-  (1,'007','Norte','2025-01-01','2026-${end}'),
-  (2,'007','Sul','2026-${start}',NULL),
-  (3,'7','Leste','2025-01-01',NULL);`
+  (1,'007','${lang?'North':'Norte'}','2025-01-01','2026-${end}'),
+  (2,'007','${lang?'South':'Sul'}','2026-${start}',NULL),
+  (3,'7','${lang?'East':'Leste'}','2025-01-01',NULL);`
  const versions=`CREATE TABLE releases (edition VARCHAR PRIMARY KEY, cutoff DATE, reason VARCHAR);
 INSERT INTO releases VALUES
  ('v1','2026-02-08','initial'), ('v2','2026-02-09','late E09');
@@ -79,6 +79,8 @@ SELECT 'cash', COUNT(*), COUNT(DISTINCT event_id) FROM f_cash
 ORDER BY fact;`
  const keys=[['cash',8,8],['items',8,8],['orders',7,7]]
  function make(lang){
+  const core=coreFor(lang),regions=regionsFor(lang)
+  const north=lang?'North':'Norte',south=lang?'South':'Sul'
   const L=s=>s.split('|')[lang]
   const step=(label,title,task,sql,expected,tip,why,options={})=>({label:L(label),title:L(title),task:L(task),sql,expected,tip:L(tip),why:L(why),extra:core,...options})
   const toggle=(name,sql,expected,extra)=>({name:L(name),sql,expected,extra})
@@ -196,18 +198,18 @@ FROM f_cash WHERE available_on > posted_on;`,[['E09','2026-02-06','2026-02-09',3
    ],
    [
     step('Cadastro|Directory','A loja mudou. O passado muda junto?|Should old sales move with the store?',
-     'A loja 007 passou da região Norte para a Sul em 1º de fevereiro. A consulta usa só o cadastro atual. Em qual região ficou a venda de janeiro? Para que pergunta isso seria útil?|Store 007 moved from Norte to Sul on February 1. The query uses only current details. Which region gets the January sale? When would that be useful?',
+     'A loja 007 passou da região Norte para a Sul em 1º de fevereiro. A consulta usa só o cadastro atual. Em qual região ficou a venda de janeiro? Para que pergunta isso seria útil?|Store 007 moved from the North region to the South region on February 1. The query uses only current details. Which region gets the January sale? When would that be useful?',
      `SELECT o.order_id, h.region
 FROM f_order o JOIN store_history h USING (store_id)
 WHERE o.store_id = '007' AND h.valid_to IS NULL
-ORDER BY o.order_id;`,[[1001,'Sul'],[1004,'Sul'],[1006,'Sul'],[1008,'Sul']],
+ORDER BY o.order_id;`,[[1001,south],[1004,south],[1006,south],[1008,south]],
      'A versão sem data final é a atual nesta base.|The open-ended version is current here.',
      'Na SCD tipo 1, a dimensão mantém o valor atualizado. Isso ajuda a corrigir um erro de grafia ou analisar a carteira de hoje. Usar só a versão atual aqui simula esse resultado. Para avaliar a equipe da época, precisamos do histórico.|A Type 1 slowly changing dimension keeps the updated value. It suits spelling corrections or today’s portfolio. Selecting the current row here simulates that result. To evaluate past teams, we need history.',history),
     step('Vigência|Validity','Quem atendia a loja na data da compra?|Who managed the store at purchase time?',
      'A dimensão agora guarda versões. Siga o pedido 1001 e depois o 1004. O que acontece exatamente em 1º de fevereiro?|The dimension keeps versions. Trace 1001, then 1004. What happens exactly on February 1?',
      `SELECT o.order_id, o.ordered_on, h.region
 ${asof}
-WHERE o.store_id = '007' ORDER BY o.order_id;`,[[1001,'2026-01-30','Norte'],[1004,'2026-02-01','Sul'],[1006,'2026-02-02','Sul'],[1008,'2026-02-04','Sul']],
+WHERE o.store_id = '007' ORDER BY o.order_id;`,[[1001,'2026-01-30',north],[1004,'2026-02-01',south],[1006,'2026-02-02',south],[1008,'2026-02-04',south]],
      'O início entra no intervalo. O fim já pertence ao próximo período.|The start is included. The end belongs to the next period.',
      'Na SCD tipo 2, o código de negócio continua 007. Cada versão recebe sua própria chave. O intervalo [início, fim) permite que uma versão termine no mesmo dia em que outra começa.|In a Type 2 dimension the business code remains 007. Each version gets its own key. The interval [start, end) lets one version end on the day the next begins.',{...history,panel:'span'}),
     step('Teste|Check','Quantas regiões o pedido encontrou?|How many regions matched the order?',
@@ -320,5 +322,5 @@ SELECT (SELECT SUM(cash) FROM published WHERE edition='v1') AS first_total,
    ]
   ]
  }
- return {make,topic,core,versions,regions,components}
+ return {make,topic,coreFor,versions,regionsFor,components}
 })()

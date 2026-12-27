@@ -37,7 +37,7 @@ const SecurityUI=(()=>{
    <div class="travel">${prev+next}</div>
    <details class="deeper"><summary>${t('Como repetir o laboratório fora do portal?','How do I run this outside the portal?')}</summary>
     <p>${t('O laboratório usa pedidos sintéticos, identidades fictícias e permissões simuladas. Não altera contas, não envia relatórios e não exige credenciais. A regra de cinco pedidos e os prazos são escolhas deste exercício.','These labs use synthetic orders, fictional identities and simulated access. No accounts are changed, no reports sent and no credentials required. The group size and retention periods are exercise policies.')}</p>
-    <a class="secKit" download href="security/P09.zip">${t('Baixar o kit de estudo interno','Download the internal study kit')} · P09.zip ↓</a>
+    <a class="secKit" download href="security/${lang?'en/':''}P09.zip">${t('Baixar o kit de estudo interno','Download the internal study kit')} · P09.zip ↓</a>
     <p>${t('Para aprofundar','Further reading')} · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP · Authorization</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">Logging</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">Secrets Management</a> · <a href="https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyonprotectingconfidentialityintablesofbirthanddeathstatistics">ONS · Disclosure control</a>.</p>
    </details><div class="saved">${saved?t('Rascunhos e projeto salvos neste navegador.','Drafts and project saved in this browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div></article></div>`
  }
@@ -50,7 +50,7 @@ const SecurityUI=(()=>{
  const chips=(arr,current,key)=>`<div class="secChecks">${arr.map(x=>b(key+'-'+x,(current.includes(x)?'✓ ':'+ ')+x,false,current.includes(x))).join('')}</div>`
  const card=(name,value,description)=>`<div class="secCard"><span>${name}</span><strong>${value}</strong><small>${description}</small></div>`
  const decision=ok=>ok?t('Permitido','Allowed'):t('Negado','Denied')
- const storeTable=()=>table([t('Loja','Store'),t('Elegíveis','Eligible'),t('No prazo','On time')],S.stores.map(x=>[x.code+(x.code==='007'?' · Centro':' · Praia'),x.n,x.hits]))
+ const storeTable=()=>table([t('Loja','Store'),t('Elegíveis','Eligible'),t('No prazo','On time')],S.stores.map(x=>[x.code+(x.code==='007'?t(' · Centro',' · Downtown'):t(' · Praia',' · Beach')),x.n,x.hits]))
  const label=key=>({
   order_id:t('Pedido','Order'),store_id:t('Loja','Store'),ordered_on:t('Data da venda','Order date'),amount:t('Valor','Amount'),canceled:t('Cancelado','Canceled'),due_on:t('Prazo','Deadline'),delivered_on:t('Entrega','Delivery'),contact:t('Contato','Contact')
  })[key]
@@ -76,7 +76,7 @@ const SecurityUI=(()=>{
   const who=S.roles[s.who],res=S.resources[s.res],verb=S.actions[s.verb]
   const permit=(x,y)=>S.allowed(S.evaluate(who,x,y,10))
   return setPick(s,'who',t('Identidade','Identity'),S.roles)+
-   `<p>${[t('Serviço de ingestão','Ingestion service'),t('Operação da loja Centro','Centro operations'),t('Analista interna','Internal analyst'),t('Gestora dos dados','Data owner'),t('Transportadora com autorização vigente','Carrier with a current grant')][s.who]}</p>
+   `<p>${[t('Serviço de ingestão','Ingestion service'),t('Operação da loja Centro','Downtown operations'),t('Analista interna','Internal analyst'),t('Gestora dos dados','Data owner'),t('Transportadora com autorização vigente','Carrier with a current grant')][s.who]}</p>
    <div class="secMatrix"><div><b>${t('Recurso','Resource')}</b>${[t('Ler','Read'),t('Gravar','Append'),t('Aprovar','Approve')].map(x=>`<b>${x}</b>`).join('')}</div>
     ${S.resources.map((x,i)=>`<div><span>${x}</span>${S.actions.map((a,j)=>`<button data-sec="cell-${i}${j}" aria-label="${x} · ${a} · ${decision(permit(x,a))}" class="${permit(x,a)?'yes':''}" aria-pressed="${s.res===i&&s.verb===j}">${permit(x,a)?'✓':'×'}</button>`).join('')}</div>`).join('')}</div>`+
    note(`${decision(permit(res,verb))} · ${who} → ${verb} → ${res}`)+`<p>${t('Selecione uma célula para testar. A entrada é landing, a fila da loja é schedule_007 e grants é a lista de autorizações.','Select a cell to test. Landing holds the input, schedule_007 is the store queue and grants holds permissions.')}</p>`
@@ -85,7 +85,7 @@ const SecurityUI=(()=>{
   const r=S.orders.find(x=>x.order_id===['1008','1007'][s.order])
   const ok=r.store_id==='007'&&!s.contact
   return `<details><summary>${t('Cenário de teste · fila interna da rede','Test fixture · internal network queue')}</summary>${table(['order_id','store_id','due_on'],S.eligible.filter(x=>!x.delivered_on).map(x=>[x.order_id,x.store_id,x.due_on]))}</details>`+
-   setPick(s,'order',t('Solicitação de ops_007','Request by ops_007'),['1008 · Centro','1007 · Praia'])+pick(s,'contact',[t('Fila de entregas','Delivery queue'),t('Incluir contato','Include contact')])+
+   setPick(s,'order',t('Solicitação de ops_007','Request by ops_007'),t(['1008 · Centro','1007 · Praia'],['1008 · Downtown','1007 · Beach']))+pick(s,'contact',[t('Fila de entregas','Delivery queue'),t('Incluir contato','Include contact')])+
    (ok?table(['order_id','store_id','due_on'],[[r.order_id,r.store_id,r.due_on]]):note(s.order?t('Negado. Esta compra pertence a outra loja.','Denied. Another store owns this order.'):t('Negado. O perfil não inclui contatos.','Denied. This role excludes contacts.')))
  }
  const reasons=()=>({pending:t('Antes do início','Too early'),expired:t('Prazo encerrado','Expired'),ticket:t('Acesso temporário','Temporary grant'),disabled:t('Identidade inativa','Identity disabled'),denied:t('Sem autorização','No grant'),revoked:t('Revogado','Revoked')})
@@ -178,15 +178,15 @@ const SecurityUI=(()=>{
  }
  function disclose(s,p){
   const [a]=S.stores,n=S.total,prior=!!s.prior
-  return storeTable()+pick(s,'prior',[t('Sem envio anterior','No previous release'),t('Centro já divulgado','Centro already shared')])+
+  return storeTable()+pick(s,'prior',[t('Sem envio anterior','No previous release'),t('Centro já divulgado','Downtown data already shared')])+
    (prior?`<p>${t('O que o parceiro descobre ao combinar as duas entregas?','What can the partner learn from both releases?')}</p>
-     <div class="secDiff"><div><span></span><span>${t('Rede','Network')}</span><span>Centro</span><strong>Praia</strong></div>
+     <div class="secDiff"><div><span></span><span>${t('Rede','Network')}</span><span>${t('Centro','Downtown')}</span><strong>${t('Praia','Beach')}</strong></div>
      <div><span>${t('Elegíveis','Eligible')}</span><b>${n.n}</b><b>− ${a.n}</b><strong>= ${n.n-a.n}</strong></div>
      <div><span>${t('No prazo','On time')}</span><b>${n.hits}</b><b>− ${a.hits}</b><strong>= ${n.hits-a.hits}</strong></div></div>`:
      card(t('Rede inteira','Whole network'),t('4 no prazo em 7 elegíveis','4 on time out of 7 eligible'),t('Nenhum resultado por loja foi divulgado neste cenário.','No store result was released in this scenario.')))+
    `<p>${t('Simule os dois cenários. A última escolha válida define o arquivo do parceiro.','Test both scenarios. The last valid selection determines the partner file.')}</p>`+
    group(b('stores',t('Enviar por loja','Send by store'),false,false)+b('network',t('Só a rede','Network only'),false,p.choice==='network')+b('hold',t('Reter os números','Withhold the figures'),false,p.choice==='hold'))+
-   `<p>${p.tried.includes('network')?'✓':'○'} ${t('Sem envio anterior','No previous report')} · ${p.tried.includes('hold')?'✓':'○'} ${t('Centro já divulgado','Centro already shared')}</p>`+
+   `<p>${p.tried.includes('network')?'✓':'○'} ${t('Sem envio anterior','No previous report')} · ${p.tried.includes('hold')?'✓':'○'} ${t('Centro já divulgado','Downtown data already shared')}</p>`+
    note(s.message||(p.choice?t('Decisão registrada.','Decision recorded.'):t('Teste uma saída para este cenário.','Try a release for this scenario.')))
  }
  function proof(s,p){
@@ -252,7 +252,7 @@ const SecurityUI=(()=>{
    const result=S.review(k,s.prior)
    p.logs=[];p.choice=null
    if(result==='small')s.message=t('Bloqueado. As duas lojas têm menos de cinco pedidos.','Blocked. Both stores have fewer than five orders.')
-   else if(result==='difference')s.message=t('Bloqueado. O total permitiria reconstruir os dados de Praia.','Blocked. A total would reveal Praia’s figures.')
+   else if(result==='difference')s.message=t('Bloqueado. O total permitiria reconstruir os dados de Praia.','Blocked. A total would reveal the Beach store’s figures.')
    else if(!s.prior&&k==='hold')s.message=t('Neste cenário, procure a saída agregada permitida pela regra da Farol.','In this scenario find the aggregate allowed by Farol’s policy.')
    else{
     p.choice=k

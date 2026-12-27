@@ -325,6 +325,7 @@ function render(){
  const p=catalog();id=Object.hasOwn(p,k)?k:'home'
  activeTrack=Object.hasOwn(tracks,path)&&tracks[path][6].includes(id)?path:null
  document.documentElement.lang=t('pt-BR','en-US')
+ document.querySelector('meta[name="description"]').content=t('Aprenda engenharia de dados com 12 projetos, aulas em português e inglês e laboratórios de Python e SQL no navegador.','Learn data engineering with 12 projects, lessons in English and Portuguese, and hands-on Python and SQL labs in your browser.')
  document.title=(p[id]?.title||t('Engenharia de dados','Data engineering'))+' · Open Data'
  $('header').innerHTML=`<a class="logo" href="${url('home')}">${logo}Open Data</a><nav>${topKeys.map(i=>`<a href="${url(i)}" class="${sectionOf(id,p)===i?'current':''}">${p[i].title}</a>`).join('')}</nav><div class="tools"><button class="search" aria-label="${t('Buscar','Search')}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.3" cy="8.3" r="6.5"/><path d="m13.2 13.2 5 5"/></svg><span>${t('Buscar','Search')}</span><kbd>/</kbd></button>${themeControl()}<div class="lang"><button data-lang="pt" aria-label="Português" aria-pressed="${!lang}">PT</button><button data-lang="en" aria-label="English" aria-pressed="${!!lang}">EN</button></div></div>`
  appearance.apply()

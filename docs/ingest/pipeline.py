@@ -71,7 +71,7 @@ def process(lines, passes):
 if __name__ == "__main__":
     lines = Path("events.jsonl").read_text(encoding="utf-8").splitlines()
     report = process(lines, [5, len(lines), len(lines)])
-    Path("aceitos.json").write_text(json.dumps(report, ensure_ascii=False,
+    Path("accepted.json").write_text(json.dumps(report, ensure_ascii=False,
                                     indent=2), encoding="utf-8")
     print(report["state"])
     print("balance", report["balance"], "· quarantine", len(report["quarantine"]))

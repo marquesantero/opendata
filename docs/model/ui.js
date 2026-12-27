@@ -50,7 +50,7 @@ const ModelUI=(()=>{
    case 'cut':content=dim(t('6 fev · E09','Feb 6 · E09'),v?t('9 fev · Incluído','Feb 9 · Included'):t('8 fev · Ainda ausente','Feb 8 · Missing'),v?'− '+CaseFormat.money(20,lang):'—');break
    case 'star':content=`<div class="modelStar">${star()}</div>`;break
    case 'contract':content=contract(get);break
-   case 'span':content=`<div class="modelSpan"><span></span>${(lang?['Jan 30','Jan 31','Feb 1','Feb 2']:['30 jan','31 jan','1 fev','2 fev']).map(x=>`<b>${x}</b>`).join('')}<span>Norte</span><i style="grid-column:2/${v===1?5:4}"></i><span>Sul</span><i style="grid-column:${v===2?5:4}/6"></i></div>`;break
+   case 'span':content=`<div class="modelSpan"><span></span>${(lang?['Jan 30','Jan 31','Feb 1','Feb 2']:['30 jan','31 jan','1 fev','2 fev']).map(x=>`<b>${x}</b>`).join('')}<span>${t('Norte','North')}</span><i style="grid-column:2/${v===1?5:4}"></i><span>${t('Sul','South')}</span><i style="grid-column:${v===2?5:4}/6"></i></div>`;break
    case 'weight':content=`<label class="modelRange">${t('Quantas vezes repetir as três compras da loja 7?','How many times should we repeat store 7’s three orders?')}<input type="range" min="1" max="8" value="1" id="batchCopies"></label><output id="weights"></output>`;break
    case 'bridge':content=bridge();break
   }

@@ -1,6 +1,7 @@
 """Gera a cópia do laboratório para o navegador e o kit do projeto P07."""
 import json
 from pathlib import Path
+from dados_zips_en import english_guide
 import sys
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
@@ -9,6 +10,7 @@ folder = docs / "delivery"
 files = {name: (folder / name).read_text(encoding="utf8")
          for name in ("job.py", "params.json", "test_job.py", "README.md", "Dockerfile", "main.tf")}
 src = "// tools/dados_entrega.py --write\nconst jobFiles = " + json.dumps(files, ensure_ascii=False, indent=2) + "\n"
+src += "const jobGuideEN = " + json.dumps(english_guide(files["README.md"], "P07"), ensure_ascii=False) + "\n"
 files["events.jsonl"] = (docs / "caso/events.jsonl").read_text()
 files["ingest.py"] = (docs / "ingest/pipeline.py").read_text()
 files[".dockerignore"] = "*\n!job.py\n!ingest.py\n!Dockerfile\n"
