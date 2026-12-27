@@ -46,7 +46,7 @@ function visit(id){if(reached.has(id))return;reached.add(id);ids.get(id).require
 visit('P12')
 assert.equal(reached.size,ids.size,'Há etapas que não chegam ao projeto final')
 for(const [k,v] of Object.entries(guidedLinks)){
- assert(ids.has(k)&&[html,src('curriculo.js')].some(s=>s.includes("'"+v+"'")||s.includes(' '+v+':[')),k)
+ assert(ids.has(k)&&[html,src('portal.js'),src('curriculo.js')].some(s=>s.includes("'"+v+"'")||s.includes(' '+v+':[')),k)
 }
 for(const lang of ['pt','en']){
  const l=lang==='pt'?0:1,t=(pt,en)=>l?en:pt

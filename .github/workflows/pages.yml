@@ -10,8 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  validate:
-    name: Validar portal
+  materials:
+    name: Conteúdo e pacotes
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
@@ -36,7 +36,11 @@ jobs:
         with:
           path: _site
   browser:
-    name: Navegador e runtimes
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    name: Navegador e runtimes ${{ matrix.shard }}
     runs-on: ubuntu-latest
     timeout-minutes: 22
     steps:
@@ -47,10 +51,24 @@ jobs:
         with:
           node-version: '22.22.1'
       - run: make setup
-      - run: make reproduce browser
+      - run: make reproduce
+        if: matrix.shard == 0
+      - run: make browser
+        env:
+          BROWSER_SHARD: ${{ matrix.shard }}
+  validate:
+    name: Validar portal
+    needs: [materials, browser]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Exigir todos os testes
+        run: |
+          test "${{ needs.materials.result }}" = success
+          test "${{ needs.browser.result }}" = success
   deploy:
     name: Publicar no GitHub Pages
-    needs: [validate, browser]
+    needs: validate
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10

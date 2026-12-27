@@ -1,0 +1,5 @@
+name: giro
+version: "1.0.0"
+profile: giro
+model-paths: ["models"]
+test-paths: ["tests"]

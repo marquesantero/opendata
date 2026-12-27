@@ -19,3 +19,6 @@ jobs:
           node-version: '22.22.1'
       - run: make setup
       - run: make online
+      - name: Conferir referências externas
+        if: always()
+        run: python3 tools/check_portal.py --online

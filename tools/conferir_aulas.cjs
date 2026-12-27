@@ -5,7 +5,7 @@ const {runInNewContext}=require('node:vm')
 const assert=require('node:assert/strict')
 const read=f=>readFileSync(resolve(__dirname,'../docs',f),'utf8')
 const scripts=[...read('navegacao.html').matchAll(/<script src="([^"]+)"><\/script>/g)]
-const src=scripts.map(m=>read(m[1])).join('\n')
+const src=scripts.filter(m=>!["appearance.js","portal.js","progress.js"].includes(m[1])).map(m=>read(m[1])).join('\n')
 const format=runInNewContext(read('locale.js')+'\n;CaseFormat')
 assert.equal(format.money(1234.5,0,2),'R$ 1.234,50')
 assert.equal(format.money(-1234.5,1,2),'-$1,234.50')

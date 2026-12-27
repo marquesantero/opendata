@@ -6,14 +6,14 @@
 
 - [x] A1 · Makefile, tools/browser.py e workflows de PR, publicação e APIs. Runtimes reconstruídos sem diferenças.
 - [x] A2 · LICENSE, Dependabot e make kits. Doze pacotes regenerados e conferidos.
-- [ ] B1 · Segurança, acessibilidade e navegação
-- [ ] B2 · Persistência e carregamento do portal
-- [ ] C1 · Fundamentos executáveis de Python e SQL
-- [ ] C2 · Mapa, diagnóstico e esforço de estudo
-- [ ] D1 · Revisões com dados inéditos e retomada
-- [ ] D2 · Privacidade e práticas com ferramentas reais
-- [ ] D3 · Entrega técnica independente e reprodução
-- [ ] E1 · Guia docente, rubrica, edição e piloto preparado
+- [x] B1 · Política de conteúdo, foco e busca. check-portal passa com três temas, dados de CSV e navegação por teclado.
+- [x] B2 · Backup com replay de checkpoint e carregamento de oficinas sob demanda. A página inicial preserva o farol.
+- [x] C1 · Seis práticas Python e quatro SQL. check-study executa as respostas nos dois idiomas.
+- [x] C2 · Doze diagnósticos, seis atalhos, 61 referências e estimativas editoriais por aula e projeto.
+- [x] D1 · Dezesseis cenários nos quatro projetos de fechamento de bloco e retomada após três dias.
+- [x] D2 · Caso LGPD, capturas públicas e kit local. SQLite confirmou rollback e replay. Spark local somou 2400. dbt passou nos quatro passos e bloqueou o conflito.
+- [x] D3 · Giro no P12. check-field reproduziu a falha inicial, a solução e a entrega dos dois idiomas.
+- [x] E1 · Ficha para impressão e respostas comentadas na grade. [Protocolo de piloto](PILOTO.md) preparado.
 - [ ] E2 · Validação integrada e publicação
 
 ## Acompanhar depois da entrega

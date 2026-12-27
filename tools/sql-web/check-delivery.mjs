@@ -6,6 +6,7 @@ try{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto((process.env.PORTAL||'http://127.0.0.1:18746/navegacao.html')+'#/pt/home')
+ await p.evaluate(()=>loadWorkshops())
  const checks=await p.evaluate(async()=>{
   const problems=[],suite=OpsLessons.make(0),english=OpsLessons.make(1)
   let count=0

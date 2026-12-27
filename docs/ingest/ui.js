@@ -76,7 +76,7 @@ const IngestCourse=(()=>{
   const s=d.state,dir=s.live
   return `<a href="${Delivery.endpoint}1" target="_blank" rel="noopener">World Bank · Country API ↗</a>`+
    stats([[t('Páginas','Pages'),(dir.next-1)+' / '+(dir.pages||'—')],[t('Registros','Records'),dir.rows.length+' / '+(dir.total||'—')],['Checkpoint',dir.done?'✓':dir.next]])+
-   group(btn('fetch',t('Buscar página','Fetch page'),s.fetching||dir.done)+btn('all',t('Retomar até o fim','Resume to end'),s.fetching||dir.done)+(s.fetching?btn('abort',t('Parar','Stop')):'')+btn('live-reset',t('Reiniciar','Reset'),s.fetching)+(dir.rows.length?dl('directory.json'):''))+
+   group(btn('sample',s.sample?t('Cópia de 27/12/2026 · usar API','Dec 27, 2026 snapshot · switch to API'):t('Usar cópia de 27/12/2026','Use Dec 27, 2026 snapshot'),s.fetching||dir.rows.length>0)+btn('fetch',t('Buscar página','Fetch page'),s.fetching||dir.done)+btn('all',t('Retomar até o fim','Resume to end'),s.fetching||dir.done)+(s.fetching?btn('abort',t('Parar','Stop')):'')+btn('live-reset',t('Reiniciar','Reset'),s.fetching)+(dir.rows.length?dl('directory.json'):''))+
    `<p role="status">${esc(s.notice||t('A primeira página usa uma conexão real. O checkpoint fica nesta aba.','Page one uses a live connection. The checkpoint stays in this tab.'))}</p>`+
    (dir.rows.length?table(['ID',t('Nome','Name'),t('Página','Page')],dir.rows.slice(-3).map(x=>[x.id,x.name,x.page])):'')
  }
@@ -326,7 +326,7 @@ const IngestCourse=(()=>{
     d.request=new AbortController()
     const timer=setTimeout(()=>d.request.abort(),20000)
     let next
-    try{next=await Delivery.page(s.live,d.request.signal)}finally{clearTimeout(timer)}
+    try{next=await Delivery.page(s.live,d.request.signal,s.sample)}finally{clearTimeout(timer)}
     if(active!==d)return
     s.live=next
     s.notice=next.done?t('Contagem e códigos conferidos. Execute o SQL.','Total and keys checked. Run the SQL.'):t('Página guardada. Você já pode retomar.','Page saved. Ready to resume.')
@@ -366,6 +366,7 @@ const IngestCourse=(()=>{
   const b=e.target.closest('.ingestCourse button'),d=active
   if(!b||!d)return
   const {ing:k,igStep:i}=b.dataset,s=d.state
+  if(k==='sample'){s.sample=!s.sample;s.notice=s.sample?t('Cópia local selecionada. Busque uma página.','Local snapshot selected. Fetch one page.'):'';refresh(d);return}
   if(k==='live-lab'){
    set('05.03','3')
    if(!location.hash.endsWith('/api')){location.hash=courseLink('05.03')+'/api';return}

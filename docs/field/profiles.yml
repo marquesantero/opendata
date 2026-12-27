@@ -1,0 +1,7 @@
+giro:
+  target: practice
+  outputs:
+    practice:
+      type: duckdb
+      path: giro.duckdb
+      threads: 2
