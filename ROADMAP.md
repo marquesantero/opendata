@@ -4,7 +4,7 @@
 
 ## Entregas locais
 
-- [x] A1 · Makefile, tools/browser.py e workflows de PR, publicação e APIs. Runtimes reconstruídos sem diferenças.
+- [x] A1 · Makefile, tools/browser.py e workflows de PR, publicação e APIs. Runtimes conferidos com duas distribuições do Node 22.22.1. O SQL usa SHA-256 do WebAssembly descompactado para separar o conteúdo da variação do gzip.
 - [x] A2 · LICENSE, Dependabot e make kits. Doze pacotes regenerados e conferidos.
 - [x] B1 · Política de conteúdo, foco e busca. check-portal passa com três temas, dados de CSV e navegação por teclado.
 - [x] B2 · Backup com replay de checkpoint e carregamento de oficinas sob demanda. A página inicial preserva o farol.

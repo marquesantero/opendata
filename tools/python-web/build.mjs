@@ -4,7 +4,7 @@ import {readFileSync as read,writeFileSync as write,existsSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-const dest='../../docs/python/'
+const dest=process.env.RUNTIME_DEST||'../../docs/python/'
 const lib='node_modules/pyodide/'
 const text=p=>read(p,'utf8')
 const runtime={worker:text('worker.mjs'),loader:text(lib+'pyodide.mjs'),asm:text(lib+'pyodide.asm.mjs'),wasm:read(lib+'pyodide.asm.wasm','base64'),stdlib:read(lib+'python_stdlib.zip','base64'),lock:JSON.parse(text(lib+'pyodide-lock.json'))}

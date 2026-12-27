@@ -14,6 +14,6 @@ kits:
 runtimes:
 	node tools/python-web/build.mjs
 	node tools/sql-web/build.mjs
-reproduce: runtimes
-	git diff --exit-code --stat HEAD -- docs/python docs/sql
+reproduce:
+	node tools/reproduce.mjs
 verify: check reproduce browser

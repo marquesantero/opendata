@@ -4,7 +4,7 @@ import {resolve} from 'node:path'
 import {gzipSync} from 'node:zlib'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('.',import.meta.url)))
-const dest='../../docs/sql/',lib='node_modules/@duckdb/duckdb-wasm/'
+const dest=process.env.RUNTIME_DEST||'../../docs/sql/',lib='node_modules/@duckdb/duckdb-wasm/'
 const text=p=>read(p,'utf8')
 const bundle=entry=>build({absWorkingDir:process.cwd(),entryPoints:[entry],bundle:true,format:'iife',minify:true,metafile:true,write:false,logOverride:{'empty-import-meta':'silent'}})
 const worker=await bundle('worker.mjs')

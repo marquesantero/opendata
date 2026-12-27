@@ -32,7 +32,7 @@ Use Node 22.22.1, Python 3.13 e GNU Make. Execute na raiz.
 
 - `make setup` instala os dois lockfiles e o Chromium. Para um navegador já instalado, use `CHROMIUM=/caminho/do/chromium make browser` após instalar as dependências npm.
 - `make kits` regenera os arquivos em ordem de dependência, inclusive os ZIPs em inglês. Revise o diff e rode `make check`.
-- Ao atualizar um runtime, fixe a versão no pacote e no lockfile, confira as licenças e extensões e rode `make runtimes`. Revise o diff antes do commit. Depois do commit, `make verify` reconstrói os arquivos, compara com HEAD e roda todos os testes de navegador, incluindo o script principal. Use uma árvore limpa para evitar sobrescrever edições geradas.
+- Ao atualizar um runtime, fixe a versão no pacote e no lockfile, confira as licenças e extensões e rode `make runtimes`. Revise o diff antes do commit. Use `make verify` para reconstruir em uma pasta temporária, comparar com os arquivos do portal e rodar os testes de navegador. O JavaScript e os avisos são conferidos byte a byte. A verificação do DuckDB compara o SHA-256 de cada módulo WebAssembly descompactado, pois distribuições da mesma versão do Node podem usar compactadores diferentes.
 - `make online` também consulta IBGE e Banco Mundial. Essa etapa roda semanalmente, separada da publicação. Registre serviço e horário quando uma consulta falhar.
 - Os antigos Open-Data-*.zip na raiz são cópias locais ignoradas. Confira o conteúdo de cada cópia antes de removê-la manualmente. Preserve os kits versionados dentro de docs.
 - Ao contribuir, confirme que pode disponibilizar seu trabalho nos termos de [LICENSE](LICENSE). Não inclua dados de alunos ou segredos.
