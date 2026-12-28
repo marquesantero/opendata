@@ -1,0 +1,26 @@
+query MyEnrollment @auth(expr: "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified") {
+  pilotMembers(where: {learnerUid: {eq_expr: "auth.uid"}, expiresAt: {gt_expr: "request.time"}}, limit: 1)
+    @redact @check(expr: "this.size() == 1", message: "PILOT_ONLY") { expiresAt }
+  enrollment(key: {learnerUid_expr: "auth.uid", trackId: "data-engineering", edition: "2026.12"}) {
+    trackId edition enrolledAt
+  }
+}
+
+mutation Enroll @transaction @auth(expr: "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified") {
+  query @redact {
+    pilotMembers(where: {learnerUid: {eq_expr: "auth.uid"}, expiresAt: {gt_expr: "request.time"}}, limit: 1)
+      @check(expr: "this.size() == 1", message: "PILOT_ONLY") { expiresAt }
+  }
+  enrollment_insert(data: {learnerUid_expr: "auth.uid", trackId: "data-engineering", edition: "2026.12"})
+}
+
+mutation Withdraw($enrolledAt: Timestamp!) @transaction @auth(expr: "auth != null && auth.token.firebase.sign_in_provider == 'google.com' && auth.token.email_verified") {
+  query @redact {
+    pilotMembers(where: {learnerUid: {eq_expr: "auth.uid"}, expiresAt: {gt_expr: "request.time"}}, limit: 1)
+      @check(expr: "this.size() == 1", message: "PILOT_ONLY") { expiresAt }
+  }
+  enrollment_deleteMany(where: {
+    learnerUid: {eq_expr: "auth.uid"}, trackId: {eq: "data-engineering"},
+    edition: {eq: "2026.12"}, enrolledAt: {eq: $enrolledAt}
+  })
+}

@@ -8,7 +8,7 @@ syllabus.code = {
     {id: "02.02", requires: ["02.01"],
      pt: ["O que mudou no código?","Explicar o que mudou e recuperar uma versão anterior.","Inicie um repositório local, ignore o ambiente e registre o script com Git.","Crie uma branch que altere a mensagem de erro. Compare, integre e reverta a mudança em um novo commit.","O histórico permite reproduzir as duas versões. Não há dados pessoais, segredos nem arquivos gerados."],
      en: ["What changed in the code?","Explain a change and recover an earlier version.","Initialize a local repository, ignore the environment and commit the script.","Change the error message on a branch. Compare, merge and revert in a new commit.","Both versions are reproducible. No personal data, secrets or generated files are tracked."]},
-    {id: "02.03", requires: ["02.02"],
+    {id: "02.03", requires: ["02.01"], recommended: ["02.02"],
      pt: ["Como ensinar uma regra ao Python?","Transformar uma regra de negócio em passos verificáveis.","Escreva uma função que receba o indicador de cancelamento e as datas em formato ISO. Trate primeiro os cancelados.","Separe entrega no prazo, atrasada e em aberto. Teste o dia exato do vencimento.","Cada entrada recebe uma única classificação. A função não lê arquivos nem depende do relógio da máquina."],
      en: ["How do you teach Python a rule?","Turn a business rule into testable steps.","Write a function that takes a cancellation flag and ISO dates. Handle cancellations first.","Separate on-time, late and open orders. Test delivery on the due date.","Each input gets exactly one label. The function uses neither file access nor the system clock."]},
     {id: "02.04", requires: ["02.03"],

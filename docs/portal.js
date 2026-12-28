@@ -50,7 +50,8 @@ function catalog(){
  extendCatalog(p,add,t,lang)
  add('map','base',t('Mapa da formação','Curriculum map'),t('Conheça as 12 áreas da engenharia de dados e decida o que estudar primeiro.','Explore 12 areas of data engineering and choose what to study first.'),'roadmap currículo curriculum')
  add('grade','base',t('Grade curricular','Curriculum'),t('Nas 12 áreas, você trabalha com os dados da Farol, programa em Python, cria métricas em SQL, recupera cargas, orquestra pipelines, revisa acessos, compara custos e testa arquiteturas. No projeto final, você investiga uma divergência de caixa e prepara a passagem de plantão.','Across 12 areas, investigate Farol’s data, write Python, build metrics in SQL, recover interrupted loads, orchestrate pipelines, review permissions, compare costs and test architectures. In the capstone, investigate a cash discrepancy and hand the service over to the next shift.'),'formação currículo syllabus projetos')
- p.base.related.unshift('grade','map')
+ add('learning','base',t('Meu aprendizado','My learning'),t('Entre para salvar seu progresso.','Sign in to save your progress.'),'progresso progress')
+ p.base.related.unshift('grade','learning','map')
  return p
 }
 function rows(keys,step=false,compact=false){
@@ -145,17 +146,40 @@ function inside(p){
  const db=id==='db'?'<div class="topic"><h2>'+t('Primeira execução','First run')+'</h2><p>'+t('Leia o guia do curso antes de importar o notebook. Use um schema separado para os exercícios que criam tabelas. Se o desafio é reprocessar arquivos, comece por Ingestão.','Read the course guide before importing the notebook. Use a separate schema for exercises that create tables. Start with Ingestion if you need to replay files.')+'</p></div>':''
  return crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+panel+db+(id==='lab'?SqlCourse.hub()+IngestCourse.hub()+ProcessUI.hub()+OpsUI.hub()+QualityUI.hub()+SecurityUI.hub()+CloudUI.hub()+ArchUI.hub()+ProductUI.hub():'')+(id==='map'?fieldMap(p):'')+(course?courseIndex(id):'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
 }
-let loaded=false, pending
-function loadWorkshops(){
- if(!pending)pending=Promise.all([...$('#workshops').content.querySelectorAll('script')].map(item=>new Promise((resolve,reject)=>{
-  const script=document.createElement('script')
-  script.async=false
-  script.src=item.getAttribute('src')
-  script.onload=resolve
-  script.onerror=reject
-  document.head.append(script)
- }))).then(()=>{loaded=true})
- return pending
+let loaded=false
+const scripts=new Map(),readyAreas=new Set()
+const workshopDirs=['aulas','python','sql','model','ingest','processing','delivery','trust','security','infra','arch','product']
+const workshopIllustrations=['','oficina','arquivo','arquivo','porto','central','estacao','observatorio','ponte','guindaste','radar','travessia']
+function workshopFiles(area){
+ const names=[...$('#workshops').content.querySelectorAll('script')].map(s=>s.getAttribute('src'))
+ if(!area)return names
+ const include=new Set(['assets/'+workshopIllustrations[area-1]+'.js'])
+ const dirs=new Set([workshopDirs[area-1]])
+ if(area>=2){include.add('runtime-cache.js');include.add('aulas/dados.js')}
+ if(area<=4)include.add('assets/basket.js')
+ if(area>=11)include.add('infra/data.js')
+ if(area===4)dirs.add('sql')
+ if(area>=5){
+  // All later workshops use the ingestion desk and the shared SQL table renderer.
+  for(const file of ['assets/zip','field/cluster/report','field/porto/report','python/runner','sql/files','sql/runner','sql/ui','ingest/data','ingest/engine','ingest/lessons','ingest/ui'])include.add(file+'.js')
+ }
+ if(area===7)include.add('processing/engine.js')
+ if(area===12)for(const file of ['trust/data','trust/engine','arch/engine'])include.add(file+'.js')
+ return names.filter(src=>include.has(src)||dirs.has(src.split('/')[0]))
+}
+function loadWorkshops(area){
+ const tasks=workshopFiles(area).map(src=>{
+  if(!scripts.has(src))scripts.set(src,new Promise((resolve,reject)=>{
+   const script=document.createElement('script')
+   script.async=false
+   script.src=src
+   script.onload=resolve
+   script.onerror=()=>{scripts.delete(src);script.remove();reject(Error(src))}
+   document.head.append(script)
+  }))
+  return scripts.get(src)
+ })
+ return Promise.all(tasks).then(()=>{if(area)readyAreas.add(area);else loaded=true})
 }
 function loadError(){
  main.textContent=t('Não foi possível abrir a atividade. Confira a conexão e recarregue a página.','Could not open the activity. Check your connection and reload the page.')
@@ -167,20 +191,22 @@ function render(){
  document.documentElement.lang=t('pt-BR','en-US')
  document.querySelector('meta[name="description"]').content=t('Aprenda engenharia de dados com 12 projetos, aulas em português e inglês e laboratórios de Python e SQL no navegador.','Learn data engineering with 12 projects, lessons in English and Portuguese, and hands-on Python and SQL labs in your browser.')
  document.title=(p[id]?.title||t('Engenharia de dados','Data engineering'))+' · Open Data'
- $('header').innerHTML=`<a class="logo" href="${url('home')}">${logo}Open Data</a><nav>${topKeys.map(i=>`<a href="${url(i)}" class="${sectionOf(id,p)===i?'current':''}">${p[i].title}</a>`).join('')}</nav><div class="tools"><button class="search" aria-label="${t('Buscar','Search')}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.3" cy="8.3" r="6.5"/><path d="m13.2 13.2 5 5"/></svg><span>${t('Buscar','Search')}</span><kbd>/</kbd></button>${themeControl()}<div class="lang"><button data-lang="pt" aria-label="Português" aria-pressed="${!lang}">PT</button><button data-lang="en" aria-label="English" aria-pressed="${!!lang}">EN</button></div></div>`
+ $('header').innerHTML=`<a class="logo" href="${url('home')}">${logo}Open Data</a><nav>${topKeys.map(i=>`<a href="${url(i)}" class="${sectionOf(id,p)===i?'current':''}">${p[i].title}</a>`).join('')}</nav><div class="tools"><a class="journalLink" href="${url('learning')}" aria-label="${p.learning.title}" title="${p.learning.title}" ${id==='learning'?'aria-current="page"':''}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18M11 3v9l3-2 3 2V3"/></svg><span>${p.learning.title}</span></a><button class="search" aria-label="${t('Buscar','Search')}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.3" cy="8.3" r="6.5"/><path d="m13.2 13.2 5 5"/></svg><span>${t('Buscar','Search')}</span><kbd>/</kbd></button>${themeControl()}<div class="lang"><button data-lang="pt" aria-label="Português" aria-pressed="${!lang}">PT</button><button data-lang="en" aria-label="English" aria-pressed="${!!lang}">EN</button></div><div class="profile"></div></div>`
+ Profile.mount()
  appearance.apply()
  $('.skip').textContent=t('Pular para o conteúdo','Skip to content')
  modal.setAttribute('aria-label',t('Buscar no portal','Search the portal'))
- if(!loaded&&(id==='lab'||(id==='grade'&&findUnit(path)))){
+ const area=id==='grade'?outline.findIndex(a=>a.units.includes(findUnit(path)))+1:0
+ if(!loaded&&(id==='lab'||(area&&!readyAreas.has(area)))){
   const route=location.hash
   main.textContent=t('Abrindo a atividade…','Opening activity…')
-  return loadWorkshops().then(()=>{if(location.hash===route){render();position();announce()}},()=>{if(location.hash===route)loadError()})
+  return loadWorkshops(area).then(()=>{if(location.hash===route){render();position();announce()}},()=>{if(location.hash===route)loadError()})
  }
- main.innerHTML=id==='home'?home(p):id==='grade'?gradePage(p):inside(p)
- if(loaded){
-  PythonCourse.mount()
-  SqlCourse.mount()
-  IngestCourse.mount()
+ main.innerHTML=id==='home'?home(p):id==='grade'?gradePage(p):id==='learning'?Learning.page():inside(p)
+ if(loaded||readyAreas.size){
+  if(typeof PythonCourse!=='undefined')PythonCourse.mount()
+  if(typeof SqlCourse!=='undefined')SqlCourse.mount()
+  if(typeof IngestCourse!=='undefined')IngestCourse.mount()
   if(id==="grade")Basics.mount(path)
   if(id==="grade")Review.mount(path)
   if(id==="grade")Field.mount(path)
@@ -189,6 +215,8 @@ function render(){
  if(id==='grade'&&findUnit(path))document.title=unitText(findUnit(path))[0]+' · Open Data'
  $('.foot').innerHTML='<div>Open Data · '+t('Engenharia de dados','Data engineering')+'</div><div class="inline"><a href="'+portalRepo+'/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">'+t('Contribuir','Contribute')+' ↗</a><a href="'+portalRepo+'" target="_blank" rel="noopener">GitHub ↗</a></div>'
  Progress.mount($('.foot'))
+ Learning.mount()
+ if(id==='grade'&&path==='11.05')Outage.mount()
  input.placeholder=t('Buscar assunto, problema ou comando','Search for a topic, issue or command');input.setAttribute('aria-label',input.placeholder);$('.bar button').setAttribute('aria-label',t('Fechar','Close'))
 }
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -201,7 +229,7 @@ function results(){
  const keys=Object.keys(p).filter(k=>words.every(w=>norm([p[k].title,p[k].summary,p[k].keys,p[k].ex,p[k].parent==='courses'?'curso course':'',p[k].parent==='base'?'trilha path':''].join(' ')).includes(w)))
  const score=k=>{const name=norm(p[k].title);return name===query?3:name.startsWith(query)?2:name.includes(query)?1:0}
  if(query)keys.sort((a,b)=>score(b)-score(a))
- $('.results').innerHTML=rows(keys,false,true)+matches+(loaded?searchGrade(words):'')+planned||t('Nenhum resultado. Experimente “JOIN” ou “CDC”.','No matches. Try “JOIN” or “CDC”.')
+ $('.results').innerHTML=rows(keys,false,true)+matches+searchGrade(words)+planned||t('Nenhum resultado. Experimente “JOIN” ou “CDC”.','No matches. Try “JOIN” or “CDC”.')
  const count=$('.results').querySelectorAll('a').length
  $('.count').textContent=t(count===1?'1 resultado':count+' resultados',count===1?'1 result':count+' results')
 }
@@ -212,7 +240,7 @@ document.addEventListener('toggle',e=>{
  if(e.target.open)history.replaceState(null,'',url('map')+'/'+key)
 },true)
 function search(){input.value='';results();modal.showModal();input.focus()
- if(!loaded)loadWorkshops().then(()=>{if(modal.open)results()},()=>{$('.count').textContent=t('Busca parcial. Recarregue a página para incluir as aulas.','Partial search. Reload to include lessons.')})}
+}
 document.addEventListener('focusin',e=>{if(!e.target.closest('.themeSwitch'))closeThemes()})
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return
@@ -237,6 +265,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,select,textarea,[contenteditable]')&&!modal.open&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search()}})
 function position(){
  const anchor=location.hash.split('/')[3]
+ if(id==='learning'&&anchor==='account'&&Profile.focusAccount())return
  if(id==='map'&&/^area-[a-z]+$/.test(anchor)){
   const part=document.getElementById(anchor)
   if(part){part.open=true;part.scrollIntoView({block:'center'});return}
@@ -252,4 +281,5 @@ function announce(){
 }
 window.onhashchange=e=>{if(modal.open)modal.close();const previous=e.oldURL.split('#')[1]?.split('/'),next=location.hash.split('/');if(render())return;announce();if(id==='grade'||paths[id]&&next[3]||previous?.[2]!==next[2]||previous?.[3]!==next[3])position()}
 window.addEventListener('load',position)
+Learning.init()
 render()

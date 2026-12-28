@@ -30,8 +30,8 @@ const Basics=(()=>{
    <pre role="status"></pre><div class="odChoices">${i?'<button data-move="-1">'+t('Voltar','Back')+'</button>':''}<button data-move="1">${i===list.length-1?t('Seguir para a aula','Go to lesson'):t('Próximo passo','Next step')}</button></div>`
   const input=panel.querySelector('textarea'),key='open-data.study.1.'+box.dataset.basic+i
   input.value=item[2]
-  try{input.value=localStorage.getItem(key)??item[2]}catch{}
-  input.oninput=()=>{try{localStorage.setItem(key,input.value)}catch{}}
+  try{input.value=sessionStorage.getItem(key)??item[2]}catch{}
+  input.oninput=()=>{try{sessionStorage.setItem(key,input.value)}catch{}}
   const out=panel.querySelector('pre[role=status]')
   panel.onclick=async e=>{
    const b=e.target.closest('button')

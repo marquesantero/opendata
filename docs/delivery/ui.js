@@ -31,7 +31,7 @@ const OpsUI=(()=>{
    <details class="deeper"><summary>${t('Como repetir o laboratório fora do portal?','How do I run this outside the portal?')}</summary>
     <p>${t('Python e SQL rodam aqui no navegador. Os relógios, a concorrência, as falhas e os ambientes são simulados. Para reproduzir o projeto no computador, extraia o kit e abra README.md. Você só precisa de Python 3.11 ou posterior. Docker e Terraform são opcionais.','Python and SQL run in the browser. Clocks, concurrency, failures and environments are simulated. To reproduce the project locally, extract the kit and open README.md. Only Python 3.11 or later is required. Docker and Terraform are optional.')}</p>
     ${kit()}<p>${t('Para conhecer a implementação em outras ferramentas','See how other tools handle this')} · <a href="https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/dag-run.html">Airflow</a> · <a href="https://docs.databricks.com/aws/en/jobs/repair-job-failures">Lakeflow Jobs</a> · <a href="https://docs.docker.com/build/building/best-practices/">Docker</a> · <a href="https://developer.hashicorp.com/terraform/language/resources/terraform-data">Terraform</a>.</p>
-   </details><div class="saved">${saved?t('Rascunhos e plantão salvos neste navegador.','Drafts and incident saved in this browser.'):t('Dados temporários nesta aba.','Temporary data in this tab.')}</div></article></div>`
+   </details><div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }
  function dag(s){
   const g=Ops.dagState(s),names={receive:t('Receber','Receive'),validate:t('Validar','Validate'),apply:t('Aplicar','Apply'),audit:t('Auditar','Audit'),publish:t('Publicar','Publish')}

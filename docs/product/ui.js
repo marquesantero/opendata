@@ -32,7 +32,7 @@ const ProductUI=(()=>{
     <pre>python3 release.py
 python3 verify.py</pre>
     <a class="clKit" download href="product/${lang?'en/':''}P12.zip">${t('Baixar o kit de referência','Download the reference kit')} · P12.zip ↓</a>
-   </details><div class="saved">${saved?t('Rascunhos e decisões salvos neste navegador.','Drafts and decisions saved in this browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div></article></div>`
+   </details><div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }
  function guide(d){
   return `<details class="skillGuide"><summary>${t('Antes de começar · sem conta de nuvem','Before you start · no cloud account needed')}</summary><p>${t('A Farol é uma rede de lojas fictícia. O projeto usa controles visuais e executa o programa de referência no navegador. As tarifas são inventadas e todos os valores estão em reais. Para rever qualidade, acesso e arquitetura, consulte','Farol is a fictional retail chain. The project uses visual controls and runs the reference program in your browser. Prices are fictional and expressed in US dollars. For quality, access and architecture, review')} ${relatedUnit('P08')} · ${relatedUnit('P09')} · ${relatedUnit('P11')}.</p><p>${t('Os exercícios com código são opcionais. Se precisar, comece por','The coding exercises are optional. For a refresher, see')} ${relatedUnit('02.01')} · ${relatedUnit('03.01')}.</p></details>`

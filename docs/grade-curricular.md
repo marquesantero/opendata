@@ -4,7 +4,7 @@ São 12 áreas com 74 aulas interativas, 148 exercícios e 12 projetos. Você po
 
 [Abrir a grade interativa](navegacao.html#/pt/grade) · [English](curriculum.md)
 
-A numeração sugere uma ordem. Depois de P01, programação e SQL podem avançar em paralelo. Para entrar em outra área diretamente, consulte os projetos indicados como pré-requisitos. Cada passo depende das competências dos anteriores.
+A numeração sugere uma ordem. Depois de P01, programação e SQL podem avançar em paralelo. Para entrar em outra área diretamente, consulte os projetos indicados como pré-requisitos. As oito extensões são opcionais. Você pode ir de 03.05 ao projeto P03 e voltar às extensões depois.
 
 - [01 · Dados e raciocínio quantitativo](#data) — [P01 · As entregas da Farol](#u-p01)
 
@@ -190,7 +190,7 @@ Isolar o código e manter os arquivos de entrada intactos.
 
 <a id="u-02-02"></a>
 
-#### 02.02 · O que mudou no código?
+#### 02.02 · O que mudou no código? (extensão)
 
 **Pré-requisitos** — [02.01 · Seu primeiro programa em Python](#u-02-01) · [Ver no portal](navegacao.html#/pt/grade/02.02)
 
@@ -204,7 +204,9 @@ Explicar o que mudou e recuperar uma versão anterior.
 
 #### 02.03 · Como ensinar uma regra ao Python?
 
-**Pré-requisitos** — [02.02 · O que mudou no código?](#u-02-02) · [Ver no portal](navegacao.html#/pt/grade/02.03)
+**Pré-requisitos** — [02.01 · Seu primeiro programa em Python](#u-02-01) · [Ver no portal](navegacao.html#/pt/grade/02.03)
+
+Leitura opcional · [02.02 · O que mudou no código?](#u-02-02)
 
 Transformar uma regra de negócio em passos verificáveis.
 
@@ -342,7 +344,7 @@ Separar etapas de cálculo e comparar linhas sem perder o detalhe.
 
 <a id="u-03-06"></a>
 
-#### 03.06 · Duas pessoas no mesmo banco
+#### 03.06 · Duas pessoas no mesmo banco (extensão)
 
 **Pré-requisitos** — [03.05 · O saldo a cada lançamento](#u-03-05) · [Ver no portal](navegacao.html#/pt/grade/03.06)
 
@@ -354,7 +356,7 @@ Proteger duas alterações que precisam acontecer juntas.
 
 <a id="u-03-07"></a>
 
-#### 03.07 · Quando um índice ajuda?
+#### 03.07 · Quando um índice ajuda? (extensão)
 
 **Pré-requisitos** — [03.06 · Duas pessoas no mesmo banco](#u-03-06) · [Ver no portal](navegacao.html#/pt/grade/03.07)
 
@@ -366,7 +368,7 @@ Relacionar seletividade, estatísticas e custo de acesso.
 
 <a id="u-03-08"></a>
 
-#### 03.08 · Um pedido ou um mês inteiro?
+#### 03.08 · Um pedido ou um mês inteiro? (extensão)
 
 **Pré-requisitos** — [03.07 · Quando um índice ajuda?](#u-03-07) · [Ver no portal](navegacao.html#/pt/grade/03.08)
 
@@ -380,7 +382,9 @@ Distinguir banco relacional, acesso NoSQL por chave e arquivos em armazenamento 
 
 #### P03 · O relatório de vendas da Farol
 
-**Pré-requisitos** — [03.08 · Um pedido ou um mês inteiro?](#u-03-08) · [Ver no portal](navegacao.html#/pt/grade/P03)
+**Pré-requisitos** — [03.05 · O saldo a cada lançamento](#u-03-05) · [Ver no portal](navegacao.html#/pt/grade/P03)
+
+Leitura opcional · [03.08 · Um pedido ou um mês inteiro?](#u-03-08)
 
 A loja quer publicar valor vendido por loja e explicar a diferença para o caixa.
 
@@ -594,6 +598,8 @@ Distinguir uma extensão compatível de uma quebra de contrato.
 
 Uma interrupção fez a origem reenviar os dois lotes. A operação precisa saber qual estado pode usar.
 
+**Giro · [Do Kafka à publicação](field/porto/PT.md)** · Acompanhe uma falha, o retry do Airflow e o processamento Spark. Confira o arquivo no Kubernetes e decida se o lote no S3 pode ser publicado. No terceiro cenário, investigue uma releitura do Spark e duas publicações concorrentes. Use o navegador ou o kit local.
+
 **Desafio sem roteiro**
 
 O fornecedor chama o reenvio de “correção”, mas o registro tem a mesma versão e outro valor. Você substituiria o que está em produção?
@@ -656,7 +662,7 @@ Identificar quais dados precisam atravessar a rede.
 
 <a id="u-06-04"></a>
 
-#### 06.04 · Skew e agregação parcial
+#### 06.04 · Skew e agregação parcial (extensão)
 
 **Pré-requisitos** — [06.03 · Shuffle e estratégias de JOIN](#u-06-03) · [Ver no portal](navegacao.html#/pt/grade/06.04)
 
@@ -670,7 +676,9 @@ Diagnosticar concentração de trabalho em uma única chave.
 
 #### 06.05 · Batch, streaming e janelas
 
-**Pré-requisitos** — [06.04 · Skew e agregação parcial](#u-06-04) · [Ver no portal](navegacao.html#/pt/grade/06.05)
+**Pré-requisitos** — [06.03 · Shuffle e estratégias de JOIN](#u-06-03) · [Ver no portal](navegacao.html#/pt/grade/06.05)
+
+Leitura opcional · [06.04 · Skew e agregação parcial](#u-06-04)
 
 Separar hora do evento e hora de chegada sem depender de um motor específico.
 
@@ -697,6 +705,8 @@ Definir quando encerrar uma janela e como corrigir atrasos.
 **Pré-requisitos** — [06.06 · Watermark, estado e retomada](#u-06-06) · [Ver no portal](navegacao.html#/pt/grade/P06)
 
 A operação quer acompanhar volume de mensagens sem esperar indefinidamente por atrasos.
+
+**Giro · [Do Kafka à publicação](field/porto/PT.md)** · Acompanhe uma falha, o retry do Airflow e o processamento Spark. Confira o arquivo no Kubernetes e decida se o lote no S3 pode ser publicado. No terceiro cenário, investigue uma releitura do Spark e duas publicações concorrentes. Use o navegador ou o kit local.
 
 **Desafio sem roteiro**
 
@@ -774,7 +784,7 @@ Refazer o passado sem alterar entregas alheias.
 
 <a id="u-07-05"></a>
 
-#### 07.05 · Ambientes, containers e infraestrutura
+#### 07.05 · Ambientes, containers e infraestrutura (extensão)
 
 **Pré-requisitos** — [07.04 · Backfill e recuperação](#u-07-04) · [Ver no portal](navegacao.html#/pt/grade/07.05)
 
@@ -788,7 +798,9 @@ Separar código, configuração e recursos provisionados.
 
 #### 07.06 · CI/CD e rollback
 
-**Pré-requisitos** — [07.05 · Ambientes, containers e infraestrutura](#u-07-05) · [Ver no portal](navegacao.html#/pt/grade/07.06)
+**Pré-requisitos** — [07.04 · Backfill e recuperação](#u-07-04) · [Ver no portal](navegacao.html#/pt/grade/07.06)
+
+Leitura opcional · [07.05 · Ambientes, containers e infraestrutura](#u-07-05)
 
 Decidir quando promover uma alteração e quando recuar.
 
@@ -803,6 +815,14 @@ Decidir quando promover uma alteração e quando recuar.
 **Pré-requisitos** — [07.06 · CI/CD e rollback](#u-07-06) · [Ver no portal](navegacao.html#/pt/grade/P07)
 
 O processo de publicação perde a confirmação final. Quem está de plantão precisa saber se deve repetir a carga.
+
+**Laboratório opcional da Giro** · [Quando um servidor cai](field/PT.md#plantão-na-giro--quando-um-servidor-cai). Compare a queda do líder, a perda de maioria e a reentrega de um evento depois do commit. Use a execução de exemplo no projeto ou rode o cluster local em Linux x86-64.
+
+**Giro · [Do Kafka à publicação](field/porto/PT.md)** · Acompanhe uma falha, o retry do Airflow e o processamento Spark. Confira o arquivo no Kubernetes e decida se o lote no S3 pode ser publicado. No terceiro cenário, investigue uma releitura do Spark e duas publicações concorrentes. Use o navegador ou o kit local.
+
+**[Três ciclos do Airflow](field/porto/PT.md#p07--três-ciclos-do-airflow)** · Confira se o segundo ciclo rodou e descubra por que duas mensagens mudaram uma única cobrança.
+
+**[Retomar após a falha](field/porto/PT.md#p07--retomar-após-a-falha)** · Compare o checkpoint no S3 com os offsets do Kafka. Decida quando é seguro confirmar a leitura e explique por que uma soma correta pode esconder duas cobranças erradas.
 
 **Desafio sem roteiro**
 
@@ -1012,6 +1032,10 @@ Produzir evidência suficiente para investigar uma decisão de acesso.
 
 Uma equipe externa precisa acompanhar atrasos por loja, sem consultar registros individuais.
 
+**Laboratório opcional da Giro** · [Quando um servidor cai](field/PT.md#plantão-na-giro--quando-um-servidor-cai). Compare a queda do líder, a perda de maioria e a reentrega de um evento depois do commit. Use a execução de exemplo no projeto ou rode o cluster local em Linux x86-64.
+
+**[Acesso ao extrato no Kubernetes](field/porto/PT.md#p09--acesso-ao-extrato-no-kubernetes)** · Compare respostas 200, 401 e 403 na atividade Acesso ao extrato. Separe autenticação via OIDC de autorização via RBAC.
+
 **Desafio sem roteiro**
 
 O parceiro pediu só o total da rede e o de uma loja. Ele consegue descobrir o resultado da outra por diferença?
@@ -1064,7 +1088,7 @@ Calcular custo por execução e por unidade útil.
 
 <a id="u-10-03"></a>
 
-#### 10.03 · Benchmark controlado
+#### 10.03 · Benchmark controlado (extensão)
 
 **Pré-requisitos** — [10.02 · Unidades de consumo](#u-10-02) · [Ver no portal](navegacao.html#/pt/grade/10.03)
 
@@ -1078,7 +1102,9 @@ Comparar tempo, custo e correção com a mesma carga.
 
 #### 10.04 · Arquivos, cache e leitura seletiva
 
-**Pré-requisitos** — [10.03 · Benchmark controlado](#u-10-03) · [Ver no portal](navegacao.html#/pt/grade/10.04)
+**Pré-requisitos** — [10.02 · Unidades de consumo](#u-10-02) · [Ver no portal](navegacao.html#/pt/grade/10.04)
+
+Leitura opcional · [10.03 · Benchmark controlado](#u-10-03)
 
 Separar ganho de layout de ganho por cache.
 
@@ -1117,6 +1143,8 @@ Atribuir custos sem esconder capacidade compartilhada.
 **Pré-requisitos** — [10.06 · FinOps e rateio](#u-10-06) · [Ver no portal](navegacao.html#/pt/grade/P10)
 
 Um consumidor aceita 210 segundos e outro exige 150. A equipe quer escolher uma configuração com base em evidência.
+
+**Giro · [Do Kafka à publicação](field/porto/PT.md)** · Acompanhe uma falha, o retry do Airflow e o processamento Spark. Confira o arquivo no Kubernetes e decida se o lote no S3 pode ser publicado. No terceiro cenário, investigue uma releitura do Spark e duas publicações concorrentes. Use o navegador ou o kit local.
 
 **Desafio sem roteiro**
 
@@ -1180,7 +1208,7 @@ Comparar alternativas pelo padrão de uso e pelas responsabilidades operacionais
 
 <a id="u-11-04"></a>
 
-#### 11.04 · Domínios e interfaces de consumo
+#### 11.04 · Domínios e interfaces de consumo (extensão)
 
 **Pré-requisitos** — [11.03 · Warehouse, lake ou lakehouse?](#u-11-03) · [Ver no portal](navegacao.html#/pt/grade/11.04)
 
@@ -1194,7 +1222,9 @@ Delimitar responsabilidades por produto de dados e escolher entre tabela, arquiv
 
 #### 11.05 · Consistência e indisponibilidade
 
-**Pré-requisitos** — [11.04 · Domínios e interfaces de consumo](#u-11-04) · [Ver no portal](navegacao.html#/pt/grade/11.05)
+**Pré-requisitos** — [11.03 · Warehouse, lake ou lakehouse?](#u-11-03) · [Ver no portal](navegacao.html#/pt/grade/11.05)
+
+Leitura opcional · [11.04 · Domínios e interfaces de consumo](#u-11-04)
 
 Definir quais decisões toleram informação desatualizada.
 
@@ -1221,6 +1251,10 @@ Confrontar perda tolerável (RPO) e tempo de recuperação (RTO) com um ensaio.
 **Pré-requisitos** — [11.06 · Recuperação e decisão registrada](#u-11-06) · [Ver no portal](navegacao.html#/pt/grade/P11)
 
 A Rede Farol precisa de um painel em 15 minutos e fechamento financeiro diário auditável. Use o pico do módulo 11.02.
+
+**Laboratório opcional da Giro** · [Quando um servidor cai](field/PT.md#plantão-na-giro--quando-um-servidor-cai). Compare a queda do líder, a perda de maioria e a reentrega de um evento depois do commit. Use a execução de exemplo no projeto ou rode o cluster local em Linux x86-64.
+
+**Giro · [Do Kafka à publicação](field/porto/PT.md)** · Acompanhe uma falha, o retry do Airflow e o processamento Spark. Confira o arquivo no Kubernetes e decida se o lote no S3 pode ser publicado. No terceiro cenário, investigue uma releitura do Spark e duas publicações concorrentes. Use o navegador ou o kit local.
 
 **Desafio sem roteiro**
 
@@ -1325,6 +1359,10 @@ Demonstrar que o produto continua confiável quando mudam as condições.
 **Pré-requisitos** — [12.06 · Defesa e passagem para operação](#u-12-06) · [Ver no portal](navegacao.html#/pt/grade/P12)
 
 Entregue uma solução que permita acompanhar pedidos e fechar o caixa com evidência de cada decisão. Use dados sintéticos e execução local reproduzível.
+
+**Laboratório opcional da Giro** · [Quando um servidor cai](field/PT.md#plantão-na-giro--quando-um-servidor-cai). Compare a queda do líder, a perda de maioria e a reentrega de um evento depois do commit. Use a execução de exemplo no projeto ou rode o cluster local em Linux x86-64.
+
+**Giro · [Do Kafka à publicação](field/porto/PT.md)** · Acompanhe uma falha, o retry do Airflow e o processamento Spark. Confira o arquivo no Kubernetes e decida se o lote no S3 pode ser publicado. No terceiro cenário, investigue uma releitura do Spark e duas publicações concorrentes. Use o navegador ou o kit local.
 
 **Desafio sem roteiro**
 

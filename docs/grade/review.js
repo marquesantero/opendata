@@ -1,11 +1,11 @@
 const Review=(()=>{
  const projects=['P03','P06','P09','P12']
  const storage='open-data.study.1.review-'
- const read=(key,initial='')=>{try{return localStorage.getItem(storage+key)??initial}catch{return initial}}
- const save=(key,value)=>{try{localStorage.setItem(storage+key,value);return true}catch{return false}}
+ const read=(key,initial='')=>{try{return sessionStorage.getItem(storage+key)??initial}catch{return initial}}
+ const save=(key,value)=>{try{sessionStorage.setItem(storage+key,value);return true}catch{return false}}
  const interval=3*86400000
  function due(){
-  const today=projects.filter(k=>Number(read(k+'-due'))>0&&Number(read(k+'-due'))<=Date.now())
+  const today=projects.filter(k=>Learning.book?.due(k)>0&&Learning.book?.due(k)<=Date.now())
   if(!today.length)return ''
   return '<p class="bridge">'+t('Hora de tentar outra amostra. ','Time to try a fresh sample. ')+today.map(relatedUnit).join(' · ')+'</p>'
  }
@@ -65,7 +65,8 @@ const Review=(()=>{
     out.innerHTML='<p>'+t('O valor ainda não fecha. Refaça uma linha por vez. Se precisar, reveja ','The amount does not match yet. Check one row at a time. For a refresher, see ')+relatedUnit(q.link)+'</p>'
     return
    }
-   const saved=save(key+'-due',Date.now()+interval)&&save(key+'-sample',(v+1)%4)
+   save(key+'-sample',(v+1)%4)
+   const saved=Learning.book?.schedule(key,Date.now()+interval)
    out.textContent=t('O valor confere. Compare sua justificativa com esta leitura. ','The number matches. Compare your reasoning with this interpretation. ')+q.why+' '+(saved?t('Em três dias, a grade vai sugerir uma nova tentativa.','In three days the curriculum will suggest a fresh attempt.'):t('Anote uma revisão para daqui a três dias.','Set a reminder to try again in three days.'))
   }
  }
@@ -76,5 +77,9 @@ const Review=(()=>{
   main.querySelector('article').append(box)
   draw(box,key,Number(read(key+'-sample'))>>>0 & 3)
  }
- return {mount,due,scenario}
+ function agenda(){
+  const items=projects.map(id=>[id,Learning.book?.due(id)]).filter(([,when])=>when>0&&when<8640000000000000).sort((a,b)=>a[1]-b[1])
+  return items.map(([id,date])=>'<p>'+relatedUnit(id)+'<br>'+ (date<=Date.now()?t('Já pode tentar de novo','Ready for another try'):new Date(date).toLocaleDateString(lang?'en-US':'pt-BR',{dateStyle:'medium'}))+'</p>').join('')||'<p>'+t('Depois do desafio extra dos projetos P03, P06, P09 e P12, você verá aqui quando tentar outra amostra.','After the follow-up challenge in P03, P06, P09 or P12, check here to see when to try a new sample.')+'</p>'
+ }
+ return {mount,due,scenario,agenda}
 })()

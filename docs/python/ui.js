@@ -3,10 +3,10 @@ const PythonCourse=(()=>{
  const state=Object.create(null), prefix='open-data.code.v1.'
  const get=(key,initial='')=>{
   if(key in state)return state[key]
-  try{return localStorage.getItem(prefix+key)??initial}catch{return initial}
+  try{return sessionStorage.getItem(prefix+key)??initial}catch{return initial}
  }
  let saved=true
- function set(k,v){state[k]=v;try{localStorage.setItem(prefix+k,v)}catch{saved=false}}
+ function set(k,v){state[k]=v;try{sessionStorage.setItem(prefix+k,v)}catch{saved=false}}
  const safe=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const $=s=>document.querySelector('.pythonCourse '+s)
  const gitState={}
@@ -41,7 +41,7 @@ cd ${src}
  <p>${t('As duas chamadas devem mostrar o mesmo pedido. Os dois pontos sobem uma pasta. O caminho até o interpretador usa o ambiente virtual sem exigir ativação.','Both runs should show the same order. Two dots mean one folder up. Calling the environment’s interpreter directly avoids a separate activation step.')}</p></details>`
  }
  function illustration(item){
-  if(item.visual==='basket')return '<div class="basket">'+['book','pencil_case','backpack'].map((name,j)=>`<div>${Farol.art(j)}<span>${t(['Livro','Estojo','Mochila'][j],['Book','Pencil case','Backpack'][j])}<b>${CaseFormat.money([70,50,80][j],lang)}</b></span></div>`).join('')+'</div>'
+  if(item.visual==='basket')return '<div class="basket">'+['book','pencil_case','backpack'].map((name,j)=>`<div>${basketArt(j)}<span>${t(['Livro','Estojo','Mochila'][j],['Book','Pencil case','Backpack'][j])}<b>${CaseFormat.money([70,50,80][j],lang)}</b></span></div>`).join('')+'</div>'
   if(item.visual==='folders')return `<div class="folders"><b>/farol</b><span>└─ ${Oficina[lang].names.input}</span><span>　 ├─ orders.csv</span><span>　 └─ items.csv</span></div>`
   return ''
  }
@@ -116,7 +116,7 @@ cd ${src}
  <p>${t('Retome o projeto','Review project')} ${relatedUnit('P01')}. ${t('O Python roda só no navegador. A primeira execução carrega cerca de 17 MB. Cada tentativa recebe arquivos novos e até 7 segundos de execução após a inicialização. Use print para mostrar o que descobriu.','Python runs entirely in your browser. The first run loads about 17 MB. Each attempt gets fresh files and up to 7 seconds after startup. Use print to display your results.')}</p>
  <p>${t('Para testar uma ideia sua, desmarque “Conferir exercício”. O terminal do computador e o Git são práticas separadas. O editor aceita a biblioteca padrão disponível no Pyodide e não acessa seus arquivos locais. Não cole segredos. Para sair do editor com o teclado, pressione Esc e depois Tab.','Uncheck “Check exercise” to experiment on your own. The local shell and Git exercises are separate. The editor supports the standard library available in Pyodide and has no access to your local files. Keep secrets out of exercises. To leave the editor, press Esc then Tab.')}</p>
  <div class="downloads">${download('orders.csv')+download('items.csv')}<a href="python/NOTICE.txt" target="_blank" rel="noopener">${t('Licenças','Licenses')}</a></div></details>
- <div class="saved">${saved?t('Rascunhos salvos neste navegador.','Drafts saved in this browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div>
+ <div class="saved">${Learning.labNotice(saved)}</div>
  </article></div>`
  }
 

@@ -1,0 +1,237 @@
+"""Run the real Auth and SQL Connect emulators on an isolated loopback network."""
+import hashlib
+import pwd
+import json
+import os
+from pathlib import Path
+import shutil
+import signal
+import socket
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError
+
+HERE = Path(__file__).resolve().parent
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(HERE.parent))
+sys.path.insert(0, str(HERE))
+from check_stack import PROJECT, identity, server, JAR_HASH, local_rules, FS, request
+from recovery import exercise_recovery
+from invitation_queries import STATE, STOP, INVITE
+
+ROOT = f'http://127.0.0.1:13628/v1/projects/{PROJECT}/locations/us-central1/services/academy/connectors/pilot'
+EMULATOR_HASH = '7ce36de105950172ee6f41100df93c92ba2cd2b2f89cb157740fc1ae808fcebb'
+
+
+def call(token, operation, variables=None, *, denied=False):
+    method = 'executeQuery' if operation=='MyEnrollment' else 'executeMutation'
+    headers = {'Content-Type':'application/json'}
+    if token:
+        headers['X-Firebase-Auth-Token'] = token
+    body = json.dumps({'operationName': operation, 'variables': variables or {}}).encode()
+    req = Request(f'{ROOT}:{method}', body, headers)
+    try:
+        r = urlopen(req, timeout=10)
+    except HTTPError as err:
+        r = err
+    with r:
+        out=json.load(r)
+        if denied:
+            assert r.code in (401,403) or out.get('errors'), (operation, r.code, out)
+            assert not any(out.get('data',{}).values()), out
+            return out
+        assert r.code==200 and not out.get('errors'), (operation, r.code, out)
+        return out['data']
+
+
+def exercise(users, sql):
+    (uid,a),(_,b),(_,outside)=users
+    get=lambda who:call(who,'MyEnrollment')
+    assert get(a)=={'enrollment':None}
+    for token in [None, outside]:
+        for op, args in [('MyEnrollment',{}),('Enroll',{}),('Withdraw',{'enrolledAt':'2026-01-01T00:00:00Z'})]:
+            call(token,op,args,denied=True)
+    call(a,'Enroll')
+    first=get(a)['enrollment']
+    assert set(first)=={'enrolledAt','edition','trackId'} and first['trackId']=='data-engineering' and first['edition']=='2026.12'
+    duplicate=call(a,'Enroll',denied=True)
+    assert duplicate['errors'][0]['extensions']['code']=='ALREADY_EXISTS'
+    assert get(b)=={'enrollment':None}
+    old={'enrolledAt':first['enrolledAt']}
+    assert call(b,'Withdraw',old)['enrollment_deleteMany']==0
+    assert call(a,'Withdraw',old)['enrollment_deleteMany']==1
+    call(a,'Enroll')
+    assert call(a,'Withdraw',old)['enrollment_deleteMany']==0
+    current=get(a)['enrollment']
+    assert current['enrolledAt']!=first['enrolledAt']
+    sql(f"UPDATE pilot_member SET expires_at=now()-interval '1 minute' WHERE learner_uid='{uid}'")
+    for op,args in [('MyEnrollment',{}),('Enroll',{}),('Withdraw',{'enrolledAt':current['enrolledAt']})]:
+        call(a,op,args,denied=True)
+    sql("UPDATE pilot_member SET expires_at=now()+interval '1 day'")
+    assert get(a)['enrollment']==current
+    assert call(a,'Withdraw',{'enrolledAt':current['enrolledAt']})['enrollment_deleteMany']==1
+    assert get(a)=={'enrollment':None}
+    print('SQL Connect OK · isolation, invite expiration, duplicate, cancellation and stale requests',flush=True)
+
+
+def check_invites(users):
+    from datetime import datetime, timezone
+    url=ROOT.split('/connectors/')[0]+':executeGraphql'
+    def execute(query,**variables):
+        body=json.dumps({'query':query,'variables':variables}).encode()
+        req=Request(url,body,{'Content-Type':'application/json','Authorization':'Bearer owner'})
+        with urlopen(req,timeout=10) as res:
+            result=json.load(res)
+        assert not result.get('errors'),result
+        return result['data']
+    ids=[u[0] for u in users[:2]]
+    until=datetime.fromtimestamp(int(time.time())+1800,timezone.utc).isoformat().replace('+00:00','Z')
+    def invite():
+        execute(INVITE,a=ids[0],b=ids[1],until=until)
+        members=execute(STATE,ids=ids)['pilotMembers']
+        assert {m['learnerUid'] for m in members}==set(ids)
+        assert all(datetime.fromisoformat(m['expiresAt'])==datetime.fromisoformat(until) for m in members)
+    invite()
+    assert execute(STOP,ids=ids)['pilotMember_deleteMany']==2
+    assert not execute(STATE,ids=ids)['pilotMembers']
+    for _,token in users:
+        call(token,'MyEnrollment',denied=True)
+    invite()
+    print('Invitations OK · timed pair, withdrawal and blocked sessions',flush=True)
+
+
+def run(emulator, fd):
+    signal.signal(signal.SIGTERM,lambda *_: sys.exit(0))
+    pg = Path('/usr/lib/postgresql/18/bin')
+    def pg_run(tool,*args):
+        subprocess.run([pg/tool,*args],check=True,stdout=subprocess.DEVNULL)
+    def sql(statement):
+        pg_run('psql','-X','-h',str(Path.cwd()),'-d','academy','-v','ON_ERROR_STOP=1','-c',statement)
+    pg_run('initdb','-D','pg','--auth-local=peer','--auth-host=reject','--no-locale','-E','UTF8')
+    pg_run('pg_ctl','-D','pg','-o',f"-c listen_addresses='' -k {Path.cwd()}",'-l','pg.log','-w','start')
+    try:
+        pg_run('createdb','-h',str(Path.cwd()),'academy')
+        Path('firebase.json').write_text(json.dumps({'emulators':{'auth':{'host':'127.0.0.1','port':9099},'ui':{'enabled':False}}}))
+        shutil.copytree(HERE/'dataconnect','dataconnect')
+        socket_url=f'postgresql:///academy?host={Path.cwd()}&user={pwd.getpwuid(os.getuid()).pw_name}&sslmode=disable'
+        with server(['firebase','emulators:start','--only','auth','--project',PROJECT,'--config','./firebase.json'],9099), \
+             server([emulator,'dev','-config_dir','dataconnect','-listen','127.0.0.1:13628','-local_connection_string',socket_url],13628):
+            users=[identity(x) for x in ('first','second','third')]
+            for _ in range(50):
+                ready=subprocess.check_output([pg/'psql','-X','-h',str(Path.cwd()),'-d','academy','-Atc',
+                                               "SELECT to_regclass('public.pilot_member') IS NOT NULL"],text=True)
+                if ready.strip()=='t':
+                    break
+                time.sleep(.2)
+            if os.environ.get('ODA_SNAPSHOT_INPUT')=='1':
+                from recovery import restore_pair
+                Path('closed.rules').write_text(local_rules(users,'locked'))
+                with server(['java','-jar',os.environ['ODA_JAR'],'--host','127.0.0.1','--port','8080',
+                             '--project_id',PROJECT,'--single_project_mode','true','--rules','closed.rules'],8080):
+                    restore_pair(pg,users,json.loads(sys.stdin.buffer.read(8192)))
+                    for _,token in users:
+                        call(token,'MyEnrollment',denied=True)
+                return
+            check_invites(users)
+            exercise(users,sql)
+            exercise_recovery(pg)
+            subprocess.run([HERE.parents[1]/'sql-web/node_modules/.bin/esbuild',HERE/'preview.mjs',
+                            '--bundle','--platform=browser','--outfile=pilot.js'],check=True)
+            shutil.copyfile(HERE/'panel.css','pilot.css')
+            Path('demo.rules').write_text(local_rules(users))
+            with server(['java','-jar',os.environ['ODA_JAR'],'--host','127.0.0.1','--port','8080',
+                         '--project_id',PROJECT,'--single_project_mode','true','--rules','demo.rules'],8080):
+                if not fd:
+                    check_profiles(users)
+                run_browser(fd)
+    finally:
+        pg_run('pg_ctl','-D','pg','-m','fast','-w','stop')
+
+
+def check_profiles(users):
+    (uid, owner), (_, other), (outside_uid, outsider) = users
+    ref = FS + '/profiles/' + uid
+    request(ref, token=owner, expect=(404,))
+    fields = {'nickname': {'stringValue': 'Lua'}, 'avatar': {'integerValue': '2'}}
+    for extra in [{'nickname': {'stringValue': 'x'*33}}, {'nickname': {'stringValue': 'x\ny'}},
+                  {'avatar': {'integerValue': '3'}}, {'avatar': {'integerValue': '-2'}},
+                  {'avatar': {'stringValue': '1'}}, {'email': {'stringValue': 'unexpected'}}]:
+        request(ref, 'PATCH', {'fields': {**fields, **extra}}, owner, (403,))
+    request(ref, 'PATCH', {'fields': fields}, owner)
+    for token in (None, other, outsider):
+        request(ref, token=token, expect=(401,403))
+        request(ref, 'PATCH', {'fields': fields}, token, (401,403))
+        request(ref, 'DELETE', token=token, expect=(401,403))
+    request(FS+'/profiles/'+outside_uid, token=outsider, expect=(403,))
+    request(FS+'/profiles', token=owner, expect=(403,))
+    request(ref, 'DELETE', token=owner)
+    request(ref, token=owner, expect=(404,))
+    print('Private profile rules OK · owner only, no lists, nickname and avatar validation', flush=True)
+
+
+def run_browser(fd):
+    if fd:
+        from serve import preview
+        preview(socket.socket(fileno=int(fd)))
+        return
+    with server([sys.executable,'-I', HERE/'serve.py'],19376):
+        subprocess.run(['node',HERE/'browser.mjs'],check=True)
+
+
+def main():
+    if not __debug__ or not os.geteuid() or PROJECT!='demo-opendataacademy':
+        raise SystemExit('Use a non-root user, a demo project and Python assertions')
+    if os.environ.get('ODA_SQL_SANDBOX')!='1':
+        emulator=Path.home()/'.cache/firebase/emulators/dataconnect-emulator-3.4.7'
+        if hashlib.sha256(emulator.read_bytes()).hexdigest()!=EMULATOR_HASH:
+            raise SystemExit('Unexpected emulator version')
+        jar=Path(os.environ.get('FIRESTORE_JAR', Path.home()/'.cache/firebase/emulators/cloud-firestore-emulator-v1.21.0.jar')).resolve()
+        if not jar.is_file() or hashlib.sha256(jar.read_bytes()).hexdigest()!=JAR_HASH:
+            raise SystemExit('Set FIRESTORE_JAR to the verified Firestore emulator v1.21.0')
+        browser=os.environ.get('CHROMIUM')
+        if not browser and '--preview' not in sys.argv:
+            browser=subprocess.check_output(['node','--input-type=module','-e',
+                "import {chromium} from 'playwright-core'; console.log(chromium.executablePath())"],
+                cwd=HERE.parents[1]/'sql-web',text=True).strip()
+            if not Path(browser).exists():
+                browser=next((str(p) for p in sorted((Path.home()/'.cache/ms-playwright').glob(
+                    'chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell'), reverse=True)),None)
+            if not browser:
+                raise SystemExit('Run make setup first or set CHROMIUM')
+        with tempfile.TemporaryDirectory(prefix='oda-connect-') as folder:
+            env={'HOME':folder,'ODA_JAR':str(jar),'CHROMIUM':browser or '','ODA_SNAPSHOT':os.environ.get('ODA_SNAPSHOT',''),'CI':'true','PATH':'/usr/local/bin:/usr/bin:/bin','ODA_SQL_SANDBOX':'1',
+                 'FIREBASE_CLI_DISABLE_UPDATE_CHECK':'true'}
+            fds=()
+            if sys.argv[1:]==['--preview']:
+                # Only the portal socket is reachable from the host. Admin APIs stay inside the namespace.
+                listener=socket.create_server(('127.0.0.1',19376))
+                fds=(listener.fileno(),)
+            elif sys.argv[1:]==['--snapshot']:
+                env['ODA_SNAPSHOT_INPUT']='1'
+            elif sys.argv[1:]:
+                raise SystemExit('Usage: python3 check.py [--preview|--snapshot]')
+            command=['unshare','-Un','--map-current-user','--keep-caps','sh','-ec',
+                            'ip link set lo up; exec "$@"','sh',sys.executable,'-I',str(HERE/'check.py'),
+                            str(emulator),str(fds[0]) if fds else '']
+            child=subprocess.Popen(command,env=env,cwd=folder,pass_fds=fds,start_new_session=True)
+            try:
+                signal.signal(signal.SIGTERM,lambda *_: sys.exit(0))
+                if child.wait():
+                    raise SystemExit('SQL Connect check failed')
+            except KeyboardInterrupt:
+                pass
+            finally:
+                if child.poll() is None:
+                    child.terminate()
+                    child.wait(timeout=30)
+        return
+    assert {n for _,n in socket.if_nameindex()}=={'lo'} and Path.cwd()==Path.home()
+    assert Path.cwd().name.startswith('oda-connect-') and not list(Path.cwd().iterdir())
+    run(sys.argv[1],sys.argv[2])
+
+
+if __name__=='__main__':
+    main()

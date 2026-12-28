@@ -1,0 +1,45 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: JOB_NAME
+  namespace: porto
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 75
+  template:
+    spec:
+      automountServiceAccountToken: false
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: verify
+          image: localhost/porto/check:1
+          imagePullPolicy: Never
+          command: ["/bin/sh","-ec"]
+          args:
+            - |
+              cd /batch
+              if sha256sum -c EXPECTED.sha256; then
+                echo FILE_VERIFIED
+              else
+                echo FILE_REJECTED
+                exit 17
+              fi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          resources:
+            requests: {cpu: 25m, memory: 12Mi}
+            limits: {cpu: 250m, memory: 32Mi}
+          volumeMounts:
+            - {name: payload, mountPath: /batch, readOnly: true}
+      volumes:
+        - name: payload
+          configMap:
+            name: batch

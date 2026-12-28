@@ -14,7 +14,7 @@ syllabus.processing = {
     {id: "06.04", requires: ["06.03"],
      pt: ["Skew e agregação parcial","Diagnosticar concentração de trabalho em uma única chave.","Atribua 800 de mil linhas a uma loja. Compare máximo e mediana de linhas por partição.","Some localmente antes de reagrupar. Mostre por que uma média parcial precisa transportar soma e contagem.","O total permanece exato e a comparação mostra o volume antes e depois da redução."],
      en: ["Skew and partial aggregation","Diagnose work concentrated on one key.","Assign 800 of 1,000 rows to one store. Compare maximum and median partition sizes.","Sum locally before regrouping. Explain why partial averages need both sum and count.","Totals stay exact. Show the volume before and after partial aggregation."]},
-    {id: "06.05", requires: ["06.04"],
+    {id: "06.05", requires: ["06.03"], recommended: ["06.04"],
      pt: ["Batch, streaming e janelas","Separar hora do evento e hora de chegada sem depender de um motor específico.","Conte mensagens físicas de events.jsonl em janelas de dez minutos, com início inclusivo e fim exclusivo.","Refaça por hora de chegada. Explique por que E03 muda de janela sem mudar de identidade.","Por evento há 5 e 3 mensagens nas duas primeiras janelas. Por chegada há 3, 4 e 1. Aqui até reenvios contam."],
      en: ["Batch, streaming and windows","Separate event time from arrival time independently of any engine.","Count raw messages in events.jsonl in ten-minute windows, inclusive start and exclusive end.","Regroup by arrival time. Explain why E03 moves windows without changing identity.","Event time gives 5 and 3 messages in the first two windows. Arrival time gives 3, 4 and 1. Retries count here."]},
     {id: "06.06", requires: ["06.05"],

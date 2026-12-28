@@ -1,0 +1,93 @@
+{
+  "format": "porto-v1",
+  "mode": "all",
+  "kafka": {
+    "initial": 2,
+    "replacement": 3,
+    "isr": [
+      3,
+      2,
+      3
+    ],
+    "offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "airflow": {
+    "bronze": 2,
+    "release": 1,
+    "silver": 1,
+    "verify": 1
+  },
+  "bronze": {
+    "next_offsets": [
+      4,
+      2
+    ],
+    "reused": 1,
+    "objects": 2
+  },
+  "silver": {
+    "rows": [
+      [
+        "A7",
+        1200
+      ],
+      [
+        "B8",
+        1200
+      ]
+    ],
+    "input": 6,
+    "executors": 2,
+    "versions": 5,
+    "sha256": "d4c7891b8a97aa553ebf28a75cefa1f7188cfd1526557a3cb4a28f4360502af3"
+  },
+  "verify": {
+    "rows": [
+      [
+        "A7",
+        1200
+      ],
+      [
+        "B8",
+        1200
+      ]
+    ],
+    "matches": true,
+    "statement": 2400,
+    "kubernetes": {
+      "node_count": 1,
+      "rejected": 1,
+      "accepted": 1,
+      "sha256": "d4c7891b8a97aa553ebf28a75cefa1f7188cfd1526557a3cb4a28f4360502af3"
+    }
+  },
+  "release": {
+    "decision": "published",
+    "visible": 2400
+  }
+}

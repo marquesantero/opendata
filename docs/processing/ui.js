@@ -47,7 +47,7 @@ const ProcessUI=(()=>{
    <details class="deeper"><summary>${t('O que roda de verdade?','What actually runs?')}</summary>
     <p>${t('Python, DuckDB e os testes com Web Workers rodam no seu navegador. Na primeira execução, aguarde o carregamento do motor. O editor usa uma cópia nova dos arquivos por tentativa. Para sair do editor, pressione Esc e depois Tab.','Python, DuckDB and Web Workers run in your browser. Allow time for the first engine load. The editor starts each run with fresh files. To leave it, press Esc then Tab.')}</p>
     <p>${t('O agendamento, os custos de rede e as janelas usam modelos pequenos. A sequência vem do arquivo da Farol. O horário de chegada faz o papel do relógio da plataforma. Para rever as bases, consulte','Scheduling, network costs and windows use small models. Farol’s file supplies the input sequence. Arrival time acts as the platform clock. For background, see')} ${relatedUnit('P02')} · ${relatedUnit('P03')} · ${relatedUnit('05.04')}.</p>
-   </details><div class="saved">${saved?t('Rascunhos e checkpoints salvos neste navegador.','Drafts and checkpoints saved in this browser.'):t('Dados temporários nesta aba.','Temporary data in this tab.')}</div></article></div>`
+   </details><div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }
  function profileResult(get){
   const result=read(get,'profile')

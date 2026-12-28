@@ -5,8 +5,8 @@ const Farol = (() => {
  const orders=farolData.orders, items=farolData.items
  const S=Object.create(null)
  let storage=true
- try{Object.assign(S,JSON.parse(localStorage.getItem(storeKey)||'{}'))}catch{storage=false}
- const save=()=>{try{localStorage.setItem(storeKey,JSON.stringify(S))}catch{storage=false}}
+ try{Object.assign(S,JSON.parse(sessionStorage.getItem(storeKey)||'{}'))}catch{storage=false}
+ const save=()=>{try{sessionStorage.setItem(storeKey,JSON.stringify(S))}catch{storage=false}}
  const escape=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  const pct=(n,d)=>d?(100*n/d).toLocaleString(lang?'en-US':'pt-BR',{maximumFractionDigits:1})+'%':'—'
  const day=s=>CaseFormat.date(s,lang,true)
@@ -21,15 +21,6 @@ const Farol = (() => {
  const result=(ok,msg)=>`<div role="status" class="reason ${ok?'yes':'retry'}"><b>${ok?t('Isso mesmo.','That’s right.'):t('Vale conferir.','Take another look.')}</b> ${msg}</div>`
  const question=(key,title,options,ans,feedback)=>`<div class="ask"><h3>${title}</h3>${pick(key,options,-1)}${S[key]!=null?result(S[key]===ans,feedback[S[key]]):''}</div>`
  const orderLabel=()=>t('Pedido','Order')
- function art(i){
- const ink='#182951'
- const drawings=[
- '<path d="M16 17 48 7l18 8-32 11-18-9v40l18 11 32-12V15" fill="#99b8ff"/><path fill="#fff" d="M19 19 48 10l14 6-29 9z"/><path fill="#5376e4" d="M16 17v40l18 11V26Z"/><path d="M34 26 66 15M22 25v30" fill="none"/><path d="m41 34 18-6v9l-18 6z" fill="#ffdf8e"/><path d="m44 49 11-4" fill="none"/>',
- '<path d="m8 41 40-23q6-3 11 1l10 7q5 4 4 12l-2 6-39 23q-5 2-11-2L9 57q-6-7-1-16Z" fill="#ffaf55"/><path d="m8 41 18 10 45-24m-45 24v16" fill="none"/><path d="m16 39 38-21m-22 34 15-8" stroke="#fff5d8" fill="none"/><path d="M18 38v8l-5 3v-8Z" fill="#ffdea4"/>',
- '<path d="M32 18v-5q0-10 15-6l3 9" fill="none" stroke-width="5"/><path d="M13 59V35q0-29 25-25 24-3 26 26v25Q49 76 13 67Z" fill="#54c9b5"/><path d="M19 65V36q3-24 23-24m15 56V35Q55 15 40 13" fill="none"/><rect x="22" y="42" width="31" height="23" rx="6" fill="#a8f1cf"/><path d="M24 49h26m-6 0v6" fill="none"/><rect x="32" y="23" width="12" height="9" rx="2" fill="#ffe9a0"/>'
- ]
- return `<svg viewBox="0 0 80 78" aria-hidden="true" stroke="${ink}" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.4">${drawings[i]}</svg>`
- }
  function receipt(){
  const index=S.receipt??0, current=orders[index]
  const basket=items.filter(x=>x.order_id===current.order_id)
@@ -37,7 +28,7 @@ const Farol = (() => {
  return `<div class="receipt">
  <div class="selection">${orders.slice(0,2).map((o,i)=>`<button data-set="receipt" data-num="${i}" aria-pressed="${i===index}"><span>${orderLabel()} <strong>${o.order_id}</strong></span><b>${CaseFormat.money(+o.amount,lang)}</b></button>`).join('')}</div>
  <div class="slip" aria-live="polite"><div class="slipTop"><b>${t('Loja Farol','Farol Store')}</b><span>#${current.order_id}</span></div>
- ${basket.map(x=>{const j='ABC'.indexOf(x.sku);return `<div class="product">${art(j)}<span>${names[j]}</span><b>${CaseFormat.money(+x.amount,lang)}</b></div>`}).join('')}
+ ${basket.map(x=>{const j='ABC'.indexOf(x.sku);return `<div class="product">${basketArt(j)}<span>${names[j]}</span><b>${CaseFormat.money(+x.amount,lang)}</b></div>`}).join('')}
  <div class="slipSum"><span>${t('Total pago','Amount paid')}</span><strong>${CaseFormat.money(basket.reduce((n,x)=>n+Number(x.amount),0),lang)}</strong></div></div></div>`
  }
  function orderTable(byItem,first){return (byItem?table([orderLabel(),t('Item','Item'),t('Preço','Price')],items.slice(0,3).map((x,j)=>[x.order_id,t(['Livro','Estojo','Mochila'],['Book','Pencil case','Backpack'])[j],CaseFormat.money(x.amount,lang)])):table([orderLabel(),t('Loja','Store'),'Total'],first.map(x=>[x.order_id,x.store_id,CaseFormat.money(Number(x.amount),lang)])))}
@@ -344,7 +335,7 @@ const Farol = (() => {
  <section class="activity">${lessons[n](step)}${step===3&&n<6?recall(n):""}</section>
  <div class="travel">${back}${next}</div>
  ${more(t('Arquivos da loja para praticar fora do site','Store files for offline practice'),text('Os dados da Farol são fictícios. Você pode fazer tudo aqui ou abrir os arquivos em um editor de texto. Em um CSV, cada linha é um registro e, nestes arquivos, a vírgula separa as colunas. Se usar uma planilha, importe <code>store_id</code> como texto.','Farol data is fictional. Work here or open the files in a text editor. Each CSV line is a record. In these files, commas separate columns. If using a spreadsheet, import <code>store_id</code> as text.')+'<div class="downloads"><a download href="caso/orders.csv">↓ orders.csv</a><a download href="caso/items.csv">↓ items.csv</a></div>')}
- <div class="saved">${storage?t('Suas respostas ficam neste navegador.','Answers are saved in this browser.'):t('Suas respostas ficam só nesta aba até recarregar.','Answers last only until you reload this tab.')}</div></article></div>`
+ <div class="saved">${Learning.labNotice(storage)}</div></article></div>`
  }
  document.addEventListener('click',e=>{
  const root=e.target.closest('.farol[data-lesson]'), b=e.target.closest('button')
@@ -393,6 +384,6 @@ const Farol = (() => {
  }else return
  save()
  })
- return {page,topics,art}
+ return {page,topics}
 })()
 

@@ -1,5 +1,4 @@
-// Uma única transação IndexedDB inclui o estado, as decisões e o checkpoint.
-// O arquivo bruto tem uma chave própria e nunca é alterado por uma transformação.
+// One atomic update of raw input, state and cursor. Guests work in a tab only.
 const IngestBench=(()=>{
  const empty=()=>({pos:0,attempt:1,history:[],state:[],quarantine:[]})
  const example=(lang=0)=>ingestFiles['events.jsonl']+
@@ -42,52 +41,34 @@ const IngestBench=(()=>{
   d.state=[...state.values()]
   return d
  }
- function open(currency){
-  return new Promise((resolve,reject)=>{
-   const r=indexedDB.open('farol-ingestion-lab-v2-'+currency,1)
-   r.onupgradeneeded=()=>r.result.createObjectStore('events')
-   r.onsuccess=()=>resolve(r.result)
-   r.onerror=()=>reject(r.error)
-  })
- }
  async function operate(action,input,version,currency='BRL'){
-  const db=await open(currency)
-  try{
-   return await new Promise((resolve,reject)=>{
-    const tx=db.transaction('events',action==='read'?'readonly':'readwrite')
-    const store=tx.objectStore('events'),get=store.get('checkpoint'),file=store.get('raw')
-    let result,fail
-    file.onsuccess=()=>{
-     try{
-      let d=get.result,raw=file.result
-      if(action!=='read'&&d?.revision!==version)throw Error('stale')
-      if(action==='new'){
-       if(d||!input||!input.text.trim()||new TextEncoder().encode(input.text).length>262144||sourceLines(input.text).length>1000)throw Error('file')
-       raw=input.text
-       d={...empty(),name:input.name,currency:input.currency??null,total:sourceLines(raw).length}
-       store.add(raw,'raw')
-      }else if(action==='delete'){
-       store.clear();result=null;return
-      }else if(action!=='read'){
-       if(!d)throw Error('missing')
-       if(action==='replay'){
-        if(d.attempt>=10||d.pos!==d.total)throw Error('limit')
-        d.pos=0;d.attempt++
-       }
-       advance(raw,d,action==='commit'?3:action==='abort'?2:d.total)
-      }
-      if(action!=='read'){
-       d.revision=crypto.getRandomValues(new Uint32Array(4)).join('-')
-       store.put(d,'checkpoint')
-       if(action==='abort'){fail='aborted';tx.abort();return}
-      }
-      result=d?{...d,raw}:null
-     }catch(err){fail=err.message;tx.abort()}
-    }
-    tx.onabort=()=>reject(Error(fail||'write'))
-    tx.oncomplete=()=>resolve(result)
-   })
-  }finally{db.close()}
+  const key='open-data.ingest-bench.'+currency
+  const apply=d=>change(d,action,input,version,currency)
+  if(Learning.book)return Learning.book.workbench(currency,action==='read'?undefined:apply)
+  const current=JSON.parse(sessionStorage.getItem(key))
+  if(action==='read')return current
+  const next=apply(current)
+  if(next)sessionStorage.setItem(key,JSON.stringify(next))
+  else sessionStorage.removeItem(key)
+  return next
+ }
+ function change(d,action,input,version,currency){
+  if(d?.revision!==version)throw Error('stale')
+  if(action==='delete')return undefined
+  if(action==='new'){
+   if(d||!input||!input.text.trim()||new TextEncoder().encode(input.text).length>262144||sourceLines(input.text).length>1000)throw Error('file')
+   d={...empty(),raw:input.text,name:input.name,currency:input.currency??null,total:sourceLines(input.text).length}
+  }else{
+   if(!d)throw Error('missing')
+   if(action==='replay'){
+    if(d.attempt>=10||d.pos!==d.total)throw Error('limit')
+    d.pos=0;d.attempt++
+   }
+   advance(d.raw,d,action==='commit'?3:action==='abort'?2:d.total)
+   if(action==='abort')throw Error('aborted')
+  }
+  d.revision=crypto.getRandomValues(new Uint32Array(4)).join('-')
+  return d
  }
  const audit=`SELECT decision, COUNT(*) AS attempts,
        COUNT(DISTINCT line_no) AS source_lines
@@ -95,9 +76,9 @@ FROM decisions
 GROUP BY decision ORDER BY decision;`
  const lesson=()=>({label:'JSONL',kind:'sql',panel:'bench',
   title:t('Se a gravação falhar, o cursor avança?','Does the cursor move when a write fails?'),
-  body:t('Abra os lotes A e B. Confirme três linhas e aborte a gravação das duas seguintes. Recarregue a página. Confira o checkpoint antes de concluir a carga e fazer replay.','Open batches A and B. Commit three rows and abort the next two. Reload the page. Check the checkpoint before finishing and replaying the file.'),
+  body:t('Abra os lotes A e B. Confirme três linhas e aborte a gravação das duas seguintes. Reabra a bancada nesta aba. Confira o checkpoint antes de concluir a carga e fazer replay.','Open batches A and B. Commit three rows and abort the next two. Reopen the workbench in this tab. Check the checkpoint before finishing and replaying the file.'),
   tip:t('Depois do aborto, a linha 3 e o saldo de R$ 200 devem continuar confirmados. Compare as tentativas com as linhas de origem.','After rollback, row 3 and $200 should remain committed. Compare attempts to source lines.'),
-  why:t('O laboratório usa uma transação IndexedDB para gravar o estado, as decisões e a posição juntos. Um aborto desfaz as três escritas. Após o replay completo, duas tentativas da mesma linha contam uma única vez em source_lines. O navegador pode remover os dados se você limpar o site.','An IndexedDB transaction saves state, decisions and position together. Aborting rolls back all three. After replay, two attempts for the same line count only once in source_lines. Clearing site data can erase this database.'),
+  why:t('Com uma conta, a bancada usa uma transação no IndexedDB deste navegador. Como visitante, você simula o commit na aba. Só depois de processar todo o lote ele substitui o estado, as decisões e a posição em uma única gravação na aba. Uma falha antes do commit mantém a cópia anterior. Após o replay completo, duas tentativas da mesma linha contam uma única vez em source_lines. ','Signed in, the workbench uses an IndexedDB transaction in this browser. Guests simulate the commit in this tab. Once the batch is ready, a single write replaces the state, decisions and cursor together. A failure before that write leaves the previous snapshot intact. After replay, two attempts for the same line count only once in source_lines. '),
   extra:"LOAD json; CREATE VIEW decisions AS SELECT * FROM read_json_auto('decisions.json');",code:audit})
  function counts(log){
   const groups=new Map()

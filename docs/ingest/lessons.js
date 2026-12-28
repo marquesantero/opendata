@@ -1,5 +1,5 @@
 const IngestLessons=(()=>{
- const topics=['jsonl raw bronze contrato upsert delete rastreabilidade payload','manifesto arquivos integridade bytes reenvio vazio manifest retry','api paginação cursor HTTP 429 retry backoff checkpoint world bank banco mundial','snapshot watermark incremental CDC exclusão fronteira log captura','fila tombstone offset replay idempotência conflito duplicata','schema drift quarantine validação migração correção reprocessamento','handoff incident recovery replay runbook plantão saldo']
+ const topics=['jsonl raw bronze contrato upsert delete rastreabilidade payload','manifesto arquivos integridade bytes reenvio vazio manifest retry','api paginação cursor HTTP 429 retry backoff checkpoint world bank banco mundial','snapshot watermark incremental CDC exclusão fronteira log captura','fila tombstone offset replay idempotência conflito duplicata','schema drift quarantine validação migração correção reprocessamento','handoff incident recovery replay runbook plantão saldo Giro Porto Kafka KRaft Airflow Spark Kubernetes K3s S3 SeaweedFS Parquet']
  const load=`from pathlib import Path
 import json
 

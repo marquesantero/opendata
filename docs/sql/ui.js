@@ -6,9 +6,9 @@ const SqlCourse=(()=>{
  const L=s=>s.split('|')[lang]
  const get=(k,f='')=>{
   if(memory.has(k))return memory.get(k)
-  try{return localStorage.getItem('open-data.sql.v1.'+k)??f}catch{return f}
+  try{return sessionStorage.getItem('open-data.sql.v1.'+k)??f}catch{return f}
  }
- function set(k,v){memory.set(k,v);try{localStorage.setItem('open-data.sql.v1.'+k,v)}catch{saved=false}}
+ function set(k,v){memory.set(k,v);try{sessionStorage.setItem('open-data.sql.v1.'+k,v)}catch{saved=false}}
  const btn=(key,title,attrs='')=>`<button type="button" data-sql="${key}" ${attrs}>${title}</button>`
  const file=(name,label=name)=>btn('save',label+' ↓',`data-file="${name}"`)
  const pair=(key,label,yes)=>btn(key,label,`aria-pressed="${yes}"`)
@@ -43,7 +43,7 @@ const SqlCourse=(()=>{
   return `<div class="sqTabs">${Object.keys(desc).map(x=>pair('data-'+x,x,x===name)).join('')}</div><p>${desc[name]}</p>${table({columns,rows:rows.map(r=>r.map((x,i)=>x&&columns[i].endsWith('_on')?CaseFormat.date(x,lang):x||null))})}${file(name+'.csv')}`
  }
  function join(i=0){
-  return `<div class="sqTabs">${[1001,1002].map((n,j)=>pair('order-'+j,t('Pedido ','Order ')+n,i===j)).join('')}</div><div class="sqItems"><strong>${CaseFormat.money(i?80:120,lang)}</strong><span>→</span>${(i?[2]:[0,1]).map(x=>`<div>${Farol.art(x)}<b>${['A','B','C'][x]} · ${CaseFormat.money([70,50,80][x],lang)}</b></div>`).join('')}</div>`
+  return `<div class="sqTabs">${[1001,1002].map((n,j)=>pair('order-'+j,t('Pedido ','Order ')+n,i===j)).join('')}</div><div class="sqItems"><strong>${CaseFormat.money(i?80:120,lang)}</strong><span>→</span>${(i?[2]:[0,1]).map(x=>`<div>${basketArt(x)}<b>${['A','B','C'][x]} · ${CaseFormat.money([70,50,80][x],lang)}</b></div>`).join('')}</div>`
  }
  function visual(s){
   const band=x=>`<div class="sqBand">${x.map(([k,v])=>`<div><strong>${k}</strong>${v}</div>`).join('')}</div>`
@@ -119,7 +119,7 @@ const SqlCourse=(()=>{
   <p>${t('O DuckDB roda no navegador. A primeira consulta carrega cerca de 13 MB. Nas aulas, cada execução recria a base, salvo na sequência com duas sessões. O laboratório livre mantém o banco aberto. Os comandos rodam em sequência. O painel destaca o último resultado e guarda uma prévia dos anteriores. Use BEGIN e COMMIT para agrupar escritas.','DuckDB runs in your browser. The first query loads about 13 MB. Guided exercises start fresh on each run except in the two-session sequence. The playground keeps the database open. Statements run in order. The last result is highlighted and earlier results have previews. Use BEGIN and COMMIT to group writes.')}</p>
   <p>${t('A tabela e o CSV incluem até 10 mil linhas ou dois milhões de caracteres. Confira o total antes de exportar. As aulas usam até 9 segundos de execução e 128 MB no DuckDB. No laboratório livre são 45 segundos e 256 MB. Esc e Tab saem do editor. Evite dados sensíveis.','The table and CSV include up to 10,000 rows or two million characters. Check totals before exporting. Lessons allow 9 seconds and 128 MB in DuckDB. The playground allows 45 seconds and 256 MB. Use Esc then Tab to leave the editor. Avoid sensitive data.')}</p>
   <div class="downloads">${csvFiles()}<a href="sql/NOTICE.txt" target="_blank" rel="noopener">${t('Licenças','Licenses')}</a><a href="https://duckdb.org/docs/stable/sql/introduction" target="_blank" rel="noopener">DuckDB ↗</a></div></details>
-  <div class="saved">${saved?t('Rascunhos SQL salvos neste navegador.','SQL drafts saved in this browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div></article></div>`
+  <div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }
 
  const setup=d=>[SqlLessons.setup,d.item.extra,d.item.scenario==='audit'&&!d.intact?SqlLessons.scenarios[1][1]:''].filter(Boolean).join('\n')

@@ -1,0 +1,124 @@
+{
+  "format": "porto-v1",
+  "mode": "recovery",
+  "kafka": {
+    "initial": 3,
+    "replacement": 1,
+    "isr": [
+      3,
+      2,
+      3
+    ],
+    "offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "airflow": {
+    "scheduled": 3,
+    "overlap": false,
+    "cycles": [
+      {
+        "start": [
+          0,
+          0
+        ],
+        "next": [
+          4,
+          2
+        ],
+        "events": 6,
+        "changed": true,
+        "updated": 3,
+        "cents": 2400
+      },
+      {
+        "start": [
+          4,
+          2
+        ],
+        "next": [
+          4,
+          2
+        ],
+        "events": 0,
+        "changed": false,
+        "updated": 0,
+        "cents": 2400
+      },
+      {
+        "start": [
+          4,
+          2
+        ],
+        "next": [
+          4,
+          4
+        ],
+        "events": 2,
+        "changed": true,
+        "updated": 1,
+        "cents": 2150
+      }
+    ],
+    "recovery": {
+      "kafka_before": [
+        4,
+        2
+      ],
+      "checkpoint": [
+        4,
+        4
+      ],
+      "kafka_after": [
+        4,
+        4
+      ],
+      "replayed": 8,
+      "actual": {
+        "A7": 1200,
+        "B8": 950
+      },
+      "control": {
+        "A7": 1100,
+        "B8": 1050
+      },
+      "rejected": [
+        "A7",
+        "B8"
+      ],
+      "etag_preserved": true,
+      "version": 2,
+      "attempts": [
+        "failed",
+        "success"
+      ],
+      "writes": [
+        1,
+        0
+      ]
+    }
+  }
+}
