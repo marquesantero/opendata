@@ -32,7 +32,12 @@ O ciclo começa pela conta do aluno. As etapas abaixo organizam o trabalho por r
 
 ### 5 · Avaliação e transferência
 
-- [ ] Ampliar as quatro revisões com variações que mudem a decisão correta. Alternar amostras nos projetos e testar as contas com referências independentes. Incluir exemplos de justificativas parciais e demonstradas e aprofundar o caso de retenção e exclusão de dados.
+- [x] 5.1 · Os [12 projetos](docs/grade/cases.js) têm quatro situações por área, cada uma com três conjuntos de valores. São 144 amostras curtas em PT e EN, com tabela, CSV, decisão e justificativa. O [verificador](tools/check-review.cjs) reconstrói as respostas a partir dos CSVs e exige que cada alternativa seja correta em pelo menos um caso do projeto.
+- [x] 5.2 · O caso [Bibliotecas](docs/estrutura.md#bibliotecas--quatro-perguntas-sobre-o-mesmo-arquivo) usa um arquivo sintético com 261 eventos, 180 empréstimos e seis unidades. P03, P06, P09 e P12 reutilizam o arquivo para avaliar granularidade, versões, privacidade e publicação. O [teste no navegador](tools/sql-web/check-study.mjs) roda as quatro consultas de referência nos dois idiomas e confere os resultados, inclusive os grupos no threshold.
+- [x] 5.3 · As [revisões](docs/grade/review.js) distinguem erro de cálculo e de decisão. O [guia docente](docs/grade/teacher.js) propõe comparar casos com a mesma resposta numérica. O portal mostra exemplos parciais e demonstrados após o acerto. O [teste de conta local](tools/sql-web/check-learning.mjs) verifica a agenda de três dias e a ausência da justificativa no backup.
+- [x] 5.4 · A [aula 09.05](docs/grade/field.js) trata de exclusão por finalidade, cópia do parceiro, dados de testes, guarda restrita e restauração. O [teste](tools/sql-web/check-field.mjs) simula o fim da disputa em PT e EN e verifica se a decisão anterior deixa de ser aceita.
+
+**Limites da validação local.** Os testes cobrem as respostas objetivas e as interações. As justificativas exigem leitura humana. A dificuldade, o tempo e a transferência para situações novas ainda serão avaliados com participantes na etapa 8. Os exercícios usam o navegador e dados sintéticos, sem novos serviços.
 
 ### 6 · Acesso aos laboratórios
 

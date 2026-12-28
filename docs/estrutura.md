@@ -10,6 +10,30 @@ Na [grade](navegacao.html#/pt/grade), abra **Montar meu plano semanal**. O percu
 
 Escolha quantas horas você tem. O plano usa a estimativa mais longa de cada atividade, respeita a ordem da grade e divide projetos maiores em partes. Algumas semanas têm tempo livre para revisar. Os atalhos de P03, P06, P09 e P12 levam à semana de conclusão prevista de cada projeto incluído. Você pode baixar o plano em Markdown e marcar as tarefas no seu próprio arquivo. O plano não contém dados de conta nem acompanha o progresso automaticamente.
 
+## Como praticar com outros dados
+
+Antes de avançar para a próxima aula, abra **Outro cenário** ou **Revisão do bloco** no projeto. Veja o que mudou na regra, faça a conta e escolha uma ação. Escreva uma frase que ajude outra pessoa a conferir a decisão. Use **Baixar CSV** para refazer a conta em uma planilha ou em código. Um campo vazio no arquivo corresponde ao traço da tabela.
+
+Há 12 amostras por projeto. **Outra amostra** troca os dados e a situação. Se estiver estudando em dupla, anote o projeto e o número da amostra para reproduzir o caso. Nos projetos de processamento e de segurança, vale comparar dois resultados iguais.
+
+- Em [P06](navegacao.html#/pt/grade/P06), compare as amostras 3 e 4. Nas duas, o saldo é zero. Em qual delas faltam informações para encerrar a análise?
+- Em [P09](navegacao.html#/pt/grade/P09), compare as amostras 2 e 3. O extrato confere nas duas. O parceiro pode receber o mesmo relatório?
+
+O portal verifica o valor e a ação. Quando ambos conferem, compare sua resposta com os exemplos **Parcial** e **Demonstrado**. Uma resposta completa aponta a evidência, explica a regra e mostra a próxima ação. O texto livre não recebe nota automática. Há sugestões de correção no guia **Para quem vai conduzir uma turma**, na grade.
+
+### Bibliotecas · quatro perguntas sobre o mesmo arquivo
+
+Em cada revisão do bloco, selecione **Bibliotecas · 261 linhas**. O CSV tem eventos de seis unidades fictícias. A tabela na tela mostra as seis primeiras linhas. Abra **Consultar as 261 linhas em SQL** para executar uma consulta na tabela `loans`. A edição do código é livre. Cada execução começa com os mesmos dados. A tela exibe até 20 linhas do resultado.
+
+1. [P03](navegacao.html#/pt/grade/P03) · Descubra por que uma retirada pode gerar três linhas.
+2. [P06](navegacao.html#/pt/grade/P06) · Reconstrua os empréstimos ativos após devoluções e reenvios fora de ordem.
+3. [P09](navegacao.html#/pt/grade/P09) · Aplique o threshold de leitores distintos por unidade antes de compartilhar as contagens.
+4. [P12](navegacao.html#/pt/grade/P12) · Confira se o painel pode ser publicado mesmo quando o total geral bate.
+
+Os rascunhos ficam na aba. Para guardar seu SQL, copie a consulta antes de fechar a sessão. Com uma conta, acertar a revisão de um desses quatro projetos agenda uma nova tentativa para três dias depois em **Meu aprendizado**. O backup da conta inclui a data da revisão. As consultas e justificativas ficam de fora. Visitantes podem fazer os mesmos desafios e recebem uma sugestão de quando repetir a atividade.
+
+Na [aula 09.05](navegacao.html#/pt/grade/09.05), avalie um pedido de exclusão em duas etapas. Aplique a política fictícia à campanha, à fatura e à base de testes. Depois simule o fim da disputa e identifique o que precisa mudar.
+
 ## Idiomas, moedas e datas
 
 Use [CaseFormat](locale.js) nas telas. Na Farol, `amount` indica o preço na moeda da edição e `amount_cents` indica centavos. Consulte o [guia editorial](guia-editorial.md) para dados de fontes externas. Mantenha os campos dos arquivos e do código iguais nos dois idiomas.

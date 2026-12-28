@@ -97,3 +97,33 @@
 .studyPlan .milestones{display:flex;flex-wrap:wrap;gap:6px 18px}
 .milestones button{font:inherit;color:var(--accent);padding:6px 0;text-decoration:underline;text-underline-offset:4px}
 .milestones button:hover{text-decoration-thickness:2px}
+.study .reviewCase{max-width:76ch}
+.reviewCase .caseTools{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px}
+.reviewCase .caseTools button{padding:6px 10px;font-size:.9rem}
+.caseGrid{overflow:auto;border-radius:8px;background:var(--panel);padding:8px 12px;margin:16px 0}
+.study .caseGrid table{min-width:0;width:100%;table-layout:auto;border-collapse:collapse;font-size:.94rem;line-height:1.4;font-variant-numeric:tabular-nums}
+.study .caseGrid :is(th,td){background:transparent;color:var(--ink);border:0;border-bottom:1px solid var(--line);padding:7px 6px;text-align:right;white-space:normal}
+.study .caseGrid tr:last-child td{border-bottom:0}
+.study .caseGrid tr :first-child{text-align:left}
+.caseGrid caption{padding:4px 6px;text-align:left;font-weight:600;color:var(--body)}
+.reviewCase input[type=number]{max-width:15ch;display:block;margin-top:8px}
+.reviewCase fieldset{border:0;padding:0;margin:18px 0;min-width:0}
+.reviewCase legend{font-weight:700;padding:0}
+.study .reviewCase fieldset label{display:flex;align-items:center;gap:10px;border:1px solid var(--control);border-radius:9px;margin:8px 0 0;padding:9px 12px;cursor:pointer;background:var(--panel)}
+.study .reviewCase input[type=radio]{width:18px;height:18px;flex:none;margin:0;padding:0;accent-color:var(--accent)}
+.study .reviewCase fieldset label:has(:checked){background:var(--pick);border-color:var(--accent)}
+.study .reviewCase textarea{display:block;margin-top:8px}
+.study .reviewCase [data-verify],.study #privacy [data-review-policy]{background:var(--accent);color:var(--on-accent)}
+.reviewCase .caseExamples{border-top:1px solid var(--line);margin-top:16px}
+.study .reviewCase [role=status]:not(:empty){margin:14px 0;font-weight:600}
+@media(max-width:540px){.caseGrid{padding:6px}.study .caseGrid :is(th,td){font-size:.83rem;padding:7px 3px;overflow-wrap:normal}}
+.retention{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+.retention ul{padding-left:20px}
+.retention li{margin:8px 0}
+.retention select{display:block;padding:9px;margin-top:5px;width:100%;min-width:0;max-width:100%;background:var(--panel);color:var(--ink);border:1px solid var(--control);border-radius:8px;font:inherit}
+.retention button[hidden]{display:none}
+.reviewCase :is(.caseLab,.caseAnswer){min-width:0;margin:18px 0;padding:12px;background:var(--panel);border-radius:9px}
+.study .caseLab textarea,.study .caseAnswer pre{font:14px/1.55 monospace;max-width:100%;overflow:auto}
+.study .caseLab [aria-live]:not(:empty){margin-top:14px}
+.study .caseLab .sqTable{max-height:18rem;overflow:auto;margin-top:6px}
+.study .caseLab [data-library-run]{margin-top:10px}

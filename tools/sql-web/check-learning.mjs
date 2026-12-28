@@ -221,6 +221,27 @@ try{
  await second.getByRole('button',{name:'Continue at step 2'}).click()
  await second.waitForSelector('.pathway [data-sql-step="1"][aria-current="step"]')
  assert.equal(await second.locator('[data-continue-step]:visible').count(),0)
+ // The optional review schedules a reminder without completing the project
+ // or putting the student's explanation into an account backup.
+ await second.goto(alias+new URL(base).pathname+'#/en/grade/P03')
+ await second.click('.reviewCase summary')
+ const challenge=second.locator('.reviewCase')
+ await challenge.locator('[type=number]').fill('84')
+ await challenge.locator('[type=radio][value="1"]').check()
+ await challenge.locator('[data-reason]').fill('local review evidence')
+ await challenge.locator('[data-verify]').click()
+ assert.equal(await second.evaluate(()=>Learning.book.due('P03')),1)
+ await challenge.locator('[type=radio][value="0"]').check()
+ const before=await second.evaluate(()=>Date.now())
+ await challenge.locator('[data-verify]').click()
+ await second.waitForFunction(()=>Learning.book.due('P03')>Date.now())
+ const reminder=await second.evaluate(()=>Learning.book.due('P03'))
+ assert.ok(reminder>=before+3*86400000&&reminder<=await second.evaluate(()=>Date.now()+3*86400000))
+ await challenge.locator('[data-verify]').click()
+ const copy=await second.evaluate(()=>Progress.backup())
+ assert.equal(await second.evaluate(()=>Learning.book.due('P03')),reminder)
+ assert.equal(copy.study.units.P03,2)
+ assert.ok(!JSON.stringify(copy).includes('local review evidence'))
  await second.evaluate(async()=>{
   const real=IDBObjectStore.prototype.put
   IDBObjectStore.prototype.put=function(){throw new DOMException('full','QuotaExceededError')}
