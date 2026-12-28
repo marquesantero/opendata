@@ -31,8 +31,8 @@ const toolsByTopic={
  spark:['Apache Spark','Investigar uma etapa lenta na Spark UI.','Investigate a slow stage in the Spark UI.','Em uma execução com Spark UI disponível, abra Stages e escolha uma etapa concluída. Compare a duração e os bytes lidos por tarefa. Uma tarefa lenta com muito mais dados é uma pista. Verifique a distribuição das chaves antes de trocar o tamanho do cluster.','Open Stages in the Spark UI for a run you can inspect. Choose a completed stage and compare task durations and bytes read. One unusually large, slow task is a clue. Check the key distribution before resizing the cluster.','','','https://spark.apache.org/docs/latest/web-ui.html',['partition','skew','bottleneck']]
 }
 function extendCatalog(p,add,t,lang){
- add('base',null,t('Trilhas','Paths'),t('Escolha o que quer aprender. Se está começando, siga “Da linha ao indicador”. Você pode fazer todas as práticas aqui no navegador.','Choose a skill to work on. New to data? Start with “From row to metric”. All the activities run in your browser.'),'fundamentos foundations formação',Object.keys(tracks))
- add('library',null,t('Biblioteca','Library'),t('Consulte um conceito ou abra um curso completo para estudar com os notebooks.','Look up a concept or open a full course to work through its notebooks.'),'cursos guias courses referência',['courses','concepts'])
+ add('base',null,t('Trilhas','Paths'),t('Se é sua primeira vez aqui, comece por “Da linha ao indicador”. Você pode praticar no navegador.','New to data? Start with “From row to metric.” You can practice in your browser.'),'fundamentos foundations formação',Object.keys(tracks))
+ add('library',null,t('Biblioteca','Library'),t('Consulte um conceito ou escolha um curso com notebooks para praticar.','Look up a concept or choose a course with hands-on notebooks.'),'cursos guias courses referência',['courses','concepts'])
  add('concepts','library',t('Conceitos','Concepts'),t('Encontre uma explicação curta e um exercício para testar o que entendeu.','Find a short explanation and a problem to check your understanding.'),'glossário glossary fundamentos',['grain','check','repeat',...Object.keys(concepts)])
  p.courses.parent='library'
  for(const k of ['grain','repeat','check'])p[k].parent='concepts'
@@ -42,6 +42,6 @@ function extendCatalog(p,add,t,lang){
    add(k,'lab',d[lang],d[2+lang],p[d[11]].title+' '+p[d[11]].keys,[d[11]])
    p.lab.related.push(k)
  }
- add('platforms',null,t('Tecnologias','Technologies'),t('Escolha uma linguagem, um banco, um mecanismo de processamento ou uma plataforma. Cada guia parte de uma tarefa.','Choose a language, database, processing engine or platform. Each guide starts with a task.'),'plataformas platforms',['python','sqlguide','spark','db'])
+ add('platforms',null,t('Tecnologias','Technologies'),t('Escolha uma tecnologia para ver exemplos de uso e consultar a documentação.','Choose a technology to see examples and find the official documentation.'),'plataformas platforms',['python','sqlguide','spark','db'])
  for(const [k,d] of Object.entries(toolsByTopic))add(k,'platforms',d[0],d[1+lang],d[0],d[8],d[3+lang])
 }

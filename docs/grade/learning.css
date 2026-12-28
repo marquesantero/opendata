@@ -59,3 +59,8 @@
 
 .recordStudy [data-lesson-sync]{color:var(--accent);border-color:currentColor}
 .recordStudy .lessonSyncNote{max-width:62ch;color:var(--body);font-size:14px}
+.logHead .resumeTitle{font:700 clamp(20px,3vw,27px)/1.2 Space,sans-serif;margin:10px 0;color:var(--ink)}
+.resumeArea{color:var(--body);font-size:15px}
+.resumeArea progress{display:block;width:min(100%,340px);height:9px;margin-top:8px;accent-color:var(--accent)}
+.recordStudy .finishGuide{font-size:14px;color:var(--sub)}
+.recordStudy [data-finish]{background:var(--accent);color:var(--on-accent);border-color:transparent}

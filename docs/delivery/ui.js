@@ -35,7 +35,7 @@ const OpsUI=(()=>{
  }
  function dag(s){
   const g=Ops.dagState(s),names={receive:t('Receber','Receive'),validate:t('Validar','Validate'),apply:t('Aplicar','Apply'),audit:t('Auditar','Audit'),publish:t('Publicar','Publish')}
-  const labels={pending:t('Aguarda','Waiting'),running:t('Em curso','Running'),done:t('Concluída','Done'),failed:t('Falhou','Failed'),blocked:t('Bloqueada','Blocked')}
+  const labels={pending:t('Aguarda','Waiting'),running:t('Em execução','Running'),done:t('Concluída','Done'),failed:t('Falhou','Failed'),blocked:t('Bloqueada','Blocked')}
   const info={receive:t('Guarda os arquivos A e B sem alterar o conteúdo.','Saves files A and B without changing the contents.'),validate:t('Lê os arquivos e verifica campos, tipos e operações.','Reads files and checks fields, types and operations.'),apply:t('Calcula uma edição isolada. Os leitores ainda não a veem.','Computes an isolated edition. Readers cannot see it yet.'),audit:t('Compara as linhas recebidas com o manifesto de 3 + 5 mensagens.','Checks input against a manifest of 3 + 5 messages.'),publish:t('Troca a edição que o painel exibe. É aqui que o consumidor percebe a mudança.','Changes the edition shown on the dashboard. This is where readers see a change.')}
   const controls=pick(s,'mode',[t('Paralelo','Parallel'),t('Em série','Serial'),t('Sem barreira','No gate'),t('Com ciclo','Cycle')])+pick(s,'fail',[t('Entrega completa','Complete delivery'),t('Falta E03','Missing E03')])
   if(g.cycle)return controls+note(t('Ciclo detectado. Receber espera Publicar, que depende de Receber. Retire essa ligação escolhendo outro desenho.','Cycle detected. Receive waits for Publish, which depends on Receive. Choose a different design to remove this edge.'))
@@ -43,7 +43,7 @@ const OpsUI=(()=>{
   return controls+`<div class="opsClock"><b>07:0${s.tick}</b><span>${t('Prazo','Due')} 07:08</span></div>
    <div class="opsGraph"><svg aria-hidden="true"></svg>
     ${Object.keys(names).map(k=>`<button data-ops="task-${k}" class="${k} ${status[k]}" aria-pressed="${s.task===k}"><b>${names[k]}</b><small>${labels[status[k]]}</small></button>`).join('')}
-   </div>`+group(b('tick','+ 1 min',s.tick===g.end)+b('finish',t('Rodar até o fim','Run to end'),s.tick===g.end)+b('reset',t('Reiniciar','Restart')))+
+   </div>`+group(b('tick','+ 1 min',s.tick===g.end)+b('finish',t('Executar até o fim','Run to completion'),s.tick===g.end)+b('reset',t('Reiniciar','Restart')))+
    note(bad?t('Publicado cedo demais. O painel exibe R$ 90 e falta E03.','Published too early. The dashboard shows $90 without E03.'):done?t('Publicado · R$ 140','Published · $140'):status.audit==='failed'?t('Auditoria reprovada. A edição anterior continua ativa.','Audit failed. The previous edition remains active.'):t('O painel ainda exibe a edição anterior.','Readers still see the previous edition.'))+
    `<p><b>${names[s.task]}</b> · ${info[s.task]}<br>${t('Depende de','Depends on')} ${g.dag[s.task].map(x=>names[x]).join(' + ')||'—'} · ${g.schedule[s.task].end-g.schedule[s.task].start} min</p>`
  }
@@ -78,7 +78,7 @@ const OpsUI=(()=>{
   const correct=s.checked&&(s.choice===['append','confirm','stop'][s.fault])
   return pick(s,'fault',[t('Antes','Before'),t('Depois','After'),t('Conteúdo diferente','Different content')])+
    note(`07:00 · timeout · dev / 2026-02-03 / v1 · ${s.checked?answer:'?'}`)+
-   group(b('inspect',t('Consultar recibo','Inspect receipt'),!!s.choice)+b('append',t('Gravar','Write'),!!s.choice)+b('confirm',t('Confirmar','Confirm'),!!s.choice)+b('stop',t('Parar','Stop'),!!s.choice)+b('reset',t('Repetir','Reset')))+
+   group(b('inspect',t('Consultar recibo','Inspect receipt'),!!s.choice)+b('append',t('Gravar','Write'),!!s.choice)+b('confirm',t('Confirmar','Confirm'),!!s.choice)+b('stop',t('Parar','Stop'),!!s.choice)+b('reset',t('Reiniciar','Reset')))+
    (s.choice?note(t('Cópias no destino','Copies at target')+' · '+count+' · '+(correct?t('Decisão segura.','Safe decision.'):count>1?t('Escrita duplicada.','Duplicate write.'):t('Verifique o recibo e só confirme uma entrega idêntica.','Inspect the receipt and confirm only an identical release.'))):'')
  }
  function diff(){
@@ -110,21 +110,21 @@ const OpsUI=(()=>{
   const p=Ops.restore(get),s=d.state,k=d.item.panel
   const n=p.attempts.length
   const history=n?table(['#',t('Ação','Action'),t('Registro','Record'),t('Ativa','Active'),t('Escritas','Writes')],p.attempts.map(r=>[r.attempt,r.action,r.status,r.active||'—',r.writes])):''
-  const first=t('Termine a etapa Plantão primeiro.','Complete Incident first.')
+  const first=t('Termine a etapa Plantão primeiro.','Complete the Incident step first.')
   if(k==='incident'){
    const messages=[t('Destino ainda não consultado.','Destination not checked yet.'),t('Nenhum recibo. A primeira escrita não aconteceu.','No receipt. The first write did not happen.'),t('Recibo v1 encontrado. Saldo R$ 140, duas chaves ativas, E01 excluída.','Found receipt v1. Balance $140, two active keys, E01 deleted.')]
-   return file('params.json')+group(b('before',t('Falhar antes','Fail before'),!!n)+b('inspect',t('Conferir destino','Check target'),!n||p.confirmed)+b('after',t('Perder resposta','Lose reply'),n!==1||!s.checked)+b('resume',t('Confirmar recibo','Confirm receipt'),n!==2||!s.checked))+
+   return file('params.json')+group(b('before',t('Simular falha antes de gravar','Simulate a failure before writing'),!!n)+b('inspect',t('Conferir destino','Check target'),!n||p.confirmed)+b('after',t('Simular perda da resposta','Simulate a lost response'),n!==1||!s.checked)+b('resume',t('Confirmar recibo','Confirm receipt'),n!==2||!s.checked))+
     note(p.confirmed?t('v1 confirmada na tentativa 3.','v1 confirmed on attempt 3.'):messages[s.checked?n:0])+history+
-    `<details><summary>${t('Reiniciar o incidente','Reset incident')}</summary><p>${t('Apaga as tentativas e a validação do projeto. Mantém seus rascunhos.','Clears attempts and project verification. Keeps your drafts.')}</p>${group(b('clear',t('Apagar tentativas','Clear attempts')))}</details>`
+    `<details><summary>${t('Reiniciar o incidente','Reset incident')}</summary><p>${t('As tentativas e o resultado da validação serão apagados. Seus rascunhos serão mantidos.','This clears your attempts and validation result. Your drafts will be kept.')}</p>${group(b('clear',t('Apagar tentativas','Clear attempts')))}</details>`
   }
   if(k==='repair'){
    if(!p.confirmed)return note(first)
-   return group(b('preview',t('Ver impacto','Preview'),p.preview)+b('build',t('Recalcular','Rebuild'),!p.preview||p.staged)+b('reject',t('Reprovar auditoria','Fail audit'),!p.staged||p.blocked)+b('promote',t('Revalidar e publicar','Recheck and publish'),!p.blocked||n!==3)+b('rollback',t('Restaurar v1','Restore v1'),p.active!=='v2'))+
+   return group(b('preview',t('Ver impacto','Preview'),p.preview)+b('build',t('Recalcular','Rebuild'),!p.preview||p.staged)+b('reject',t('Simular falha na auditoria','Simulate a failed audit'),!p.staged||p.blocked)+b('promote',t('Revalidar e publicar','Recheck and publish'),!p.blocked||n!==3)+b('rollback',t('Restaurar v1','Restore v1'),p.active!=='v2'))+
     note((p.preview?t('A → B → painel · estoque intacto','A → B → dashboard · inventory untouched'):'v1')+(p.blocked&&n===3?t(' · Auditoria falhou. v1 preservada.',' · Audit failed. v1 preserved.'):'')+(n>=4?' · '+t('Ativa','Live')+' '+p.active:''))+(p.staged?diff():'')+history
   }
   if(k==='replay')return history+note(!Ops.completed(get)?t('Você pode treinar. Para validar a entrega, termine as duas primeiras etapas e rode de novo.','Practice now. To verify the project, finish the first two steps and rerun.'):passed(get)?t('✓ Reprodução conferida.','✓ Replay verified.'):t('Compare as cinco ações com o resultado do Python.','Compare these five actions with the Python output.'))
   const checks=[[p.confirmed,t('v1 confirmada sem duplicação','v1 confirmed without duplication')],[n===5,t('Backfill e retorno a v1','Backfill and restore v1')],[passed(get),t('Reprodução em Python','Python replay')],[get('ops-notes'+lang).trim(),t('Roteiro para revisão humana','Handoff for human review')]]
-  return history+`<ul>${checks.map(([ok,label])=>`<li>${ok?'✓':'○'} ${label}</li>`).join('')}</ul>`+kit()+group(b('export',t('Baixar registro do plantão','Download incident log')+' ↓',!checks.every(x=>x[0])))
+  return history+`<ul data-accepted="${checks.every(x=>x[0])}">${checks.map(([ok,label])=>`<li>${ok?'✓':'○'} ${label}</li>`).join('')}</ul>`+kit()+group(b('export',t('Baixar registro do plantão','Download incident log')+' ↓',!checks.every(x=>x[0])))
  }
  function panel(d,get){
   const s=d.state
@@ -139,7 +139,7 @@ const OpsUI=(()=>{
    case 'env':return environment(s,d.i)
    case 'container':return pick(s,'mount',[t('Sem saída externa','No output mount'),t('Montar out/','Mount out/')])+group(b('simulate',t('Executar','Run'))+b('remove',t('Remover container','Remove container'),s.phase!==1))+note(!s.phase?t('Arquivo de entrada somente para leitura.','Read-only input.'):!s.mount?t('Falha na gravação. Pasta de saída indisponível.','Write failed. No writable output directory.'):s.phase===1?t('Estado gravado em out/dev/state.json.','Saved out/dev/state.json.'):t('Container removido. O arquivo externo continua disponível.','Container removed. External file still available.'))+file('Dockerfile')+kit()
    case 'ci':return ci(s,d.i)
-   case 'rollback':return group(b('code',t('Voltar código','Revert code'),s.codeBack)+b('restore',t('Voltar dados','Restore data'),s.dataBack)+b('reset',t('Reiniciar','Reset')))+note(`${t('Código','Code')} ${s.codeBack?'1.0':'1.1'} · ${t('Painel','Dashboard')} ${CaseFormat.money(s.dataBack?140:260,lang)} · ${s.dataBack&&s.codeBack?t('Conferir antes de retomar','Reconcile before resuming'):t('Agenda suspensa','Schedule paused')}`)
+   case 'rollback':return group(b('code',t('Reverter código','Revert code'),s.codeBack)+b('restore',t('Restaurar dados','Restore data'),s.dataBack)+b('reset',t('Reiniciar','Reset')))+note(`${t('Código','Code')} ${s.codeBack?'1.0':'1.1'} · ${t('Painel','Dashboard')} ${CaseFormat.money(s.dataBack?140:260,lang)} · ${s.dataBack&&s.codeBack?t('Conferir antes de retomar','Reconcile before resuming'):t('Agenda suspensa','Schedule paused')}`)
    default:return incident(d,get)
   }
  }

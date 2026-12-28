@@ -41,13 +41,13 @@ const Field=(()=>{
   const guide=portalRepo+'/blob/main/docs/field/'+t('PT','EN')+'.md'
   box.innerHTML=`<summary>${final?t('Parte 2 · programe o fechamento da Giro','Part 2 · build the Giro reconciliation'):t('Prática local · Giro, aluguel de bicicletas','Local practice · Giro bike rentals')}</summary>
    <p>${final?t('Agora você assume outra operação. As bicicletas voltam à estação mesmo quando a rede cai. As viagens chegam repetidas ou fora de ordem. Quais cobranças você liberaria?','Take over a new operation. Bikes can be returned even when a station is offline. Rides arrive twice or out of order. Which charges would you release?'):t('Use os arquivos do kit na sua máquina. Abra o README na seção da área ','Run the kit on your computer. In the README, open the section for area ')+key.slice(1)+'.'}</p>
-   <a href="${guide}" target="_blank" rel="noopener">${t('Abrir enunciado, contrato e critérios de entrega','Open the brief, contract and handoff criteria')} ↗</a>
+   <a href="${guide}" target="_blank" rel="noopener">${t('Ver instruções e critérios de entrega','View instructions and submission requirements')} ↗</a>
    ${final?`<p>${t('Implemente reconcile e crie dois testes próprios. A saída é uma tupla com decisão, total em centavos e chaves divergentes. Os testes verificam os resultados. Explique sua decisão para quem vai assumir o próximo turno.','Implement reconcile and add two tests of your own. Return a tuple containing the decision, total in cents and mismatched keys. The tests check the results. Explain your decision to the next shift.')}</p>
     <p>${t('Considere a maior versão por viagem. CLOSED cobra e VOID retira. Compare com o extrato por chave. Devolva ("publish", total, []) se tudo bater ou ("hold", total, chaves) com as divergências em ordem. Lance ValueError em conflito, estado desconhecido ou chave bancária duplicada.','Use the highest version per ride. CLOSED charges and VOID removes a ride. Match the bank by key. Return ("publish", total, []) on a match or ("hold", total, keys) with sorted discrepancies. Raise ValueError for conflicts, unknown states or duplicate bank keys.')}</p>
-    <details><summary>${t('Examinar entradas','Inspect inputs')}</summary><pre></pre></details>
+    <details><summary>${t('Ver dados de entrada','View input data')}</summary><pre></pre></details>
     <label>submission.py<textarea class="codeDraft" rows="8" spellcheck="false"></textarea></label>
     <label>${t('Decisão e passagem de turno','Decision and shift handoff')}<textarea rows="4" maxlength="6000"></textarea></label>`:''}
-   <div class="odChoices">${final?'<button data-check>'+t('Rodar 10 testes','Run 10 tests')+'</button>':''}<button data-pack>${t('Baixar kit com meus arquivos','Download kit with my files')}</button></div>
+   <div class="odChoices">${final?'<button data-check>'+t('Executar 10 testes','Run 10 tests')+'</button>':''}<button data-pack>${t('Baixar kit com minhas alterações','Download kit with my changes')}</button></div>
    <pre role="status"></pre>`
   article.append(box)
   if(['P07','P09','P11','P12'].includes(key))GiroReport.mount(article,box)
@@ -87,7 +87,7 @@ const Field=(()=>{
      a.href=URL.createObjectURL(kitZip(content));a.download='Giro-'+key+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
     }else{
      const source=code.value
-     out.textContent=t('Rodando os testes…','Running tests…')
+     out.textContent=t('Executando testes…','Running tests…')
      const inputs=Object.fromEntries(['acceptance.py','trips.csv','bank.csv'].map(k=>[k,data[k]]))
      const result=await new Promise(done=>PythonRunner.launch({args:[],files:inputs,source:source+'\nfrom acceptance import check\ncheck(reconcile)\n',checks:''},m=>{if(m.kind!=='ready')done(m)}))
      if(source!==code.value)return

@@ -59,5 +59,5 @@ export function mountGoogle(config,{progressEnabled=false,localPilot=false,windo
   if(restoreOnly)return mountRestore({verifyWindow,interruption,project:projectId,origin:'https://firestore.googleapis.com',
     getUser:()=>auth?.currentUser,login,logout:()=>signOut(auth)})
   const study=progressEnabled?studySession({verifyWindow,project:projectId,origin:'https://firestore.googleapis.com',getUser:()=>auth?.currentUser,rehearsal}):null
-  mountEnrollment({api,login,study,logout:()=>signOut(auth)})
+  mountEnrollment({api,login,study,automatic:!rehearsal,logout:()=>signOut(auth)})
 }

@@ -134,7 +134,7 @@ const sessionActions=[
  ['Confirmar A|Commit A','A','COMMIT;\n'+inspect,[[670,1]]],
  ['Reler em B|Read B again','B',inspect,[[670,1]]]
 ]
-const scenarios=[['Base original|Original data','',storeTotals],['Sem item 1006|Missing item 1006',missing,storeTotals],['Duas vendas de R$ 60|Two $60 sales',duplicate,[['007',5,480],['7',4,290]]]]
+const scenarios=[['Base original|Original data','',storeTotals],['Pedido 1006 sem itens|Order 1006 without items',missing,storeTotals],['Duas vendas de R$ 60|Two $60 sales',duplicate,[['007',5,480],['7',4,290]]]]
 const topic=['primary key foreign key create table insert restrição chave estrangeira','select where null projeção filtro sort','group by having count case taxa','join left cardinalidade fanout 320','cte over sum lag janela window','commit rollback begin transação isolation concorrência','index explain analyze plano scan','parquet csv json nosql objetos leitura','receita caixa 650 630 relatório']
 function make(lang){
  const L=s=>s.split('|')[lang]??s

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-const base='http://127.0.0.1:19376/navegacao.html#/'
+const base='http://127.0.0.1:19376/navegacao.html?manual#/'
 export async function verifySync(browser) {
   const devices=[],errors=[]
   let writes=0, reads=0, profileReads=0, profileWrites=0
@@ -78,7 +78,7 @@ export async function verifySync(browser) {
     assert.equal(await a.page.locator('.profileStudy progress').getAttribute('value'),'1')
     await a.page.keyboard.press('Escape')
     if(process.env.ODA_SNAPSHOT) await a.panel.screenshot({path:process.env.ODA_SNAPSHOT+"/phone-account.png"})
-    assert.match(await a.panel.locator('.sync-receipt').innerText(),/1 etapa marcada na conta/)
+    assert.match(await a.panel.locator('.sync-receipt').innerText(),/1 etapa salva/)
     assert.equal(writes,1)
     await a.sync(/poderá sincronizar de novo/)
     assert.match(await a.panel.locator('.sync-status').innerText(),/\d{2}:\d{2}:\d{2}/)
@@ -114,7 +114,7 @@ export async function verifySync(browser) {
     await a.login(1)
     assert.equal(await a.panel.locator('.sync-receipt').count(),0)
     assert.deepEqual(await a.units(),{})
-    await a.sync(/ainda não marcou/)
+    await a.sync(/Ainda não há progresso salvo/)
     assert.equal(writes,4)
     await a.leave()
     await a.login()
@@ -151,8 +151,8 @@ export async function verifySync(browser) {
     const done=c.page.waitForResponse('**/documents:batchGet')
     finish()
     await done
-    await c.sync(/haven’t marked/)
-    assert.match(await c.panel.locator('.sync-receipt').innerText(),/0 steps marked in this account/)
+    await c.sync(/No progress saved/)
+    assert.match(await c.panel.locator('.sync-receipt').innerText(),/0 steps saved/)
     assert.deepEqual(await c.units(),{})
     assert.equal(await c.panel.locator('[data-action=leave]').count(),1)
     // An unavailable Firestore must not break the SQL connector or consume its results.
@@ -187,7 +187,7 @@ export async function verifySync(browser) {
       if(req.url().includes('documents:batchGet'))remoteReads++
       if(req.url().includes('connectors/pilot:'))errors.push('SQL in recovery')
     })
-    await reader.page.goto(base.replace('#/','?restore#/')+'en/learning')
+    await reader.page.goto(base.replace('?manual#/','?restore#/')+'en/learning')
     const restoreAction=action=>reader.panel.locator('[data-action='+action+']').click()
     const restoreState=state=>reader.page.waitForSelector('academy-enrollment[data-state="'+state+'"]')
     await restoreAction('login')
@@ -213,7 +213,7 @@ export async function verifySync(browser) {
       if(req.url().includes('documents:batchGet'))requests++
       if(req.url().includes('connectors/pilot:')||req.url().includes('documents:commit'))errors.push('unexpected recovery call')
     })
-    await retry.page.goto(base.replace('#/','?restore#/')+'pt/learning')
+    await retry.page.goto(base.replace('?manual#/','?restore#/')+'pt/learning')
     await retryAction('login');await retryState('ready')
     await retry.page.route('**/documents:batchGet',async route=>{
       assert.ok((await route.fetch()).ok())
@@ -239,7 +239,7 @@ export async function verifySync(browser) {
       if(req.url().includes('documents:batchGet'))attempts++
       if(req.url().includes('connectors/pilot:')||req.url().includes('documents:commit'))errors.push('unexpected rehearsal call')
     })
-    await rehearsal.page.goto(base.replace('#/','?interrupt#/')+'pt/learning')
+    await rehearsal.page.goto(base.replace('?manual#/','?interrupt#/')+'pt/learning')
     const button=action=>rehearsal.panel.locator('[data-action='+action+']')
     await button('login').click()
     await button('restore').click()
@@ -259,7 +259,7 @@ export async function verifySync(browser) {
     console.log('One-shot interruption OK · same tab after reload, two reads and zero writes')
     // Simulate an edit from a different tab while the remote read is still in flight.
     const occupied=await device('pt')
-    await occupied.page.goto(base.replace('#/','?restore#/')+'pt/learning')
+    await occupied.page.goto(base.replace('?manual#/','?restore#/')+'pt/learning')
     await occupied.panel.locator('[data-action=login]').click()
     await occupied.page.waitForSelector('academy-enrollment[data-state="ready"]')
     await occupied.page.route('**/documents:batchGet',async route=>{

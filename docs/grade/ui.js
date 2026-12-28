@@ -27,7 +27,7 @@ function gradePage(p){
     return '<details><summary>'+first.id.slice(0,2)+' · '+head+'</summary><p>'+fields[a.index][5+lang]+'</p><p><b>'+t('Pré-requisitos','Prerequisites')+'</b> · '+(first.requires.map(relatedUnit).join(' + ')||t('Nenhum','None'))+'</p>'+Study.area(a)+'<div class="unit-index">'+a.units.map(u=>Study.unit(a,u)).join('')+'</div></details>'
    }).join('')+'</section>'
   }).join('')
-  return crumbs+'<section class="sheet"><div class="sectioncover" style="--tone:var(--tone1)"><div><div class="pill">'+t('Plano de estudos','Study plan')+' · '+num+t(' módulos e 12 projetos',' modules and 12 projects')+'</div><h1>'+p.grade.title+'</h1><p class="lead">'+p.grade.summary+'</p>'+cta('grade/01.01',t('Abrir a primeira aula','Open the first lesson'))+'</div>'+icon(0)+'</div><div class="planIntro"><p>'+t('O percurso sugerido segue a numeração. Depois do primeiro projeto, programação e SQL podem avançar em paralelo. Para estudar uma área isolada, consulte os pré-requisitos dela.','Follow the recommended order or start programming and SQL in parallel after the first project. To study an area on its own, check its prerequisites.')+'</p>'+'<a class="gradeLink" href="'+url('learning')+'">'+t('Meu aprendizado','My learning')+' ↗</a>'+Review.due()+Study.intro()+Teacher.guide()+autonomyGuide()+'<details class="material"><summary>'+t('Como estudar e avaliar os projetos','How to study and assess projects')+'</summary>'+guideNotes(method)+'</details>'+materials([...new Set(outline.flatMap(a=>a.files))])+'</div>'+catalog+'</section>'
+  return crumbs+'<section class="sheet"><div class="sectioncover" style="--tone:var(--tone1)"><div><div class="pill">'+t('Plano de estudos','Study plan')+' · '+num+t(' módulos e 12 projetos',' modules and 12 projects')+'</div><h1>'+p.grade.title+'</h1><p class="lead">'+p.grade.summary+'</p>'+cta('grade/01.01',t('Começar a primeira aula','Start the first lesson'))+'</div>'+icon(0)+'</div><div class="planIntro"><p>'+t('Siga as aulas na ordem indicada. Depois do primeiro projeto, você pode estudar Python e SQL ao mesmo tempo.','Take the lessons in order. After the first project, you can study Python and SQL in parallel.')+'</p>'+'<a class="gradeLink" href="'+url('learning')+'">'+t('Meu aprendizado','My learning')+' ↗</a>'+Review.due()+Study.intro()+Teacher.guide()+autonomyGuide()+'<details class="material"><summary>'+t('Como estudar e avaliar os projetos','How to study and assess projects')+'</summary>'+guideNotes(method)+'</details>'+materials([...new Set(outline.flatMap(a=>a.files))])+'</div>'+catalog+'</section>'
  }
  if(['ingestion','processing','delivery','trust','security','infra','arch','product'].includes(area.key))return IngestCourse.page(key,crumbs)
  if(area.key==='storage'||area.key==='modeling')return SqlCourse.page(key,crumbs)
@@ -40,12 +40,12 @@ function gradePage(p){
  const nav=area.units.map(v=>'<a href="'+courseLink(v.id)+'" '+(v===u?'aria-current="page"':'')+'><span>'+v.id+'</span>'+unitText(v)[0]+'</a>').join('')
  const prereq=u.requires.map(relatedUnit).join(' + ')||t('Nenhum. Comece com os arquivos de exemplo.','None. Start with the sample files.')
  const more=guidedLinks[key]
- return crumbs+'<div class="study" style="--tone:'+tones[Math.floor(area.index/3)]+'"><aside><div class="sideTitle">'+label+'</div><div class="unit-index">'+nav+'</div><a class="mapLink" href="'+url('map')+'/area-'+area.key+'">'+t('Ver área no mapa','Locate on map')+' ↗</a></aside><article><div class="kicker">'+t('Plano de estudos','Study plan')+' · '+(isProject?t('Projeto ','Project '):t('Módulo ','Module '))+u.id+'</div><h1>'+s[0]+'</h1><p class="lead">'+s[1]+'</p><section class="prepare"><b>'+t('Antes de começar','Before you start')+'</b><p>'+prereq+'</p><p>'+environments[area.index][lang]+'</p>'+materials(area.files)+'</section>'+(isProject&&area.index>=3?independentCase(area.index)+'<details class="guideTask"><summary>'+t('Abrir roteiro e entregas do projeto','Open the project guide and deliverables')+'</summary>':'')+'<div class="instruction"><h2>'+text[0]+'</h2><p>'+s[2]+'</p><h2>'+text[1]+'</h2><p>'+s[3]+'</p></div><details class="criteria"><summary>'+text[2]+'</summary><p>'+s[4]+'</p></details>'+
+ return crumbs+'<div class="study" style="--tone:'+tones[Math.floor(area.index/3)]+'"><aside><div class="sideTitle">'+label+'</div><div class="unit-index">'+nav+'</div><a class="mapLink" href="'+url('map')+'/area-'+area.key+'">'+t('Ver no mapa','Show on map')+' ↗</a></aside><article><div class="kicker">'+t('Plano de estudos','Study plan')+' · '+(isProject?t('Projeto ','Project '):t('Módulo ','Module '))+u.id+'</div><h1>'+s[0]+'</h1><p class="lead">'+s[1]+'</p><section class="prepare"><b>'+t('Antes de começar','Before you start')+'</b><p>'+prereq+'</p><p>'+environments[area.index][lang]+'</p>'+materials(area.files)+'</section>'+(isProject&&area.index>=3?independentCase(area.index)+'<details class="guideTask"><summary>'+t('Instruções do projeto','Project instructions')+'</summary>':'')+'<div class="instruction"><h2>'+text[0]+'</h2><p>'+s[2]+'</p><h2>'+text[1]+'</h2><p>'+s[3]+'</p></div><details class="criteria"><summary>'+text[2]+'</summary><p>'+s[4]+'</p></details>'+
  (isProject?(area.index>=3?'</details>':independentCase(area.index)):'')+
- (isProject?'<details class="material"><summary>'+t('Como avaliar a entrega','How to evaluate the submission')+'</summary>'+guideNotes(method.slice(2))+'</details>':'')+
+ (isProject?'<details class="material"><summary>'+t('Critérios de avaliação','Grading criteria')+'</summary>'+guideNotes(method.slice(2))+'</details>':'')+
  (more?'<p class="practice">'+t('Material relacionado','Related resource')+' · <a href="'+url(more)+'">'+p[more].title+' ↗</a></p>':'')+
  '<div class="nextUnit">'+(previous?'<div><small>'+t('Anterior','Previous')+'</small>'+relatedUnit(previous.id)+'</div>':'')+
- '<div><small>'+t('Sequência sugerida','Suggested next step')+'</small>'+(next?relatedUnit(next.id):'<a href="'+url('grade')+'">'+t('Revisar a formação','Review the curriculum')+'</a>')+'</div></div></article></div>'
+ '<div><small>'+t('A seguir','Up next')+'</small>'+(next?relatedUnit(next.id):'<a href="'+url('grade')+'">'+t('Voltar à grade','Back to curriculum')+'</a>')+'</div></div></article></div>'
 }
 function crumbsForGrade(area){
  return '<div class="crumb"><a href="'+url('home')+'">'+t('Início','Home')+'</a> / <a href="'+url('base')+'">'+t('Trilhas','Paths')+'</a> / <a href="'+url('grade')+'">'+t('Grade curricular','Curriculum')+'</a>'+(area?' / '+fields[area.index][1+lang]:'')+'</div>'
@@ -66,7 +66,7 @@ function independentCase(index){
  <details><summary>${t('Como revisar sua resposta','Review your answer')}</summary><p>${item[2+lang]}</p></details></section>`
 }
 function autonomyGuide(){
- return `<details class="material"><summary>${t('Como os projetos ficam mais difíceis','How projects get harder')}</summary><div class="progression">${progression.map(x=>`<div><b>${x[0]} · ${x[1+lang]}</b><p>${x[3+lang]}</p></div>`).join('')}</div></details>`
+ return `<details class="material"><summary>${t('Como a dificuldade aumenta','How projects get more challenging')}</summary><div class="progression">${progression.map(x=>`<div><b>${x[0]} · ${x[1+lang]}</b><p>${x[3+lang]}</p></div>`).join('')}</div></details>`
 }
 
 
@@ -76,7 +76,7 @@ function skillGuide(key,kind){
  if(!first&&kind!=='py')return ''
  return `<details class="skillGuide"><summary>${t('Antes de começar','Before you start')} · ${kind==='py'?t('Python básico','Basic Python'):t('Python e SQL nos exercícios','Python and SQL for exercises')}</summary>
  <p>${key==='07.01'?t('Comece pelo desenho, mesmo se nunca programou. Os arquivos vêm de','Start with the diagram even if you have never coded. The files come from')+' '+relatedUnit('P05')+'. ':''}${t('Para editar os exemplos, você vai usar variáveis, condições, funções e listas. Se nunca programou, comece por','You will use variables, conditions, functions and lists to edit the examples. New to Python? Start with')} ${relatedUnit('02.01')}.</p>
- <p>${t('Para revisar uma parte','For a refresher')} · ${relatedUnit('02.03')} · ${relatedUnit('02.04')} · ${relatedUnit('02.05')} · ${relatedUnit('03.01')}.</p>
+ <p>${t('Para revisar','For a refresher')} · ${relatedUnit('02.03')} · ${relatedUnit('02.04')} · ${relatedUnit('02.05')} · ${relatedUnit('03.01')}.</p>
  <pre>values = [80, 90]
 for value in values:
     print(value)</pre>

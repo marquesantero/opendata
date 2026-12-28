@@ -25,8 +25,8 @@ export async function verifyWithoutSQL(browser){
     const login=async(n=0,state='profile')=>{await click('login',n);await wait(state)}
     const leave=async()=>{await click('leave');await wait('guest')}
     const sync=async()=>{
-      await panel.locator('[data-study-action=sync]').click()
-      await panel.locator('.sync-receipt').waitFor()
+      await page.waitForFunction(()=>!Learning.book.pending(),null,{timeout:12000})
+      assert.equal(await panel.locator('[data-study-action=sync]').count(),0)
     }
     const marks=()=>page.evaluate(()=>Learning.book?.snapshot().units??null)
     await wait('guest')

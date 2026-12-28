@@ -27,7 +27,7 @@ const ProductUI=(()=>{
    <h1 tabindex="-1">${unitText(units[n])[0]}</h1><div class="pathway" role="group" aria-label="${t('Partes da aula','Lesson steps')}">${tabs}</div>
    ${guide(d)}<section class="activity"><h2>${item.title}</h2><p>${item.body}</p>${desk(d)}</section>
    <div class="travel">${prev+next}</div>
-   <details class="deeper"><summary>${t('Como repetir o laboratório fora do portal?','How do I run this outside the portal?')}</summary>
+   <details class="deeper"><summary>${t('Como executar no computador','How to run this lab on your computer')}</summary>
     <p>${t('Extraia o kit em uma pasta nova. Com Python 3.10 ou posterior, rode os comandos abaixo nessa pasta. É uma simulação com dados sintéticos. Nada é enviado a terceiros.','Unzip the kit into a fresh folder. Run the commands below there using Python 3.10 or later. This is a synthetic simulation. Nothing is sent to third parties.')}</p>
     <pre>python3 release.py
 python3 verify.py</pre>
@@ -147,14 +147,14 @@ python3 verify.py</pre>`
    <div class="pdRead"><section><small>${teams()[0]} · ${t('pedidos','orders')}</small><strong>${E.metrics.sold} ${t('vendas','sales')}</strong><span>${cash(E.metrics.sales_cents/100)} · ${t('corte','as of')} ${stage>=3?'17:40':'17:30'}</span></section>
    <section><small>${teams()[1]} · ${id} · ${ok?'17:40':'17:30'}</small><strong>${cash(E.metrics.cash_cents/100)}</strong><span>${ok?t('Conciliado · aguarda aceite','Matched · pending sign-off'):stage>=3?t('Histórico · fechamento suspenso','Historical · closing on hold'):t('Edição conferida','Verified edition')}</span></section></div></div>`
  }
- const phaseLabels=()=>[t('Rodar Python e publicar v1','Run Python and publish v1'),t('Repetir a entrega','Replay delivery'),t('Receber a edição contestada','Receive disputed edition'),t('Comparar por evento','Compare by event'),t('Consultar o fornecedor às 17h50','Ask supplier at 17:50'),t('Simular queda antes de gravar','Interrupt before commit'),t('Retomar e perder a resposta','Retry and lose reply'),t('Consultar o registro e repetir','Inspect register and replay')]
+ const phaseLabels=()=>[t('Rodar Python e publicar v1','Run Python and publish v1'),t('Repetir a entrega','Replay delivery'),t('Receber a edição contestada','Receive disputed edition'),t('Comparar por evento','Compare by event'),t('Consultar o fornecedor às 17h50','Ask supplier at 17:50'),t('Simular queda antes de gravar','Interrupt before commit'),t('Simular nova tentativa sem resposta','Simulate a retry with no response'),t('Conferir o registro e reprocessar','Check the log and retry')]
  const stageMessage=()=>['',t('✓ v1 disponível. Repita a entrada para testar a entrega.','✓ v1 available. Submit it again to test replay.'),t('✓ Uma única v1. O saldo e a contagem foram preservados. Continue em Incidente.','✓ One v1. Balance and count are unchanged. Continue to Incident.'),t('17:40 · v2 em análise. Os totais batem. O fornecedor também enviou uma cópia nova, ainda sem confirmar a finalidade.','17:40 · v2 under review. Totals agree. The supplier sent a new copy without confirming its purpose.'),t('17:40 · O controle isolou v2. Antes de usar o reenvio, registre a sua decisão.','17:40 · The check isolated v2. Record your decision before using the resend.'),t('17:50 · O fornecedor confirmou que o arquivo substitui v2 por inteiro. A nova cópia confere por chave, valor, data e pedido. Prepare v3.','17:50 · Supplier confirmed a full replacement for v2. The new copy matches key, amount, date and order. Prepare v3.'),t('17:52 · A escrita parou antes do commit. Nenhuma parte de v3 foi publicada.','17:52 · Write stopped before commit. No part of v3 was published.'),t('17:54 · O consumidor já vê v3, mas o job não recebeu a confirmação. Consulte a edição gravada antes de repetir.','17:54 · Consumers see v3 but the job got no response. Inspect the saved edition before retrying.'),t('18:00 · O registro confirmou a escrita. O replay manteve uma única v3. A conciliação segue para o Financeiro.','18:00 · The register confirms the write. Replay kept one v3. Finance receives the reconciliation.')]
  function cap(k,s,get){
   const p=E.read(get),n=p.step,text=E.writing(get,lang),act=()=>group(b(E.actions[n],phaseLabels()[n],s.busy||!n&&p.access!==1||n===4&&p.initial!==1))
   if(k==='deliver')return `<p>${t('A operação recebe contagem de vendas, valor agregado e horário do corte. Os lançamentos ficam no ambiente restrito do Financeiro.','Operations receives sales count, aggregate value and cutoff. Finance entries stay in a restricted area.')}</p>`+
    (n===0?sel(p,'access',t('Acesso da equipe da doca','Dispatch access'),[t('Extrato completo','Full statement'),t('Indicadores agregados','Aggregate metrics')]):'')+
    (n?windowView(Math.min(n,2)):'')+note(s.busy?t('Executando o produto em Python…','Running the Python product…'):n?stageMessage()[Math.min(n,2)]:s.result||[t('O extrato traz detalhe desnecessário. Restrinja o painel.','The statement includes unnecessary detail. Narrow access.'),t('Execute a conferência de pedidos, itens e caixa.','Run the order, item and cash checks.')][p.access]||t('Selecione os dados que a operação pode consultar.','Select what dispatch can see.'))+
-   (n<2?act():`<details><summary>${t('Recomeçar o plantão','Start the drill over')}</summary><p>${t('Reinicia decisões e rubrica. Os textos ficam salvos.','Resets decisions and rubric. Written drafts are retained.')}</p>${group(b('restart',t('Reiniciar decisões','Reset decisions')))}</details>`)
+   (n<2?act():`<details><summary>${t('Reiniciar simulação','Restart simulation')}</summary><p>${t('Suas decisões e avaliações serão apagadas. Os textos serão mantidos.','This clears your decisions and ratings. Your drafts will be kept.')}</p>${group(b('restart',t('Limpar decisões','Clear decisions')))}</details>`)
   if(n<2)return note(t('Volte a Entrega. Publique v1 e repita a entrada.','Return to Delivery. Publish v1 and replay the input.'))
   if(k==='shift')return windowView(n)+`<div class="pdRail">${['17:30','17:40','17:50','17:52','17:54','18:00'].map((x,i)=>`<small class="${n>=[2,3,5,6,7,8][i]?'done':''}">${x}</small>`).join('')}</div>`+
    note(stageMessage()[n])+(n===3||n===4?discrepancy(n===4):'')+
@@ -175,7 +175,7 @@ python3 verify.py</pre>`
    field(4,text)+sel(p,'method',t('Como a entrega foi revisada?','How was the release reviewed?'),reviewMode())+
    `<p>${t('Avalie a evidência disponível. Marcar uma pendência permite baixar um rascunho para revisão.','Rate the available evidence. Open issues allow a draft download for further review.')}</p>`+
    rubric().map((q,i)=>sel({['score'+i]:p.ratings[i]},'score'+i,q,rating())).join('')+
-   `<div class="pdStatus"></div>${group(b('export',t('Baixar meu projeto','Download my project')+' · ZIP ↓',!E.complete(p,text)))}<details><summary>${t('Voltar às evidências da formação','Revisit course evidence')}</summary>${directory()}</details>`
+   `<div class="pdStatus" data-accepted="${E.complete(p,text)&&!draft(p)}"></div>${group(b('export',t('Baixar projeto','Download project')+' · ZIP ↓',!E.complete(p,text)))}<details><summary>${t('Ver projetos anteriores','View previous projects')}</summary>${directory()}</details>`
  }
  function panel(d,get){
   const s=d.state,k=d.item.panel
@@ -230,8 +230,10 @@ python3 verify.py</pre>`
    const el=host.querySelector('.pdStatus')
    if(!el)return
    const p=E.read(get),texts=E.writing(get,lang),missing=prompts().filter((_,i)=>!texts[E.keys[i]])
-   el.innerHTML=note(missing.length?t('Falta registrar','Missing writing')+' · '+missing.join(' · '):!E.final(p)?t('Revise o pico, a modalidade de revisão e os quatro critérios.','Review peak, review method and all four criteria.'):draft(p)?t('Rascunho. Registre a reprodução e reveja os pontos em aberto.','Draft. Record reproduction and revisit open items.'):t('✓ Pacote pronto para revisão humana.','✓ Package ready for human review.'))
-   host.querySelector('[data-product="export"]').disabled=!E.complete(p,texts)
+   el.innerHTML=note(missing.length?t('Campos pendentes','Incomplete fields')+' · '+missing.join(' · '):!E.final(p)?t('Revise o pico, a modalidade de revisão e os quatro critérios.','Review peak, review method and all four criteria.'):draft(p)?t('Rascunho. Registre a reprodução e reveja os pontos em aberto.','Draft. Record reproduction and revisit open items.'):t('✓ Pacote pronto para revisão humana.','✓ Package ready for human review.'))
+   const accepted=E.complete(p,texts)
+   el.dataset.accepted=String(accepted&&!draft(p))
+   host.querySelector('[data-product="export"]').disabled=!accepted
   }
   status()
   host.oninput=e=>{

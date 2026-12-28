@@ -15,7 +15,7 @@ export function progressStore(options) {
   if(options.interruption&&!options.restoreOnly)throw Error('interruption scope')
   const {send,path}=firestoreClient(options)
   const {getUser,restoreOnly}=options
-  return async function sync(user,profile,localKey,onConfirmed=()=>{}) {
+  return async function sync(user,profile,localKey,onConfirmed=()=>{},batch=null,opening=false) {
     if (!/^[a-zA-Z0-9_-]{1,128}$/.test(user.uid) || profile.temporary()) throw Error('storage')
     const active=()=>{
       if(getUser()!==user||profile!==Learning.book)throw Error('session')
@@ -28,9 +28,19 @@ export function progressStore(options) {
       if(local.generation||Object.keys(local.summary.units).length)throw Error('occupied')
     }
     const name=path+'/progress/'+user.uid
-    // One explicit attempt per device, across tabs. Count a failed request too.
+    // A login read and the first grouped write share one reserved attempt.
+    // The write still needs the exact updateTime (or exists:false) read at login.
+    // Consume the in-memory read once, on this session only, even on failure.
     const now=Date.now()
-    const reserved=await Notebook.transaction('attempts:'+localKey,log=>{
+    const initial=batch?.expires>now?batch.response:null
+    if(batch)batch.response=null
+    function remember(response){
+      if(opening&&batch&&!restoreOnly){
+        batch.response=response
+        batch.expires=now+pilotLimits.interval
+      }
+    }
+    const reserved=initial?null:await Notebook.transaction('attempts:'+localKey,log=>{
       const recent=(log||[]).filter(at=>at>now-pilotLimits.window)
       const nextTry=nextAttempt(recent,now)
       if(nextTry>now) throw Object.assign(Error('budget'),{nextTry})
@@ -41,7 +51,7 @@ export function progressStore(options) {
     const sent=profile.checkpoint()
     let conflict=null
     for(let i=0;i<pilotLimits.syncPasses;i++){
-      const response=await send(user,'batchGet',{documents:[name]})
+      const response=i===0&&initial?initial:await send(user,'batchGet',{documents:[name]})
       active()
       if (!Array.isArray(response)||response.length!==1) throw Error('format')
       const {found,missing}=response[0]
@@ -73,6 +83,7 @@ export function progressStore(options) {
         if(options.rehearsal)await options.rehearsal('retry',remote?.revision,i)
       }
       if (!remote && !sent.generation && !Object.keys(sent.summary.units).length) {
+        remember(response)
         onConfirmed(0)
         return 'empty'
       }
@@ -107,6 +118,7 @@ export function progressStore(options) {
       const units=decode(Edition,confirmed)
       await profile.acceptRemote({version:Edition.version,units,last:null},
         sent.change,confirmed.generation,sent.generation)
+      if(!next)remember(response)
       onConfirmed(Object.keys(units).length)
       return profile.pending()?'pending':'synced'
     }
@@ -118,12 +130,12 @@ export function studySession(options) {
   const sync=progressStore(options)
   let session=null
   async function start(user) {
-    const ref={user}
+    const ref={user,batch:{}}
     session=ref
     const bytes=new TextEncoder().encode(options.project+'/'+user.uid)
     const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
     ref.key=Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')
-    ref.book=Notebook.profile('account:'+ref.key,()=>{if(session===ref)Learning.refresh()})
+    ref.book=Notebook.profile('account:'+ref.key,()=>{if(session===ref){Learning.refresh();ref.changed?.()}})
     await ref.book.ready()
     if (session!==ref||options.getUser()!==user) {ref.book.close();throw Error('session')}
     if(!options.restoreOnly){
@@ -142,11 +154,11 @@ export function studySession(options) {
     session=null
     Learning.selectProfile()
   }
-  function syncCurrent(){
+  function syncCurrent(opening=false){
     const ref=session
     return sync(ref.user,ref.book,ref.key,count=>{
       if (session===ref && options.getUser()===ref.user) ref.receipt={count,at:Date.now()}
-    })
+    },ref.batch,opening)
   }
   async function availableAt(){
     const ref=session
@@ -155,6 +167,7 @@ export function studySession(options) {
     if(session!==ref||options.getUser()!==ref.user)throw Error('session')
     return nextAttempt(attempts,Date.now())
   }
-  return {start,end,availableAt,sync:syncCurrent,preferences:()=>session?.preferences,receipt:()=>session?.receipt,
+  return {start,end,availableAt,emulated:options.project==='demo-opendataacademy',
+    watch(fn){if(session)session.changed=fn},sync:syncCurrent,preferences:()=>session?.preferences,receipt:()=>session?.receipt,
     active:()=>!!session?.book&&Learning.book===session.book}
 }

@@ -116,6 +116,10 @@ def run(emulator, fd):
         pg_run('createdb','-h',str(Path.cwd()),'academy')
         Path('firebase.json').write_text(json.dumps({'emulators':{'auth':{'host':'127.0.0.1','port':9099},'ui':{'enabled':False}}}))
         shutil.copytree(HERE/'dataconnect','dataconnect')
+        multi = os.environ.get('ODA_AUTH_DEMO') == '1'
+        if multi:
+            import auth_demo
+            auth_demo.connector()
         socket_url=f'postgresql:///academy?host={Path.cwd()}&user={pwd.getpwuid(os.getuid()).pw_name}&sslmode=disable'
         with server(['firebase','emulators:start','--only','auth','--project',PROJECT,'--config','./firebase.json'],9099), \
              server([emulator,'dev','-config_dir','dataconnect','-listen','127.0.0.1:13628','-local_connection_string',socket_url],13628):
@@ -136,17 +140,26 @@ def run(emulator, fd):
                         call(token,'MyEnrollment',denied=True)
                 return
             check_invites(users)
-            exercise(users,sql)
-            exercise_recovery(pg)
+            if multi:
+                rules, unverified = auth_demo.accounts(users, sql, call)
+            else:
+                exercise(users,sql)
+                exercise_recovery(pg)
+                rules = local_rules(users)
             subprocess.run([HERE.parents[1]/'sql-web/node_modules/.bin/esbuild',HERE/'preview.mjs',
-                            '--bundle','--platform=browser','--outfile=pilot.js'],check=True)
+                            '--bundle','--platform=browser','--loader:.png=dataurl','--loader:.svg=dataurl',
+                            '--define:AUTH_DEMO='+json.dumps(multi),'--outfile=pilot.js'],check=True)
             shutil.copyfile(HERE/'panel.css','pilot.css')
-            Path('demo.rules').write_text(local_rules(users))
+            Path('demo.rules').write_text(rules)
             with server(['java','-jar',os.environ['ODA_JAR'],'--host','127.0.0.1','--port','8080',
                          '--project_id',PROJECT,'--single_project_mode','true','--rules','demo.rules'],8080):
-                if not fd:
+                if multi:
+                    uid, token = unverified
+                    for collection in ('profiles','progress'):
+                        request(FS+'/'+collection+'/'+uid,token=token,expect=(403,))
+                elif not fd:
                     check_profiles(users)
-                run_browser(fd)
+                run_browser(fd, multi)
     finally:
         pg_run('pg_ctl','-D','pg','-m','fast','-w','stop')
 
@@ -172,13 +185,14 @@ def check_profiles(users):
     print('Private profile rules OK · owner only, no lists, nickname and avatar validation', flush=True)
 
 
-def run_browser(fd):
+def run_browser(fd, multi):
     if fd:
         from serve import preview
         preview(socket.socket(fileno=int(fd)))
         return
-    with server([sys.executable,'-I', HERE/'serve.py'],19376):
-        subprocess.run(['node',HERE/'browser.mjs'],check=True)
+    with server([sys.executable,'-I', HERE/'serve.py'],19379 if multi else 19376):
+        script = 'auth-browser.mjs' if multi else 'browser.mjs'
+        subprocess.run(['node',HERE/script],check=True)
 
 
 def main():
@@ -191,8 +205,10 @@ def main():
         jar=Path(os.environ.get('FIRESTORE_JAR', Path.home()/'.cache/firebase/emulators/cloud-firestore-emulator-v1.21.0.jar')).resolve()
         if not jar.is_file() or hashlib.sha256(jar.read_bytes()).hexdigest()!=JAR_HASH:
             raise SystemExit('Set FIRESTORE_JAR to the verified Firestore emulator v1.21.0')
+        multi = sys.argv[1:] in (['--auth-check'], ['--auth-preview'])
+        preview = sys.argv[1:] in (['--preview'], ['--auth-preview'])
         browser=os.environ.get('CHROMIUM')
-        if not browser and '--preview' not in sys.argv:
+        if not browser and not preview:
             browser=subprocess.check_output(['node','--input-type=module','-e',
                 "import {chromium} from 'playwright-core'; console.log(chromium.executablePath())"],
                 cwd=HERE.parents[1]/'sql-web',text=True).strip()
@@ -204,15 +220,17 @@ def main():
         with tempfile.TemporaryDirectory(prefix='oda-connect-') as folder:
             env={'HOME':folder,'ODA_JAR':str(jar),'CHROMIUM':browser or '','ODA_SNAPSHOT':os.environ.get('ODA_SNAPSHOT',''),'CI':'true','PATH':'/usr/local/bin:/usr/bin:/bin','ODA_SQL_SANDBOX':'1',
                  'FIREBASE_CLI_DISABLE_UPDATE_CHECK':'true'}
+            if multi:
+                env['ODA_AUTH_DEMO']='1'
             fds=()
-            if sys.argv[1:]==['--preview']:
+            if preview:
                 # Only the portal socket is reachable from the host. Admin APIs stay inside the namespace.
-                listener=socket.create_server(('127.0.0.1',19376))
+                listener=socket.create_server(('127.0.0.1',19379 if multi else 19376))
                 fds=(listener.fileno(),)
             elif sys.argv[1:]==['--snapshot']:
                 env['ODA_SNAPSHOT_INPUT']='1'
-            elif sys.argv[1:]:
-                raise SystemExit('Usage: python3 check.py [--preview|--snapshot]')
+            elif sys.argv[1:] and not multi:
+                raise SystemExit('Usage: python3 check.py [--preview|--snapshot|--auth-preview|--auth-check]')
             command=['unshare','-Un','--map-current-user','--keep-caps','sh','-ec',
                             'ip link set lo up; exec "$@"','sh',sys.executable,'-I',str(HERE/'check.py'),
                             str(emulator),str(fds[0]) if fds else '']

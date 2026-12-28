@@ -39,7 +39,7 @@ const SqlCourse=(()=>{
  }
  function preview(name='orders'){
   const [columns,...rows]=sqlFiles[name+'.csv'].trim().split('\n').map(s=>s.split(','))
-  const desc={orders:t('Uma linha por pedido. canceled vale 1 quando a compra foi cancelada.','One row per order. A canceled purchase has canceled = 1.'),items:t('Uma linha por posição do pedido.','One row per order line.'),payments:t('Uma linha por lançamento. Um valor negativo reduz o caixa.','One row per posting. Negative values reduce cash.')}
+  const desc={orders:t('Uma linha por pedido. canceled vale 1 quando a compra foi cancelada.','One row per order. A canceled purchase has canceled = 1.'),items:t('Uma linha por item do pedido.','One row per order item.'),payments:t('Uma linha por lançamento. Um valor negativo reduz o caixa.','One row per posting. Negative values reduce cash.')}
   return `<div class="sqTabs">${Object.keys(desc).map(x=>pair('data-'+x,x,x===name)).join('')}</div><p>${desc[name]}</p>${table({columns,rows:rows.map(r=>r.map((x,i)=>x&&columns[i].endsWith('_on')?CaseFormat.date(x,lang):x||null))})}${file(name+'.csv')}`
  }
  function join(i=0){
@@ -64,9 +64,9 @@ const SqlCourse=(()=>{
   const s=d.item
   if(s.loader)return `<div class="sqSource"><a href="${s.link}" target="_blank" rel="noopener">${s.credit} ↗</a><label><input type="checkbox" id="sample"> ${t('Usar os dados de 27/12/2026 sem chamar a API','Use the Dec 27, 2026 snapshot without contacting the API')}</label><div id="apiState">${t('A primeira execução busca duas listas públicas. As próximas usam a mesma cópia.','The first run fetches two public lists. Later runs reuse that snapshot.')}</div></div>
    <details class="fileRead"><summary>${t('Como os dados da API viram tabelas?','How do API records become tables?')}</summary><p>${t('O navegador separa as listas de dados da resposta JSON. O DuckDB lê cada lista com este SQL.','The browser extracts the data arrays from the JSON responses. DuckDB reads each array using this SQL.')}${lang&&d.mode==='ibge'?' IBGE uses Portuguese field names. For example, sigla is the state abbreviation and regiao.nome is the region name. The query translates the five region labels and preserves official place names.':''}</p><pre>${esc(s.loadSQL)}</pre></details>`
-  return `<details class="fileRead"><summary>${t('Ver tabelas de partida e SQL de carga','Preview source tables and setup SQL')}</summary><div class="sqPreview">${preview()}</div>
+  return `<details class="fileRead"><summary>${t('Ver tabelas de origem e SQL de carga','View source tables and setup SQL')}</summary><div class="sqPreview">${preview()}</div>
    <details><summary>${t('Como montamos a base deste exercício?','How did we prepare this exercise?')}</summary><pre>${esc(setup(d))}</pre></details></details>
-   ${d.mode?`<div class="sqSource"><label>${t('Abrir CSV, JSON ou Parquet em','Open CSV, JSON or Parquet as')} <code>imported</code> <input type="file" id="sqlFile" accept=".csv,.json,.parquet"></label><small>${t('Até 16 MB. O novo arquivo substitui imported. Os dados ficam no navegador.','Up to 16 MB. A new file replaces imported. Data stays in this browser.')}</small></div>`:''}`
+   ${d.mode?`<div class="sqSource"><label>${t('Importar CSV, JSON ou Parquet na tabela','Import CSV, JSON or Parquet into')} <code>imported</code> <input type="file" id="sqlFile" accept=".csv,.json,.parquet"></label><small>${t('Limite de 16 MB. Cada importação substitui os dados da tabela imported. Os dados ficam no navegador.','Maximum file size is 16 MB. Each import replaces the data in the imported table. Your data stays in this browser.')}</small></div>`:''}`
  }
  function sessionLine(d){
   return SqlLessons.sessionActions.map(([label,c],j)=>`<li ${j===d.turn?'aria-current="step"':''}><b>${j+1} · ${L(label)}</b><span>${d.results[j]?.join(' / ')??'—'}</span></li>`).join('')
@@ -76,28 +76,28 @@ const SqlCourse=(()=>{
   if(s.sessions)return `<small>${t('Saldo / lançamentos','Balance / entries')}</small><ol class="sqTimeline">${sessionLine(d)}</ol>`
   if(s.scenario==='audit')return `<div class="sqTabs" id="sqAudit">${auditTabs(false)}</div>`
   if(s.scenario==='report')return `<details class="fileRead"><summary>${t('O que muda em cada teste?','What changes in each test?')}</summary>${SqlLessons.scenarios.slice(1).map(([label,q])=>L(label)+'<pre>'+esc(q)+'</pre>').join('')}</details>`
-  if(d.mode==='lab')return `<div class="sqOptions"><label>${t('Sessão','Session')} <select id="sqConn"><option>A</option><option>B</option></select></label>${btn('tables',t('Listar colunas','List columns'))}${btn('clear',t('Reiniciar base','Reset database'))}</div>`
+  if(d.mode==='lab')return `<div class="sqOptions"><label>${t('Sessão','Session')} <select id="sqConn"><option>A</option><option>B</option></select></label>${btn('tables',t('Listar colunas','List columns'))}${btn('clear',t('Restaurar banco de dados','Reset database'))}</div>`
   return ''
  }
- const auditTabs=original=>pair('missing',t('Sem item 1006','Missing item 1006'),!original)+pair('original',t('Base intacta','Intact data'),original)
+ const auditTabs=original=>pair('missing',t('Pedido 1006 sem itens','Order 1006 without items'),!original)+pair('original',t('Dados originais','Original data'),original)
  const runTitle=d=>d.item.sessions?(d.turn===4?t('Recomeçar','Restart'):L(SqlLessons.sessionActions[d.turn][0])):d.item.scenario==='report'?t('Testar nos três cenários','Test all three scenarios'):t('Executar','Run')
  const play=d=>'▶  '+runTitle(d)
  function workbench(d){
   const s=d.item
   return `${inputs(d)}${extras(d)}
   <div class="workbench">
-   <div class="codeHead"><b><span aria-hidden="true">❯</span> DuckDB SQL</b><div>${btn('undo',s.sessions?t('Reiniciar sessões','Reset sessions'):t('Restaurar','Reset'))}${file('source','.sql')}</div></div>
+   <div class="codeHead"><b><span aria-hidden="true">❯</span> DuckDB SQL</b><div>${btn('undo',s.sessions?t('Reiniciar sessões','Reset sessions'):t('Restaurar consulta','Reset query'))}${file('source','.sql')}</div></div>
    ${CaseFormat.draftNotice(d.source,lang)}<div class="codeMount"><textarea spellcheck="false" aria-label="SQL">${esc(d.source)}</textarea></div>
-   <div class="runline">${btn('run',play(d),'class="action"')}<span class="shortcut">Ctrl / ⌘ + Enter</span>${s.tip?btn('hint',t('Uma pista','Hint')):''}</div>
-   <div class="terminal"><div class="resultHead"><b>${t('Resultado','Result')}</b>${s.sessions||!s.expected&&!s.loader?'':`<label><input type="checkbox" id="sqCheck" checked> ${t('Conferir exercício','Check exercise')}</label>`}</div><div class="pyResult" role="status" aria-live="polite">${t('Execute a consulta para ver o resultado aqui.','Run the query to see the result here.')}</div></div>
+   <div class="runline">${btn('run',play(d),'class="action"')}<span class="shortcut">Ctrl / ⌘ + Enter</span>${s.tip?btn('hint',t('Dica','Hint')):''}</div>
+   <div class="terminal"><div class="resultHead"><b>${t('Resultado','Result')}</b>${s.sessions||!s.expected&&!s.loader?'':`<label><input type="checkbox" id="sqCheck" checked> ${t('Verificar resposta','Check answer')}</label>`}</div><div class="pyResult" role="status" aria-live="polite">${t('Execute a consulta para ver o resultado aqui.','Run the query to see the result here.')}</div></div>
   </div>
   <div class="hintBox take" hidden>${s.tip||''}</div>
   <div class="sqOptions">${s.moreSQL?btn('more',s.moreLabel||t('Outro exemplo','Another example')):''}${s.switchLabel?btn('answer',s.switchLabel):''}${s.inspect?btn('inspect',t('Investigar as chaves','Inspect keys')):''}${btn('restore',t('Recuperar consulta anterior','Restore previous query'),'hidden')}</div>
   <details class="sqHistory fileRead" hidden><summary>${t('Consultas desta etapa','Queries in this step')}</summary><div></div></details>
   ${s.why?`<p class="explain">${s.why}</p>`:''}
-  ${s.answer?`<details class="deeper"><summary>${t('Comparar com uma solução','Compare with a solution')}</summary><pre>${esc(s.answer)}</pre>${btn('answer',t('Usar no editor','Try in editor'))}</details>`:''}
+  ${s.answer?`<details class="deeper"><summary>${t('Ver solução','View solution')}</summary><pre>${esc(s.answer)}</pre>${btn('answer',t('Abrir no editor','Open in editor'))}</details>`:''}
   ${s.memo?`<label class="msg">${t('Sua análise','Your analysis')}<textarea id="sqNotes" maxlength="4000" rows="4">${esc(get(s.memo+lang))}</textarea></label>`:''}
-  ${s.deliver?`<section class="handoff"><h3>${t('Arquivos para entregar','Handoff files')}</h3><p>${t('O script reúne a carga e seus três rascunhos. Revise cada consulta e guarde os CSVs na mesma pasta.','The script includes setup and your three drafts. Review the queries and keep all CSVs in the same folder.')}</p><div class="downloads">${file('project','farol.sql')+file('notes',t('relato.txt','report.txt'))+csvFiles()}</div><details><summary>${t('Revisar a decisão','Review your decision')}</summary><p>${fieldCases[2][2+lang]}</p></details></section>`:''}`
+  ${s.deliver?`<section class="handoff"><h3>${t('Arquivos do projeto','Project files')}</h3><p>${t('O script reúne a carga e seus três rascunhos. Revise cada consulta e guarde os CSVs na mesma pasta.','The script includes setup and your three drafts. Review the queries and keep all CSVs in the same folder.')}</p><div class="downloads">${file('project','farol.sql')+file('notes',t('relato.txt','report.txt'))+csvFiles()}</div><details><summary>${t('Revisar a decisão','Review your decision')}</summary><p>${fieldCases[2][2+lang]}</p></details></section>`:''}`
  }
  const csvFiles=()=>['orders.csv','items.csv','payments.csv'].map(k=>file(k)).join('')
  function page(key,crumbs){
@@ -141,9 +141,9 @@ const SqlCourse=(()=>{
   const expected=d.intact?[]:d.alt||sql===s.moreSQL?s.moreExpected:s.expected
   if(!expected||sql===s.inspect)return ''
   if(!d.modeling&&d.n===0&&d.i===1&&!d.mode&&JSON.stringify(r.rows)==='[[1,7,120],[2,7,80]]')return '<div class="reason">'+s.tip+'</div>'
-  if(matches(expected,r,sql,s))return `<div class="sqOK">✓ ${expected==='plan'?t('Plano disponível. Confira o operador de leitura.','Plan ready. Check the scan operator.'):t('O resultado confere.','Your result matches.')}</div>`
+  if(matches(expected,r,sql,s))return `<div class="sqOK">✓ ${expected==='plan'?t('Plano disponível. Confira o operador de leitura.','Plan ready. Check the scan operator.'):t('Resultado correto.','Correct result.')}</div>`
   const start=s.baseline&&matches(s.baseline,r,sql,s)
-  const why=start?t('Esse é o ponto de partida.','That’s the starting point.'):t('O resultado ainda é diferente.','The result is still different.')
+  const why=start?t('Esse é o ponto de partida.','That’s the starting point.'):t('O resultado difere do esperado.','The result doesn’t match the expected output.')
   const diff=Array.isArray(expected)?expected.findIndex((row,k)=>JSON.stringify(row)!==JSON.stringify(r.rows[k])):-1
   const line=!start&&diff>=0&&diff<r.rows.length?`<details><summary>${t('Comparar a linha ','Compare row ')}${diff+1}</summary><pre>${esc(JSON.stringify(r.rows[diff]))}\n↓\n${esc(JSON.stringify(expected[diff]))}</pre></details>`:''
   return `<div class="reason"><b>${why}</b> ${s.tip}${line}</div>`
@@ -170,15 +170,15 @@ const SqlCourse=(()=>{
  function errorText(res,d){
   const s=d.item
   let msg
-  if(res.kind==='unsupported')msg=t('Não consegui iniciar o DuckDB. Verifique a conexão e use um navegador atualizado com WebAssembly.','DuckDB could not start. Check your connection and use a current browser with WebAssembly.')
-  else if(res.kind==='timeout')msg=t('Tempo de consulta esgotado. A base foi reiniciada. Reduza o volume ou confira o JOIN.','Query timed out. The database was reset. Reduce the volume or check the join.')
+  if(res.kind==='unsupported')msg=t('Não foi possível iniciar o DuckDB. Confira a conexão e use um navegador compatível com WebAssembly.','DuckDB could not start. Check your connection and use a current browser with WebAssembly.')
+  else if(res.kind==='timeout')msg=t('Tempo de consulta esgotado. A base foi reiniciada. Use menos dados ou revise o JOIN.','Query timed out. The database was reset. Try fewer rows or check your JOIN.')
   else if(res.kind==='stopped')msg=t('Execução interrompida. A base foi reiniciada.','Stopped. The database was reset.')
   else if(res.kind==='api')msg=t('Não foi possível obter as duas listas completas. Tente executar de novo ou consulte o link da fonte.','Could not fetch both complete lists. Try again or check the source link.')
-  else if(res.kind==='file')msg=t('Escolha um CSV, JSON ou Parquet de até 16 MB com dados.','Choose a nonempty CSV, JSON or Parquet file up to 16 MB.')
-  else if(s.failure&&/constraint/i.test(res.message))msg=t('A proteção funcionou. ','The constraint worked. ')+s.tip
+  else if(res.kind==='file')msg=t('Escolha um arquivo CSV, JSON ou Parquet de até 16 MB. O arquivo não pode estar vazio.','Choose a nonempty CSV, JSON or Parquet file up to 16 MB.')
+  else if(s.failure&&/constraint/i.test(res.message))msg=t('A restrição bloqueou a operação. ','The constraint blocked the operation. ')+s.tip
   else if(/parser error/i.test(res.message))msg=t('Confira as vírgulas, aspas e parênteses perto da posição indicada.','Check commas, quotes and parentheses around the indicated position.')
-  else if(/binder|catalog error/i.test(res.message))msg=t('Confira os nomes de tabelas, colunas e apelidos usados na consulta.','Check the table names, columns and aliases in your query.')
-  else msg=t('O banco não completou a consulta. Confira a mensagem abaixo.','The query could not finish. Check the message below.')
+  else if(/binder|catalog error/i.test(res.message))msg=t('Confira os nomes das tabelas, das colunas e os aliases usados na consulta.','Check the table names, columns and aliases in your query.')
+  else msg=t('Não foi possível executar a consulta. Veja o erro abaixo.','The query failed. See the error below.')
   return `<div class="reason">${esc(msg)}</div>${res.message?`<pre>${esc(res.message)}</pre>`:''}`
  }
  function change(d,sql){
@@ -186,7 +186,7 @@ const SqlCourse=(()=>{
   if(!d.item.sessions)set(d.slot,sql)
   if(d.result&&!d.advancing){
    d.result=null
-   $('.pyResult').textContent=t('Consulta alterada. Execute de novo para conferir.','Query changed. Run again to check.')
+   $('.pyResult').textContent=t('Consulta alterada. Execute novamente para atualizar o resultado.','Query changed. Run it again to update the results.')
   }
  }
  function replace(d,sql,alt=false,backup=true){
@@ -221,7 +221,7 @@ const SqlCourse=(()=>{
   d.history.unshift({sql,r:{...r,rows:r.rows.slice(0,12)},alt:d.alt})
   d.history.length=Math.min(d.history.length,8)
   $('.sqHistory').hidden=false
-  $('.sqHistory div').innerHTML=d.history.map(({sql,r},j)=>`<details><summary>${esc(sql.trim().split('\n')[0].slice(0,56))} · ${r.count}</summary><pre>${esc(sql)}</pre>${btn('history-'+j,t('Levar ao editor','Open in editor'))}${r.columns.includes('explain_value')?`<pre class="sqPlan">${esc(r.rows[0]?.[1])}</pre>`:table({...r,rows:r.rows.slice(0,12)})}</details>`).join('')
+  $('.sqHistory div').innerHTML=d.history.map(({sql,r},j)=>`<details><summary>${esc(sql.trim().split('\n')[0].slice(0,56))} · ${r.count}</summary><pre>${esc(sql)}</pre>${btn('history-'+j,t('Abrir no editor','Open in editor'))}${r.columns.includes('explain_value')?`<pre class="sqPlan">${esc(r.rows[0]?.[1])}</pre>`:table({...r,rows:r.rows.slice(0,12)})}</details>`).join('')
  }
  function showSource(d){
     d.item.expected=[[[d.pack.states,d.pack.cities]],[[d.pack.cities,d.pack.cities]],d.pack.expected,d.pack.review][d.i]
@@ -232,11 +232,15 @@ const SqlCourse=(()=>{
   if(d.turn===4){reset(d);return}
   const s=d.item,sql=d.source,out=$('.pyResult'),button=$('[data-sql="run"]')
   if(!sql.trim()&&!upload){out.textContent=t('Escreva uma consulta antes de executar.','Enter a query first.');return}
+  Learning.mark(d.key,2)
+  const record=Learning.assess(d.key,d.i)
+  const checked=!d.mode&&(s.sessions||$('#sqCheck')?.checked)&&sql!==s.inspect&&!d.intact&&!d.alt&&sql!==s.moreSQL
+  let passed=true
   d.busy=true
   d.controller=new AbortController()
   d.result=null
   button.textContent=t('Parar','Stop')
-  out.textContent=t('Preparando o banco…','Preparing database…')
+  out.textContent=t('Preparando o banco de dados…','Setting up the database…')
   let loading=false,timer
   try{
    let pack
@@ -280,17 +284,21 @@ const SqlCourse=(()=>{
     }
     if(expected){
      const ok=matches(expected,r,sql,s)
+     passed=passed&&ok
      reviews.push(`<details><summary>${ok?'✓':'△'} ${L(label)}${ok?' · '+CaseFormat.money(r.rows.reduce((v,row)=>v+row[2],0),lang):''}</summary>${table(r)}${ok?'':feedback({...d,item:{...s,expected}},r,sql)}</details>`)
      out.innerHTML=reviews.join('')
     }else if(s.sessions){
      const ok=matches(SqlLessons.sessionActions[d.turn][3],r,sql,s)
+     passed=ok&&d.turn===3
      if(ok){d.results.push(r.rows[0]);d.turn++;drawSession(d)}
-     out.innerHTML=`<strong>${t('Sessão','Session')} ${session}</strong>`+resultHtml(r)+(ok?(d.turn===4?t('As duas sessões já veem o depósito.','Both sessions can see the deposit now.'):t('A próxima ação já está no editor.','The next action is in the editor.')):s.tip)
+     out.innerHTML=`<strong>${t('Sessão','Session')} ${session}</strong>`+resultHtml(r)+(ok?(d.turn===4?t('As duas sessões já veem o depósito.','Both sessions can see the deposit now.'):t('O próximo comando já está no editor.','The next command is ready in the editor.')):s.tip)
     }else{
-     out.innerHTML=resultHtml(r)+(pack?t('Arquivo disponível na tabela imported.','File loaded into imported.'):sql===d.source?feedback(d,r,sql):t('Resultado da consulta anterior.','Result of the previous query.'))
+     out.innerHTML=resultHtml(r)+(pack?t('Arquivo importado para a tabela imported.','File loaded into the imported table.'):sql===d.source?feedback(d,r,sql):t('Resultado da consulta anterior.','Result of the previous query.'))
+     if(checked)passed=!!s.expected&&matches(s.expected,r,sql,s)
      historyEntry(d,submitted,r)
     }
    }
+   if(checked&&(s.sessions||sql===d.source))record(passed)
   }catch(err){
    if(active===d)out.innerHTML=errorText({kind:d.cancelled?'stopped':loading?'api':upload?'file':'error',message:err.message},d)
   }finally{
@@ -362,7 +370,10 @@ const SqlCourse=(()=>{
    }
   }
   if(d.modeling&&!d.mode)ModelUI.mount(d,get,set)
-  if(d.item.memo)$('#sqNotes').oninput=e=>set(d.item.memo+lang,e.target.value)
+  if(d.item.memo)$('#sqNotes').oninput=e=>{
+   set(d.item.memo+lang,e.target.value)
+   if(d.key==='P03')Learning.assess(d.key,'notes')(!!(get('strategies'+lang).trim()&&get('handoff'+lang).trim()))
+  }
   if(d.mode==='lab'){
    $('#sqConn').onchange=e=>{d.session=e.target.value}
    $('#sqlFile').onchange=e=>{

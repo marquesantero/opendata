@@ -53,21 +53,21 @@ const Review=(()=>{
    <p>${t('Amostra','Sample')} ${v+1}/4 · ${q.story}</p><pre>${q.data}</pre>
    <label>${q.ask} <input inputmode="numeric" type="number" step="1"></label>
    <label>${q.prompt}<textarea rows="3" maxlength="3000"></textarea></label>
-   <div class="odChoices"><button data-verify>${t('Conferir meu raciocínio','Check my reasoning')}</button><button data-new>${t('Outra amostra','Another sample')}</button></div>
+   <div class="odChoices"><button data-verify>${t('Verificar valor','Check value')}</button><button data-new>${t('Nova amostra','New sample')}</button></div>
    <div role="status"></div>`
   const note=box.querySelector('textarea'),amount=box.querySelector('input'),out=box.querySelector('[role=status]')
   note.value=read(name)
   box.oninput=()=>{out.textContent='';save(name,note.value)}
   box.querySelector('[data-new]').onclick=()=>{save(key+'-sample',(v+1)%4);draw(box,key,(v+1)%4);box.querySelector('summary').focus()}
   box.querySelector('[data-verify]').onclick=()=>{
-   if(!note.value.trim()||!amount.value){out.textContent=t('Registre o número e explique sua escolha antes de conferir.','Enter a number and explain your choice before checking.');return}
+   if(!note.value.trim()||!amount.value){out.textContent=t('Informe o valor e explique sua resposta.','Enter a value and explain your answer.');return}
    if(amount.valueAsNumber!==q.expected){
     out.innerHTML='<p>'+t('O valor ainda não fecha. Refaça uma linha por vez. Se precisar, reveja ','The amount does not match yet. Check one row at a time. For a refresher, see ')+relatedUnit(q.link)+'</p>'
     return
    }
    save(key+'-sample',(v+1)%4)
    const saved=Learning.book?.schedule(key,Date.now()+interval)
-   out.textContent=t('O valor confere. Compare sua justificativa com esta leitura. ','The number matches. Compare your reasoning with this interpretation. ')+q.why+' '+(saved?t('Em três dias, a grade vai sugerir uma nova tentativa.','In three days the curriculum will suggest a fresh attempt.'):t('Anote uma revisão para daqui a três dias.','Set a reminder to try again in three days.'))
+   out.textContent=t('O valor confere. Compare sua justificativa com o exemplo a seguir. ','The number matches. Compare your reasoning with this example. ')+q.why+' '+(saved?t('Você verá um lembrete de revisão aqui no portal em três dias.','You’ll see a review reminder here in three days.'):t('Anote uma revisão para daqui a três dias.','Set a reminder to try again in three days.'))
   }
  }
  function mount(key){
@@ -79,7 +79,7 @@ const Review=(()=>{
  }
  function agenda(){
   const items=projects.map(id=>[id,Learning.book?.due(id)]).filter(([,when])=>when>0&&when<8640000000000000).sort((a,b)=>a[1]-b[1])
-  return items.map(([id,date])=>'<p>'+relatedUnit(id)+'<br>'+ (date<=Date.now()?t('Já pode tentar de novo','Ready for another try'):new Date(date).toLocaleDateString(lang?'en-US':'pt-BR',{dateStyle:'medium'}))+'</p>').join('')||'<p>'+t('Depois do desafio extra dos projetos P03, P06, P09 e P12, você verá aqui quando tentar outra amostra.','After the follow-up challenge in P03, P06, P09 or P12, check here to see when to try a new sample.')+'</p>'
+  return items.map(([id,date])=>'<p>'+relatedUnit(id)+'<br>'+ (date<=Date.now()?t('Já pode tentar de novo','Ready for another try'):new Date(date).toLocaleDateString(lang?'en-US':'pt-BR',{dateStyle:'medium'}))+'</p>').join('')||'<p>'+t('Ao concluir o desafio extra de P03, P06, P09 ou P12, a data da próxima revisão aparece aqui.','Finish the extra challenge in P03, P06, P09 or P12 to see your next review date here.')+'</p>'
  }
  return {mount,due,scenario,agenda}
 })()

@@ -18,12 +18,12 @@ const Profile=(()=>{
  ]
  const portrait=i=>`<svg viewBox="0 0 48 48" class="portrait" aria-hidden="true"><path fill="var(--sky)" d="M0 0h48v48H0z"/><circle cx="36" cy="11" r="4" fill="var(--lamp)"/><path fill="var(--sea)" d="M0 30h48v18H0z"/><path stroke="var(--spume)" d="M1 34h10m18 6h17M6 42h10m19-9h8"/>${shapes[i]}</svg>`
  const warnings=()=>({
-  unavailable:t('Não conseguimos confirmar seu perfil. Confira a conexão e tente de novo.','We couldn’t confirm your profile. Check your connection and try again.'),
-  conflict:t('O perfil mudou em outro aparelho. Cancele para ver a versão da conta ou salve de novo para usar as alterações desta tela.','Your profile changed on another device. Cancel to see the account version or save again to use your edits.'),
+  unavailable:t('Não foi possível atualizar seu perfil. Verifique a conexão e tente novamente.','We couldn’t update your profile. Check your connection and try again.'),
+  conflict:t('Seu perfil mudou em outro aparelho. Cancele para ver as mudanças ou salve novamente para substituí-las.','Your profile changed on another device. Cancel to see those changes or save again to overwrite them.'),
   budget:t('Você atingiu o limite de consultas ou edições do perfil em 24 horas. Tente mais tarde.','You’ve reached the 24-hour limit for profile requests or edits. Try again later.'),
-  invalid:t('Use até 32 caracteres, sem quebras de linha.','Use up to 32 characters without line breaks.'),
-  saving:t('Salvando na conta…','Saving to your account…'),
-  loading:t('Buscando seu perfil…','Loading your profile…')
+  invalid:t('Use até 32 caracteres em uma única linha.','Enter up to 32 characters on one line.'),
+  saving:t('Salvando…','Saving…'),
+  loading:t('Carregando perfil…','Loading your profile…')
  })
  const clean=value=>typeof value==='string'?value.trim().slice(0,32):''
  function identity(a){
@@ -41,7 +41,13 @@ const Profile=(()=>{
   trigger=root.firstElementChild
   pop=root.lastElementChild
   pop.ariaLabel=t('Meu perfil','My profile')
-  trigger.onclick=()=>{if(!pop.hidden)return close();closeThemes();pop.hidden=false;trigger.ariaExpanded='true';refresh();pop.scrollTop=0}
+  trigger.onclick=()=>{
+   if(!pop.hidden)return close()
+   closeThemes()
+   const a=account()
+   if(a?.loginDialog)return a.login()
+   pop.hidden=false;trigger.ariaExpanded='true';refresh();pop.scrollTop=0
+  }
   refresh()
  }
  function close(focus=false){
@@ -63,13 +69,13 @@ const Profile=(()=>{
   const a=account(), book=Learning.book
   const {nickname,avatar,fallback}=identity(a)
   const prefs=a.preferences
-  const saveLabel=t('Salvar na conta','Save to account')
+  const saveLabel=t('Salvar','Save')
   const opts=[[0,t('Pessoa','Person')],[1,t('Veleiro','Sailboat')],[2,t('Farol','Lighthouse')]]
   opts.unshift([-1,t('Inicial','Initial')])
   pop.innerHTML=`<form class="profileEdit"><h2>${t('Editar perfil','Edit profile')}</h2>
-   <label>${t('Como quer aparecer?','Display name')}<input name="nickname" maxlength="32" autocomplete="off"></label>
+   <label>${t('Nome de exibição','Display name')}<input name="nickname" maxlength="32" autocomplete="off"></label>
    <fieldset><legend>Avatar</legend>${opts.map(([i,n])=>`<label><input type="radio" name="avatar" value="${i}" aria-label="${n}" ${avatar===i?'checked':''}>${i===-1?'<span class="portrait initials"></span>':portrait(i)}</label>`).join('')}</fieldset>
-   <p>${t('Ao salvar, você verá este apelido e avatar sempre que entrar no Open Data, em qualquer aparelho. Seu nome no Google continua o mesmo.','When you save, you’ll see this nickname and avatar whenever you sign in to Open Data on any device. Your Google name stays the same.')}</p>
+   <p>${t('Seu nome e avatar aparecem em todos os aparelhos em que você entrar no Open Data.','Your name and avatar appear on every device you use to sign in to Open Data.')}</p>
    <p role="status"></p>
    <div><button type="button">${t('Cancelar','Cancel')}</button><button class="profilePrimary">${saveLabel}</button></div></form>`
   const form=pop.firstElementChild
@@ -108,7 +114,7 @@ const Profile=(()=>{
    if(result==='ready')return edit()
    if(result!=='saved'){display(result);return}
    finish()
-   pop.querySelector('[role=status]').textContent=t('Perfil salvo na conta.','Profile saved to your account.')
+   pop.querySelector('[role=status]').textContent=t('Perfil salvo.','Profile saved.')
   }
  }
  function refresh(){
@@ -120,8 +126,17 @@ const Profile=(()=>{
   root.closest('header').querySelector('.journalLink').hidden=local
   trigger.classList.toggle('signIn',!!a?.login)
   const pending=Learning.book?.unsynced?.().length||0
-  const hint=pending?t('Progresso por sincronizar','Progress waiting to sync'):''
-  trigger.ariaLabel=[label,name,hint].filter(Boolean).join(' · ')
+  const hint=pending?t('Sincronização pendente','Sync pending'):''
+  if(a?.loginDialog){
+   trigger.setAttribute('aria-haspopup','dialog')
+   trigger.removeAttribute('aria-expanded')
+   trigger.removeAttribute('aria-controls')
+  }else{
+   trigger.removeAttribute('aria-haspopup')
+   trigger.ariaExpanded=String(!pop.hidden)
+   trigger.setAttribute('aria-controls','profilePanel')
+  }
+  trigger.ariaLabel=a?.loginDialog?label:[label,name,hint].filter(Boolean).join(' · ')
   trigger.title=hint||label
   trigger.innerHTML=avatar===-1?'<span class="portrait initials"></span>':portrait(avatar)
   if(pending)trigger.insertAdjacentHTML('beforeend','<svg class="pendingMark" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 11V3m-3.5 3.5L8 3l3.5 3.5M3 11v2h10v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -134,7 +149,7 @@ const Profile=(()=>{
   const link=(key,title,href)=>`<a data-profile="${key}" href="${href}">${icon(key)}${title}</a>`
   const action=(key,title)=>`<button type="button" data-profile="${key}">${icon(key)}${title}</button>`
   const caption=Learning.book?.temporary()?t('Só nesta aba','This tab only'):signed?
-   [a.hint,local?t('Progresso desativado','Progress unavailable'):a.restore?t('Somente leitura','Read only'):a.state==='enrolled'?t('Matrícula ativa','Enrolled'):t('Sessão ativa','Signed in')].filter(Boolean).join(' · '):
+   [a.hint,local?t('Progresso desativado','Progress unavailable'):a.restore?t('Somente leitura','Read only'):a.state==='enrolled'?t('Matrícula ativa','Enrolled'):t('Conectado','Signed in')].filter(Boolean).join(' · '):
    t('O progresso não fica salvo.','Progress is not saved.')
   pop.innerHTML=`<div class="profileWho"><div><h2 dir="auto"></h2><p></p></div>${canEdit&&!['saving','loading'].includes(a.preferences.status)?`<button type="button" data-profile="edit" aria-label="${t('Editar perfil','Edit profile')}">${icon('edit')}</button>`:''}</div>
    ${local?'':`<div class="profileStudy">
@@ -146,8 +161,8 @@ const Profile=(()=>{
    <div class="profileRows">
     ${local?link('book',t('Ver as aulas','View lessons'),url('grade')):link('book',t('Meu aprendizado','My learning'),url('learning'))}
     ${a&&(signed||a.restore)?link('account',a.restore?t('Recuperar progresso','Restore progress'):a.profileOnly?t('Minha conta','My account'):t('Minha matrícula','My enrollment'),url('learning')+'/account'):''}
-    ${a?.sync?action('sync',t('Sincronizar progresso','Sync progress')):''}
-    ${action('backup',local?t('Privacidade','Privacy'):t('Cópias e privacidade','Backups and privacy'))}
+    ${a?.sync?action('sync',a.automatic?t('Tentar novamente','Try again'):t('Sincronizar progresso','Sync progress')):''}
+    ${action('backup',local?t('Privacidade','Privacy'):t('Backup e privacidade','Backup and privacy'))}
    </div>
    <p role="status"></p><div class="profileActions"></div>`
   const who=pop.firstElementChild
@@ -157,7 +172,8 @@ const Profile=(()=>{
   const note=pop.querySelector('[role=status]'),bar=pop.lastElementChild
   if(a){
    if(a.restore||a.busy||!['guest','available','enrolled'].includes(a.state))note.textContent=a.notice?t(...a.notice):''
-   if(a.syncState==='pending')note.textContent=t('Sincronize antes de continuar em outro aparelho.','Sync before you switch devices.')
+   if(a.automatic&&a.syncState)note.textContent=t(...a.syncNote)
+   else if(a.syncState==='pending')note.textContent=t('Sincronize antes de continuar em outro aparelho.','Sync before you switch devices.')
    else if(a.syncState==='synced')note.textContent=t('Progresso sincronizado.','Progress synced.')
    else if(a.syncState&&a.syncState!=='ready')note.textContent=t(...a.syncNote)
    if(a.preferences&&a.preferences.status!=='ready')note.textContent=warnings()[a.preferences.status]

@@ -26,6 +26,15 @@ O conceito termina com uma pergunta que o aluno consegue testar. Na consulta rá
 - Dê nomes de ação aos botões, como “Comparar as versões”, “Abrir o notebook” e “Rever a regra”. Sinalize quando o aluno vai sair do portal.
 - Use “simulação” para uma representação e “executar” quando o código realmente roda. Informe o ambiente e possíveis custos antes do primeiro passo que cria recursos.
 
+## Textos da interface
+
+- Dê ao botão o nome da ação. **Entrar** abre as opções de login. **Salvar** confirma a edição do perfil. Em inglês, use **Sign in** e **Save**.
+- Se houver duas ações parecidas na mesma tela, diga o que cada uma altera. **Restaurar consulta** troca o texto do editor. **Restaurar banco de dados** reinicia o ambiente SQL.
+- Use o mesmo nome no botão, na dica e nas instruções. Nos exercícios, a opção **Verificar resposta** corresponde a **Check answer** em inglês.
+- Explique a consequência antes de excluir ou substituir dados. Diga o que será mantido e ofereça uma forma de cancelar.
+- Em caso de erro, indique o que aconteceu e como continuar. Se a conexão cair depois de uma gravação, oriente o aluno a verificar o resultado antes de repetir a operação.
+- Confira os textos com o perfil de visitante e com uma conta conectada. Só ofereça ações disponíveis naquela tela. Teste também o singular, o plural e os nomes lidos por leitores de tela.
+
 ## Uma aula, duas línguas
 
 O caso, as chaves, a ordem dos eventos e o critério de sucesso precisam coincidir. Escreva cada idioma com naturalidade. Na Farol, os preços são fictícios. Use R$ 200 (BRL) em português e $200 (USD) em inglês. Os números do exercício são os mesmos nas duas edições, sem conversão de câmbio. Confira também os gráficos, contratos, testes e arquivos para download. Em dados de fontes reais, preserve a moeda e a unidade de origem.

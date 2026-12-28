@@ -1,3 +1,5 @@
+import {accessMethods} from './providers.mjs'
+import {chooseAccess} from './auth-dialog.mjs'
 import {mountRestore} from './restore.mjs'
 import {initializeApp} from '@firebase/app'
 import {initializeAuth, inMemoryPersistence, connectAuthEmulator, GoogleAuthProvider,
@@ -7,7 +9,7 @@ import {studySession} from './progress.mjs'
 import {mountEnrollment} from './panel.mjs'
 
 // This entry point only exists in the isolated emulator preview.
-if (location.origin !== 'http://127.0.0.1:19376') throw Error('Local preview only')
+if (location.origin !== (AUTH_DEMO?'http://127.0.0.1:19379':'http://127.0.0.1:19376')) throw Error('Local preview only')
 const projectId='demo-opendataacademy'
 const app=initializeApp({projectId,apiKey:'demo-only'})
 const auth=initializeAuth(app,{persistence:inMemoryPersistence})
@@ -24,9 +26,12 @@ async function login(profile) {
   return (await signInWithCredential(auth,credential)).user
 }
 // Deliberately isolated from the hosted adapter. An SQL error never enables this mode.
-const profileOnly=location.search==='?no-sql'
+const profileOnly=!AUTH_DEMO&&location.search==='?no-sql'
 const study=studySession({profileOnly,project:projectId,origin:location.origin,getUser:()=>auth.currentUser})
-if(['?restore','?interrupt'].includes(location.search))mountRestore({project:projectId,origin:location.origin,
+if(AUTH_DEMO)mountEnrollment({api,study,choose:true,logout:()=>signOut(auth),
+  login:()=>chooseAccess(accessMethods(auth,true))})
+else if(['?restore','?interrupt'].includes(location.search))mountRestore({project:projectId,origin:location.origin,
   interruption:location.search==='?interrupt'?'f'.repeat(32):null,
   getUser:()=>auth.currentUser,login:()=>login('first'),logout:()=>signOut(auth)})
-else mountEnrollment({api:profileOnly?null:api,login,study,logout:()=>signOut(auth),profiles})
+// Manual mode is restricted to the isolated conflict and quota test harness.
+else mountEnrollment({api:profileOnly?null:api,login,study,automatic:location.search!=='?manual',logout:()=>signOut(auth),profiles})

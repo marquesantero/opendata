@@ -26,7 +26,7 @@ const Basics=(()=>{
   panel.innerHTML=`<p><b>${i+1} / ${list.length} · ${item[0]}</b></p><p>${item[1]}</p>
    ${py?'':'<pre>id   amount   canceled\n 1       15          0\n 2       25          1\n 3       40          0</pre>'}
    <textarea spellcheck="false" rows="${Math.max(4,item[2].split('\n').length+1)}" aria-label="${py?'Python':'SQL'}"></textarea>
-   <div class="odChoices"><button data-run>${t('Executar','Run')}</button><button data-hint>${t('Uma pista','Hint')}</button><button data-reset>${t('Recomeçar','Reset')}</button></div>
+   <div class="odChoices"><button data-run>${t('Executar','Run')}</button><button data-hint>${t('Dica','Hint')}</button><button data-reset>${t('Recomeçar','Reset')}</button></div>
    <pre role="status"></pre><div class="odChoices">${i?'<button data-move="-1">'+t('Voltar','Back')+'</button>':''}<button data-move="1">${i===list.length-1?t('Seguir para a aula','Go to lesson'):t('Próximo passo','Next step')}</button></div>`
   const input=panel.querySelector('textarea'),key='open-data.study.1.'+box.dataset.basic+i
   input.value=item[2]

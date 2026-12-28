@@ -33,7 +33,7 @@ const QualityUI=(()=>{
    <h1 tabindex="-1">${unitText(units[n])[0]}</h1><div class="pathway" role="group" aria-label="${t('Partes da aula','Lesson steps')}">${tabs}</div>
    ${skillGuide(key,item.kind)}<section class="activity"><h2>${item.title}</h2><p>${item.body}</p>${desk(d)}</section>
    <div class="travel">${prev+next}</div>
-   <details class="deeper"><summary>${t('Como repetir o laboratório fora do portal?','How do I run this outside the portal?')}</summary>
+   <details class="deeper"><summary>${t('Como executar no computador','How to run this lab on your computer')}</summary>
     <p>${t('O extrato de','The statement from')} ${relatedUnit('P04')} ${t('e os eventos de','and the events from')} ${relatedUnit('P05')} ${t('são fontes independentes. Use apenas exemplos sintéticos. Baixe o extrato e a suíte na mesma pasta. Execute python3 suite.py com Python 3.10 ou posterior. Para verificar uma cópia, rode python3 suite.py candidate.csv.','are independent sources. Use synthetic examples only. Save the statement and test suite together. Run python3 suite.py with Python 3.10 or later. To check a copy, run python3 suite.py candidate.csv.')}</p>
     <div class="downloads"><a download href="trust/${lang?'en/':''}P08.zip">${t("Kit com solução","Kit with solution")} · P08.zip ↓</a> <a download href="caso/payments.csv">payments.csv ↓</a> <a download href="trust/suite.py">suite.py ↓</a></div>
     <p>${t('Para aprofundar','Further reading')} · <a href="https://sre.google/workbook/implementing-slos/">Implementing SLOs</a> · <a href="https://sre.google/workbook/error-budget-policy/">Error Budget Policy</a></p>
@@ -80,7 +80,7 @@ const QualityUI=(()=>{
    ['007','7'].map((key,j)=>`<div class="dqFreq"><b>${key}</b><div><i style="width:${100*r.counts[j]/r.n}%"></i></div><span>${r.counts[j]} / ${r.n}</span></div>`).join('')+
    (i===2?pick(s,'strict',[t('Ler por nome','Read by name'),t('Exigir 7 colunas','Require 7 columns')]):'')+
    note(s.mode===1?t('Identidade perdida. Os dois códigos viraram 7.','Identity lost. Both codes became 7.'):s.mode===3?t('Faltam 1007 e 1008. Investigue o corte.','1007 and 1008 are missing. Check the cutoff.'):s.strict&&r.width!==7?t('Leitor incompatível. Esperava 7 posições.','Incompatible reader. Expected 7 positions.'):t('Compatível com este leitor.','Compatible with this reader.'))+
-   `<details><summary>${t('Conferir a cópia','Inspect copy')}</summary>${table(Object.keys(r.rows[0]),r.rows.map(Object.values))}</details>`
+   `<details><summary>${t('Ver cópia','View copy')}</summary>${table(Object.keys(r.rows[0]),r.rows.map(Object.values))}</details>`
  }
  const names=()=>[t('Íntegra','Clean'),t('Valores','Amounts'),t('Troca de ID','ID swap'),t('ID repetido','Duplicate ID'),t('Pedido','Order'),t('Data','Date')]
  function coverage(s){
@@ -90,7 +90,7 @@ const QualityUI=(()=>{
     const col=why==='order'?1:why==='date'?2:3
     const show=source=>{const value=source.find(x=>x[0]===id)[col];return col===2?CaseFormat.date(value,lang):value}
     return [id,why,col===3?a:show(Q.lines),col===3?c:show(rows)]
-   })):note(t('✓ Oito eventos conferidos.','✓ Eight events checked.')))+`<details><summary>${t('Conferir as linhas','Inspect rows')}</summary>${table(['ID',t('Pedido','Order'),t('Data','Date'),CaseFormat.currency(lang)],rows.map(([id,order,date,amount])=>[id,order,CaseFormat.date(date,lang),amount]))}</details>`
+   })):note(t('✓ Oito eventos conferidos.','✓ Eight events checked.')))+`<details><summary>${t('Ver linhas','View rows')}</summary>${table(['ID',t('Pedido','Order'),t('Data','Date'),CaseFormat.currency(lang)],rows.map(([id,order,date,amount])=>[id,order,CaseFormat.date(date,lang),amount]))}</details>`
  }
  function workbench(s){
   return pick(s,'scenario',names())+`<label class="dqUpload">${t('CSV sintético · UTF-8 · até 128 KiB','Synthetic CSV · UTF-8 · up to 128 KiB')}<input type="file" accept=".csv,text/csv" id="dqUpload"></label>
@@ -155,14 +155,14 @@ const QualityUI=(()=>{
   return `<div class="dqRule"><strong>${t('Edição ativa','Live release')} · ${active?'v2':'v1'}</strong><b>${idx} / 8</b></div>`+
    (entry?`<p>${prompts[idx]}</p>`+group(['release','isolate','block'].map(code=>b('answer-'+code,outcome(code))).join(''))+
     (s.feedback?note([t('Os valores conferem.','Amounts match.'),t('Uma falha crítica barra todo o fechamento.','A critical failure blocks closing.'),t('Há um ID sem cobertura.','A key is missing.'),t('Uma chave repetida impede a conciliação.','Duplicate keys prevent reconciliation.'),t('Sem extrato não há referência.','There is no reference without the file.'),t('O contrato aceita 2% em quarentena.','The contract allows 2% in quarantine.'),t('Registre o atraso e use a entrega validada.','Log the delay and use the verified delivery.'),t('Confira os resultados da correção.','Check the corrected results.')][idx]):''):
-    note(active?t('✓ v2 publicada. v1 preservada. O atraso continua registrado.','✓ v2 released. v1 preserved. The late arrival remains recorded.'):good?t('Conferências concluídas. Falta publicar v2.','Checks complete. Publish v2 next.'):t('Execute e confira a auditoria SQL e a suíte Python para liberar v2.','Run and verify the SQL audit and Python suite to unlock v2.'))+
+    note(active?t('✓ v2 publicada. v1 preservada. O atraso continua registrado.','✓ v2 released. v1 preserved. The late arrival remains recorded.'):good?t('Verificações concluídas. Publique a v2 para continuar.','Checks complete. Publish v2 to continue.'):t('Execute e confira a auditoria SQL e a suíte Python para liberar v2.','Run and verify the SQL audit and Python suite to unlock v2.'))+
     group(b('publish',t('Publicar v2','Release v2'),!good||active)))+
    (idx?table([t('Caso','Case'),t('Decisão','Decision')],log.map(x=>[x.scenario,outcome(x.action)]))+`<details><summary>${t('Refazer as decisões','Redo decisions')}</summary>${group(b('restart',t('Limpar decisões e voltar a v1','Clear decisions and restore v1')))}</details>`:'')
  }
  function report(s,get){
   const released=Q.released(get)
   const done=released&&s.plan!=null&&get('dq-notice'+lang).trim()
-  return tax(s,true)+note(!released?t('Conclua a auditoria, a suíte e a publicação de v2.','Complete the audit, suite and v2 release.'):done?t('Evidências prontas para revisão.','Evidence ready for review.'):t('Escolha um controle e escreva o comunicado.','Select a control and write the notice.'))+
+  return `<div data-accepted="${!!done}">`+tax(s,true)+'</div>'+note(!released?t('Conclua a auditoria, a suíte e a publicação de v2.','Complete the audit, suite and v2 release.'):done?t('Evidências prontas para revisão.','Evidence ready for review.'):t('Escolha um controle e escreva o comunicado.','Select a control and write the notice.'))+
    group(['payments.csv','cases.csv','audit.sql','suite.py','review.json'].map(name=>b('file-'+name,name+' ↓',!done)).join(''))
  }
  function panel(d,get){
@@ -182,7 +182,7 @@ const QualityUI=(()=>{
    case 'slo':return slo(s)
    case 'recovery':return recovery(s)
    case 'alert':return alert(s)
-   case 'qaSQL':case 'qaPy':return note(Q.checked(get,d.i)?t('✓ Resultado conferido para o projeto.','✓ Project check passed.'):t('Execute com a conferência ligada para registrar o resultado.','Run with checking enabled to record the result.'))
+   case 'qaSQL':case 'qaPy':return note(Q.checked(get,d.i)?t('✓ Resultado conferido para o projeto.','✓ Project check passed.'):t('Marque “Verificar resposta” e execute o código para registrar o resultado.','Select “Check answer” and run the code to record the result.'))
    case 'triage':return triage(s,get)
    case 'qaReport':return report(s,get)
   }

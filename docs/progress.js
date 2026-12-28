@@ -19,14 +19,14 @@ const Progress=(()=>{
  function mount(footer){
   const book=Learning.book
   const controls=book?`
-   <p>${t('A cópia contém apenas as marcações das aulas. Baixe seus arquivos e projetos separadamente.','The backup contains only lesson progress. Download files and projects separately.')}</p>
-   <button type="button">${t('Baixar meu progresso','Download my progress')}</button>
-   <label>${t('Restaurar uma cópia minha','Restore my backup')} <input type="file" accept=".json,application/json"></label><div role="status"></div>
+   <p>${t('O backup inclui apenas o progresso das aulas. Baixe seus arquivos e projetos separadamente.','The backup contains only lesson progress. Download files and projects separately.')}</p>
+   <button type="button">${t('Baixar backup','Download backup')}</button>
+   <label>${t('Importar backup','Import backup')} <input type="file" accept=".json,application/json"></label><div role="status"></div>
    <div class="importReview" hidden><strong></strong><p></p><button data-accept></button><button data-cancel></button></div>`:
-   `<p>${t('Como visitante, você pode fazer as atividades sem criar um histórico. Os rascunhos são temporários. Baixe os arquivos que quiser guardar antes de fechar a aba.','As a guest, you can practice without creating a study history. Drafts are temporary. Download any files you want to keep before closing this tab.')}</p>`
-  footer.insertAdjacentHTML('beforeend',`<details class="transfer"><summary>${book?t('Meu progresso e privacidade','My progress and privacy'):t('Privacidade','Privacy')}</summary>
+   `<p>${t('Como visitante, você pode fazer as atividades sem salvar o progresso. Os rascunhos são temporários. Baixe seus arquivos antes de fechar a aba.','Guest progress isn’t saved. Drafts are temporary, so download any files you want to keep before closing this tab.')}</p>`
+  footer.insertAdjacentHTML('beforeend',`<details class="transfer"><summary>${book?t('Backup e privacidade','Backup and privacy'):t('Privacidade','Privacy')}</summary>
    ${controls}
-   <p>${t('As consultas ao IBGE e ao Banco Mundial saem do seu navegador. Os serviços recebem o endereço IP e a consulta pública. Você pode praticar com os arquivos da Farol sem consultar essas APIs.','Your browser contacts IBGE and the World Bank directly. These services receive your IP address and the public query. You can practice with Farol files without using these APIs.')}</p>
+   <p>${t('Quando você consulta o IBGE ou o Banco Mundial, o serviço recebe seu endereço IP e a consulta. Se preferir, use os arquivos da Farol para praticar sem acessar essas APIs.','Your browser contacts IBGE and the World Bank directly. These services receive your IP address and the public query. You can practice with Farol files without using these APIs.')}</p>
    <small>${t('Edição de 27/12/2026','December 27, 2026 edition')} · <a href="${portalRepo}/blob/main/ROADMAP.md">${t('Mudanças','Changes')}</a> · <a href="${portalRepo}/blob/main/LICENSE">${t('Licenças','Licenses')}</a></small></details>`)
   if(!book)return
   const root=footer.querySelector('.transfer'),message=root.querySelector('[role=status]')
@@ -37,16 +37,16 @@ const Progress=(()=>{
     if(!root.isConnected)return
     a.href=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}))
     a.download='open-data.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-   }catch{message.textContent=t('Não foi possível ler o armazenamento deste navegador.','Could not read this browser’s storage.')}
+   }catch{message.textContent=t('Não foi possível gerar o backup. Tente novamente.','Couldn’t create the backup. Please try again.')}
   }
   const review=root.querySelector('.importReview'),accept=review.querySelector('[data-accept]'),cancel=review.querySelector('[data-cancel]')
   let candidate,selection=0
   const close=()=>{candidate=null;review.hidden=true;selection++}
   cancel.textContent=t('Cancelar','Cancel')
   cancel.onclick=()=>{close();root.querySelector('input').focus()}
-  accept.textContent=t('Combinar marcações','Merge progress')
+  accept.textContent=t('Importar','Import')
   const failure=()=>{
-   message.textContent=t('Confira o arquivo e o espaço disponível no navegador.','Check the backup file and available browser storage.')
+   message.textContent=t('Não foi possível salvar o progresso. Confira o espaço disponível no navegador e tente de novo.','Couldn’t save your progress. Check your browser’s available storage and try again.')
   }
   accept.onclick=async()=>{
    if(!candidate||accept.disabled||book!==Learning.book)return
@@ -55,7 +55,7 @@ const Progress=(()=>{
     await restore(candidate)
     if(!root.isConnected)return
     close()
-    message.textContent=t('Marcações combinadas neste aparelho.','Progress merged on this device.')
+    message.textContent=t('Backup importado neste aparelho.','Backup imported on this device.')
     accept.disabled=cancel.disabled=root.querySelector('input').disabled=false
    }
    catch(err){failure(err);accept.disabled=cancel.disabled=root.querySelector('input').disabled=false;close()}
@@ -71,10 +71,14 @@ const Progress=(()=>{
     if(f.size>16384)throw Error()
     const b=validate(JSON.parse(await f.text()))
     if(selection!==current)return
-    review.querySelector('strong').textContent=Object.keys(b.study.units).length+t(' etapas',' steps')
-    review.querySelector('p').textContent=t('Confira se a cópia é sua. Vamos manter a etapa mais avançada de cada aula.','Check that the backup is yours. We’ll keep your furthest step in each lesson.')
+            const count=Object.keys(b.study.units).length
+    review.querySelector('strong').textContent=count===1?t('1 etapa','1 step'):count+t(' etapas',' steps')
+    review.querySelector('p').textContent=t('Confira se o backup é seu. Para cada aula, vamos manter o progresso mais avançado.','Make sure this is your backup. For each lesson, we’ll keep the furthest step you reached on either device.')
     candidate=b;review.hidden=false;accept.focus()
-   }catch(err){if(current===selection)failure(err)}
+   }catch{
+    if(current===selection)message.textContent=t('Backup inválido. Selecione um arquivo JSON de progresso baixado do Open Data.',
+      'Invalid backup. Choose a progress JSON file downloaded from Open Data.')
+   }
   }
  }
 

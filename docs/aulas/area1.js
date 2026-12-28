@@ -19,7 +19,7 @@ const Farol = (() => {
  const pick=(key,labels,initial=0)=>'<div class="picks">'+labels.map((s,i)=>`<button type="button" data-set="${key}" data-num="${i}" aria-pressed="${Number(S[key]??initial)===i}">${s}</button>`).join('')+'</div>'
  const table=(headers,rows)=>`<table class="learnTable"><thead><tr>${headers.map(h=>'<th scope="col">'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map((x,i)=>i?'<td data-label="'+headers[i]+'">'+x+'</td>':'<th scope="row">'+x+'</th>').join('')+'</tr>').join('')}</tbody></table>`
  const result=(ok,msg)=>`<div role="status" class="reason ${ok?'yes':'retry'}"><b>${ok?t('Isso mesmo.','That’s right.'):t('Vale conferir.','Take another look.')}</b> ${msg}</div>`
- const question=(key,title,options,ans,feedback)=>`<div class="ask"><h3>${title}</h3>${pick(key,options,-1)}${S[key]!=null?result(S[key]===ans,feedback[S[key]]):''}</div>`
+ const question=(key,title,options,ans,feedback)=>`<div class="ask" data-valid="${S[key]===ans}"><h3>${title}</h3>${pick(key,options,-1)}${S[key]!=null?result(S[key]===ans,feedback[S[key]]):''}</div>`
  const orderLabel=()=>t('Pedido','Order')
  function receipt(){
  const index=S.receipt??0, current=orders[index]
@@ -238,7 +238,7 @@ const Farol = (() => {
  labels.map((x,j)=>{
  const i=2*j, ok=r=>String(S['f'+(start+r)])===String(vals[r])
  return `<div class="fraction"><div><b>${x}</b><span>${field(i)} / ${field(i+1)}</span></div>${S[check]?result(ok(i)&&ok(i+1),!ok(i)?t('Conte só quem chegou até o dia prometido.','Count only orders delivered by the due date.'):!ok(i+1)?(j?t('Retire apenas o cancelado dos oito pedidos.','Exclude only the cancellation from the eight orders.'):t('Conte todas as entregas, mesmo as atrasadas.','Count all deliveries, including late ones.')):vals[i]+' ÷ '+vals[i+1]+' ≈ '+pct(vals[i],vals[i+1])):''}</div>`
- }).join('')+`<button class="action" data-checknow="${check}">${t('Conferir as contas','Check my rates')}</button>`
+ }).join('')+`<button class="action" data-checknow="${check}">${t('Verificar cálculos','Check calculations')}</button>`
  }
  const sampleNote=()=>t('Os 80% consideram só as cinco entregas. Quatro chegaram no prazo. Dos sete pedidos válidos, dois ainda estavam em aberto, então a taxa no prazo sobre o total era 57,1%. Na simulação, o 1007 chegou tarde. A primeira taxa caiu para 66,7% e a segunda ficou em 57,1%.','The 80% covers only the five deliveries. Four were on time. Two of seven eligible orders were still open, so the overall on-time rate was 57.1%. In the simulation, 1007 arrived late. The first rate fell to 66.7% and the second stayed at 57.1%.')
  function transfer(){
@@ -250,9 +250,9 @@ const Farol = (() => {
  <blockquote>${fieldCases[0][lang]}</blockquote>
  <div class="fraction"><div><b>${t('No prazo / entregues','On time / delivered')}</b><span>${input('totalHits',t('No prazo','On time'))} / ${input('totalBase',t('Entregues','Delivered'))}</span></div></div>
  <label class="msg">${t('Sua resposta à gerente','Your reply to the manager')}<textarea rows="3" maxlength="800" data-field="manager${lang}">${escape(S['manager'+lang])}</textarea></label>
- <button class="action" data-checknow="transferCheck">${t('Conferir os números','Check the numbers')}</button>
+ <button class="action" data-checknow="transferCheck">${t('Verificar valores','Check values')}</button>
  ${S.transferCheck?result(ok,ok?fieldCases[0][2+lang]:t('Cada entrega tem o mesmo peso. Conte as entregas das duas lojas antes de calcular a porcentagem.','Each delivery has equal weight. Count the deliveries from both stores before calculating the percentage.')):''}
- ${more(t('Comparar o raciocínio','Compare reasoning'),'<p>'+fieldCases[0][2+lang]+'</p>')}</section>`
+ ${more(t('Ver explicação','View explanation'),'<p>'+fieldCases[0][2+lang]+'</p>')}</section>`
  }
  function project(i){
  switch(i){
@@ -270,10 +270,10 @@ const Farol = (() => {
  case 3:return head('Escreva para a direção','Write to management')+
  text('Responda à pergunta dos 80%. Mencione quem ficou fora da conta e o que mudou na simulação. Use três ou quatro frases.','Answer the question about 80%. Say who was left out and what changed in the simulation. Aim for three or four sentences.')+
  `<label class="msg">${t('Sua mensagem','Your message')}<textarea rows="5" maxlength="1800" data-field="message${lang}" placeholder="${t('Os 80% consideram…','The 80% covers…')}">${escape(S['message'+lang])}</textarea></label>`+
- more(t('Comparar com uma resposta possível','Compare with a sample answer'),'<p>'+sampleNote()+'</p>'+text('O texto é para você revisar. A página confere os números dos exercícios, mas a clareza da mensagem fica a seu critério.','Review your own writing. The page checks the exercise numbers. You decide whether the message is clear.'))+
+ more(t('Ver exemplo de resposta','View sample answer'),'<p>'+sampleNote()+'</p>'+text('O texto é para você revisar. A página confere os números dos exercícios, mas a clareza da mensagem fica a seu critério.','Review your own writing. The page checks the exercise numbers. You decide whether the message is clear.'))+
  transfer()+text('A ficha guarda suas respostas, inclusive as que você ainda quer rever. Confira antes de entregar.','Your sheet keeps your own answers, even those you still want to review. Check them before handing it in.')+
  `<div class="audit">${[orders.every(o=>Number(S['pj'+o.order_id])===status(o)),...[0,4].map((offset,j)=>[4,j?6:5,4,7].every((x,k)=>String(x)===S['f'+(offset+k)]))].map((ok,j)=>`<button data-stage="${j}">${steps(6)[j]} · ${ok?t('Confere ✓','Correct ✓'):t('Revisar →','Review →')}</button>`).join('')}</div>`+
- `<button class="action" data-export>${t('Baixar minha ficha','Download my worksheet')} ↓</button>`
+ `<button class="action" data-export>${t('Baixar ficha','Download worksheet')} ↓</button>`
  }
  }
  function download(){
@@ -353,6 +353,12 @@ const Farol = (() => {
  save()
  root.outerHTML=page(key,'')
  const newRoot=document.querySelector('.farol')
+ if(d.set?.startsWith('q')){
+  const question=newRoot.querySelector(selector)?.closest('.ask')
+  Learning.assess(key,d.set)(question?.dataset.valid==='true')
+ }
+ if(d.checknow==='groupCheck')Learning.assess(key,d.checknow)(orders.every(o=>Number(S['group'+o.order_id])===Math.min(2,status(o))))
+ if(d.checknow&&key==='P01')reviewProject()
  if('stage' in d){
  const h=newRoot.querySelector('h1')
  h.focus({preventScroll:true});newRoot.querySelector('.kicker').scrollIntoView({block:'start'})
@@ -364,6 +370,12 @@ const Farol = (() => {
  if(d.set?.startsWith('q'))active?.closest('.ask').querySelector('.reason')?.scrollIntoView({block:'nearest'})
  }
  })
+ function reviewProject(){
+  const valid=orders.every(o=>Number(S['pj'+o.order_id])===status(o))&&
+    [4,5,4,7,4,6,4,7].every((v,i)=>S['f'+i]===String(v))&&S.transferCheck&&
+    S.totalHits==='12'&&S.totalBase==='15'&&S['manager'+lang]?.trim()&&S['message'+lang]?.trim()
+  Learning.assess('P01','delivery')(!!valid)
+ }
  document.addEventListener('input',e=>{
  const el=e.target
  if(!el.closest('.farol'))return
@@ -383,6 +395,7 @@ const Farol = (() => {
  }
  }else return
  save()
+ if(el.closest('.farol').dataset.lesson==='P01'&&el.tagName==='TEXTAREA')reviewProject()
  })
  return {page,topics}
 })()

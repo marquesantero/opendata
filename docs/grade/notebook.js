@@ -45,7 +45,8 @@ const Notebook=(()=>{
   if(!name)throw Error('session')
   const key='profile:'+name
   let state=empty(),temporary=false
-  const notify=()=>onChange()
+  let closed=false
+  const notify=()=>{if(!closed)onChange()}
   const channel=typeof BroadcastChannel!=='undefined'?new BroadcastChannel('open-data-notebook'):null
   let queue=transaction(key).then(record=>{if(record)state=record},()=>{temporary=true})
   function serial(fn){
@@ -70,7 +71,7 @@ const Notebook=(()=>{
     if(temporary){
      if(strict)throw Error('storage')
      state=apply(state)
-    }else channel?.postMessage(key)
+    }else if(!closed)channel?.postMessage(key)
     notify()
    })
   }
@@ -96,6 +97,16 @@ const Notebook=(()=>{
   function mark(id,stage){
    return merge({version:Edition.version,units:{[id]:stage},last:id})
   }
+  // Per-exercise checks stay on this device. Only the resulting lesson stage syncs.
+  function assess(id,part,passed,required){
+   if(!ids.has(id)||!required.length||!required.includes(part))throw Error('criterion')
+   return write(old=>{
+    const checks={...old.checks,[id]:{...old.checks?.[id],[part]:!!passed}}
+    const level=required.every(k=>checks[id][k])?3:2
+    const value=Math.max(old.units[id]||0,level)
+    return {...old,checks,last:id,units:{...old.units,[id]:value},change:old.change+Number(old.units[id]!==value)}
+   })
+  }
   // A remote response may arrive after a lesson was marked in this or another tab.
   function acceptRemote(input,change,generation,expected,requireEmpty=false){
    const data=validate(structuredClone(input))
@@ -113,7 +124,7 @@ const Notebook=(()=>{
   // Acknowledgement belongs to each lesson. Another tab may advance one while saving.
   const unsynced=()=>Object.keys(state.units).filter(id=>state.units[id]>(state.confirmed?.[id]||0))
   const workbench=(currency,mutate)=>transaction('bench:'+key+':'+currency,mutate)
-  return {mark,merge,snapshot,workbench,schedule,due:id=>state.reviews?.[id]||0,personalize,appearance:()=>({...state.appearance}),ready:()=>queue,temporary:()=>temporary,close:()=>channel?.close(),
+  return {mark,assess,passed:id=>({...state.checks?.[id]}),merge,snapshot,workbench,schedule,due:id=>state.reviews?.[id]||0,personalize,appearance:()=>({...state.appearance}),ready:()=>queue,temporary:()=>temporary,close:()=>{closed=true;channel?.close()},
    acceptRemote,checkpoint:()=>({change:state.change,generation:state.generation||null,summary:snapshot()}),
    unsynced,
    pending:()=>unsynced().length?{change:state.change,summary:snapshot()}:null,
