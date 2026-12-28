@@ -65,6 +65,13 @@ O ciclo começa pela conta do aluno. As etapas abaixo organizam o trabalho por r
 
 **Limite da preparação.** Nenhuma pessoa foi convidada ou observada. Dados de ensaio verificam o funcionamento dos instrumentos. Ainda faltam observações de compreensão, dificuldade e retenção. O piloto pedagógico funciona sem conta e não abre o piloto de autenticação.
 
+### Vários cursos interativos · proposta em avaliação
+
+- [x] Comparar [como dez plataformas oferecem cursos](docs/oferta-de-cursos.md). Ensaiar em protótipo a troca entre duas atividades, a retomada de cada curso e o acesso de visitante. O segundo curso e os avanços são fictícios. O portal publicado continua com um curso interativo.
+- [ ] Separar catálogo, página do curso e Meu aprendizado. Preservar os links atuais da grade e distinguir os notebooks externos das atividades executadas no portal.
+- [ ] Definir progresso por perfil, curso e edição. Validar com duas contas fictícias e cursos com IDs de aula repetidos, incluindo backup, lembretes, troca de idioma e retomada entre abas.
+- [ ] Conferir matrículas e sincronização nos emuladores antes de habilitar outra oferta. Medir leituras, gravações e armazenamento. Validar com participantes se conseguem retomar o curso menos recente.
+
 ## Histórico e critérios · progresso individual, matrículas e continuidade entre dispositivos
 
 **28/12/2026 · em desenvolvimento.** Aulas e laboratórios são abertos. Para personalizar o perfil e salvar progresso, é preciso entrar na conta. A prévia local usa contas fictícias. O [PostgreSQL do SQL Connect](tools/architecture/sql-connect/README.md) foi provisionado no teste Spark sem faturamento. O portal público continua sem acesso ao banco. O projeto mobile permanece fora do escopo.
