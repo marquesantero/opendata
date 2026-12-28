@@ -221,7 +221,13 @@ function render(){
 }
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
 function results(){
- const p=catalog(),query=norm(input.value.trim())
+ const query=norm(input.value.trim())
+ if(!query){
+  $('.results').replaceChildren()
+  $('.count').textContent=t('Tente “JOIN”, “LGPD” ou o número de uma aula, como “03.01”.','Try “JOIN”, “privacy” or a lesson number like “03.01”.')
+  return
+ }
+ const p=catalog()
  const words=query.split(/\s+/).filter(w=>!['a','o','de','do','da','the','my','minha'].includes(w))
  if(!words.length)words.push(query)
  const planned=words[0]?fields.filter(a=>words.every(w=>norm(a.slice(1,7).join(' ')).includes(w))).map(a=>'<a class="row" href="'+url('map')+'/area-'+a[0]+'"><div><small>'+t('Mapa da formação','Curriculum map')+'</small><h3>'+a[lang+1]+'</h3></div>'+arrow+'</a>').join(''):''
