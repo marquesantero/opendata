@@ -25,7 +25,7 @@ const PythonCourse=(()=>{
  const download=(id,label=id)=>`<button type="button" data-file="${id}">↓ ${label}</button>`
  function localGuide(){
  const {input,script}=Oficina[lang].names,src=t('codigo','src'),out=t('saida','output')
- return `<details class="deeper"><summary>${t('Levar para o terminal do computador','Run in your own terminal')}</summary>
+ return `<details class="deeper"><summary>${t('Como executar no terminal','How to run this in a terminal')}</summary>
  <p>${t('Com Python 3.10 ou mais recente instalado, abra uma pasta nova para o projeto. O terminal executa uma linha de cada vez. Escolha o bloco do seu sistema.','Install Python 3.10 or later and open a fresh project folder. Run one line at a time in a terminal. Pick the block for your system.')}</p>
  <h3>macOS / Linux</h3><pre>python3 --version
 mkdir ${input} ${src} ${out}
@@ -81,20 +81,20 @@ cd ${src}
  function panel(d){
  const {item,choice,n,i}=d
  const file=item.choices?.[choice]?.[1]||item.file||'orders.csv'
- const choices=item.choices?`<label class="runnerArgs">${t('Pasta de partida e argumento','Working folder and argument')}<select id="pyArgs">${item.choices.map(([cwd,arg],j)=>`<option value="${j}" ${choice===j?'selected':''}>${cwd}　 ·　 ${arg}</option>`).join('')}</select></label>`:''
+ const choices=item.choices?`<label class="runnerArgs">${t('Pasta de trabalho e argumento','Working directory and argument')}<select id="pyArgs">${item.choices.map(([cwd,arg],j)=>`<option value="${j}" ${choice===j?'selected':''}>${cwd}　 ·　 ${arg}</option>`).join('')}</select></label>`:''
  const view=(n>1||i>0)&&Oficina[lang].files[file]?`<details class="fileRead"><summary>${t('Ver dados de','Preview')} ${file}</summary><pre>${safe(Oficina[lang].files[file])}</pre></details>`:''
  const review=item.memo?`<label class="msg">${t('Suas anotações','Your notes')}<textarea id="pyNotes" rows="4" maxlength="3000">${safe(get(item.memo+lang))}</textarea></label>`:''
- const delivery=item.delivery?`<section class="handoff"><h3>${t('Arquivos para entregar','Handoff files')}</h3><div class="downloads">${download('source',Oficina[lang].names.script)+download('tests',Oficina[lang].names.test)+download(Oficina[lang].names.batch)+download(Oficina[lang].names.corrected)+download(Oficina[lang].names.invalid)+download('report',t('relato.txt','report.txt'))}</div><details><summary>${t('Revisar sua decisão','Review your decision')}</summary><p>${fieldCases[1][2+lang]}</p></details></section>`:''
+ const delivery=item.delivery?`<section class="handoff"><h3>${t('Arquivos do projeto','Project files')}</h3><div class="downloads">${download('source',Oficina[lang].names.script)+download('tests',Oficina[lang].names.test)+download(Oficina[lang].names.batch)+download(Oficina[lang].names.corrected)+download(Oficina[lang].names.invalid)+download('report',t('relato.txt','report.txt'))}</div><details><summary>${t('Revisar sua decisão','Review your decision')}</summary><p>${fieldCases[1][2+lang]}</p></details></section>`:''
  return `${choices}${view}
  <div class="workbench">
- <div class="codeHead"><b><span aria-hidden="true">&gt;_</span> ${Oficina[lang].names.script}</b><div>${btn('undo',t('Restaurar','Reset'))}${download('source','.py')}</div></div>
+ <div class="codeHead"><b><span aria-hidden="true">&gt;_</span> ${Oficina[lang].names.script}</b><div>${btn('undo',t('Restaurar código','Reset code'))}${download('source','.py')}</div></div>
  ${CaseFormat.draftNotice(d.source,lang)}<div class="codeMount"><textarea aria-label="Python" autocapitalize="off" spellcheck="false">${safe(d.source)}</textarea></div>
- <div class="runline">${btn('run',`<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 2 16 9 3 16Z"/></svg>${t('Executar','Run')}`,'action')}<span class="shortcut">Ctrl / ⌘ + Enter</span>${btn('hint',t('Uma pista','Hint'))}</div>
- <div class="terminal"><div class="resultHead"><b>${t('Resultado','Output')}</b>${item.check?`<label><input type="checkbox" id="checkExercise" checked> ${t('Conferir exercício','Check exercise')}</label>`:''}</div><div class="pyResult" role="status" aria-live="polite">${t('Execute para ver o que o programa imprime.','Run the program to see its output.')}</div></div>
+ <div class="runline">${btn('run',`<svg width="16" height="16" viewBox="0 0 18 18" aria-hidden="true"><path fill="currentColor" d="M3 2 16 9 3 16Z"/></svg>${t('Executar','Run')}`,'action')}<span class="shortcut">Ctrl / ⌘ + Enter</span>${btn('hint',t('Dica','Hint'))}</div>
+ <div class="terminal"><div class="resultHead"><b>${t('Resultado','Output')}</b>${item.check?`<label><input type="checkbox" id="checkExercise" checked> ${t('Verificar resposta','Check answer')}</label>`:''}</div><div class="pyResult" role="status" aria-live="polite">${t('Execute para ver o que o programa imprime.','Run the program to see its output.')}</div></div>
  </div>
  <div class="recovery" hidden></div><div class="hintBox take" hidden>${item.tip}</div>
  <p class="explain">${item.explain||''}</p>
- ${item.solution?`<details class="deeper"><summary>${t('Comparar com uma solução','Compare with one solution')}</summary><pre>${safe(item.solution)}</pre>${btn('solution',t('Experimentar esta versão','Try this version'))}</details>`:''}
+ ${item.solution?`<details class="deeper"><summary>${t('Ver solução','View solution')}</summary><pre>${safe(item.solution)}</pre>${btn('solution',t('Abrir no editor','Open in editor'))}</details>`:''}
  ${review}${item.local?localGuide():''}${delivery}`
  }
  function page(key,crumbs){
@@ -113,8 +113,8 @@ cd ${src}
  </section>
  <div class="travel">${prev}${next}</div>
  <details class="deeper"><summary>${t('Como funciona esta aula?','How does this lesson work?')}</summary>
- <p>${t('Retome o projeto','Review project')} ${relatedUnit('P01')}. ${t('O Python roda só no navegador. A primeira execução carrega cerca de 17 MB. Cada tentativa recebe arquivos novos e até 7 segundos de execução após a inicialização. Use print para mostrar o que descobriu.','Python runs entirely in your browser. The first run loads about 17 MB. Each attempt gets fresh files and up to 7 seconds after startup. Use print to display your results.')}</p>
- <p>${t('Para testar uma ideia sua, desmarque “Conferir exercício”. O terminal do computador e o Git são práticas separadas. O editor aceita a biblioteca padrão disponível no Pyodide e não acessa seus arquivos locais. Não cole segredos. Para sair do editor com o teclado, pressione Esc e depois Tab.','Uncheck “Check exercise” to experiment on your own. The local shell and Git exercises are separate. The editor supports the standard library available in Pyodide and has no access to your local files. Keep secrets out of exercises. To leave the editor, press Esc then Tab.')}</p>
+ <p>${t('Reveja o projeto','Review project')} ${relatedUnit('P01')}. ${t('O Python roda só no navegador. A primeira execução carrega cerca de 17 MB. Cada tentativa recebe arquivos novos e até 7 segundos de execução após a inicialização. Use print para mostrar o que descobriu.','Python runs entirely in your browser. The first run loads about 17 MB. Each attempt gets fresh files and up to 7 seconds after startup. Use print to display your results.')}</p>
+ <p>${t('Para testar seu próprio código, desmarque “Verificar resposta”. O terminal do computador e o Git são práticas separadas. O editor aceita a biblioteca padrão disponível no Pyodide e não acessa seus arquivos locais. Não cole senhas nem chaves de acesso. Para sair do editor com o teclado, pressione Esc e depois Tab.','Clear “Check answer” to run your own code. The local shell and Git exercises are separate. The editor supports the standard library available in Pyodide and has no access to your local files. Don’t paste passwords or API keys. To leave the editor, press Esc then Tab.')}</p>
  <div class="downloads">${download('orders.csv')+download('items.csv')}<a href="python/NOTICE.txt" target="_blank" rel="noopener">${t('Licenças','Licenses')}</a></div></details>
  <div class="saved">${Learning.labNotice(saved)}</div>
  </article></div>`
@@ -184,7 +184,7 @@ cd ${src}
   }else{
    generated=r.files||{}
    const base=r.pass===false&&active.item.baseline&&r.out.trim()===active.item.baseline
-   const msg=base?active.item.baselineText:r.pass===true?t('Conferiu. Os testes desta atividade passaram.','The checks for this exercise passed.'):r.pass===false?t('O código rodou. Para completar o exercício, confira esta pista. ','The code ran. Here is a hint for the exercise. ')+active.item.tip:t('Execução concluída.','Finished running.')
+   const msg=base?active.item.baselineText:r.pass===true?t('Todos os testes passaram.','All tests passed.'):r.pass===false?t('O código rodou, mas um teste falhou. ','Your code ran, but a test failed. ')+active.item.tip:t('Execução concluída.','Finished running.')
    el.innerHTML=out+`<div class="reason ${base?'take':r.pass===false?'retry':'yes'}">${msg}${r.hint&&!base?'<pre>'+safe(r.hint)+'</pre>':''}</div>`+
     Object.entries(generated).filter(([name])=>[Oficina[lang].names.accepted,Oficina[lang].names.errors,Oficina[lang].names.ordersFile].includes(name)).map(([name,body])=>`<details class="outFile"><summary>${name}</summary><pre>${safe(body)}</pre>${download(name)}</details>`).join('')
   }
@@ -198,12 +198,16 @@ cd ${src}
   run.textContent=t('■ Parar','■ Stop')
   $('.pyResult').textContent=t('Preparando o Python no navegador…','Starting Python in your browser…')
   generated={}
-  cancel=PythonRunner.launch({source:d.source,checks:$('#checkExercise')?.checked?d.item.check:'',args:[arg],cwd,files:Oficina[lang].files},response=>{
+  Learning.mark(d.key,2)
+  const checks=$('#checkExercise')?.checked?d.item.check:'',source=d.source
+  const record=Learning.assess(d.key,d.i)
+  cancel=PythonRunner.launch({source,checks,args:[arg],cwd,files:Oficina[lang].files},response=>{
    if(id!==runId||d!==active)return
    if(response.kind==='ready'){$('.pyResult').textContent=t('Executando…','Running…');return}
    cancel=null
    d.hasOutput=true
    run.innerHTML=initial
+   if(checks&&response.kind==='done'&&source===d.source)record(response.result.pass===true&&!response.result.error)
    show(response)
    if(response.kind==='done'&&run.matches(':focus'))$('.terminal').scrollIntoView({block:'nearest'})
   })
@@ -256,7 +260,7 @@ cd ${src}
     replace(value)
     const note=$('.recovery')
     note.hidden=false
-    note.innerHTML=btn('recover',t('Recuperar meu código anterior','Restore my previous code'))
+    note.innerHTML=btn('recover',t('Desfazer alteração','Undo change'))
     note.querySelector('button').onclick=()=>{replace(backup);note.replaceChildren();note.hidden=true}
    }
    $('.workbench').scrollIntoView({block:'nearest'})
@@ -267,6 +271,8 @@ cd ${src}
    if(!active.i&&tool==='gitReset')for(let i=0;i<5;i++)gitState['pick'+i]=false
    $('.gitArea').innerHTML=GitLab[lang].panel(active.i,gitState)
    const next=$('[data-tool="gitStep"]')||$('[data-tool="gitReset"]')
+   const ok=active.i?!$('[data-tool="gitStep"]'):!!$('.gitArea .reason.yes')
+   Learning.assess(active.key,active.i)(ok)
    next.focus({preventScroll:true})
   }
  })
@@ -282,7 +288,10 @@ cd ${src}
     $('.gitlab .reason')?.remove()
    }
  })
- document.addEventListener('input',e=>{if(active&&e.target.id==='samplePrice')$('.traceResult').innerHTML=trace('price',e.target.value);if(active&&e.target.id==='pyNotes')set(active.item.memo+lang,e.target.value)})
+ document.addEventListener('input',e=>{if(active&&e.target.id==='samplePrice')$('.traceResult').innerHTML=trace('price',e.target.value);if(active&&e.target.id==='pyNotes'){
+   set(active.item.memo+lang,e.target.value)
+   if(active.key==='P02')Learning.assess('P02','notes')(!!(get('review'+lang).trim()&&get('handoff'+lang).trim()))
+  }})
  return {page,mount,topics}
 })()
 

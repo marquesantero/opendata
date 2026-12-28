@@ -40,6 +40,13 @@ enrollment-check:
 enrollment-preview:
 	python3 tools/architecture/sql-connect/check.py --preview
 
+.PHONY: auth-check auth-preview
+auth-check:
+	node tools/architecture/sql-connect/check-autosave.mjs
+	python3 tools/architecture/sql-connect/check.py --auth-check
+auth-preview:
+	python3 tools/architecture/sql-connect/check.py --auth-preview
+
 .PHONY: recovery-check
 recovery-check:
 	python3 tools/architecture/snapshot.py demo

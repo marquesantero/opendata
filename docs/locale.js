@@ -27,7 +27,7 @@ const CaseFormat=(()=>{
  // Help returning students without rewriting their saved code.
  function draftNotice(source,lang){
   if(lang&&/\b(?:entrada|programa\.py|(?:lote|corrigido|falhas)\.csv|(?:pedidos|aceitos|erros)\.json|pontual|atrasado|aberto|cancelado)\b/.test(source)){
-   return '<p class="take">Your saved draft uses names from an earlier edition. Download a copy before choosing Reset to see the current English example.</p>'
+   return '<p class="take">Your saved draft uses names from an earlier edition. Download a copy before resetting the editor to the current English example.</p>'
   }
   if(!/\b(?:[a-z_]*_brl(?:_hour)?|brl(?:_per_worker_hour|_per_million_out)?)\b/.test(source))return ''
   return '<p class="take">'+(lang?

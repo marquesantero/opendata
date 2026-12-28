@@ -292,7 +292,7 @@ const Porto=(()=>{
     '</button><button data-porto-demo="identity">'+t('Acesso ao extrato','Statement access')+
     '</button></div><p role="status"></p><div class="portoSheet"></div><p>'+
     t('Os exemplos vêm de execuções locais. Para repetir o teste, baixe o kit e siga o README em Linux x86-64. A etapa de Kubernetes exige KVM.','These examples come from local runs. To repeat the test, download the kit and follow the README on Linux x86-64. The Kubernetes step requires KVM.')+
-    '</p><div class="odChoices"><button data-porto-download>'+t('Baixar kit Porto','Download Porto kit')+'</button><button data-porto-open>'+t('Abrir meu JSON','Open my JSON')+'</button></div><input hidden type="file" accept=".json,application/json"><small>'+
+    '</p><div class="odChoices"><button data-porto-download>'+t('Baixar kit Porto','Download Porto kit')+'</button><button data-porto-open>'+t('Abrir relatório JSON','Open JSON report')+'</button></div><input hidden type="file" accept=".json,application/json"><small>'+
     t('O arquivo é lido neste navegador e fica no seu aparelho.','Your browser reads the file on this device. Nothing is uploaded.')+'</small><div role="status"></div>'
   article.append(box)
   const [status,notice]=box.querySelectorAll('[role=status]'),sheet=box.querySelector('.portoSheet'),input=box.querySelector('input')
@@ -356,7 +356,7 @@ const Porto=(()=>{
    const decision=document.createElement('div')
    decision.innerHTML='<table><caption>'+t('Conferência por viagem','Reconciliation by ride')+'</caption><thead><tr><th scope="col">'+t('Viagem','Ride')+'</th><th scope="col">Spark</th><th scope="col">'+t('Banco','Bank')+'</th></tr></thead><tbody>'+
     s.rows.map(([id,cents],i)=>'<tr><th scope="row">'+id+'</th><td>'+money(cents)+'</td><td>'+money(v.rows[i][1])+'</td></tr>').join('')+
-    '<tr><th scope="row">Total</th><td>'+money(s.rows[0][1]+s.rows[1][1])+'</td><td>'+money(v.statement)+'</td></tr></tbody></table><p>'+t('Qual lote o Financeiro deve ver?','Which batch should Finance see?')+'</p><div class="odChoices"><button>'+t('Publicar o novo','Release the new one')+'</button><button>'+t('Manter o anterior','Keep the previous one')+'</button></div><div role="status"></div>'
+    '<tr><th scope="row">Total</th><td>'+money(s.rows[0][1]+s.rows[1][1])+'</td><td>'+money(v.statement)+'</td></tr></tbody></table><p>'+t('Qual lote o Financeiro deve ver?','Which batch should Finance see?')+'</p><div class="odChoices"><button>'+t('Publicar novo lote','Publish new batch')+'</button><button>'+t('Manter lote anterior','Keep previous batch')+'</button></div><div role="status"></div>'
    sheet.append(decision)
    decision.querySelectorAll('button').forEach((btn,i)=>btn.onclick=()=>{
     const ok=(i===0)===v.matches

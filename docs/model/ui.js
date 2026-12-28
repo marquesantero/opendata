@@ -91,8 +91,11 @@ const ModelUI=(()=>{
  }
  async function review(d,get,button){
   const report=document.querySelector('#modelChecks')
+  const record=Learning.assess('P04','delivery')
   const lines=[]
+  let passed=true
   const add=(ok,title,step)=>{
+   passed=passed&&ok
    const b=document.createElement('button')
    b.dataset.sqlStep=step
    b.textContent=(ok?'✓ ':'△ ')+title+' ↗'
@@ -102,8 +105,8 @@ const ModelUI=(()=>{
   const fields=['sales-key','sales-date','cash-key','cash-date']
   const expected=['order_id','ordered_on','event_id','posted_on']
   add(fields.every((x,i)=>get('model-'+x)===expected[i]),t('Chaves e datas das duas métricas','Keys and dates for both metrics'),0)
-  add(!!get('model-contract'+lang).trim(),t('Notas dos contratos preenchidas','Contract notes entered'),0)
-  add(!!get('model-handoff'+lang).trim(),t('Mensagem à diretoria preenchida','Message to management entered'),3)
+  add(!!get('model-contract'+lang).trim(),t('Notas dos contratos','Contract notes'),0)
+  add(!!get('model-handoff'+lang).trim(),t('Mensagem à diretoria','Message to management'),3)
   button.disabled=d.busy=true
   const control=document.querySelector('.sqlCourse [data-sql="run"]')
   control.disabled=true
@@ -115,22 +118,23 @@ const ModelUI=(()=>{
     if(!report.isConnected)return
     add(res.kind==='result'&&SqlCourse.matches(item.expected,res.result,sql,item),'SQL · '+item.label,i)
    }
+   record(passed)
   }finally{
    button.disabled=d.busy=false
    control.disabled=false
-   button.textContent=t('Conferir entrega','Check handoff')
+   button.textContent=t('Verificar projeto','Check project')
   }
  }
 
  function delivery(file,csvFiles){
-  return `<section class="handoff"><h3>${t('Entrega do projeto','Project handoff')}</h3><p>${t('Revise seus quatro rascunhos antes de entregar. Guarde o SQL e os três CSVs juntos. O relatório inclui suas escolhas e notas.','Review all four drafts before handing them in. Keep the SQL file and the three CSVs together. Your report contains your choices and notes.')}</p><button id="checkProject" class="action">${t('Conferir entrega','Check handoff')}</button><div id="modelChecks" role="status"></div><p>${t('A conferência executa seus quatro rascunhos e verifica se as notas foram preenchidas. Use os links para rever cada etapa.','The check runs all four drafts and checks that you entered notes. Use the links to revisit each step.')}</p><div class="downloads">${file('model-sql' ,'P04.sql')+file('model-report','P04.md')+csvFiles()}</div><details><summary>${t('Revisar a resposta','Review your response')}</summary><p>${fieldCases[3][2+lang]}</p></details></section>`
+  return `<section class="handoff"><h3>${t('Entrega do projeto','Project submission')}</h3><p>${t('Revise seus quatro rascunhos antes de entregar. Guarde o SQL e os três CSVs juntos. O relatório inclui suas escolhas e notas.','Review all four drafts before handing them in. Keep the SQL file and the three CSVs together. Your report contains your choices and notes.')}</p><button id="checkProject" class="action">${t('Verificar projeto','Check project')}</button><div id="modelChecks" role="status"></div><p>${t('A conferência executa seus quatro rascunhos e verifica se as notas foram preenchidas. Use os links para rever cada etapa.','The check runs all four drafts and checks that you entered notes. Use the links to revisit each step.')}</p><div class="downloads">${file('model-sql' ,'P04.sql')+file('model-report','P04.md')+csvFiles()}</div><details><summary>${t('Revisar a resposta','Review your response')}</summary><p>${fieldCases[3][2+lang]}</p></details></section>`
  }
  function exportFile(key,d,get){
   if(key==='model-sql')return ['P04.sql',[SqlLessons.setup,d.item.extra,...d.list.map((x,i)=>{
    const sql=get('P04-'+i,x.sql).trim()
    return '-- '+x.title+'\n'+sql+(sql.endsWith(';')?'':'\n;')
   })].join('\n\n')]
-  const empty=t('A completar','To complete')
+  const empty=t('Pendente','Incomplete')
   return ['P04.md',['# '+unitText(d.units[d.n])[0],...['sales','cash'].map(m=>'## '+m+'\n\n'+(get('model-'+m+'-key')||empty)+' · '+(get('model-'+m+'-date')||empty)),get('model-contract'+lang,empty),'## '+t('Modelo de dados','Data model'),'```mermaid\nerDiagram\n    d_store ||--o{ f_order : store_id\n    d_store ||--o{ f_cash : store_id\n    d_store ||--o{ f_item : store_id\n    d_day ||--o{ f_order : ordered_on\n    d_day ||--o{ f_cash : posted_on\n    d_day ||--o{ f_item : ordered_on\n```','## '+d.item.title,get('model-handoff'+lang,empty)].join('\n\n')]
  }
  return {art,panel,mount,delivery,exportFile}

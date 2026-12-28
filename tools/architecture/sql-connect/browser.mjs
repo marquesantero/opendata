@@ -70,7 +70,7 @@ try {
   await page.keyboard.insertText('-- rascunho')
   await page.click('.profileToggle')
   await menu.locator('[data-profile=login-first]').click()
-  await menu.locator('[data-profile=sync]').waitFor()
+  await menu.locator('[data-profile=edit]').waitFor()
   assert.equal(await menu.locator('h2').innerText(),'Ana')
   await menu.locator('[data-profile=edit]').click()
   await menu.locator('[name=nickname]').fill('Aninha')

@@ -28,3 +28,56 @@ academy-enrollment .sync-label svg{width:76px;height:auto;color:var(--ink);flex:
 }
 
 academy-enrollment .sync-area .sync-receipt{margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}
+
+dialog.academyLogin{width:min(410px,calc(100% - 24px));max-height:94dvh;margin:auto;padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;overscroll-behavior:contain}
+.academyLogin .harbour svg{width:100%;height:auto;aspect-ratio:2.65}
+.academyLogin :is(.dismiss,.back){display:grid;place-items:center;position:absolute;top:10px;background:var(--panel);color:var(--ink);width:40px;height:40px;border-radius:50%}
+.academyLogin .dismiss{right:10px}
+.academyLogin .back{left:10px}
+.academyLogin section{padding:24px clamp(16px,6vw,32px) 0;text-align:center}
+.academyLogin h2{font:700 26px/1.15 Space,sans-serif;letter-spacing:-.045em;margin:0;outline:0}
+.academyLogin p{margin:10px 0 0;color:var(--body);font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.academyLogin form,.academyLogin label{display:grid;gap:10px;min-width:0;grid-template-columns:100%}
+.academyLogin form{margin:20px 0 12px}
+.academyLogin label{font-weight:600;font-size:14px;gap:4px;text-align:left}
+.academyLogin form button,.academyLogin select,.academyLogin input{width:100%;font:600 16px/1.3 Sans,sans-serif;padding:10px 12px;border-radius:10px;min-height:44px}
+.academyLogin select,.academyLogin input{background:var(--panel);color:var(--ink);border:1px solid var(--control)}
+.academyLogin .primary,.academyLogin .email{background:var(--accent);color:var(--on-accent);min-height:48px}
+.academyLogin .primary{margin-top:6px}
+.academyLogin .email{display:flex;align-items:center;justify-content:center;gap:10px}
+.academyLogin :is(.primary,.email):hover{filter:brightness(1.08)}
+.academyLogin .divider{display:flex;align-items:center;gap:14px;color:var(--sub);font-size:14px;margin:5px 0 0}
+.academyLogin .divider::before,.academyLogin .divider::after{content:"";flex:1;height:1px;background:var(--line)}
+.academyLogin .providers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.academyLogin form .provider{display:grid;justify-items:center;gap:7px;padding:6px 0;font-size:14px}
+.academyLogin .provider img{width:44px;height:44px;border-radius:50%;background:white}
+.academyLogin .provider:not([data-access=google]) img{border:1px solid #747775;padding:10px}
+.academyLogin :is(.provider,.link,.back,.dismiss):hover{background:var(--wash)}
+.academyLogin form .link{color:var(--accent);font-size:15px;padding:4px}
+.academyLogin .accountSwitch{border-top:1px solid var(--line);padding-top:8px;color:var(--body);font-size:14px}
+.academyLogin .accountSwitch .link{width:auto}
+.academyLogin small{display:block;color:var(--sub);font-size:13px;line-height:1.4;border-top:1px solid var(--line);padding:12px 0 14px}
+.academyLogin small:empty,.academyLogin p:empty{display:none}
+.academyLogin [role=status]:not(:empty){margin:10px 0;padding:10px;color:var(--body);background:var(--wash);font-size:15px;border-radius:8px}
+.academyLogin[aria-busy] button{opacity:.65;cursor:wait}
+@media(max-width:360px){
+ .academyLogin :is(.dismiss,.back){top:5px}
+ .academyLogin .dismiss{right:5px}
+ .academyLogin .back{left:5px}
+}
+@media(max-height:670px){
+ .academyLogin:not(:has(.providers)) .harbour{height:48px}
+ .academyLogin:not(:has(.providers)) .harbour svg{display:none}
+ .academyLogin section{padding-top:12px}
+}
+@media(max-height:550px){
+ .academyLogin .harbour{height:48px}
+ .academyLogin .harbour svg{display:none}
+ .academyLogin form{margin:10px 0 6px;gap:5px}
+ .academyLogin small{padding:6px 0}
+ .academyLogin .divider{margin:0}
+ .academyLogin:has(.providers) .harbour{height:0}
+ .academyLogin:has(.providers) h2{margin:0 36px;font-size:22px}
+ .academyLogin:has(.providers) .dismiss{top:5px;right:5px}
+}
+academy-enrollment section>.autosave{grid-column:1/-1;font-size:14px;color:var(--sub)}

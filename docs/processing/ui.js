@@ -44,8 +44,8 @@ const ProcessUI=(()=>{
    <div class="pathway" role="group" aria-label="${t('Partes da aula','Lesson steps')}">${tabs}</div>
    ${skillGuide(key,item.kind)}<section class="activity"><h2>${item.title}</h2><p>${item.body}</p>${desk(d)}</section>
    <div class="travel">${previous+next}</div>
-   <details class="deeper"><summary>${t('O que roda de verdade?','What actually runs?')}</summary>
-    <p>${t('Python, DuckDB e os testes com Web Workers rodam no seu navegador. Na primeira execução, aguarde o carregamento do motor. O editor usa uma cópia nova dos arquivos por tentativa. Para sair do editor, pressione Esc e depois Tab.','Python, DuckDB and Web Workers run in your browser. Allow time for the first engine load. The editor starts each run with fresh files. To leave it, press Esc then Tab.')}</p>
+   <details class="deeper"><summary>${t('O que é simulado?','What’s simulated?')}</summary>
+    <p>${t('Python, DuckDB e os testes com Web Workers rodam no seu navegador. A primeira execução pode demorar um pouco. A cada tentativa, o editor usa uma cópia nova dos arquivos. Para sair do editor, pressione Esc e depois Tab.','Python, DuckDB and Web Workers run in your browser. The first run may take a little longer. Each run starts with a fresh copy of the files. To leave it, press Esc then Tab.')}</p>
     <p>${t('O agendamento, os custos de rede e as janelas usam modelos pequenos. A sequência vem do arquivo da Farol. O horário de chegada faz o papel do relógio da plataforma. Para rever as bases, consulte','Scheduling, network costs and windows use small models. Farol’s file supplies the input sequence. Arrival time acts as the platform clock. For background, see')} ${relatedUnit('P02')} · ${relatedUnit('P03')} · ${relatedUnit('05.04')}.</p>
    </details><div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }
@@ -83,7 +83,7 @@ const ProcessUI=(()=>{
    `<p>${t('No shuffle, dividimos as lojas igualmente e arredondamos a partição maior para cima. A memória estimada cobre apenas o cadastro.','For shuffle, split the stores evenly and round up the larger partition. Memory estimates cover only the directory.')}</p>`
  }
  const track=pos=>`<div class="igTrack">${events.map(e=>`<span class="${e.line<=pos?'filled':''}" ${e.line===pos?'aria-current="step"':''}>${e.line}</span>`).join('')}</div>`
- const actions=(pos,water=false,done=false)=>group(button('step',t('Próxima linha','Next row'),pos===8)+button('end',t('Ler até o fim','Read to end'),pos===8)+(water?button('flush',t('Encerrar arquivo','Flush file'),pos!==8||done):'')+button('reset',t('Recomeçar','Restart')))
+ const actions=(pos,water=false,done=false)=>group(button('step',t('Próxima linha','Next row'),pos===8)+button('end',t('Ler até o fim','Read remaining rows'),pos===8)+(water?button('flush',t('Encerrar arquivo','Flush file'),pos!==8||done):'')+button('reset',t('Recomeçar','Restart')))
  function flow(s){
   const list=events.slice(0,s.pos),e=list.at(-1)
   const bins=[0,10,20].map(start=>list.filter(x=>10*Math.floor((s.arrival?x.seen:x.when)/10)===start))
@@ -116,7 +116,7 @@ const ProcessUI=(()=>{
  }
  function water(s,get,recover){
   const w=recover?checkpoint(get,s.delay):s.water
-  const controls=recover?group(button('save',t('Salvar após o DELETE','Save after DELETE'),w.pos!==0)+button('resume',t('Retomar na linha 6','Resume at row 6'),w.pos!==5)+button('flush',t('Encerrar arquivo','Flush file'),w.pos!==8||w.flushed)+button('reset',t('Reiniciar esta política','Reset this policy'))):actions(w.pos,true,w.flushed)
+  const controls=recover?group(button('save',t('Salvar após o DELETE','Save after DELETE'),w.pos!==0)+button('resume',t('Retomar na linha 6','Resume at row 6'),w.pos!==5)+button('flush',t('Encerrar arquivo','Flush file'),w.pos!==8||w.flushed)+button('reset',t('Reiniciar simulação','Reset simulation'))):actions(w.pos,true,w.flushed)
   return pick(s,'delay',t('Tolerância','Delay'),[5,15],v=>v+' min')+track(w.pos)+controls+windowTable(w)+(recover?compare(get):'')
  }
  const audited=get=>ready(get)&&!!get('proc-audit')&&get('proc-audit')===get('draft-P06-2')
@@ -135,8 +135,8 @@ const ProcessUI=(()=>{
    [!!get('proc-decision'+lang).trim(),t('Decisão anotada para revisão','Decision recorded for review')]
   ]
   const done=status.every(x=>x[0])
-  return provisional(s)+compare(get)+`<ul class="procChecklist">${status.map(([ok,x])=>`<li>${ok?'✓':'○'} ${x}</li>`).join('')}</ul>
-   <p role="status">${done?t('Evidências reunidas. Revise a justificativa com um colega.','Evidence collected. Ask a peer to review your reasoning.'):t('Conclua as etapas acima para liberar os arquivos do projeto.','Complete the steps above to unlock the project files.')}</p>`+
+  return provisional(s)+compare(get)+`<ul class="procChecklist" data-accepted="${done}">${status.map(([ok,x])=>`<li>${ok?'✓':'○'} ${x}</li>`).join('')}</ul>
+   <p role="status">${done?t('Arquivos prontos para baixar. Peça a um colega que revise sua justificativa.','Your files are ready to download. Ask a classmate to review your reasoning.'):t('Conclua as etapas acima para liberar os arquivos do projeto.','Complete the steps above to unlock the project files.')}</p>`+
    group(['events.jsonl','windows.json','profile.json','audit.sql','stream.py','decision.md'].map(name=>button('file-'+name,name+' ↓',!done)).join(''))
  }
  function panel(d,get){

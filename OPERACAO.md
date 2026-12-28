@@ -326,7 +326,7 @@ Em 28/12/2026, usamos a [prévia de sincronização](tools/architecture/sql-conn
 
 **Encerramento.** A última sincronização no computador manteve a revisão 3 e o horário da gravação feita pelo telefone. A conta de controle permaneceu na revisão 1. Os horários dos dois documentos de perfil também permaneceram iguais aos observados antes da última leitura. As duas matrículas foram preservadas. Confirmamos zero convites, regras fechadas, remoção do domínio temporário e do encaminhamento USB, com faturamento desligado.
 
-O perfil é carregado ao entrar. As marcações das aulas exigem **Sincronizar progresso**. O total de concluídas continua em zero para quem apenas iniciou as aulas. Este teste sequencial não comprova como o serviço se comporta diante de gravações simultâneas.
+Neste ensaio, o perfil era carregado ao entrar e as marcações exigiam **Sincronizar progresso**. A [prévia local atual](tools/architecture/sql-connect/README.md#como-funciona-a-sincronização) faz isso automaticamente. O total de concluídas continua em zero para quem apenas iniciou as aulas. Este teste sequencial não comprova como o serviço se comporta diante de gravações simultâneas.
 
 ### Edições concorrentes e perda de confirmação
 

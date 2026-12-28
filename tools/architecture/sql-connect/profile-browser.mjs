@@ -37,7 +37,7 @@ export async function verifyPreferences(browser){
       }
       return route.continue()
     })
-    await page.goto('http://127.0.0.1:19376/navegacao.html#/'+lang+'/home')
+    await page.goto('http://127.0.0.1:19376/navegacao.html?manual#/'+lang+'/home')
     const pop=page.locator('.profilePanel')
     const click=action=>pop.locator('[data-profile='+action+']').click()
     const name=()=>pop.locator('.profileWho h2').innerText()
@@ -96,7 +96,7 @@ export async function verifyPreferences(browser){
     assert.ok(!(await b.pop.innerText()).includes('Sammy'))
     await b.click('edit')
     await b.pop.getByRole('button',{name:'Reload profile'}).click()
-    await b.pop.getByRole('button',{name:'Save to account'}).waitFor()
+    await b.pop.getByRole('button',{name:'Save',exact:true}).waitFor()
     assert.equal(await b.pop.locator('[name=nickname]').inputValue(),'Aninha')
     assert.equal(writes,4)
     // This device has sent two edits. Four more fit, the seventh stays local.

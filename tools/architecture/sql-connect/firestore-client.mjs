@@ -17,7 +17,7 @@ function decodeValue(field) {
 
 // Only the current identity can supply a token or the document path. No live listener.
 export function firestoreClient({project,getUser,origin,restoreOnly=false,verifyWindow}) {
-  const local=project==='demo-opendataacademy' && origin==='http://127.0.0.1:19376'
+  const local=project==='demo-opendataacademy' && ['http://127.0.0.1:19376','http://127.0.0.1:19379'].includes(origin)
   if (!local && !(project==='opendataacademy' && origin==='https://firestore.googleapis.com')) throw Error('target')
   const path='projects/'+project+'/databases/(default)/documents'
   async function send(user,operation,body,timeout=12000) {

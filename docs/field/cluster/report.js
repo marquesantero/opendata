@@ -38,7 +38,7 @@ const GiroReport=(()=>{
     <p>${t('O terceiro evento chegou. O servidor que confirmou a gravação acabou de cair. É seguro enviar o quarto?','The third event arrived. The server that acknowledged it just went down. Is it safe to send the fourth?')}</p>
     <p>${t('Abra uma execução de exemplo ou rode o laboratório do kit em Linux x86-64. A instalação está no README. Você vai usar três servidores NATS, Dagster e um PostgreSQL temporário.','Open a sample run or use the kit on Linux x86-64. The README covers setup. You’ll use three NATS servers, Dagster and a temporary PostgreSQL database.')}</p>
     <div class="odChoices"><button type="button" data-demo>${t('Ver execução de exemplo','View sample run')}</button><button type="button" data-giro-kit>${t('Baixar kit Giro','Download Giro kit')}</button>
-    <button type="button" data-import>${t('Abrir meu relatório JSON','Open my JSON report')}</button></div>
+    <button type="button" data-import>${t('Abrir relatório JSON','Open JSON report')}</button></div>
     <input type="file" hidden accept=".json,application/json">
     <small>${t('O relatório fica neste navegador. Nenhum arquivo é enviado.','Your report stays in this browser. Nothing is uploaded.')}</small>
     <p role="status"></p><div class="runTabs odChoices"></div><div class="runLog"></div>`

@@ -12,7 +12,7 @@ const Study=(()=>{
   quality:'08.01 08.01 08.02 05.05 08.04 08.03 08.06 08.05 02.06 08.01 08.04 08.03 08.06 09.04 P08'
  }
  const companion=(course,n)=>modules[course].split(' ')[Number(n)]
- const quick=k=>short[k]?'<p class="bridge">'+t('Na grade, pratique em','Practice in the curriculum')+' '+short[k].map(code=>'<a href="'+courseLink(code)+'">'+code+'</a>').join(' · ')+'</p>':''
+ const quick=k=>short[k]?'<p class="bridge">'+t('Aulas para praticar','Practice lessons')+' '+short[k].map(code=>'<a href="'+courseLink(code)+'">'+code+'</a>').join(' · ')+'</p>':''
  const questions=[
  ['Dois pedidos têm três itens. Quantas linhas há na tabela de itens?','Two orders contain three items. How many rows are in the items table?','2','3',1,'01.01','Cada linha representa um item.','Each row represents one item.'],
  ['O preço está em 80. Depois de price = price + 5, o que print(price) mostra?','The price starts at 80. After price = price + 5, what does print(price) show?','85','80',0,'02.01','O valor calculado substitui o anterior.','The calculated value replaces the previous one.'],
@@ -38,17 +38,17 @@ const Study=(()=>{
  function area(a){
   const n=a.index,q=questions[n],project=a.units.at(-1).id
   const options=q.slice(2,4).map((v,i)=>'<button data-ready="'+n+'" data-index="'+i+'">'+(v.split('|')[lang]||v)+'</button>').join('')
-  return `<div class="studyGuide"><p>${t('Essencial','Core')} · ${estimate(a,false)}${estimate(a,true)===estimate(a,false)?'':' · '+t('Com extensões','With extensions')+' · '+estimate(a,true)}</p>
-  <details><summary>${t('Já conhece o assunto? Faça uma tentativa','Familiar with this? Try a quick check')}</summary>
+  return `<div class="studyGuide"><p>${t('Essencial','Core')} · ${estimate(a,false)}${estimate(a,true)===estimate(a,false)?'':' · '+t('Com aulas opcionais','With optional lessons')+' · '+estimate(a,true)}</p>
+  <details><summary>${t('Teste seus conhecimentos','Check your understanding')}</summary>
   <p>${q[lang]}</p><div class="odChoices">${options}</div><div role="status"></div></details>
-  <a href="${courseLink(project)}">${t('Tentar o projeto','Try the project')} ${project} ↗</a></div>`
+  <a href="${courseLink(project)}">${t('Abrir projeto','Open project')} ${project} ↗</a></div>`
  }
  function intro(){
-  return `<p>${t('Comece pelas aulas essenciais e pelo projeto de cada área. Se uma etapa pedir algo que você ainda não conhece, volte ao pré-requisito indicado. As seis trilhas curtas são atalhos para praticar. Os notebooks de Databricks são complementares.','Start with core lessons and each area’s project. If a step assumes something unfamiliar, return to its prerequisite. The six short paths are shortcuts for practice. Databricks notebooks are optional supplements.')}</p>
-  <p>${t('Os tempos são estimativas para organizar o estudo, ainda sem medições com turmas. Incluem o projeto guiado. Reserve tempo adicional para revisões e laboratórios externos.','Times are planning estimates, not measured class times. They include the guided project. Allow extra time for reviews and external labs.')}</p>`
+  return `<p>${t('Já conhece parte do conteúdo? Confira os pré-requisitos da área que quer estudar ou faça o teste antes de começar. Os notebooks do Databricks são opcionais.','Already familiar with some topics? Check the prerequisites for the area you want to study or try the quick quiz first. The Databricks notebooks are optional.')}</p>
+  <p>${t('As estimativas incluem o projeto guiado e ainda não foram testadas com turmas. Reserve tempo extra para revisões e laboratórios externos.','Time estimates include the guided project. We haven’t tested them with a class yet. Allow extra time for review and external labs.')}</p>`
  }
  function unit(a,u){
-  const label=u.id.startsWith('P')?t('Projeto','Project'):extension.has(u.id)?t('Extensão','Extension'):t('Essencial','Core')
+  const label=u.id.startsWith('P')?t('Projeto','Project'):extension.has(u.id)?t('Opcional','Optional'):t('Essencial','Core')
   return '<div class="odUnit">'+relatedUnit(u.id)+'<small>'+label+' · '+time(a.index,u.id.startsWith('P')).join('–')+' min</small></div>'
  }
  function answer(b){

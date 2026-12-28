@@ -35,7 +35,7 @@ const SecurityUI=(()=>{
    <h1 tabindex="-1">${unitText(units[n])[0]}</h1><div class="pathway" role="group" aria-label="${t('Partes da aula','Lesson steps')}">${tabs}</div>
    ${guide(d)}<section class="activity"><h2>${item.title}</h2><p>${item.body}</p>${desk(d)}</section>
    <div class="travel">${prev+next}</div>
-   <details class="deeper"><summary>${t('Como repetir o laboratório fora do portal?','How do I run this outside the portal?')}</summary>
+   <details class="deeper"><summary>${t('Como executar no computador','How to run this lab on your computer')}</summary>
     <p>${t('O laboratório usa pedidos sintéticos, identidades fictícias e permissões simuladas. Não altera contas, não envia relatórios e não exige credenciais. A regra de cinco pedidos e os prazos são escolhas deste exercício.','These labs use synthetic orders, fictional identities and simulated access. No accounts are changed, no reports sent and no credentials required. The group size and retention periods are exercise policies.')}</p>
     <a class="secKit" download href="security/${lang?'en/':''}P09.zip">${t('Baixar o kit de estudo interno','Download the internal study kit')} · P09.zip ↓</a>
     <p>${t('Para aprofundar','Further reading')} · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP · Authorization</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">Logging</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">Secrets Management</a> · <a href="https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyonprotectingconfidentialityintablesofbirthanddeathstatistics">ONS · Disclosure control</a>.</p>
@@ -60,7 +60,7 @@ const SecurityUI=(()=>{
    <div class="secManifest">${S.fields.map(k=>`<button data-sec="field-${k}" aria-pressed="${kept.includes(k)}"><span>${kept.includes(k)?'✓':''}</span><strong>${label(k)}</strong><small>${k}</small></button>`).join('')}</div>
    <div class="secRoute">${card(t('Cálculo interno','Internal metric'),missing.length?'—':S.total.hits+' / '+S.total.n,missing.length?t('Faltam campos','Missing fields'):t('No prazo na rede','On time across stores'))}<span aria-hidden="true">→</span>${card(t('Envio externo','External release'),t('Em revisão','In review'),t('Nenhuma linha enviada','No rows sent'))}</div>`+
    note(missing.length?t('Para comparar as lojas, recoloque ','To compare stores, bring back ')+missing.join(', '):extra.length?t('A conta fecha. Há ',extra.length===1?'The metric works. There is ':'The metric works. There are ')+extra.length+(extra.length===1?t(' campo a mais. Qual deles?',' extra field. Which one?'):t(' campos além do necessário. Retire um por vez e observe a conta.',' extra fields. Remove one at a time and watch the metric.')):t('✓ Só os quatro campos necessários. Confira os grupos internos antes de avaliar o compartilhamento.','✓ Only the four necessary fields remain. Review the internal groups before considering release.'))+
-   (missing.length?'':`<details><summary>${t('Conferir a conta por loja','Check store counts')}</summary>${storeTable()}</details>`)
+   (missing.length?'':`<details><summary>${t('Ver contagem por loja','View counts by store')}</summary>${storeTable()}</details>`)
  }
  function classify(s){
   const key=S.fields[s.field],kind=key==='contact'?0:key==='order_id'?1:2
@@ -92,7 +92,7 @@ const SecurityUI=(()=>{
  function grant(s){
   const reason=S.evaluate('analyst','schedule_007','read',s.hour,s.grant===2,s.enabled)
   return card('analyst → schedule_007',!s.enabled?t('Desligada','Offboarded'):[t('Sem pedido','No request'),t('Em análise','In review'),t('Aprovado','Approved')][s.grant],'09:00 ≤ UTC < 11:00')+
-   group(b('ask',t('Solicitar','Request'),s.grant!==0||!s.enabled)+b('approve',t('Aprovar como gestora','Approve as owner'),s.grant!==1||!s.enabled)+b('disable',t('Desligar às 10h','Offboard at 10'),!s.enabled)+b('reset',t('Recomeçar','Reset')))+
+   group(b('ask',t('Solicitar acesso','Request access'),s.grant!==0||!s.enabled)+b('approve',t('Aprovar como gestora','Approve as owner'),s.grant!==1||!s.enabled)+b('disable',t('Desativar conta às 10h','Disable account at 10 AM'),!s.enabled)+b('reset',t('Recomeçar','Reset')))+
    options(s,'hour',s.enabled?[8,9,10,11,12]:[10,11,12])+note(`${s.hour}:00 UTC · ${decision(S.allowed(reason))} · ${reasons()[reason]}`)+
    group(b('record',t('Registrar tentativa','Record attempt')))+(s.accessLog.length?table(['UTC',t('Permitido','Allowed'),t('Regra','Policy')],s.accessLog.map(x=>[x.hour+':00',decision(S.allowed(x.reason)),reasons()[x.reason]])):'')
  }
@@ -111,7 +111,7 @@ const SecurityUI=(()=>{
  function rotate(s){
   const r=s.rotation
   return `<div class="secRoute">${card('v1',r===4?t('Retirada','Retired'):r<2?t('Ativa','Active'):t('Reserva','Standby'),'ref/prod') }<span>→</span>${card('v2',r===0?t('Candidata','Candidate'):r===1?t('Testada','Tested'):t('Ativa','Active'),'ref/prod')}</div>`+
-   group(b('failed',t('Simular teste com falha','Simulate failed test'),r>1)+b('advance',t('Validar v2','Check v2'),r!==0)+b('switch',t('Mudar referência','Switch reference'),r!==1)+b('probe',t('Conferir carga','Check load'),r!==2)+b('retire',t('Retirar v1','Retire v1'),r!==3)+b('undo',t('Voltar a v1','Revert to v1'),r!==2&&r!==3)+b('reset',t('Recomeçar','Restart')))+
+   group(b('failed',t('Simular falha no teste','Simulate a failed test'),r>1)+b('advance',t('Validar v2','Check v2'),r!==0)+b('switch',t('Mudar referência','Switch reference'),r!==1)+b('probe',t('Conferir carga','Check load'),r!==2)+b('retire',t('Retirar v1','Retire v1'),r!==3)+b('undo',t('Voltar a v1','Revert to v1'),r!==2&&r!==3)+b('reset',t('Recomeçar','Restart')))+
    note(s.info?t('O teste falhou. A carga continua em v1. Corrija a candidata e valide de novo.','Test failed. The load stays on v1. Fix the candidate and retest.'):[t('A equipe do cofre cadastrou v2.','The vault team registered v2.'),t('A candidata passou no teste isolado.','Candidate passed its isolated test.'),t('O job usa v2. Confira uma execução controlada.','The job uses v2. Verify a controlled run.'),t('R18 terminou com sucesso em v2.','R18 succeeded with v2.'),t('Troca concluída. v1 retirada pela equipe do cofre.','Rotation complete. The vault team retired v1.')][r])
  }
  const assets=['due_on','delivered_on','canceled','store_id','contact']
@@ -168,7 +168,7 @@ const SecurityUI=(()=>{
  function remedy(s){
   const label=v=>v?t('Sim','Yes'):t('Não','No')
   return table([t('Caminho','Path'),t('Presente','Present')],[[t('Permissão vencida','Expired permission'),label(s.temporary)],['legacy_group',label(s.member)],[t('Grupo na sessão','Cached membership'),label(s.session)]])+
-   group(b('expire',t('Remover permissão vencida','Remove expired grant'),!s.temporary)+b('unlink',t('Remover do grupo','Remove membership'),!s.member)+b('renew',t('Renovar sessão','Refresh session'))+b('attempt',t('Tentar ler','Try read'))+b('reset',t('Reiniciar','Restart')))+note(s.decision||t('Teste a leitura com a configuração atual.','Test a read under the current configuration.'))
+   group(b('expire',t('Remover permissão vencida','Remove expired grant'),!s.temporary)+b('unlink',t('Remover do grupo','Remove from group'),!s.member)+b('renew',t('Renovar sessão','Refresh session'))+b('attempt',t('Testar leitura','Test read access'))+b('reset',t('Reiniciar','Restart')))+note(s.decision||t('Teste a leitura com a configuração atual.','Test a read under the current configuration.'))
  }
  const designs=()=>[t('Entrada completa','Full input'),t('Somente relatório','Report only')]
  function design(s,p){
@@ -185,7 +185,7 @@ const SecurityUI=(()=>{
      <div><span>${t('No prazo','On time')}</span><b>${n.hits}</b><b>− ${a.hits}</b><strong>= ${n.hits-a.hits}</strong></div></div>`:
      card(t('Rede inteira','Whole network'),t('4 no prazo em 7 elegíveis','4 on time out of 7 eligible'),t('Nenhum resultado por loja foi divulgado neste cenário.','No store result was released in this scenario.')))+
    `<p>${t('Simule os dois cenários. A última escolha válida define o arquivo do parceiro.','Test both scenarios. The last valid selection determines the partner file.')}</p>`+
-   group(b('stores',t('Enviar por loja','Send by store'),false,false)+b('network',t('Só a rede','Network only'),false,p.choice==='network')+b('hold',t('Reter os números','Withhold the figures'),false,p.choice==='hold'))+
+   group(b('stores',t('Enviar por loja','Send by store'),false,false)+b('network',t('Só a rede','Network only'),false,p.choice==='network')+b('hold',t('Não divulgar os dados','Withhold the data'),false,p.choice==='hold'))+
    `<p>${p.tried.includes('network')?'✓':'○'} ${t('Sem envio anterior','No previous report')} · ${p.tried.includes('hold')?'✓':'○'} ${t('Centro já divulgado','Downtown data already shared')}</p>`+
    note(s.message||(p.choice?t('Decisão registrada.','Decision recorded.'):t('Teste uma saída para este cenário.','Try a release for this scenario.')))
  }
@@ -198,7 +198,7 @@ const SecurityUI=(()=>{
  }
  function handover(p,get){
   const done=S.ready(p),written=!!get('sec-note'+lang).trim()
-  return `<ul>${[[p.access,t('Autorização mínima','Minimum access')],[p.choice&&p.tried.length===2,t('Dois cenários de divulgação','Both disclosure scenarios')],[p.logs.length===3,t('Três leituras testadas','Three reads tested')],[p.retention,t('Descarte e restauração','Disposal and restore')],[written,t('Nota para revisão humana','Note for human review')]].map(([v,name])=>`<li>${v?'✓':'○'} ${name}</li>`).join('')}</ul>`+
+  return `<ul data-accepted="${!!(done&&written)}">${[[p.access,t('Autorização mínima','Minimum access')],[p.choice&&p.tried.length===2,t('Dois cenários de divulgação','Both disclosure scenarios')],[p.logs.length===3,t('Três leituras testadas','Three reads tested')],[p.retention,t('Descarte e restauração','Disposal and restore')],[written,t('Nota para revisão humana','Note for human review')]].map(([v,name])=>`<li>${v?'✓':'○'} ${name}</li>`).join('')}</ul>`+
    (done?`<p><b>${t('Prévia externa','External preview')}</b></p><pre>${S.external(p.choice)}</pre>`:note(t('Conclua as decisões e os testes nas partes anteriores.','Finish the earlier decisions and checks.')))+
    group(b('external',t('CSV do parceiro','Partner CSV')+' ↓',!done||!written)+b('internal',t('JSON interno · restrito','Internal JSON · restricted')+' ↓',!done||!written))
  }
