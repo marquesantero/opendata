@@ -72,9 +72,9 @@ const Field=(()=>{
    t('A necessidade de uma fatura não justifica todos os outros usos. Revise marketing, testes e faturamento separadamente.','The need for an invoice cannot justify all other uses. Review marketing, testing and billing separately.')
   ][i]
  }
- async function files(){
-  const keys=['LICENSE','dispatch.py','acceptance.py','submission.py','trips.csv','bank.csv','warehouse.py','spark_lab.py','dbt_project.yml','profiles.yml','models/stg_events.sql','models/active.sql','tests/conflict.sql','tests/total.sql',t('PT','EN')+'.md']
-  for(const name of ['lab.py','sandbox.py','worker.py','pipeline.py','access.sql','requirements.in','requirements.lock'])keys.push('cluster/'+name)
+ async function files(exerciseOnly=false){
+  const keys=exerciseOnly?['trips.csv','bank.csv','submission.py','acceptance.py']:['LICENSE','dispatch.py','acceptance.py','submission.py','trips.csv','bank.csv','warehouse.py','spark_lab.py','dbt_project.yml','profiles.yml','models/stg_events.sql','models/active.sql','tests/conflict.sql','tests/total.sql',t('PT','EN')+'.md']
+  if(!exerciseOnly)for(const name of ['lab.py','sandbox.py','worker.py','pipeline.py','access.sql','requirements.in','requirements.lock'])keys.push('cluster/'+name)
   return Object.fromEntries(await Promise.all(keys.map(async k=>{
    const r=await fetch('field/'+k)
    if(!r.ok)throw Error()
@@ -102,17 +102,19 @@ const Field=(()=>{
   const guide=portalRepo+'/blob/main/docs/field/'+t('PT','EN')+'.md'
   box.innerHTML=`<summary>${final?t('Parte 2 · programe o fechamento da Giro','Part 2 · build the Giro reconciliation'):t('Prática local · Giro, aluguel de bicicletas','Local practice · Giro bike rentals')}</summary>
    <p>${final?t('Agora você assume outra operação. As bicicletas voltam à estação mesmo quando a rede cai. As viagens chegam repetidas ou fora de ordem. Quais cobranças você liberaria?','Take over a new operation. Bikes can be returned even when a station is offline. Rides arrive twice or out of order. Which charges would you release?'):t('Use os arquivos do kit na sua máquina. Abra o README na seção da área ','Run the kit on your computer. In the README, open the section for area ')+key.slice(1)+'.'}</p>
+   <p>${t('Kit Giro · cerca de 130 KiB de código e dados. A prática básica usa Python 3.10+ e SQLite. Spark, dbt e o cluster são opcionais. Para praticar sem instalar nada, use a simulação acima.','Giro kit · about 130 KiB of code and data. Basic practice uses Python 3.10+ and SQLite. Spark, dbt and the cluster are optional. To skip installation, use the simulation above.')}</p>
    <a href="${guide}" target="_blank" rel="noopener">${t('Ver instruções e critérios de entrega','View instructions and submission requirements')} ↗</a>
    ${final?`<p>${t('Implemente reconcile e crie dois testes próprios. A saída é uma tupla com decisão, total em centavos e chaves divergentes. Os testes verificam os resultados. Explique sua decisão para quem vai assumir o próximo turno.','Implement reconcile and add two tests of your own. Return a tuple containing the decision, total in cents and mismatched keys. The tests check the results. Explain your decision to the next shift.')}</p>
     <p>${t('Considere a maior versão por viagem. CLOSED cobra e VOID retira. Compare com o extrato por chave. Devolva ("publish", total, []) se tudo bater ou ("hold", total, chaves) com as divergências em ordem. Lance ValueError em conflito, estado desconhecido ou chave bancária duplicada.','Use the highest version per ride. CLOSED charges and VOID removes a ride. Match the bank by key. Return ("publish", total, []) on a match or ("hold", total, keys) with sorted discrepancies. Raise ValueError for conflicts, unknown states or duplicate bank keys.')}</p>
     <details><summary>${t('Ver dados de entrada','View input data')}</summary><pre></pre></details>
     <label>submission.py<textarea class="codeDraft" rows="8" spellcheck="false"></textarea></label>
     <label>${t('Decisão e passagem de turno','Decision and shift handoff')}<textarea rows="4" maxlength="6000"></textarea></label>`:''}
-   <div class="odChoices">${final?'<button data-check>'+t('Executar 10 testes','Run 10 tests')+'</button>':''}<button data-pack>${t('Baixar kit com minhas alterações','Download kit with my changes')}</button></div>
+   <div class="odChoices">${final?'<button data-check>'+t('Executar 10 testes','Run 10 tests')+'</button>':''}<button data-pack>${final?t('Baixar kit com minhas alterações','Download kit with my changes'):t('Baixar kit Giro','Download Giro kit')}</button></div>
    <pre role="status"></pre>`
   article.append(box)
   if(['P07','P09','P11','P12'].includes(key))GiroReport.mount(article,box)
   if(["P05","P06","P07","P09","P10","P11","P12"].includes(key))Porto.mount(article,key)
+  LabAccess.mount(article,key)
   const out=box.querySelector('[role=status]'),[code,note]=box.querySelectorAll('textarea')
   let data
   function draft(el,key,initial){
@@ -121,7 +123,7 @@ const Field=(()=>{
   }
   async function prepare(){
    if(data)return
-   data=await files()
+   data=await files(final)
    if(final){
     box.querySelector('details pre').textContent=['trips.csv','bank.csv'].map(k=>k+'\n'+data[k]).join('\n')
     draft(code,'open-data.study.1.giro',data['submission.py'])
@@ -142,7 +144,7 @@ const Field=(()=>{
    try{
     await load()
     if(b.hasAttribute('data-pack')){
-     const content={...data}
+     const content=final?await files():{...data}
      if(final){content['submission.py']=code.value;content[t('DECISAO.md','DECISION.md')]=note.value}
      const a=document.createElement('a')
      a.href=URL.createObjectURL(kitZip(content));a.download='Giro-'+key+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)

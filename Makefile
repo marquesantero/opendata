@@ -72,3 +72,13 @@ porto-check:
 	python3 docs/field/porto/lab.py continuous
 	python3 docs/field/porto/lab.py recovery
 	python3 docs/field/porto/lab.py identity
+
+.PHONY: labs-real labs-vm
+labs-real:
+	python3 tools/check_labs_local.py
+labs-vm:
+	python3 tools/check_labs_local.py --kvm
+
+.PHONY: labs-weekly
+labs-weekly:
+	python3 tools/check_labs_local.py --weekly

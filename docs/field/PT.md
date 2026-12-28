@@ -2,6 +2,12 @@
 
 Edição de 27/12/2026. Use Python 3.10+ em uma pasta nova. Não há dependências externas no desafio. O roteiro de Spark é opcional.
 
+## Antes de começar
+
+Se quiser testar a lógica sem instalar nada, abra **Laboratório → No navegador** no Open Data. Para rodar um exemplo pronto em Python, escolha **Com Python → Baixar kit leve**. É um ZIP separado com duas práticas em memória. A atividade de programação do P12 continua neste kit.
+
+O cluster de três servidores é opcional. Ele exige Linux x86-64 com namespaces, sem KVM. No ensaio local, o diretório de ferramentas da Giro ocupou cerca de 140 MiB. Python, PostgreSQL e caches do instalador podem ocupar espaço adicional.
+
 ## Entrega individual · P12
 
 A Giro aluga bicicletas. As estações trabalham sem conexão e enviam correções fora de ordem. O Financeiro quer liberar o fechamento só se cada viagem ativa bater com o banco.

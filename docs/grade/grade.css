@@ -127,3 +127,37 @@
 .study .caseLab [aria-live]:not(:empty){margin-top:14px}
 .study .caseLab .sqTable{max-height:18rem;overflow:auto;margin-top:6px}
 .study .caseLab [data-library-run]{margin-top:10px}
+.labAccess{max-width:76ch;overflow-wrap:anywhere}
+.labAccess .rideTitle{display:flex;align-items:center;gap:18px}
+.rideTitle svg{flex:none}
+.labAccess .rideTitle h2{font-size:clamp(20px,2.5vw,26px);line-height:1.22;margin:0 0 4px}
+.rideTitle span{color:var(--body)}
+.labAccess .labPick{margin:18px 0 12px;border-bottom:1px solid var(--control);padding-bottom:14px}
+.labAccess [hidden]{display:none}
+.labAccess .labPick button,.labAccess .odChoices button{font-size:.96rem;padding:8px 12px}
+.labAccess button[aria-pressed=true],.labAccess [data-light-start],.labAccess [data-light-zip],.labAccess [data-next]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+.labAccess button:is([aria-pressed=true],[data-light-start],[data-light-zip],[data-next]):hover{background:var(--strong);color:var(--on-accent)}
+.labAccess h3{font-size:1.15rem;line-height:1.35;margin:16px 0 8px}
+.labAccess pre{background:var(--panel);border-radius:6px;padding:8px 12px}
+.labAccess .labEvidence{margin-top:20px;border-top:1px solid var(--line)}
+.labAccess [role=status]:not(:empty){margin:14px 0}
+.labAccess .odChoices:empty{display:none}
+.labAccess .caseGrid table{width:100%;border-collapse:collapse;line-height:1.45;font-variant-numeric:tabular-nums}
+.labAccess .caseGrid :is(th,td){text-align:right;border-bottom:1px solid var(--line);padding:7px 5px}
+.labAccess .caseGrid tr :first-child{text-align:left}
+@media(max-width:540px){
+ .labAccess .rideTitle{gap:10px}
+ .rideTitle svg{width:54px}
+ .labAccess .labPick{display:grid;gap:5px}
+ .labAccess .labPick button{text-align:left}
+ .labAccess .caseGrid :is(th,td){font-size:.84rem;padding:7px 3px;overflow-wrap:normal}
+}
+.study .kitInfo{display:block;color:var(--body);margin:10px 0;line-height:1.5}
+.labAccess{scroll-margin-top:18px}
+.sheet>.labAccess{max-width:none}
+@media(min-width:960px){
+ .sheet>.labAccess [data-path="0"]:not([hidden]){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:28px}
+ .sheet>.labAccess .labEvidence{margin:0;padding-left:24px;border-top:0;border-left:1px solid var(--line)}
+ .sheet>.labAccess .labEvidence h3{margin-top:12px}
+ .sheet>.labAccess [data-path] p{max-width:74ch}
+}

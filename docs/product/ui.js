@@ -31,7 +31,7 @@ const ProductUI=(()=>{
     <p>${t('Extraia o kit em uma pasta nova. Com Python 3.10 ou posterior, rode os comandos abaixo nessa pasta. É uma simulação com dados sintéticos. Nada é enviado a terceiros.','Unzip the kit into a fresh folder. Run the commands below there using Python 3.10 or later. This is a synthetic simulation. Nothing is sent to third parties.')}</p>
     <pre>python3 release.py
 python3 verify.py</pre>
-    <a class="clKit" download href="product/${lang?'en/':''}P12.zip">${t('Baixar o kit de referência','Download the reference kit')} · P12.zip ↓</a>
+    ${LabAccess.kitInfo('3.10')}<a class="clKit" download href="product/${lang?'en/':''}P12.zip">${t('Baixar o kit de referência','Download the reference kit')} · P12.zip ↓</a>
    </details><div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }
  function guide(d){

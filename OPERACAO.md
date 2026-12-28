@@ -4,6 +4,28 @@
 
 O [guia do SQL Connect](tools/architecture/sql-connect/README.md) registra o destino, as verificações e o vencimento estimado do PostgreSQL ativo no Spark. A versão candidata em `/rc/` funciona sem login e sem acesso aos bancos. As seções sobre Supabase e PostgREST documentam o experimento anterior e não se aplicam ao banco hospedado. As franquias são condições dos provedores, sujeitas a mudanças. Nenhum limite operacional autoriza despesa.
 
+## Laboratórios leves e ensaio local dos serviços
+
+O [percurso leve](docs/field/light/PT.md) usa os mesmos CSVs da Giro e do Porto. O ZIP gerado no navegador tem cerca de 11 KiB e inclui o programa, os dados, o guia e a licença. Não depende de credenciais ou de instalação de pacotes. Os extratos, os valores em centavos e os checkpoints são verificados contra as evidências dos serviços reais.
+
+Para conferir o kit, execute `python3 tools/check_light.py`. Para conferir um ZIP baixado do portal, acrescente `--zip caminho/do/kit.zip --lang PT` ou use `EN` para o kit em inglês. A opção `--shells` testa os comandos do guia se PowerShell e zsh estiverem instalados. O [teste de navegador](tools/sql-web/check-light.mjs) faz o download em PT e EN e executa o Python extraído. O teste também recusa requisições externas e downloads de runtimes durante a simulação.
+
+**Compatibilidade em 28/12/2026.** No Linux, os dois pacotes funcionaram com pastas acentuadas e espaços, CSVs LF e CRLF, PowerShell e zsh. A execução de `practice.py --mismatch` em rede isolada com Python 3.14 e `ulimit -v 131072` passou com 128 MiB de espaço virtual. A tentativa com 64 MiB falhou ao mapear a biblioteca SQLite neste host. Essa medida vale para o processo Python desta instalação. Não estima o consumo do navegador nem define um requisito universal de RAM.
+
+Para validar em Windows e macOS nativos, use a pasta extraída em uma conta comum, siga os dois comandos do guia e confirme que o segundo resultado é `hold A7 B8`. Nos dois, confira o último checkpoint `4 4` e o saldo `2150`. Registre sistema, arquitetura, versão do Python e comando usado. A validação nativa ainda está pendente.
+
+### Repetir os fluxos distribuídos
+
+Os comandos seguintes são opcionais e locais. Use uma máquina Linux x86-64 já preparada conforme os guias da [Giro](docs/field/PT.md) e do [Porto](docs/field/porto/PT.md). Para o fluxo de dados bastam `make giro-setup` e `python3 docs/field/porto/lab.py setup-data`. Para incluir K3s, use o preparo completo do Porto. Só o preparo baixa pacotes.
+
+- `make labs-real` reproduz os cinco cenários da Giro e depois o Porto no modo `data`, sem VM.
+- `make labs-vm` reproduz a Giro e o Porto no modo `all`, com K3s. Confere o Job rejeitado, o aceito e a integridade do arquivo.
+- `make labs-weekly` verifica se o último sucesso do fluxo de dados ocorreu há pelo menos sete dias. Use esse comando na rotina local de revisão. Se faltar o registro ou o prazo tiver vencido, ele repete `labs-real`. Para repetir após uma alteração sem aguardar, use `make labs-real` diretamente. O comando não instala um agendador nem inicia serviços em segundo plano.
+
+O [verificador](tools/check_labs_local.py) reutiliza as dependências preparadas, cria diretórios de trabalho temporários e chama os lançadores com ambiente mínimo. Os serviços rodam em redes isoladas e não consultam projetos externos. Os relatórios desse ensaio são descartados após a validação. Os relatórios existentes do aluno permanecem intactos. Só o sucesso grava o marcador local ignorado pelo Git em `.venv/labs-data.ok` ou `.venv/labs-vm.ok`. A verificação de rotina do portal e o CI não iniciam clusters.
+
+Em 28/12/2026, o ensaio completo levou 52,7 s na Giro e 156,7 s no Porto. Sem VM, levou 49,6 s e 114,1 s, respectivamente. A primeira chamada semanal executou as duas etapas e a segunda não iniciou serviços. Os tempos dependem da máquina e excluem o preparo.
+
 ## Versão candidata de 28/12/2026
 
 A publicação mantém a raiz no commit `c8f4cbb`. O [empacotador](tools/pages.py) lê somente os arquivos de `docs` no Git e monta a candidata em `/rc/`. Os dois endereços compartilham a origem do navegador. O caminho serve para testar a navegação, sem isolamento de segurança entre os sites. As contas reais ficam fora do pacote. O piloto privado continua separado.

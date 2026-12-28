@@ -2,6 +2,12 @@
 
 December 27, 2026 edition. Start in a new folder with Python 3.10+. The challenge uses the standard library. Spark is optional.
 
+## Before you start
+
+To try the logic without installing anything, open **Lab → In the browser** in Open Data. For a runnable Python example, choose **With Python → Download lightweight kit**. That separate ZIP includes two in-memory exercises. The P12 programming assignment remains in this kit.
+
+The three-server cluster is optional. It requires x86-64 Linux with namespaces and works without KVM. The Giro tools directory took about 140 MiB in our local test. Python, PostgreSQL and installer caches can use additional space.
+
 ## Individual handoff · P12
 
 Giro rents bikes. Offline stations send corrections out of order. Finance will close the day only when each active ride agrees with the bank.

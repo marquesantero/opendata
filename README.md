@@ -45,6 +45,8 @@ Uma viagem de bicicleta teve o preço corrigido. O arquivo com o desconto foi sa
 
 [![O Kafka e o S3 indicam posições diferentes na partição P1. A atividade pede que você escolha como retomar o processamento.](.github/readme/recovery-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/grade/P07)
 
+**Em um computador com poucos recursos**, abra [Laboratório](https://marquesantero.github.io/opendata/rc/#/pt/lab) e escolha **Começar a simulação**. Em quatro passos, você confere uma cobrança repetida e acompanha uma correção atrasada. Para executar o código, escolha **Com Python** e baixe o [kit leve](docs/field/light/PT.md). São cerca de 11 KiB, com Python e SQLite, sem servidores.
+
 **No navegador**, abra o [projeto 07](https://marquesantero.github.io/opendata/rc/#/pt/grade/P07), expanda **Giro · do Kafka à publicação** e escolha **Retomar após a falha**. Você vai comparar registros de uma execução real.
 
 **Na sua máquina**, reproduza a falha com o [kit Porto](docs/field/porto/PT.md). Ele usa Kafka, Airflow, Spark e SeaweedFS com API S3. A etapa de Kubernetes é opcional. Para investigar a queda de um servidor com NATS, Dagster e PostgreSQL, use o [kit Giro](docs/field/PT.md).

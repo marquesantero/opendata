@@ -45,6 +45,8 @@ A bike rental company corrected the fare for a ride. The pipeline saved the disc
 
 [![Kafka and S3 disagree about partition P1. Choose how to resume processing.](.github/readme/recovery-en.png)](https://marquesantero.github.io/opendata/rc/#/en/grade/P07)
 
+**On a low-spec computer**, open [Lab](https://marquesantero.github.io/opendata/rc/#/en/lab) and choose **Start simulation**. In four steps, check a repeated charge and follow a late correction. To run the code, choose **With Python** and download the [lightweight kit](docs/field/light/EN.md). It uses Python and SQLite, takes about 11 KiB and needs no servers.
+
 **In your browser**, open [project 07](https://marquesantero.github.io/opendata/rc/#/en/grade/P07), expand **Giro · from Kafka to release** and choose **Recover after failure**. You'll compare records from an actual run.
 
 **On your machine**, reproduce the failure with the [Porto kit](docs/field/porto/EN.md). It uses Kafka, Airflow, Spark and SeaweedFS with an S3-compatible API. Kubernetes is optional. To investigate a server outage with NATS, Dagster and PostgreSQL, try the [Giro kit](docs/field/EN.md).

@@ -9,6 +9,13 @@ Open `trips.csv`. Cover the last three lines and write down what you would charg
 - **Browser only.** In project P07, open **Giro · from Kafka to release**. Compare the examples, choose a stage to see the evidence and decide which batch to keep. The browser reads recorded runs. It does not start a cluster.
 - **Your computer.** Extract the ZIP into a new directory. Open a terminal alongside this README, the two CSVs and the `porto` folder. In the repository, work from `docs/field` or use the Makefile targets at the root. Familiarity with the terminal, SQL and Python functions will help.
 
+### What if the services are too heavy for my computer?
+
+Open **Lab → In the browser** for a four-step simulation. For actual SQLite transactions, download the separate kit under **With Python**. That exercise simulates Porto partitions. You can also inspect P07 reports recorded with the services running.
+
+- **Without KVM**, use `setup-data`, then `data`, `mismatch`, `incident`, `continuous` or `recovery`. Setup downloads about 618 MiB of artifacts plus Python packages. You still need the Linux data services.
+- **With KVM and QEMU**, use `setup-kube` for `kube` or `setup` for `all` and `identity`. Only those three run modes start the VM. The `identity` exercise also needs the Python environment from full setup.
+
 ### Before installing
 
 Use a regular account on Linux x86-64 with user, network, mount, PID and UTS namespaces enabled. You need an up-to-date Python 3.11 or later with the tarfile `data` filter, curl, unshare, ip and hostname. Data processing also needs uv, JDK 17 at `/usr/lib/jvm/java-17-openjdk-amd64` and PostgreSQL 16, 17 or 18 server binaries in `/usr/lib/postgresql/<version>/bin`. No running database is needed.

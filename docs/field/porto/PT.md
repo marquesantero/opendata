@@ -9,6 +9,13 @@ Abra primeiro `trips.csv`. Cubra as últimas três linhas e anote quanto cobrari
 - **Só pelo navegador.** No portal, abra o projeto P07, procure **Giro · do Kafka à publicação** e compare os exemplos. Selecione uma etapa para ver a evidência. Decida qual lote manter em cada cenário. São relatórios de execuções gravadas. O navegador não inicia um cluster.
 - **Na sua máquina.** Descompacte o ZIP em uma pasta nova. Abra o terminal onde estão este README, os dois CSVs e a pasta `porto`. No repositório, entre em `docs/field` ou use os alvos do Makefile na raiz. Familiaridade com terminal, SQL e funções em Python ajuda a acompanhar o código.
 
+### E se o computador não comportar os serviços?
+
+Abra **Laboratório → No navegador** para simular a correção em quatro passos. Para executar transações de verdade no SQLite, baixe o kit separado em **Com Python**. As partições do Porto são simuladas nesse roteiro. Outra opção é interpretar os relatórios do P07, que registram uma execução com os serviços ligados.
+
+- **Sem KVM**, use `setup-data` e depois `data`, `mismatch`, `incident`, `continuous` ou `recovery`. O preparo baixa cerca de 618 MiB de artefatos mais os pacotes Python. Ainda são necessários os serviços de dados em Linux.
+- **Com KVM e QEMU**, use `setup-kube` para `kube` ou `setup` para `all` e `identity`. Só esses três modos de execução iniciam a VM. Para `identity`, o ambiente Python do preparo completo também é necessário.
+
 ### Antes de instalar
 
 Use Linux x86-64, com usuário comum e suporte a namespaces de usuário, rede, montagem, processos e hostname. O roteiro usa Python 3.11 atualizado ou superior (com o filtro `data` de tarfile), curl, unshare, ip e hostname. Para os dados, tenha uv, JDK 17 em `/usr/lib/jvm/java-17-openjdk-amd64` e binários de servidor PostgreSQL 16, 17 ou 18 em `/usr/lib/postgresql/<versão>/bin`. Nenhum banco precisa estar em execução.

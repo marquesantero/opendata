@@ -41,7 +41,10 @@ O ciclo começa pela conta do aluno. As etapas abaixo organizam o trabalho por r
 
 ### 6 · Acesso aos laboratórios
 
-- [ ] Mostrar requisitos, download e alternativas antes dos kits. Diferenciar execução local, simulação e análise de evidências. Validar um percurso leve de Giro e Porto, testar opções para Windows e macOS e repetir um fluxo real periodicamente em máquina local. Identificar onde o KVM é indispensável.
+- [x] 6.1 · O [Laboratório](docs/navegacao.html#/pt/lab) e os projetos P05–P12 apresentam a simulação, os relatórios de execuções gravadas, o Python local e os serviços em Linux. Os kits informam tamanho, requisitos e alternativas. O [teste do navegador](tools/sql-web/check-light.mjs) cobre oito projetos, PT e EN, três temas, recuperação após falha de leitura e os dois ZIPs leves.
+- [x] 6.2 · O [kit leve](docs/field/light/PT.md) executa transações SQLite em memória e simula partições e ciclos do Porto. O [verificador](tools/check_light.py) confere rollback, replay, extratos com o mesmo total, intervalo vazio, correção atrasada e conflito. A prática funciona sem pacotes externos. A simulação no navegador lê quatro CSVs sem baixar os runtimes.
+- [x] 6.3 · O [ensaio dos serviços](OPERACAO.md#repetir-os-fluxos-distribuídos) passou com e sem a VM, em rede local isolada. O modo semanal evita repetir uma execução recente. No Porto, apenas `all`, `kube` e `identity` exigem KVM. A Giro funciona sem KVM. Nenhum serviço periódico foi instalado.
+- [ ] 6.4 · Repetir o [teste de compatibilidade](OPERACAO.md#laboratórios-leves-e-ensaio-local-dos-serviços) em Windows e macOS nativos. Os ZIPs em PT e EN passaram em Linux com PowerShell, zsh, LF, CRLF e caminhos com espaços e acentos. A execução Python isolada passou com 128 MiB de memória virtual. Falta testar os sistemas nativos.
 
 ### 7 · Manutenção e automação
 

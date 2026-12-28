@@ -7,7 +7,7 @@ const OpsUI=(()=>{
  const pick=(s,key,names)=>group(names.map((name,i)=>b(key+'-'+i,name,false,i===s[key])).join(''))
  const note=text=>`<div class="opsNotice" role="status">${text}</div>`
  const file=name=>`<details class="fileRead"><summary>${name}</summary><pre>${esc(jobFiles[name])}</pre></details>`
- const kit=()=>`<a class="opsKit" download href="delivery/${lang?'en/':''}P07.zip">${t('Baixar projeto Python','Download Python project')} · P07.zip ↓</a>`
+ const kit=()=>`${LabAccess.kitInfo('3.11')}<a class="opsKit" download href="delivery/${lang?'en/':''}P07.zip">${t('Baixar projeto Python','Download Python project')} · P07.zip ↓</a>`
  function data(key,get){
   const n=units.findIndex(u=>u.id===key),list=OpsLessons.make(lang)[n],i=[0,1,2,3][+get(key)]??0,item=list[i],id=key+'-'+i
   if(!states.has(id))states.set(id,{live:{rows:[]},mode:i,fail:i===2?1:0,tick:0,task:'receive',

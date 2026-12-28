@@ -166,7 +166,7 @@ function workshopFiles(area){
  if(area===4)dirs.add('sql')
  if(area>=5){
   // All later workshops use the ingestion desk and the shared SQL table renderer.
-  for(const file of ['assets/zip','field/cluster/report','field/porto/report','python/runner','sql/files','sql/runner','sql/ui','ingest/data','ingest/engine','ingest/lessons','ingest/ui'])include.add(file+'.js')
+  for(const file of ['assets/zip','field/light/lab','field/cluster/report','field/porto/report','python/runner','sql/files','sql/runner','sql/ui','ingest/data','ingest/engine','ingest/lessons','ingest/ui'])include.add(file+'.js')
  }
  if(area===7)include.add('processing/engine.js')
  if(area===12)for(const file of ['trust/data','trust/engine','arch/engine'])include.add(file+'.js')
@@ -214,6 +214,7 @@ function render(){
   if(typeof IngestCourse!=='undefined')IngestCourse.mount()
   if(id==="grade")Basics.mount(path)
   if(id==="grade")Review.mount(path)
+  if(id==="lab")LabAccess.mount(main.querySelector(".sheet"))
   if(id==="grade")Field.mount(path)
   if(id==="grade"&&path==="08.06")Incident.mount()
  }
@@ -278,6 +279,10 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input
 function position(){
  const anchor=location.hash.split('/')[3]
  if(id==='learning'&&anchor==='account'&&Profile.focusAccount())return
+ if(id==='grade'&&['labs','servers'].includes(location.hash.split('/')[4])){
+  const panel=main.querySelector('.labAccess')
+  if(panel){panel.scrollIntoView({block:'start'});return}
+ }
  if(id==='map'&&/^area-[a-z]+$/.test(anchor)){
   const part=document.getElementById(anchor)
   if(part){part.open=true;part.scrollIntoView({block:'center'});return}

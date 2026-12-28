@@ -37,7 +37,7 @@ const SecurityUI=(()=>{
    <div class="travel">${prev+next}</div>
    <details class="deeper"><summary>${t('Como executar no computador','How to run this lab on your computer')}</summary>
     <p>${t('O laboratório usa pedidos sintéticos, identidades fictícias e permissões simuladas. Não altera contas, não envia relatórios e não exige credenciais. A regra de cinco pedidos e os prazos são escolhas deste exercício.','These labs use synthetic orders, fictional identities and simulated access. No accounts are changed, no reports sent and no credentials required. The group size and retention periods are exercise policies.')}</p>
-    <a class="secKit" download href="security/${lang?'en/':''}P09.zip">${t('Baixar o kit de estudo interno','Download the internal study kit')} · P09.zip ↓</a>
+    ${LabAccess.kitInfo('3.9')}<a class="secKit" download href="security/${lang?'en/':''}P09.zip">${t('Baixar o kit de estudo interno','Download the internal study kit')} · P09.zip ↓</a>
     <p>${t('Para aprofundar','Further reading')} · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html">OWASP · Authorization</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">Logging</a> · <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html">Secrets Management</a> · <a href="https://www.ons.gov.uk/methodology/methodologytopicsandstatisticalconcepts/disclosurecontrol/policyonprotectingconfidentialityintablesofbirthanddeathstatistics">ONS · Disclosure control</a>.</p>
    </details><div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }

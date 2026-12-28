@@ -36,7 +36,7 @@ const GiroReport=(()=>{
   box.className='odCase giroCluster'
   box.innerHTML=`<summary>${t('Plantão na Giro · quando um servidor cai','On call at Giro · when a server goes down')}</summary>
     <p>${t('O terceiro evento chegou. O servidor que confirmou a gravação acabou de cair. É seguro enviar o quarto?','The third event arrived. The server that acknowledged it just went down. Is it safe to send the fourth?')}</p>
-    <p>${t('Abra uma execução de exemplo ou rode o laboratório do kit em Linux x86-64. A instalação está no README. Você vai usar três servidores NATS, Dagster e um PostgreSQL temporário.','Open a sample run or use the kit on Linux x86-64. The README covers setup. You’ll use three NATS servers, Dagster and a temporary PostgreSQL database.')}</p>
+    <p>${t('Veja o relatório gravado sem instalar nada. O kit Giro (cerca de 130 KiB) permite repetir o teste em Linux x86-64, sem KVM. O preparo baixa NATS e pacotes Python. Veja os requisitos em “Com servidores”.','Read a recorded run without installing anything. The Giro kit (about 130 KiB) lets you repeat it on x86-64 Linux without KVM. Setup downloads NATS and Python packages. See “With servers” for requirements.')}</p>
     <div class="odChoices"><button type="button" data-demo>${t('Ver execução de exemplo','View sample run')}</button><button type="button" data-giro-kit>${t('Baixar kit Giro','Download Giro kit')}</button>
     <button type="button" data-import>${t('Abrir relatório JSON','Open JSON report')}</button></div>
     <input type="file" hidden accept=".json,application/json">
@@ -86,7 +86,7 @@ const GiroReport=(()=>{
     log.querySelector('[role=status]').textContent=(i===correct?t('Isso mesmo. ','That’s right. '):t('Repare neste detalhe. ','Look closer. '))+why
    })
   }
-  async function read(source){
+  async function read(source,scenario){
    const turn=++generation
    log.replaceChildren();tabs.replaceChildren()
    status.textContent=t('Conferindo o relatório…','Checking the report…')
@@ -105,13 +105,15 @@ const GiroReport=(()=>{
      }
      tabs.append(btn)
     }
-    tabs.firstChild.click()
+    const selected=runs.findIndex(row=>row.scenario===scenario)
+    tabs.children[Math.max(0,selected)].click()
    }catch{
     if(turn===generation)status.textContent=source?t('Confira se escolheu o JSON gerado pelo kit Giro desta edição, com até 64 KiB.','Choose a JSON report from this edition of the Giro kit, up to 64 KiB.'):t('Não consegui abrir o exemplo. Confira a conexão e tente novamente.','Could not load the sample. Check your connection and try again.')
    }
   }
   box.querySelector('[data-import]').onclick=()=>{file.value='';file.click()}
   file.onchange=()=>{if(file.files.length)read(file.files[0])}
+  box.openFailure=()=>read(null,'failure')
   box.querySelector('[data-demo]').onclick=()=>{file.value='';read(null)}
   box.querySelector('[data-giro-kit]').onclick=()=>{kit.open=true;kit.querySelector('[data-pack]').click()}
  }

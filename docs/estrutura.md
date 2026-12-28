@@ -279,6 +279,17 @@ Em produção, usar caminhos relativos à raiz do GitHub Pages como `pt/trilhas/
 
 Antes de avançar, pedir a um iniciante que encontre a primeira atividade, a um profissional que investigue “receita duplicada” e a alguém que use outra stack que encontre uma prática sem Databricks. Observar o primeiro clique, onde houve dúvida e se conseguem justificar uma decisão nova. São testes propostos. A validação em navegador não substitui essas sessões.
 
+### Praticar com pouco espaço ou memória
+
+No [Laboratório](navegacao.html#/pt/lab) e nos projetos P05 a P12, use **Uma bicicleta, duas cobranças?**. Dá para alternar entre os percursos durante a atividade sem perder a pergunta atual.
+
+- **No navegador** · A simulação lê quatro CSVs pequenos. Compare a viagem repetida, os dois extratos, o ciclo sem dados e uma correção atrasada. Você pode refazer a atividade e voltar uma etapa. O exercício não precisa carregar os motores de SQL ou de Python.
+- **Investigar uma execução gravada** · Abra o [projeto 07](navegacao.html#/pt/grade/P07/labs) para examinar a queda do líder da Giro ou a retomada do Porto. Os botões abrem os registros correspondentes.
+- **Com Python** · O [kit leve](field/light/PT.md) inclui as entradas e o código para refazer a comparação. A escrita, o rollback e a consulta usam SQLite em memória. As filas e o agendamento são simulados.
+- **Com servidores** · Veja os [requisitos](navegacao.html#/pt/grade/P07/servers) antes do download. O tamanho do ZIP representa o material de aula. A preparação dos serviços baixa os componentes à parte.
+
+A simulação é um treino. Para demonstrar execução local, guarde os comandos e a saída. Para demonstrar operação de um cluster, gere seu próprio relatório com o roteiro completo da etapa escolhida.
+
 ### Plantão na Giro · laboratório distribuído opcional
 
 O mesmo conjunto de seis mensagens acompanha quatro projetos. Em [P07](navegacao.html#/pt/grade/P07), compare o retry do Dagster com a nova entrega do JetStream. Em [P09](navegacao.html#/pt/grade/P09), explique as sete recusas de acesso. Em [P11](navegacao.html#/pt/grade/P11), compare a troca de líder com a perda de maioria. Em [P12](navegacao.html#/pt/grade/P12), justifique a decisão de manter o valor anterior quando o extrato fecha só na soma.
