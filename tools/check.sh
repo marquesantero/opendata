@@ -3,6 +3,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 node tools/grade.cjs
 node tools/check-review.cjs
+node tools/pilot/check.cjs
 node tools/workshop-index.cjs
 node tools/architecture/check-continuity.mjs
 node tools/architecture/check-budget.mjs

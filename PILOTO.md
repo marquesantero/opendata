@@ -1,27 +1,122 @@
 # Piloto de aprendizagem
 
-Edição 2026.12 · Protocolo proposto. Nenhuma observação com participantes registrada.
+**Edição 2026.12 · Preparação local.** Até aqui só houve ensaios com dados fictícios. O objetivo é descobrir onde o material ajuda, onde o aluno trava e qual regra consegue aplicar sozinho três dias depois.
 
-Convide uma pessoa em transição de carreira, uma que trabalha com planilhas ou análise e outra que já opera pipelines. Explique o objetivo, obtenha consentimento e use apenas dados fictícios. Não salve nomes, gravações, arquivos de progresso nem dados de navegação. A pessoa pode interromper a sessão quando quiser.
+[Preparar o computador](#preparar-o-computador) · [Conduzir a sessão](#primeiro-encontro) · [Avaliar](#como-avaliar) · [Consolidar](#depois-dos-encontros) · [Ficha de contingência](#ficha-em-papel)
 
-1. Dê o objetivo sem indicar botões. Peça ao iniciante que altere um preço, ao analista que filtre os pedidos válidos e ao profissional que investigue o saldo de um replay.
-2. Peça que pense em voz alta. Anote o primeiro clique, onde hesitou, tempo até a primeira execução correta, tentativas e pistas usadas. Diferencie problemas de conexão, linguagem, navegação e conceito.
-3. Peça uma nova solução com outros dados e sem a pista. Três dias depois, troque a amostra e repita. Registre qual regra a pessoa conseguiu explicar.
-4. Para cada projeto, avalie resultado, detecção de falha, reprodução e decisão separadamente como ausente, parcial ou demonstrado. Guarde um exemplo anonimizado e registre discordâncias entre avaliadores.
-5. Se duas pessoas travarem no mesmo ponto, priorize a revisão desse trecho. Se a conta estiver correta sem explicação, inclua um contraexemplo e teste novamente. Para publicar tempos observados, informe edição, atividade, perfil, tamanho da amostra e faixa. Não generalize uma amostra de conveniência.
+## Preparar o computador
 
-## Como a pessoa encontra uma aula
+Na raiz do repositório, rode **`make pilot`** com Python 3.10+, Git e Make. Também é possível usar `python3 tools/pilot/serve.py`. O terminal mostra a versão e dois endereços temporários em `127.0.0.1`. Abra **Observador** em uma tela privada. A ficha contém as respostas esperadas. Mostre à pessoa apenas a janela **Aluno**. Se tiver um único monitor, use a ficha em papel e mantenha o gabarito fora de vista.
 
-Depois da tarefa principal, peça que a pessoa encontre na biblioteca um módulo ligado à aula e volte ao ponto de partida. Em seguida, peça que copie o link da aula e o abra em uma janela privada. Três dias depois, veja se consegue reencontrar a atividade pelo assunto. Registre o caminho escolhido, o idioma, a necessidade de ajuda e se o destino foi o esperado. Use apenas o portal e o navegador, sem enviar mensagens ou coletar o histórico.
+- O comando lê o último commit local, monta uma cópia temporária do portal para visitantes e separa a ficha e os exercícios em duas origens. Nenhuma conta, instalação de banco ou conexão com a nuvem é necessária. As páginas do piloto não entram na publicação do portal.
+- Para ensaiar, mantenha **Ensaio fictício**. Complete A e B, baixe o JSON e use **Abrir ficha de retorno** para simular C. Para repetir uma rodada após mudanças no repositório, use `PILOT_REV=0123456789 make pilot`, trocando o exemplo pelos dez caracteres do commit exibido na ficha. Mantenha esse commit disponível localmente.
+- Para o ensaio automatizado em uma máquina de desenvolvimento, use `make setup` uma vez para as dependências de navegador. Rode `make pilot-check` com as mudanças já adicionadas ao índice do Git. O comando usa o conteúdo de `git add`. O [teste das fichas](tools/pilot/check.cjs) também roda em `make check`, sem navegador.
+- Confira a versão e os dois idiomas. Teste zoom, Tab, Enter, contraste, leitura de rótulos e acesso à pasta privada de downloads. Feche a sessão de ensaio e abra uma janela limpa para cada pessoa. Deixe que ela use os recursos de acessibilidade habituais. Registre apenas a barreira encontrada.
+- Encerre o processo com Ctrl+C. Os links usam portas temporárias e valem enquanto o servidor estiver aberto. Para testar a retomada em outro dia, peça que a pessoa encontre a aula a partir da nova página inicial.
 
-Diferencie um link que abriu a página errada de uma busca que não encontrou a aula. Se duas pessoas tiverem a mesma dificuldade, revise esse caminho. Para decidir sobre páginas indexáveis, identifique se a dificuldade foi na busca externa ou na prévia do link. Teste a navegação interna separadamente.
+## Convite e consentimento
 
-## Registro em branco
+Comece com três perfis amplos. Uma pessoa que está aprendendo a programar, outra que trabalha com planilhas ou análise e outra que já opera pipelines. Se possível, repita com os dois idiomas. É uma amostra de conveniência. Não compare a capacidade dos perfis a partir de tarefas diferentes.
 
-- Edição, perfil amplo, idioma e exercício
-- Primeira ação e ponto de hesitação
-- Minutos de trabalho e minutos de espera
-- Tentativas e nível de ajuda
-- Resultado em uma nova amostra no dia e três dias depois
-- Ida e volta pela biblioteca, destino do link e forma de reencontrar a aula
-- Mudança proposta, responsável e resultado da repetição
+**Convite em português**
+
+> Você teria cerca de 30 minutos para testar uma aula do Open Data e mais 10 a 15 minutos três dias depois? Vamos observar como as instruções e os exemplos funcionam. Você pode pedir ajuda ou parar a qualquer momento. Usaremos dados fictícios, sem cadastro nem gravação.
+
+**Invitation in English**
+
+> Could you try an Open Data lesson for about 30 minutes and come back for 10–15 minutes three days later? We’d like to see how well the instructions and examples work. You can ask for help or stop at any time. We’ll use fictional data. No sign-up or recording is needed.
+
+Esses tempos servem para agendar a conversa. Não são estimativas de conclusão das aulas. Combine o retorno pelo canal de convite, separado das fichas. Não envie mensagens pela ferramenta.
+
+1. Explique quem conduz a sessão, como pedir exclusão e quem terá acesso às fichas. Use apenas dados didáticos. Sem nomes, e-mails, áudio, vídeo, capturas, histórico de navegação, respostas literais, arquivos de progresso ou código do participante.
+2. Confira se é possível cumprir o prazo de guarda proposto. Para este piloto, a ficha prevê exclusão manual em até **30 dias após o primeiro encontro**. Defina quem fará a exclusão e a data limite da rodada antes de começar. Use uma pasta local restrita, fora do repositório e sem sincronização automática. Se isso não for possível, adie a coleta.
+3. Selecione **Com participante**, confira o idioma e leia o texto de consentimento da ficha em cada encontro. Espere a concordância verbal. Em caso de recusa ou retirada, descarte a sessão, apague os arquivos anteriores, inclusive cópias em Downloads e lixeira, e refaça qualquer resumo afetado.
+4. Entregue à pessoa o código aleatório de oito caracteres mostrado no topo para localizar a ficha no retorno ou solicitar exclusão. O código permite relacionar os encontros. Trate a ficha como informação restrita. Não monte uma lista que associe códigos a nomes.
+
+## Primeiro encontro
+
+Reserve alguns minutos para a pessoa se familiarizar com o equipamento. Explique que a aula está em avaliação. Se quiser, ela pode pensar em voz alta. Não mostre como navegar antes da primeira tentativa.
+
+### A · Na plataforma
+
+Comece na página inicial. Leia o pedido do roteiro no idioma escolhido. Inicie o relógio ao terminar o pedido. Cada tentativa é uma execução da tarefa ou uma decisão apresentada. A abertura de uma aba ou uma correção ainda não executada não conta.
+
+- **Iniciante em Python** · Em 02.01, o total passa de 200 para 215 quando a mochila muda de 80 para 95. Observe se a pessoa altera a variável e roda o programa. O aquecimento sobre a etiqueta de preço é uma atividade diferente.
+- **Planilhas e SQL** · Em 03.01, o desafio inicial de `counter` retorna os pares `(3, 40)` e `(1, 15)`. Verifique se a pessoa exclui a venda cancelada e ordena por valor. Aceite soluções equivalentes.
+- **Operação de pipelines** · Em P07, use a execução de exemplo da Giro, segundo cenário. O saldo é 24. O Financeiro recebeu o evento 1 de novo após gravar. Peça a evidência que permite distinguir nova entrega de novo pagamento.
+
+**Tempo e ajuda.** Marque **Espera técnica** quando o carregamento impedir o avanço e retome quando for possível trabalhar. Use **Pausar** para interrupções externas. A leitura, o raciocínio e a correção de código fazem parte do trabalho. No primeiro resultado correto, pare o relógio antes de pedir a explicação e confira as tentativas. Se o tempo combinado acabar, registre **Sem acerto**. Se o ambiente impossibilitar a execução, marque **Falha técnica**. Uma atividade que nem começou pode ser pulada.
+
+Espere a pessoa pedir ajuda ou indicar que travou. Comece por “O que você esperava ver?” ou “What did you expect to see?”. Se precisar, releia o objetivo. Registre a maior intervenção, inclusive a abertura de uma dica ou solução no próprio portal. Um resultado executado pelo observador não conta como acerto do aluno.
+
+### Como a pessoa encontra uma aula
+
+Registre esta observação na ficha de A **depois de parar o relógio e antes de avançar para B**. Peça que a pessoa encontre um módulo relacionado na biblioteca, volte à aula e abra o link da aula em janela privada. O caso de replay usa a aula 05.05 para esta etapa, pois o projeto P07 não tem vínculo direto com um notebook.
+
+- 02.01 → Ingestão, módulo 00 → 02.01.
+- 03.01 → Databricks SQL, módulo 0 → 03.01.
+- 05.05 → Ingestão, módulo 05 ou 07, ou Qualidade, módulo 3 → 05.05.
+
+Aceite outros caminhos que cheguem ao mesmo destino. Observe o idioma e o ID. Não copie a URL para a ficha. Pergunte “Como você procuraria essa aula amanhã?” ou “How would you find this lesson tomorrow?”. Separe falhas de busca interna e links incorretos de relatos sobre busca externa ou prévias de compartilhamento. O servidor local não mede indexação pública. Não envie o link para terceiros.
+
+**Extensão opcional para iniciantes.** Se houver tempo, convide a pessoa a concluir as quatro partes de 02.01 e, em 03.01, a filtrar vendas antes de estudar tipos e chaves. Registre os dois resultados em A. Se o tempo for curto, use “Não observado”. Preserve tempo para B. Para testar navegação assistida, ofereça a mesma tarefa com teclado ou tecnologia assistiva e registre a barreira sem identificar o recurso ou a pessoa.
+
+### B · Outro caso no mesmo dia
+
+Feche a aula. Abra a segunda atividade pelo link da ficha. O aluno recebe dados diferentes, sem resposta automática. Comece a contar quando o enunciado estiver visível. Deixe a pessoa tentar sem pistas. Se precisar de ajuda, registre a intervenção. Nunca reutilize o gabarito da tentativa anterior para explicar o novo caso.
+
+- **Python** · Dois sanduíches a 16 e uma bebida a 7 dão 39. Antes, 31. Peça uma nova execução alterando apenas o preço unitário.
+- **SQL** · Em `bookings`, espere `(13, 45)`, `(11, 25)`, `(14, 15)`. A reserva mais cara foi cancelada. Uma consulta que só ordena os valores falha nesse caso.
+- **Replay** · Os saldos sucessivos são 12, 20, 20 e 22. X chegou duas vezes e Y mudou de versão. O repasse pode sair. Reprocessar tudo preserva 22.
+
+Depois de B, baixe a ficha AB, confira o código, combine a volta e descarte a cópia em memória. O navegador não salva fichas automaticamente. Uma aba fechada antes de baixar perde a sessão.
+
+## Retorno em três dias
+
+Reabra a ficha AB no mesmo commit. Confira o código com a pessoa, renove o consentimento e informe se o intervalo foi de fato de três dias. A ferramenta não grava datas. O intervalo é informado pelo observador.
+
+Primeiro, abra a página inicial limpa e peça que a pessoa reencontre a atividade de A pelo assunto, sem fornecer o código da aula. Observe a estratégia, o destino e a ajuda. Depois, abra **C** pela ficha. Conte só o tempo do caso novo. Evite relembrar a resposta de A ou B antes da tentativa.
+
+- **Python** · Dois aluguéis a 23 mais a taxa de 6 dão 52. Antes, 42. A taxa entra uma vez.
+- **SQL** · A resposta é `(43, 60)`, `(42, 20)`. Tanto 41 quanto 44 estão cancelados.
+- **Replay** · Os saldos são 14, 20, 24 e 24. A versão 2 de A chegou com 18 e depois com 19. Mantenha o valor aceito de 18 e suspenda o repasse. O saldo é igual ao de A, mas a decisão muda. Repetir o lote não resolve a divergência.
+
+Baixe a ficha ABC, confira o arquivo e apague AB. Se a pessoa não voltar, preserve só AB até o prazo de exclusão. Um retorno em outro intervalo fica separado da medida de três dias.
+
+## Como avaliar
+
+Avalie cada dimensão separadamente. “Não observado” significa que faltou oportunidade de demonstrar a habilidade. “Ausente” exige uma tentativa observada.
+
+- **Resultado** · Ausente se a resposta não atende ao pedido, parcial se uma parte confere e demonstrado quando todos os valores e a ordem exigida conferem.
+- **Teste de falha** · Ausente se o aluno aceita o erro, parcial se suspeita do problema e demonstrado se mostra um caso que o expõe.
+- **Reprodução** · Ausente se o resultado não se repete, parcial se falta um passo e demonstrado se outra execução ou uma nova passagem pelos registros confirma o efeito.
+- **Decisão** · Ausente se a escolha contradiz a evidência, parcial se a escolha está certa sem explicação e demonstrado se a pessoa liga a causa à ação e diz quando mudaria de ideia.
+
+Antes de receber participantes, peça a dois observadores que avaliem o exemplo fictício “O saldo é 24. Vou publicar porque bateu com o de ontem.” No retorno do replay, o resultado numérico confere e a decisão está errada. Sem outra evidência, reprodução e teste de falha ficam sem observação. Se houver discordância, alinhem o critério e repitam com outro exemplo. Durante o piloto, uma segunda leitura deve ser independente e ao vivo. Registre a divergência na ficha e use exemplos sintéticos para discutir o critério depois.
+
+### Extensão para os 12 projetos
+
+Para uma turma que já chegou a um projeto, faça uma rodada separada com a revisão curta de P01 a P12. Não misture esses resultados com os três roteiros da ficha digital. Use a ficha em papel com o ID do projeto e o número da amostra. O [guia docente](docs/grade/teacher.js) tem uma ficha para imprimir e as [144 amostras](docs/grade/cases.js) usam dados fictícios em PT e EN.
+
+Comece pela amostra 1 do projeto escolhido. Use a 5 para variar os dados mantendo a situação e a 10 para mudar também a situação no retorno. Peça o cálculo, um caso de falha, uma segunda execução e a decisão de negócio. Para calibrar os avaliadores, compare as amostras 3 e 4 de P06 ou 2 e 3 de P09. Em cada par, uma conta semelhante pode exigir decisões diferentes.
+
+## Depois dos encontros
+
+Em **Consolidar fichas**, selecione só a versão mais completa de cada código. A ferramenta exige pelo menos três registros e separa ensaios de observações. O Markdown é interno. Não publique fichas, nomes de arquivo, códigos ou relatos individuais.
+
+1. Confira quantas atividades foram realizadas, quantas tiveram impedimento técnico e quantos retornaram. A taxa de acerto sem ajuda considera as tentativas com condições de execução. A comparação B–C inclui só os pares avaliáveis com intervalo de três dias. Ausência de retorno não equivale a erro.
+2. O resumo mostra faixas de tempo a partir de três observações comparáveis por perfil, atividade, idioma e condição de ajuda. Com um participante de cada perfil, as faixas ficam de fora. Não estime a duração do curso inteiro a partir de uma única tarefa.
+3. Se duas pessoas encontrarem a mesma barreira na mesma atividade, investigue o ponto antes de alterar a sequência. Uma conta certa com justificativa fraca pede um contraexemplo. Se a demora se concentrou no carregamento, repita em outro equipamento antes de reescrever a aula.
+4. Registre no roadmap somente a evidência agregada necessária, a edição, a mudança proposta, a função responsável, o critério de aceite e o resultado do novo teste. Para decidir sobre páginas indexáveis, diferencie dificuldade interna de uma demanda por links externos. Repita com casos equivalentes antes de promover a candidata. A abertura de contas segue um processo separado.
+
+## Ficha em papel
+
+Em caso de falha na tela do observador, mantenha a mesma regra de consentimento, guarda e exclusão. Não transcreva dados pessoais. O papel não entra automaticamente no resumo.
+
+- Código aleatório, edição, commit, perfil, idioma, ensaio ou observação
+- Consentimento em cada encontro, intervalo de retorno
+- Etapa A, B ou C, primeira ação, dificuldade e maior ajuda
+- Trabalho e espera em segundos, tentativas e desfecho
+- Resultado, falha, reprodução, decisão e concordância entre avaliadores
+- Biblioteca, link privado, retomada, caminho escolhido e extensão de Python e SQL
+- Revisão proposta com base no conjunto de sessões, responsável e critério de novo teste

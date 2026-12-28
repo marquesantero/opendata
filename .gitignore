@@ -10,3 +10,6 @@ __pycache__/
 .vscode/
 .idea/
 /_site/
+piloto-*.json
+resumo-practice.md
+resumo-observed.md

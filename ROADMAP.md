@@ -57,7 +57,13 @@ O ciclo começa pela conta do aluno. As etapas abaixo organizam o trabalho por r
 
 ### 8 · Aprendizagem com participantes
 
-- [ ] Executar o [protocolo de observação](PILOTO.md) com consentimento. Medir primeiro resultado, tempo de espera, ajuda, retomada e aplicação a outro caso três dias depois. Revisar as estimativas e a sequência antes da promoção da candidata. Registrar resultados agregados, sem identificar participantes.
+- [x] 8.1 · [Protocolo de observação](PILOTO.md) com convite em PT e EN, consentimento em cada encontro, três perfis, critérios para dois avaliadores e roteiro em papel para as revisões dos 12 projetos. A versão em teste fica vinculada ao commit.
+- [x] 8.2 · [Ensaio local](tools/pilot/serve.py) com `make pilot`. O portal de visitantes e a ficha do observador usam portas separadas em loopback. A primeira tarefa usa 02.01, 03.01 ou a Giro em P07. As outras duas usam [casos novos](tools/pilot/task.js) em português e inglês. O aluno pode executar Python e SQL no navegador.
+- [x] 8.3 · [Ficha e resumo](tools/pilot/records.js) com tempo de trabalho e espera, ajuda, rubrica, navegação e pares do mesmo participante. O [teste de regras](tools/pilot/check.cjs) cobre fichas inválidas, duplicidade, mistura de ensaios e observações, retorno ausente ou tardio e falhas técnicas. O [ensaio no Chromium](tools/sql-web/pilot.mjs) passou com seis sessões fictícias e seus retornos simulados, sem requisições externas.
+- [ ] 8.4 · Observar participantes com consentimento. Conferir as primeiras tarefas em Python e SQL da etapa 2, a navegação assistida e os caminhos da etapa 7.6. Medir desempenho sem ajuda no mesmo dia e no retorno real após três dias.
+- [ ] 8.5 · Revisar duração e ordem das aulas com evidência agregada. Repetir as tarefas após os ajustes e decidir sobre a promoção da candidata. Manter as fichas fora do Git e excluir manualmente as cópias no prazo combinado.
+
+**Limite da preparação.** Nenhuma pessoa foi convidada ou observada. Dados de ensaio verificam o funcionamento dos instrumentos. Ainda faltam observações de compreensão, dificuldade e retenção. O piloto pedagógico funciona sem conta e não abre o piloto de autenticação.
 
 ## Histórico e critérios · progresso individual, matrículas e continuidade entre dispositivos
 
