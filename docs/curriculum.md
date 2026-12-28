@@ -4,7 +4,7 @@ The 12 areas cover 74 interactive lessons, 148 exercises and 12 projects. Run Py
 
 [Open interactive curriculum](navegacao.html#/en/grade) · [Português](grade-curricular.md)
 
-Numbering suggests a sequence. After P01 you may study programming and SQL in parallel. Enter another area through its prerequisite projects. Each step assumes the skills developed in the earlier ones.
+Numbering suggests a sequence. After P01 you may study programming and SQL in parallel. Enter another area through its prerequisite projects. The eight extensions are optional. You can go straight from 03.05 to P03 and revisit the extensions later.
 
 - [01 · Data and quantitative reasoning](#data) — [P01 · Deliveries at Farol](#u-p01)
 
@@ -190,7 +190,7 @@ Isolate code and keep source files intact.
 
 <a id="u-02-02"></a>
 
-#### 02.02 · What changed in the code?
+#### 02.02 · What changed in the code? (extension)
 
 **Prerequisites** — [02.01 · Your first Python program](#u-02-01) · [View on portal](navegacao.html#/en/grade/02.02)
 
@@ -204,7 +204,9 @@ Explain a change and recover an earlier version.
 
 #### 02.03 · How do you teach Python a rule?
 
-**Prerequisites** — [02.02 · What changed in the code?](#u-02-02) · [View on portal](navegacao.html#/en/grade/02.03)
+**Prerequisites** — [02.01 · Your first Python program](#u-02-01) · [View on portal](navegacao.html#/en/grade/02.03)
+
+Optional reading · [02.02 · What changed in the code?](#u-02-02)
 
 Turn a business rule into testable steps.
 
@@ -342,7 +344,7 @@ Separate calculation steps and compare rows without losing detail.
 
 <a id="u-03-06"></a>
 
-#### 03.06 · Two people, one database
+#### 03.06 · Two people, one database (extension)
 
 **Prerequisites** — [03.05 · Running balances](#u-03-05) · [View on portal](navegacao.html#/en/grade/03.06)
 
@@ -354,7 +356,7 @@ Protect two changes that must happen together.
 
 <a id="u-03-07"></a>
 
-#### 03.07 · When does an index help?
+#### 03.07 · When does an index help? (extension)
 
 **Prerequisites** — [03.06 · Two people, one database](#u-03-06) · [View on portal](navegacao.html#/en/grade/03.07)
 
@@ -366,7 +368,7 @@ Relate selectivity, statistics and access cost.
 
 <a id="u-03-08"></a>
 
-#### 03.08 · One order or a whole month?
+#### 03.08 · One order or a whole month? (extension)
 
 **Prerequisites** — [03.07 · When does an index help?](#u-03-07) · [View on portal](navegacao.html#/en/grade/03.08)
 
@@ -380,7 +382,9 @@ Distinguish relational storage, NoSQL key lookups and files in object storage.
 
 #### P03 · Farol’s sales report
 
-**Prerequisites** — [03.08 · One order or a whole month?](#u-03-08) · [View on portal](navegacao.html#/en/grade/P03)
+**Prerequisites** — [03.05 · Running balances](#u-03-05) · [View on portal](navegacao.html#/en/grade/P03)
+
+Optional reading · [03.08 · One order or a whole month?](#u-03-08)
 
 The retailer needs sales by store and an explanation of the difference from cash received.
 
@@ -594,6 +598,8 @@ Distinguish a compatible extension from a broken contract.
 
 An interruption triggered a resend of both batches. Operations needs a trustworthy current state.
 
+**Giro · [From Kafka to release](field/porto/EN.md)** · Follow a failure, an Airflow retry and a Spark run. Verify the file in Kubernetes and decide whether to release the S3 batch. In the third scenario, investigate a Spark retry and two concurrent writers. Use the browser or the local kit.
+
 **Independent challenge**
 
 A supplier calls a resend a correction. The version is unchanged but the amount differs. Would you replace the live value?
@@ -656,7 +662,7 @@ Identify records that must cross the network.
 
 <a id="u-06-04"></a>
 
-#### 06.04 · Skew and partial aggregation
+#### 06.04 · Skew and partial aggregation (extension)
 
 **Prerequisites** — [06.03 · Shuffle and join strategies](#u-06-03) · [View on portal](navegacao.html#/en/grade/06.04)
 
@@ -670,7 +676,9 @@ Diagnose work concentrated on one key.
 
 #### 06.05 · Batch, streaming and windows
 
-**Prerequisites** — [06.04 · Skew and partial aggregation](#u-06-04) · [View on portal](navegacao.html#/en/grade/06.05)
+**Prerequisites** — [06.03 · Shuffle and join strategies](#u-06-03) · [View on portal](navegacao.html#/en/grade/06.05)
+
+Optional reading · [06.04 · Skew and partial aggregation](#u-06-04)
 
 Separate event time from arrival time independently of any engine.
 
@@ -697,6 +705,8 @@ Choose when to close a window and how to correct late arrivals.
 **Prerequisites** — [06.06 · Watermarks, state and recovery](#u-06-06) · [View on portal](navegacao.html#/en/grade/P06)
 
 Operations needs message counts without waiting indefinitely for late arrivals.
+
+**Giro · [From Kafka to release](field/porto/EN.md)** · Follow a failure, an Airflow retry and a Spark run. Verify the file in Kubernetes and decide whether to release the S3 batch. In the third scenario, investigate a Spark retry and two concurrent writers. Use the browser or the local kit.
 
 **Independent challenge**
 
@@ -774,7 +784,7 @@ Rebuild history without changing unrelated deliveries.
 
 <a id="u-07-05"></a>
 
-#### 07.05 · Environments, containers and infrastructure
+#### 07.05 · Environments, containers and infrastructure (extension)
 
 **Prerequisites** — [07.04 · Backfills and recovery](#u-07-04) · [View on portal](navegacao.html#/en/grade/07.05)
 
@@ -788,7 +798,9 @@ Separate code, configuration and provisioned resources.
 
 #### 07.06 · CI/CD and rollback
 
-**Prerequisites** — [07.05 · Environments, containers and infrastructure](#u-07-05) · [View on portal](navegacao.html#/en/grade/07.06)
+**Prerequisites** — [07.04 · Backfills and recovery](#u-07-04) · [View on portal](navegacao.html#/en/grade/07.06)
+
+Optional reading · [07.05 · Environments, containers and infrastructure](#u-07-05)
 
 Decide when to promote or roll back a change.
 
@@ -803,6 +815,14 @@ Decide when to promote or roll back a change.
 **Prerequisites** — [07.06 · CI/CD and rollback](#u-07-06) · [View on portal](navegacao.html#/en/grade/P07)
 
 Publication loses its final acknowledgement. The on-call engineer must decide whether to retry.
+
+**Optional Giro lab** · [When a server goes down](field/EN.md#on-call-at-giro--when-a-server-goes-down). Compare leader loss, loss of a majority and redelivery after commit. Open the project sample or run the local cluster on Linux x86-64.
+
+**Giro · [From Kafka to release](field/porto/EN.md)** · Follow a failure, an Airflow retry and a Spark run. Verify the file in Kubernetes and decide whether to release the S3 batch. In the third scenario, investigate a Spark retry and two concurrent writers. Use the browser or the local kit.
+
+**[Three Airflow runs](field/porto/EN.md#p07--three-airflow-runs)** · Check whether the second run happened and explain why two messages changed just one charge.
+
+**[Recover after failure](field/porto/EN.md#p07--recover-after-failure)** · Compare the S3 checkpoint with the Kafka offsets. Decide when to commit and explain why a matching total can hide two incorrect charges.
 
 **Independent challenge**
 
@@ -1012,6 +1032,10 @@ Produce enough evidence to investigate an access decision.
 
 An external team needs store-level delay information without individual records.
 
+**Optional Giro lab** · [When a server goes down](field/EN.md#on-call-at-giro--when-a-server-goes-down). Compare leader loss, loss of a majority and redelivery after commit. Open the project sample or run the local cluster on Linux x86-64.
+
+**[Statement access in Kubernetes](field/porto/EN.md#p09--statement-access-in-kubernetes)** · Compare 200, 401 and 403 in Statement access. Distinguish OIDC authentication from RBAC authorization.
+
 **Independent challenge**
 
 A partner asks for the network total and one store’s total. Can they infer the other store’s result?
@@ -1064,7 +1088,7 @@ Compute cost per run and per unit of useful work.
 
 <a id="u-10-03"></a>
 
-#### 10.03 · Controlled benchmarks
+#### 10.03 · Controlled benchmarks (extension)
 
 **Prerequisites** — [10.02 · Units of consumption](#u-10-02) · [View on portal](navegacao.html#/en/grade/10.03)
 
@@ -1078,7 +1102,9 @@ Compare time, cost and correctness under the same workload.
 
 #### 10.04 · File layout, cache and selective reads
 
-**Prerequisites** — [10.03 · Controlled benchmarks](#u-10-03) · [View on portal](navegacao.html#/en/grade/10.04)
+**Prerequisites** — [10.02 · Units of consumption](#u-10-02) · [View on portal](navegacao.html#/en/grade/10.04)
+
+Optional reading · [10.03 · Controlled benchmarks](#u-10-03)
 
 Separate layout improvements from caching effects.
 
@@ -1117,6 +1143,8 @@ Attribute costs without hiding shared capacity.
 **Prerequisites** — [10.06 · FinOps and allocation](#u-10-06) · [View on portal](navegacao.html#/en/grade/P10)
 
 One consumer accepts 210 seconds and another needs 150. The team wants an evidence-based choice.
+
+**Giro · [From Kafka to release](field/porto/EN.md)** · Follow a failure, an Airflow retry and a Spark run. Verify the file in Kubernetes and decide whether to release the S3 batch. In the third scenario, investigate a Spark retry and two concurrent writers. Use the browser or the local kit.
 
 **Independent challenge**
 
@@ -1180,7 +1208,7 @@ Compare options by workload and operating responsibilities.
 
 <a id="u-11-04"></a>
 
-#### 11.04 · Domains and consumer interfaces
+#### 11.04 · Domains and consumer interfaces (extension)
 
 **Prerequisites** — [11.03 · Warehouse, lake or lakehouse?](#u-11-03) · [View on portal](navegacao.html#/en/grade/11.04)
 
@@ -1194,7 +1222,9 @@ Assign ownership and choose between tables, files, events and APIs.
 
 #### 11.05 · Consistency and outages
 
-**Prerequisites** — [11.04 · Domains and consumer interfaces](#u-11-04) · [View on portal](navegacao.html#/en/grade/11.05)
+**Prerequisites** — [11.03 · Warehouse, lake or lakehouse?](#u-11-03) · [View on portal](navegacao.html#/en/grade/11.05)
+
+Optional reading · [11.04 · Domains and consumer interfaces](#u-11-04)
 
 Decide which actions tolerate stale information.
 
@@ -1221,6 +1251,10 @@ Compare recovery point and recovery time objectives (RPO and RTO) with a drill.
 **Prerequisites** — [11.06 · Recovery and decision records](#u-11-06) · [View on portal](navegacao.html#/en/grade/P11)
 
 Farol needs a dashboard within 15 minutes and an auditable daily close. Use the burst from 11.02.
+
+**Optional Giro lab** · [When a server goes down](field/EN.md#on-call-at-giro--when-a-server-goes-down). Compare leader loss, loss of a majority and redelivery after commit. Open the project sample or run the local cluster on Linux x86-64.
+
+**Giro · [From Kafka to release](field/porto/EN.md)** · Follow a failure, an Airflow retry and a Spark run. Verify the file in Kubernetes and decide whether to release the S3 batch. In the third scenario, investigate a Spark retry and two concurrent writers. Use the browser or the local kit.
 
 **Independent challenge**
 
@@ -1325,6 +1359,10 @@ Show how the product behaves as conditions change.
 **Prerequisites** — [12.06 · Defense and handover](#u-12-06) · [View on portal](navegacao.html#/en/grade/P12)
 
 Deliver a system to track orders and close cash with evidence for every decision. Use synthetic data and a reproducible local run.
+
+**Optional Giro lab** · [When a server goes down](field/EN.md#on-call-at-giro--when-a-server-goes-down). Compare leader loss, loss of a majority and redelivery after commit. Open the project sample or run the local cluster on Linux x86-64.
+
+**Giro · [From Kafka to release](field/porto/EN.md)** · Follow a failure, an Airflow retry and a Spark run. Verify the file in Kubernetes and decide whether to release the S3 batch. In the third scenario, investigate a Spark retry and two concurrent writers. Use the browser or the local kit.
 
 **Independent challenge**
 

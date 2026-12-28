@@ -27,7 +27,7 @@ const Study=(()=>{
  ['A equipe tolera perder até 5 minutos de dados. Qual objetivo define essa perda?','The team accepts losing up to 5 minutes of data. Which objective defines that loss?','RTO','RPO',1,'11.06','RTO mede o tempo de recuperação. RPO mede a perda aceitável.','RTO measures recovery time. RPO describes acceptable data loss.'],
  ['Outra equipe precisa reproduzir a entrega. O que enviar?','A different team needs to reproduce the delivery. What do you send?','Entradas, versões e testes|Inputs, versions and tests','Uma foto do painel|A dashboard screenshot',0,'12.04','A reprodução exige fontes e critérios verificáveis.','Reproduction needs sources and testable criteria.']
  ]
- const extension=new Set(['02.02','03.06','03.07','03.08','06.04','07.05','10.03','11.04'])
+ const extension=new Set(Edition.extensions)
  const time=(n,p)=>p?(n===11?[240,480]:n<3?[60,120]:[120,240]):n<3?[20,40]:[35,60]
  function estimate(a,full){
   const mins=a.units.filter(u=>full||!extension.has(u.id)).reduce(([l,h],u)=>{
@@ -55,5 +55,5 @@ const Study=(()=>{
   const n=Number(b.dataset.ready),q=questions[n],ok=Number(b.dataset.index)===q[4]
   b.parentElement.nextElementSibling.innerHTML='<p>'+q[6+lang]+' '+(ok?t('Quer tentar sem o roteiro? ','Ready to try without guidance? ')+relatedUnit(outline[n].units.at(-1).id):t('Vale rever ','Review ')+relatedUnit(q[5]))+'</p>'
  }
- return {area,unit,intro,quick,companion,answer}
+ return {area,unit,intro,quick,companion,answer,estimate,time}
 })()

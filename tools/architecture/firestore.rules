@@ -1,0 +1,55 @@
+// Local test template. Deployment is forbidden. The harness replaces the pilot IDs.
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function mode() { return 'off'; }
+    function expires() { return 0; }
+    function owner(uid) {
+      return mode() != 'off' && request.time.toMillis() < expires()
+        && request.auth != null && request.auth.uid == uid
+        && request.auth.token.aud == 'demo-opendataacademy'
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && uid in ['student-A', 'student-B'];
+    }
+    match /profiles/{uid} {
+      function validProfile(d) {
+        return mode() == 'pilot' && d.keys().hasOnly(['nickname', 'avatar'])
+          && d.nickname is string && d.nickname.size() <= 32
+          && !d.nickname.matches('.*[\\x00-\\x1F\\x7F].*')
+          && d.avatar is int && d.avatar >= -1 && d.avatar <= 2;
+      }
+      allow get, delete: if owner(uid);
+      allow create, update: if owner(uid) && validProfile(request.resource.data);
+    }
+    match /progress/{uid} {
+      function states(a) {
+        return a is map && a.size() == 12
+          && a.a01.matches('^[0-3]{7}$') && a.a02.matches('^[0-3]{7}$')
+          && a.a03.matches('^[0-3]{9}$') && a.a04.matches('^[0-3]{7}$')
+          && a.a05.matches('^[0-3]{7}$') && a.a06.matches('^[0-3]{7}$')
+          && a.a07.matches('^[0-3]{7}$') && a.a08.matches('^[0-3]{7}$')
+          && a.a09.matches('^[0-3]{7}$') && a.a10.matches('^[0-3]{7}$')
+          && a.a11.matches('^[0-3]{7}$') && a.a12.matches('^[0-3]{7}$');
+      }
+      function resume(r) {
+        return r == null || (r is map && r.size() == 4 && r.unit == '07.03'
+          && r.scenario == 'after-write' && r.language in ['pt','en']
+          && r.step is int && r.step >= 0 && r.step <= 3);
+      }
+      function valid(d) {
+        return mode() == 'pilot' && d.catalogVersion == '2026.12'
+          && d.schemaVersion is int && ((d.schemaVersion == 1 && d.size() == 6)
+            || (d.schemaVersion == 2 && d.size() == 7 && resume(d.resume)))
+          && d.generation.matches('^[a-f0-9]{32}$')
+          && d.revision is int && d.revision >= 1 && d.updatedAt == request.time && states(d.areas);
+      }
+      allow get, delete: if owner(uid);
+      allow create: if owner(uid) && valid(request.resource.data) && request.resource.data.revision == 1;
+      allow update: if owner(uid) && valid(request.resource.data)
+        && request.resource.data.revision == resource.data.revision + 1
+        && request.resource.data.schemaVersion >= resource.data.schemaVersion
+        && request.resource.data.generation == resource.data.generation;
+    }
+  }
+}

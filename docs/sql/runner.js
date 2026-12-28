@@ -2,6 +2,10 @@
 const SqlEngine=(()=>{
  const loads=new Map()
  function load(name){
+  if(name==='runtime'&&typeof RuntimeCache!=='undefined'&&window.crypto?.subtle){
+   if(!loads.has('runtime'))loads.set('runtime',RuntimeCache.load('sql').catch(error=>{loads.delete('runtime');throw error}))
+   return loads.get('runtime')
+  }
   if(!loads.has(name))loads.set(name,new Promise((resolve,reject)=>{
    const script=document.createElement('script')
    script.src='sql/'+name+'.js'

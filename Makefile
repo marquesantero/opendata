@@ -1,4 +1,4 @@
-.PHONY: setup browser online check kits runtimes reproduce verify
+.PHONY: preview continuity setup browser online check kits runtimes reproduce verify
 setup:
 	npm ci --prefix tools/python-web
 	npm ci --prefix tools/sql-web
@@ -14,6 +14,54 @@ kits:
 runtimes:
 	node tools/python-web/build.mjs
 	node tools/sql-web/build.mjs
+	node tools/workshop-index.cjs --write
 reproduce:
 	node tools/reproduce.mjs
 verify: check reproduce browser
+
+preview:
+	python3 tools/architecture/preview.py
+continuity:
+	node tools/architecture/check-continuity.mjs
+	python3 tools/architecture/check_rls.py
+	python3 tools/architecture/check_stack.py "$(EMULATORS)/firestore.jar" "$(EMULATORS)/postgrest"
+
+.PHONY: enrollment-setup enrollment-check enrollment-preview
+enrollment-setup:
+	npm ci --ignore-scripts --prefix tools/architecture/sql-connect
+	firebase setup:emulators:dataconnect
+	firebase setup:emulators:firestore
+enrollment-check:
+	python3 tools/architecture/check_live_pair.py
+	python3 tools/architecture/check_restore.py
+	python3 tools/architecture/check_sync_devices.py
+	node tools/architecture/sql-connect/check-collision.mjs
+	python3 tools/architecture/sql-connect/check.py
+enrollment-preview:
+	python3 tools/architecture/sql-connect/check.py --preview
+
+.PHONY: recovery-check
+recovery-check:
+	python3 tools/architecture/snapshot.py demo
+
+.PHONY: device-link
+device-link:
+	python3 tools/architecture/android_preview.py
+
+.PHONY: giro-setup giro-check
+giro-setup:
+	python3 docs/field/cluster/lab.py setup
+giro-check:
+	python3 docs/field/cluster/lab.py all
+
+.PHONY: porto-setup porto-check
+porto-setup:
+	python3 docs/field/porto/lab.py setup
+porto-check:
+	.venv/porto/py/bin/python -I -B tools/check_porto.py
+	python3 docs/field/porto/lab.py all
+	python3 docs/field/porto/lab.py mismatch
+	python3 docs/field/porto/lab.py incident
+	python3 docs/field/porto/lab.py continuous
+	python3 docs/field/porto/lab.py recovery
+	python3 docs/field/porto/lab.py identity

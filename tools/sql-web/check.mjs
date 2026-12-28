@@ -9,6 +9,7 @@ try{
  page.on('pageerror',e=>errors.push(String(e)))
  await page.goto((process.env.PORTAL||'http://127.0.0.1:18746/navegacao.html')+'#/pt/grade/03.01')
  await page.waitForSelector('.sqlCourse .cm-content')
+ await page.evaluate(()=>loadWorkshops(4))
  const checked=await page.evaluate(async online=>{
   let count=0
   const exercise=async(item,sql,expected,options={})=>{

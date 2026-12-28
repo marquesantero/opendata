@@ -8,6 +8,7 @@ try{
  p.on('pageerror',e=>errors.push(e.message))
  await p.goto(base+'#/pt/grade/02.01')
  await p.waitForSelector('.odPractice')
+ await p.evaluate(()=>loadWorkshops())
  const go=async path=>{
   await p.evaluate(hash=>{history.replaceState(null,'',hash);render()},'#/'+path)
  }

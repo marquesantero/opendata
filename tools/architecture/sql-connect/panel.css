@@ -1,0 +1,30 @@
+academy-enrollment{display:block;margin-top:24px}
+academy-enrollment section{display:grid;grid-template-columns:minmax(210px,1fr) 2fr;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+academy-enrollment section>.account-heading{display:block;width:auto;position:static;min-height:0;height:auto;padding:20px 24px;background:none;border-right:1px dashed var(--control);align-self:stretch;box-shadow:none}
+academy-enrollment h2{font:700 22px/1.2 Space,sans-serif;letter-spacing:-.035em;margin:0 0 8px}
+academy-enrollment .account-heading span{overflow-wrap:anywhere;font-size:14px;color:var(--body)}
+academy-enrollment section>div{padding:20px 24px}
+academy-enrollment p{font-size:16px;line-height:1.5;color:var(--body);max-width:62ch;margin:0}
+academy-enrollment .account-actions{display:flex;flex-wrap:wrap;gap:6px 16px}
+academy-enrollment button{cursor:pointer;font-size:15px;min-height:40px;margin-top:8px}
+academy-enrollment .plain-action{border:0;padding:6px 0;color:var(--accent);background:transparent;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+academy-enrollment [data-action=leave]{margin-inline-start:auto;color:var(--body)}
+@media(max-width:720px){
+ academy-enrollment section{display:block}
+ academy-enrollment section>.account-heading{border:0;border-bottom:1px dashed var(--control)}
+ academy-enrollment section>.account-heading,academy-enrollment section>div{padding:15px 18px}
+}
+academy-enrollment section>.sync-area{border-top:1px solid var(--line);padding-block:14px}
+academy-enrollment .sync-area button{margin-inline-end:20px}
+academy-enrollment .sync-area p{max-width:75ch}
+academy-enrollment button:disabled{opacity:.6;cursor:wait}
+
+academy-enrollment .sync-label{display:flex;gap:12px;flex-wrap:wrap;align-items:center;align-content:center;border-right:1px dashed var(--control);border-top:1px solid var(--line);background:var(--hero);border-bottom-left-radius:14px}
+academy-enrollment .sync-label h2{font-size:19px;margin:0}
+academy-enrollment .sync-label svg{width:76px;height:auto;color:var(--ink);flex:none}
+@media(max-width:720px){
+ academy-enrollment .sync-label{border-right:0;border-radius:0}
+ academy-enrollment .sync-label svg{width:58px}
+}
+
+academy-enrollment .sync-area .sync-receipt{margin-top:8px;font-size:14px;font-variant-numeric:tabular-nums}

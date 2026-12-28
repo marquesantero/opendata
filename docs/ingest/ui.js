@@ -19,9 +19,9 @@ const IngestCourse=(()=>{
  function get(k,def=''){
   k=storageKey(k)
   if(mem.has(k))return mem.get(k)
-  try{return localStorage.getItem(prefix+k)??def}catch{return def}
+  try{return sessionStorage.getItem(prefix+k)??def}catch{return def}
  }
- function set(k,v){k=storageKey(k);mem.set(k,v);try{localStorage.setItem(prefix+k,v)}catch{saved=false}}
+ function set(k,v){k=storageKey(k);mem.set(k,v);try{sessionStorage.setItem(prefix+k,v)}catch{saved=false}}
  const read=(k,def)=>{try{return JSON.parse(get(k))??def}catch{return def}}
  const proof=()=>get('ok-py')==='1'&&get('draft-P05-1')===get('verified-source')?read('proof-v2',null):null
  const emptyLive=()=>({rows:[],next:1})
@@ -102,7 +102,7 @@ const IngestCourse=(()=>{
   if(s.pending)return `<p>${t('Consultando o armazenamento deste navegador…','Reading browser storage…')}</p>`
   if(!r)return `${group(btn('db-sample',t('Abrir A e B','Open A and B'))+btn('db-faults',t('Incluir falhas de formato','Include malformed data')))}
   <label>${t('Ou envie um JSONL de teste','Or choose a test JSONL file')}<input id="igUpload" type="file" accept=".jsonl,.ndjson,.txt"></label>
-  <p>${t('Até 1.000 linhas e 256 KiB em UTF-8. O arquivo fica salvo no IndexedDB deste navegador até você remover a base. Use só dados de teste.','Up to 1,000 UTF-8 lines and 256 KiB. The file stays in this browser’s IndexedDB until you remove the database. Use test data only.')}</p>
+  <p>${t('Até 1.000 linhas e 256 KiB em UTF-8. Para visitantes, o arquivo fica só nesta aba. Com uma conta, fica nesta bancada local até você remover a base. Use só dados de teste.','Up to 1,000 UTF-8 lines and 256 KiB. Guest files stay in this tab. When signed in, files stay in this local workbench until you clear it. Use test data only.')}</p>
   <details><summary>${t('Formato e arquivos de exemplo','Format and sample files')}</summary><pre>${esc(ingestFiles['events.jsonl'].split('\n')[0])}</pre><p>${t('Use o contrato da aula 05.01. Use inteiros em amount. Os exemplos usam reais. Cada idioma tem seu próprio checkpoint. A opção com falhas acrescenta um valor em objeto, um zero válido e um JSON cortado.','Use the contract from 05.01. Use whole numbers in amount. The examples use US dollars. Each language has its own checkpoint. The faulty sample adds an amount object, a valid zero and a truncated JSON object.')}</p>${group(dl('events.jsonl')+dl('faults.jsonl'))}</details>${info}`
   const balance=r.state.reduce((v,x)=>v+(x.amount||0),0)
   return `<b>${esc(r.name)} · ${t('Passagem','Pass')} ${r.attempt}</b>`+
@@ -115,7 +115,7 @@ const IngestCourse=(()=>{
    group(dl('checkpoint.json')+(r.history.length?dl('decisions.json'):'')+btn(s.confirm?'db-delete':'db-confirm',s.confirm?t('Confirmar remoção','Confirm removal'):t('Remover base de teste','Remove test database'))+(s.confirm?btn('db-keep',t('Cancelar','Cancel')):''))
  }
  async function changeBench(d,action,file){
-  const s=d.state
+  const s=d.state,owner=Learning.book
   if(s.pending)return
   if(action==='confirm'||action==='keep'){s.confirm=action==='confirm';refresh(d);return}
   s.pending=true;s.confirm=false;refresh(d)
@@ -127,15 +127,16 @@ const IngestCourse=(()=>{
      text:file?new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await file.arrayBuffer()):action==='sample'?ingestFiles['events.jsonl']:IngestBench.example(lang)}
     action='new'
    }
+   if(owner!==Learning.book)return
    s.record=await IngestBench.operate(action,input,s.record?.revision,s.currency)
    s.info=action==='read'?(s.record?t('Checkpoint recuperado.','Checkpoint restored.'):''):action==='new'?t('Original salvo. Nenhuma linha processada.','Original saved. No rows processed yet.'):action==='delete'?t('Base removida.','Database cleared.'):t('Gravação confirmada. Consulte as decisões abaixo.','Committed. Query the decisions below.')
   }catch(err){
    const messages={aborted:t('Transação abortada. A posição, o saldo e o histórico anteriores foram preservados.','Write aborted. Previous position, balance and history preserved.'),file:t('Use um arquivo de teste não vazio de até 256 KiB e 1.000 linhas.','Use a nonempty file with up to 256 KiB and 1,000 rows.'),stale:t('Outra aba alterou a base. Recarregue para ver a nova posição.','Another tab changed this database. Reload to see the new position.')}
    s.info=messages[err.message]||t('A operação falhou. Confira a codificação UTF-8 e o armazenamento local disponível.','Operation failed. Check UTF-8 encoding and browser storage availability.')
-   if(err.message==='aborted')s.record=await IngestBench.operate('read',null,null,s.currency).catch(()=>s.record)
+   if(err.message==='aborted'&&owner===Learning.book)s.record=await IngestBench.operate('read',null,null,s.currency).catch(()=>s.record)
   }finally{
    s.pending=false
-   if(active===d){refresh(d);clearResult(d)}
+   if(active===d&&s===d.state){refresh(d);clearResult(d)}
   }
  }
  document.addEventListener('change',e=>{
@@ -203,9 +204,21 @@ const IngestCourse=(()=>{
   <details class="deeper"><summary>${t('Como funciona o laboratório?','How does the lab work?')}</summary>
   <p>${t('Se precisar, revise','If needed, review')} ${relatedUnit('P02')} · ${relatedUnit('P03')}.</p>
   <p>${t('Python e DuckDB executam no navegador com cópias novas a cada tentativa. As falhas e o relógio da Farol são simulações. Só a etapa API real consulta um serviço externo. Os arquivos do laboratório ficam no navegador. Evite dados confidenciais.','Python and DuckDB run in your browser with fresh copies per attempt. Farol’s failures and clock are simulations. Only the Live API step contacts an external service. Lab files stay in your browser. Avoid sensitive data.')}</p>
-  <p>${t('O editor carrega o motor na primeira execução. Em “Testar arquivo”, a entrada, as decisões e o checkpoint persistem no IndexedDB. Limites após a inicialização de 7 segundos em Python e 9 em SQL. O SQL mostra até 100 linhas. Use Esc e Tab para sair do editor.','The first run loads the engine. In “Test a file”, input, decisions and progress persist in IndexedDB. After startup, Python allows 7 seconds and SQL 9 seconds. SQL shows up to 100 rows. Press Esc then Tab to leave the editor.')}</p>
+  <p>${t('O editor carrega o motor na primeira execução. Em “Testar arquivo”, a entrada, as decisões e o checkpoint ficam juntos na bancada local. Limites após a inicialização de 7 segundos em Python e 9 em SQL. O SQL mostra até 100 linhas. Use Esc e Tab para sair do editor.','The first run loads the engine. In “Test a file”, input, decisions and progress stay together in the local workbench. After startup, Python allows 7 seconds and SQL 9 seconds. SQL shows up to 100 rows. Press Esc then Tab to leave the editor.')}</p>
   <div class="downloads">${Object.keys(Delivery.filesFor(lang)).map(k=>dl(k)).join('')}</div></details>
-  <div class="saved">${saved?t('Rascunhos salvos neste navegador.','Drafts saved in your browser.'):t('Rascunhos temporários nesta aba.','Temporary drafts in this tab.')}</div></article></div>`
+  <div class="saved">${Learning.labNotice(saved)}</div></article></div>`
+ }
+ function switchProfile(){
+  states.delete('files-0')
+  states.delete('files-1')
+  if(active?.bench&&$('.igPanel')){
+   active.cancel?.()
+   active.cancel=null
+   active.state={currency:CaseFormat.currency(lang)}
+   states.set(active.id,active.state)
+   clearResult(active)
+   changeBench(active,'read')
+  }
  }
  function refresh(d){
   if(active!==d)return
@@ -416,5 +429,5 @@ const IngestCourse=(()=>{
  function hub(){
   return `<section class="sqFurther"><h2>${t('Plantão de ingestão','Ingestion on call')}</h2><p>${t('Receba duas remessas da loja, provoque uma falha e retome a carga sem duplicar valores.','Receive two batches, trigger a crash and recover without double counting.')}</p><div class="sqLabs"><a href="${courseLink('05.01')}">${t('Receber arquivos','Receive files')} →</a><a href="${courseLink('05.03')}/api">${t('API do Banco Mundial','World Bank API')}</a><a href="${courseLink('05.02')}/files">${t('Testar um arquivo','Test a file')}</a><a href="${courseLink('P05')}">${t('Simular incidente','Simulate an incident')}</a></div></section>`
  }
- return {page,mount,hub}
+ return {switchProfile,page,mount,hub}
 })()

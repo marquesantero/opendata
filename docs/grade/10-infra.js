@@ -11,7 +11,7 @@ syllabus.infra = {
     {id: "10.03", requires: ["10.02"],
      pt: ["Benchmark controlado","Comparar tempo, custo e correção com a mesma carga.","Calcule mediana, mínimo e máximo de duração por configuração. Confira as contagens de entrada e saída.","Proponha mais repetições alternando a ordem de A e B. Acrescente uma comparação de conteúdo.","As medianas são 190 e 130 segundos. Três medições não sustentam afirmações sobre o percentil 99 em produção."],
      en: ["Controlled benchmarks","Compare time, cost and correctness under the same workload.","Calculate median, minimum and maximum run time per setup. Check input and output counts.","Plan more runs alternating A and B. Add a content comparison.","Medians are 190 and 130 seconds. Three runs cannot establish a production 99th percentile."]},
-    {id: "10.04", requires: ["10.03"],
+    {id: "10.04", requires: ["10.02"], recommended: ["10.03"],
      pt: ["Arquivos, cache e leitura seletiva","Separar ganho de layout de ganho por cache.","Compare o mesmo filtro em muitos arquivos pequenos e poucos arquivos consolidados. Registre bytes lidos e arquivos abertos.","Repita com cache frio e quente. Inclua o custo de reorganizar os dados.","O relatório distingue o benefício por leitura do custo inicial e dá o número de leituras necessário para compensá-lo."],
      en: ["File layout, cache and selective reads","Separate layout improvements from caching effects.","Compare one filter over many small files and fewer consolidated files. Record bytes read and files opened.","Repeat with cold and warm caches. Include the cost of reorganizing data.","Separate per-read savings from setup cost and calculate how many reads would recover it."]},
     {id: "10.05", requires: ["10.04"],

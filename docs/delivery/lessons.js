@@ -1,5 +1,5 @@
 const OpsLessons=(()=>{
- const topics=['orquestração DAG dependências grafo barreira dependencies','agendamento intervalo timezone concorrência lock schedule partition','timeout retry backoff recibo receipt schema','backfill rollback histórico replay versões','Docker containers infraestrutura código IaC Terraform ambientes','deploy testes tombstone CI/CD promoção rollback','job plantão DAG recuperação incident on call runbook']
+ const topics=['orquestração DAG dependências grafo barreira dependencies','agendamento intervalo timezone concorrência lock schedule partition','timeout retry backoff recibo receipt schema','backfill rollback histórico replay versões','Docker containers infraestrutura código IaC Terraform ambientes','deploy testes tombstone CI/CD promoção rollback','job plantão DAG recuperação incident on call runbook Giro Dagster NATS JetStream ACK retry reentrega redelivery Giro Porto Kafka KRaft Airflow Spark Kubernetes K3s S3 SeaweedFS Parquet worker ETag If-Match 412 concorrência concurrent writers Giro Porto Airflow @continuous agendamento contínuo scheduling ciclos idle checkpoint correção correction recuperação retomada commit Kafka S3 divergência recovery offset replay']
  const graph=`from job import DAG, waves
 
 # publish waits for both tasks

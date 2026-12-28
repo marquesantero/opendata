@@ -19,3 +19,64 @@
 .guideTask{margin-top:24px}.guideTask>summary{padding:16px 0;border-top:1px solid var(--line)}
 .progression>div{margin:16px 0;padding:0 16px;border-left:3px solid var(--accent)}.progression p{margin-top:5px}
 
+
+/* One paper trace for the two independent consumers. */
+.giroCluster .giroTape{background:var(--panel);border-block:2px dashed var(--control);padding:18px 14px;margin:20px 0;color:var(--ink);font-variant-numeric:tabular-nums}
+.giroCluster .giroTape strong{font:700 1.05rem/1.4 Space,Arial,sans-serif;color:var(--strong)}
+.giroCluster .giroTape table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;background:transparent;color:inherit}
+.giroCluster .giroTape caption{text-align:left;font-weight:700;padding-block:6px}
+.giroCluster .giroTape :is(th,td){border:0;border-bottom:1px solid var(--line);text-align:center;padding:7px 0;white-space:normal;background:none;font:inherit}
+.giroCluster .giroTape th{width:32%;text-align:left}
+.giroCluster .giroTape tr:first-child{background:var(--wash)}
+.giroCluster .giroTape td.again{background:var(--mark);color:var(--mark-ink);font-weight:800}
+.giroCluster input[hidden]{display:none}
+.giroCluster .runTabs button{font-size:.94rem;padding:7px 9px}
+.giroCluster .giroTape details{margin-block:12px 0}
+.giroCluster .giroTape summary{font-size:1rem}
+.giroCluster .giroTrace{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+.giroTrace span{display:flex;align-items:center;gap:5px;background:var(--wash);padding:3px 6px;font-size:.9rem}
+.giroTrace b{color:var(--strong);letter-spacing:1px}
+.giroCluster button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+@media(max-width:480px){.giroCluster .giroTape{padding:12px 6px;font-size:.88rem}.giroCluster .giroTape th{width:40%}}
+
+.portoLab input[hidden],.portoSheet:empty{display:none}
+.portoLab button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.portoLab .portoSheet{background:var(--panel);color:var(--ink);padding:16px;border-inline-start:4px solid var(--accent);font-variant-numeric:tabular-nums}
+.portoLab .portoSteps{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.portoLab .portoSteps button{padding:6px 10px;font-size:.94rem}
+.portoLab .portoSteps button[aria-pressed=true]{background:var(--mark);color:var(--mark-ink);font-weight:700;border-color:currentColor}
+.portoSheet strong{font:700 1.18rem/1.4 Space,Arial,sans-serif}
+.portoSheet table{border-collapse:collapse;width:100%;min-width:0;table-layout:fixed;color:inherit;background:transparent}
+.portoSheet caption{text-align:left;font-weight:700;padding-block:8px}
+.portoSheet :is(td,th){font:inherit;white-space:normal;padding:6px 3px;border:0;border-bottom:1px solid var(--line);text-align:right;color:inherit;background:transparent}
+.portoSheet th:first-child{text-align:left}
+.portoSheet thead,.portoSheet tbody tr:last-child{background:var(--wash);font-weight:700}
+@media(max-width:490px){.portoLab .portoSheet{padding:12px 8px}.portoSheet table{font-size:.88rem}}
+.portoProof{display:flex;flex-wrap:wrap;gap:6px 12px;padding-block:9px 0}
+.portoProof span{font:600 .9rem/1.5 monospace;background:var(--wash);padding:4px 7px;border-radius:4px}
+.portoSheet details summary{font-size:.95rem}
+.portoIncident{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.portoIncident strong{display:block;margin-top:12px}
+.portoReads>div,.portoReads span{display:flex;align-items:center;gap:4px}
+.portoReads>div{margin:8px 0;font-weight:700;font-size:.93rem;gap:8px}
+.portoReads span{padding:3px;border:1px solid var(--control);border-radius:5px}
+.portoReads span+span{border:2px dashed var(--accent)}
+.portoReads b{display:grid;place-items:center;min-width:1.7em;background:var(--wash);padding:3px 0}
+.portoReads span+span b,.portoIncident button[aria-pressed=true]{background:var(--mark);color:var(--mark-ink)}
+.portoIncident button[aria-disabled=true]{cursor:default}
+@media(max-width:480px){.portoReads>div{gap:4px}.portoReads span{gap:2px;padding:2px}.portoReads b{min-width:clamp(14px,5.5vw,25px)}}
+.portoLab .portoMenu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media(max-width:680px){.portoLab .portoMenu{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.portoLab .portoMenu button{font-size:.94rem;padding:7px 10px}
+.portoLab .portoMenu button[aria-pressed=true],.portoSheet .odChoices button[aria-pressed=true]{background:var(--mark);color:var(--mark-ink);font-weight:700}
+.portoLedger{display:grid;gap:4px;margin:14px 0}
+.portoLab .portoLedger button{display:grid;grid-template-columns:1fr 1.2fr auto;align-items:center;text-align:left;gap:8px;border-radius:0;border:0;border-bottom:1px solid var(--line);border-inline-start:4px solid transparent;padding:10px;line-height:1.35}
+.portoLab .portoLedger button[aria-pressed=true]{border-inline-start-color:var(--accent);background:var(--wash)}
+.portoLedger span:last-child{font-weight:700;text-align:right;white-space:nowrap}
+@media(max-width:550px){.portoLab .portoLedger button{grid-template-columns:1fr auto;gap:3px;padding:8px}.portoLedger span:first-child{font-weight:700}.portoLedger span:nth-child(2){font-size:.9rem;grid-row:2}.portoLedger span:last-child{grid-row:1/3;grid-column:2}}
+.portoResume fieldset{min-width:0;margin:18px 0 10px;padding:0;border:none}
+.portoResume legend{padding:0;font-weight:700}
+.portoResume .portoGap :is(th,td):not(:first-child){text-align:center}
+.portoResume .portoGap tbody tr:last-child{background:none;font-weight:400}
+.portoResume .portoGap td:last-child{background:var(--mark);color:var(--mark-ink);font-weight:700}
+.portoResume .portoCompare{margin-top:12px}

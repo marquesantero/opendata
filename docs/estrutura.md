@@ -78,7 +78,7 @@ Os [exercícios](model/lessons.js) e [controles](model/ui.js) compartilham o edi
 
 A [área 05](navegacao.html#/pt/grade/05.01) vem depois de P02 e P03. Os eventos são atualizações de saldo de uma fonte sintética independente dos pagamentos da área 04. Cada arquivo representa a sequência física da entrega. No laboratório, os valores são reais inteiros, com zero permitido. Uma exclusão deixa gravada a versão da chave. O conteúdo de negócio inclui operação, valor e hora do evento. O horário de entrega e o lote fazem parte do transporte.
 
-- A [bancada de arquivos](navegacao.html#/pt/grade/05.02/files) usa IndexedDB. A chave do arquivo preserva o bruto, e uma transação por gravação confirma estado, decisões, quarentena e posição. Uma escrita abortada não muda o checkpoint. O navegador mantém uma base de teste por origem até sua remoção ou limpeza do armazenamento. Use apenas dados sintéticos. A bancada aceita JSONL UTF-8 de até 256 KiB e 1.000 linhas, com dez passagens por arquivo. O exercício de quarentena inclui um campo objeto, um zero válido e uma linha truncada.
+- A [bancada de arquivos](navegacao.html#/pt/grade/05.02/files) usa a aba para visitantes e o IndexedDB por conta para quem entrou. Uma gravação confirma estado, decisões, quarentena e posição. Uma escrita abortada não muda o checkpoint. O navegador mantém uma base de teste por origem até sua remoção ou limpeza do armazenamento. Use apenas dados sintéticos. A bancada aceita JSONL UTF-8 de até 256 KiB e 1.000 linhas, com dez passagens por arquivo. O exercício de quarentena inclui um campo objeto, um zero válido e uma linha truncada.
 - A [coleta pública](navegacao.html#/pt/grade/05.03/api) lê o [cadastro do Banco Mundial](https://datahelpdesk.worldbank.org/knowledgebase/articles/898590-country-api-queries) em páginas de cem registros. A página mantém o cursor em memória. A simulação separada da Farol permite repetir erros de entrega e [HTTP 429](https://www.rfc-editor.org/rfc/rfc6585#section-4) sem sobrecarregar o serviço público.
 - No [projeto P05](navegacao.html#/pt/grade/P05), o script Python interrompe uma passagem depois da linha 5 e faz dois replays completos em memória. A execução aprovada fornece os dados da auditoria DuckDB. Se não existir um resultado do aluno, o painel identifica o exemplo de referência. O relatório inclui as 21 decisões, duas chaves ativas, um marcador de exclusão e uma rejeição única. O procedimento de plantão requer revisão humana.
 
@@ -100,7 +100,7 @@ A [área 07](navegacao.html#/pt/grade/07.01) retoma [P05](navegacao.html#/pt/gra
 
 O diagrama calcula os tempos com duas vagas e simula a perda da última mensagem. O relógio do job dispara às 7h de 4 de fevereiro de 2026, em UTC−03. A janela de chegada dos dados vai das 10h às 10h30 do dia anterior, com fim exclusivo. A demonstração de concorrência compara duas escritas baseadas na mesma versão. O job Python usa um escritor local por vez. A infraestrutura e os ambientes na página são simulações.
 
-No [plantão P07](navegacao.html#/pt/grade/P07), o histórico de ações salvo no navegador permite retomar uma ocorrência após recarregar a página. O aluno consulta o recibo, recupera a execução e reconcilia o backfill. O kit tem uma cópia do [processador de ingestão](ingest/pipeline.py), os dados, o DAG, os testes e as definições de Docker e Terraform. O [guia de reprodução](delivery/README.md) explica como rodar o [kit](delivery/P07.zip) localmente. Python e DuckDB também executam no navegador. Os testes automáticos não avaliam a interpretação escrita.
+No [plantão P07](navegacao.html#/pt/grade/P07), o histórico temporário da aba permite retomar uma ocorrência após recarregar a página. O aluno consulta o recibo, recupera a execução e reconcilia o backfill. O kit tem uma cópia do [processador de ingestão](ingest/pipeline.py), os dados, o DAG, os testes e as definições de Docker e Terraform. O [guia de reprodução](delivery/README.md) explica como rodar o [kit](delivery/P07.zip) localmente. Python e DuckDB também executam no navegador. Os testes automáticos não avaliam a interpretação escrita.
 
 Para atualizar os arquivos após alterações, execute `python3 tools/dados_ingestao.py --write` e `python3 tools/dados_entrega.py --write`. Execute os mesmos comandos sem `--write` para conferir se os dados e o pacote estão sincronizados. A suíte `CHROMIUM=/caminho/do/chromium node tools/sql-web/check-delivery.mjs` usa o servidor e as dependências da área 03. Se o Chromium estiver instalado via Snap, defina `PLAYWRIGHT_DOWNLOADS` com uma pasta acessível pelo navegador e pelo Node.
 
@@ -244,3 +244,21 @@ Em produção, usar caminhos relativos à raiz do GitHub Pages como `pt/trilhas/
 3. **Diversificar implementações.** Usar uma mesma entrada para comparar duas ferramentas. Documentar o resultado equivalente e as diferenças de operação. Só então ampliar o catálogo de plataformas.
 
 Antes de avançar, pedir a um iniciante que encontre a primeira atividade, a um profissional que investigue “receita duplicada” e a alguém que use outra stack que encontre uma prática sem Databricks. Observar o primeiro clique, onde houve dúvida e se conseguem justificar uma decisão nova. São testes propostos. A validação em navegador não substitui essas sessões.
+
+### Plantão na Giro · laboratório distribuído opcional
+
+O mesmo conjunto de seis mensagens acompanha quatro projetos. Em [P07](navegacao.html#/pt/grade/P07), compare o retry do Dagster com a nova entrega do JetStream. Em [P09](navegacao.html#/pt/grade/P09), explique as sete recusas de acesso. Em [P11](navegacao.html#/pt/grade/P11), compare a troca de líder com a perda de maioria. Em [P12](navegacao.html#/pt/grade/P12), justifique a decisão de manter o valor anterior quando o extrato fecha só na soma.
+
+O [roteiro local](field/PT.md#plantão-na-giro--quando-um-servidor-cai) é opcional. Quem não pode executar o cluster usa a mesma interface com um [relatório de exemplo](field/cluster/example.json). A leitura do arquivo de até 64 KiB ocorre no navegador, sem envio ou registro no histórico da conta. O leitor confere o formato e as invariantes desta edição. Ele não autentica a origem do arquivo nem comprova a autoria de uma entrega.
+
+### Giro · do Kafka à publicação
+
+A questão em [P07](navegacao.html#/pt/grade/P07) é se o Financeiro pode trocar o lote mesmo depois de uma falha. Em P05, comece pelas réplicas e pelos offsets. Em P06, acompanhe duas partições até o Parquet. P07 abre na segunda tentativa de gravação, P10 na verificação do arquivo no Kubernetes. P11 e P12 pedem uma decisão por viagem e uma passagem de turno. A mesma atividade permite comparar o que se aprende com o [primeiro cluster](field/PT.md) e com o [kit Porto](field/porto/PT.md).
+
+A terceira investigação acompanha uma tarefa Spark perdida e dois processos que disputam a publicação. O aluno conta os eventos relidos e explica a resposta HTTP 412 antes de propor uma nova tentativa.
+
+Em P07, **Três ciclos** mostra o que acontece entre duas chegadas de dados. Os alunos conferem offsets e valores de cada ciclo. Em P09, **Acesso ao extrato** apresenta quatro requisições à API do K3s. O aluno explica a diferença entre 401 e 403 antes de sugerir uma mudança de permissão.
+
+Em **Retomar após a falha**, a primeira decisão é como investigar a diferença entre as posições do Kafka e do S3. A segunda exige comparar as viagens mesmo quando o total bate. A prévia corrigida ainda precisa ser conciliada com o extrato.
+
+O portal lê seis relatórios gravados ou o JSON escolhido pelo aluno. A validação confere a coerência do exercício, sem certificar autoria ou execução. O navegador não controla serviços locais. Os binários são baixados à parte, apenas na preparação solicitada pelo aluno. Na raiz do repositório, use `make porto-setup` uma vez e `make porto-check` para os seis cenários. O CI comum valida os exemplos, o ZIP e a interface sem subir infraestrutura.

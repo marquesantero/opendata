@@ -1,0 +1,106 @@
+{
+  "format": "porto-v1",
+  "mode": "incident",
+  "kafka": {
+    "initial": 2,
+    "replacement": 3,
+    "isr": [
+      3,
+      2,
+      3
+    ],
+    "offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "airflow": {
+    "bronze": 2,
+    "release": 1,
+    "silver": 1,
+    "verify": 1
+  },
+  "bronze": {
+    "next_offsets": [
+      4,
+      2
+    ],
+    "reused": 1,
+    "objects": 2
+  },
+  "silver": {
+    "rows": [
+      [
+        "A7",
+        1200
+      ],
+      [
+        "B8",
+        1200
+      ]
+    ],
+    "input": 6,
+    "executors": 2,
+    "versions": 5,
+    "recovery": {
+      "partition": 1,
+      "reads": [
+        1,
+        2
+      ],
+      "events_read": 8,
+      "retries": 1,
+      "workers_seen": 3
+    },
+    "sha256": "d4c7891b8a97aa553ebf28a75cefa1f7188cfd1526557a3cb4a28f4360502af3"
+  },
+  "verify": {
+    "rows": [
+      [
+        "A7",
+        1200
+      ],
+      [
+        "B8",
+        1200
+      ]
+    ],
+    "matches": true,
+    "statement": 2400
+  },
+  "release": {
+    "decision": "published",
+    "visible": 2400,
+    "race": {
+      "status": {
+        "A": 200,
+        "B": 412
+      },
+      "winner": "A",
+      "base": 0,
+      "visible_batch": 1
+    }
+  }
+}

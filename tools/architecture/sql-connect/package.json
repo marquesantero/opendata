@@ -1,0 +1,1 @@
+{"name":"opendata-enrollment-pilot","private":true,"type":"module","dependencies":{"@firebase/app":"0.14.11","@firebase/auth":"1.13.0"}}

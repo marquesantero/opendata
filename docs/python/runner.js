@@ -2,6 +2,10 @@
 const PythonRunner=(()=>{
  const loads=new Map()
  function load(file){
+  if(file==='runtime'&&typeof RuntimeCache!=='undefined'&&window.crypto?.subtle){
+   if(!loads.has('runtime'))loads.set('runtime',RuntimeCache.load('python').catch(error=>{loads.delete('runtime');throw error}))
+   return loads.get('runtime')
+  }
   if(!loads.has(file))loads.set(file,new Promise((ok,no)=>{
    const script=document.createElement('script')
    script.src='python/'+file+'.js'

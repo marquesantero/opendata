@@ -1,0 +1,459 @@
+{
+  "format": "giro-v1",
+  "runs": [
+    {
+      "scenario": "normal",
+      "cluster": {
+        "leader": "west",
+        "elected": "west",
+        "replicas": 3,
+        "messages": 6,
+        "denied": 2,
+        "unconfirmed": []
+      },
+      "pipeline": {
+        "audit": [
+          {
+            "seq": 1,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "observed"
+          }
+        ],
+        "settlement": [
+          {
+            "seq": 1,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "repeat"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "new"
+          }
+        ],
+        "reconcile": {
+          "decision": "clear",
+          "cents": 2400,
+          "statement_cents": 2400,
+          "quarantine": 0
+        },
+        "publish": "published",
+        "retries": []
+      },
+      "versions": 5,
+      "visible": 2400,
+      "denied": 5
+    },
+    {
+      "scenario": "failure",
+      "cluster": {
+        "leader": "west",
+        "elected": "east",
+        "replicas": 3,
+        "messages": 6,
+        "denied": 2,
+        "unconfirmed": []
+      },
+      "pipeline": {
+        "audit": [
+          {
+            "seq": 1,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "observed"
+          }
+        ],
+        "settlement": [
+          {
+            "seq": 1,
+            "delivery": 2,
+            "outcome": "repeat"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "repeat"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "new"
+          }
+        ],
+        "reconcile": {
+          "decision": "clear",
+          "cents": 2400,
+          "statement_cents": 2400,
+          "quarantine": 0
+        },
+        "publish": "published",
+        "retries": [
+          "settlement"
+        ]
+      },
+      "versions": 5,
+      "visible": 2400,
+      "denied": 5
+    },
+    {
+      "scenario": "quorum",
+      "cluster": {
+        "leader": "north",
+        "elected": "east",
+        "replicas": 3,
+        "messages": 6,
+        "denied": 2,
+        "unconfirmed": [
+          4
+        ]
+      },
+      "pipeline": {
+        "audit": [
+          {
+            "seq": 1,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "observed"
+          }
+        ],
+        "settlement": [
+          {
+            "seq": 1,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "repeat"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "new"
+          }
+        ],
+        "reconcile": {
+          "decision": "clear",
+          "cents": 2400,
+          "statement_cents": 2400,
+          "quarantine": 0
+        },
+        "publish": "published",
+        "retries": []
+      },
+      "versions": 5,
+      "visible": 2400,
+      "denied": 5
+    },
+    {
+      "scenario": "conflict",
+      "cluster": {
+        "leader": "north",
+        "elected": "north",
+        "replicas": 3,
+        "messages": 7,
+        "denied": 2,
+        "unconfirmed": []
+      },
+      "pipeline": {
+        "audit": [
+          {
+            "seq": 1,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 7,
+            "delivery": 1,
+            "outcome": "observed"
+          }
+        ],
+        "settlement": [
+          {
+            "seq": 1,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "repeat"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 7,
+            "delivery": 1,
+            "outcome": "conflict"
+          }
+        ],
+        "reconcile": {
+          "decision": "conflict",
+          "cents": 2400,
+          "statement_cents": 2400,
+          "quarantine": 1
+        },
+        "publish": "hold",
+        "retries": []
+      },
+      "versions": 5,
+      "visible": 1800,
+      "denied": 5
+    },
+    {
+      "scenario": "mismatch",
+      "cluster": {
+        "leader": "east",
+        "elected": "east",
+        "replicas": 3,
+        "messages": 6,
+        "denied": 2,
+        "unconfirmed": []
+      },
+      "pipeline": {
+        "audit": [
+          {
+            "seq": 1,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "observed"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "observed"
+          }
+        ],
+        "settlement": [
+          {
+            "seq": 1,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 2,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 3,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 4,
+            "delivery": 1,
+            "outcome": "new"
+          },
+          {
+            "seq": 5,
+            "delivery": 1,
+            "outcome": "repeat"
+          },
+          {
+            "seq": 6,
+            "delivery": 1,
+            "outcome": "new"
+          }
+        ],
+        "reconcile": {
+          "decision": "mismatch",
+          "cents": 2400,
+          "statement_cents": 2400,
+          "quarantine": 0
+        },
+        "publish": "hold",
+        "retries": []
+      },
+      "versions": 5,
+      "visible": 1800,
+      "denied": 5
+    }
+  ]
+}

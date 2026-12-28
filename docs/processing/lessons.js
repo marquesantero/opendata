@@ -1,5 +1,5 @@
 const ProcessLessons=(()=>{
- const topics=['medição memória CPU profiling benchmark materialização worker','partição slot agendamento escalonamento parallelism tarefa worker','shuffle broadcast rede join memória plano dimensão','skew hot key pré-agregação partial sum count salting','streaming microbatch batch event time arrival tempo janela','watermark estado atraso late data checkpoint recuperação flush','painel revisão reconciliação SLA política dashboard reconciliation']
+ const topics=['medição memória CPU profiling benchmark materialização worker','partição slot agendamento escalonamento parallelism tarefa worker','shuffle broadcast rede join memória plano dimensão','skew hot key pré-agregação partial sum count salting','streaming microbatch batch event time arrival tempo janela','watermark estado atraso late data checkpoint recuperação flush','painel revisão reconciliação SLA política dashboard reconciliation Giro Porto Kafka KRaft Airflow Spark Kubernetes K3s S3 SeaweedFS Parquet worker ETag If-Match 412 concorrência concurrent writers']
  const csv=`CREATE VIEW orders AS SELECT * FROM read_csv('orders.csv',
  types={'store_id':'VARCHAR','amount':'DECIMAL(12,2)'});`
  const events=`LOAD json;

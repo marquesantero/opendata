@@ -1,0 +1,16 @@
+{
+  "format": "porto-v1",
+  "mode": "identity",
+  "kubernetes": {
+    "node_count": 1,
+    "rejected": 1,
+    "accepted": 1,
+    "sha256": "85fd3fbee1b7fd47302b822e93f27f934a2012c0d9764712a1509fae8acd4b43",
+    "access": {
+      "reader_read": 200,
+      "reader_list": 403,
+      "visitor_read": 403,
+      "other-app_read": 401
+    }
+  }
+}

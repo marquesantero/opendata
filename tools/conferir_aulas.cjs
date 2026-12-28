@@ -23,7 +23,7 @@ const view=key=>Farol.page(key,'')
 `
 function setup(lang,state){
  return runInNewContext(src+'\n'+defs,{
-  lang,document:{addEventListener(){}},localStorage:{getItem(){return JSON.stringify(state)}}
+  lang,document:{addEventListener(){}},sessionStorage:{getItem(){return JSON.stringify(state)}}
  })
 }
 for(const lang of [0,1]){

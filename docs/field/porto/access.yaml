@@ -1,0 +1,24 @@
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: read-batch
+  namespace: porto
+rules:
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    resourceNames: ["batch"]
+    verbs: ["get"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: finance-batch
+  namespace: porto
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: read-batch
+subjects:
+  - kind: Group
+    apiGroup: rbac.authorization.k8s.io
+    name: "oidc:finance"

@@ -1,0 +1,87 @@
+{
+  "format": "porto-v1",
+  "mode": "mismatch",
+  "kafka": {
+    "initial": 3,
+    "replacement": 1,
+    "isr": [
+      3,
+      2,
+      3
+    ],
+    "offsets": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        0
+      ],
+      [
+        1,
+        1
+      ]
+    ]
+  },
+  "airflow": {
+    "bronze": 2,
+    "release": 1,
+    "silver": 1,
+    "verify": 1
+  },
+  "bronze": {
+    "next_offsets": [
+      4,
+      2
+    ],
+    "reused": 1,
+    "objects": 2
+  },
+  "silver": {
+    "rows": [
+      [
+        "A7",
+        1200
+      ],
+      [
+        "B8",
+        1200
+      ]
+    ],
+    "input": 6,
+    "executors": 2,
+    "versions": 5,
+    "sha256": "0f107479cd848e7c92c6a4e098c5d36b75f38379a5ee909c738348087f90bf8c"
+  },
+  "verify": {
+    "rows": [
+      [
+        "A7",
+        1300
+      ],
+      [
+        "B8",
+        1100
+      ]
+    ],
+    "matches": false,
+    "statement": 2400
+  },
+  "release": {
+    "decision": "hold",
+    "visible": 1800
+  }
+}

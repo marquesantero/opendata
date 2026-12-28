@@ -32,9 +32,16 @@ Use Node 22.22.1, Python 3.13 e GNU Make. Execute na raiz.
 
 - `make setup` instala os dois lockfiles e o Chromium. Para um navegador já instalado, use `CHROMIUM=/caminho/do/chromium make browser` após instalar as dependências npm.
 - `make kits` regenera os arquivos em ordem de dependência, inclusive os ZIPs em inglês. Revise o diff e rode `make check`.
+- Se mudar os termos de busca das aulas, execute `node tools/workshop-index.cjs --write`. `make check` confere o índice bilíngue e os hashes dos motores. Verifique as dependências de novos scripts em `workshopFiles` e teste o acesso direto à área. Ao mudar a licença do projeto, atualize também a cópia do kit Giro em `docs/field/LICENSE`.
 - Ao atualizar um runtime, fixe a versão no pacote e no lockfile, confira as licenças e extensões e rode `make runtimes`. Revise o diff antes do commit. Use `make verify` para reconstruir em uma pasta temporária, comparar com os arquivos do portal e rodar os testes de navegador. O JavaScript e os avisos são conferidos byte a byte. A verificação do DuckDB compara o SHA-256 de cada módulo WebAssembly descompactado, pois distribuições da mesma versão do Node podem usar compactadores diferentes.
 - `make online` também consulta IBGE e Banco Mundial. Essa etapa roda semanalmente, separada da publicação. Registre serviço e horário quando uma consulta falhar.
 - Os antigos Open-Data-*.zip na raiz são cópias locais ignoradas. Confira o conteúdo de cada cópia antes de removê-la manualmente. Preserve os kits versionados dentro de docs.
 - Ao contribuir, confirme que pode disponibilizar seu trabalho nos termos de [LICENSE](LICENSE). Não inclua dados de alunos ou segredos.
 
 Run `make setup`, then `make verify` on a clean checkout. Use `make kits` for fixtures and `make runtimes` for editor and runtime updates. Review generated changes before committing. The separate `make online` check uses live public APIs. Contributions must be compatible with [LICENSE](LICENSE).
+
+## Cluster local da Giro / Local Giro cluster
+
+Na raiz, rode `make giro-setup` para instalar as dependências em `.venv/giro` e `make giro-check` para executar os cinco cenários. Consulte os [requisitos de isolamento](docs/field/PT.md#preparação-no-computador). A instalação precisa de internet. O teste usa somente loopback em uma rede temporária. Não precisa de serviços hospedados. O relatório fica em `.venv/giro/evidence-all.json`. Ao alterar o contrato, compare o resultado com `docs/field/cluster/example.json` e aceite a variação dos líderes eleitos. Preserve apenas evidências sintéticas, sem logs, credenciais ou diretórios de dados.
+
+Run `make giro-setup` once from the repository root, then `make giro-check`. See the [Linux requirements](docs/field/EN.md#prepare-your-computer). Setup downloads pinned dependencies. The five scenarios run inside a temporary loopback network. The standard `make check` verifies packaging and sample data without installing the cluster. The browser suite checks local file handling, feedback, contrast and downloaded kit contents.

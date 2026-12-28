@@ -17,7 +17,8 @@ const Field=(()=>{
   ][i]
  }
  async function files(){
-  const keys=['acceptance.py','submission.py','trips.csv','bank.csv','warehouse.py','spark_lab.py','dbt_project.yml','profiles.yml','models/stg_events.sql','models/active.sql','tests/conflict.sql','tests/total.sql',t('PT','EN')+'.md']
+  const keys=['LICENSE','dispatch.py','acceptance.py','submission.py','trips.csv','bank.csv','warehouse.py','spark_lab.py','dbt_project.yml','profiles.yml','models/stg_events.sql','models/active.sql','tests/conflict.sql','tests/total.sql',t('PT','EN')+'.md']
+  for(const name of ['lab.py','sandbox.py','worker.py','pipeline.py','access.sql','requirements.in','requirements.lock'])keys.push('cluster/'+name)
   return Object.fromEntries(await Promise.all(keys.map(async k=>{
    const r=await fetch('field/'+k)
    if(!r.ok)throw Error()
@@ -49,11 +50,13 @@ const Field=(()=>{
    <div class="odChoices">${final?'<button data-check>'+t('Rodar 10 testes','Run 10 tests')+'</button>':''}<button data-pack>${t('Baixar kit com meus arquivos','Download kit with my files')}</button></div>
    <pre role="status"></pre>`
   article.append(box)
+  if(['P07','P09','P11','P12'].includes(key))GiroReport.mount(article,box)
+  if(["P05","P06","P07","P09","P10","P11","P12"].includes(key))Porto.mount(article,key)
   const out=box.querySelector('[role=status]'),[code,note]=box.querySelectorAll('textarea')
   let data
   function draft(el,key,initial){
-   try{el.value=localStorage.getItem(key)??initial}catch{el.value=initial}
-   el.oninput=()=>{out.textContent='';try{localStorage.setItem(key,el.value)}catch{out.textContent=t('Baixe sua cópia antes de sair.','Download a copy before leaving.')}}
+   try{el.value=sessionStorage.getItem(key)??initial}catch{el.value=initial}
+   el.oninput=()=>{out.textContent='';try{sessionStorage.setItem(key,el.value)}catch{out.textContent=t('Baixe sua cópia antes de sair.','Download a copy before leaving.')}}
   }
   async function prepare(){
    if(data)return
@@ -78,10 +81,10 @@ const Field=(()=>{
    try{
     await load()
     if(b.hasAttribute('data-pack')){
-     const content={...data,LICENSE:productKit.LICENSE}
+     const content={...data}
      if(final){content['submission.py']=code.value;content[t('DECISAO.md','DECISION.md')]=note.value}
      const a=document.createElement('a')
-     a.href=URL.createObjectURL(Capstone.zip(content));a.download='Giro-'+key+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+     a.href=URL.createObjectURL(kitZip(content));a.download='Giro-'+key+'.zip';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
     }else{
      const source=code.value
      out.textContent=t('Rodando os testes…','Running tests…')

@@ -9,6 +9,11 @@ try{
  const errors=[]
  p.on('pageerror',e=>errors.push(e.message))
  for(const lang of ['pt','en']){
+  await p.goto(base+'#/'+lang+'/grade/P05')
+  await p.click('.field summary')
+  const [kit]=await Promise.all([p.waitForEvent('download'),p.click('[data-pack]')])
+  assert.equal(kit.suggestedFilename(),'Giro-P05.zip')
+  if(lang==='pt')assert.equal(await p.evaluate(()=>typeof Capstone),'undefined')
   await p.goto(base+'#/'+lang+'/grade/08.06')
   await p.click('.investigation summary')
   await p.click('[data-decision="2"]')
@@ -40,7 +45,7 @@ try{
   const parts=[]
   for await(const bytes of await download.createReadStream())parts.push(bytes)
   const zip=Buffer.concat(parts)
-  for(const name of ['LICENSE','README.md','acceptance.py','models/active.sql','tests/conflict.sql',solution,lang==='pt'?'DECISAO.md':'DECISION.md'])assert.ok(zip.includes(name))
+  for(const name of ['LICENSE','dispatch.py','README.md','acceptance.py','models/active.sql','tests/conflict.sql',solution,lang==='pt'?'DECISAO.md':'DECISION.md'])assert.ok(zip.includes(name))
  }
  assert.deepEqual(errors,[])
  console.log('Giro PT/EN · LGPD · first failure · correction · handoff OK')

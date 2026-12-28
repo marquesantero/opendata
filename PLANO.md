@@ -1,6 +1,14 @@
 # Plano de evolução do Open Data
 
-O aluno precisa conseguir partir de uma compra, construir uma solução e defendê-la quando mudam os dados. A próxima versão mantém a Rede Farol, as rotas compartilhadas e o acesso sem conta. Acompanhe as entregas no [roadmap](ROADMAP.md).
+O aluno precisa conseguir partir de uma compra, construir uma solução e defendê-la quando mudam os dados. A Rede Farol é o fio condutor das aulas. Qualquer pessoa pode abrir um link compartilhado e praticar sem conta. Acompanhe as entregas no [roadmap](ROADMAP.md).
+
+## Continuidade dos estudos
+
+O histórico começa quando o aluno entra na conta. Ele pode marcar aulas, revisar uma decisão e retomar os estudos em outro aparelho. A matrícula é opcional. No piloto, o Firebase autentica o aluno, o Firestore guarda o perfil e o progresso, e o PostgreSQL do [SQL Connect](tools/architecture/sql-connect/README.md) registra a matrícula. Código, arquivos e respostas abertas ficam no aparelho. O orçamento adicional é de R$ 0.
+
+Na área 11, o próprio portal servirá de estudo de caso. O aluno investigará uma matrícula sem confirmação, decidirá se pode repetir a operação e avaliará o que continua funcionando quando um dos serviços fica indisponível.
+
+A [arquitetura proposta](ARQUITETURA.md) define quais dados ficam no navegador e como separar perfis. O [guia de operação](OPERACAO.md) descreve os limites, as simulações, os testes de aceite e como manter as aulas disponíveis se a sincronização parar. A avaliação com alunos continua no [protocolo pedagógico](PILOTO.md).
 
 ## Como vamos verificar as duas revisões
 

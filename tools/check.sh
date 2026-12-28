@@ -2,6 +2,14 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 node tools/grade.cjs
+node tools/workshop-index.cjs
+node tools/architecture/check-continuity.mjs
+node tools/architecture/check-budget.mjs
+node tools/architecture/check-pilot-week.mjs
+node tools/architecture/sql-connect/check-sync-scenarios.mjs
+node tools/architecture/sql-connect/check-window.mjs
+python3 tools/architecture/check_android_preview.py
+python3 tools/architecture/check_sync_devices.py
 node tools/conferir_mapa.cjs
 node tools/conferir_aulas.cjs
 node tools/conferir_python.cjs

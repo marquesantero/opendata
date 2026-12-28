@@ -1,0 +1,13 @@
+# Only predefined operations in pilot are available to clients.
+type Enrollment @table(name: "enrollment", key: ["learnerUid", "trackId", "edition"]) {
+  learnerUid: String! @col(name: "learner_uid")
+  trackId: String! @col(name: "track_id")
+  edition: String!
+  enrolledAt: Timestamp! @col(name: "enrolled_at") @default(expr: "request.time")
+}
+
+# Admin-managed invitation. No client may add or extend membership.
+type PilotMember @table(name: "pilot_member", key: ["learnerUid"]) {
+  learnerUid: String! @col(name: "learner_uid")
+  expiresAt: Timestamp! @col(name: "expires_at")
+}

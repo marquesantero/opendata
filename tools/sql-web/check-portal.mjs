@@ -19,6 +19,7 @@ try{
  assert.match(await p.innerText('.count'),/resultado/)
  await p.locator('dialog input').fill('LGPD')
  await p.waitForSelector('.results a[href$="09.05"]')
+ assert.equal(await p.evaluate(()=>scripts.size),0)
  await p.keyboard.press('Escape')
  assert.equal(await p.locator('dialog[open]').count(),0)
  await p.evaluate(readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8'))
@@ -41,19 +42,16 @@ try{
  await p.locator('[data-ready="0"]').first().evaluate(el=>el.click())
  assert.match(await p.locator('.studyGuide [role=status]').first().textContent(),/01.01/)
  await p.evaluate(async()=>{
-  localStorage.setItem('open-data.sql.v1.report','select 5')
-  localStorage.setItem('unrelated','ignore')
+  if(Learning.book!==null)throw Error('guest notebook')
+  await Progress.backup().then(()=>{throw Error('guest export')},err=>assertGuest(err))
+  function assertGuest(err){if(err.message!=='session')throw err}
+  try{Progress.restore({});throw Error('guest import')}catch(err){assertGuest(err)}
+  await loadWorkshops(5)
   const f=await IngestBench.operate('new',{name:'sample.jsonl',text:IngestBench.example()})
   const saved=await IngestBench.operate('commit',null,f.revision)
-  const b=await Progress.backup()
-  if(b.values.unrelated)throw Error('scope')
+  if(saved.pos!==3||!sessionStorage.getItem('open-data.ingest-bench.BRL'))throw Error('temporary workbench')
   await IngestBench.operate('delete',null,saved.revision)
-  localStorage.removeItem('open-data.sql.v1.report')
-  await Progress.restore(b)
-  const loaded=await IngestBench.operate('read')
-  if(loaded.pos!==3||loaded.raw!==saved.raw||localStorage.getItem('open-data.sql.v1.report')!=='select 5')throw Error('restore')
-  try{await Progress.restore({...b,values:{unrelated:'bad'}});throw Error('accepted')}catch(e){if(e.message==='accepted')throw e}
-  if(localStorage.getItem('unrelated')!=='ignore')throw Error('invalid backup')
+  if(Object.keys(localStorage).some(k=>k.startsWith('open-data.study.')))throw Error('guest persisted')
  })
  await p.goto(base+'#/en/grade/03.01/world')
  await p.waitForSelector('#sample')
@@ -69,5 +67,5 @@ try{
  assert.ok((await p.innerText('.pyResult table')).includes(tag))
  assert.equal(await p.locator('[data-od-marker]').count(),0)
  assert.deepEqual(errors,[])
- console.log('Axe · 3 themes · navigation · backup · 61 references · CSV OK')
+ console.log('Axe · 3 themes · navigation · guest privacy · 61 references · CSV OK')
 }finally{await browser.close()}
