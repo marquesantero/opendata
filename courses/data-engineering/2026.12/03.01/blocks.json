@@ -1,16 +1,127 @@
 {
-  "orders":{"type":"dataset","title":{"pt":"Pedidos da Farol","en":"Farol orders"},"columns":["id","amount","canceled"],"rows":[[1001,120,0],[1002,80,0],[1003,50,1]]},
-  "paid":{
-    "type":"sql","title":{"pt":"Mostre os pedidos válidos em ordem de código.","en":"Show valid orders in order of ID."},
-    "dataset":"orders",
-    "starter":"SELECT id, amount\nFROM orders\nWHERE canceled = 1\nORDER BY id;","expected":[[1001,120],[1002,80]],
-    "hint":{"pt":"A condição atual seleciona o cancelamento. Troque o 1 por 0 e mantenha ORDER BY id.","en":"The current condition selects the cancellation. Change 1 to 0 and keep ORDER BY id."},
-    "feedback":{"pt":"Os pedidos 1001 e 1002 somam R$ 200. O cancelamento ficou de fora.","en":"Orders 1001 and 1002 add up to $200. The canceled order is excluded."}
+  "orders": {
+    "resource": "orders@1"
   },
-  "sequence":{
-    "type":"order","title":{"pt":"Coloque as partes da consulta na ordem em que você as escreve.","en":"Arrange the clauses in the order you write them."},
-    "items":[{"pt":"SELECT id, amount","en":"SELECT id, amount"},{"pt":"FROM orders","en":"FROM orders"},{"pt":"WHERE canceled = 0","en":"WHERE canceled = 0"},{"pt":"ORDER BY id","en":"ORDER BY id"}],
-    "hint":{"pt":"Comece escolhendo as colunas. Depois indique a tabela, filtre os pedidos e ordene o resultado.","en":"Start with the columns. Then name the table, filter the orders and sort the result."},
-    "feedback":{"pt":"Você montou a consulta que a equipe pode conferir com o caixa.","en":"You built a query the team can check against the till."}
+  "paid": {
+    "type": "sql",
+    "title": {
+      "pt": "Mostre os pedidos válidos em ordem de código.",
+      "en": "Show valid orders in order of ID."
+    },
+    "dataset": "orders",
+    "starter": "SELECT id, amount\nFROM orders\nWHERE canceled = 1\nORDER BY id;",
+    "expected": [
+      [
+        1001,
+        120
+      ],
+      [
+        1002,
+        80
+      ]
+    ],
+    "hint": {
+      "pt": "A condição atual seleciona o cancelamento. Troque o 1 por 0 e mantenha ORDER BY id.",
+      "en": "The current condition selects the cancellation. Change 1 to 0 and keep ORDER BY id."
+    },
+    "feedback": {
+      "pt": "Os pedidos 1001 e 1002 somam R$ 200. O cancelamento ficou de fora.",
+      "en": "Orders 1001 and 1002 add up to $200. The canceled order is excluded."
+    },
+    "cases": [
+      {
+        "label": {
+          "pt": "Preços iguais",
+          "en": "Equal prices"
+        },
+        "hint": {
+          "pt": "Duas vendas custam o mesmo. Preserve os dois códigos e retire apenas o cancelamento.",
+          "en": "Two sales have the same price. Keep both IDs and remove only the cancellation."
+        },
+        "rows": [
+          [
+            19,
+            80,
+            0
+          ],
+          [
+            12,
+            80,
+            0
+          ],
+          [
+            11,
+            25,
+            1
+          ]
+        ],
+        "expected": [
+          [
+            12,
+            80
+          ],
+          [
+            19,
+            80
+          ]
+        ]
+      },
+      {
+        "label": {
+          "pt": "Todos cancelados",
+          "en": "All canceled"
+        },
+        "hint": {
+          "pt": "Neste lote, nenhuma venda deve passar pelo filtro.",
+          "en": "No sales should pass the filter in this batch."
+        },
+        "rows": [
+          [
+            12,
+            65,
+            1
+          ],
+          [
+            13,
+            4,
+            1
+          ]
+        ],
+        "expected": []
+      }
+    ]
+  },
+  "sequence": {
+    "type": "order",
+    "title": {
+      "pt": "Coloque as partes da consulta na ordem em que você as escreve.",
+      "en": "Arrange the clauses in the order you write them."
+    },
+    "items": [
+      {
+        "pt": "SELECT id, amount",
+        "en": "SELECT id, amount"
+      },
+      {
+        "pt": "FROM orders",
+        "en": "FROM orders"
+      },
+      {
+        "pt": "WHERE canceled = 0",
+        "en": "WHERE canceled = 0"
+      },
+      {
+        "pt": "ORDER BY id",
+        "en": "ORDER BY id"
+      }
+    ],
+    "hint": {
+      "pt": "Comece escolhendo as colunas. Depois indique a tabela, filtre os pedidos e ordene o resultado.",
+      "en": "Start with the columns. Then name the table, filter the orders and sort the result."
+    },
+    "feedback": {
+      "pt": "Você montou a consulta que a equipe pode conferir com o caixa.",
+      "en": "You built a query the team can check against the till."
+    }
   }
 }

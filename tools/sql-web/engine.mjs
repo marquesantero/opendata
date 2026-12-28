@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {lesson} from '../courses/build.mjs'
 import {chromium} from 'playwright-core'
 
 const base=process.argv[2]
@@ -43,8 +45,9 @@ try{
   assert.match(await p.innerText('.paging span'),/2 of 2/)
   await p.evaluate(readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8'))
   const violations=[]
-  for(const unit of ['01.01','02.01','03.01']){
+  for(const unit of ['01.01','02.01','03.01','P01']){
     await go('en',unit)
+    if(unit==='02.01'||unit==='03.01')await p.waitForSelector('.cm-editor')
     for(const theme of ['light','dark','pink']){
       await p.selectOption('header select',theme)
       for(const width of [320,768,1180]){
@@ -59,7 +62,7 @@ try{
   if(violations.length)console.log(JSON.stringify(violations).slice(0,1550))
   assert(!requests.some(x=>/runtime\.js|runner\.js/.test(x)))
   for(const lang of ['pt','en']){
-    for(const [id,solution,expected] of [['02.01','orders=[120,80]\nprint(sum(orders))','200'],['03.01','SELECT id, amount FROM orders WHERE canceled=0 ORDER BY id','1002']]){
+    for(const [id,solution,expected] of [['02.01','def total(orders):\n    return sum(orders)\nprint(total([120,80]))','200'],['03.01','SELECT id, amount FROM orders WHERE canceled=0 ORDER BY id','1002']]){
       await go(lang,id)
       if(id==='03.01'){
         if(lang==='pt')await click('th:nth-child(2) button')
@@ -71,13 +74,27 @@ try{
         assert.equal(await p.locator('tbody tr').count(),1)
         await p.fill('[type=search]','')
       }
-      await click('.editor button:last-child')
+      await p.waitForSelector('.cm-editor')
+      await p.locator('.cm-content').focus()
+      await p.keyboard.press('Escape')
+      await p.keyboard.press('Tab')
+      assert.ok(await p.evaluate(()=>document.activeElement.matches('.editor .btn')))
+      await click('.editor .options button:last-child')
       await click('.editor .btn')
       await check('.editor .retry')
+      if(lang==='pt'){
+        await p.locator('.cm-content').press('Control+a')
+        await p.keyboard.insertText(id==='02.01'?'def total(orders): return 200\nprint(200)':'SELECT 1001,120 UNION ALL SELECT 1002,80')
+        await p.locator('.cm-content').press('Control+Enter')
+        await check('.testCases details:nth-child(2).missed')
+        assert.match(await p.innerText('.testCases .missed'),/iguais/)
+      }
+      await click('.editorTools button')
       await p.fill('textarea',solution)
       await click('.editor .btn')
       await check('.editor .right')
       assert.ok((await p.innerText('.terminal')).includes(expected))
+      assert.equal(await p.locator('.matched').count(),3)
     }
   }
   await click('.moves + .btn')
@@ -85,6 +102,81 @@ try{
   for(let n=4;n>1;n--)await p.press('.moves li:nth-child('+n+') button:first-of-type','Enter')
   await click('.moves + .btn')
   await check('[data-activity=sequence] .right')
+  for(const lang of ['en','pt']){
+    await go(lang,'P01')
+    await p.press('.pair:nth-child(2)','Enter')
+    assert.equal(await p.locator('.ledger tbody tr').count(),2)
+    assert.match(await p.innerText('.ledger .response'),/40/)
+    await click('.ledger .filterLine button')
+    assert.equal(await p.locator('.ledger tbody tr').count(),8)
+    if(lang==='en'){
+      await click('.reconcile .btn')
+      await check('.reconcile .retry')
+      await click('.records button:nth-child(3)')
+      await p.press('.records button:nth-child(7)','Space')
+      await click('.reconcile .btn')
+    }
+    await check('.reconcile .right')
+    await click('.reconcile .filterLine button')
+    assert.equal(await p.locator('.records button:visible').count(),2)
+    await click('.reconcile .filterLine button')
+    await click('.threshold .options button')
+    await check('.threshold .retry')
+    await p.press('.threshold input','ArrowRight')
+    assert.equal(await p.inputValue('.threshold input'),'25')
+    await check('.threshold .right')
+    await click('.threshold .options button:last-child')
+    await check('.threshold .right')
+    await click('.threshold summary')
+    await click('.corrections button')
+    assert.match(await p.innerText('.threshold > p'),/12[,.]5%/)
+    await click('.corrections button:last-child')
+    assert.match(await p.innerText('.threshold > p'),/0 \/ 8/)
+    await click('.corrections button:last-child')
+    await click('.corrections button')
+    await click('.threshold summary')
+  }
+  await click('header .galleryLink')
+  await check('.sampleList')
+  const types=await p.locator('.sampleList a').evaluateAll(list=>list.map(a=>a.dataset.type))
+  assert.equal(types.length,14)
+  await p.evaluate(()=>document.documentElement.style.zoom='200%')
+  assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await p.evaluate(()=>document.documentElement.style.zoom='')
+  await p.fill('.sampleRail input','conciliacao')
+  assert.equal(await p.locator('.sampleList a:visible').count(),1)
+  await p.fill('.sampleRail input','')
+  for(const lang of ['pt','en'])for(const type of types){
+    await p.goto(base+'#/'+lang+'/@blocks/'+type)
+    await p.waitForSelector('html[lang^='+lang+'] .sampleList [aria-current][data-type="'+type+'"]')
+    await click('.sourceView summary')
+    assert.ok((await p.locator('.sourceView pre').first().innerText()).trim().length>0)
+  }
+  for(const [lang,type] of [['pt','compare'],['en','sql']]){
+    await p.goto(base+'#/'+lang+'/@blocks/'+type)
+    await p.waitForSelector('html[lang^='+lang+'] .sampleList [aria-current][data-type="'+type+'"]')
+    await click('.draft summary')
+    for(const input of await p.locator('.draftFields input').all()){
+      const name=await input.getAttribute('name')
+      await input.fill(name==='id'?'09.09':name==='minutes'?'12':'Test '+name)
+    }
+    const waiting=p.waitForEvent('download')
+    await click('.draftFields .btn')
+    const zip=await (await waiting).path()
+    const files=JSON.parse(execFileSync('python3',['-c','import zipfile,sys,json; f=zipfile.ZipFile(sys.argv[1]); print(json.dumps({n:f.read(n).decode() for n in f.namelist()}))',zip]))
+    const unit=JSON.parse(files['unit.json'])
+    assert.equal(unit.status,'draft')
+    assert.equal(unit.minutes,12)
+    for(const l of ['pt','en']){
+      const parts=lesson(files['09.09/'+l+'.md'],JSON.parse(files['09.09/blocks.json']),l)
+      assert.equal(parts.at(-1).type,type)
+    }
+  }
+  await go('en','02.01')
+  await p.waitForSelector('.cm-editor')
+  await click('.editor .btn')
+  await go('en','03.01')
+  assert.equal(await p.locator('.editor .right').count(),1)
   await p.setViewportSize({width:320,height:800})
   await click('.expand')
   await click('.lessons a')
@@ -119,5 +211,5 @@ try{
   }
   assert.deepEqual(errors,[])
   assert.equal(violations.length,0)
-  console.log('Engine · three practices · PT/EN · SQL and Python workers · themes, 320–1180 px, keyboard, axe, on-demand loading, retry and no external requests OK')
+  console.log('Engine · four practices · 14 gallery samples per language · three test cases per runtime · PT/EN · SQL and Python workers · themes, 320–1180 px, keyboard, axe, on-demand loading, retry and no external requests OK')
 }finally{await browser.close()}

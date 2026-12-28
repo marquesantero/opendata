@@ -1,4 +1,4 @@
-A colleague added up the amounts from the item report. Run the program and see if it matches the amount in the till.
+The list already has one entry per order. A colleague wrote a function called `total`. The till received **$200**, but the program shows a different amount. Run it and inspect the line starting with `return`.
 
 :::total
 

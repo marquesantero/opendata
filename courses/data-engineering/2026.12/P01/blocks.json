@@ -1,0 +1,27 @@
+{
+  "stores": {
+    "type": "chart",
+    "title": {"pt":"Fechamento por loja","en":"Sales by store"},
+    "groups": {
+      "pier":{"pt":"Cais","en":"Pier"},"bay":{"pt":"Enseada","en":"Bay"},
+      "beach":{"pt":"Praia","en":"Beach"},"port":{"pt":"Porto","en":"Harbor"}
+    },
+    "rows":[
+      {"id":"1001","group":"pier","paid":120,"recorded":120},
+      {"id":"1002","group":"pier","paid":80,"recorded":80},
+      {"id":"1003","group":"bay","paid":100,"recorded":140},
+      {"id":"1004","group":"bay","paid":160,"recorded":160},
+      {"id":"1005","group":"beach","paid":80,"recorded":80},
+      {"id":"1006","group":"beach","paid":60,"recorded":60},
+      {"id":"1007","group":"port","paid":170,"recorded":130},
+      {"id":"1008","group":"port","paid":90,"recorded":90}
+    ]
+  },
+  "mismatch":{"type":"compare","ledger":"stores","title":{"pt":"Compare os valores por pedido","en":"Compare amounts by order"},"hint":{"pt":"Confira cada código. Marque só as linhas com valores diferentes.","en":"Check each ID. Select only rows with different amounts."},"feedback":{"pt":"O pedido 1003 ganhou R$ 40 e o 1007 perdeu R$ 40. O total esconde os dois erros.","en":"Order 1003 is $40 too high and 1007 is $40 too low. The total hides both errors."}},
+  "limit":{"type":"threshold","ledger":"stores","initial":10,"title":{"pt":"Teste a regra de bloqueio","en":"Test the hold rule"}},
+  "decision":{"type":"choice","title":{"pt":"A comissão de cada loja depende desse relatório. Você libera o lote?","en":"Each store’s commission depends on this report. Would you release the batch?"},"correct":1,
+    "options":[
+      {"label":{"pt":"Sim, o total está certo.","en":"Yes, the total is correct."},"feedback":{"pt":"Uma loja receberia a mais e outra a menos. Aumentar a tolerância não corrige a distribuição.","en":"One store would get too much and another too little. Raising the threshold does not fix the allocation."}},
+      {"label":{"pt":"Não. Primeiro corrijo os dois lançamentos.","en":"No. I’ll correct both entries first."},"feedback":{"pt":"Confira os pedidos com o caixa e recalcule as comissões antes de publicar.","en":"Check the orders against the till and recalculate commissions before publishing."}}
+    ]}
+}

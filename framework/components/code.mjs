@@ -1,76 +1,185 @@
 import {el,button,status,feedback} from '../dom.mjs'
 
 const scripts=new Map()
-function prepare(language){
-  if(!scripts.has(language))scripts.set(language,new Promise((resolve,reject)=>{
+function prepare(path){
+  if(!scripts.has(path))scripts.set(path,new Promise((resolve,reject)=>{
     const script=el('script')
-    script.src=language==='sql'?'sql/runner.js':'python/runner.js'
+    script.src=path
     script.onload=()=>resolve()
-    script.onerror=()=>{scripts.delete(language);script.remove();reject(Error('runner'))}
+    script.onerror=()=>{scripts.delete(path);script.remove();reject(Error(path))}
     document.head.append(script)
   }))
-  return scripts.get(language)
+  return scripts.get(path)
+}
+function advice(error,t){
+  if(/NameError/.test(error))return t('Confira o nome da função e das variáveis. Python distingue maiúsculas de minúsculas.','Check the function and variable names. Python is case-sensitive.')
+  if(/IndentationError/.test(error))return t('Recue as linhas que pertencem à função.','Indent the lines inside the function.')
+  if(/SyntaxError/.test(error))return t('Confira os parênteses e os dois-pontos ao fim da linha def.','Check the parentheses and the colon after the function signature.')
+  if(/Catalog Error|Binder Error/.test(error))return t('Confira os nomes da tabela e das colunas.','Check the table and column names.')
+  if(/Parser Error/.test(error))return t('Confira as vírgulas e a ordem das cláusulas SQL.','Check commas and the order of your SQL clauses.')
+  return t('Leia a mensagem acima e revise o exemplo.','Read the message above and check the example.')
+}
+function checks(b){
+  // Only finite arrays and numbers from the compiler enter the worker harness.
+  return (b.cases??[]).map((c,i)=>[
+    'try:',
+    '    _actual = '+b.function+'('+JSON.stringify(c.input)+')',
+    'except Exception as _error:',
+    '    raise AssertionError("'+i+'|" + type(_error).__name__)',
+    'assert _actual == '+c.expected+', "'+i+'|" + repr(_actual)'
+  ].join('\n')).join('\n')
 }
 export function mount(b,{t,state,signal,report,lang}){
-  const python=b.type==='python'
-  const field=el('textarea')
-  field.value=state.source??b.starter
-  field.spellcheck=false
-  field.rows=Math.max(5,b.starter.split('\n').length+1)
-  field.setAttribute('aria-label',python?'Python':'SQL')
-  const out=el('pre','terminal'),message=status(),hint=el('details','reveal',el('summary','',t('Dica','Hint')),el('p','',b.hint))
+  const python=b.type==='python',title=python?'Python':'SQL'
+  const field=el('textarea'),host=el('div','codeSurface')
+  const out=el('pre','terminal'),message=status(),results=el('div','testCases')
+  const hint=el('details','reveal',el('summary','',t('Dica','Hint')),el('p','',b.hint))
   const run=button(t('Executar','Run'),execute,'btn')
-  const reset=button(t('Restaurar exemplo','Reset example'),()=>{field.value=b.starter;field.oninput();field.focus()})
-  let cancel
-  signal.addEventListener('abort',()=>{
+  const reset=button(t('Restaurar exemplo','Reset example'),()=>{
+    if(editor)editor.replace(b.starter)
+    else{field.value=b.starter;change(field.value);field.focus()}
+  })
+  let editor,cancel,job=0
+  const stop=button(t('Parar','Stop'),()=>{interrupt();message.textContent=t('Execução interrompida.','Execution stopped.')})
+  stop.hidden=true
+  function busy(active){
+    run.disabled=reset.disabled=active
+    stop.hidden=!active
+  }
+  function interrupt(){
+    job++
     cancel?.()
+    cancel=null
+    busy(false)
+  }
+  signal.addEventListener('abort',()=>{
+    interrupt()
+    editor?.destroy()
     if(python&&typeof PythonRunner!=='undefined')PythonRunner.release()
     if(!python&&typeof SqlEngine!=='undefined')SqlEngine.stop()
   },{once:true})
   function draw(){
     out.textContent=state.output??''
     out.hidden=!out.textContent
+    results.replaceChildren()
     message.replaceChildren()
-    if(state.output!==undefined)feedback(message,state.passed,state.passed?b.feedback:b.hint,t)
+    if(!state.cases)return
+    const failed=state.cases.findIndex(c=>!c.pass)
+    const help=state.error?advice(state.error,t):failed>0?b.cases[failed-1].hint:b.hint
+    feedback(message,state.passed,state.passed?b.feedback:help,t)
+    state.cases.forEach(({pass,actual},i)=>{
+      const example=i?b.cases[i-1]:b
+      const label=i?example.label:t('Exemplo da aula','Lesson example')
+      const item=el('details',pass?'matched':'missed')
+      const input=example.input?b.function+'('+JSON.stringify(example.input)+')':null
+      item.open=!pass
+      item.append(el('summary','',(pass?'✓ ':'× ')+label+(pass?t(' · confere',' · match'):t(' · revise',' · check again'))))
+      if(input)item.append(el('code','',input))
+      for(const [name,value] of [[t('Esperado','Expected'),example.expected],[t('Obtido','Actual'),actual]]){
+        item.append(el('div','caseRow',el('strong','',name),el('code','',String(typeof value==='object'?JSON.stringify(value):value).slice(0,480))))
+      }
+      results.append(item)
+    })
   }
-  field.oninput=()=>{
-    state.source=field.value
+  function change(value){
+    if(value===(state.source??b.starter))return
+    interrupt()
+    state.source=value
     delete state.output
+    delete state.cases
     report(false)
     draw()
   }
+  field.value=state.source??b.starter
+  field.spellcheck=false
+  field.rows=Math.max(5,b.starter.split('\n').length+1)
+  field.setAttribute('aria-label',title)
+  field.oninput=()=>change(field.value)
+  host.append(field)
+  const mode=button(t('Editor simples','Plain editor'),()=>{
+    if(editor){
+      editor.destroy()
+      editor=null
+      field.value=state.source??b.starter
+      host.replaceChildren(field)
+      field.focus()
+      mode.textContent=t('Realçar código','Highlight code')
+    }else enhance()
+  })
+  mode.hidden=true
+  async function enhance(){
+    try{
+      await prepare(b.type+'/editor.js')
+      if(signal.aborted)return
+      const surface=el('div')
+      editor=(python?window.createPythonEditor:window.createSqlEditor)(surface,state.source??b.starter,title,change,execute)
+      host.replaceChildren(surface)
+      mode.hidden=false
+      mode.textContent=t('Editor simples','Plain editor')
+    }catch{mode.hidden=true} // Keep the accessible textarea if enhancement fails.
+  }
   async function execute(){
-    const source=field.value
-    run.disabled=reset.disabled=field.readOnly=true
+    if(run.disabled||signal.aborted)return
+    const token=++job,source=state.source??b.starter
+    const active=()=>token===job&&!signal.aborted
+    busy(true)
+    results.replaceChildren()
     out.hidden=true
     message.className='response'
     message.textContent=t('Executando no navegador…','Running in your browser…')
     try{
-      await prepare(b.type)
-      if(signal.aborted)return
-      const reply=python?await new Promise(done=>{
-        cancel=PythonRunner.launch({source,files:{},args:[],checks:'',english:lang==='en'},event=>{
-          if(event.kind!=='ready')done(event)
+      await prepare(b.type+'/runner.js')
+      if(!active())return
+      const cases=[]
+      let output='',error=''
+      if(python){
+        const reply=await new Promise(done=>{
+          cancel=PythonRunner.launch({source,files:{},args:[],checks:checks(b),english:lang==='en'},event=>{
+            if(event.kind!=='ready')done(event)
+          })
         })
-      }):await SqlEngine.run({sql:source,setup:b.setup,files:{}})
-      if(signal.aborted)return
-      const r=reply.result
-      if(!r&&!reply.message)throw Error('runtime')
-      if(!r||r.error){
-        state.output=reply.message||[r.error,r.detail].filter(Boolean).join(' · ')
-        report(false)
+        if(!active())return
+        const r=reply.result
+        if(!r)throw Error('runtime')
+        error=r.error?[r.error,r.detail].filter(Boolean).join(' · '):''
+        output=error||r.out.trim()
+        cases.push({pass:!error&&output===b.expected,actual:output})
+        if(cases[0].pass&&b.cases){
+          const failure=/^(\d+)\|([\s\S]*)/.exec(r.hint??'')
+          for(const [i,c] of b.cases.entries()){
+            const pass=r.pass||!!failure&&i<Number(failure[1])
+            cases.push({pass,actual:pass?c.expected:failure?.[2]??r.hint??'—'})
+            if(!pass)break
+          }
+        }
       }else{
-        state.output=python?r.out.trim():[r.columns,...r.rows].map(row=>row.join('    ')).join('\n')
-        report(python?state.output===b.expected:JSON.stringify(r.rows)===JSON.stringify(b.expected))
+        cancel=()=>SqlEngine.stop()
+        for(const test of [b,...(b.cases??[])]){
+          const reply=await SqlEngine.run({sql:source,setup:test.setup,files:{}})
+          if(!active())return
+          const r=reply.result
+          if(!r&&!reply.message)throw Error('runtime')
+          if(!r){
+            error=output=reply.message
+            cases.push({pass:false,actual:error})
+            break
+          }
+          if(!cases.length)output=[r.columns,...r.rows.slice(0,50)].map(row=>row.join('    ')).join('\n')
+          const pass=r.count===test.expected.length&&JSON.stringify(r.rows)===JSON.stringify(test.expected)
+          cases.push({pass,actual:r.rows.slice(0,50)})
+          if(!pass)break
+        }
       }
+      Object.assign(state,{cases,output,error})
+      report(cases.every(c=>c.pass))
       draw()
     }catch{
-      if(!signal.aborted)message.textContent=t('A execução foi interrompida. Tente novamente.','Execution was interrupted. Try again.')
+      if(active())message.textContent=t('A execução foi interrompida. Tente novamente.','Execution was interrupted. Try again.')
     }finally{
-      cancel=null
-      run.disabled=reset.disabled=field.readOnly=false
+      if(active()){cancel=null;busy(false)}
     }
   }
   draw()
-  return el('section','editor',el('h2','',b.title),field,el('div','options',run,reset),out,message,hint)
+  enhance()
+  return el('section','editor',el('h2','',b.title),el('div','editorTools',el('strong','',title),mode),host,el('div','options',run,stop,reset),out,message,results,hint)
 }

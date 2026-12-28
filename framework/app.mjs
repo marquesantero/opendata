@@ -24,6 +24,7 @@ function navigation(lang,t){
     languages.append(control)
   }
   header.replaceChildren(brand,el('span','preview',t('Prévia do curso','Course preview')),el('div','tools',theme,languages))
+  if(authorPreview)header.insertBefore(link(t('Componentes','Components'),'#/'+lang+'/@blocks/chart','galleryLink'),header.lastChild)
 }
 function sidebar(index,unit,base,t){
   const art=el('div','shore')
@@ -47,6 +48,8 @@ function sidebar(index,unit,base,t){
   nav.id='lesson-menu'
   toggle.setAttribute('aria-controls',nav.id)
   rail.append(toggle,nav,el('p','notice',t('Suas tentativas ficam nesta página até você recarregá-la.','Your attempts stay on this page until you reload it.')))
+  const u=index.units.find(u=>u.id===unit)
+  if(u.criteria)rail.append(el('details','goals',el('summary','',t('Objetivo','Goal')+' · '+u.minutes+' min'),el('p','',u.criteria)))
   return rail
 }
 
@@ -71,6 +74,12 @@ async function render(){
     return value
   }
   try{
+    if(course==='@blocks'&&authorPreview){
+      const {gallery}=await import('./gallery.mjs')
+      const demo=await gallery({type:edition,lang,t,signal,load})
+      if(!signal.aborted)main.replaceChildren(demo)
+      return
+    }
     const catalog=await load('catalog',true)
     const entry=course?catalog.find(c=>c.id===course&&c.edition===edition):catalog[0]
     if(!entry||extra.length||(!course&&(edition||unit)))throw Error('Course unavailable')
@@ -88,7 +97,7 @@ async function render(){
     const session=JSON.stringify([entry.id,entry.edition,current.id])
     if(!sessions.has(session))sessions.set(session,new Map())
     const records=sessions.get(session)
-    const checks=parts.filter(b=>['choice','number','order','sql','python'].includes(b.type))
+    const checks=parts.filter(b=>['choice','number','order','sql','python','compare'].includes(b.type))
     const count=el('span','')
     function update(){
       const n=checks.filter(b=>records.get(b.id)?.passed).length

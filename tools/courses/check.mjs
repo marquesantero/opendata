@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import {cpSync,mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs'
+import {existsSync,cpSync,mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {build,lesson,compileCourse} from './build.mjs'
+import {createUnit} from './new.mjs'
 import {registry} from '../../framework/registry.mjs'
 
 const root=mkdtempSync(join(tmpdir(),'od-test-'))
@@ -35,7 +36,52 @@ try{
   assert.throws(()=>lesson(':::a\n\n:::a',{a:blocks.repeat},'pt'))
   assert.throws(()=>lesson(':::missing',{},'pt'))
   assert.throws(()=>lesson('Text',{a:blocks.repeat},'pt'))
+  const draftRoot=join(root,'author')
+  cpSync(path,draftRoot,{recursive:true})
+  let seq=0
+  for(const type of types){
+    const id='99.'+String(++seq).padStart(2,'0')
+    createUnit(draftRoot,id,type)
+    assert.throws(()=>createUnit(draftRoot,id,type),/existente/)
+  }
+  assert.throws(()=>createUnit(draftRoot,'../x','choice'))
+  const draft=JSON.parse(readFileSync(join(draftRoot,'course.json')))
+  assert.equal(draft.units.length,manifest.units.length+types.size)
+  assert.equal(draft.units.at(-1).status,'draft')
+  const releaseRoot=join(root,'candidates')
+  const candidate=join(releaseRoot,'data-engineering','2026.12')
+  const target=join(root,'release')
+  cpSync(path,candidate,{recursive:true})
+  const ready=structuredClone(manifest)
+  ready.status='published'
+  ready.resources.forEach(r=>{r.status='published'})
+  ready.units.forEach(u=>{u.status='published'})
+  for(const field of ['units','resources']){
+    const bad=structuredClone(ready)
+    bad[field][0].status='draft'
+    writeFileSync(join(candidate,'course.json'),JSON.stringify(bad))
+    assert.throws(()=>build(target,releaseRoot,{release:true}),/sem aprovação/)
+    assert(!existsSync(target))
+  }
+  const wrong=structuredClone(ready)
+  wrong.units[2].criteria.en=''
+  assert.throws(()=>compileCourse(candidate,wrong),/course.json.*units\[2\].criteria.en/)
+  const invalid=structuredClone(ready)
+  invalid.resources[0].ref='orders@2'
+  assert.throws(()=>compileCourse(candidate,invalid),/blocks.json.*orders.resource/)
+  writeFileSync(join(candidate,'course.json'),JSON.stringify(ready))
+  writeFileSync(join(candidate,'internal.md'),'UNPUBLISHED')
+  build(target,releaseRoot,{release:true})
+  for(const lang of ['pt','en']){
+    const dir=join(target,'content',lang)
+    for(const name of ['catalog.json','search.json','data-engineering/2026.12/index.json']){
+      assert(!readFileSync(join(dir,name),'utf8').includes('UNPUBLISHED'))
+    }
+    assert(!existsSync(join(dir,'examples.json')))
+    assert(!existsSync(join(dir,'examples')))
+    assert(!existsSync(join(dir,'data-engineering/2026.12/internal.md')))
+  }
   writeFileSync(join(second,'01.01/en.md'),':::repeat')
-  assert.throws(()=>build(null,root),/test-course.*01.01.*en/)
-  console.log('Course engine · '+types.size+' block types · bilingual content, duplicate IDs across courses, malformed manifests and invalid blocks OK')
+  assert.throws(()=>compileCourse(second,JSON.parse(readFileSync(join(second,'course.json')))),/test-course.*01.01.*en/)
+  console.log('Course engine · '+types.size+' block types · scaffolding, PT/EN parity, release exclusion, scoped IDs, field diagnostics and invalid blocks OK')
 }finally{rmSync(root,{force:true,recursive:true})}

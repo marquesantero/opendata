@@ -1,5 +1,8 @@
 // Only framework maintainers select executable modules. Content supplies data.
 export const registry = new Map([
+  ['chart', () => import('./components/ledger.mjs')],
+  ['compare', () => import('./components/ledger.mjs')],
+  ['threshold', () => import('./components/ledger.mjs')],
   ['heading', () => import('./components/reading.mjs')],
   ['text', () => import('./components/reading.mjs')],
   ['note', () => import('./components/reading.mjs')],

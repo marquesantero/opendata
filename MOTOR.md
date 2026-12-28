@@ -2,6 +2,8 @@
 
 Plano de reestruturação · 28/12/2026 · [Roadmap](ROADMAP.md) · [Pesquisa de produto](docs/oferta-de-cursos.md) · [Arquitetura de contas](ARQUITETURA.md)
 
+A [prévia de autoria](tools/courses/README.md) já contém quatro recortes, uma galeria de 14 componentes e geração de rascunhos em dois idiomas. As [evidências e pendências](ROADMAP.md#10--autoria-revisão-e-componentes-reutilizáveis) separam as entregas desta etapa das capacidades planejadas.
+
 ## O que muda para quem ensina e para quem estuda
 
 Uma pessoa que ensina SQL escreve o enunciado, fornece dados, pensa nos erros mais prováveis e define como conferir a resposta. A plataforma oferece editor, execução isolada, dicas, acessibilidade e navegação. Se a aula precisar de um tipo novo de interação, o componente entra na biblioteca após revisão técnica. O próximo autor poderá usá-lo sem copiar a interface.

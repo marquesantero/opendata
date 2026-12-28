@@ -6,9 +6,23 @@ Use Node 22 e Python 3 na raiz do repositório. O compilador usa apenas a biblio
 - `node tools/courses/check.mjs` testa o compilador sem navegador. `make course-check` inclui Chromium, Playwright e axe. Para um ambiente novo, use a preparação de navegador descrita em [Operação](../../OPERACAO.md).
 - O servidor só expõe os artefatos da prévia. Os arquivos em courses e framework ficam fora do site publicado. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
 
+## Criar um rascunho a partir de um exemplo
+
+**Pelo navegador.** Com a prévia aberta, escolha [Componentes](http://127.0.0.1:19487/#/pt/@blocks/chart). Busque, por exemplo, “Conciliação”. Experimente o desafio, abra **Como usar na aula** para consultar o código ou **Criar prática com este exemplo** para baixar um ZIP. A exportação contém os dois arquivos Markdown, as atividades com os blocos necessários e um trecho de manifesto em `unit.json`. As respostas digitadas no exercício não entram no arquivo. Baixe antes de mudar de exemplo ou idioma.
+
+Escolha um código livre, extraia a pasta da unidade dentro da edição e transfira a entrada de `unit.json` para `units` no manifesto. Atualize os minutos do curso. Revise os enunciados, os casos e o critério. O ZIP contém uma cópia dos exemplos, inclusive as bases usadas pelo exercício. Para compartilhar a base canônica da edição, substitua a cópia pela referência versionada.
+
+**Pelo terminal.** O criador local faz a inclusão na edição e soma cinco minutos provisórios ao total. Troque o código e o tipo de bloco conforme necessário. Ele só usa exemplos presentes na edição e recusa IDs já existentes, caminhos inválidos e edições publicadas.
+
+```sh
+node tools/courses/new.mjs courses/data-engineering/2026.12 04.01 compare
+```
+
+A nova unidade nasce no estado `draft`. O comando confere o curso antes de substituir o manifesto e conserva as referências às bases compartilhadas. Revise os títulos, a duração, os pré-requisitos e a atividade. O [guia de revisão](REVIEW.md) indica o que conferir.
+
 ## Uma aula em quatro passos
 
-1. Consulte o [manifesto](../../courses/data-engineering/2026.12/course.json). Para ensaiar um curso, crie uma pasta em `courses/<id>/<AAAA.MM>/` com `course.json`. O id começa com letra minúscula e admite letras minúsculas, números e hífen. Mantenha schema 1 e status preview. Declare título, objetivo, pré-requisitos em PT e EN e duração estimada em minutos. A lista units determina a ordem. Cada unidade tem um id como 01.01 ou P01, título e lista requires com os ids dos pré-requisitos anteriores.
+1. Consulte o [manifesto](../../courses/data-engineering/2026.12/course.json). Para ensaiar um curso, crie uma pasta em `courses/<id>/<AAAA.MM>/` com `course.json`. O id começa com letra minúscula e admite letras minúsculas, números e hífen. Use schema 2 e status preview. Declare título, objetivo, pré-requisitos em PT e EN e duração estimada em minutos. A lista units determina a ordem. Cada unidade tem um id como 01.01 ou P01, título e lista requires com os ids dos pré-requisitos anteriores.
 2. Crie a pasta da unidade com `pt.md`, `en.md` e `blocks.json`. Os dois Markdown têm a mesma sequência de tipos e referências. Separe os blocos por uma linha em branco. O título da aula vem do manifesto. O formato inicial suporta parágrafos com negrito e código em linha, títulos de seção com dois sinais de cerquilha e referências a componentes. HTML é texto literal.
 3. Escreva uma pergunta e dê uma pista útil para quem erra. A referência a seguir usa três sinais de dois-pontos e o id da atividade em uma linha própria.
 
@@ -38,6 +52,15 @@ Uma loja entregou **dois pedidos**. O primeiro tinha três itens e o segundo tin
 - [Prática](../../framework/components/practice.mjs) · choice inclui feedback por alternativa e posição correta a partir de zero. number aceita decimal com ponto ou vírgula. order recebe passos na ordem esperada e os desloca ao abrir. O aluno pode mover os passos com botões acessíveis pelo teclado.
 - [Dados](../../framework/components/data.mjs) · receipt recebe pedidos com valores inteiros na moeda da aula e itens nomeados. A exibição por item repete de propósito o preço da compra. dataset oferece busca e ordenação sobre linhas sintéticas. O filtro de visualização não altera a tabela SQL.
 - [Código](../../framework/components/code.mjs) · python compara a saída sem espaços nas extremidades. sql usa o id de um dataset da aula, com nomes simples de colunas, e compara linhas e ordem. Não compara nomes de colunas ou o código-fonte. As correções são formativas. Veja [Python](../../courses/data-engineering/2026.12/02.01/blocks.json) e [SQL](../../courses/data-engineering/2026.12/03.01/blocks.json).
+
+- [Fechamento de caixa](../../courses/data-engineering/2026.12/P01/blocks.json) · chart cruza dois valores inteiros por código, agrupa por loja e permite filtrar a tabela pelo gráfico ou pelo número do pedido. compare aponta para esse bloco por `ledger` e valida a seleção de chaves divergentes. threshold usa as mesmas linhas, permite corrigir e desfazer ajustes na simulação e bloqueia apenas quando a taxa ultrapassa a tolerância. No exemplo, dois erros em oito pedidos dão 25%. A regra bloqueia com 24% e libera com 25%.
+- **Casos alternativos.** Python testa a saída do exemplo e chama a função indicada em `function` com as listas numéricas de `cases`. SQL recria a tabela para cada caso e compara as linhas em ordem. Cada entrada tem um rótulo e uma dica em PT e EN. A execução para no primeiro erro. Os testes são públicos e formativos. No editor com realce, use Ctrl+Enter ou Cmd+Enter para executar. Para sair do editor pelo teclado, pressione Escape e depois Tab. A opção de editor simples usa um campo de texto.
+
+## Edições, dados e publicação
+
+O manifesto guarda autoria e licença do curso e de cada recurso compartilhado. Em cada unidade, `minutes` informa a estimativa e `criteria` descreve a evidência de aprendizagem nos dois idiomas. A soma das durações deve coincidir com a do curso. Ao trocar o conteúdo de uma base, crie outra versão, como `orders@2`, dentro de `shared`. Atualize `resources` e as referências em `blocks.json` apenas após revisar quem usa a versão anterior. O [exemplo de SQL](../../courses/data-engineering/2026.12/03.01/blocks.json) usa [orders@1](../../courses/data-engineering/2026.12/shared/orders@1.json).
+
+O comando `node tools/courses/build.mjs --public` somente valida o conjunto inteiro. Para montar um pacote estático local, informe também uma pasta de saída nova. O compilador exige `published` na edição, nas unidades e nos recursos. A amostra atual deve ser recusada. A validação ocorre antes da escrita. O empacotador gera índices explícitos por idioma e omite exemplos de autoria. Nenhum desses comandos envia o conteúdo para um servidor. Não inclua segredos ou material confidencial no Git, mesmo em rascunhos.
 
 ## Para quem mantém a biblioteca
 

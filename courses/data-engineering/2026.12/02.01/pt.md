@@ -1,4 +1,4 @@
-Uma colega fez a conta usando a coluna do relatório por item. Rode o programa e veja se ele chega ao mesmo total que o caixa.
+A lista já tem uma entrada por pedido. Uma colega criou uma função chamada `total`, mas o caixa recebeu **R$ 200** e o programa mostra outro valor. Rode o exemplo e examine a linha que começa com `return`.
 
 :::total
 

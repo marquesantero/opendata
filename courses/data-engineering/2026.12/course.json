@@ -1,12 +1,97 @@
 {
-  "schema": 1, "id": "data-engineering", "edition": "2026.12", "status": "preview",
-  "title": {"pt":"Engenharia de Dados","en":"Data Engineering"},
-  "goal": {"pt":"Conferir as vendas da Farol a partir dos pedidos e dos itens.","en":"Reconcile Farol’s sales using orders and line items."},
-  "prerequisites": {"pt":"Nenhum. Use um navegador atualizado.","en":"No prior experience needed. Use a modern browser."},
-  "minutes": 20,
+  "schema": 2,
+  "id": "data-engineering",
+  "edition": "2026.12",
+  "status": "preview",
+  "title": {
+    "pt": "Engenharia de Dados",
+    "en": "Data Engineering"
+  },
+  "goal": {
+    "pt": "Conferir as vendas da Farol a partir dos pedidos e dos itens.",
+    "en": "Reconcile Farol’s sales using orders and line items."
+  },
+  "prerequisites": {
+    "pt": "Nenhum. Use um navegador atualizado.",
+    "en": "No prior experience needed. Use a modern browser."
+  },
+  "minutes": 30,
   "units": [
-    {"id":"01.01","title":{"pt":"O que uma linha representa?","en":"What does one row represent?"},"requires":[]},
-    {"id":"02.01","title":{"pt":"Um cálculo em Python","en":"A calculation in Python"},"requires":["01.01"]},
-    {"id":"03.01","title":{"pt":"Conferindo o caixa com SQL","en":"Checking sales with SQL"},"requires":["01.01"]}
-  ]
+    {
+      "id": "01.01",
+      "title": {
+        "pt": "O que uma linha representa?",
+        "en": "What does one row represent?"
+      },
+      "requires": [],
+      "status": "review",
+      "minutes": 5,
+      "criteria": {
+        "pt": "Reconhecer o valor repetido e prever a soma por item.",
+        "en": "Identify the repeated amount and predict the item total."
+      }
+    },
+    {
+      "id": "02.01",
+      "title": {
+        "pt": "Um cálculo em Python",
+        "en": "A calculation in Python"
+      },
+      "requires": [
+        "01.01"
+      ],
+      "status": "review",
+      "minutes": 7,
+      "criteria": {
+        "pt": "Somar os pedidos em três cenários e preservar preços iguais.",
+        "en": "Sum orders in three scenarios and keep equal prices."
+      }
+    },
+    {
+      "id": "03.01",
+      "title": {
+        "pt": "Conferindo o caixa com SQL",
+        "en": "Checking sales with SQL"
+      },
+      "requires": [
+        "01.01"
+      ],
+      "status": "review",
+      "minutes": 8,
+      "criteria": {
+        "pt": "Filtrar cancelamentos em três lotes e ordenar as cláusulas.",
+        "en": "Filter canceled orders in three batches and arrange the clauses."
+      }
+    },
+    {
+      "id": "P01",
+      "title": {
+        "pt": "O caixa fecha. E os pedidos?",
+        "en": "The totals match. Do the orders?"
+      },
+      "requires": [
+        "01.01"
+      ],
+      "status": "review",
+      "minutes": 10,
+      "criteria": {
+        "pt": "Localizar as divergências e justificar quando bloquear o lote.",
+        "en": "Find the discrepancies and explain when to hold the batch."
+      }
+    }
+  ],
+  "resources": [
+    {
+      "ref": "orders@1",
+      "status": "review",
+      "authors": [
+        "Open Data"
+      ],
+      "license": "CC-BY-NC-SA-4.0"
+    }
+  ],
+  "authors": [
+    "Open Data"
+  ],
+  "license": "CC-BY-NC-SA-4.0"
 }
