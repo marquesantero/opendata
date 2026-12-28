@@ -48,7 +48,12 @@ O ciclo começa pela conta do aluno. As etapas abaixo organizam o trabalho por r
 
 ### 7 · Manutenção e automação
 
-- [ ] Introduzir lint incremental, testar os contratos entre catálogo e aulas, medir a duração da preparação do Chromium e isolar componentes compartilhados antes de migrar módulos. Revisar a navegação entre grade e biblioteca e o uso de HTML dinâmico. Medir a necessidade de URLs indexáveis por aula.
+- [x] 7.1 · [Lint incremental](tools/lint/run.py) com Ruff e ESLint. O CI verifica o conjunto completo. Passaram 73 arquivos Python e 164 JavaScript. Em uma cópia de teste, o lint detectou nome indefinido, chave duplicada e uso de HTML dinâmico em código protegido, sem acusar um erro antigo fora das alterações. Os editores e runtimes gerados passaram por `make reproduce`.
+- [x] 7.2 · Os [contratos da grade](tools/grade.cjs) cobrem seis trilhas e 61 módulos dos quatro cursos. A [navegação comum](docs/grade/navigation.js) segue as 12 áreas nos dois sentidos, inclusive nas transições P02–03.01, P04–05.01 e P06–07.01. A grade e a biblioteca têm links recíprocos. Cada aula relacionada permite voltar ao módulo exato.
+- [x] 7.3 · A busca, o índice de módulos, os links de retorno, o plano semanal e as respostas do teste inicial inserem texto com APIs do DOM. O [teste do catálogo](tools/sql-web/check-catalog.mjs) verifica o percurso em PT e EN e usa um título com marcação literal. Os modelos gerais de página continuam em HTML. As 22 suítes de navegador passaram em cinco grupos locais.
+- [x] 7.4 · A [preparação do Chromium](OPERACAO.md#preparação-do-navegador-no-ci) registra duração e resultado no resumo de cada job. A comparação local mediu 18,84 s na primeira instalação e 0,44 s com os arquivos presentes. A decisão sobre cache remoto fica para depois de medir a transferência e o custo no CI.
+- [x] 7.5 · O [teste da candidata](tools/sql-web/check-catalog.mjs) verificou 172 links, um único endereço HTTP e um único título antes de executar o JavaScript. O portal ajusta o título e a descrição ao abrir a aula. A candidata mantém `noindex` e os links existentes.
+- [ ] 7.6 · Medir no [piloto](PILOTO.md#como-a-pessoa-encontra-uma-aula) se os participantes conseguem reencontrar e compartilhar aulas. Decidir se a descoberta externa justifica páginas estáticas por idioma. Os testes de rota não medem essa demanda.
 
 ### 8 · Aprendizagem com participantes
 

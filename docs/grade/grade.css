@@ -161,3 +161,4 @@
  .sheet>.labAccess .labEvidence h3{margin-top:12px}
  .sheet>.labAccess [data-path] p{max-width:74ch}
 }
+.lessonReferences p{font-weight:700;margin-bottom:4px}.lessonReferences a{display:block;padding:6px 0;overflow-wrap:anywhere}

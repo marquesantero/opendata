@@ -26,7 +26,7 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Quiet, directory=str(folder))
         tests = sorted((ROOT / "tools/sql-web").glob("check*.mjs"))
         if candidate:
             tests = [ROOT / f"tools/sql-web/check-{name}.mjs"
-                     for name in ("portal", "learning", "porto", "workshops")]
+                     for name in ("portal", "catalog", "learning", "porto", "workshops")]
         elif "BROWSER_SHARD" in os.environ:
             n = int(os.environ["BROWSER_SHARD"])
             assert n in range(5)

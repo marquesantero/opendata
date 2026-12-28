@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "devDependencies": {
+    "eslint": "10.17.0"
+  }
+}

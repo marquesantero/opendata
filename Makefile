@@ -2,7 +2,7 @@
 setup:
 	npm ci --prefix tools/python-web
 	npm ci --prefix tools/sql-web
-	node tools/sql-web/node_modules/playwright-core/cli.js install chromium --only-shell
+	python3 tools/prepare_browser.py
 browser:
 	python3 tools/browser.py
 online:
@@ -17,7 +17,7 @@ runtimes:
 	node tools/workshop-index.cjs --write
 reproduce:
 	node tools/reproduce.mjs
-verify: check reproduce browser
+verify: lint-all check reproduce browser
 
 preview:
 	python3 tools/architecture/preview.py
@@ -82,3 +82,13 @@ labs-vm:
 .PHONY: labs-weekly
 labs-weekly:
 	python3 tools/check_labs_local.py --weekly
+
+.PHONY: lint-setup lint lint-all
+lint-setup:
+	npm ci --prefix tools/lint --ignore-scripts --no-audit --no-fund
+	python3 -m venv .venv/lint
+	.venv/lint/bin/python -m pip install --disable-pip-version-check --only-binary=:all: -r tools/lint/requirements.txt
+lint:
+	python3 tools/lint/run.py
+lint-all:
+	python3 tools/lint/run.py --all

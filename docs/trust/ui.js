@@ -23,10 +23,7 @@ const QualityUI=(()=>{
  }
  function page(d,crumbs,desk,saved){
   const {key,n,i,list,item}=d
-  const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
-  const tabs=list.map((x,j)=>`<button data-ig-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
-  const prev=i?`<button data-ig-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:'P07')}">← ${n?t('Anterior','Previous'):'P07'}</a>`
-  const next=i<3?`<button class="action" data-ig-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<6?courseLink(units[n+1].id):courseLink('09.01')}">${n<6?unitText(units[n+1])[0]:unitText(syllabus.security.units[0])[0]} →</a>`
+  const {nav,tabs,prev,next}=LessonNav.controls(key,units,list,i)
   return crumbs+`<div class="study farol ingestCourse dqCourse" data-ingest="${key}" style="--tone:var(--tone1)">
    <aside>${observatoryArt}<div class="sideTitle">${t('Qualidade na Farol','Quality at Farol')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-trust">${t('Ver no mapa','Show on map')} ↗</a></aside>
    <article><div class="kicker"><span>${n===6?t('Projeto','Project'):t('Aula','Lesson')} ${key}</span><a class="igBenchLink" href="${courseLink(n===6?'08.03':'P08')}">${n===6?t('Rever a conciliação','Review reconciliation'):t('Ir ao projeto','Go to project')} ↗</a></div>

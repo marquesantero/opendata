@@ -101,11 +101,8 @@ const SqlCourse=(()=>{
  }
  const csvFiles=()=>['orders.csv','items.csv','payments.csv'].map(k=>file(k)).join('')
  function page(key,crumbs){
-  const d=lesson(key),{n,i,list,item,mode,units,modeling}=d,prior=modeling?"P03":"P01"
-  const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n&&!mode?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
-  const trail=list.map((x,j)=>`<button data-sql-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
-  const prev=i?`<button data-sql-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:prior)}">← ${n?t('Anterior','Previous'):prior}</a>`
-  const next=i<3?`<button class="action" data-sql-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<units.length-1?courseLink(units[n+1].id):modeling?courseLink('05.01'):courseLink('04.01')}">${n<units.length-1?unitText(units[n+1])[0]:modeling?t('Ingestão e integração','Ingestion and integration'):t('Modelagem e métricas','Modeling and metrics')} →</a>`
+  const d=lesson(key),{n,i,list,item,mode,units,modeling}=d
+  const {nav,tabs:trail,prev,next}=LessonNav.controls(key,units,list,i,{step:'sql-step',standalone:mode})
   const back=`<a href="${courseLink(key)}">← ${t('Voltar à aula','Back to lesson')} ${key}</a>`
   return crumbs+`<div class="study farol sqlCourse" data-unit="${key}" style="--tone:var(--tone1)">
   <aside>${modeling?ModelUI.art:sqlArt}<div class="sideTitle">${modeling?t('Métricas da Farol','Farol metrics'):t('SQL na loja Farol','SQL at Farol')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-${modeling?'modeling':'storage'}">${t('Ver no mapa','Show on map')} ↗</a></aside>

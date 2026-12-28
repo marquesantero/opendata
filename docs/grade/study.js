@@ -11,7 +11,30 @@ const Study=(()=>{
   ingest:'02.01 11.03 09.02 05.01 05.02 05.05 05.06 05.05 05.04 08.03 07.02 07.01 07.03 07.06 06.05 06.06 05.03 08.06 09.03 07.06 P05',
   quality:'08.01 08.01 08.02 05.05 08.04 08.03 08.06 08.05 02.06 08.01 08.04 08.03 08.06 09.04 P08'
  }
- const companion=(course,n)=>modules[course].split(' ')[Number(n)]
+ const companions=Object.fromEntries(Object.entries(modules).map(([key,codes])=>[key,codes.split(' ')]))
+ const companion=(course,n)=>companions[course][Number(n)]
+ function mountReferences(key,catalog){
+  const travel=main.querySelector('.travel')
+  if(!travel)return
+  const details=document.createElement('details'),summary=document.createElement('summary')
+  details.className='material bridge lessonReferences'
+  summary.textContent=t('Na biblioteca · Notebooks do Databricks','In the library · Databricks notebooks')
+  details.append(summary)
+  for(const [course,{modules}] of Object.entries(modulesByCourse)){
+   const related=modules.filter(m=>companion(course,m[0])===key)
+   if(!related.length)continue
+   const heading=document.createElement('p')
+   heading.textContent=catalog[course].title
+   details.append(heading)
+   for(const m of related){
+    const link=document.createElement('a')
+    link.href=url(course)+'/m'+m[0]
+    link.textContent=t('Módulo ','Module ')+m[0]+' · '+m[lang+1]
+    details.append(link)
+   }
+  }
+  if(details.childElementCount>1)travel.after(details)
+ }
  const quick=k=>short[k]?'<p class="bridge">'+t('Aulas para praticar','Practice lessons')+' '+short[k].map(code=>'<a href="'+courseLink(code)+'">'+code+'</a>').join(' · ')+'</p>':''
  const questions=[
  ['Dois pedidos têm três itens. Quantas linhas há na tabela de itens?','Two orders contain three items. How many rows are in the items table?','2','3',1,'01.01','Cada linha representa um item.','Each row represents one item.'],
@@ -98,17 +121,33 @@ const Study=(()=>{
   const title=item=>item.id+' · '+unitText(findUnit(item.id))[0]+(item.parts>1?t(' · parte ',' · part ')+item.part+'/'+item.parts:'')
   let weeks
   function draw(){
-   select('week-list').innerHTML=weeks[Number(week.value)].items.map(item=>
-    '<li><a href="'+courseLink(item.id)+'">'+title(item)+'</a><small>'+duration(item.minutes)+'</small></li>').join('')
+   select('week-list').replaceChildren(...weeks[Number(week.value)].items.map(item=>{
+    const li=document.createElement('li'),link=document.createElement('a'),small=document.createElement('small')
+    link.href=courseLink(item.id)
+    link.textContent=title(item)
+    small.textContent=duration(item.minutes)
+    li.append(link,small)
+    return li
+   }))
   }
   function update(){
    const result=plan(track.value,Number(hours.value))
    weeks=result.weeks
    select('total').textContent=weeks.length+t(' semanas · ',' weeks · ')+duration(result.min)+' – '+duration(result.max)+t(' de estudo',' of study')
-   week.innerHTML=weeks.map((w,i)=>'<option value="'+i+'">'+label(i)+' · '+duration(w.used)+'</option>').join('')
+   week.replaceChildren(...weeks.map((w,i)=>new Option(label(i)+' · '+duration(w.used),String(i))))
    const milestones=select('milestones')
-   milestones.innerHTML=weeks.flatMap((w,i)=>w.items.filter(item=>['P03','P06','P09','P12'].includes(item.id)&&item.part===item.parts)
-    .map(item=>'<button type="button" data-index="'+i+'"><strong>'+item.id+'</strong> · '+label(i)+'</button>')).join('')
+   milestones.replaceChildren()
+   weeks.forEach((w,i)=>{
+    for(const item of w.items){
+     if(!['P03','P06','P09','P12'].includes(item.id)||item.part!==item.parts)continue
+     const button=document.createElement('button'),project=document.createElement('strong')
+     button.type='button'
+     button.dataset.index=i
+     project.textContent=item.id
+     button.append(project,' · '+label(i))
+     milestones.append(button)
+    }
+   })
    milestones.onclick=e=>{
     const b=e.target.closest('button')
     if(!b)return
@@ -137,7 +176,8 @@ const Study=(()=>{
   el.addEventListener('toggle',()=>{if(el.open&&!weeks)update()})
  }
  function intro(){
-  return `<p>${t('Já conhece parte do conteúdo? Confira os pré-requisitos da área que quer estudar ou faça o teste antes de começar. Os notebooks do Databricks são opcionais.','Already familiar with some topics? Check the prerequisites for the area you want to study or try the quick quiz first. The Databricks notebooks are optional.')}</p>
+  return `<p>${t('Já conhece parte do conteúdo? Confira os pré-requisitos da área que quer estudar ou faça o teste antes de começar.','Already familiar with some topics? Check the prerequisites for the area you want to study or try the quick quiz first.')}</p>
+  <p class="bridge"><a href="${url('library')}">${t('Abrir a biblioteca','Open the library')}</a> · ${t('Consulte os conceitos e os notebooks opcionais do Databricks.','Look up a concept or browse the optional Databricks notebooks.')}</p>
   <p>${t('As estimativas incluem o projeto guiado e ainda não foram testadas com turmas. Reserve tempo extra para revisões e laboratórios externos.','Time estimates include the guided project. We haven’t tested them with a class yet. Allow extra time for review and external labs.')}</p>${planner()}`
  }
  function unit(a,u){
@@ -146,7 +186,12 @@ const Study=(()=>{
  }
  function answer(b){
   const n=Number(b.dataset.ready),q=questions[n],ok=Number(b.dataset.index)===q[4]
-  b.parentElement.nextElementSibling.innerHTML='<p>'+q[6+lang]+' '+(ok?t('Quer tentar sem o roteiro? ','Ready to try without guidance? ')+relatedUnit(outline[n].units.at(-1).id):t('Vale rever ','Review ')+relatedUnit(q[5]))+'</p>'
+  const key=ok?outline[n].units.at(-1).id:q[5]
+  const p=document.createElement('p'),link=document.createElement('a')
+  link.href=courseLink(key)
+  link.textContent=key+' · '+unitText(findUnit(key))[0]
+  p.append(q[6+lang]+' ',ok?t('Quer tentar sem o roteiro? ','Ready to try without guidance? '):t('Vale rever ','Review '),link)
+  b.parentElement.nextElementSibling.replaceChildren(p)
  }
- return {area,unit,intro,plan,mountPlan,quick,companion,answer,estimate,time}
+ return {area,unit,intro,plan,mountPlan,quick,short,companions,companion,mountReferences,answer,estimate,time}
 })()

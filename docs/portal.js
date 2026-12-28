@@ -59,9 +59,9 @@ function catalog(){
  p.base.related.unshift('grade','learning','map')
  return p
 }
-function rows(keys,step=false,compact=false){
+function rows(keys,step=false){
  const p=catalog()
- return keys.map((k,i)=>`<a class="row" href="${url(k)}${step?"/"+id:""}">${step?'<span class="routebadge" aria-hidden="true">'+(i+1)+'</span>':''}<div>${step?'<small>'+t('Passo ','Step ')+(i+1)+'</small>':compact?'<small>'+(p[p[k].parent]?.title||'Open Data')+'</small>':''}<h3>${p[k].title}</h3>${compact?'':'<p>'+p[k].summary+'</p>'}</div>${arrow}</a>`).join('')
+ return keys.map((k,i)=>`<a class="row" href="${url(k)}${step?"/"+id:""}">${step?'<span class="routebadge" aria-hidden="true">'+(i+1)+'</span>':''}<div>${step?'<small>'+t('Passo ','Step ')+(i+1)+'</small>':''}<h3>${p[k].title}</h3><p>${p[k].summary}</p></div>${arrow}</a>`).join('')
 }
 const cta=(k,title)=>`<a class="btn" href="${url(k)}">${title}${arrow}</a>`
 const title=s=>'<div class="titles"><h2>'+s+'</h2></div>'
@@ -132,9 +132,23 @@ function trackGuide(p){
  const list=tracks[activeTrack][6],i=list.indexOf(id),k=list[i+1]
  return '<div class="guide"><a href="'+url(activeTrack)+'">'+p[activeTrack].title+' · '+t('Etapa ','Step ')+(i+1)+' / '+list.length+'</a><div class="steps">'+list.map((x,j)=>'<a href="'+url(x)+'/'+activeTrack+'" '+(i===j?'aria-current="step"':'')+'>'+p[x].title+'</a>').join('')+'</div>'+(k?'<a class="btn" href="'+url(k)+'/'+activeTrack+'">'+t('Continuar','Continue')+arrow+'</a>':'<b>'+t('Para concluir, responda com suas palavras','To finish, explain in your own words')+'</b><p>'+tracks[activeTrack][7+lang]+'</p>'+cta('base',t('Ver outras trilhas','View other paths')))+'</div>'
 }
-function courseIndex(k){
- const x=modulesByCourse[k]
- return '<details class="modules" '+(location.hash.split('/')[3]?.startsWith('m')?'open':'')+'><summary>'+t('Ver os ','Browse all ')+x.modules.length+t(' módulos',' modules')+'</summary><p>'+t('Use o número do módulo para encontrá-lo no notebook. Os links abrem aulas relacionadas aqui no portal.','Find each module by number in the notebook. The links open related lessons here.')+'</p>'+x.modules.map(m=>'<div id="m'+m[0]+'"><b>'+m[0]+' · '+m[lang+1]+'</b><a href="'+courseLink(Study.companion(k,m[0]))+'">'+t('Rever ','Review ')+Study.companion(k,m[0])+' ↗</a></div>').join('')+'</details>'
+function mountIndex(k){
+ const details=main.querySelector('.modules')
+ const summary=document.createElement('summary'),intro=document.createElement('p')
+ const {modules}=modulesByCourse[k]
+ summary.textContent=t('Ver os ','Browse all ')+modules.length+t(' módulos',' modules')
+ intro.textContent=t('Procure o número do módulo no notebook. Para praticar aqui, abra a aula ao lado.','Find the module by number in the notebook. To practice here, open the lesson next to it.')
+ details.append(summary,intro)
+ for(const m of modules){
+  const row=document.createElement('div'),label=document.createElement('b'),link=document.createElement('a')
+  const key=Study.companion(k,m[0])
+  row.id='m'+m[0]
+  label.textContent=m[0]+' · '+m[lang+1]
+  link.href=courseLink(key)
+  link.textContent=t('Rever ','Review ')+key+' ↗'
+  row.append(label,link)
+  details.append(row)
+ }
 }
 function sample(k){
  const a=toolsByTopic[k]
@@ -149,7 +163,8 @@ function inside(p){
  const head=(course?'<div class="pill">Databricks · '+t('Curso complementar','Optional course')+' · '+labels[id]+'</div>':'')+'<h1>'+d.title+'</h1><p class="lead">'+d.summary+'</p>'
  const panel=d.ex?`<section class="topic"><h2>${course?t('Por onde começar','Getting started'):toolsByTopic[id]?t('No seu ambiente','In your environment'):t('Um exemplo','An example')}</h2><p>${d.ex}</p>${sample(id)}${course?`<a class="btn" href="${git()}/tree/main/${course[lang]}/" target="_blank" rel="noopener">${t('Abrir curso no GitHub','Open course on GitHub')} ↗</a>`:''}</section>`:''
  const db=id==='db'?'<div class="topic"><h2>'+t('Primeira execução','First run')+'</h2><p>'+t('Leia o guia do curso antes de importar o notebook. Use um schema separado para os exercícios que criam tabelas. Se o desafio é reprocessar arquivos, comece por Ingestão.','Read the course guide before importing the notebook. Use a separate schema for exercises that create tables. Start with Ingestion if you need to replay files.')+'</p></div>':''
- return crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+panel+db+(id==='lab'?SqlCourse.hub()+IngestCourse.hub()+ProcessUI.hub()+OpsUI.hub()+QualityUI.hub()+SecurityUI.hub()+CloudUI.hub()+ArchUI.hub()+ProductUI.hub():'')+(id==='map'?fieldMap(p):'')+(course?courseIndex(id):'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
+ const bridge=id==='library'?'<p class="bridge">'+t('Prefere seguir as aulas em ordem? ','Prefer to take lessons in order? ')+'<a href="'+url('grade')+'">'+t('Ver a grade','View curriculum')+' →</a></p>':''
+ return crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+bridge+panel+db+(id==='lab'?SqlCourse.hub()+IngestCourse.hub()+ProcessUI.hub()+OpsUI.hub()+QualityUI.hub()+SecurityUI.hub()+CloudUI.hub()+ArchUI.hub()+ProductUI.hub():'')+(id==='map'?fieldMap(p):'')+(course?'<details class="modules"></details>':'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
 }
 let loaded=false
 const scripts=new Map(),readyAreas=new Set()
@@ -201,13 +216,15 @@ function render(){
  appearance.apply()
  $('.skip').textContent=t('Pular para o conteúdo','Skip to content')
  modal.setAttribute('aria-label',t('Buscar no portal','Search the portal'))
- const area=id==='grade'?outline.findIndex(a=>a.units.includes(findUnit(path)))+1:0
+ const area=id==='grade'&&areaFor(path)?areaFor(path).index+1:0
  if(!loaded&&(id==='lab'||(area&&!readyAreas.has(area)))){
   const route=location.hash
   main.textContent=t('Abrindo a atividade…','Opening activity…')
   return loadWorkshops(area).then(()=>{if(location.hash===route){render();position();announce()}},()=>{if(location.hash===route)loadError()})
  }
  main.innerHTML=id==='home'?home(p):id==='grade'?gradePage(p):id==='learning'?Learning.page():inside(p)
+ if(Object.hasOwn(paths,id))mountIndex(id)
+ if(id==='grade'&&area&&!location.hash.split('/')[4])Study.mountReferences(path,p)
  if(loaded||readyAreas.size){
   if(typeof PythonCourse!=='undefined')PythonCourse.mount()
   if(typeof SqlCourse!=='undefined')SqlCourse.mount()
@@ -219,7 +236,11 @@ function render(){
   if(id==="grade"&&path==="08.06")Incident.mount()
  }
  if(id==='grade'&&!findUnit(path))Study.mountPlan()
- if(id==='grade'&&findUnit(path))document.title=unitText(findUnit(path))[0]+' · Open Data'
+ if(area){
+  const [title,description]=unitText(findUnit(path))
+  document.title=title+' · Open Data'
+  document.querySelector('meta[name="description"]').content=description
+ }
  $('.foot').innerHTML='<div>Open Data · '+t('Engenharia de dados','Data engineering')+'</div><div class="inline"><a href="'+portalRepo+'/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">'+t('Contribuir','Contribute')+' ↗</a><a href="'+portalRepo+'" target="_blank" rel="noopener">GitHub ↗</a></div>'
  Progress.mount($('.foot'))
  Learning.mount()
@@ -227,6 +248,8 @@ function render(){
  input.placeholder=t('Buscar aulas, temas ou comandos','Search lessons, topics or commands');input.setAttribute('aria-label',input.placeholder);$('.bar button').setAttribute('aria-label',t('Fechar','Close'))
 }
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+// Only the fixed SVG is parsed here. Result text is plain text, even for imported titles.
+const searchArrow=new DOMParser().parseFromString(arrow,'text/html').body.firstElementChild
 function results(){
  const query=norm(input.value.trim())
  if(!query){
@@ -237,13 +260,34 @@ function results(){
  const p=catalog()
  const words=query.split(/\s+/).filter(w=>!['a','o','de','do','da','the','my','minha'].includes(w))
  if(!words.length)words.push(query)
- const planned=words[0]?fields.filter(a=>words.every(w=>norm(a.slice(1,7).join(' ')).includes(w))).map(a=>'<a class="row" href="'+url('map')+'/area-'+a[0]+'"><div><small>'+t('Mapa da formação','Curriculum map')+'</small><h3>'+a[lang+1]+'</h3></div>'+arrow+'</a>').join(''):''
- const matches=words[0]?Object.entries(modulesByCourse).flatMap(([key,d])=>d.modules.filter(m=>words.every(w=>norm(m[1]+' '+m[2]).includes(w))).map(m=>'<a class="row" href="'+url(key)+'/m'+m[0]+'"><div><small>'+p[key].title+'</small><h3>'+m[0]+' · '+m[1+lang]+'</h3></div>'+arrow+'</a>')).join(''):''
  const keys=Object.keys(p).filter(k=>words.every(w=>norm([p[k].title,p[k].summary,p[k].keys,p[k].ex,p[k].parent==='courses'?'curso course':'',p[k].parent==='base'?'trilha path':''].join(' ')).includes(w)))
  const score=k=>{const name=norm(p[k].title);return name===query?3:name.startsWith(query)?2:name.includes(query)?1:0}
  if(query)keys.sort((a,b)=>score(b)-score(a))
- $('.results').innerHTML=rows(keys,false,true)+matches+searchGrade(words)+planned||t('Nenhum resultado. Tente outro termo ou o número da aula.','No results. Try a different keyword or a lesson number.')
- const count=$('.results').querySelectorAll('a').length
+ const rows=document.createDocumentFragment()
+ function result(href,label,name){
+  const row=document.createElement('a'),body=document.createElement('div')
+  const context=document.createElement('small'),heading=document.createElement('h3')
+  row.className='row'
+  row.href=href
+  context.textContent=label
+  heading.textContent=name
+  body.append(context,heading)
+  row.append(body,searchArrow.cloneNode(true))
+  rows.append(row)
+ }
+ for(const key of keys)result(url(key),p[p[key].parent]?.title||'Open Data',p[key].title)
+ for(const [key,d] of Object.entries(modulesByCourse))for(const m of d.modules){
+  if(words.every(w=>norm(m[1]+' '+m[2]).includes(w)))result(url(key)+'/m'+m[0],p[key].title,m[0]+' · '+m[1+lang])
+ }
+ for(const u of searchGrade(words)){
+  const kind=u.id.startsWith('P')?t('Projeto interativo','Interactive project'):t('Aula interativa','Interactive lesson')
+  result(courseLink(u.id),kind+' · '+u.id,unitText(u)[0])
+ }
+ for(const a of fields){
+  if(words.every(w=>norm(a.slice(1,7).join(' ')).includes(w)))result(url('map')+'/area-'+a[0],p.map.title,a[lang+1])
+ }
+ const count=rows.childElementCount
+ $('.results').replaceChildren(count?rows:t('Nenhum resultado. Tente outro termo ou o número da aula.','No results. Try a different keyword or a lesson number.'))
  $('.count').textContent=t(count===1?'1 resultado':count+' resultados',count===1?'1 result':count+' results')
 }
 document.addEventListener('toggle',e=>{

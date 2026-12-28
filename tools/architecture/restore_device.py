@@ -6,7 +6,7 @@ import sys
 import time
 from getpass import getpass
 from urllib.error import HTTPError
-from live_pair import (PROJECT, ROOT, RULES, LOCKED, admin, check, current, pair, publish,
+from live_pair import (ROOT, RULES, LOCKED, admin, check, current, pair, publish,
                        rules_cases, spark, sql, verify)
 from live_pilot import HOST, PrivatePage, ThreadingHTTPServer, build, local_domain
 from pilot_rules import render_restore

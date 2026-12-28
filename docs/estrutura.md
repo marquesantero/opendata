@@ -264,7 +264,13 @@ Um material pode atender mais de uma área. O custo de falsos positivos pertence
 
 Separar ID estável, versão, tipo, área principal, áreas relacionadas, resultado esperado, pré-requisitos, estimativa testada, formato, ambiente, idiomas, autores, fontes, revisão técnica e estado editorial. IDs relacionam os itens. Títulos e slugs são próprios de cada idioma. Uma trilha registra uma sequência de IDs, sem duplicar as páginas.
 
-Em produção, usar caminhos relativos à raiz do GitHub Pages como `pt/trilhas/eventos/`, `pt/laboratorio/reenvio/`, `pt/biblioteca/conceitos/idempotencia/` e `pt/tecnologias/python/`. O protótipo usa fragmentos de URL e preserva a página, a etapa, a área ou o módulo quando muda o idioma. Se faltar tradução no futuro, identificar o idioma do original e deixar a escolha com o leitor.
+A [navegação das 12 áreas](grade/navigation.js) segue a ordem da [grade](grade/ui.js). O último passo do projeto leva à área seguinte. P12 volta à grade. Essa ordem serve para quem prefere percorrer tudo. Os pré-requisitos continuam definindo os caminhos mais curtos, como o plano para chegar ao P03 sem precisar concluir Python.
+
+A grade oferece o percurso completo. A biblioteca serve para consultar um assunto. O [mapa de vínculos](grade/study.js) liga cada módulo de notebook a uma aula ou projeto. O caminho de volta usa o mesmo mapa e preserva o número original do módulo. Por exemplo, abra a [aula 02.01](navegacao.html#/pt/grade/02.01), procure os notebooks abaixo dos botões de navegação e siga o link para o [módulo 00 de ingestão](navegacao.html#/pt/ingest/m00). O índice destaca o módulo e oferece um link para rever a aula.
+
+**Links diretos e descoberta.** O [teste do catálogo](../tools/sql-web/check-catalog.mjs) percorre as 86 aulas e projetos em dois idiomas. Os 172 links usam fragmentos do mesmo endereço HTTP. O navegador ajusta título e descrição ao abrir a aula. Sem JavaScript, o HTML inicial tem um único título e uma prévia geral. A candidata continua fora dos índices de busca. Ainda falta medir como as pessoas reencontram e compartilham o material. Se a descoberta externa por aula se tornar prioridade, testar páginas estáticas bilíngues em uma área e preservar os links atuais.
+
+**Texto e marcação.** Na busca, no índice de módulos, nos links de retorno e no plano semanal, insira títulos e respostas com `textContent` ou nós do DOM. O SVG fixo da seta e os modelos de página são mantidos no código. Os modelos de navegação escapam os rótulos. Ao incluir uma nova fonte de dados, teste caracteres de marcação como texto nos dois idiomas.
 
 - [Mapa curricular](mapa.js) contém os 12 domínios e suas dependências. Uma relação de pré-requisito não deve criar ciclos.
 - [Percursos e exemplos](curriculo.js) reúne as sequências bilíngues, parte dos conceitos, exercícios e guias. O [protótipo](navegacao.html) conserva o exemplo visual e os primeiros casos.

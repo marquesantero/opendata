@@ -4,6 +4,26 @@
 
 O [guia do SQL Connect](tools/architecture/sql-connect/README.md) registra o destino, as verificações e o vencimento estimado do PostgreSQL ativo no Spark. A versão candidata em `/rc/` funciona sem login e sem acesso aos bancos. As seções sobre Supabase e PostgREST documentam o experimento anterior e não se aplicam ao banco hospedado. As franquias são condições dos provedores, sujeitas a mudanças. Nenhum limite operacional autoriza despesa.
 
+## Preparação do navegador no CI
+
+O comando `make setup` instala os pacotes e chama [prepare_browser.py](tools/prepare_browser.py). A duração registrada cobre apenas o comando de instalação do Chromium headless e suas dependências do Playwright. O resumo do job mostra a revisão, se o diretório dessa revisão já existia, o tempo e o resultado. Uma pasta existente pode estar incompleta. Uma falha na instalação continua interrompendo o job.
+
+Em 28/12/2026, duas execuções locais da revisão 1260 no Linux levaram 18,84 s com o diretório vazio e 0,44 s com os arquivos presentes. O diretório final ocupou 297 MiB. Para repetir depois de instalar as dependências npm, use uma pasta temporária em um subshell.
+
+```bash
+(
+  set -eu
+  PLAYWRIGHT_BROWSERS_PATH=$(mktemp -d)
+  export PLAYWRIGHT_BROWSERS_PATH
+  trap 'rm -rf "$PLAYWRIGHT_BROWSERS_PATH"' EXIT
+  python3 tools/prepare_browser.py
+  python3 tools/prepare_browser.py
+  du -sh "$PLAYWRIGHT_BROWSERS_PATH"
+)
+```
+
+Os cinco grupos de testes continuam separados. Compare a mediana de preparação em execuções normais do CI com o tempo do grupo mais lento. Para avaliar um cache remoto, inclua os tempos de restauração, gravação e transferência e confirme que o armazenamento cabe na franquia gratuita. Por enquanto, nenhum cache remoto adicional foi configurado. O procedimento local não dispara workflows.
+
 ## Laboratórios leves e ensaio local dos serviços
 
 O [percurso leve](docs/field/light/PT.md) usa os mesmos CSVs da Giro e do Porto. O ZIP gerado no navegador tem cerca de 11 KiB e inclui o programa, os dados, o guia e a licença. Não depende de credenciais ou de instalação de pacotes. Os extratos, os valores em centavos e os checkpoints são verificados contra as evidências dos serviços reais.

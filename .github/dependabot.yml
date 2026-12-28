@@ -4,9 +4,14 @@ updates:
     directory: /
     schedule:
       interval: monthly
+  - package-ecosystem: pip
+    directory: /tools/lint
+    schedule:
+      interval: monthly
   - package-ecosystem: npm
     directories:
       - /tools/sql-web
+      - /tools/lint
       - /tools/python-web
     schedule:
       interval: monthly

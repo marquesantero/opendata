@@ -324,10 +324,8 @@ const Farol = (() => {
  }
  function page(key,crumbs){
  const n=units.findIndex(u=>u.id===key), step=S['stage'+key]??0, labels=steps(n)
- const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n?'aria-current="page"':''}><span>${u.id}</span>${titles()[j]}</a>`).join('')
- const trail=labels.map((x,j)=>`<button data-stage="${j}" ${j===step?'aria-current="step"':''}><span>${j+1}</span>${x}</button>`).join('')
- const back=step?`<button data-stage="${step-1}">← ${labels[step-1]}</button>`:n?`<a href="${courseLink(units[n-1].id)}">← ${t('Aula anterior','Previous lesson')}</a>`:'<span></span>'
- const next=step<3?`<button class="action" data-stage="${step+1}">${t('Continuar','Continue')} →</button>`:n<6?`<a class="action" href="${courseLink(units[n+1].id)}">${n===5?t('Começar o projeto','Start the project'):titles()[n+1]} →</a>`:`<a class="action" href="${courseLink('02.01')}">${t('Continuar com Python','Continue to Python')} →</a>`
+ const nextLabel=key==='P01'?t('Continuar com Python','Continue to Python'):units[n+1]?.id.startsWith('P')?t('Começar o projeto','Start the project'):titles()[n+1]
+ const {nav,tabs:trail,prev:back,next}=LessonNav.controls(key,units,labels,step,{step:'stage',titles:titles(),nextLabel})
  return crumbs+`<div class="study farol" data-lesson="${key}" style="--tone:var(--tone1)">
  <aside>${coast()}<div class="sideTitle">${areaName()}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-data">${t('Ver no mapa','Show on map')} ↗</a></aside>
  <article><div class="kicker">${n===6?t('Projeto','Project'):t('Aula','Lesson')} ${key}</div><h1 tabindex="-1">${titles()[n]}</h1>
