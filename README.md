@@ -1,75 +1,75 @@
-# Open Data
+<p align="right"><strong>Português</strong> · <a href="README.en.md">English</a></p>
 
-[![Open Data · Engenharia de dados · Data engineering](docs/assets/open-data.png)](https://marquesantero.github.io/opendata/)
+[![Open Data — Engenharia de dados na prática. 12 áreas, 74 aulas, 148 exercícios e 12 projetos.](.github/readme/cover-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/home)
 
-**[Estudar em português](https://marquesantero.github.io/opendata/#/pt/home) · [Study in English](https://marquesantero.github.io/opendata/#/en/home)**
+<p align="center">
+  <a href="https://marquesantero.github.io/opendata/rc/#/pt/grade/01.01"><strong>Primeira&nbsp;aula →</strong></a> ·
+  <a href="https://marquesantero.github.io/opendata/rc/#/pt/grade">Grade</a> ·
+  <a href="https://marquesantero.github.io/opendata/rc/#/pt/lab">Laboratório&nbsp;SQL</a>
+</p>
 
-[Testar a próxima versão](https://marquesantero.github.io/opendata/rc/#/pt/home) · [Try the release candidate](https://marquesantero.github.io/opendata/rc/#/en/home)
+O Open Data é uma formação gratuita em engenharia de dados. Você aprende a investigar problemas como este, com **Python e SQL no navegador**, sem instalar nada para começar.
 
-Na versão de teste, você estuda como visitante. Baixe os projetos que quiser guardar. As contas fazem parte de um ensaio separado e fechado.
+[![Dois pedidos viram três linhas depois do JOIN. O pedido 1001 aparece duas vezes, uma por item. Abra o experimento para comparar.](.github/readme/join-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/join)
 
-The release candidate is open to guests. Download the projects you want to keep. Accounts are limited to a separate, private test.
+[Abra o experimento](https://marquesantero.github.io/opendata/rc/#/pt/join) e alterne entre **Antes do JOIN** e **Depois do JOIN**. Acompanhe o pedido 1001. Quantas vezes o valor dele entra na soma?
 
-Como duas cobranças erradas podem passar pela conferência do caixa? A Rede Farol, uma loja fictícia, acompanha você da leitura de um arquivo até a investigação de um incidente em produção. São 12 áreas, 74 aulas e 12 projetos. Os laboratórios de Python e SQL rodam no navegador, sem cadastro.
+> Na [versão de teste](https://marquesantero.github.io/opendata/rc/#/pt/home), você estuda sem cadastro e o progresso não fica salvo. Baixe seus arquivos antes de sair. [Acessar a versão anterior](https://marquesantero.github.io/opendata/#/pt/home)
 
-- [Primeira aula](https://marquesantero.github.io/opendata/#/pt/grade/01.01) · Descubra o que cada linha de um pedido representa.
-- [Grade curricular](https://marquesantero.github.io/opendata/#/pt/grade) · Consulte pré-requisitos, exercícios e projetos.
-- [Laboratório](https://marquesantero.github.io/opendata/#/pt/lab) · Escreva consultas SQL e confira os resultados.
-- [Plantão das 8h17](https://marquesantero.github.io/opendata/#/pt/grade/08.06) · Investigue uma queda de 12% nos pedidos com todos os jobs verdes.
-- [LGPD na prática](https://marquesantero.github.io/opendata/#/pt/grade/09.05) · Decida como encaminhar um pedido de exclusão.
-- [Plantão na Giro](docs/field/PT.md#plantão-na-giro--quando-um-servidor-cai) · Derrube o líder de um cluster NATS, acompanhe o retry no Dagster e confira o fechamento no PostgreSQL. O projeto P07 também traz uma execução de exemplo.
-- [Giro · do Kafka à publicação](docs/field/porto/PT.md) · Por que segurar um lote se a soma bateu? Compare dois extratos e investigue a queda de um worker no navegador ou execute Kafka, Airflow, Spark, SeaweedFS e Kubernetes na sua máquina.
-- [Três ciclos do Airflow](docs/field/porto/PT.md#p07--três-ciclos-do-airflow) e [acesso ao extrato no Kubernetes](docs/field/porto/PT.md#p09--acesso-ao-extrato-no-kubernetes) · Investigue um painel que parou de mudar e um pedido de acesso negado.
-- [Retomar após a falha](docs/field/porto/PT.md#p07--retomar-após-a-falha) · O arquivo foi salvo, mas o Kafka ainda espera a confirmação. Descubra como retomar sem descontar duas vezes.
-- [Projeto final](https://marquesantero.github.io/opendata/#/pt/grade/P12) · Investigue o fechamento, decida o que publicar e prepare uma entrega para revisão. Em seguida, programe a conciliação da Giro e leve seus testes no ZIP.
+## Por onde começar?
 
-Aulas, laboratórios e projetos estão abertos sem cadastro. Como visitante, você pode praticar, mas não cria um histórico. No piloto, entre com uma conta convidada para salvar o progresso e personalizar seu perfil. A matrícula é opcional.
+**Nunca programei.**
 
-Use dados fictícios. Baixe o código e os arquivos que quiser guardar antes de fechar a aba. A cópia de **Meu aprendizado** inclui somente as marcações das aulas. Os exemplos com APIs públicas dependem dos serviços externos.
+Comece com [duas compras da Farol](https://marquesantero.github.io/opendata/rc/#/pt/grade/01.01). Basta comparar os dois arquivos. Depois do [primeiro projeto](https://marquesantero.github.io/opendata/rc/#/pt/grade/P01), você pode seguir por [Python](https://marquesantero.github.io/opendata/rc/#/pt/grade/02.01) ou [SQL](https://marquesantero.github.io/opendata/rc/#/pt/grade/03.01).
 
-## In English
+**Já trabalho com dados.**
 
-How can two incorrect charges go unnoticed when the cash total is right? Follow Farol, a fictional retailer, from a first look at an order file to a production incident. Work through 12 areas, 74 lessons and 12 projects. Run Python and SQL directly in your browser without signing up.
+Tente resolver [o lote que chegou duas vezes](https://marquesantero.github.io/opendata/rc/#/pt/grade/P05). Se o total fechar, como você vai provar que nenhum pedido entrou em duplicidade?
 
-[First lesson](https://marquesantero.github.io/opendata/#/en/grade/01.01) · [Curriculum](https://marquesantero.github.io/opendata/#/en/grade) · [SQL lab](https://marquesantero.github.io/opendata/#/en/lab) · [Incident investigation](https://marquesantero.github.io/opendata/#/en/grade/08.06) · [Privacy case](https://marquesantero.github.io/opendata/#/en/grade/09.05) · [Final project and Giro coding challenge](https://marquesantero.github.io/opendata/#/en/grade/P12)
+**Quero testar minhas decisões.**
 
-[Giro · from Kafka to release](docs/field/porto/EN.md) · Why hold a batch when totals match? Compare two statements and investigate a worker failure in your browser or run Kafka, Airflow, Spark, SeaweedFS and Kubernetes locally.
+São [8h17 da manhã](https://marquesantero.github.io/opendata/rc/#/pt/grade/08.06). Todos os jobs terminaram sem erro, mas o painel mostra 12% menos pedidos. O que você verifica antes de avisar o time de vendas?
 
-[Three Airflow runs](docs/field/porto/EN.md#p07--three-airflow-runs) and [statement access in Kubernetes](docs/field/porto/EN.md#p09--statement-access-in-kubernetes) · Investigate a dashboard that stopped changing and a denied read request.
+## O que muda ao longo do curso
 
-[Recover after failure](docs/field/porto/EN.md#p07--recover-after-failure) · The file was saved but Kafka still expects a commit. Resume without applying the discount twice.
+- **01–03 · Dados, Python e SQL.** Leia os arquivos da loja, escreva um validador e monte o primeiro relatório de vendas.
+- **04–06 · Modelagem, ingestão e processamento.** Defina o que conta como venda e trate atrasos, reenvios e correções.
+- **07–09 · Orquestração, qualidade e segurança.** Recupere uma execução interrompida, investigue alertas e decida quem pode acessar o relatório.
+- **10–12 · Custos, arquitetura e produto.** Compare soluções e entregue um [projeto final](https://marquesantero.github.io/opendata/rc/#/pt/grade/P12) que outra pessoa consiga operar.
 
-[On call at Giro](docs/field/EN.md#on-call-at-giro--when-a-server-goes-down) · Stop the leader of a NATS cluster, follow the Dagster retry and verify the PostgreSQL release. P07 includes a sample run.
+[Consultar as 74 aulas, os pré-requisitos e os critérios de cada projeto →](docs/grade-curricular.md)
 
-Lessons, labs and projects are open without an account. Guests can practice without creating a study history. During the pilot, sign in with an invited account to save progress and customize your profile. Enrollment is optional.
+## Um desafio de produção
 
-Use fictional data. Download code and files you want to keep before closing the tab. **My learning** backups contain only lesson progress. Live API exercises rely on external services.
+Uma viagem de bicicleta teve o preço corrigido. O arquivo com o desconto foi salvo, mas o processo caiu antes de confirmar a leitura no Kafka. **Como retomar sem dar o desconto duas vezes?**
 
-## Desenvolvimento local / Local development
+[![O Kafka e o S3 indicam posições diferentes na partição P1. A atividade pede que você escolha como retomar o processamento.](.github/readme/recovery-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/grade/P07)
 
-Use `make preview` para abrir o [laboratório de duas sessões](tools/architecture/README.md) e o portal em uma única origem local. O laboratório usa contas fictícias e não acessa serviços hospedados.
+**No navegador**, abra o [projeto 07](https://marquesantero.github.io/opendata/rc/#/pt/grade/P07), expanda **Giro · do Kafka à publicação** e escolha **Retomar após a falha**. Você vai comparar registros de uma execução real.
 
-Run `make preview` to serve the portal and a two-device simulation locally. Test accounts exist only in the simulation and never contact hosted services.
+**Na sua máquina**, reproduza a falha com o [kit Porto](docs/field/porto/PT.md). Ele usa Kafka, Airflow, Spark e SeaweedFS com API S3. A etapa de Kubernetes é opcional. Para investigar a queda de um servidor com NATS, Dagster e PostgreSQL, use o [kit Giro](docs/field/PT.md).
 
-Use Python 3.10+ e Node.js 22 para as verificações. Para abrir o portal localmente, basta servir a pasta `docs` com Python.
+## Quer contribuir?
+
+Uma explicação ficou confusa? [Conte onde travou](https://github.com/marquesantero/opendata/issues/new?template=report.md) e inclua o link da aula. Para propor um exercício ou uma nova área, veja o [guia de contribuição](CONTRIBUTING.md).
+
+<details>
+<summary><strong>Rodar o portal localmente e conferir os testes</strong></summary>
+
+Na raiz do repositório, execute o comando abaixo e abra o [portal local](http://127.0.0.1:18746/navegacao.html#/pt/home).
 
 ```sh
 python3 -m http.server 18746 --bind 127.0.0.1 --directory docs
 ```
 
-[Portal local](http://127.0.0.1:18746/navegacao.html) · [Estrutura e testes](docs/estrutura.md) · [Grade em português](docs/grade-curricular.md) · [English curriculum](docs/curriculum.md)
+Use Python 3.10+ e Node.js 22 para validar o material com `make check`. Para testar o navegador, rode `make setup` e depois `make browser`. Para atualizar as imagens deste guia, execute `node tools/sql-web/readme-art.mjs` após o setup.
 
-Run `bash tools/check.sh` from the repository root to validate the curriculum, example programs, datasets and project kits. The [Pages workflow](.github/workflows/pages.yml) runs those checks on pull requests and publishes successful builds of `main`. It copies `docs/navegacao.html` to `index.html` in the deployment artifact, keeping both addresses available.
+O [piloto de contas](tools/architecture/README.md) é separado do portal público. Use `make preview` para simular duas sessões com dados fictícios.
 
-[Como contribuir / Contributing](CONTRIBUTING.md) · [Reportar um problema / Report an issue](https://github.com/marquesantero/opendata/issues) · [Discussões / Discussions](https://github.com/marquesantero/opendata/discussions)
+[Arquitetura](ARQUITETURA.md) · [Operação e custos](OPERACAO.md) · [Roadmap](ROADMAP.md) · [Segurança](SECURITY.md)
 
+</details>
 
-## Evolução e licenças / Roadmap and licenses
+[![Testes e publicação](https://github.com/marquesantero/opendata/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/marquesantero/opendata/actions/workflows/pages.yml)
 
-[Plano](PLANO.md) · [Roadmap](ROADMAP.md) · [Verificações locais / Local checks](CONTRIBUTING.md)
-
-[Arquitetura proposta / Proposed architecture](ARQUITETURA.md) · [Capacidade e operação / Capacity and operations](OPERACAO.md)
-
-O [código próprio usa MIT](LICENSE). O [material didático próprio usa CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Cite o Open Data e a fonte, indique as alterações, mantenha a mesma licença nas adaptações e respeite a restrição de uso não comercial. Dependências, dados de APIs e cursos externos seguem os respectivos termos.
-
-Original code uses MIT. Original educational content uses [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Credit Open Data, link to the source and license, disclose changes and share adaptations under the same terms for noncommercial use. External materials retain their own terms.
+[Código sob MIT](LICENSE) · [Conteúdo sob CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br) · [Termos de uso](LICENSE)
