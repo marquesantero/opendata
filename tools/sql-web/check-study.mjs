@@ -1,5 +1,6 @@
 import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
 const b=await chromium.launch({executablePath:process.env.CHROMIUM})
 const base=process.env.PORTAL||'http://127.0.0.1:18768/navegacao.html'
 try{
@@ -19,7 +20,9 @@ try{
  for(const lang of ['pt','en']){
   for(const [index,solutions] of examples.entries()){
    await go(lang+'/grade/0'+(index+2)+'.01')
-   await p.click('.odPractice summary')
+   await p.click('.odPractice [data-challenge]')
+   assert.equal(await p.locator('.odPractice').getAttribute('data-i'),String(solutions.length-1))
+   await p.click('.odPractice [data-start]')
    for(const [i,source] of solutions.entries()){
     await p.fill('.odPractice textarea',source)
     await p.click('[data-run]')
@@ -44,13 +47,28 @@ try{
    }
   }
   await go(lang+'/grade')
+  await p.click('.studyPlan summary')
+  await p.waitForSelector('[data-week-list] a')
+  for(const track of ['core','all','sql']){
+   await p.selectOption('[data-track]',track)
+   await p.selectOption('[data-hours]','2')
+   assert.equal(await p.locator('[data-milestones] button').count(),track==='sql'?1:4)
+   await p.locator('[data-milestones] button').last().click()
+   assert.match(await p.innerText('[data-week-list]'),track==='sql'?/P03/:/P12/)
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1))
+  }
+  const [download]=await Promise.all([p.waitForEvent('download'),p.click('[data-download-plan]')])
+  const plan=readFileSync(await download.path(),'utf8')
+  assert.ok(plan.includes('#/'+lang+'/grade/P03')&&!plan.includes('/grade/P02'))
+  assert.equal(plan.match(/^- \[ \]/gm).length,13)
   const ids=await p.evaluate(()=>sequence.map(u=>u.id))
   for(const width of [320,900]){
    await p.setViewportSize({width,height:800})
    const over=await p.evaluate(ids=>ids.filter(id=>{
     history.replaceState(null,'',location.hash.split('/').slice(0,3).join('/')+'/'+id)
     render()
-    main.querySelectorAll('.odCase,.odPractice').forEach(d=>d.open=true)
+    main.querySelectorAll('.odCase').forEach(d=>d.open=true)
+    main.querySelector('.odPractice [data-start]')?.click()
     return document.documentElement.scrollWidth>innerWidth+1
    }),ids)
    assert.deepEqual(over,[],lang+' '+width+' '+over)

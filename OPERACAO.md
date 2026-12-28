@@ -39,7 +39,7 @@ O [guia de execução](tools/architecture/README.md) indica versões, restriçõ
 
 ### Privacidade nesta edição local
 
-O portal não inclui SDK de identidade, credenciais de nuvem ou conexão com as bases hospedadas. A área pessoal conserva no perfil do navegador o avanço declarado, a última unidade e os dados das oficinas. Eles duram até que a pessoa ou o navegador limpe o armazenamento. O modo em memória é perdido ao fechar ou recarregar a aba. Os dados do laboratório de contas existem apenas durante a simulação. Processos e volumes dos emuladores são descartados ao encerrar o teste.
+A candidata do GitHub Pages e o site da Intentus abrem para visitantes. Não há login público, backup de conta nem histórico permanente de aulas nessa versão. O navegador pode manter o tema e rascunhos da sessão. A raiz antiga do GitHub Pages usa um modelo anterior de armazenamento local. Perfis e progresso individual estão em teste separado com emuladores descartáveis. Na falta de IndexedDB, o modo em memória perde os registros ao recarregar ou fechar a aba.
 
 Em computador compartilhado, usar um perfil separado. Fazer uma cópia antes de limpar o armazenamento. A limpeza pelo navegador afeta a origem inteira, inclusive outros projetos do mesmo host. As APIs públicas do IBGE e do Banco Mundial continuam opcionais e recebem a consulta e o IP quando acionadas. O acesso ao host de conteúdo também produz requisições normais de rede. A hospedagem real precisará de nova avaliação de contas, retenção, exclusão, contato do responsável e transferências antes de H1.
 

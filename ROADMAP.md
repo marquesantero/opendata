@@ -4,7 +4,49 @@
 
 Atualize este arquivo no mesmo commit da entrega. Ao fechar um item, registre a evidência de teste e o que ficou de fora. Uma tarefa parcial permanece aberta.
 
-## Próximo ciclo · progresso individual, matrículas e continuidade entre dispositivos
+## Ordem de desenvolvimento · 28/12/2026
+
+O ciclo começa pela conta do aluno. As etapas abaixo organizam o trabalho por resultado esperado. Os registros F–H detalham a evolução técnica. Aplicar as mudanças primeiro em português e inglês, com dados fictícios, emuladores e recursos locais, sem faturamento ou acesso ao projeto mobile. A versão para visitantes continua disponível sem cadastro e sem histórico permanente de estudo.
+
+### 1 · Contas, perfil e progresso entre aparelhos
+
+- [x] 1.1 · Na prévia local com provedores fictícios, retomar a última aula em andamento com as verificações já concluídas e as datas de revisão. Combinar avanços em dois navegadores, sem enviar respostas, código, arquivos ou dados do perfil no resumo. O [teste com emuladores](tools/architecture/sql-connect/auth-browser.mjs) recuperou duas aulas em andamento, preservou a última escolha e uma data de revisão e conferiu o documento enviado. Entrar em outro navegador não produziu gravação extra. A ampliação para contas reais continua em 1.4.
+- [x] 1.2 · Backup da conta com acertos e agenda. O [teste de aprendizagem](tools/sql-web/check-learning.mjs) verificou arquivo anterior, rejeição de campos indevidos, troca de origem, edição durante envio e o atalho para a próxima verificação pendente. Rascunhos continuam fora do arquivo.
+- [x] 1.3 · O [teste de salvamento automático](tools/architecture/sql-connect/check-autosave.mjs) integra `make check`. Rodamos `make auth-check` e `make enrollment-check` localmente, em redes isoladas e com usuários fictícios.
+- [ ] 1.3a · Antes de levar os emuladores ao CI, confirmar suporte a namespace de rede, binários de versão fixa e duração dos testes num executor gratuito. Falha na preparação deve interromper o teste sem usar serviços remotos.
+- [ ] 1.4 · Concluir H2–H4 antes da abertura. Validar consentimento, métodos de entrada e recuperação, conflitos em aparelhos físicos, encerramento de conta, privacidade, suporte e restauração. Conferir a continuidade do PostgreSQL antes do fim estimado do teste em 27/03/2027. Não habilitar cobrança automática.
+
+### 2 · Primeiros passos em Python e SQL
+
+- [x] O aluno pode começar do zero ou ir direto ao desafio de Python e SQL. O [teste de estudo](tools/sql-web/check-study.mjs) abre as duas opções e executa os dez exercícios em PT e EN. Não há bloqueio para avançar à aula.
+- [ ] Observar no piloto se um iniciante consegue concluir 02.01 no navegador e filtrar vendas antes de estudar tipos e chaves em 03.01.
+
+### 3 · Coerência entre grade, aulas e documentação
+
+- [x] Alinhar 02.01 e 03.01 ao navegador, com prática opcional no terminal. As grades foram regeneradas nos dois idiomas com `node tools/grade.cjs --write`. README, estrutura, arquitetura e operação distinguem a raiz anterior do GitHub, a candidata, a Intentus e as duas prévias de conta.
+- [ ] Conferir os objetivos das outras aulas e projetos contra as práticas, registrar divergências e automatizar as comparações possíveis. Revisar referências cruzadas a cada edição.
+
+### 4 · Planos de estudo
+
+- [x] A [grade](docs/grade/study.js) monta um plano para o primeiro relatório SQL, a formação essencial ou a completa. O aluno escolhe 2, 4, 6 ou 8 horas por semana, consulta os marcos de projeto e baixa uma lista de tarefas em Markdown. O [validador](tools/grade.cjs) conferiu dependências e duração das 12 combinações. Foram verificados os 24 downloads em PT e EN e o contraste do planejador nos três temas a 320 px. Os tempos são estimativas até a etapa 8.
+
+### 5 · Avaliação e transferência
+
+- [ ] Ampliar as quatro revisões com variações que mudem a decisão correta. Alternar amostras nos projetos e testar as contas com referências independentes. Incluir exemplos de justificativas parciais e demonstradas e aprofundar o caso de retenção e exclusão de dados.
+
+### 6 · Acesso aos laboratórios
+
+- [ ] Mostrar requisitos, download e alternativas antes dos kits. Diferenciar execução local, simulação e análise de evidências. Validar um percurso leve de Giro e Porto, testar opções para Windows e macOS e repetir um fluxo real periodicamente em máquina local. Identificar onde o KVM é indispensável.
+
+### 7 · Manutenção e automação
+
+- [ ] Introduzir lint incremental, testar os contratos entre catálogo e aulas, medir a duração da preparação do Chromium e isolar componentes compartilhados antes de migrar módulos. Revisar a navegação entre grade e biblioteca e o uso de HTML dinâmico. Medir a necessidade de URLs indexáveis por aula.
+
+### 8 · Aprendizagem com participantes
+
+- [ ] Executar o [protocolo de observação](PILOTO.md) com consentimento. Medir primeiro resultado, tempo de espera, ajuda, retomada e aplicação a outro caso três dias depois. Revisar as estimativas e a sequência antes da promoção da candidata. Registrar resultados agregados, sem identificar participantes.
+
+## Histórico e critérios · progresso individual, matrículas e continuidade entre dispositivos
 
 **28/12/2026 · em desenvolvimento.** Aulas e laboratórios são abertos. Para personalizar o perfil e salvar progresso, é preciso entrar na conta. A prévia local usa contas fictícias. O [PostgreSQL do SQL Connect](tools/architecture/sql-connect/README.md) foi provisionado no teste Spark sem faturamento. O portal público continua sem acesso ao banco. O projeto mobile permanece fora do escopo.
 
@@ -14,7 +56,7 @@ Atualize este arquivo no mesmo commit da entrega. Ao fechar um item, registre a 
 
 - [x] F0 · Documentar arquitetura, isolamento, orçamento, migração, contingência e critérios de abertura.
 - [x] F1 · [Manifesto de 86 IDs](docs/grade/edition.js) comum a PT e EN. O [validador](tools/grade.cjs) verifica 66 aulas essenciais e 12 projetos até P12. Oito extensões têm acesso pelo percurso e seis ligações passaram de obrigatórias para recomendadas. Duração editorial com projetos de 3.450 a 6.400 minutos no essencial e 3.670 a 6.800 no completo. Ambos os documentos curriculares foram regenerados.
-- [x] F2 · [Resumo por perfil](docs/grade/notebook.js) no IndexedDB, quatro estágios, gravação atômica da pendência e alternativa em memória. Nenhuma abertura de página marca conclusão. O [teste no navegador](tools/sql-web/check-learning.mjs) cobre aula com código, projeto, 86 unidades em dois idiomas, duas instâncias do mesmo perfil, limite de espaço e falta de IndexedDB. Os rascunhos antigos continuam no armazenamento do visitante.
+- [x] F2 · [Resumo por perfil](docs/grade/notebook.js) no IndexedDB, quatro estágios, gravação atômica da pendência e alternativa em memória. Nenhuma abertura de página marca conclusão. O [teste no navegador](tools/sql-web/check-learning.mjs) cobre aula com código, projeto, 86 unidades em dois idiomas, duas instâncias do mesmo perfil, limite de espaço e falta de IndexedDB. Na candidata atual, os rascunhos do visitante ficam na aba.
 - [x] F3 · [Backup da conta](docs/progress.js) com prévia das marcações, confirmação, validação de edição e combinação pelo maior estágio. O visitante não tem histórico para importar ou exportar.
 - [x] F4 · [Meu aprendizado](docs/grade/learning.js) em PT e EN, com retomada, revisões, totais distintos de aulas, extensões e projetos, três temas e testes de 320 a 1.440 px. A suíte com Chromium verifica acessibilidade automatizada e ausência de contatos externos nesses fluxos.
 
@@ -103,6 +145,8 @@ Base inicial `dca5e92`.
 - [x] E2 · Validação local integrada em cinco grupos de navegador, incluindo a investigação das 8h17. Exercícios do IBGE e do Banco Mundial verificados com dados públicos e cópias locais.
 
 ## Publicação
+
+- [x] A versão para visitantes anterior a este ciclo foi publicada no [domínio da Intentus](https://opendata.intentus.dev/) a partir da mesma árvore de arquivos do PR 13. O certificado foi validado e as páginas de entrada e de aprendizagem abriram em PT e EN. As melhorias deste ciclo permanecem locais até nova publicação.
 
 - [x] Preparar a [candidata para visitantes](https://marquesantero.github.io/opendata/rc/#/pt/home) separada da raiz estável. Conferir os arquivos do Git, a política de conexão, os caminhos relativos, a troca de origem e os kits em PT e EN.
 - [x] Exercitar a [continuidade sem SQL](tools/architecture/sql-connect/README.md#ensaio-sem-postgresql) nos emuladores. Testar duas sessões, bloqueio de conta sem convite e falha de rede. Conferir a janela privada também depois da renovação do token.

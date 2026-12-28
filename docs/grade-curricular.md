@@ -182,11 +182,11 @@ Python no navegador e simulação de Git. Para repetir no computador, use Python
 
 **Pré-requisitos** — [P01 · As entregas da Farol](#u-p01) · [Ver no portal](navegacao.html#/pt/grade/02.01)
 
-Isolar o código e manter os arquivos de entrada intactos.
+Executar um programa no navegador e descobrir onde ele procura um arquivo.
 
-- **Prática guiada** — Crie pastas de entrada, código e saída. Use o terminal para localizar o Python 3 e criar um ambiente virtual.
-- **Desafio individual** — Execute um script que receba o caminho de orders.csv a partir de duas pastas diferentes.
-- **Conferência** — O programa lê o caminho informado, mostra qual arquivo abriu e informa claramente quando ele não existe.
+- **Prática guiada** — Confira o total de duas compras e troque orders.csv por items.csv. Observe o caminho que o programa mostra.
+- **Desafio individual** — Teste um nome de arquivo incorreto. Faça a mensagem mostrar o caminho que faltou. Se quiser, repita o exercício no terminal do seu computador.
+- **Conferência** — O programa lê os pedidos quando encontra o arquivo e informa qual caminho conferir quando ele está errado.
 
 <a id="u-02-02"></a>
 
@@ -288,11 +288,11 @@ DuckDB no navegador, com duas sessões, planos de consulta e leitura de CSV, JSO
 
 **Pré-requisitos** — [P01 · As entregas da Farol](#u-p01) · [Ver no portal](navegacao.html#/pt/grade/03.01)
 
-Criar um banco SQL local e traduzir o significado de uma linha em tipos e chaves.
+Ler as primeiras vendas e entender por que o banco rejeita alguns itens.
 
-- **Prática guiada** — Importe os pedidos e itens. Use texto para a loja e valor decimal ou centavos para dinheiro.
-- **Desafio individual** — Declare as chaves primárias e a referência entre tabelas. Tente inserir um item órfão em ambiente de teste.
-- **Conferência** — O banco rejeita o órfão e o item repetido. As duas lojas continuam distintas.
+- **Prática guiada** — Use SELECT, ORDER BY e LIMIT para ver os primeiros pedidos. Se SQL for novidade, pratique WHERE com três vendas antes de seguir.
+- **Desafio individual** — Compare os códigos de loja 007 e 7. Tente repetir a posição de um item e associar um item a um pedido inexistente.
+- **Conferência** — As lojas continuam distintas. Você consegue explicar por que uma posição repetida e um pedido inexistente causam erros diferentes.
 
 <a id="u-03-02"></a>
 

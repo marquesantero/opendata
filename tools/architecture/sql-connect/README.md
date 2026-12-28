@@ -85,7 +85,9 @@ A leitura do perfil ocorre ao entrar com convite. A gravação é explícita. Al
 
 Entre com uma conta autorizada. Abrir a página de uma aula por engano não cria histórico. Avançar uma etapa ou editar uma resposta inicia a aula. Responder ou executar um exercício registra prática. A conclusão usa as verificações do laboratório. Aulas sem correção automática oferecem **Concluir e avançar** na última etapa. A confirmação de que um texto existe não avalia a qualidade da justificativa.
 
-As verificações parciais pertencem à conta neste navegador. O resumo enviado guarda apenas o estágio de cada aula. Em outro aparelho, a página sugere a primeira aula em andamento na ordem do curso ou a próxima etapa essencial. O código, as respostas e o histórico de navegação não são enviados. Para guardar os arquivos de trabalho, baixe-os separadamente.
+Em `make auth-preview`, a conta fictícia também recupera os acertos parciais e a agenda de P03, P06, P09 e P12. Ao trocar de navegador, abra **Meu aprendizado**. Se houver mais de uma aula em andamento, procure a que você acessou por último. Dentro dela, use **Continuar na etapa** para ir à primeira verificação pendente quando ela estiver em outra etapa. Os arquivos e o conteúdo do editor ficam de fora. Baixe o que quiser conservar.
+
+O ensaio de matrícula em `make enrollment-preview` e o piloto restrito mantêm o formato anterior. Neles, somente o estágio de cada aula vai para o documento de progresso. As verificações e os lembretes podem ser transferidos pelo backup da conta. O visitante não tem histórico para transferir.
 
 O navegador agrupa alterações por oito segundos de pausa, com espera máxima de 45 segundos enquanto a aba estiver ativa. Ao ocultar a aba, sair da conta ou recuperar a conexão, tenta enviar o que ficou pendente. Fechar a aba não garante uma gravação remota. Confirme **Progresso salvo** antes de trocar de aparelho. **Salvo neste aparelho** indica que a cópia da conta ainda não foi confirmada.
 

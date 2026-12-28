@@ -217,6 +217,7 @@ function render(){
   if(id==="grade")Field.mount(path)
   if(id==="grade"&&path==="08.06")Incident.mount()
  }
+ if(id==='grade'&&!findUnit(path))Study.mountPlan()
  if(id==='grade'&&findUnit(path))document.title=unitText(findUnit(path))[0]+' · Open Data'
  $('.foot').innerHTML='<div>Open Data · '+t('Engenharia de dados','Data engineering')+'</div><div class="inline"><a href="'+portalRepo+'/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">'+t('Contribuir','Contribute')+' ↗</a><a href="'+portalRepo+'" target="_blank" rel="noopener">GitHub ↗</a></div>'
  Progress.mount($('.foot'))

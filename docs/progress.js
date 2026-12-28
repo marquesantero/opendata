@@ -1,4 +1,4 @@
-// An account backup contains only lesson marks. Lab files are downloaded separately.
+// An account backup contains marks, a bookmark, passed checks and review dates. Lab files are downloaded separately.
 const Progress=(()=>{
  function validate(data){
   if(data?.format!=='open-data-study'||Object.keys(data).length!==2)throw Error('format')
@@ -10,7 +10,7 @@ const Progress=(()=>{
   if(!book)throw Error('session')
   await book.ready()
   if(book!==Learning.book)throw Error('session')
-  return validate({format:'open-data-study',study:book.snapshot()})
+  return validate({format:'open-data-study',study:book.snapshot(true)})
  }
  function restore(data){
   if(!Learning.book)throw Error('session')
@@ -19,7 +19,7 @@ const Progress=(()=>{
  function mount(footer){
   const book=Learning.book
   const controls=book?`
-   <p>${t('O backup inclui apenas o progresso das aulas. Baixe seus arquivos e projetos separadamente.','The backup contains only lesson progress. Download files and projects separately.')}</p>
+   <p>${t('O backup guarda o progresso, os acertos e as datas de revisão. Baixe seus arquivos e projetos separadamente.','The backup includes lesson progress, passed checks and review dates. Download files and projects separately.')}</p>
    <button type="button">${t('Baixar backup','Download backup')}</button>
    <label>${t('Importar backup','Import backup')} <input type="file" accept=".json,application/json"></label><div role="status"></div>
    <div class="importReview" hidden><strong></strong><p></p><button data-accept></button><button data-cancel></button></div>`:

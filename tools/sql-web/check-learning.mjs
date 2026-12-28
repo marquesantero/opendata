@@ -152,13 +152,42 @@ try{
    history.replaceState(null,'','#/'+l+'/grade/'+unit.id)
    render()
    if(main.querySelector('.recordStudy')?.dataset.unit!==unit.id)throw Error(unit.id)
+   if(/^((0[5-9])|1[0-2])\./.test(unit.id)&&
+      JSON.stringify(IngestCourse.criteria(unit.id))!==JSON.stringify(Notebook.criteria(unit.id)))
+     throw Error('Checklist changed: '+unit.id)
   }
+  await Learning.book.assess('03.01',0,true,Notebook.criteria('03.01'))
+  await Learning.book.assess('03.01',0,false,Notebook.criteria('03.01'))
   const data=await Progress.backup()
-  for(const bad of [{...data,study:{...data.study,units:{P12:7}}},{...data,files:{}},{...data,format:'unknown'}]){
+  const details=data.study.details
+  if(details.due.P03!==1||details.flags.length!==430||!details.flags.includes('1'))throw Error('missing details')
+  const invalid=[{...details,flags:'0'},{...details,flags:'1'.repeat(430)},
+   {...details,due:{...details.due,P03:-1}},{...details,answer:'hidden'}]
+  for(const bad of [{...data,study:{...data.study,units:{P12:7}}},{...data,files:{}},{...data,format:'unknown'},
+    ...invalid.map(details=>({...data,study:{...data.study,details}}))]){
    let rejected=false
    try{await Progress.restore(bad)}catch{rejected=true}
    if(!rejected||JSON.stringify(data)!==JSON.stringify(await Progress.backup()))throw Error('unsafe import')
   }
+  const device=Notebook.profile('in-flight',()=>{},true)
+  const parts=Notebook.criteria('03.01')
+  await device.assess('03.01',1,true,parts)
+  await device.schedule('P03',2)
+  const sent=device.checkpoint()
+  const merged=Notebook.reconcileStudy(sent.summary,data.study,sent.move)
+  await device.assess('03.01',2,true,parts)
+  await device.mark('03.02',1)
+  await device.acceptRemote({...merged,version:Edition.version},sent.change,'demo',null)
+  if(device.snapshot().last!=='03.02'||device.due('P03')!==2||
+     ![0,1,2].every(k=>device.passed('03.01')[k])||!device.unsynced().includes('03.01'))throw Error('lost edit')
+  const after=device.checkpoint()
+  await device.acceptRemote(after.summary,after.change,'demo','demo')
+  if(device.pending())throw Error('duplicate pending')
+  await device.schedule('P03',3)
+  if(!device.unsynced().includes('P03'))throw Error('missing reminder')
+  await device.assess('03.01',3,true,parts)
+  if(device.snapshot().units['03.01']!==3)throw Error('lost completion')
+  device.close()
   const a=Notebook.profile('test-A'),b=Notebook.profile('test-B'),c=Notebook.profile('test-A')
   await Promise.all([a.mark('01.01',3),c.mark('01.02',2)])
   const d=Notebook.profile('test-A')
@@ -186,6 +215,12 @@ try{
  assert.equal(await second.evaluate(()=>Learning.book.snapshot().last),null)
  await second.evaluate(data=>Progress.restore(data),transferred)
  assert.deepEqual(await second.evaluate(()=>Learning.book.snapshot().units),transferred.study.units)
+ assert.equal(await second.evaluate(()=>Learning.book.due('P03')),1)
+ assert.equal(await second.evaluate(()=>Learning.book.passed('03.01')[0]),true)
+ await second.goto(alias+new URL(base).pathname+'#/en/grade/03.01')
+ await second.getByRole('button',{name:'Continue at step 2'}).click()
+ await second.waitForSelector('.pathway [data-sql-step="1"][aria-current="step"]')
+ assert.equal(await second.locator('[data-continue-step]:visible').count(),0)
  await second.evaluate(async()=>{
   const real=IDBObjectStore.prototype.put
   IDBObjectStore.prototype.put=function(){throw new DOMException('full','QuotaExceededError')}

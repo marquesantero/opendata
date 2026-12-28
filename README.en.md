@@ -14,7 +14,7 @@ Open Data is a free, hands-on data engineering course. You'll investigate proble
 
 [Open the experiment](https://marquesantero.github.io/opendata/rc/#/en/join) and switch between **Before JOIN** and **After JOIN**. Follow order 1001. How many times does its value get counted?
 
-> The [release candidate](https://marquesantero.github.io/opendata/rc/#/en/home) is open to guests. It doesn't save your progress. Download your files before you leave. [Go to the previous version](https://marquesantero.github.io/opendata/#/en/home)
+> The [Intentus portal](https://opendata.intentus.dev/#/en/home) and the [GitHub Pages release candidate](https://marquesantero.github.io/opendata/rc/#/en/home) offer the same lessons to guests. Your progress isn't saved. Bookmark the lesson and download your files before closing the tab. Sign-in is still being tested locally. [Previous version on GitHub Pages](https://marquesantero.github.io/opendata/#/en/home)
 
 ## Where should I start?
 

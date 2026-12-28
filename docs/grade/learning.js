@@ -10,19 +10,7 @@ const Learning=(()=>{
  }
  // Only validated outcomes can complete a graded unit. An open-ended activity
  // uses the learner's review on the final step instead.
- const questions={
-  '01.01':['q10','q12','q13','q14'],'01.02':['q21','q23','q24'],
-  '01.03':['q30','groupCheck','q33'],'01.04':['q41','q43'],
-  '01.05':['q53','q54'],'01.06':['q61','q63']
- }
- function requirements(key){
-  if(questions[key])return questions[key]
-  if(key==='P02')return [1,2,3,'notes']
-  if(key==='P03')return [0,1,2,3,'notes']
-  if(key.startsWith('P'))return ['delivery']
-  if(/^(02|03|04)\./.test(key))return [0,1,2,3]
-  return typeof IngestCourse==='undefined'?[]:IngestCourse.criteria(key)
- }
+ const requirements=Notebook.criteria
  const currentKey=()=>id==='grade'&&location.hash.split('/')[3]
  const readOnly=()=>customElements.get('academy-enrollment')?.profile?.().restore
  function mark(key,level){
@@ -136,6 +124,20 @@ const Learning=(()=>{
   const guide=box.querySelector('.finishGuide')
   guide.hidden=stage===3
   const missing=required.filter(k=>!passed[k])
+  // Offer a shortcut without replacing the editor or jumping on a background sync.
+  const jump=box.querySelector('[data-continue-step]')
+  const first=missing[0]
+  const index=typeof first==='number'?first:first==='groupCheck'?2:
+    /^q\d\d$/.test(first)?Math.min(3,Number(first.at(-1))):null
+  const target=index===null?null:main.querySelectorAll('.study article .pathway button')[index]
+  jump.hidden=!count||stage===3||!target||target.hasAttribute('aria-current')
+  if(!jump.hidden){
+   jump.textContent=t('Continuar na etapa ','Continue at step ')+(index+1)+' →'
+   jump.onclick=()=>{
+    target.click()
+    main.querySelector('.study article .pathway [aria-current="step"]')?.focus()
+   }
+  }
   const steps=missing.filter(k=>typeof k==='number').map(k=>String(k+1))
   const numbers=new Intl.ListFormat(lang?'en-US':'pt-BR').format(steps)
   guide.textContent=!required.length?t('Ao terminar, confira sua resposta antes de avançar.','When you finish, review your answer before moving on.'):
@@ -144,7 +146,7 @@ const Learning=(()=>{
     steps.length?t('Confira suas respostas nas etapas ','Check your answers in steps ')+numbers+'.':
     missing.includes('notes')?t('Preencha as duas análises do projeto.','Fill in both project notes.'):
     key.startsWith('P')?t('A conclusão é automática quando a entrega atende aos critérios. Revise os textos por conta própria.','The project is complete when all delivery checks pass. Review your writing yourself.'):
-    t('Responda às perguntas da aula. Seus acertos ficam salvos neste aparelho.','Answer the lesson questions. Correct answers are saved on this device.')
+    t('Responda às perguntas da aula. Você mantém os acertos das tentativas anteriores.','Answer the lesson questions. You keep credit for earlier correct answers.')
   const finish=box.querySelector('[data-finish]')
   const final=main.querySelector('.study [aria-current="step"]')
   finish.hidden=stage===3||required.length>0||!final?.matches('[data-ig-step="3"]')||!!final.closest('[hidden]')||stage<1
@@ -163,6 +165,7 @@ const Learning=(()=>{
    <button type="button" data-lesson-sync hidden></button>
    <p class="lessonSyncNote" role="status" hidden></p>
    <p class="finishGuide"></p>
+   <button type="button" data-continue-step hidden></button>
    <details><summary>${t('O que você deve saber','What you should know')}</summary><p>${unitText(u)[4]}</p></details>
    <button type="button" data-finish hidden>${t('Concluir e avançar','Finish and continue')} →</button>
    ${skip?' <p>'+t('A próxima etapa é opcional. Se preferir, siga para ','The next step is optional. To skip it, go to ')+relatedUnit(skip.id)+'.</p>':''}`
@@ -180,7 +183,7 @@ const Learning=(()=>{
  function summary(preview=null){
   const {units,last}=preview||book?.snapshot()||{units:{},last:null}
   const goal=sequence.find(u=>!extension(u.id)&&units[u.id]!==3)
-  // A restored device has stages, but no remote browsing history.
+  // Older summaries have only stages. Fall back to the first unfinished unit.
   const unfinished=sequence.find(u=>units[u.id]&&units[u.id]<3)
   const resume=last&&units[last]!==3?findUnit(last):unfinished||goal
   return {units,last,resume,done:sequence.filter(u=>units[u.id]===3).length,total:sequence.length}
@@ -221,7 +224,7 @@ const Learning=(()=>{
   <div class="logBody"><section><h2>${t('Progresso por área','Progress by area')}</h2><p>${t('Os números mostram quantas etapas você concluiu em cada área, incluindo as aulas opcionais.','Each total shows how many steps you’ve completed in that area, including optional lessons.')}</p>${links}</section>
   <aside><h2>${t('Revisão','Review')}</h2>${Review.agenda()}
   <h2>${t('Onde meu progresso fica salvo?','Where is my progress saved?')}</h2>
-  <p role="status">${book.temporary()?t('Seu progresso só está disponível nesta aba. Baixe um backup antes de sair.','Only in this tab. Download a backup before you leave.'):t('As etapas das aulas ficam salvas neste aparelho. Os rascunhos, arquivos e verificações parciais não vão para a conta. Baixe o que quiser guardar.','Lesson progress is saved on this device. Drafts, files and individual checks don’t sync to your account. Download anything you want to keep.')}</p>
+  <p role="status">${book.temporary()?t('Seu progresso só está disponível nesta aba. Baixe um backup antes de sair.','Only in this tab. Download a backup before you leave.'):book.extended?t('Sua conta guarda a última aula em andamento, os acertos e as datas de revisão. Os rascunhos ficam nesta aba. Baixe os arquivos que quiser guardar.','Your account saves the last lesson in progress, passed checks and review dates. Drafts stay in this tab. Download any files you want to keep.'):t('As etapas das aulas ficam salvas neste aparelho. Os rascunhos, arquivos e verificações parciais não vão para a conta. Baixe o que quiser guardar.','Lesson progress is saved on this device. Drafts, files and individual checks don’t sync to your account. Download anything you want to keep.')}</p>
   <button class="btn" id="manage-copies" data-backup>${t('Gerenciar backups','Manage backups')}</button>
   <p>${t('Edição','Edition')} ${Edition.version}</p></aside></div></div>`
  }

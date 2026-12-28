@@ -80,3 +80,20 @@
 .portoResume .portoGap tbody tr:last-child{background:none;font-weight:400}
 .portoResume .portoGap td:last-child{background:var(--mark);color:var(--mark-ink);font-weight:700}
 .portoResume .portoCompare{margin-top:12px}
+.studyPlan{margin:22px 0;padding:16px 20px;border:1px solid var(--line);border-radius:12px;color:var(--body)}
+.studyPlan summary{cursor:pointer;color:var(--accent);font-weight:700}
+.studyPlan p{margin:12px 0;line-height:1.55}
+.studyPlan [data-total]{font:700 1.15rem/1.35 Space,sans-serif;color:var(--ink)}
+.planFields{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:18px 0}
+.planFields label{flex:1 1 auto;font-size:.92rem;font-weight:600;min-width:0;max-width:100%}
+.planFields select,.planFields button{background:var(--panel);color:var(--ink);border:1px solid var(--control);border-radius:8px;padding:10px;font:inherit;max-width:100%;min-height:44px}
+.planFields select{display:block;width:100%;margin-top:6px;text-overflow:ellipsis}
+.planFields button:hover{background:var(--pick)}
+.studyPlan li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-top:1px solid var(--line);padding:11px 0;line-height:1.4}
+.studyPlan ol{padding:0;margin:0}
+.studyPlan a:hover{text-decoration:underline}
+.studyPlan small{white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums}
+@media(max-width:540px){.studyPlan{padding:12px}.studyPlan li{display:grid;gap:3px}.planFields label{width:100%}}
+.studyPlan .milestones{display:flex;flex-wrap:wrap;gap:6px 18px}
+.milestones button{font:inherit;color:var(--accent);padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+.milestones button:hover{text-decoration-thickness:2px}

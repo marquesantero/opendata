@@ -3,6 +3,39 @@ import {decode,reconcile,reserve,pilotLimits} from '../continuity.mjs'
 import {firestoreClient,encodeValue,decodeValue} from './firestore-client.mjs'
 import {accountPreferences} from './preferences.mjs'
 
+// This format is accepted only by the multi-provider emulator. Keep the live
+// pilot on its existing protocol until its recovery and rules have been tested.
+const supportsContinuation=options=>options.origin==='http://127.0.0.1:19379'&&
+  options.project==='demo-opendataacademy'&&!options.restoreOnly
+function remoteStudy(remote) {
+  if(!remote)return {units:{},last:null,details:Notebook.blankDetails()}
+  const units=decode(Edition,{...remote,schemaVersion:1})
+  if(remote.schemaVersion===1)return {units,last:null,details:Notebook.blankDetails()}
+  const {bookmark,flags,due}=remote.continuation||{}
+  const keys=Edition.slots.flat()
+  if(!Number.isInteger(bookmark)||bookmark<0||bookmark>keys.length||
+     Object.keys(remote.continuation).length!==3)throw Error('format')
+  const last=bookmark?keys[bookmark-1]:null
+  if(last&&(!units[last]||units[last]===3))throw Error('format')
+  return Notebook.validate({version:Edition.version,units,last,details:{flags,due}})
+}
+
+function withContinuation(sent,remote,options){
+  const previous=remoteStudy(remote)
+  const merged=Notebook.reconcileStudy(sent.summary,previous,sent.move)
+  const stored={...merged.details,bookmark:Edition.slots.flat().indexOf(merged.last)+1}
+  const base=remote&&{...remote,schemaVersion:1}
+  let next=reconcile(Edition,merged,base,options)
+  if(!next){
+    // Avoid a migration write on login, and compare values independent of map order.
+    if(previous.last===merged.last&&previous.details.flags===stored.flags&&
+       Object.keys(stored.due).every(id=>stored.due[id]===previous.details.due[id]))return null
+    const {generation,revision,catalogVersion,areas}=remote
+    next={generation,revision:revision+1,catalogVersion,areas}
+  }
+  return {...next,schemaVersion:3,continuation:stored}
+}
+
 export function nextAttempt(log,now){
   const recent=(log||[]).filter(at=>at>now-pilotLimits.window)
   const cooldown=recent.length?recent.at(-1)+pilotLimits.interval:0
@@ -12,6 +45,7 @@ export function nextAttempt(log,now){
 }
 
 export function progressStore(options) {
+  const extended=supportsContinuation(options)
   if(options.interruption&&!options.restoreOnly)throw Error('interruption scope')
   const {send,path}=firestoreClient(options)
   const {getUser,restoreOnly}=options
@@ -60,7 +94,7 @@ export function progressStore(options) {
       const remote=found?decodeValue({mapValue:{fields:found.fields}}):null
       if (remote && (!/^[a-f0-9]{32}$/.test(remote.generation) ||
           !Number.isSafeInteger(remote.revision) || remote.revision<1 ||
-          remote.revision===Number.MAX_SAFE_INTEGER || remote.schemaVersion!==1))throw Error('format')
+          remote.revision===Number.MAX_SAFE_INTEGER || !(remote.schemaVersion===1||extended&&remote.schemaVersion===3)))throw Error('format')
       if (restoreOnly) {
         if(!remote)return 'empty'
         if(getUser()!==user || profile!==Learning.book)throw Error('session')
@@ -82,14 +116,14 @@ export function progressStore(options) {
         if (conflict.updateTime===found?.updateTime) throw conflict.cause
         if(options.rehearsal)await options.rehearsal('retry',remote?.revision,i)
       }
-      if (!remote && !sent.generation && !Object.keys(sent.summary.units).length) {
+      if (!remote && !sent.generation && !Object.keys(sent.summary.units).length &&
+          !(extended&&Object.values(sent.summary.details.due).some(Boolean))) {
         remember(response)
         onConfirmed(0)
         return 'empty'
       }
-      const next=reconcile(Edition,sent.summary,remote,{
-        generation:sent.generation||remote?.generation,create:!sent.generation
-      })
+      const policy={generation:sent.generation||remote?.generation,create:!sent.generation}
+      const next=extended?withContinuation(sent,remote,policy):reconcile(Edition,sent.summary,remote,policy)
       if (next) {
         if(options.rehearsal) {
           await options.rehearsal('before',remote?.revision,i)
@@ -115,11 +149,11 @@ export function progressStore(options) {
       }
       const confirmed=next||remote
       if (getUser()!==user || profile!==Learning.book) throw Error('session')
-      const units=decode(Edition,confirmed)
-      await profile.acceptRemote({version:Edition.version,units,last:null},
+      const received=extended?remoteStudy(confirmed):{units:decode(Edition,confirmed),last:null}
+      await profile.acceptRemote({version:Edition.version,...received},
         sent.change,confirmed.generation,sent.generation)
       if(!next)remember(response)
-      onConfirmed(Object.keys(units).length)
+      onConfirmed(Object.keys(received.units).length)
       return profile.pending()?'pending':'synced'
     }
   }
@@ -135,7 +169,8 @@ export function studySession(options) {
     const bytes=new TextEncoder().encode(options.project+'/'+user.uid)
     const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
     ref.key=Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')
-    ref.book=Notebook.profile('account:'+ref.key,()=>{if(session===ref){Learning.refresh();ref.changed?.()}})
+    const extended=supportsContinuation(options)
+    ref.book=Notebook.profile('account:'+ref.key,()=>{if(session===ref){Learning.refresh();ref.changed?.()}},extended)
     await ref.book.ready()
     if (session!==ref||options.getUser()!==user) {ref.book.close();throw Error('session')}
     if(!options.restoreOnly){

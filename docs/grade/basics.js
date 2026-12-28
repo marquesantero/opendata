@@ -18,10 +18,19 @@ const Basics=(()=>{
  }
  const setup='CREATE TABLE counter AS SELECT * FROM (VALUES (1,15,0),(2,25,1),(3,40,0)) AS c(id,amount,canceled);'
  function markup(py){
-  return `<details class="odPractice" data-basic="${py?'py':'sql'}"><summary>${py?t('Primeiro contato com Python? Comece por uma etiqueta de preço','New to Python? Start with a price tag'):t('Primeira consulta? Pratique com três vendas','First query? Practice with three sales')}</summary><div></div></details>`
+  const title=py?t('Primeira vez com Python?','New to Python?'):t('Primeira vez com SQL?','New to SQL?')
+  const intro=py?t('Comece mudando o preço de um caderno. Em seis passos, você vai escrever uma função que calcula descontos.','Start by changing the price of a notebook. In six steps, you’ll write a function that applies a discount.'):
+    t('Use três vendas para aprender a escolher colunas, filtrar linhas e ordenar o resultado em quatro passos.','Use three sales to practice selecting columns, filtering rows and sorting the results in four steps.')
+  return `<section class="odPractice" aria-label="${title}" data-basic="${py?'py':'sql'}">
+   <strong>${title}</strong>
+   <p>${intro}</p>
+   <div class="odChoices"><button type="button" data-start>${t('Começar do zero','Start with the basics')}</button>
+    <button type="button" data-challenge>${t('Testar o que já sei','Test my skills')}</button></div>
+   <div data-practice hidden></div>
+  </section>`
  }
  function draw(box,i){
-  const py=box.dataset.basic==='py',list=steps(py),item=list[i],panel=box.querySelector('div')
+  const py=box.dataset.basic==='py',list=steps(py),item=list[i],panel=box.querySelector('[data-practice]')
   box.dataset.i=i
   panel.innerHTML=`<p><b>${i+1} / ${list.length} · ${item[0]}</b></p><p>${item[1]}</p>
    ${py?'':'<pre>id   amount   canceled\n 1       15          0\n 2       25          1\n 3       40          0</pre>'}
@@ -39,7 +48,11 @@ const Basics=(()=>{
    if(b.hasAttribute('data-reset')){input.value=item[2];input.oninput();out.textContent='';return}
    if(b.hasAttribute('data-hint')){out.textContent=item[4];return}
    if(b.dataset.move){
-    if(i+Number(b.dataset.move)===list.length){box.open=false;box.querySelector('summary').focus();return}
+    if(i+Number(b.dataset.move)===list.length){
+     panel.hidden=true
+     box.nextElementSibling.querySelector('[aria-current="step"]')?.focus()
+     return
+    }
     draw(box,i+Number(b.dataset.move));box.querySelector('textarea').focus();return
    }
    b.disabled=true;out.textContent=t('Executando…','Running…')
@@ -57,7 +70,12 @@ const Basics=(()=>{
      ok=JSON.stringify(r.result.rows)===JSON.stringify(item[3])
      value=[r.result.columns,...r.result.rows].map(row=>row.join('   ')).join('\n')
     }
-    if(source===input.value)out.textContent=value.trim()+'\n'+(ok?t('Conferiu! Antes de seguir, explique o que mudou.','That matches! Explain what changed before moving on.'):item[4])
+    if(source!==input.value)return
+    const final=i===list.length-1
+    const feedback=ok?(final?t('Conferiu! Você já pode seguir para a aula.','That matches! You’re ready for the lesson.'):
+      t('Conferiu! Antes de seguir, explique o que mudou.','That matches! Explain what changed before moving on.')):
+      item[4]+(final?' '+t('Se precisar, volte a “Começar do zero”.','For a walkthrough, choose “Start with the basics”.'):'')
+    out.textContent=value.trim()+'\n'+feedback
    }catch{out.textContent=t('Tente novamente com um programa curto.','Try again with a short program.')}finally{b.disabled=false}
   }
  }
@@ -67,7 +85,13 @@ const Basics=(()=>{
   if(!target)return
   target.insertAdjacentHTML('beforebegin',markup(key==='02.01'))
   const box=target.previousElementSibling
-  draw(box,0)
+  const start=i=>{
+   draw(box,i)
+   box.querySelector('[data-practice]').hidden=false
+   box.querySelector('textarea').focus()
+  }
+  box.querySelector('[data-start]').onclick=()=>start(0)
+  box.querySelector('[data-challenge]').onclick=()=>start(steps(key==='02.01').length-1)
  }
  return {mount,steps,setup}
 })()

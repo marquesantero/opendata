@@ -64,6 +64,25 @@ for(const id of optional){
  assert(reached.has(current))
 }
 console.log('Minutos · essencial com projetos / completo',sums)
+for(const hours of [2,4,6,8])for(const track of ['sql','core','all']){
+ const {weeks,min,max}=Study.plan(track,hours)
+ const done=new Set()
+ let minutes=0
+ for(const week of weeks){
+  assert(week.used>0&&week.used<=hours*60)
+  assert.equal(week.used,week.items.reduce((m,x)=>m+x.minutes,0))
+  minutes+=week.used
+  for(const item of week.items){
+   assert(!done.has(item.id))
+   assert(ids.get(item.id).requires.every(key=>done.has(key)))
+   if(item.part===item.parts)done.add(item.id)
+  }
+ }
+ assert.equal(minutes,max)
+ assert.deepEqual([min,max],track==='sql'?[340,680]:track==='core'?sums.slice(0,2):sums.slice(2))
+ assert.equal(done.size,track==='sql'?13:track==='core'?78:86)
+ assert.equal([...done].at(-1),track==='sql'?'P03':'P12')
+}
 for(const [k,v] of Object.entries(guidedLinks)){
  assert(ids.has(k)&&[html,src('portal.js'),src('curriculo.js')].some(s=>s.includes("'"+v+"'")||s.includes(' '+v+':[')),k)
 }

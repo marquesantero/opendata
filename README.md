@@ -14,7 +14,7 @@ O Open Data é uma formação gratuita em engenharia de dados. Você aprende a i
 
 [Abra o experimento](https://marquesantero.github.io/opendata/rc/#/pt/join) e alterne entre **Antes do JOIN** e **Depois do JOIN**. Acompanhe o pedido 1001. Quantas vezes o valor dele entra na soma?
 
-> Na [versão de teste](https://marquesantero.github.io/opendata/rc/#/pt/home), você estuda sem cadastro e o progresso não fica salvo. Baixe seus arquivos antes de sair. [Acessar a versão anterior](https://marquesantero.github.io/opendata/#/pt/home)
+> O [portal da Intentus](https://opendata.intentus.dev/#/pt/home) e a [versão de teste no GitHub Pages](https://marquesantero.github.io/opendata/rc/#/pt/home) oferecem as mesmas aulas para visitantes. O progresso não fica salvo. Guarde o link da aula e baixe seus arquivos antes de fechar a aba. O login ainda está em teste local. [Versão anterior no GitHub Pages](https://marquesantero.github.io/opendata/#/pt/home)
 
 ## Por onde começar?
 

@@ -182,11 +182,11 @@ In-browser Python and a Git simulation. For local practice, use Python 3.10 or l
 
 **Prerequisites** — [P01 · Deliveries at Farol](#u-p01) · [View on portal](navegacao.html#/en/grade/02.01)
 
-Isolate code and keep source files intact.
+Run a program in the browser and find out where it looks for a file.
 
-- **Guided practice** — Create three folders named input, src and output. Locate Python 3 in the shell and create a virtual environment.
-- **Independent problem** — Run a script that accepts the path to orders.csv from two different directories.
-- **Check** — The script opens the supplied path, reports which file it used and handles missing files clearly.
+- **Guided practice** — Check the total for two purchases and switch from orders.csv to items.csv. Look at the path the program prints.
+- **Independent problem** — Try an incorrect filename. Include the missing path in the message. You can also repeat the exercise in a terminal on your computer.
+- **Check** — The program reads the orders when it finds the file and tells you which path to check when it cannot find it.
 
 <a id="u-02-02"></a>
 
@@ -288,11 +288,11 @@ DuckDB in your browser with two sessions, query plans and CSV, JSON and Parquet 
 
 **Prerequisites** — [P01 · Deliveries at Farol](#u-p01) · [View on portal](navegacao.html#/en/grade/03.01)
 
-Create a local SQL database and translate row meaning into types and keys.
+Read the first sales and find out why the database rejects some items.
 
-- **Guided practice** — Import orders and items. Use text for stores and decimals or integer cents for money.
-- **Independent problem** — Define primary and foreign keys. Try inserting an orphan item in a test database.
-- **Check** — The database rejects orphan and duplicate items. Both stores remain distinct.
+- **Guided practice** — Use SELECT, ORDER BY and LIMIT to see the first orders. If you’re new to SQL, practice WHERE on three sales before moving on.
+- **Independent problem** — Compare store codes 007 and 7. Try reusing an item position and linking an item to an order that does not exist.
+- **Check** — The two stores stay distinct. You can explain why a duplicate position and a missing order cause different errors.
 
 <a id="u-03-02"></a>
 
