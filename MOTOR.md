@@ -1,0 +1,56 @@
+# Motor de cursos do Open Data
+
+Plano de reestruturação · 28/12/2026 · [Roadmap](ROADMAP.md) · [Pesquisa de produto](docs/oferta-de-cursos.md) · [Arquitetura de contas](ARQUITETURA.md)
+
+## O que muda para quem ensina e para quem estuda
+
+Uma pessoa que ensina SQL escreve o enunciado, fornece dados, pensa nos erros mais prováveis e define como conferir a resposta. A plataforma oferece editor, execução isolada, dicas, acessibilidade e navegação. Se a aula precisar de um tipo novo de interação, o componente entra na biblioteca após revisão técnica. O próximo autor poderá usá-lo sem copiar a interface.
+
+Quem estuda pode abrir uma aula por link, mudar de idioma e experimentar sem cadastro. O visitante não tem histórico permanente. O aluno autenticado terá um ponto de retorno por curso e edição. A prévia de autoria usa memória volátil e nunca acessa uma conta. Nenhuma atividade de demonstração substitui uma conclusão na grade.
+
+## Desenho e responsabilidades
+
+1. **Autoria em Git.** Cada edição tem manifesto, Markdown por idioma, definições de atividades e materiais. JSON é o formato estruturado inicial para ler com as ferramentas já instaladas. Manter exemplos executáveis próximos do conteúdo. A tradução compartilha identidade, casos de teste e critérios.
+2. **Compilação local e CI.** Validar identificadores, sequência, pré-requisitos, traduções, tipos permitidos e respostas. Gerar catálogo resumido por idioma, índice por curso e edição, e arquivos pequenos para cada aula. Impedir publicação de rascunhos. Uma falha de validação interrompe a montagem. Os artefatos gerados são descartáveis.
+3. **Framework do Open Data.** O carregador lê o catálogo, o índice escolhido e a aula solicitada. O registro associa tipos conhecidos a componentes revisados. Cada componente recebe conteúdo, idioma, estado isolado e um sinal para encerrar o trabalho na saída. A página controla foco, mensagens, navegação e cancelamento. O componente desconhece banco, autenticação e regras de matrícula.
+4. **Execução.** Reutilizar os interpretadores, workers e política de segurança do portal. Um interpretador só é necessário quando o aluno executa código. Dados, código e saídas ficam no navegador. Arquivos fornecidos pelo aluno não entram em logs, progresso ou backups. O material estático e seus gabaritos são públicos e servem para estudo. Uma prova certificadora exigiria um projeto de avaliação separado.
+5. **Publicação.** A prévia nasce fora de docs e usa servidor exclusivo de loopback. No futuro, o empacotador de Pages e o de Hosting receberão a mesma saída estática revisada. Sem servidor de conteúdo, banco para aulas, contratação de serviços ou uso do projeto mobile. Monitorar tamanho transferido, minutos de CI, armazenamento e cotas antes de publicar. Manter os links existentes em PT e EN.
+6. **Dados do aluno.** O PostgreSQL segue responsável pela matrícula. Firestore guarda perfil e progresso segregado por curso e edição. A autenticação identifica o aluno. Integrar apenas depois de testar offline e em emuladores. O conteúdo público funciona mesmo com a camada de conta desligada.
+
+## Biblioteca e experiência
+
+Cada recurso novo precisa de um objetivo pedagógico, de uma resposta perceptível à ação do aluno e de uma alternativa acessível. Distinguir cálculo incorreto de decisão incorreta. Uma dica deve ajudar a tentar novamente. Sempre que a resposta depender de uma cor ou de um movimento, incluir também informação em texto.
+
+- **Leitura e orientação.** Texto, títulos, destaque, explicação sob demanda. Depois, glossário contextual, comparação de versões, roteiro narrado com transcrição, linha do tempo e leitura guiada de código.
+- **Descoberta.** Recibo interativo, tabela ordenável, filtros e totais. Depois, exploração de arquivos, perfil de colunas, distribuição, variação de amostra, editor de dados, gráficos ligados à tabela e comparação antes/depois.
+- **Raciocínio.** Escolha com feedback específico, resposta numérica e ordenação por teclado. Depois, associação, classificação, previsão antes da execução, múltipla seleção, revisão espaçada e questões com valores alternativos.
+- **Programação.** Python e SQL executados no navegador. Evoluir para editor com realce, testes com outros dados, múltiplos arquivos, diffs, planos de execução, depuração guiada, Git simulado e terminal restrito. Validar resultados e efeitos observáveis em vez de exigir uma única grafia do código.
+- **Sistemas.** Reaproveitar simulações existentes. Extrair primeiro uma operação de ingestão com replay. Seguir com DAG e dependências, fila e partições, checkpoint, schema drift, permissões, linhagem, custo e latência. Incluir opção leve e relatórios de execuções locais. Serviços reais continuam opcionais e explícitos.
+- **Decisão e entrega.** Incidente com caminhos alternativos, análise de evidências, projeto com entregáveis, rubrica, comparação comentada e revisão humana. Uma conferência automática não avalia uma justificativa livre.
+
+Cada família deve ter uma amostra pequena, testes em PT e EN, temas claro, escuro e rosa, teclado, foco e leitura a 320 px. Testar zoom, movimento reduzido e leitores de tela. O teste automatizado de acessibilidade complementa a verificação manual. Componentes especializados podem ter visual próprio. Não duplicar um interpretador ou uma oficina inteira para trocar o enunciado.
+
+## Regras de domínio para a integração
+
+- O identificador de conteúdo é curso + edição + unidade + atividade. Para estado pessoal, acrescentar o perfil. Usar chaves estruturadas, sem depender do título ou da posição na tela. A versão do formato de backup é independente da edição pedagógica. Rascunhos em idiomas com código inicial diferente devem ficar separados. Um acerto pertence à mesma unidade em ambos os idiomas.
+- Busca, catálogo, descrição, troca de idioma, abertura de referência e download não movem a retomada. Começar a trabalhar, retomar explicitamente uma atividade ou realizar uma tentativa atualiza o curso mais recente e seu marcador. Uma revisão de conteúdo concluído não rebaixa a conclusão. Um erro técnico não equivale a resposta errada.
+- Laboratório avulso permite praticar. Apenas um vínculo explícito com uma unidade e seus critérios pode conceder conclusão. Trilha curta é um atalho. Compartilhar uma atividade não transfere crédito automaticamente. Futuras equivalências exigem regra versionada e evidência compatível.
+- Em Engenharia de Dados, o percurso essencial soma 66 aulas e 12 projetos. As oito extensões ficam à parte. Conferência automática, entrega e revisão humana são estados diferentes. Na migração, ajustar o denominador do menu de perfil e testar os três contadores. Preservar a data e a edição de conclusões anteriores.
+- Correção editorial compatível mantém IDs e critérios. Mudança de objetivo, evidência exigida ou estrutura incompatível gera nova edição. Congelar a anterior, mapear equivalências e solicitar escolha antes de transferir avanço. Validar todo o backup antes de gravar. Aceitar o formato anterior exclusivamente para a edição compatível de Engenharia de Dados.
+- Cancelar matrícula, excluir o progresso de um curso e encerrar conta são ações diferentes. Manter a política atual de separação entre matrícula e progresso até decidir o acesso remoto. Especificar retenção, exclusão, privacidade e suporte antes de abrir contas. Verificar conflitos, falha de rede, revogação e restauração nos emuladores. Nunca ampliar uma regra real de acesso para viabilizar a prévia.
+
+## Migração reversível
+
+**9 · Contratos e amostra.** Criar a biblioteca com uma experiência visual e dois exercícios executáveis. Compilar separadamente e verificar que abrir a primeira prática não baixa as demais. Simular identificadores repetidos e conteúdo inválido. A amostra tem recortes das aulas e não representa a grade completa.
+
+**10 · Autoria e qualidade.** Acrescentar ferramenta de criação de unidade, diagnósticos com localização, inventário gerado de componentes, revisão técnica e pedagógica via PR, proveniência e licença de materiais. Criar perfis de teste por família. Separar rascunho, revisão e publicação, com teste de exclusão de inéditos. Avaliar um editor visual só após validar o formato com autores.
+
+**11 · Equivalência pedagógica.** Migrar integralmente 01.01, 02.01, 03.01 e um caso complexo de ingestão, nessa ordem. Comparar objetivos, verificações, erros, dicas, arquivos, rubricas, links e atalhos nas duas línguas. Executar lado a lado no navegador. Para cada unidade manter rota original como fallback até aprovação. Reusar o caso Farol e manter os 12 projetos conectados.
+
+**12 · Conta e retomada.** Extrair critérios do caderno atual. Criar adaptador de progresso por conta, curso e edição. Testar duas edições, dois cursos com a mesma unidade, duas contas, duas abas, backup, revisão, indisponibilidade e exclusão isolada. Em seguida simular SQL Connect e Firestore com limites de leitura e gravação. As pendências de contas do roadmap permanecem independentes desta etapa.
+
+**13 · Descoberta e navegação.** Ligar a página inicial, Cursos, Meu aprendizado, busca por tipo e curso, trilhas, Laboratório e Biblioteca ao índice. Preservar links antigos e referências dos notebooks. Na abertura do Laboratório carregar resumos e montar apenas a prática escolhida. Medir por rota e verificar que duplicar o número de cursos não carrega suas aulas.
+
+**14 · Conversão e publicação.** Migrar as áreas em lotes com evidência de equivalência. Repetir as verificações da candidata, orçamento e observações com participantes antes da promoção. Voltar à versão estática anterior ou restaurar o adaptador da unidade se falhar. Não reescrever históricos no rollback. Retirar código duplicado somente após conferir todos os consumidores.
+
+**15 · Nova oferta.** Exigir objetivo independente, dados, projeto, critérios e responsável editorial. Validar com uma segunda autoria sem editar o núcleo. Nenhuma oferta fictícia no catálogo público. Reavaliar filtros e formações quando houver demanda observada.

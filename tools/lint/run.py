@@ -10,7 +10,7 @@ BUNDLES = {f"docs/{lang}/{file}.js" for lang in ("python", "sql") for file in ("
 
 
 def paths(*args):
-    result = subprocess.check_output(["git", *args, "-z", "--", "docs", "tools"], cwd=ROOT)
+    result = subprocess.check_output(["git", *args, "-z", "--", "docs", "tools", "framework"], cwd=ROOT)
     return set(os.fsdecode(p) for p in result.split(b"\0") if p)
 
 

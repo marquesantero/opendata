@@ -19,7 +19,7 @@ export default [{
   'valid-typeof':'error'
  }
 },{
- files:['docs/grade/{study,navigation}.js'],
+ files:['docs/grade/{study,navigation}.js','framework/**/*.mjs'],
  rules:{
   'no-restricted-syntax':['error',{
    selector:'AssignmentExpression[left.property.name=/^(innerHTML|outerHTML)$/]',

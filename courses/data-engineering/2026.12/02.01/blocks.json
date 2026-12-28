@@ -1,0 +1,16 @@
+{
+  "total":{
+    "type":"python","title":{"pt":"Ajuste a lista para contar cada pedido uma vez.","en":"Change the list to count each order once."},
+    "starter":"orders = [120, 120, 80]\nprint(sum(orders))","expected":"200",
+    "hint":{"pt":"Os colchetes guardam uma lista. sum soma seus valores e print mostra o resultado. Remova uma das entradas do pedido 1001 e rode novamente.","en":"The brackets hold a list. sum adds its values and print shows the result. Remove one entry for order 1001 and run it again."},
+    "feedback":{"pt":"A saída bate com o caixa. Experimente agora dois pedidos diferentes de R$ 100 cada.","en":"The output matches the till. Now try two separate orders of $100 each."}
+  },
+  "different":{
+    "type":"choice","title":{"pt":"Os pedidos 1003 e 1004 custaram R$ 100 cada. Qual lista conserva as duas vendas?","en":"Orders 1003 and 1004 cost $100 each. Which list keeps both sales?"},
+    "options":[
+      {"label":{"pt":"[100]","en":"[100]"},"feedback":{"pt":"Os preços coincidem, mas os pedidos são diferentes. Confira os códigos.","en":"The prices match, but the orders are different. Check their IDs."}},
+      {"label":{"pt":"[100, 100]","en":"[100, 100]"},"feedback":{"pt":"Use o código do pedido para decidir se duas linhas representam a mesma compra.","en":"Use the order ID to decide whether two rows represent the same purchase."}}
+    ],"correct":1
+  },
+  "tip":{"type":"note","body":{"pt":"Aqui comparamos apenas a saída do programa. Antes de usar a conta em um relatório, confira também quais pedidos entraram na lista.","en":"This exercise checks only the program output. Before using the calculation in a report, check which orders went into the list."}}
+}

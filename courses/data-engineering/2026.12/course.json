@@ -1,0 +1,12 @@
+{
+  "schema": 1, "id": "data-engineering", "edition": "2026.12", "status": "preview",
+  "title": {"pt":"Engenharia de Dados","en":"Data Engineering"},
+  "goal": {"pt":"Conferir as vendas da Farol a partir dos pedidos e dos itens.","en":"Reconcile Farol’s sales using orders and line items."},
+  "prerequisites": {"pt":"Nenhum. Use um navegador atualizado.","en":"No prior experience needed. Use a modern browser."},
+  "minutes": 20,
+  "units": [
+    {"id":"01.01","title":{"pt":"O que uma linha representa?","en":"What does one row represent?"},"requires":[]},
+    {"id":"02.01","title":{"pt":"Um cálculo em Python","en":"A calculation in Python"},"requires":["01.01"]},
+    {"id":"03.01","title":{"pt":"Conferindo o caixa com SQL","en":"Checking sales with SQL"},"requires":["01.01"]}
+  ]
+}

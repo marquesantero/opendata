@@ -11,6 +11,8 @@ Para comunicar um problema, inclua o link da aula, a etapa, o idioma, o que tent
 3. Mostre um caso em que a solução funciona e outro em que falha. Explique o que observar. Verifique em tela estreita, com teclado e nos temas claro, escuro e rosa.
 4. Execute `make check`. Para mudanças em Python ou JavaScript, rode `make lint-setup` uma vez e `make lint` antes do commit. No pull request, descreva o efeito para o aluno e o que conseguiu testar. Não inclua dependências locais ou ZIPs de versões do portal.
 
+Para experimentar uma aula com o [novo motor de cursos](tools/courses/README.md), use `make course-preview` e `make course-check`. O conteúdo de autoria fica fora da publicação.
+
 A publicação acontece automaticamente após o merge na `main` e a validação do site. Para problemas de segurança, use o canal privado indicado em [SECURITY.md](SECURITY.md).
 
 ## English
@@ -23,6 +25,8 @@ When reporting a problem, include the lesson link, step, language, steps to repr
 2. Update both languages when possible. Mention any translation help you need in the PR. Preserve existing IDs and links. After curriculum changes, run `node tools/grade.cjs --write`.
 3. Include a passing case and a failing case. Explain what to look for. Check the keyboard experience, narrow screens and all three themes.
 4. Run `make check`. For Python or JavaScript changes, run `make lint-setup` once and `make lint` before committing. Explain the change and what you tested in your pull request. Leave local dependencies and portal archives out of the PR.
+
+To try the [course engine](tools/courses/README.md), run `make course-preview` and `make course-check`. Authoring previews are excluded from the published site.
 
 GitHub Pages publishes after a merge to `main` passes validation. Report security concerns privately as described in [SECURITY.md](SECURITY.md).
 

@@ -81,7 +81,7 @@ const PythonRunner=(()=>{
    notify(result)
   }
   clock=setTimeout(()=>finish({kind:'failed',detail:'startup timeout'}),45000)
-  current.start({english:!!lang,...task},data=>{
+  current.start({...task,english:task.english??!!lang},data=>{
    if(data.kind==='ready'){
     clearTimeout(clock)
     clock=setTimeout(()=>finish({kind:'timeout'}),7000)

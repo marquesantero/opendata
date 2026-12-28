@@ -50,6 +50,8 @@ jobs:
         with:
           node-version: '22.22.1'
       - run: make setup
+      - run: make course-check
+        if: matrix.shard == 0
       - run: make reproduce
         if: matrix.shard == 0
       - name: Conferir o portal em /rc/

@@ -98,3 +98,10 @@ pilot:
 	python3 tools/pilot/serve.py
 pilot-check:
 	python3 tools/pilot/serve.py --check --staged
+
+.PHONY: course-preview course-check
+course-preview:
+	python3 tools/courses/serve.py
+course-check:
+	node tools/courses/check.mjs
+	python3 tools/courses/serve.py --check

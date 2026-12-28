@@ -30,7 +30,7 @@ for language in ("python", "sql"):
     bootstrap = source.split("<script>")[1].split("</script>")[0]
     digest = base64.b64encode(hashlib.sha256(bootstrap.encode()).digest()).decode()
     assert f"'sha256-{digest}'" in html, language
-for root in [DOCS, ROOT / "tools"]:
+for root in [DOCS, ROOT / "tools", ROOT / "framework"]:
     for p in root.rglob("*"):
         if "node_modules" in p.parts:
             continue

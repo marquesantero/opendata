@@ -1,0 +1,25 @@
+{
+  "till":{
+    "type":"receipt","store":{"pt":"Loja Farol","en":"Farol Store"},
+    "orders":[
+      {"code":"1001","amount":120,"items":[{"pt":"Livro","en":"Book"},{"pt":"Caderno","en":"Notebook"}]},
+      {"code":"1002","amount":80,"items":[{"pt":"Mochila","en":"Backpack"}]}
+    ]
+  },
+  "repeat":{
+    "type":"choice","title":{"pt":"De onde veio a diferença?","en":"Where did the difference come from?"},
+    "options":[
+      {"label":{"pt":"A loja recebeu dois pagamentos de R$ 120.","en":"The store received two $120 payments."},"feedback":{"pt":"Confira o recibo. Há um só pagamento pelo pedido 1001. O que mudou quando você abriu os itens?","en":"Check the receipt. There’s only one payment for order 1001. What changed when you showed the items?"}},
+      {"label":{"pt":"O relatório repetiu o total do pedido 1001.","en":"The report repeated the total for order 1001."},"feedback":{"pt":"Livro e caderno são do mesmo pedido. As duas linhas mostram quanto a pessoa pagou pela compra inteira.","en":"The book and notebook belong to the same order. Both rows show what the customer paid for the whole purchase."}}
+    ],"correct":1
+  },
+  "predict":{
+    "type":"number","title":{"pt":"Se o erro continuar, que total aparecerá no relatório por item?","en":"If the mistake continues, what total will the item report show?"},
+    "expected":440,"hint":{"pt":"Agora são três linhas de 120 e uma de 80. Digite só o número.","en":"There are now three rows of 120 and one of 80. Enter just the number."},
+    "feedback":{"pt":"O relatório mostra 3 × 120 + 80 = 440. O caixa ainda tem R$ 200.","en":"The report shows 3 × 120 + 80 = 440. The till still has $200."}
+  },
+  "grain":{
+    "type":"reveal","title":{"pt":"Como a equipe de dados chama isso?","en":"What does the data team call this?"},
+    "body":{"pt":"A granularidade descreve o que uma linha representa. Para somar o valor dos pedidos, use uma linha por pedido. Dois pedidos diferentes podem ter o mesmo preço.","en":"Grain describes what one row represents. To add up order totals, use one row per order. Two separate orders can have the same price."}
+  }
+}

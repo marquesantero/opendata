@@ -65,12 +65,49 @@ O ciclo começa pela conta do aluno. As etapas abaixo organizam o trabalho por r
 
 **Limite da preparação.** Nenhuma pessoa foi convidada ou observada. Dados de ensaio verificam o funcionamento dos instrumentos. Ainda faltam observações de compreensão, dificuldade e retenção. O piloto pedagógico funciona sem conta e não abre o piloto de autenticação.
 
-### Vários cursos interativos · proposta em avaliação
+## Reestruturação para vários cursos interativos
 
-- [x] Comparar [como dez plataformas oferecem cursos](docs/oferta-de-cursos.md). Ensaiar em protótipo a troca entre duas atividades, a retomada de cada curso e o acesso de visitante. O segundo curso e os avanços são fictícios. O portal publicado continua com um curso interativo.
-- [ ] Separar catálogo, página do curso e Meu aprendizado. Preservar os links atuais da grade e distinguir os notebooks externos das atividades executadas no portal.
-- [ ] Definir progresso por perfil, curso e edição. Validar com duas contas fictícias e cursos com IDs de aula repetidos, incluindo backup, lembretes, troca de idioma e retomada entre abas.
-- [ ] Conferir matrículas e sincronização nos emuladores antes de habilitar outra oferta. Medir leituras, gravações e armazenamento. Validar com participantes se conseguem retomar o curso menos recente.
+O [plano do motor de cursos](MOTOR.md) detalha a arquitetura, as famílias de componentes, a migração e o retorno à versão anterior. Essa frente avança em paralelo aos testes com participantes da etapa 8. A prévia funciona em loopback, com dados sintéticos, sem autenticação, serviços remotos ou faturamento. Cada etapa abaixo requer evidência antes de fechar.
+
+### 9 · Framework e prévia de autoria
+
+- [x] 9.1 · Comparar [dez plataformas](docs/oferta-de-cursos.md) e definir os limites entre curso, trilha, prática, biblioteca e progresso por conta. Preservar as 12 áreas de Engenharia de Dados.
+- [x] 9.2 · [Compilador](tools/courses/build.mjs) e [manifesto de amostra](courses/data-engineering/2026.12/course.json). O teste de contratos cobre tradução, ordem, pré-requisitos, dados inválidos e reutilização de 01.01 em dois cursos. A saída separa catálogo, índice e unidades por idioma.
+- [x] 9.3 · [Registro com 11 tipos de bloco](framework/registry.mjs) e [guia para autores](tools/courses/README.md). O comando `make course-preview` apresenta três recortes didáticos em PT e EN. A amostra fica fora do site publicado e não altera o histórico do aluno.
+- [x] 9.4 · `make course-check` passou no Chromium local. O [ensaio](tools/sql-web/engine.mjs) executou Python e SQL, testou recuperação após falha, navegação por teclado na ordenação, três temas, larguras 320, 768 e 1180 px e regras selecionadas de acessibilidade. A primeira prática requisitou catálogo, índice e apenas a sua unidade. Os interpretadores só foram baixados ao executar. A troca de idioma manteve a tentativa, enquanto a troca de curso ou edição isolou a resposta em memória. Sem tráfego externo no teste. O CI foi configurado para repetir o ensaio, ainda sem execução remota.
+
+### 10 · Autoria, revisão e componentes reutilizáveis
+
+- [ ] 10.1 · Criador de unidade com arquivos PT e EN, exemplos por tipo, erros com campo e localização, catálogo navegável de componentes e guia de revisão para contribuidores.
+- [ ] 10.2 · Versionar requisitos, duração por unidade, critérios, autoria, licenças e dependências compartilhadas. Rejeitar rascunhos no empacotamento público e confirmar ausência de material inédito nos índices e na busca.
+- [ ] 10.3 · Ampliar a biblioteca por necessidade pedagógica. Começar com comparação de resultados, múltiplos casos de teste, editor com realce, gráfico ligado à seleção da tabela e dica por erro. Cobrir equivalência de tradução, navegação durante execução e acessibilidade manual.
+
+### 11 · Migração gradual das aulas
+
+- [ ] 11.1 · Migrar 01.01 completa e conferir explicações, CSVs, quatro verificações, retomada e links. Comparar as duas implementações antes de trocar a rota.
+- [ ] 11.2 · Migrar 02.01 e 03.01 mantendo aquecimento, desafios, feedback e resultados em ambos os idiomas. Conferir bases alternativas e rejeitar respostas fixas quando o objetivo for generalização.
+- [ ] 11.3 · Migrar um laboratório de ingestão com replay, interrupção e reconciliação. Manter alternativas para equipamentos modestos. Somente então definir a ordem dos demais lotes.
+
+### 12 · Progresso independente e contas
+
+- [ ] 12.1 · Adaptar o caderno, posição, revisões, rascunhos e backup ao conjunto perfil, curso, edição, unidade e atividade. Restringir o backup antigo à edição compatível. Separar 78 etapas essenciais das oito opcionais também no perfil.
+- [ ] 12.2 · Validar conflito em duas abas, dois perfis, duas edições, falha de gravação, importação integral e exclusão seletiva. O visitante continua sem histórico persistente.
+- [ ] 12.3 · Usar emuladores de SQL Connect e Firestore. Medir leituras, gravações e armazenamento. Testar acesso entre contas, cancelamento de matrícula e retenção. Concluir 1.4 antes de reabrir o piloto real.
+
+### 13 · Catálogo e navegação
+
+- [ ] 13.1 · Separar Cursos, ficha de curso e Meu aprendizado. Priorizar a última prática na entrada e respeitar a posição de cada curso. Exibir somente cursos disponíveis. Distinguir aulas, projetos, laboratórios e notebooks na busca.
+- [ ] 13.2 · Reduzir a carga inicial do portal e do Laboratório. Comparar requisições e bytes por rota com um catálogo ampliado. Manter os links antigos, os planos semanais e os retornos dos notebooks em PT e EN.
+- [ ] 13.3 · Observar se participantes encontram uma prática e retomam o curso menos recente. Testar com leitor de tela, teclado, zoom e os três temas.
+
+### 14 · Conversão, custos e publicação
+
+- [ ] 14.1 · Migrar o restante por área com testes de equivalência e reversão. Conferir as 86 unidades, os kits, os 12 projetos e a carga sob demanda. Retirar a implementação antiga somente após verificar os consumidores.
+- [ ] 14.2 · Validar pacote estático, privacidade e custo em ambiente local. Ensaiar rollback sem alterar históricos. Coordenar a decisão de promoção com a etapa 8.5. Não publicar prévias de autoria.
+
+### 15 · Segunda oferta interativa
+
+- [ ] Aprovar objetivo, público, material e projeto próprios. Preparar um curso independente sem alterar o núcleo, medir esforço editorial e verificar que a primeira oferta continua funcionando. A área 02 permanece parte de Engenharia de Dados.
 
 ## Histórico e critérios · progresso individual, matrículas e continuidade entre dispositivos
 
