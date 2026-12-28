@@ -99,7 +99,7 @@ Base inicial `dca5e92`.
 
 - [x] Preparar a [candidata para visitantes](https://marquesantero.github.io/opendata/rc/#/pt/home) separada da raiz estável. Conferir os arquivos do Git, a política de conexão, os caminhos relativos, a troca de origem e os kits em PT e EN.
 - [x] Exercitar a [continuidade sem SQL](tools/architecture/sql-connect/README.md#ensaio-sem-postgresql) nos emuladores. Testar duas sessões, bloqueio de conta sem convite e falha de rede. Conferir a janela privada também depois da renovação do token.
-- [ ] Avaliar a candidata com participantes, testar com leitores de tela físicos e decidir a promoção. O piloto de contas continua sujeito a H1–H4.
+- [ ] Avaliar a candidata com participantes, testar a navegação assistida com alunos e decidir a promoção. O piloto de contas continua sujeito a H1–H4.
 
 [![CI e publicação da main](https://github.com/marquesantero/opendata/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/marquesantero/opendata/actions/workflows/pages.yml?query=branch%3Amain)
 
@@ -124,5 +124,6 @@ O indicador acompanha a última execução da main. [Histórico dos deploys](htt
 - [x] [P07 · Três ciclos do Airflow](docs/field/porto/PT.md#p07--três-ciclos-do-airflow). O modo `continuous` confere três execuções reais de `@continuous` sem sobreposição. O Kafka entrega seis eventos, nenhum e depois dois. O S3 preserva o estado no ciclo vazio. A correção de B8 reduz a prévia de R$ 24,00 para R$ 21,50.
 - [x] [P09 · Identidade federada e RBAC](docs/field/porto/PT.md#p09--acesso-ao-extrato-no-kubernetes). O modo `identity` verifica quatro respostas reais da API K3s com um emissor OIDC de teste, identidades sintéticas e tokens descartáveis. A leitura específica retorna 200, a listagem e a leitura pelo visitante retornam 403 e a audiência incorreta retorna 401. O login interativo e a renovação ficam fora do ensaio.
 - [x] [P07 · Retomar após a falha](docs/field/porto/PT.md#p07--retomar-após-a-falha). O modo `recovery` interrompe o processo após a gravação do checkpoint e antes do commit no Kafka. O retry reconstrói as viagens com oito eventos, rejeita uma cópia com o mesmo total e valores trocados e confirma apenas P1. O cliente S3 registrou uma gravação na primeira tentativa e zero no retry. Seis testes adicionais bloqueiam o commit em condições inseguras.
-- [ ] Ampliar testes de acessibilidade com leitores de tela reais e validar as respostas abertas em duplas.
+- [x] [Orca e Edge em PT e EN](OPERACAO.md#teclado-e-leitor-de-tela). Conferir a abertura da busca e o retorno do foco. A busca vazia deixou de anunciar os 42 resultados de uma vez.
+- [ ] Ampliar a validação com outros leitores de tela e participantes. Avaliar as respostas abertas em duplas.
 - [ ] Revisar as dependências compartilhadas entre enunciados e dados do caso a cada troca de edição. Manter resultados de referência calculados de forma independente.

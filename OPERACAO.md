@@ -12,6 +12,12 @@ Para repetir o ensaio em um clone com o histórico completo, rode `make setup`, 
 
 Se a candidata tiver um problema, mantenha os links da raiz e reverta a entrega pelo fluxo de PR. Confira a raiz depois da publicação. A promoção exige retirar a fixação da raiz, refazer a verificação dos caminhos e definir o destino dos links de teste. A promoção do site não ativa login ou faturamento.
 
+### Teclado e leitor de tela
+
+Em 28/12/2026, abrimos a candidata no Edge com o Orca em uma sessão Linux isolada, em português e inglês. O registro de fala mostrou que a busca vazia anunciava 42 resultados concatenados. Depois do ajuste, o leitor apresentou uma dica curta e o nome do campo. A tecla Esc devolveu o foco ao controle de origem. O ensaio conferiu os eventos de fala e o foco, sem avaliação humana do áudio.
+
+Para repetir, use Tab até um link do menu e pressione `/`. Confira se o leitor anuncia a dica e o campo. Procure `03.01`, limpe o campo, pressione Enter e verifique se a página continua aberta. Pressione Esc e confira onde está o foco. Repita em inglês e experimente uma busca sem correspondências. O [teste de navegador](tools/sql-web/check-portal.mjs) cobre sugestões, posição do campo e prevenção de navegação acidental. A avaliação com participantes continua pendente.
+
 ### Continuidade das contas
 
 O verificador administrativo em modo leitura confirmou o projeto, PostgreSQL 18, Google, regras fechadas e faturamento desligado antes e depois. O teste [sem matrícula](tools/architecture/sql-connect/README.md#ensaio-sem-postgresql) demonstrou a independência do progresso em dois navegadores. Essa opção só existe nos emuladores.
@@ -166,12 +172,12 @@ Repetir com `node tools/sql-web/measure-local.mjs` após instalar as dependênci
 
 Medição local em 28/12/2026, com uma nova aba para a segunda execução de cada jornada.
 
-- Início, busca e Meu aprendizado, cada um com 54 requisições e 210.302 bytes.
-- Primeira aula com 57 requisições e 233.820 bytes.
-- Primeira execução de Python com 64 requisições e 7.870.927 bytes.
-- Primeira consulta SQL com 65 requisições e 9.289.036 bytes.
+- Início, busca e Meu aprendizado, cada um com 54 requisições e 210.394 bytes.
+- Primeira aula com 57 requisições e 233.912 bytes.
+- Primeira execução de Python com 64 requisições e 7.871.019 bytes.
+- Primeira consulta SQL com 65 requisições e 9.289.128 bytes.
 
-Na repetição, o servidor não enviou novos corpos de resposta em nenhuma das seis jornadas. Antes da mudança, com o mesmo medidor, a busca e a primeira aula transferiam 574.545 bytes cada. As repetições de Python e SQL transferiam novamente 7.501.302 e 8.919.521 bytes, respectivamente. Com o índice e os estilos dos laboratórios Giro e Porto, a entrada da página inicial cresceu 5.279 bytes comprimidos em relação à medição de 205.023 bytes.
+Na repetição, o servidor não enviou novos corpos de resposta em nenhuma das seis jornadas. Antes da mudança, com o mesmo medidor, a busca e a primeira aula transferiam 574.545 bytes cada. As repetições de Python e SQL transferiam novamente 7.501.302 e 8.919.521 bytes, respectivamente. Com o índice e os estilos dos laboratórios Giro e Porto, a entrada da página inicial cresceu 5.371 bytes comprimidos em relação à medição de 205.023 bytes.
 
 A busca consulta um índice bilíngue. Cada aula solicita os scripts da área e os recursos compartilhados que utiliza. A página geral de laboratórios reúne todas as áreas. Em contexto seguro, o portal verifica o SHA-256 dos motores públicos antes de usá-los e tenta reutilizá-los entre abas pela Cache Storage. A chave inclui o caminho e a versão. Esse cache não recebe código do aluno, resultados, dados de perfil ou progresso. Se a cópia estiver corrompida, o navegador tenta baixar outra. Se o armazenamento estiver bloqueado ou cheio, a execução pode prosseguir sem guardar o arquivo. A política de armazenamento do navegador pode remover as cópias. Os motores continuam isolados nos workers das oficinas.
 
