@@ -1,0 +1,166 @@
+{
+  "visits": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas voltas o for dá em [2, 5, 3]?",
+      "en": "How many times does the loop run for [2, 5, 3]?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "Conte as entradas da lista.",
+      "en": "Count the entries in the list."
+    },
+    "feedback": {
+      "pt": "Três voltas, uma para cada grupo. Há dez pessoas.",
+      "en": "Three passes, one per group. There are ten people."
+    }
+  },
+  "count": {
+    "type": "python",
+    "title": {
+      "pt": "A conferência da fila",
+      "en": "Checking the line"
+    },
+    "prompt": {
+      "pt": "Imprima a quantidade de grupos e a de pessoas, nessa ordem, uma única vez. A lista vazia deve produzir 0 0.",
+      "en": "Print the number of groups and the number of people, in that order, just once. An empty list should produce 0 0."
+    },
+    "inputs": {
+      "pt": [
+        "fila"
+      ],
+      "en": [
+        "line"
+      ]
+    },
+    "starter": {
+      "pt": "grupos = 0\npessoas = 0\nfor grupo in fila:\n    grupos = grupos + 1\n    pessoas = pessoas + 1\nprint(grupos, pessoas)",
+      "en": "groups = 0\npeople = 0\nfor group in line:\n    groups = groups + 1\n    people = people + 1\nprint(groups, people)"
+    },
+    "question": {
+      "pt": "Quanto acrescenta um grupo de cinco a cada contador?",
+      "en": "How much does a group of five add to each counter?"
+    },
+    "hint": {
+      "pt": "Some o tamanho atual ao total de pessoas.",
+      "en": "Add the current size to the number of people."
+    },
+    "analogy": {
+      "pt": "Duas caixas com 4 e 6 itens aumentam a contagem de caixas em 2 e a de itens em 10.",
+      "en": "Two boxes holding 4 and 6 items add 2 boxes and 10 items."
+    },
+    "feedback": {
+      "pt": "Os contadores registram coisas diferentes na mesma passagem.",
+      "en": "The counters measure different things in the same pass."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Três grupos",
+          "en": "Three groups"
+        },
+        "values": [
+          [
+            2,
+            5,
+            3
+          ]
+        ],
+        "expected": {
+          "pt": "3 10",
+          "en": "3 10"
+        },
+        "hint": {
+          "pt": "Conte cada pessoa do grupo.",
+          "en": "Count everyone in the group."
+        }
+      },
+      {
+        "label": {
+          "pt": "Ninguém chegou",
+          "en": "No arrivals"
+        },
+        "values": [
+          []
+        ],
+        "expected": {
+          "pt": "0 0",
+          "en": "0 0"
+        },
+        "hint": {
+          "pt": "Inicialize antes de repetir e imprima depois.",
+          "en": "Initialize before the loop and print afterwards."
+        }
+      },
+      {
+        "label": {
+          "pt": "Todos sozinhos",
+          "en": "Solo travelers"
+        },
+        "values": [
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": {
+          "pt": "2 2",
+          "en": "2 2"
+        },
+        "hint": {
+          "pt": "Os totais podem coincidir.",
+          "en": "The totals can match."
+        }
+      },
+      {
+        "label": {
+          "pt": "Um grupo grande",
+          "en": "One large group"
+        },
+        "values": [
+          [
+            8
+          ]
+        ],
+        "expected": {
+          "pt": "1 8",
+          "en": "1 8"
+        },
+        "hint": {
+          "pt": "Um grupo pode ter várias pessoas.",
+          "en": "One group can contain many people."
+        }
+      }
+    ]
+  },
+  "empty": {
+    "type": "choice",
+    "title": {
+      "pt": "Se print ficar dentro do for, o que sai para []?",
+      "en": "If print is inside the loop, what is printed for []?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "0 0",
+          "en": "0 0"
+        },
+        "feedback": {
+          "pt": "Os contadores existem, mas a linha que os exibe não é executada.",
+          "en": "The counters exist, but the line that prints them never runs."
+        }
+      },
+      {
+        "label": {
+          "pt": "Nada",
+          "en": "Nothing"
+        },
+        "feedback": {
+          "pt": "O bloco não é executado nenhuma vez. Para um relatório final, deixe print fora dele.",
+          "en": "The body never runs. Keep print outside it for a final report."
+        }
+      }
+    ]
+  }
+}

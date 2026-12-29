@@ -1,0 +1,181 @@
+{
+  "equal": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual expressão pergunta se há um texto vazio?",
+      "en": "Which expression checks for an empty string?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "x = \"\"",
+          "en": "x = \"\""
+        },
+        "feedback": {
+          "pt": "Um único sinal faz uma atribuição e altera o valor de x.",
+          "en": "A single equals sign assigns a new value to x."
+        }
+      },
+      {
+        "label": {
+          "pt": "x == \"\"",
+          "en": "x == \"\""
+        },
+        "feedback": {
+          "pt": "Dois sinais perguntam se os valores são iguais.",
+          "en": "Two equals signs ask whether the values are equal."
+        }
+      },
+      {
+        "label": {
+          "pt": "x is None",
+          "en": "x is None"
+        },
+        "feedback": {
+          "pt": "Essa pergunta identifica a ausência do campo.",
+          "en": "That checks for a missing field."
+        }
+      }
+    ]
+  },
+  "absence": {
+    "type": "python",
+    "title": {
+      "pt": "Dois avisos diferentes",
+      "en": "Two different warnings"
+    },
+    "prompt": {
+      "pt": "Mostre dois booleanos na mesma linha. O primeiro indica se o campo está ausente. O segundo indica se é uma string vazia.",
+      "en": "Print two booleans on one line. The first tells us whether the field is missing. The second tells us whether it is an empty string."
+    },
+    "inputs": {
+      "pt": [
+        "valor"
+      ],
+      "en": [
+        "value"
+      ]
+    },
+    "starter": {
+      "pt": "print(bool(valor), bool(valor))",
+      "en": "print(bool(value), bool(value))"
+    },
+    "question": {
+      "pt": "As duas perguntas devem ter sempre a mesma resposta?",
+      "en": "Should both questions always have the same answer?"
+    },
+    "hint": {
+      "pt": "Use is None para a primeira e uma comparação com aspas vazias para a segunda.",
+      "en": "Use is None for the first and compare with empty quotes for the second."
+    },
+    "analogy": {
+      "pt": "Em x = \"0\", tanto x is None quanto x == \"\" dão False.",
+      "en": "With x = \"0\", both x is None and x == \"\" give False."
+    },
+    "feedback": {
+      "pt": "Agora o sistema pode encaminhar cada problema para uma correção diferente.",
+      "en": "The system can now route each issue to a different fix."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Ausente",
+          "en": "Missing"
+        },
+        "values": [
+          null
+        ],
+        "expected": {
+          "pt": "True False",
+          "en": "True False"
+        },
+        "hint": {
+          "pt": "O primeiro aviso deveria aparecer.",
+          "en": "The first warning should appear."
+        }
+      },
+      {
+        "label": {
+          "pt": "Em branco",
+          "en": "Blank"
+        },
+        "values": [
+          ""
+        ],
+        "expected": {
+          "pt": "False True",
+          "en": "False True"
+        },
+        "hint": {
+          "pt": "O segundo aviso deveria aparecer.",
+          "en": "The second warning should appear."
+        }
+      },
+      {
+        "label": {
+          "pt": "Zero numérico",
+          "en": "Numeric zero"
+        },
+        "values": [
+          0
+        ],
+        "expected": {
+          "pt": "False False",
+          "en": "False False"
+        },
+        "hint": {
+          "pt": "Zero é um valor informado.",
+          "en": "Zero is a reported value."
+        }
+      },
+      {
+        "label": {
+          "pt": "Zero em texto",
+          "en": "Zero as text"
+        },
+        "values": [
+          "0"
+        ],
+        "expected": {
+          "pt": "False False",
+          "en": "False False"
+        },
+        "hint": {
+          "pt": "Um caractere ocupa o campo.",
+          "en": "The field contains one character."
+        }
+      }
+    ]
+  },
+  "space": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual é o resultado de \" \" == \"\"?",
+      "en": "What does \" \" == \"\" return?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "False",
+          "en": "False"
+        },
+        "feedback": {
+          "pt": "Um texto tem um espaço e o outro não tem caracteres. A equipe precisa decidir como tratar esse caso.",
+          "en": "One string has a space and the other has no characters. The team needs a policy for this case."
+        }
+      },
+      {
+        "label": {
+          "pt": "True",
+          "en": "True"
+        },
+        "feedback": {
+          "pt": "Um espaço também é um caractere.",
+          "en": "A space is a character too."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "join": {
+    "type": "choice",
+    "title": {
+      "pt": "O que print(\"2\" + \"3\") mostra?",
+      "en": "What does print(\"2\" + \"3\") display?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "23",
+          "en": "23"
+        },
+        "feedback": {
+          "pt": "Entre strings, o sinal + junta os textos na ordem em que aparecem.",
+          "en": "With strings, + joins the text in order."
+        }
+      },
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "Para somar números, converta os dois textos com int.",
+          "en": "For numeric addition, convert both strings with int."
+        }
+      }
+    ]
+  },
+  "receipt": {
+    "type": "python",
+    "title": {
+      "pt": "O recibo do guichê",
+      "en": "The ticket receipt"
+    },
+    "prompt": {
+      "pt": "Imprima o código original e o total em centavos, separados por um espaço. Cada bilhete custa o valor informado em centavos.",
+      "en": "Print the original code and the total in cents, separated by one space. The price is given in cents per ticket."
+    },
+    "inputs": {
+      "pt": [
+        "codigo",
+        "quantidade",
+        "preco"
+      ],
+      "en": [
+        "code",
+        "quantity",
+        "price"
+      ]
+    },
+    "starter": {
+      "pt": "total = quantidade * preco\nprint(int(codigo), total)",
+      "en": "total = quantity * price\nprint(int(code), total)"
+    },
+    "question": {
+      "pt": "Qual campo participa da multiplicação?",
+      "en": "Which field goes into the multiplication?"
+    },
+    "hint": {
+      "pt": "Converta a quantidade antes de multiplicar. Mantenha o código como chegou.",
+      "en": "Convert the quantity before multiplying. Keep the code as received."
+    },
+    "analogy": {
+      "pt": "\"4\" * 2 produz \"44\". int(\"4\") * 2 produz 8.",
+      "en": "\"4\" * 2 gives \"44\". int(\"4\") * 2 gives 8."
+    },
+    "feedback": {
+      "pt": "O código manteve os zeros e o total é um inteiro.",
+      "en": "The code kept its zeros and the total is an integer."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Preço de teste",
+          "en": "Trial price"
+        },
+        "values": [
+          "007",
+          "3",
+          5
+        ],
+        "expected": {
+          "pt": "007 15",
+          "en": "007 15"
+        },
+        "hint": {
+          "pt": "Se você viu 33333, repetiu o texto.",
+          "en": "If you saw 33333, you repeated the text."
+        }
+      },
+      {
+        "label": {
+          "pt": "Dois bilhetes",
+          "en": "Two tickets"
+        },
+        "values": [
+          "042",
+          "2",
+          250
+        ],
+        "expected": {
+          "pt": "042 500",
+          "en": "042 500"
+        },
+        "hint": {
+          "pt": "Confira o código e o total separadamente.",
+          "en": "Check the code and the total separately."
+        }
+      },
+      {
+        "label": {
+          "pt": "Código com letra",
+          "en": "Code with a letter"
+        },
+        "values": [
+          "A08",
+          "1",
+          90
+        ],
+        "expected": {
+          "pt": "A08 90",
+          "en": "A08 90"
+        },
+        "hint": {
+          "pt": "Um identificador pode conter letras.",
+          "en": "An identifier can contain letters."
+        }
+      }
+    ]
+  },
+  "undo": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual string sai da conversão?",
+      "en": "Which string comes out?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "\"007\"",
+          "en": "\"007\""
+        },
+        "feedback": {
+          "pt": "O inteiro não guarda quantos zeros havia no começo.",
+          "en": "An integer doesn’t remember the number of leading zeros."
+        }
+      },
+      {
+        "label": {
+          "pt": "\"7\"",
+          "en": "\"7\""
+        },
+        "feedback": {
+          "pt": "O primeiro passo já perdeu a formatação. Guarde o original quando ela importar.",
+          "en": "The first step already lost the formatting. Keep the original when formatting matters."
+        }
+      }
+    ]
+  }
+}

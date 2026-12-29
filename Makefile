@@ -109,6 +109,7 @@ pilot-check:
 course-preview:
 	python3 tools/courses/serve.py
 course-check:
+	node tools/courses/check-foundations.mjs
 	node tools/courses/check-collections.mjs
 	node tools/courses/check-algorithm.mjs
 	node tools/courses/check-logic.mjs

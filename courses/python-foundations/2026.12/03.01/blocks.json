@@ -1,0 +1,169 @@
+{
+  "priority": {
+    "type": "choice",
+    "title": {
+      "pt": "O grupo não tem bilhete e é grande demais. Qual decisão vem primeiro?",
+      "en": "The group has no tickets and is too large. What happens first?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Pular o grupo",
+          "en": "Skip the group"
+        },
+        "feedback": {
+          "pt": "Sem bilhete, ele não pode encerrar a chamada.",
+          "en": "A group without tickets cannot stop the line."
+        }
+      },
+      {
+        "label": {
+          "pt": "Encerrar a fila",
+          "en": "Stop the line"
+        },
+        "feedback": {
+          "pt": "A regra de lotação só encerra a fila para quem tem bilhete.",
+          "en": "Capacity only stops the line for a ticketed group."
+        }
+      }
+    ]
+  },
+  "gate": {
+    "type": "python",
+    "title": {
+      "pt": "A última vaga",
+      "en": "The last seat"
+    },
+    "prompt": {
+      "pt": "Mostre PULAR sem bilhete, EMBARCAR se o grupo com bilhete couber e PARAR nos demais casos. Corrija o limite no exemplo.",
+      "en": "Print SKIP without tickets, BOARD if a ticketed group fits and STOP otherwise. Fix the boundary in the example."
+    },
+    "inputs": {
+      "pt": [
+        "bilhete",
+        "grupo",
+        "livres"
+      ],
+      "en": [
+        "ticket",
+        "group",
+        "free"
+      ]
+    },
+    "starter": {
+      "pt": "if not bilhete:\n    print(\"PULAR\")\nelif grupo < livres:\n    print(\"EMBARCAR\")\nelse:\n    print(\"PARAR\")",
+      "en": "if not ticket:\n    print(\"SKIP\")\nelif group < free:\n    print(\"BOARD\")\nelse:\n    print(\"STOP\")"
+    },
+    "question": {
+      "pt": "A equipe precisa deixar uma vaga sobrando?",
+      "en": "Must the crew leave a seat unused?"
+    },
+    "hint": {
+      "pt": "Inclua a igualdade na comparação de tamanho.",
+      "en": "Include equality in the size comparison."
+    },
+    "analogy": {
+      "pt": "Com duas caixas e duas vagas, 2 <= 2 dá True.",
+      "en": "With two boxes and two slots, 2 <= 2 gives True."
+    },
+    "feedback": {
+      "pt": "Cada entrada segue apenas um dos três caminhos.",
+      "en": "Each input follows just one branch."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Encaixe exato",
+          "en": "Exact fit"
+        },
+        "values": [
+          true,
+          3,
+          3
+        ],
+        "expected": {
+          "pt": "EMBARCAR",
+          "en": "BOARD"
+        },
+        "hint": {
+          "pt": "O grupo inteiro cabe.",
+          "en": "The whole group fits."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem bilhete",
+          "en": "No tickets"
+        },
+        "values": [
+          false,
+          6,
+          2
+        ],
+        "expected": {
+          "pt": "PULAR",
+          "en": "SKIP"
+        },
+        "hint": {
+          "pt": "Confira o bilhete primeiro.",
+          "en": "Check tickets first."
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma vaga a menos",
+          "en": "One seat short"
+        },
+        "values": [
+          true,
+          4,
+          3
+        ],
+        "expected": {
+          "pt": "PARAR",
+          "en": "STOP"
+        },
+        "hint": {
+          "pt": "O grupo tem bilhete e não cabe.",
+          "en": "The group has tickets but cannot fit."
+        }
+      },
+      {
+        "label": {
+          "pt": "Com sobra",
+          "en": "Room left"
+        },
+        "values": [
+          true,
+          1,
+          4
+        ],
+        "expected": {
+          "pt": "EMBARCAR",
+          "en": "BOARD"
+        },
+        "hint": {
+          "pt": "Há espaço para todos.",
+          "en": "There is room for everyone."
+        }
+      }
+    ]
+  },
+  "prints": {
+    "type": "number",
+    "title": {
+      "pt": "Na versão com dois if, quantas linhas saem para o grupo de seis sem bilhete e duas vagas?",
+      "en": "With two separate if statements, how many lines appear for six people without tickets and two free seats?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "O segundo if é independente. O else pertence a ele.",
+      "en": "The second if is independent. The else belongs to it."
+    },
+    "feedback": {
+      "pt": "Aparecem PULAR e PARAR. Com elif, a primeira decisão já resolve o caso.",
+      "en": "You get SKIP and STOP. With elif, the first decision settles the case."
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "convert": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual chamada provoca ValueError?",
+      "en": "Which call raises ValueError?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "int(\"\")",
+          "en": "int(\"\")"
+        },
+        "feedback": {
+          "pt": "A conversão aceita texto, mas precisa encontrar dígitos.",
+          "en": "The conversion accepts text but needs digits."
+        }
+      },
+      {
+        "label": {
+          "pt": "int(\"0\")",
+          "en": "int(\"0\")"
+        },
+        "feedback": {
+          "pt": "O texto representa o inteiro zero.",
+          "en": "The text represents the integer zero."
+        }
+      }
+    ]
+  },
+  "sale": {
+    "type": "python",
+    "title": {
+      "pt": "Venda ou revisão?",
+      "en": "Sale or review?"
+    },
+    "prompt": {
+      "pt": "Imprima o código e a palavra REVER quando faltar a quantidade. Nos demais casos, imprima o código e o total em centavos.",
+      "en": "Print the code and the word CHECK for a missing quantity. Otherwise print the code and the total in cents."
+    },
+    "inputs": {
+      "pt": [
+        "codigo",
+        "quantidade",
+        "preco"
+      ],
+      "en": [
+        "code",
+        "quantity",
+        "price"
+      ]
+    },
+    "starter": {
+      "pt": "total = int(quantidade) * preco\nif quantidade == \"\":\n    print(codigo, \"REVER\")\nelse:\n    print(codigo, total)",
+      "en": "total = int(quantity) * price\nif quantity == \"\":\n    print(code, \"CHECK\")\nelse:\n    print(code, total)"
+    },
+    "question": {
+      "pt": "Em qual caminho existem dígitos para converter?",
+      "en": "Which branch has digits to convert?"
+    },
+    "hint": {
+      "pt": "Coloque o cálculo logo após else, com o mesmo recuo de print.",
+      "en": "Put the calculation just after else, indented like print."
+    },
+    "analogy": {
+      "pt": "Em um formulário, primeiro confira se a data foi preenchida. Só então leia o ano.",
+      "en": "On a form, check that the date was filled in before reading the year."
+    },
+    "feedback": {
+      "pt": "O recibo preserva o código e pede revisão apenas quando falta informação.",
+      "en": "The receipt keeps the code and requests review only for missing information."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Quantidade vazia",
+          "en": "Blank quantity"
+        },
+        "values": [
+          "007",
+          "",
+          250
+        ],
+        "expected": {
+          "pt": "007 REVER",
+          "en": "007 CHECK"
+        },
+        "hint": {
+          "pt": "Não tente converter a string vazia.",
+          "en": "Do not convert an empty string."
+        }
+      },
+      {
+        "label": {
+          "pt": "Três bilhetes",
+          "en": "Three tickets"
+        },
+        "values": [
+          "007",
+          "3",
+          250
+        ],
+        "expected": {
+          "pt": "007 750",
+          "en": "007 750"
+        },
+        "hint": {
+          "pt": "Mantenha os três caracteres do código.",
+          "en": "Keep all three code characters."
+        }
+      },
+      {
+        "label": {
+          "pt": "Cancelamento",
+          "en": "Cancellation"
+        },
+        "values": [
+          "018",
+          "0",
+          250
+        ],
+        "expected": {
+          "pt": "018 0",
+          "en": "018 0"
+        },
+        "hint": {
+          "pt": "O caixa informou zero.",
+          "en": "The counter reported zero."
+        }
+      },
+      {
+        "label": {
+          "pt": "Preço diferente",
+          "en": "Different price"
+        },
+        "values": [
+          "A12",
+          "12",
+          75
+        ],
+        "expected": {
+          "pt": "A12 900",
+          "en": "A12 900"
+        },
+        "hint": {
+          "pt": "Use a quantidade inteira e o preço desta venda.",
+          "en": "Use the full quantity and the price of this sale."
+        }
+      }
+    ]
+  },
+  "change": {
+    "type": "choice",
+    "title": {
+      "pt": "Que parte precisa ser revista primeiro?",
+      "en": "Which part needs review first?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "A multiplicação",
+          "en": "The multiplication"
+        },
+        "feedback": {
+          "pt": "A conversão falha antes de a multiplicação começar.",
+          "en": "Conversion fails before multiplication starts."
+        }
+      },
+      {
+        "label": {
+          "pt": "A decisão antes da conversão",
+          "en": "The decision before conversion"
+        },
+        "feedback": {
+          "pt": "Precisamos identificar a ausência antes de chamar int. Na próxima aula vamos combinar condições.",
+          "en": "We need to detect missing data before calling int. Next we’ll combine conditions."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Teste de mesa para a revisão",
+      "en": "A desk check for the new policy"
+    },
+    "body": {
+      "pt": "Simule três entradas. Com None e com texto vazio, peça revisão. Com o texto \"0\", imprima o código e 0. Uma regra que trata os três como venda zero esconde dois problemas.",
+      "en": "Try three inputs. Request review for None and for empty text. For the string \"0\", print the code and 0. Treating all three as zero sales would hide two problems."
+    }
+  }
+}

@@ -134,7 +134,7 @@ A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os ex
 
 ### 17 · Python — Fundamentos da linguagem
 
-- [ ] 17.1 · Abrir curso com chave própria e diagnóstico. F01 a F03, do rastreamento de um programa ao embarque escrito em editor vazio. Verificar novos casos, laços interrompidos e erros compreensíveis no navegador.
+- [x] 17.1 · [Python — Fundamentos da linguagem](courses/python-foundations/2026.12/course.json) em prévia local com diagnóstico, 12 aulas e um projeto de embarque. O [teste no Chromium](tools/sql-web/course-foundations.mjs) percorreu 78 etapas em PT e EN, com 14 programas por idioma e [104 saídas recalculadas](tools/courses/check-foundations.mjs). Conferiu erros, interrupção, editor vazio, duas políticas em rascunhos separados, download e perfis locais. As 9 h são estimativas. A revisão humana das explicações, F04 a F12 e a publicação continuam pendentes.
 - [ ] 17.2 · F04 a F06, referências, coleções, funções, escopo e depuração. Conferir mutação, chamadas independentes, políticas intercambiáveis e erros específicos.
 - [ ] 17.3 · F07 a F09, arquivos, geradores, módulos e ambiente virtual. Validar leitura incremental e kit de terminal em pasta limpa.
 - [ ] 17.4 · F10 a F12, modelagem, testes e projeto de empréstimos. Executar a entrega de outra pessoa, alterar uma regra, revisar PT/EN e testar o diagnóstico de saída.

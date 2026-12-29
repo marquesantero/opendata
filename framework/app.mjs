@@ -1,3 +1,4 @@
+import {ticketOffice} from './ticket-office.mjs'
 import {sandbox,examples,owner,getBook,account} from './study.mjs'
 import {markResumed} from './progress.mjs'
 import {registry} from './registry.mjs'
@@ -43,13 +44,15 @@ function navigation(lang,t){
 }
 function sidebar(index,unit,base,t,lang){
   const art=el('div','shore')
-  // The lighthouse is a fixed, trusted illustration from the portal.
-  art.append(new DOMParser().parseFromString(coast(),'image/svg+xml').documentElement)
+  // Both illustrations are trusted local SVGs.
+  art.append(new DOMParser().parseFromString(index.id==='python-foundations'?ticketOffice:coast(),'image/svg+xml').documentElement)
   const rail=el('aside','rail',art,link(index.title,'#/'+lang+'/courses/'+index.id+'/'+index.edition,'courseName'))
   const nav=el('nav','lessons')
   nav.setAttribute('aria-label',t('Práticas','Practice'))
   const active=index.units.find(u=>u.id===unit)
-  const list=active.area?index.units.filter(u=>u.area===active.area||active.area===1&&u.id==='X01'):active.id==='X01'?index.units.filter(u=>u.area===1||u.id==='X01'):index.units
+  const chapter=index.chapters?.find(c=>c.code===active.chapter)
+  if(chapter)rail.append(el('p','chapterName',chapter.code+' · '+chapter.title))
+  const list=chapter?index.units.filter(u=>u.chapter===active.chapter):active.area?index.units.filter(u=>u.area===active.area||active.area===1&&u.id==='X01'):active.id==='X01'?index.units.filter(u=>u.area===1||u.id==='X01'):index.units
   for(const u of list){
     const a=link(u.title,base+u.id)
     a.prepend(el('span','',u.id))
@@ -201,13 +204,22 @@ async function render(reuse){
     const checks=parts.filter(b=>b.assessed||['choice','number','order','sql','python','compare'].includes(b.type))
     const count=el('span','')
     function recordKey(b){
-      const separate=b.kind||['collection','desk'].includes(b.type)||(book&&['python','sql','logic','algorithm'].includes(b.type))
+      const separate=b.kind||b.scenarios||['collection','desk'].includes(b.type)||(book&&['python','sql','logic','algorithm'].includes(b.type))
       return separate?b.id+':'+lang:b.id
     }
     const earned=new Set(previous?.passed??[])
     const passed=b=>earned.has(b.id)||records.get(recordKey(b))?.passed
     const picker=el('select')
+    const diagnosis=entry.id==='python-foundations'&&current.id==='01.01'&&step===2?el('section','startAdvice'):null
     function update(){
+      if(diagnosis){
+        const gap=checks.find(b=>!passed(b))
+        const path={balance:'01.03',stop:'03.03',transfer:'P04'}[gap?.id]
+        const more=path&&catalog.find(c=>c.id==='logic'&&c.edition===entry.edition)
+        diagnosis.replaceChildren(el('strong','',t('Seu próximo passo','Where to go next')),
+          el('p','',gap?t('Se quiser praticar antes de escrever código, reveja a decisão que ficou em aberto. Você também pode seguir para a próxima aula.','For more practice before writing code, revisit the decision you still need to check. You can also go straight to the next lesson.'):t('Você acompanhou o saldo e adaptou a regra. Agora vamos escrever a primeira instrução em Python.','You tracked the balance and adapted the rule. Now let’s write your first Python instruction.')))
+        if(more)diagnosis.append(link(t('Praticar em Lógica · ','Practice in Programming Logic · ')+path,'#/'+lang+'/logic/'+more.edition+'/'+path,'portalLink'))
+      }
       const n=checks.filter(passed).length
       count.textContent=t(n+' de '+checks.length+' desafios resolvidos',n+' of '+checks.length+' challenges solved')
       if(checks.length===1)count.textContent=t(n?'Desafio resolvido':'1 desafio para resolver',n?'Challenge solved':'1 challenge to solve')
@@ -235,7 +247,8 @@ async function render(reuse){
     shown.forEach((block,i)=>{
       const key=recordKey(block)
       if(block.id&&!records.has(key)){
-        const draft=previous?.drafts[block.id]?.[lang]
+        const seed=block.from?(records.get(block.from+':'+lang)?.source??previous?.drafts[block.from]?.[lang]):undefined
+        const draft=previous?.drafts[block.id]?.[lang]??seed
         records.set(key,typeof draft==='string'?{source:draft}:{})
       }
       const state=records.get(key)
@@ -281,6 +294,7 @@ async function render(reuse){
       }
       article.append(details)
     }
+    if(diagnosis)article.append(diagnosis)
     article.append(bottom)
     if(catalog.length>1){
       const select=el('select')

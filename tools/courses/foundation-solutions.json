@@ -1,0 +1,58 @@
+{
+  "01.02/display": {
+    "pt": "print(lugares - vendidos)",
+    "en": "print(seats - sold)"
+  },
+  "01.03/timing": {
+    "pt": "livres = livres - primeira\nlivres = livres - segunda\nprint(livres)",
+    "en": "free = free - first\nfree = free - second\nprint(free)"
+  },
+  "01.04/syntax": {
+    "pt": "print(guiche)\nprint(livres)",
+    "en": "print(counter)\nprint(free)"
+  },
+  "01.04/name": {
+    "pt": "print(guiche)\nprint(livres)",
+    "en": "print(counter)\nprint(free)"
+  },
+  "02.01/average": {
+    "pt": "media = pessoas / viagens\nprint(media)",
+    "en": "average = people / trips\nprint(average)"
+  },
+  "02.02/receipt": {
+    "pt": "total = int(quantidade) * preco\nprint(codigo, total)",
+    "en": "total = int(quantity) * price\nprint(code, total)"
+  },
+  "02.03/absence": {
+    "pt": "print(valor is None, valor == \"\")",
+    "en": "print(value is None, value == \"\")"
+  },
+  "02.04/sale": {
+    "pt": "if quantidade == \"\":\n    print(codigo, \"REVER\")\nelse:\n    total = int(quantidade) * preco\n    print(codigo, total)",
+    "en": "if quantity == \"\":\n    print(code, \"CHECK\")\nelse:\n    total = int(quantity) * price\n    print(code, total)"
+  },
+  "03.01/gate": {
+    "pt": "if not bilhete:\n    print(\"PULAR\")\nelif grupo <= livres:\n    print(\"EMBARCAR\")\nelse:\n    print(\"PARAR\")",
+    "en": "if not ticket:\n    print(\"SKIP\")\nelif group <= free:\n    print(\"BOARD\")\nelse:\n    print(\"STOP\")"
+  },
+  "03.02/count": {
+    "pt": "grupos = 0\npessoas = 0\nfor grupo in fila:\n    grupos = grupos + 1\n    pessoas = pessoas + grupo\nprint(grupos, pessoas)",
+    "en": "groups = 0\npeople = 0\nfor group in line:\n    groups = groups + 1\n    people = people + group\nprint(groups, people)"
+  },
+  "03.03/walk": {
+    "pt": "i = 0\ntotal = 0\nwhile i < len(fila):\n    total = total + fila[i]\n    i = i + 1\nprint(total)",
+    "en": "i = 0\ntotal = 0\nwhile i < len(line):\n    total = total + line[i]\n    i = i + 1\nprint(total)"
+  },
+  "03.04/gate": {
+    "pt": "total = 0\nfor tamanho, bilhete in fila:\n    if not bilhete:\n        continue\n    if tamanho > limite:\n        break\n    total = total + tamanho\nprint(total)",
+    "en": "total = 0\nfor size, ticket in line:\n    if not ticket:\n        continue\n    if size > limit:\n        break\n    total = total + size\nprint(total)"
+  },
+  "P03/boarding": {
+    "pt": "chamados = 0\nlivres = capacidade\nfor tamanho, bilhete in fila:\n    chamados = chamados + 1\n    if not bilhete:\n        continue\n    if tamanho > livres:\n        break\n    livres = livres - tamanho\nprint(chamados, capacidade - livres, livres)",
+    "en": "calls = 0\nfree = capacity\nfor size, ticket in line:\n    calls = calls + 1\n    if not ticket:\n        continue\n    if size > free:\n        break\n    free = free - size\nprint(calls, capacity - free, free)"
+  },
+  "P03/tomorrow": {
+    "pt": "chamados = 0\nlivres = capacidade\nfor tamanho, bilhete in fila:\n    chamados = chamados + 1\n    if bilhete and tamanho <= livres:\n        livres = livres - tamanho\nprint(chamados, capacidade - livres, livres)",
+    "en": "calls = 0\nfree = capacity\nfor size, ticket in line:\n    calls = calls + 1\n    if ticket and size <= free:\n        free = free - size\nprint(calls, capacity - free, free)"
+  }
+}

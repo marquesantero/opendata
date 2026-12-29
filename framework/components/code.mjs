@@ -1,3 +1,4 @@
+import {programPanel,runProgram} from './program.mjs'
 import {el,button,status,feedback} from '../dom.mjs'
 
 const scripts=new Map()
@@ -36,11 +37,18 @@ export function mount(b,ctx){
   const out=el('pre','terminal'),message=status(),results=el('div','testCases')
   const hint=el('details','reveal',el('summary','',t('Dica','Hint')),el('p','',b.hint))
   const run=button(t('Executar','Run'),execute,'btn')
-  const reset=button(t('Restaurar exemplo','Reset example'),()=>{
+  const reset=button(b.scenarios&&!b.starter?t('Limpar editor','Clear editor'):t('Restaurar exemplo','Reset example'),()=>{
+    if(b.scenarios&&!b.starter&&state.source&&!confirm(t('Apagar o programa que você escreveu?','Clear the program you wrote?')))return
     if(editor)editor.replace(b.starter)
     else{field.value=b.starter;change(field.value);field.focus()}
   })
   let editor,cancel,job=0
+  const panel=b.scenarios?programPanel(b,ctx,line=>{
+    if(editor)return editor.line(line)
+    const start=field.value.split('\n').slice(0,line-1).reduce((n,v)=>n+v.length+1,0)
+    field.focus()
+    field.setSelectionRange(start,start+(field.value.split('\n')[line-1]?.length??0))
+  }):null
   const stop=button(t('Parar','Stop'),()=>{interrupt();message.textContent=t('Execução interrompida.','Execution stopped.')})
   stop.hidden=true
   function busy(active){
@@ -64,6 +72,11 @@ export function mount(b,ctx){
     out.hidden=!out.textContent
     results.replaceChildren()
     message.replaceChildren()
+    if(panel){
+      if(state.trials)panel.receive({rows:state.trials},message)
+      else panel.draw()
+      return
+    }
     if(b.kind){
       if(state.comment)feedback(message,state.passed,state.comment,t)
       return
@@ -100,6 +113,7 @@ export function mount(b,ctx){
     delete state.artifact
     delete state.comment
     delete state.output
+    delete state.trials
     delete state.cases
     report(false)
     draw()
@@ -138,6 +152,11 @@ export function mount(b,ctx){
     if(run.disabled||signal.aborted)return
     const token=++job,source=state.source??b.starter
     const active=()=>token===job&&!signal.aborted
+    if(panel){
+      if(!source.trim()){message.textContent=t('Escreva o programa antes de executar. Os dados de entrada já estão disponíveis.','Write your program before running it. The inputs are already available.');return}
+      delete state.trials
+      panel.draw()
+    }
     busy(true)
     results.replaceChildren()
     out.hidden=true
@@ -146,6 +165,11 @@ export function mount(b,ctx){
     try{
       await prepare(b.type+'/runner.js')
       if(!active())return
+      if(panel){
+        const result=await runProgram(b,source,ctx,stop=>{cancel=stop})
+        if(active())report(panel.receive(result,message))
+        return
+      }
       if(b.kind){
         const {evaluate}=await import('./evaluate.mjs')
         if(!active())return
@@ -207,5 +231,5 @@ export function mount(b,ctx){
   }
   draw()
   enhance()
-  return el('section','editor',...(b.title?[el('h2','',b.title)]:[]),el('div','editorTools',el('strong','',title),mode),host,el('div','options',run,stop,reset),out,message,results,hint)
+  return el('section','editor',...(b.title?[el(panel&&!ctx.solo?'h3':'h2','',b.title)]:[]),...(panel?[panel.tools]:[]),el('div','editorTools',el('strong','',title),mode),host,el('div','options',run,stop,reset,...(panel?[panel.download]:[])),out,message,results,...(panel?[panel.display,...panel.help]:[hint]))
 }

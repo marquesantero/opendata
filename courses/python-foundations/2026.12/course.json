@@ -1,0 +1,271 @@
+{
+  "schema": 2,
+  "id": "python-foundations",
+  "edition": "2026.12",
+  "status": "preview",
+  "title": {
+    "pt": "Python — Fundamentos da linguagem",
+    "en": "Python Fundamentals"
+  },
+  "goal": {
+    "pt": "Na bilheteria da Ilha do Farol, um grupo ficou no cais mesmo com vagas no barco. Acompanhe o programa linha por linha, investigue recibos e escreva a regra de embarque em um editor vazio.",
+    "en": "At the island ticket office, a group stayed on the dock even though seats were available. Follow Python line by line, investigate receipts and write the boarding program from scratch."
+  },
+  "prerequisites": {
+    "pt": "Se você já consegue descrever uma sequência de decisões, faça o diagnóstico. Se precisar praticar, retome o projeto P04 de Lógica. Você pode fazer as primeiras aulas no navegador, sem instalar Python.",
+    "en": "If you can describe a sequence of decisions, try the starting exercise. For practice, revisit project P04 in Programming Logic. You can take these lessons in your browser without installing Python."
+  },
+  "minutes": 540,
+  "units": [
+    {
+      "id": "01.01",
+      "title": {
+        "pt": "Antes do primeiro programa",
+        "en": "Before your first program"
+      },
+      "minutes": 20,
+      "guided": true,
+      "status": "review",
+      "requires": [],
+      "criteria": {
+        "pt": "Prever uma decisão e explicar por que a equipe não chamou o último grupo.",
+        "en": "Predict a decision and explain why the crew never called the last group."
+      }
+    },
+    {
+      "id": "01.02",
+      "title": {
+        "pt": "O que aparece na tela?",
+        "en": "What appears on screen?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "01.01"
+      ],
+      "criteria": {
+        "pt": "Distinguir um cálculo de uma instrução que exibe o resultado.",
+        "en": "Distinguish a calculation from an instruction that displays its result."
+      }
+    },
+    {
+      "id": "01.03",
+      "title": {
+        "pt": "Quando o saldo muda",
+        "en": "When the balance changes"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "01.02"
+      ],
+      "criteria": {
+        "pt": "Acompanhar o valor antes e depois de uma atribuição.",
+        "en": "Track a value before and after assignment."
+      }
+    },
+    {
+      "id": "01.04",
+      "title": {
+        "pt": "Por onde começo a corrigir?",
+        "en": "Where do I start debugging?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "01.03"
+      ],
+      "criteria": {
+        "pt": "Localizar um erro de escrita e outro de nome e explicar a diferença.",
+        "en": "Locate a syntax error and a name error and explain the difference."
+      }
+    },
+    {
+      "id": "02.01",
+      "title": {
+        "pt": "O mesmo número, dois tipos",
+        "en": "One number, two types"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "01.04"
+      ],
+      "criteria": {
+        "pt": "Identificar int e float e prever o tipo do resultado de uma divisão.",
+        "en": "Recognize int and float and predict the result type of division."
+      }
+    },
+    {
+      "id": "02.02",
+      "title": {
+        "pt": "O código 007 virou 7",
+        "en": "When 007 becomes 7"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "02.01"
+      ],
+      "criteria": {
+        "pt": "Converter uma quantidade e preservar um identificador como texto.",
+        "en": "Convert a quantity while keeping an identifier as text."
+      }
+    },
+    {
+      "id": "02.03",
+      "title": {
+        "pt": "Zero, vazio ou ausente?",
+        "en": "Zero, empty or missing?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "02.02"
+      ],
+      "criteria": {
+        "pt": "Distinguir 0, texto vazio e None usando perguntas explícitas.",
+        "en": "Distinguish 0, an empty string and None with explicit checks."
+      }
+    },
+    {
+      "id": "02.04",
+      "title": {
+        "pt": "Um recibo sem quantidade",
+        "en": "A receipt with no quantity"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "02.03"
+      ],
+      "criteria": {
+        "pt": "Separar um campo em branco de uma venda válida de valor zero.",
+        "en": "Tell a blank quantity apart from a valid zero amount."
+      }
+    },
+    {
+      "id": "03.01",
+      "title": {
+        "pt": "Qual pergunta vem primeiro?",
+        "en": "Which question comes first?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "02.04"
+      ],
+      "criteria": {
+        "pt": "Ordenar condições e incluir o caso em que o grupo cabe exatamente.",
+        "en": "Order the conditions and handle a group that fits exactly."
+      }
+    },
+    {
+      "id": "03.02",
+      "title": {
+        "pt": "Uma volta por grupo",
+        "en": "One pass per group"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "03.01"
+      ],
+      "criteria": {
+        "pt": "Percorrer uma lista com for e separar quantidade de grupos de quantidade de pessoas.",
+        "en": "Loop over a list with for and distinguish group counts from passenger counts."
+      }
+    },
+    {
+      "id": "03.03",
+      "title": {
+        "pt": "Por que a fila não anda?",
+        "en": "Why is the line stuck?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "03.02"
+      ],
+      "criteria": {
+        "pt": "Corrigir um while sem avanço e respeitar o limite do último índice.",
+        "en": "Repair a stalled while loop and respect the last valid index."
+      }
+    },
+    {
+      "id": "03.04",
+      "title": {
+        "pt": "Pular um grupo ou parar a fila?",
+        "en": "Skip a group or stop the line?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "03.03"
+      ],
+      "criteria": {
+        "pt": "Distinguir continue de break e identificar a última chamada.",
+        "en": "Distinguish continue from break and identify the last call."
+      }
+    },
+    {
+      "id": "P03",
+      "title": {
+        "pt": "Projeto · A última travessia",
+        "en": "Project · The last crossing"
+      },
+      "minutes": 75,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "03.04"
+      ],
+      "criteria": {
+        "pt": "Escrever o programa do zero, validar chamadas e saldos e justificar uma mudança de política.",
+        "en": "Write the program from scratch, verify calls and balances and explain a policy change."
+      }
+    }
+  ],
+  "authors": [
+    "Open Data"
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "resources": [],
+  "chapters": [
+    {
+      "code": "F01",
+      "start": "01.01",
+      "title": {
+        "pt": "Ler um programa",
+        "en": "Reading a program"
+      }
+    },
+    {
+      "code": "F02",
+      "start": "02.01",
+      "title": {
+        "pt": "Valores e nomes",
+        "en": "Values and names"
+      }
+    },
+    {
+      "code": "F03",
+      "start": "03.01",
+      "title": {
+        "pt": "Decisões e laços",
+        "en": "Decisions and loops"
+      }
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {compileProgram} from './program.mjs'
 import {describe,discover,resources} from './discovery.mjs'
 import {rmSync,readFileSync,writeFileSync,mkdirSync,readdirSync,cpSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
@@ -49,12 +50,15 @@ function activity(id,source,lang){
   const type=source?.type
   expect(slug(id)&&registry.has(type)&&Object.hasOwn(shape,type),'Componente inválido: '+id)
   const cases=['python','sql'].includes(type)&&Object.hasOwn(source,'cases')
-  fields(source,'type '+shape[type]+(cases?(type==='python'?' function cases':' cases'):''))
+  const program=type==='python'&&Object.hasOwn(source,'scenarios')
+  if(program)fields(source,'type title prompt inputs scenarios starter question hint analogy feedback'+(Object.hasOwn(source,'from')?' from':''))
+  else fields(source,'type '+shape[type]+(cases?(type==='python'?' function cases':' cases'):''))
   const b={...source,id}
   if(type==='lab')return {...b,...resolveLab(b.preset,lang)}
   for(const key of ['title','body','hint','feedback','store'])if(key in b){
     try{b[key]=local(b[key],lang)}catch(e){throw Error(key+' · '+e.message)}
   }
+  if(program)return compileProgram(b,lang,v=>local(v,lang))
   if(type==='collection'||type==='desk'){
     expect(type==='collection'?validCollection(b):validDesk(b),'Invalid '+type+' scenario')
     b.assessed=true
@@ -150,14 +154,32 @@ export function lesson(markdown,blocks,lang){
     try{compileCases(b,table,v=>local(v,lang))}catch(error){throw Error('blocks.json · '+b.id+' · '+error.message)}
 
   }
+  for(const [i,b] of parts.entries()){
+    if(!Object.hasOwn(b,'from'))continue
+    const earlier=parts.slice(0,i).find(other=>other.id===b.from)
+    expect(b.scenarios&&b.starter===''&&earlier?.scenarios&&JSON.stringify(earlier.inputs)===JSON.stringify(b.inputs),'blocks.json · '+b.id+'.from')
+  }
   return parts
 }
 
 export function compileCourse(source,m,{release=false}={}){
   try{
-    fields(m,'schema id edition status title goal prerequisites minutes units authors license resources')
+    fields(m,'schema id edition status title goal prerequisites minutes units authors license resources'+(Object.hasOwn(m,'chapters')?' chapters':''))
     m=expand(m)
     validateEdition(m)
+    if(Object.hasOwn(m,'chapters')){
+      expect(list(m.chapters)&&!m.units.some(u=>u.workshop)&&m.chapters[0].start===m.units[0].id,'chapters')
+      const codes=new Set()
+      let previous=-1
+      for(const chapter of m.chapters){
+        fields(chapter,'code start title')
+        const at=m.units.findIndex(u=>u.id===chapter.start)
+        expect(at>previous&&typeof chapter.code==='string'&&/^[A-Z][0-9]{2}$/.test(chapter.code)&&!codes.has(chapter.code),'chapter order / code')
+        local(chapter.title,'pt')
+        previous=at
+        codes.add(chapter.code)
+      }
+    }
     if(release){
       expect(m.status==='published','Edição sem aprovação')
       for(const u of m.units)expect(u.status==='published',u.id+' sem aprovação')
@@ -169,6 +191,14 @@ export function compileCourse(source,m,{release=false}={}){
   for(const lang of languages){
     const index={...m,title:local(m.title,lang),goal:local(m.goal,lang),prerequisites:local(m.prerequisites,lang),
       units:m.units.map(u=>({...u,title:local(u.title,lang),criteria:local(u.criteria,lang)}))}
+    if(index.chapters){
+      index.chapters=index.chapters.map(c=>({...c,title:c.title[lang]}))
+      let current
+      for(const u of index.units){
+        current=index.chapters.find(c=>c.start===u.id)??current
+        u.chapter=current.code
+      }
+    }
     if(index.units.some(u=>u.workshop)){
       index.areas=areas.map(a=>({key:a.key,title:a[lang],number:a.number}))
       for(const u of index.units){

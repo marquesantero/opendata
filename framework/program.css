@@ -1,0 +1,28 @@
+.programLab,.programDisplay{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.programLab{margin:12px 0 18px}
+.programDisplay:not(:empty){margin:14px 0;padding:clamp(12px,3vw,24px);background:var(--wash);border-radius:15px}
+.programInput{border-block:1px solid var(--line);padding-block:14px}
+.programInput label{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;font-weight:700}
+.programInput select{min-width:0}
+.programDisplay pre,.programData,.programStage code,.programMemory dd{white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;font:15px/1.55 ui-monospace,monospace;margin:0}
+.programInput .programData{margin-top:10px}
+.programDisplay .fault{font-weight:bold;overflow-wrap:anywhere}
+.programPair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,197px),1fr));gap:12px}
+.programPair div,.programPrint{background:var(--panel);padding:12px 16px;border-radius:9px}
+.programPair strong{display:block;font-size:14px;color:var(--sub);margin-bottom:4px}
+.programStage{background:var(--code);color:var(--code-text);border-radius:0 9px 9px 0;border-left:5px solid var(--accent);padding:13px}
+.programStage code{background:none;color:inherit;padding:0}
+.programDisplay input[type=range]{width:100%;accent-color:var(--accent);padding:0}
+.programDisplay .options{gap:8px}
+.programMemory{margin:0;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,156px),1fr))}
+.programMemory div{padding:10px 12px;border:1px solid var(--control);border-radius:8px}
+.programMemory .fresh{background:var(--pick);border-color:var(--accent)}
+.programMemory dt{font-weight:700;overflow-wrap:anywhere}
+.programMemory small{margin-left:9px;font-weight:400}
+.programMemory dd{margin-top:4px}
+.jumpLine{justify-self:start;color:var(--strong);text-decoration:underline}
+.programDisplay .readout{font-weight:700;font-variant-numeric:tabular-nums}
+.programDisplay .caseTabs button{font-variant-numeric:tabular-nums;padding:7px 12px}
+.startAdvice{padding:18px 20px;border-left:4px solid var(--accent);background:var(--wash)}
+.startAdvice p{margin:6px 0}
+.chapterName{margin:12px 0;color:var(--sub);font-size:15px;font-weight:700}

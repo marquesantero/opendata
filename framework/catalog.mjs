@@ -1,3 +1,4 @@
+import {ticketOffice} from './ticket-office.mjs'
 import {el,link,button} from './dom.mjs'
 import {sandbox,examples,owner,shelf,getBook} from './study.mjs'
 import {ferry} from './ferry.mjs'
@@ -22,7 +23,7 @@ function latest(catalog){
   }
   return [...map.values()]
 }
-const artwork=c=>c.id==='data-engineering'?portArt:c.id==='analytics'?observatoryArt:c.id==='logic'?ferry():sqlArt
+const artwork=c=>c.id==='data-engineering'?portArt:c.id==='analytics'?observatoryArt:c.id==='logic'?ferry():c.id==='python-foundations'?ticketOffice:sqlArt
 function panel(title,body,art,level='h1'){
   return el('div','panorama',el('div','intro',el(level,'',title),el('p','',body)),scene(art))
 }
@@ -44,8 +45,9 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   const library=()=>load('library',true)
   const detail=c=>root+'courses/'+key(c)
   const label={practice:t('Prática extra','Extra practice'),lesson:t('Aula','Lesson'),project:t('Projeto','Project'),lab:t('Laboratório','Lab'),notebook:'Notebook',course:t('Curso','Course')}
+  const time=minutes=>[minutes>=60?Math.floor(minutes/60)+' h':'',minutes%60?minutes%60+' min':''].filter(Boolean).join(' ')
   const duration=c=>[c.lessons+' '+t(c.lessons===1?'aula':'aulas',c.lessons===1?'lesson':'lessons'),
-    c.projects?c.projects+' '+t(c.projects===1?'projeto':'projetos',c.projects===1?'project':'projects'):'',c.optional?c.optional+t(' aulas opcionais',' optional lessons'):'',c.extras?c.extras+t(c.extras===1?' prática extra':' práticas extras',c.extras===1?' extra exercise':' extra exercises'):'',c.hours?c.hours.join('–')+' h':c.minutes>=600?Math.ceil(c.minutes/60)+' h':c.minutes+' min'].filter(Boolean).join(' · ')
+    c.projects?c.projects+' '+t(c.projects===1?'projeto':'projetos',c.projects===1?'project':'projects'):'',c.optional?c.optional+t(' aulas opcionais',' optional lessons'):'',c.extras?c.extras+t(c.extras===1?' prática extra':' práticas extras',c.extras===1?' extra exercise':' extra exercises'):'',c.hours?c.hours.join('–')+' h':time(c.minutes)].filter(Boolean).join(' · ')
   const back=(text,path)=>link('← '+text,root+path,'returnLink')
   const entry=unit?catalog.find(c=>c.id===edition&&c.edition===unit):courses.find(c=>c.id===edition)
   const exact=(c,item)=>root+key(c)+'/'+item.unit+(item.activity?'/at-'+item.activity:'')
@@ -103,17 +105,18 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     page.append(tabs,el('p','requirements',el('strong','',t('Antes de começar  ','Before you start  ')),index.prerequisites))
     page.append(el('div','subheading',el('h2','',t('Conteúdo do curso','Course outline')),el('span','',duration(entry))))
     const sections=new Map()
-    if(index.areas){
-      const areas=[...index.areas,{number:0,title:t('Prática extra','Extra practice')}]
+    if(index.areas||index.chapters){
+      const areas=index.chapters??[...index.areas,{number:0,title:t('Prática extra','Extra practice')}]
       for(const area of areas){
-        const units=index.units.filter(u=>(u.area??0)===area.number)
+        const sectionId=area.code??area.number
+        const units=index.units.filter(u=>(u.chapter??u.area??0)===sectionId)
         if(!units.length)continue
         const complete=units.filter(u=>study?.units[u.progressKey]?.level===3).length
-        const name=(area.number?String(area.number).padStart(2,'0')+' · ':'')+area.title
-        const total=study?complete+' / '+units.length:units.length+t(units.length===1?' atividade':' atividades',units.length===1?' activity':' activities')
+        const name=(sectionId?String(sectionId).padStart(2,'0')+' · ':'')+area.title
+        const total=study?complete+' / '+units.length:area.code?time(units.reduce((n,u)=>n+u.minutes,0)):units.length+t(units.length===1?' atividade':' atividades',units.length===1?' activity':' activities')
         const section=el('details','areaList',el('summary','',el('strong','',name),el('span','',total)))
         section.open=units.includes(last??index.units[0])
-        sections.set(area.number,section)
+        sections.set(sectionId,section)
         page.append(section)
       }
     }
@@ -123,7 +126,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
       const target=root+key(entry)+'/'+(last===u?'resume':u.id)
       const row=line(u.title,[u.progressKey&&u.progressKey!==u.id?label.practice:'',u.optional?t('Opcional','Optional'):'',u.range?u.range.join('–')+' min':u.minutes+' min',state,u.criteria].filter(Boolean).join(' · '),target,u.id)
       if(last===u)row.classList.add('recentUnit')
-      ;(sections.get(u.area??0)??page).append(row)
+      ;(sections.get(u.chapter??u.area??0)??page).append(row)
     }
     if(key(entry)==='data-engineering/2026.12')page.append(el('div','bridgeLinks',
       link(t('Grade completa e plano semanal →','Full curriculum and weekly plan →'),portal+'grade/plan'),

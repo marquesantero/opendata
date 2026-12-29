@@ -1,0 +1,145 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O que aparece ao executar apenas 6 - 4 neste editor?",
+      "en": "What appears if you run only 6 - 4 in this editor?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Nada",
+          "en": "Nothing"
+        },
+        "feedback": {
+          "pt": "O Python faz a conta. Faltou uma instrução para mostrar o resultado.",
+          "en": "Python calculates the value. It still needs an instruction to display it."
+        }
+      },
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "Esse é o valor calculado. Em alguns consoles ele aparece automaticamente. Aqui você precisa de print.",
+          "en": "That’s the calculated value. Some consoles show it automatically. Here you need print."
+        }
+      }
+    ]
+  },
+  "display": {
+    "type": "python",
+    "title": {
+      "pt": "O saldo da viagem",
+      "en": "Seats left for the trip"
+    },
+    "prompt": {
+      "pt": "Mostre quantos lugares ainda podem ser vendidos. A cada execução, o mesmo programa recebe todas as entradas da lista.",
+      "en": "Print the number of seats still available. Each run tests your program against every set of inputs."
+    },
+    "inputs": {
+      "pt": [
+        "lugares",
+        "vendidos"
+      ],
+      "en": [
+        "seats",
+        "sold"
+      ]
+    },
+    "starter": {
+      "pt": "lugares - vendidos",
+      "en": "seats - sold"
+    },
+    "question": {
+      "pt": "Qual é o valor que a impressora precisa receber?",
+      "en": "What value does the printer need?"
+    },
+    "hint": {
+      "pt": "Coloque a conta inteira entre os parênteses de print.",
+      "en": "Put the whole calculation inside the parentheses of print."
+    },
+    "analogy": {
+      "pt": "print(10 - 3) mostra 7.",
+      "en": "print(10 - 3) displays 7."
+    },
+    "feedback": {
+      "pt": "A mesma linha atende a viagens de tamanhos diferentes.",
+      "en": "The same line works for trips of different sizes."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Primeira saída",
+          "en": "First departure"
+        },
+        "values": [
+          6,
+          4
+        ],
+        "expected": {
+          "pt": "2",
+          "en": "2"
+        },
+        "hint": {
+          "pt": "Confira se a conta chegou a print.",
+          "en": "Check that the calculation reached print."
+        }
+      },
+      {
+        "label": {
+          "pt": "Lotação completa",
+          "en": "Sold out"
+        },
+        "values": [
+          9,
+          9
+        ],
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        },
+        "hint": {
+          "pt": "Quando todos os lugares foram vendidos, ainda precisamos mostrar zero.",
+          "en": "When every seat has sold, we still need to display zero."
+        }
+      },
+      {
+        "label": {
+          "pt": "Barco maior",
+          "en": "Larger boat"
+        },
+        "values": [
+          18,
+          7
+        ],
+        "expected": {
+          "pt": "11",
+          "en": "11"
+        },
+        "hint": {
+          "pt": "Use os nomes recebidos em vez de repetir a primeira conta.",
+          "en": "Use the input names instead of repeating the first calculation."
+        }
+      }
+    ]
+  },
+  "second": {
+    "type": "number",
+    "title": {
+      "pt": "Qual é o segundo número impresso?",
+      "en": "What is the second number printed?"
+    },
+    "expected": 4,
+    "hint": {
+      "pt": "Qual das duas linhas vem por último?",
+      "en": "Which line comes last?"
+    },
+    "feedback": {
+      "pt": "A primeira linha mostra 7 e a segunda mostra 4. Nenhuma delas guarda o resultado para a outra.",
+      "en": "The first line prints 7 and the second prints 4. Neither saves its result for the other."
+    }
+  }
+}

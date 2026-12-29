@@ -1,0 +1,166 @@
+// Run the bilingual program labs through the actual sandbox, without remote requests.
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {chromium} from 'playwright-core'
+
+const base=process.argv[2],course='python-foundations/2026.12'
+const answers=JSON.parse(readFileSync(new URL('../courses/foundation-solutions.json',import.meta.url)))
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
+const p=await browser.newPage({reducedMotion:'reduce',viewport:{width:320,height:840}})
+const errors=[]
+p.setDefaultTimeout(9000)
+p.on('pageerror',e=>errors.push(e.message))
+await p.route('**/*',r=>{
+  const url=r.request().url()
+  if(/^https?:/.test(url)&&!url.startsWith(base)){errors.push(url);return r.abort()}
+  return r.continue()
+})
+const go=async(lang,id,step)=>{
+  await p.goto(base+'#/'+lang+'/'+course+'/'+id+'/step-'+step)
+  await p.waitForFunction(n=>document.querySelector('main:not([aria-busy]) .stepBar select')?.value===String(n-1),step)
+}
+const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url())
+async function audit(){
+  if(!await p.evaluate(()=>window.axe!==undefined))await p.evaluate(readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8'))
+  const issues=await p.evaluate(async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}})).violations.map(v=>[v.id,v.nodes[0].target,v.nodes[0].failureSummary]))
+  assert.deepEqual(issues,[],JSON.stringify(issues))
+  await fit()
+}
+const output=()=>p.innerText('.editor .response')
+async function run(source,ok){
+  await p.fill('.editor textarea',source)
+  await p.click('.editor .btn')
+  await p.waitForSelector('.editor .btn:enabled',{timeout:58000})
+  assert.equal(await p.locator('.editor .right').count(),Number(ok),p.url()+' · '+await output()+' · '+(await p.innerText('.programDisplay')).slice(0,200))
+  await fit()
+}
+const pick=async who=>{
+  await p.click('.studyTrigger')
+  await p.click('[data-person='+who+']')
+  await p.waitForSelector('.studyTrigger:text("'+who+'")')
+}
+let visits=0,solved=0,trials=0
+try{
+  for(const lang of ['pt','en']){
+    await p.goto('about:blank')
+    const data=async id=>(await p.request.get(base+'content/'+lang+'/'+course+'/'+id+'.json')).json()
+    const index=await data('index')
+    assert.equal(index.units.length,13)
+    assert.equal(index.minutes,540)
+    for(const [i,u] of index.units.entries()){
+      assert.deepEqual(u.requires,i?[index.units[i-1].id]:[])
+      const parts=await data(u.id)
+      let step=0
+      for(const part of parts){
+        if(part.type==='heading'){
+          await go(lang,u.id,++step)
+          await p.waitForFunction(title=>document.querySelector('.lesson h2')?.textContent===title,part.body)
+          await fit()
+          visits++
+        }else if(part.type==='choice'){
+          await p.locator('[data-activity="'+part.id+'"] button').nth(part.correct).click()
+        }else if(part.type==='number'){
+          await p.fill('.problem input',String(part.expected))
+          await p.locator('.problem input').press('Enter')
+          if(u.id==='01.01'&&step===3)assert.equal(await p.locator('.startAdvice a').count(),0)
+        }else if(part.scenarios){
+          const key=u.id+'/'+part.id,solution=answers[key][lang]
+          await p.click('.editorTools button')
+          const starter=part.from?answers[u.id+'/'+part.from][lang]:part.starter
+          assert.equal(await p.inputValue('.editor textarea'),starter)
+          if(part.id==='boarding'){
+            assert.equal(part.starter,'')
+            await run('',false)
+            assert.equal(await p.locator('.caseTabs').count(),0)
+            await run('print(3, 4, 2)',false)
+            assert.equal(await p.locator('.caseTabs button').count(),8)
+            assert.equal(await p.inputValue('.programInput select'),'1')
+          }else{
+            await run(starter,false)
+            const error={syntax:'SyntaxError',name:'NameError',walk:'StepLimit',sale:'ValueError'}[part.id]
+            if(error)assert.match(await p.innerText('.fault'),new RegExp(error))
+            if(part.id==='name'){
+              assert.equal(await p.innerText('.programPair pre:first-of-type >> nth=0'),'1')
+              await p.click('.jumpLine')
+              assert.equal(await p.locator('.editor textarea').evaluate(e=>e.value.slice(e.selectionStart,e.selectionEnd)),part.starter.split('\n')[1])
+            }
+            if(part.id==='walk'){
+              await run(solution.replace(' < ',' <= '),false)
+              assert.match(await p.innerText('.fault'),/IndexError/)
+              await run('while True:\n    print("x" * 100)',false)
+              assert.match(await p.innerText('.fault'),/OutputLimit/)
+              await p.fill('.editor textarea','while True:\n    pass')
+              await p.click('.editor .btn')
+              await p.locator('.editor .options button').nth(1).click()
+              assert.match(await output(),/interrompida|stopped/)
+            }
+          }
+          await run(solution,true)
+          const buttons=p.locator('.caseTabs button')
+          assert.equal(await buttons.count(),part.scenarios.length)
+          for(const [j,c] of part.scenarios.entries()){
+            await buttons.nth(j).click()
+            assert.equal(await p.locator('.programPair pre').first().textContent(),c.expected)
+            await fit()
+            trials++
+          }
+          if(part.id==='timing'){
+            await buttons.first().click()
+            const range=p.locator('.programDisplay input')
+            await range.press('Home')
+            assert.equal(await p.locator('.programMemory .fresh').count(),0)
+            await range.press('ArrowRight')
+            assert.equal(await p.innerText('.programMemory .fresh dd'),'5')
+            await range.press('End')
+            assert.equal((await p.innerText('.programPrint')).trimEnd(),'3')
+            await range.press('Home')
+            assert.equal(await p.innerText('.programMemory dd:first-of-type >> nth=0'),'8')
+          }
+          if(part.id==='boarding'){
+            for(const theme of ['light','pink','dark']){
+              await p.selectOption('header select',theme)
+              await audit()
+            }
+            const download=p.waitForEvent('download')
+            await p.locator('.editor .options').first().locator('button').last().click()
+            const file=await download
+            const text=readFileSync(await file.path(),'utf8')
+            assert(text.includes(lang==='pt'?'capacidade = 8':'capacity = 8'))
+            assert(text.includes('False')&&text.endsWith(solution+'\n'))
+            await run(solution.replace('        break','        continue'),false)
+            await run(solution,true)
+          }
+          if(part.id==='tomorrow'){
+            await go(lang,'P03',2)
+            await p.click('.editorTools button')
+            assert.equal(await p.inputValue('.editor textarea'),answers['P03/boarding'][lang])
+          }
+          solved++
+          console.log(lang,key,'OK')
+        }
+      }
+      assert.equal(step,3)
+    }
+  }
+  assert.equal(visits,78)
+  assert.equal(solved,28)
+  await go('pt','P03',2)
+  await pick('Lia')
+  await p.click('.editorTools button')
+  await p.fill('.editor textarea','print(237)')
+  await p.waitForSelector('.studySignal:text("Salvo neste navegador")')
+  await p.reload()
+  await pick('Lia')
+  await p.waitForSelector('.cm-content:has-text("print(237)")')
+  await go('en','P03',2)
+  await p.click('.editorTools button')
+  assert.equal(await p.inputValue('.editor textarea'),'')
+  await go('pt','P03',2)
+  await pick('Rui')
+  await p.click('.editorTools button')
+  assert.equal(await p.inputValue('.editor textarea'),'')
+  await go('pt','01.01',3)
+  assert((await p.getAttribute('.startAdvice a','href')).includes('/logic/2026.12/01.03'))
+  assert.deepEqual(errors,[])
+  console.log('Python foundations ·',visits,'steps,',solved,'labs,',trials,'cases, traces, recovery, stop, download, profiles, PT/EN, axe and 320px OK')
+}finally{await browser.close()}

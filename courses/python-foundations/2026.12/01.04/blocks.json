@@ -1,0 +1,201 @@
+{
+  "syntax": {
+    "type": "python",
+    "title": {
+      "pt": "Um sinal esquecido",
+      "en": "A missing character"
+    },
+    "prompt": {
+      "pt": "Exiba o número do guichê e o saldo, cada um em sua linha.",
+      "en": "Print the counter number and balance on separate lines."
+    },
+    "inputs": {
+      "pt": [
+        "guiche",
+        "livres"
+      ],
+      "en": [
+        "counter",
+        "free"
+      ]
+    },
+    "starter": {
+      "pt": "print(guiche)\nprint(livres",
+      "en": "print(counter)\nprint(free"
+    },
+    "question": {
+      "pt": "Cada abertura tem um fechamento?",
+      "en": "Does every opening have a matching close?"
+    },
+    "hint": {
+      "pt": "Olhe o fim da segunda linha.",
+      "en": "Look at the end of line two."
+    },
+    "analogy": {
+      "pt": "Em print(5), o último caractere encerra a chamada.",
+      "en": "In print(5), the last character ends the call."
+    },
+    "feedback": {
+      "pt": "Agora o arquivo inteiro pode ser interpretado.",
+      "en": "Python can now parse the entire file."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Manhã",
+          "en": "Morning"
+        },
+        "values": [
+          1,
+          4
+        ],
+        "expected": {
+          "pt": "1\n4",
+          "en": "1\n4"
+        },
+        "hint": {
+          "pt": "Confira as duas linhas de saída.",
+          "en": "Check both output lines."
+        }
+      },
+      {
+        "label": {
+          "pt": "Tarde",
+          "en": "Afternoon"
+        },
+        "values": [
+          2,
+          0
+        ],
+        "expected": {
+          "pt": "2\n0",
+          "en": "2\n0"
+        },
+        "hint": {
+          "pt": "Imprima também o saldo zero.",
+          "en": "Print a zero balance too."
+        }
+      }
+    ]
+  },
+  "name": {
+    "type": "python",
+    "title": {
+      "pt": "Quase o mesmo nome",
+      "en": "Almost the same name"
+    },
+    "prompt": {
+      "pt": "Mostre o guichê e o saldo em linhas separadas. Compare os nomes com as entradas.",
+      "en": "Print the counter and balance on separate lines. Compare the names with the inputs."
+    },
+    "inputs": {
+      "pt": [
+        "guiche",
+        "livres"
+      ],
+      "en": [
+        "counter",
+        "free"
+      ]
+    },
+    "starter": {
+      "pt": "print(guiche)\nprint(Livres)",
+      "en": "print(counter)\nprint(Free)"
+    },
+    "question": {
+      "pt": "Qual nome a bilheteria forneceu?",
+      "en": "Which name did the counter supply?"
+    },
+    "hint": {
+      "pt": "Compare a letra inicial na segunda linha.",
+      "en": "Compare the first letter on line two."
+    },
+    "analogy": {
+      "pt": "Total e total são nomes diferentes.",
+      "en": "Total and total are different names."
+    },
+    "feedback": {
+      "pt": "O valor já estava disponível. A grafia precisava coincidir.",
+      "en": "The value was available. The spelling had to match."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Manhã",
+          "en": "Morning"
+        },
+        "values": [
+          1,
+          4
+        ],
+        "expected": {
+          "pt": "1\n4",
+          "en": "1\n4"
+        },
+        "hint": {
+          "pt": "Confira as duas linhas de saída.",
+          "en": "Check both output lines."
+        }
+      },
+      {
+        "label": {
+          "pt": "Tarde",
+          "en": "Afternoon"
+        },
+        "values": [
+          2,
+          0
+        ],
+        "expected": {
+          "pt": "2\n0",
+          "en": "2\n0"
+        },
+        "hint": {
+          "pt": "Imprima também o saldo zero.",
+          "en": "Print a zero balance too."
+        }
+      }
+    ]
+  },
+  "reason": {
+    "type": "choice",
+    "title": {
+      "pt": "Que falha pode ocorrer depois da primeira impressão?",
+      "en": "Which error can occur after the first print?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "SyntaxError",
+          "en": "SyntaxError"
+        },
+        "feedback": {
+          "pt": "O arquivo precisa ser interpretado inteiro antes de começar.",
+          "en": "The entire file must parse before execution."
+        }
+      },
+      {
+        "label": {
+          "pt": "NameError",
+          "en": "NameError"
+        },
+        "feedback": {
+          "pt": "O programa consegue executar a primeira linha antes de procurar o nome da segunda.",
+          "en": "The program can run line one before looking up the name on line two."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma nota possível",
+      "en": "One possible note"
+    },
+    "body": {
+      "pt": "Nos dois casos, examinei a linha 2. O parêntese ausente impediu a leitura do arquivo. Já o nome errado interrompeu o programa quando ele chegou à segunda impressão.",
+      "en": "In both cases I checked line 2. The missing parenthesis prevented parsing. The wrong name interrupted the program when it reached the second print."
+    }
+  }
+}
