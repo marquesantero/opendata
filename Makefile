@@ -112,6 +112,7 @@ course-check:
 	node tools/courses/check-foundations.mjs
 	python3 -B tools/courses/check-terminal.py
 	python3 -B tools/courses/check-loans.py
+	python3 -B tools/courses/bikes.py
 	node tools/courses/check-collections.mjs
 	node tools/courses/check-algorithm.mjs
 	node tools/courses/check-logic.mjs

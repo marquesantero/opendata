@@ -147,10 +147,15 @@ A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os ex
 
 ### 18 · Python para dados
 
-- [ ] 18.1 · D01 a D04, contrato das estações, arquivos, API paginada simulada e SQL local. Repetir uma coleta interrompida e reconciliar os totais.
-- [ ] 18.2 · D05 a D08, NumPy, pandas, PyArrow, Parquet e Polars. Validar suporte no navegador e kit local antes de firmar dependências. Comparar resultados com tipos, fusos e nulos controlados.
-- [ ] 18.3 · D09 a D11, volume, qualidade e recuperação. Reproduzir alertas excessivos, perda silenciosa e falha antes da confirmação. Comparar cargas completas e incrementais.
-- [ ] 18.4 · D12, projeto da rede de bicicletas. Verificar correção tardia, relatório de cobertura, reprodução em máquina modesta, revisão bilíngue e piloto independente.
+**29/12/2026 · [Prévia local](http://127.0.0.1:19487/#/pt/courses/applied-python-data/2026.12)**. [Grade e projetos](FORMACAO.md#3--python-para-dados) · [Reproduzir os testes](tools/courses/README.md#conferir-python-para-dados). A estimativa de 54 h inclui prática no computador e entregas independentes.
+
+- [x] 18.1 · D01 a D04 em PT e EN. Contrato, arquivos, respostas locais, [retomada da coleta](courses/applied-python-data/2026.12/P03/pt.md), SQLite com parâmetros, rollback e conciliação de tarifas.
+- [x] 18.2 · D05 a D08. Definição do ambiente após teste no navegador. Exemplos reduzidos no editor e [kit local](tools/courses/bikes/pt.md) com NumPy, pandas, PyArrow, Parquet e Polars. Conferidos tipos, nulos, hora repetida, cardinalidade, compressão e paridade após ordenação.
+- [x] 18.3 · D09 a D11. Escala configurável, média por lotes desiguais, orçamento, threshold e revisão por chave. Simular perda antes da confirmação e comparar recuperação com reconstrução completa.
+- [ ] 18.4 · D12 e validação com leitores.
+  - [x] 18.4a · [Rede de bicicletas](courses/applied-python-data/2026.12/P12/pt.md). Histórico, cadastro SQLite, eventos paginados, lacunas, saída diária em Parquet, correção tardia, rejeição de órfão e replay. Conferência automática dos dois kits em pastas limpas, inclusive com recursos limitados no Linux.
+  - [x] 18.4b · 22 aulas e três projetos em dois idiomas. 160 saídas previstas verificadas no navegador. Testes de teclado, 320 px, três temas e acessibilidade dos painéis.
+  - [ ] 18.4c · [Piloto independente](PILOTO.md#python-para-dados--rede-de-bicicletas). Revisão humana PT/EN, nova entrega por outro autor, teste em computador modesto de um aluno e aferição das horas antes de publicar.
 
 As etapas 16 a 18 usam dados sintéticos, navegador e kits locais. Não provisionar serviços, acessar contas reais ou alterar projetos de nuvem para produzir ou conferir essas aulas.
 

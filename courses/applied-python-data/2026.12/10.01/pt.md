@@ -1,0 +1,23 @@
+## O plantão precisa acordar?
+
+Um sensor falhou uma vez. Outro sumiu a manhã inteira. A central precisa separar o alerta que pede ação da oscilação que pode esperar.
+
+Cobertura é o número de leituras recebidas dividido pelo número esperado. O threshold é a cobertura mínima em porcentagem. Abaixo dele, retenha o relatório. Todos os casos têm horários previstos.
+
+:::predict
+
+## No navegador
+
+Imprima o total recebido e PASS ou HOLD. Use o threshold dos dados. Experimente outra política no painel e compare as duas decisões antes de editar.
+
+**Experimente sem alterar o código**
+
+Use as setas no controle para ir de 75% a 76%. O que mudou nos dados? Volte a 75% e confira o resultado do editor. O controle serve para simular uma política alternativa.
+
+:::bike-alert
+
+## Agora é com você
+
+Com a primeira amostra, compare 100% e 75%. Depois reduza a zero com a estação silenciosa. Explique qual erro custa mais para quem planeja redistribuir bicicletas.
+
+:::review

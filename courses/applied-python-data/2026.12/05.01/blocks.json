@@ -1,0 +1,158 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Uma estação sem bicicletas, com quatro vagas, entra no cálculo?",
+      "en": "Does an empty four-space dock count?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, com ocupação 0.0.",
+          "en": "Yes, at 0.0 occupancy."
+        },
+        "feedback": {
+          "pt": "Zero no numerador é válido. Zero no denominador torna a razão indefinida.",
+          "en": "A zero numerator is valid. A zero denominator leaves the ratio undefined."
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, descarte todo zero.",
+          "en": "No, drop all zeros."
+        },
+        "feedback": {
+          "pt": "A máscara é uma sequência de decisões, uma por posição. Só divida quando houver leitura e capacidade positiva. Em NumPy, shape mostra as dimensões e dtype informa como os valores são representados.",
+          "en": "A mask is a sequence of decisions, one per position. Divide only with a reading and positive capacity. In NumPy, shape gives the dimensions and dtype tells you how values are represented."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-mask": {
+    "type": "python",
+    "title": {
+      "pt": "Qual é a ocupação?",
+      "en": "How full is the dock?"
+    },
+    "prompt": {
+      "pt": "Distinguir ocupação zero de razão indefinida.",
+      "en": "Distinguish zero occupancy from undefined ratios."
+    },
+    "inputs": {
+      "pt": [
+        "bikes",
+        "capacity"
+      ],
+      "en": [
+        "bikes",
+        "capacity"
+      ]
+    },
+    "starter": {
+      "pt": "print([n / c for n,c in zip(bikes, capacity)])",
+      "en": "print([n / c for n,c in zip(bikes, capacity)])"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Lacunas",
+          "en": "Gaps"
+        },
+        "values": [
+          [
+            2,
+            null,
+            0
+          ],
+          [
+            4,
+            5,
+            4
+          ]
+        ],
+        "expected": {
+          "pt": "[0.5, None, 0.0]",
+          "en": "[0.5, None, 0.0]"
+        },
+        "hint": {
+          "pt": "Percorra zip(bikes, capacity). Verifique os dois valores antes da divisão.",
+          "en": "Loop over zip(bikes, capacity). Check both values before dividing."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem vagas",
+          "en": "No capacity"
+        },
+        "values": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "expected": {
+          "pt": "[None, 0.25]",
+          "en": "[None, 0.25]"
+        },
+        "hint": {
+          "pt": "Percorra zip(bikes, capacity). Verifique os dois valores antes da divisão.",
+          "en": "Loop over zip(bikes, capacity). Check both values before dividing."
+        }
+      },
+      {
+        "label": {
+          "pt": "Cheia",
+          "en": "Full"
+        },
+        "values": [
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ],
+        "expected": {
+          "pt": "[1.0]",
+          "en": "[1.0]"
+        },
+        "hint": {
+          "pt": "Percorra zip(bikes, capacity). Verifique os dois valores antes da divisão.",
+          "en": "Loop over zip(bikes, capacity). Check both values before dividing."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Uma estação sem bicicletas, com quatro vagas, entra no cálculo?",
+      "en": "Does an empty four-space dock count?"
+    },
+    "hint": {
+      "pt": "Percorra zip(bikes, capacity). Verifique os dois valores antes da divisão.",
+      "en": "Loop over zip(bikes, capacity). Check both values before dividing."
+    },
+    "analogy": {
+      "pt": "Três vagas ocupadas em quatro equivalem a 0.75.",
+      "en": "Three occupied spaces out of four give 0.75."
+    },
+    "feedback": {
+      "pt": "Zero no numerador é válido. Zero no denominador torna a razão indefinida.",
+      "en": "A zero numerator is valid. A zero denominator leaves the ratio undefined."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "O vetor de saída começa com NaN. A máscara permite escrever só nas posições válidas. O laço usa None para comunicar a mesma ausência. Compare as posições ausentes antes dos números.",
+      "en": "The output starts filled with NaN. The mask allows writes only at valid positions. The loop uses None for the same absence. Compare missing positions before numbers."
+    }
+  }
+}

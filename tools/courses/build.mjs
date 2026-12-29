@@ -302,6 +302,7 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
   writeFileSync(join(destination,'framework/zip.mjs'),read(join(docs,'assets/zip.js'))+'\nexport {kitZip}\n')
   const art=['porto','observatorio','arquivo'].map(file=>read(join(docs,'assets/'+file+'.js')))
   writeFileSync(join(destination,'framework/art.mjs'),art.join('\n')+'\nexport {portArt,observatoryArt,sqlArt}\n')
+  if(bundle.has('applied-python-data/2026.12'))execFileSync('python3',['-I','-B',join(here,'bikes.py'),'--build',join(destination,'content')])
   if(bundle.has('python-foundations/2026.12'))execFileSync('python3',['-I','-B',join(here,'terminal.py'),join(destination,'content')])
   const hashes={}
   for(const language of ['python','sql']){

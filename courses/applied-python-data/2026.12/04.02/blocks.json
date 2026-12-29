@@ -1,0 +1,186 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Uma viagem gratuita sem cobrança deve aparecer?",
+      "en": "Should a free trip with no charge appear?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Só se houver tarifa.",
+          "en": "Only if a charge exists."
+        },
+        "feedback": {
+          "pt": "Agrupe as cobranças por viagem antes de juntar. Uma transação reúne as duas gravações. Em SQLite, commit confirma e rollback desfaz as mudanças pendentes. As tabelas já existem antes da carga.",
+          "en": "Group charges by trip before joining. A transaction bundles both writes. In SQLite, commit confirms pending changes and rollback undoes them. Both tables exist before loading."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, com zero centavos.",
+          "en": "Yes, with zero cents."
+        },
+        "feedback": {
+          "pt": "O LEFT JOIN preserva a viagem e COALESCE troca uma soma ausente por zero.",
+          "en": "LEFT JOIN keeps the trip and COALESCE turns a missing sum into zero."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-join": {
+    "type": "python",
+    "title": {
+      "pt": "Uma viagem com duas tarifas",
+      "en": "One trip with two charges"
+    },
+    "prompt": {
+      "pt": "Conferir a cardinalidade e testar rollback.",
+      "en": "Check cardinality and test rollback."
+    },
+    "inputs": {
+      "pt": [
+        "trips",
+        "fees",
+        "stop"
+      ],
+      "en": [
+        "trips",
+        "fees",
+        "stop"
+      ]
+    },
+    "starter": {
+      "pt": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE trips(id PRIMARY KEY, station)\")\ndb.execute(\"CREATE TABLE fees(id, c)\")\ndb.execute(\"BEGIN\")\ndb.executemany(\"INSERT INTO trips VALUES (?,?)\", trips)\nif stop:\n    db.rollback()\nelse:\n    db.executemany(\"INSERT INTO fees VALUES (?,?)\", fees)\n    db.commit()\nsql = \"\"\"SELECT station, count(*), coalesce(sum(c),0)\nFROM trips LEFT JOIN fees USING(id)\nGROUP BY station ORDER BY station\"\"\"\nprint(db.execute(sql).fetchall())\ndb.close()",
+      "en": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE trips(id PRIMARY KEY, station)\")\ndb.execute(\"CREATE TABLE fees(id, c)\")\ndb.execute(\"BEGIN\")\ndb.executemany(\"INSERT INTO trips VALUES (?,?)\", trips)\nif stop:\n    db.rollback()\nelse:\n    db.executemany(\"INSERT INTO fees VALUES (?,?)\", fees)\n    db.commit()\nsql = \"\"\"SELECT station, count(*), coalesce(sum(c),0)\nFROM trips LEFT JOIN fees USING(id)\nGROUP BY station ORDER BY station\"\"\"\nprint(db.execute(sql).fetchall())\ndb.close()"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Duas tarifas",
+          "en": "Two charges"
+        },
+        "values": [
+          [
+            [
+              1,
+              "A"
+            ],
+            [
+              2,
+              "A"
+            ],
+            [
+              3,
+              "B"
+            ]
+          ],
+          [
+            [
+              1,
+              80
+            ],
+            [
+              1,
+              20
+            ],
+            [
+              2,
+              50
+            ]
+          ],
+          false
+        ],
+        "expected": {
+          "pt": "[('A', 2, 150), ('B', 1, 0)]",
+          "en": "[('A', 2, 150), ('B', 1, 0)]"
+        },
+        "hint": {
+          "pt": "Substitua fees no JOIN por uma subconsulta com SELECT id, SUM(c) AS c FROM fees GROUP BY id.",
+          "en": "Replace fees in the JOIN with a subquery using SELECT id, SUM(c) AS c FROM fees GROUP BY id."
+        }
+      },
+      {
+        "label": {
+          "pt": "Interrupção",
+          "en": "Interrupted"
+        },
+        "values": [
+          [
+            [
+              1,
+              "A"
+            ]
+          ],
+          [
+            [
+              1,
+              50
+            ]
+          ],
+          true
+        ],
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        },
+        "hint": {
+          "pt": "Substitua fees no JOIN por uma subconsulta com SELECT id, SUM(c) AS c FROM fees GROUP BY id.",
+          "en": "Replace fees in the JOIN with a subquery using SELECT id, SUM(c) AS c FROM fees GROUP BY id."
+        }
+      },
+      {
+        "label": {
+          "pt": "Gratuita",
+          "en": "Free"
+        },
+        "values": [
+          [
+            [
+              7,
+              "Z"
+            ]
+          ],
+          [],
+          false
+        ],
+        "expected": {
+          "pt": "[('Z', 1, 0)]",
+          "en": "[('Z', 1, 0)]"
+        },
+        "hint": {
+          "pt": "Substitua fees no JOIN por uma subconsulta com SELECT id, SUM(c) AS c FROM fees GROUP BY id.",
+          "en": "Replace fees in the JOIN with a subquery using SELECT id, SUM(c) AS c FROM fees GROUP BY id."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Uma viagem gratuita sem cobrança deve aparecer?",
+      "en": "Should a free trip with no charge appear?"
+    },
+    "hint": {
+      "pt": "Substitua fees no JOIN por uma subconsulta com SELECT id, SUM(c) AS c FROM fees GROUP BY id.",
+      "en": "Replace fees in the JOIN with a subquery using SELECT id, SUM(c) AS c FROM fees GROUP BY id."
+    },
+    "analogy": {
+      "pt": "Dois recibos de 80 e 20 cobram 100 centavos por uma única viagem.",
+      "en": "Two receipts for 80 and 20 charge 100 cents for one trip."
+    },
+    "feedback": {
+      "pt": "O LEFT JOIN preserva a viagem e COALESCE troca uma soma ausente por zero.",
+      "en": "LEFT JOIN keeps the trip and COALESCE turns a missing sum into zero."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "No primeiro caso o JOIN direto conta três viagens em A em vez de duas, embora os 150 centavos continuem certos. Após rollback as duas tabelas devem estar vazias.",
+      "en": "The first raw JOIN counts three trips at A instead of two, even though 150 cents is correct. After rollback both tables should be empty."
+    }
+  }
+}

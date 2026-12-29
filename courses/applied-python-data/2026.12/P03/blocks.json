@@ -1,0 +1,234 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "A página só repete IDs salvos. O cursor avança?",
+      "en": "The page only repeats saved IDs. Should the cursor advance?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Não, espere uma viagem nova.",
+          "en": "No, wait for a new trip."
+        },
+        "feedback": {
+          "pt": "Cada página da API local é uma lista de IDs de viagens imutáveis. cursor é o índice da próxima página, a partir de zero. saved contém IDs já confirmados. budget limita quantas páginas processar nesta execução.",
+          "en": "Each local API page is a list of immutable trip IDs. cursor is the next page index, starting at zero. saved holds committed IDs. budget limits the pages to process on this run."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, depois de conferir a página.",
+          "en": "Yes, after checking the page."
+        },
+        "feedback": {
+          "pt": "Uma página confirmada pode acrescentar zero viagens. Deixar o cursor nela cria um laço.",
+          "en": "A committed page may add zero trips. Leaving the cursor there creates a loop."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-pages": {
+    "type": "python",
+    "title": {
+      "pt": "O coletor parou na segunda página",
+      "en": "The collector stopped after page two"
+    },
+    "prompt": {
+      "pt": "Retomar uma coleta sem duplicar viagens.",
+      "en": "Resume collection without duplicating trips."
+    },
+    "inputs": {
+      "pt": [
+        "pages",
+        "cursor",
+        "saved",
+        "budget"
+      ],
+      "en": [
+        "pages",
+        "cursor",
+        "saved",
+        "budget"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Parada",
+          "en": "Stop"
+        },
+        "values": [
+          [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "c"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          0,
+          [],
+          2
+        ],
+        "expected": {
+          "pt": "2 ['a', 'b', 'c']",
+          "en": "2 ['a', 'b', 'c']"
+        },
+        "hint": {
+          "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
+          "en": "Start with set(saved). Update the set before advancing the position."
+        }
+      },
+      {
+        "label": {
+          "pt": "Retomada",
+          "en": "Resume"
+        },
+        "values": [
+          [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "c"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          2,
+          [
+            "a",
+            "b",
+            "c"
+          ],
+          2
+        ],
+        "expected": {
+          "pt": "3 ['a', 'b', 'c', 'd']",
+          "en": "3 ['a', 'b', 'c', 'd']"
+        },
+        "hint": {
+          "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
+          "en": "Start with set(saved). Update the set before advancing the position."
+        }
+      },
+      {
+        "label": {
+          "pt": "Repetição",
+          "en": "Replay"
+        },
+        "values": [
+          [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "c"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          0,
+          [
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          3
+        ],
+        "expected": {
+          "pt": "3 ['a', 'b', 'c', 'd']",
+          "en": "3 ['a', 'b', 'c', 'd']"
+        },
+        "hint": {
+          "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
+          "en": "Start with set(saved). Update the set before advancing the position."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem coleta",
+          "en": "Paused"
+        },
+        "values": [
+          [
+            [
+              "a",
+              "b"
+            ],
+            [
+              "b",
+              "c"
+            ],
+            [
+              "c",
+              "d"
+            ]
+          ],
+          1,
+          [
+            "a",
+            "b"
+          ],
+          0
+        ],
+        "expected": {
+          "pt": "1 ['a', 'b']",
+          "en": "1 ['a', 'b']"
+        },
+        "hint": {
+          "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
+          "en": "Start with set(saved). Update the set before advancing the position."
+        }
+      }
+    ],
+    "question": {
+      "pt": "A página só repete IDs salvos. O cursor avança?",
+      "en": "The page only repeats saved IDs. Should the cursor advance?"
+    },
+    "hint": {
+      "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
+      "en": "Start with set(saved). Update the set before advancing the position."
+    },
+    "analogy": {
+      "pt": "Se a e b já existem, uma página com b e c acrescenta só c.",
+      "en": "If a and b already exist, a page with b and c adds only c."
+    },
+    "feedback": {
+      "pt": "Uma página confirmada pode acrescentar zero viagens. Deixar o cursor nela cria um laço.",
+      "en": "A committed page may add zero trips. Leaving the cursor there creates a loop."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "No primeiro caso o próximo índice é 2 e já existem a, b e c. A retomada acrescenta d. Se o cursor avançar antes da gravação dos IDs, uma falha pode fazer viagens desaparecerem.",
+      "en": "In the first case the next index is 2 and a, b and c are saved. Restarting adds d. Advancing the cursor before saving IDs can lose trips after a crash."
+    }
+  }
+}

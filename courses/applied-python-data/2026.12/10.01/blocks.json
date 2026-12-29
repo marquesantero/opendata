@@ -1,0 +1,155 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Com três de quatro leituras e threshold de 75%, o relatório passa?",
+      "en": "With three of four readings and a threshold of 75%, does the report pass?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, atingiu o mínimo.",
+          "en": "Yes, it meets the minimum."
+        },
+        "feedback": {
+          "pt": "A igualdade passa na regra combinada. Mudar o operador muda a decisão.",
+          "en": "Equality passes under this rule. Changing the operator changes the decision."
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, precisa superar 75%.",
+          "en": "No, it must exceed 75%."
+        },
+        "feedback": {
+          "pt": "Cobertura é o número de leituras recebidas dividido pelo número esperado. O threshold é a cobertura mínima em porcentagem. Abaixo dele, retenha o relatório. Todos os casos têm horários previstos.",
+          "en": "Coverage is readings received divided by readings expected. The threshold is the minimum coverage percentage. Hold the report below it. Every case has scheduled slots."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-alert": {
+    "type": "python",
+    "title": {
+      "pt": "O plantão precisa acordar?",
+      "en": "Should we wake the on-call team?"
+    },
+    "prompt": {
+      "pt": "Defender um threshold com evidências.",
+      "en": "Defend a threshold with evidence."
+    },
+    "inputs": {
+      "pt": [
+        "stock",
+        "threshold"
+      ],
+      "en": [
+        "stock",
+        "threshold"
+      ]
+    },
+    "starter": {
+      "pt": "received = sum(bool(n) for n in stock)\nprint(received, \"PASS\")",
+      "en": "received = sum(bool(n) for n in stock)\nprint(received, \"PASS\")"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Limite",
+          "en": "Boundary"
+        },
+        "values": [
+          [
+            2,
+            0,
+            null,
+            1
+          ],
+          75
+        ],
+        "expected": {
+          "pt": "3 PASS",
+          "en": "3 PASS"
+        },
+        "hint": {
+          "pt": "Compare received * 100 com threshold * len(stock).",
+          "en": "Compare received * 100 against threshold * len(stock)."
+        }
+      },
+      {
+        "label": {
+          "pt": "Silêncio",
+          "en": "Silence"
+        },
+        "values": [
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          80
+        ],
+        "expected": {
+          "pt": "0 HOLD",
+          "en": "0 HOLD"
+        },
+        "hint": {
+          "pt": "Compare received * 100 com threshold * len(stock).",
+          "en": "Compare received * 100 against threshold * len(stock)."
+        }
+      },
+      {
+        "label": {
+          "pt": "Alerta",
+          "en": "Alert"
+        },
+        "values": [
+          [
+            1,
+            null,
+            0,
+            2
+          ],
+          100
+        ],
+        "expected": {
+          "pt": "3 HOLD",
+          "en": "3 HOLD"
+        },
+        "hint": {
+          "pt": "Compare received * 100 com threshold * len(stock).",
+          "en": "Compare received * 100 against threshold * len(stock)."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Com três de quatro leituras e threshold de 75%, o relatório passa?",
+      "en": "With three of four readings and a threshold of 75%, does the report pass?"
+    },
+    "hint": {
+      "pt": "Compare received * 100 com threshold * len(stock).",
+      "en": "Compare received * 100 against threshold * len(stock)."
+    },
+    "analogy": {
+      "pt": "Zero bicicletas conta como sinal recebido.",
+      "en": "Zero bikes counts as a received signal."
+    },
+    "feedback": {
+      "pt": "A igualdade passa na regra combinada. Mudar o operador muda a decisão.",
+      "en": "Equality passes under this rule. Changing the operator changes the decision."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "A 100% uma falha isolada pode bloquear o turno inteiro. A 0% até uma estação silenciosa passa. Exija evidência mínima por estação e monitore lacunas consecutivas.",
+      "en": "At 100% a single miss can block the shift. At 0% even a silent station passes. Require minimum evidence per station and monitor consecutive gaps."
+    }
+  }
+}

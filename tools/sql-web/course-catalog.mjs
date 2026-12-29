@@ -26,7 +26,7 @@ async function tab(){
   return p
 }
 const labs=await (await fetch(base+'content/pt/labs.json')).json()
-assert.equal(labs.length,4)
+assert.equal(labs.length,5)
 assert.equal(labs.find(c=>c.id==='python-foundations').items.length,57)
 const labCount=scale=>labs.slice(0,scale).reduce((n,g)=>n+g.items.length,0)+Math.max(0,scale-labs.length)*labs[0].items.length
 async function measure(path,scale){
@@ -120,8 +120,8 @@ try{
     }
     await go('courses','.volume')
     await p.evaluate(axe)
-    assert.equal(await p.locator('.volume').count(),5)
-    assert.equal(await p.locator('.volume svg').count(),5)
+    assert.equal(await p.locator('.volume').count(),6)
+    assert.equal(await p.locator('.volume svg').count(),6)
     await p.keyboard.press('/')
     await p.waitForSelector('.finder input:focus')
     assert.equal(await p.locator('.finder select:last-of-type option').count(),6)
@@ -271,7 +271,7 @@ try{
     for(const route of ['home','lab'])await measure('portal/navegacao.html'+prefix+route,1)
     for(const route of ['courses','lab']){
       const a=await measure(prefix+route,1)
-      for(const scale of [2,3,4,16]){
+      for(const scale of [2,3,4,5,16]){
         const b=await measure(prefix+route,scale)
         assert.equal(b.requests,a.requests)
         assert(b.bytes>a.bytes&&b.bytes-a.bytes<8000*(scale-1))

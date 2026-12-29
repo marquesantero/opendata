@@ -217,3 +217,14 @@ Faça a sessão com os dados fictícios. Combine com a pessoa se ela autoriza a 
 4. **Transferência.** No [diagnóstico](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/12.04), peça uma previsão para as linhas 0, 12, vazia e 8 com limite 2. Espere None, 12 e uma linha vazia ainda disponível. Peça para aceitar zero e identificar qual teste deve mudar. Observe o que o aluno tenta antes da primeira pista.
 
 Registre, em cada tarefa, o que a pessoa realizou sozinha, o que exigiu uma pista e o que ainda precisa retomar. Uma entrega reproduzível deve preservar movimentos válidos, rejeitar operações impossíveis, manter o leitor independente da política e incluir instruções e um teste novo. Separe uma dificuldade de uso do terminal de uma dificuldade com a regra. Compare a compreensão de “renovação”, “renewal”, “posição” e “record number” com leitores de cada idioma. Não há resultados de sessões reais registrados nesta etapa.
+
+## Python para dados · Rede de bicicletas
+
+**Pronto para a primeira sessão independente.** Os testes técnicos usam os exemplos da autoria. Ainda precisamos observar a passagem do navegador para o terminal com leitores de português e inglês. Não registrar nomes, dados de contas nem respostas pessoais.
+
+1. Abra a [estação](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/01.01/step-2). Peça que a pessoa descreva 08h15 e 08h30 sem mostrar a explicação. Pergunte por quanto tempo faltaram bicicletas. Acompanhe se ela percebe o limite das observações.
+2. Em P03, peça uma parada depois de ler a segunda página, antes de confirmar. A pessoa deve prever o próximo cursor, retomar a leitura e explicar como comprovou que nenhum ID apareceu duas vezes.
+3. Oriente a pessoa a abrir o kit na língua escolhida e seguir o README a partir de uma pasta vazia. Observe o primeiro ponto de dúvida, as versões, o tamanho da amostra e o tempo de instalação separado do estudo. Em P06, peça uma chave órfã e uma estação sem fechamento.
+4. Em P12, peça que o autor entregue a pasta e outra pessoa faça a conferência. A pessoa que recebe não deve precisar copiar arquivos de outro ambiente. Observe se ela consegue distinguir uma gravação interrompida do relatório publicado.
+5. **Variação reservada ao observador.** Acrescente ao final de pages.json uma página com uma leitura da estação C no primeiro horário de 2 de maio, revisão 1, estoque zero. Peça uma previsão antes de executar `python network.py 5`. O dia 1º deve manter o arquivo. O dia 2 passa a cinco leituras, três zeros e duas estações retidas. C continua abaixo do threshold. Repetir não altera o resultado. Solicite uma comparação com uma cópia limpa.
+6. Avalie contrato, execução, testes e adaptação de 0 a 2 por critério conforme [a rubrica](FORMACAO.md#critérios-de-aprendizagem-e-publicação). Registre apenas resultados agregados, hesitações e sugestões. Repita no segundo idioma e num computador modesto. As 54 h incluem as entregas e ainda precisam de aferição.

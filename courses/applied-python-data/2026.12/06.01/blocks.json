@@ -1,0 +1,158 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Podemos descartar a segunda leitura só porque a hora local se repete?",
+      "en": "Can we drop the second reading just because the local time repeats?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Não, compare os instantes.",
+          "en": "No, compare instants."
+        },
+        "feedback": {
+          "pt": "01h30 com offset −04 vem antes de 01h30 com −05.",
+          "en": "01:30 at −04 comes before 01:30 at −05."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, o relógio basta.",
+          "en": "Yes, the clock is enough."
+        },
+        "feedback": {
+          "pt": "Ordene pelo instante absoluto antes de calcular diferenças. Cada par traz horário com offset e saldo inteiro. Uma janela de duas observações usa a linha atual e a anterior. O primeiro valor não tem vizinho anterior.",
+          "en": "Sort by absolute instant before computing differences. Each pair contains a timestamp with an offset and an integer stock. A two-observation window uses the current and previous row. The first value has no predecessor."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-window": {
+    "type": "python",
+    "title": {
+      "pt": "A mesma hora aparece duas vezes",
+      "en": "The same hour occurs twice"
+    },
+    "prompt": {
+      "pt": "Calcular diferenças em ordem cronológica.",
+      "en": "Compute differences in chronological order."
+    },
+    "inputs": {
+      "pt": [
+        "events"
+      ],
+      "en": [
+        "events"
+      ]
+    },
+    "starter": {
+      "pt": "from datetime import datetime\nprint(events)",
+      "en": "from datetime import datetime\nprint(events)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Hora repetida",
+          "en": "Repeated hour"
+        },
+        "values": [
+          [
+            [
+              "2026-11-01T01:30-05:00",
+              1
+            ],
+            [
+              "2026-11-01T01:30-04:00",
+              4
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[-3]",
+          "en": "[-3]"
+        },
+        "hint": {
+          "pt": "Use datetime.fromisoformat como parte da chave de ordenação.",
+          "en": "Use datetime.fromisoformat as part of the sort key."
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma medição",
+          "en": "One reading"
+        },
+        "values": [
+          [
+            [
+              "2026-03-01T01:00+00:00",
+              2
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        },
+        "hint": {
+          "pt": "Use datetime.fromisoformat como parte da chave de ordenação.",
+          "en": "Use datetime.fromisoformat as part of the sort key."
+        }
+      },
+      {
+        "label": {
+          "pt": "Fora de ordem",
+          "en": "Unordered"
+        },
+        "values": [
+          [
+            [
+              "2026-05-01T02:00+00:00",
+              6
+            ],
+            [
+              "2026-05-01T01:00+00:00",
+              4
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[2]",
+          "en": "[2]"
+        },
+        "hint": {
+          "pt": "Use datetime.fromisoformat como parte da chave de ordenação.",
+          "en": "Use datetime.fromisoformat as part of the sort key."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Podemos descartar a segunda leitura só porque a hora local se repete?",
+      "en": "Can we drop the second reading just because the local time repeats?"
+    },
+    "hint": {
+      "pt": "Use datetime.fromisoformat como parte da chave de ordenação.",
+      "en": "Use datetime.fromisoformat as part of the sort key."
+    },
+    "analogy": {
+      "pt": "Saldos 4, 2 e 5 geram variações −2 e 3.",
+      "en": "Balances 4, 2 and 5 give changes of −2 and 3."
+    },
+    "feedback": {
+      "pt": "01h30 com offset −04 vem antes de 01h30 com −05.",
+      "en": "01:30 at −04 comes before 01:30 at −05."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "A janela por contagem pode incluir um valor antigo. A janela de tempo respeita o intervalo e pode ficar com uma única leitura. Registre o mínimo de observações exigido.",
+      "en": "A row window may include an old value. A time window respects elapsed time and may contain only one reading. Record the minimum observations required."
+    }
+  }
+}

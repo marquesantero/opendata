@@ -1,0 +1,147 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Com 2, 0, None e 1, quantas leituras confirmam falta de bicicletas?",
+      "en": "With 2, 0, None and 1, how many readings confirm an empty dock?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Uma.",
+          "en": "One."
+        },
+        "feedback": {
+          "pt": "Só o segundo horário tem uma medição igual a zero.",
+          "en": "Only the second slot has a measured zero."
+        }
+      },
+      {
+        "label": {
+          "pt": "Duas.",
+          "en": "Two."
+        },
+        "feedback": {
+          "pt": "Uma viagem registra uma saída. Uma leitura registra quantas bicicletas estavam disponíveis naquele instante. Na estação 007 esperamos uma leitura a cada 15 minutos a partir das 08h. Zero é uma contagem. None indica que o sinal faltou.",
+          "en": "A trip records a departure. A reading records how many bikes were available at one instant. At station 007 we expect a reading every 15 minutes starting at 8 AM. Zero is a count. None means the signal was missing."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-stock": {
+    "type": "python",
+    "title": {
+      "pt": "A estação ficou vazia?",
+      "en": "Was the station empty?"
+    },
+    "prompt": {
+      "pt": "Contar observações e zeros separadamente.",
+      "en": "Count observations and zeros separately."
+    },
+    "inputs": {
+      "pt": [
+        "stock"
+      ],
+      "en": [
+        "stock"
+      ]
+    },
+    "starter": {
+      "pt": "seen = empty = 0\nfor count in stock:\n    if count is not None:\n        seen += 1\n    if count == 0:\n        empty += 1\nprint(seen, empty)",
+      "en": "seen = empty = 0\nfor count in stock:\n    if count is not None:\n        seen += 1\n    if count == 0:\n        empty += 1\nprint(seen, empty)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Uma falha",
+          "en": "One gap"
+        },
+        "values": [
+          [
+            2,
+            0,
+            null,
+            1
+          ]
+        ],
+        "expected": {
+          "pt": "3 1",
+          "en": "3 1"
+        },
+        "hint": {
+          "pt": "Teste a ausência com is None antes de contar as bicicletas.",
+          "en": "Check for missing data with is None before counting bikes."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem sinal",
+          "en": "Offline"
+        },
+        "values": [
+          [
+            null,
+            null
+          ]
+        ],
+        "expected": {
+          "pt": "0 0",
+          "en": "0 0"
+        },
+        "hint": {
+          "pt": "Teste a ausência com is None antes de contar as bicicletas.",
+          "en": "Check for missing data with is None before counting bikes."
+        }
+      },
+      {
+        "label": {
+          "pt": "Dois zeros",
+          "en": "Two zeros"
+        },
+        "values": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "expected": {
+          "pt": "3 2",
+          "en": "3 2"
+        },
+        "hint": {
+          "pt": "Teste a ausência com is None antes de contar as bicicletas.",
+          "en": "Check for missing data with is None before counting bikes."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Com 2, 0, None e 1, quantas leituras confirmam falta de bicicletas?",
+      "en": "With 2, 0, None and 1, how many readings confirm an empty dock?"
+    },
+    "hint": {
+      "pt": "Teste a ausência com is None antes de contar as bicicletas.",
+      "en": "Check for missing data with is None before counting bikes."
+    },
+    "analogy": {
+      "pt": "Um termômetro desligado também não indica zero grau.",
+      "en": "A disconnected thermometer does not indicate zero degrees either."
+    },
+    "feedback": {
+      "pt": "Só o segundo horário tem uma medição igual a zero.",
+      "en": "Only the second slot has a measured zero."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "A chave é estação e data local. A tabela não revela quanto tempo durou a falta, quantas pessoas desistiram nem se uma van retirou bicicletas. No primeiro caso, uma das três leituras recebidas mostrou zero.",
+      "en": "The key is station and local date. The table cannot tell you how long the shortage lasted, how many people left or whether a van removed bikes. One of the three readings received in the first case was zero."
+    }
+  }
+}

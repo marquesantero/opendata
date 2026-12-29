@@ -1,0 +1,151 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Às 03h00 UTC do dia 2, qual dia começa em UTC−3?",
+      "en": "At 03:00 UTC on the 2nd, which day starts in UTC−3?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Dia 1.",
+          "en": "The 1st."
+        },
+        "feedback": {
+          "pt": "Cada valor traz o próprio deslocamento. fromisoformat lê esse dado. astimezone muda o relógio sem mudar o instante. Aqui usamos um fuso fixo em horas inteiras e fechamos o dia à meia-noite local.",
+          "en": "Each timestamp carries an offset. fromisoformat reads it. astimezone changes the clock while preserving the instant. Here we use a fixed whole-hour offset and close the day at local midnight."
+        }
+      },
+      {
+        "label": {
+          "pt": "Dia 2.",
+          "en": "The 2nd."
+        },
+        "feedback": {
+          "pt": "O início entra no novo dia. O mesmo instante nunca pertence a dois dias.",
+          "en": "The start belongs to the new day. No instant belongs to two days."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-cut": {
+    "type": "python",
+    "title": {
+      "pt": "Qual é o dia dessa viagem?",
+      "en": "Which day owns the trip?"
+    },
+    "prompt": {
+      "pt": "Converter o instante antes de extrair a data.",
+      "en": "Convert the instant before extracting its date."
+    },
+    "inputs": {
+      "pt": [
+        "times",
+        "offset",
+        "day"
+      ],
+      "en": [
+        "times",
+        "offset",
+        "day"
+      ]
+    },
+    "starter": {
+      "pt": "from datetime import datetime, timezone, timedelta\nzone = timezone(timedelta(hours=offset))\nprint(sum(datetime.fromisoformat(t).date().isoformat() == day for t in times))",
+      "en": "from datetime import datetime, timezone, timedelta\nzone = timezone(timedelta(hours=offset))\nprint(sum(datetime.fromisoformat(t).date().isoformat() == day for t in times))"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Virada",
+          "en": "Midnight"
+        },
+        "values": [
+          [
+            "2026-05-02T02:59+00:00",
+            "2026-05-02T03:00+00:00"
+          ],
+          -3,
+          "2026-05-01"
+        ],
+        "expected": {
+          "pt": "1",
+          "en": "1"
+        },
+        "hint": {
+          "pt": "Aplique .astimezone(zone) ao resultado de fromisoformat.",
+          "en": "Apply .astimezone(zone) to the result of fromisoformat."
+        }
+      },
+      {
+        "label": {
+          "pt": "Leste",
+          "en": "East"
+        },
+        "values": [
+          [
+            "2026-05-01T23:10+00:00",
+            "2026-05-02T04:00+02:00"
+          ],
+          2,
+          "2026-05-02"
+        ],
+        "expected": {
+          "pt": "2",
+          "en": "2"
+        },
+        "hint": {
+          "pt": "Aplique .astimezone(zone) ao resultado de fromisoformat.",
+          "en": "Apply .astimezone(zone) to the result of fromisoformat."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem viagens",
+          "en": "No trips"
+        },
+        "values": [
+          [],
+          0,
+          "2026-05-02"
+        ],
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        },
+        "hint": {
+          "pt": "Aplique .astimezone(zone) ao resultado de fromisoformat.",
+          "en": "Apply .astimezone(zone) to the result of fromisoformat."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Às 03h00 UTC do dia 2, qual dia começa em UTC−3?",
+      "en": "At 03:00 UTC on the 2nd, which day starts in UTC−3?"
+    },
+    "hint": {
+      "pt": "Aplique .astimezone(zone) ao resultado de fromisoformat.",
+      "en": "Apply .astimezone(zone) to the result of fromisoformat."
+    },
+    "analogy": {
+      "pt": "00h30 em UTC+2 equivale a 22h30 UTC da véspera.",
+      "en": "00:30 at UTC+2 is 22:30 UTC the previous day."
+    },
+    "feedback": {
+      "pt": "O início entra no novo dia. O mesmo instante nunca pertence a dois dias.",
+      "en": "The start belongs to the new day. No instant belongs to two days."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Use o nome da zona da estação e suas regras históricas. O estoque conta bicicletas disponíveis. Separe horários sem fuso até a origem esclarecer o relógio. Vamos testar a hora repetida no kit de D06.",
+      "en": "Use the station’s time zone name and its historical rules. Stock counts available bikes. Set aside timestamps with no offset until the source clarifies the clock. We will test the repeated hour in the D06 kit."
+    }
+  }
+}

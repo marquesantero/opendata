@@ -1,0 +1,161 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Em dois meses com cem IDs únicos, quantos arquivos o mês produziria?",
+      "en": "For two months with one hundred unique IDs, how many monthly files would this produce?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "100",
+          "en": "100"
+        },
+        "feedback": {
+          "pt": "Cardinalidade é a quantidade de valores distintos. Para comparar duas estratégias, suponha uma gravação e um arquivo por valor distinto. Cada linha traz mês e ID de viagem.",
+          "en": "Cardinality counts distinct values. To compare strategies assume one write and one file per distinct value. Each row contains month and trip ID."
+        }
+      },
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "A chave escolhida define o agrupamento. Em produção uma partição pode conter vários arquivos.",
+          "en": "The key controls grouping. In production one partition can contain several files."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-files": {
+    "type": "python",
+    "title": {
+      "pt": "Mil pastas para mil viagens?",
+      "en": "A thousand folders for a thousand trips?"
+    },
+    "prompt": {
+      "pt": "Comparar a cardinalidade de duas chaves de partição.",
+      "en": "Compare the cardinality of two partition keys."
+    },
+    "inputs": {
+      "pt": [
+        "rows"
+      ],
+      "en": [
+        "rows"
+      ]
+    },
+    "starter": {
+      "pt": "print(len({m for m,t in rows}), len({t for m,t in rows}))",
+      "en": "print(len({m for m,t in rows}), len({t for m,t in rows}))"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Repetição",
+          "en": "Replay"
+        },
+        "values": [
+          [
+            [
+              "05",
+              "a"
+            ],
+            [
+              "05",
+              "a"
+            ],
+            [
+              "05",
+              "b"
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "1 2",
+          "en": "1 2"
+        },
+        "hint": {
+          "pt": "Um conjunto por coluna resolve o problema.",
+          "en": "Use one set per column."
+        }
+      },
+      {
+        "label": {
+          "pt": "Dois meses",
+          "en": "Two months"
+        },
+        "values": [
+          [
+            [
+              "05",
+              "a"
+            ],
+            [
+              "05",
+              "b"
+            ],
+            [
+              "06",
+              "c"
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "2 3",
+          "en": "2 3"
+        },
+        "hint": {
+          "pt": "Um conjunto por coluna resolve o problema.",
+          "en": "Use one set per column."
+        }
+      },
+      {
+        "label": {
+          "pt": "Vazio",
+          "en": "Empty"
+        },
+        "values": [
+          []
+        ],
+        "expected": {
+          "pt": "0 0",
+          "en": "0 0"
+        },
+        "hint": {
+          "pt": "Um conjunto por coluna resolve o problema.",
+          "en": "Use one set per column."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Em dois meses com cem IDs únicos, quantos arquivos o mês produziria?",
+      "en": "For two months with one hundred unique IDs, how many monthly files would this produce?"
+    },
+    "hint": {
+      "pt": "Um conjunto por coluna resolve o problema.",
+      "en": "Use one set per column."
+    },
+    "analogy": {
+      "pt": "A, A e B precisam de duas pastas.",
+      "en": "A, A and B need two folders."
+    },
+    "feedback": {
+      "pt": "A chave escolhida define o agrupamento. Em produção uma partição pode conter vários arquivos.",
+      "en": "The key controls grouping. In production one partition can contain several files."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Para consultas mensais, o mês costuma facilitar a seleção. Arquivos minúsculos pagam metadados repetidos. Em uma amostra pequena, a compressão pode aumentar o tamanho.",
+      "en": "Monthly queries benefit from month selection. Tiny files repeat metadata. On a small sample compression can increase size."
+    }
+  }
+}

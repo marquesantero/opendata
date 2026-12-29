@@ -1,0 +1,157 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual é a média das quatro leituras?",
+      "en": "What is the mean across all four readings?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "feedback": {
+          "pt": "O lote com um único valor representa um quarto das observações.",
+          "en": "The single-value batch represents one quarter of observations."
+        }
+      },
+      {
+        "label": {
+          "pt": "6",
+          "en": "6"
+        },
+        "feedback": {
+          "pt": "Cada leitura válida merece o mesmo peso. Guarde soma e quantidade entre lotes. Você pode liberar as linhas antigas assim que atualizar esses dois números.",
+          "en": "Give every valid reading the same weight. Carry the sum and count across batches. You can discard old rows once those two numbers are updated."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-mean": {
+    "type": "python",
+    "title": {
+      "pt": "A média que muda com o lote",
+      "en": "An average that changes with batch size"
+    },
+    "prompt": {
+      "pt": "Combinar lotes de tamanhos diferentes.",
+      "en": "Combine uneven batches."
+    },
+    "inputs": {
+      "pt": [
+        "batches"
+      ],
+      "en": [
+        "batches"
+      ]
+    },
+    "starter": {
+      "pt": "total = count = 0\nprint(total / count)",
+      "en": "total = count = 0\nprint(total / count)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Desiguais",
+          "en": "Unequal"
+        },
+        "values": [
+          [
+            [
+              2,
+              2,
+              2
+            ],
+            [
+              10
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "4.0",
+          "en": "4.0"
+        },
+        "hint": {
+          "pt": "Atualize soma e quantidade dentro do laço interno.",
+          "en": "Update sum and count inside the inner loop."
+        }
+      },
+      {
+        "label": {
+          "pt": "Só nulos",
+          "en": "Only nulls"
+        },
+        "values": [
+          [
+            [],
+            [
+              null
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "None",
+          "en": "None"
+        },
+        "hint": {
+          "pt": "Atualize soma e quantidade dentro do laço interno.",
+          "en": "Update sum and count inside the inner loop."
+        }
+      },
+      {
+        "label": {
+          "pt": "Zero",
+          "en": "Zero"
+        },
+        "values": [
+          [
+            [
+              0,
+              null
+            ],
+            [
+              1
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "0.5",
+          "en": "0.5"
+        },
+        "hint": {
+          "pt": "Atualize soma e quantidade dentro do laço interno.",
+          "en": "Update sum and count inside the inner loop."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual é a média das quatro leituras?",
+      "en": "What is the mean across all four readings?"
+    },
+    "hint": {
+      "pt": "Atualize soma e quantidade dentro do laço interno.",
+      "en": "Update sum and count inside the inner loop."
+    },
+    "analogy": {
+      "pt": "Um lote vazio acrescenta zero à soma e zero à contagem.",
+      "en": "An empty batch adds zero to both sum and count."
+    },
+    "feedback": {
+      "pt": "O lote com um único valor representa um quarto das observações.",
+      "en": "The single-value batch represents one quarter of observations."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Com contagens válidas iguais e positivas em todos os lotes, os pesos coincidem. Lotes de mesmo tamanho bruto podem ter quantidades diferentes de nulos.",
+      "en": "With equal positive valid counts across batches the weights coincide. Equal raw sizes can hide different null counts."
+    }
+  }
+}

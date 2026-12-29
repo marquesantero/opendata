@@ -1,0 +1,180 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "A revisão 3 informa zero. A revisão 2 chega depois com cinco. Qual fica?",
+      "en": "Revision 3 says zero. Revision 2 arrives later with five. Which stays?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "0",
+          "en": "0"
+        },
+        "feedback": {
+          "pt": "A revisão determina precedência. A chegada serve para controlar a coleta.",
+          "en": "Revision determines precedence. Arrival order tracks collection."
+        }
+      },
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "Cada linha traz chave do horário, revisão inteira e saldo. A chave já reúne estação, dia e hora. Só uma revisão maior substitui a anterior. Revisões iguais neste exercício têm valores iguais.",
+          "en": "Each row carries a slot key, integer revision and stock. The key already combines station, date and time. Only a higher revision replaces an earlier one. Equal revisions here have equal values."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-revision": {
+    "type": "python",
+    "title": {
+      "pt": "O passado voltou na fila",
+      "en": "An old value returns"
+    },
+    "prompt": {
+      "pt": "Impedir que um replay restaure uma versão antiga.",
+      "en": "Prevent replay from restoring an older revision."
+    },
+    "inputs": {
+      "pt": [
+        "saved",
+        "incoming"
+      ],
+      "en": [
+        "saved",
+        "incoming"
+      ]
+    },
+    "starter": {
+      "pt": "current = {}\nprint(sorted(current.items()))",
+      "en": "current = {}\nprint(sorted(current.items()))"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Antiga",
+          "en": "Older"
+        },
+        "values": [
+          [
+            [
+              "A",
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              "A",
+              2,
+              5
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('A', 0)]",
+          "en": "[('A', 0)]"
+        },
+        "hint": {
+          "pt": "Use um dicionário de pares (revisão, saldo) por chave.",
+          "en": "Keep a dictionary of (revision, stock) pairs keyed by slot."
+        }
+      },
+      {
+        "label": {
+          "pt": "Correção",
+          "en": "Correction"
+        },
+        "values": [
+          [
+            [
+              "B",
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              "B",
+              2,
+              1
+            ],
+            [
+              "A",
+              1,
+              0
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('A', 0), ('B', 1)]",
+          "en": "[('A', 0), ('B', 1)]"
+        },
+        "hint": {
+          "pt": "Use um dicionário de pares (revisão, saldo) por chave.",
+          "en": "Keep a dictionary of (revision, stock) pairs keyed by slot."
+        }
+      },
+      {
+        "label": {
+          "pt": "Replay",
+          "en": "Replay"
+        },
+        "values": [
+          [],
+          [
+            [
+              "A",
+              1,
+              2
+            ],
+            [
+              "A",
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('A', 2)]",
+          "en": "[('A', 2)]"
+        },
+        "hint": {
+          "pt": "Use um dicionário de pares (revisão, saldo) por chave.",
+          "en": "Keep a dictionary of (revision, stock) pairs keyed by slot."
+        }
+      }
+    ],
+    "question": {
+      "pt": "A revisão 3 informa zero. A revisão 2 chega depois com cinco. Qual fica?",
+      "en": "Revision 3 says zero. Revision 2 arrives later with five. Which stays?"
+    },
+    "hint": {
+      "pt": "Use um dicionário de pares (revisão, saldo) por chave.",
+      "en": "Keep a dictionary of (revision, stock) pairs keyed by slot."
+    },
+    "analogy": {
+      "pt": "Uma revisão mais alta pode reduzir o saldo.",
+      "en": "A higher revision can reduce stock."
+    },
+    "feedback": {
+      "pt": "A revisão determina precedência. A chegada serve para controlar a coleta.",
+      "en": "Revision determines precedence. Arrival order tracks collection."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Valores incompatíveis para a mesma revisão pedem investigação. Escolher o maior esconde faltas e altera a métrica sem autorização.",
+      "en": "Conflicting values at one revision need investigation. Choosing the largest hides shortages and silently changes the metric."
+    }
+  }
+}

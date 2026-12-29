@@ -1,0 +1,176 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Um código fora do cadastro cobre uma estação ausente?",
+      "en": "Can an unknown code cover a missing station?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, se o total bater.",
+          "en": "Yes, if the total matches."
+        },
+        "feedback": {
+          "pt": "Cada par contém estação e minutos de atraso para um único horário previsto. Primeiro separe códigos órfãos. Depois marque repetições de estações conhecidas. Só a primeira mensagem conhecida entra no cálculo de atraso.",
+          "en": "Each pair contains station and delay in minutes for a single expected slot. Separate orphan codes first. Then flag repeats of known stations. Only the first known message counts toward delay."
+        }
+      },
+      {
+        "label": {
+          "pt": "Não.",
+          "en": "No."
+        },
+        "feedback": {
+          "pt": "Só o cadastro informa quem deveria responder.",
+          "en": "Only the directory tells us who should reply."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-lag": {
+    "type": "python",
+    "title": {
+      "pt": "Quatro mensagens e uma estação silenciosa",
+      "en": "Four messages and a silent station"
+    },
+    "prompt": {
+      "pt": "Separar atraso, duplicata, chave órfã e silêncio.",
+      "en": "Separate lateness, duplicates, orphans and silence."
+    },
+    "inputs": {
+      "pt": [
+        "stations",
+        "events",
+        "limit"
+      ],
+      "en": [
+        "stations",
+        "events",
+        "limit"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Mistura",
+          "en": "Mixed"
+        },
+        "values": [
+          [
+            "A",
+            "B",
+            "C"
+          ],
+          [
+            [
+              "A",
+              0
+            ],
+            [
+              "A",
+              4
+            ],
+            [
+              "X",
+              0
+            ],
+            [
+              "B",
+              8
+            ]
+          ],
+          5
+        ],
+        "expected": {
+          "pt": "1 1 1 1",
+          "en": "1 1 1 1"
+        },
+        "hint": {
+          "pt": "Use um conjunto para códigos conhecidos já vistos. Conte o que falta no final.",
+          "en": "Keep a set of known codes already seen. Count missing ones at the end."
+        }
+      },
+      {
+        "label": {
+          "pt": "Pontual",
+          "en": "On time"
+        },
+        "values": [
+          [
+            "A"
+          ],
+          [
+            [
+              "A",
+              5
+            ]
+          ],
+          5
+        ],
+        "expected": {
+          "pt": "0 0 0 0",
+          "en": "0 0 0 0"
+        },
+        "hint": {
+          "pt": "Use um conjunto para códigos conhecidos já vistos. Conte o que falta no final.",
+          "en": "Keep a set of known codes already seen. Count missing ones at the end."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem contato",
+          "en": "No contact"
+        },
+        "values": [
+          [
+            "A",
+            "B"
+          ],
+          [],
+          2
+        ],
+        "expected": {
+          "pt": "0 0 0 2",
+          "en": "0 0 0 2"
+        },
+        "hint": {
+          "pt": "Use um conjunto para códigos conhecidos já vistos. Conte o que falta no final.",
+          "en": "Keep a set of known codes already seen. Count missing ones at the end."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Um código fora do cadastro cobre uma estação ausente?",
+      "en": "Can an unknown code cover a missing station?"
+    },
+    "hint": {
+      "pt": "Use um conjunto para códigos conhecidos já vistos. Conte o que falta no final.",
+      "en": "Keep a set of known codes already seen. Count missing ones at the end."
+    },
+    "analogy": {
+      "pt": "Uma mensagem tardia ainda documenta contato. Meça a pontualidade à parte.",
+      "en": "A late message still documents contact. Measure timeliness separately."
+    },
+    "feedback": {
+      "pt": "Só o cadastro informa quem deveria responder.",
+      "en": "Only the directory tells us who should reply."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "No primeiro caso falta C. A segunda mensagem de A e o código X não cobrem essa lacuna. Peça o reenvio de C e verifique o atraso de B antes de publicar.",
+      "en": "In the first case C is missing. A’s second message and code X cannot close that gap. Request C again and check B’s delay before release."
+    }
+  }
+}

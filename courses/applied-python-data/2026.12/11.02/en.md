@@ -1,0 +1,23 @@
+## Written or committed?
+
+The temporary write finished. The new version has yet to be published. A reader looking for the newest folder could see unfinished work.
+
+The checkpoint stores the next page index. Advance it only after commit. fail is the index that fails before commit, or −1 for no failure.
+
+:::predict
+
+## In your browser
+
+Each page has a value to add. Print the committed cursor and the sum of all committed pages, including those before this run.
+
+**Trigger the failure**
+
+Commit the first page. Read the second and simulate a crash before committing. Compare the visible total with your prediction. Read that page again and finish the shift.
+
+:::bike-commit
+
+## Your turn
+
+Use the kit to stop after writing Parquet. Read the manifest before restarting. Compare recovered output with a full rebuild.
+
+:::review

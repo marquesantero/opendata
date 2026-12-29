@@ -1,0 +1,23 @@
+## An extra bike at the square
+
+A van might have moved bikes without recording a trip. Compare observed stock with the stock explained by trips. Establish a cause only with a second source.
+
+stations contains a unique code, opening stock and observed closing stock. changes contains a code and a signed change. All codes exist in the directory. Residual equals observed stock minus opening stock and net changes.
+
+:::predict
+
+## Test your solution
+
+Print a list of (code, residual) tuples only for exceptions, sorted by code. Use None for a missing closing stock. Keep stations with no movements.
+
+**Find the unmatched rows**
+
+In the kit `indicator=True` adds the _merge column. Look for left_only, right_only and both. Identify which side is the directory before interpreting the labels. Use `validate="one_to_one"` after grouping trips.
+
+:::bike-balance
+
+## Your turn
+
+Repeat with groupby and merge in the kit. Duplicate a directory key, test validate and submit exceptions with one testable hypothesis each.
+
+:::review

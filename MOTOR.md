@@ -174,3 +174,11 @@ O [livro de empréstimos](framework/components/loan-desk.mjs) é carregado ao ab
 Os [arquivos de apoio](tools/courses/loans.mjs) são carregados quando o aluno pede um ZIP. O navegador monta a entrega localmente. Os arquivos de partida contêm dados, testes, licença e instruções. O projeto com apoio acrescenta o leitor, a política, o ponto de entrada e o código do editor em rules.py. O editor exporta a tentativa atual, inclusive se ainda estiver incompleta. O portal não recebe o código do aluno.
 
 Na última aula, a verificação usa uma conversão isolada, uma amostra de itens e o próximo registro disponível. O primeiro ponto de divergência sugere uma aula para revisão. A [sessão de transferência](PILOTO.md#python--fundamentos-da-linguagem--f10-a-f12) complementa o teste automatizado.
+
+## 18 · Python para dados
+
+A [edição de Python para dados](courses/applied-python-data/2026.12/course.json) usa a chave applied-python-data, independente da oficina python-for-data. Os componentes usam o editor de programas com casos, execução em worker e histórico por perfil. O compilador gera um [kit determinístico](tools/courses/bikes.py) por idioma. O navegador só baixa o arquivo por solicitação do aluno.
+
+O [painel da estação](framework/components/bike-station.mjs) acompanha o caso escolhido. Estoque, origem silenciosa e threshold de cobertura são estados distintos. Nos blocos de coleta, uma gravação temporária pode ser descartada antes de confirmar o cursor. O simulador de P12 refaz o estado de cada horário até o evento escolhido, em ordem de estação. As ações do painel não modificam o contrato de testes do editor.
+
+Os dados são sintéticos. SQLite roda em memória. NumPy, pandas, PyArrow e Polars ficam no ambiente do aluno. A [referência do projeto](tools/courses/bikes/network.py) mantém um único manifesto local com a versão confirmada, o cursor e as partições visíveis. A premissa é um único escritor, cadastro fixo e arquivos no mesmo volume. Não simula concorrência entre escritores nem garante durabilidade após queda de energia. O manifesto contém todo o estado da pequena amostra. O ensaio de volume fica em scale.py.

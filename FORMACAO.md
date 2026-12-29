@@ -6,7 +6,7 @@ Um aluno consegue alterar uma linha e obter a resposta certa. Como descobrir se 
 
 1. **Lógica de programação e pensamento computacional** · Descrever uma solução que outra pessoa consiga executar. Os seis módulos estão [em prévia](courses/logic/2026.12/course.json).
 2. **Python — Fundamentos da linguagem** · Traduzir uma solução em um programa que outra pessoa consiga executar, testar e alterar. Os [12 módulos](courses/python-foundations/2026.12/course.json) estão em prévia local.
-3. **Python para dados** · Produzir um conjunto de dados confiável, explicar perdas e repetir o processamento com segurança. Planejado.
+3. **Python para dados** · Produzir um conjunto de dados confiável, explicar perdas e repetir o processamento com segurança. Os [12 módulos](courses/applied-python-data/2026.12/course.json) estão em prévia local.
 
 A [oficina Primeiros passos com Python](courses/python-for-data/2026.12/course.json) fica disponível para quem quer experimentar a linguagem no intervalo entre os dois primeiros cursos. A edição mantém o endereço e os registros de estudo. Concluí-la não dispensa os projetos de Fundamentos. Engenharia de Dados continua independente.
 
@@ -122,7 +122,9 @@ O painel oferece pergunta, pista e exemplo análogo. O aluno pode rever a execu�
 
 ## 3 · Python para dados
 
-**Planejamento** · 54 h estimadas. Requer o projeto F12 ou a demonstração equivalente do diagnóstico. Para D04, oferecer uma revisão de SELECT, JOIN e GROUP BY com acesso às aulas de SQL de Engenharia de Dados. O fio condutor é um serviço de bicicletas compartilhadas. Estações enviam eventos atrasados, arquivos corrigidos e leituras em fusos diferentes. O aluno deve informar quando a rede ficou sem bicicletas e o grau de confiança nessa resposta.
+**[Prévia local em português](http://127.0.0.1:19487/#/pt/courses/applied-python-data/2026.12)** · [English](http://127.0.0.1:19487/#/en/courses/applied-python-data/2026.12). As 22 aulas e os três projetos somam 54 h estimadas, incluindo os laboratórios no computador. Recomenda-se concluir F12 ou resolver o [diagnóstico](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/12.04). A aula 04.01 inclui uma revisão de SELECT, JOIN e GROUP BY e acesso à área de SQL.
+
+O fio condutor é um serviço de bicicletas compartilhadas. Estações enviam eventos atrasados, arquivos corrigidos e leituras em fusos diferentes. O aluno deve informar quando a rede ficou sem bicicletas e o grau de confiança nessa resposta.
 
 1. **D01 · Pergunta, granularidade e contrato — 3 h.** Identificar o que representa uma linha, escolher chave, unidade, fuso e instante de corte. Comparar evento de retirada com fotografia do estoque. Escrever três perguntas que os dados não respondem e definir a saída diária por estação.
 2. **D02 · Arquivos imperfeitos — 4 h.** Após D01, ler CSV, JSON e JSON Lines, preservar identificadores e validar cabeçalhos, nulos e tipos. Separar registro inválido de arquivo ilegível. Entregar contagens por motivo, origem e linha com reconciliação do total recebido.
@@ -137,7 +139,14 @@ O painel oferece pergunta, pista e exemplo análogo. O aluno pode rever a execu�
 11. **D11 · Incremental e recuperação — 5 h.** Requer D07, D09 e D10. Definir chave de reprocessamento, marcador de avanço, tratamento de correções e escrita temporária. Interromper entre escrita e confirmação, retomar, verificar idempotência e comparar com a reconstrução completa.
 12. **D12 · Projeto de conclusão — 9 h.** Integrar histórico em arquivo, cadastro SQL e eventos paginados. Publicar uma tabela diária em Parquet, uma consulta de conferência e um relatório de intervalos sem cobertura. Receber uma correção tardia, refazer somente o necessário e provar que o histórico indevido não reapareceu. Entregar código, contratos, testes, relatório, instruções de recuperação e limitações da métrica.
 
-**Dois tamanhos de laboratório.** Uma amostra determinística pequena deve permitir inspeção manual e correção automática. Um gerador local oferece escala ajustável para medir desempenho. Apresentar o tamanho, as versões e o computador usados. Avaliar equivalência, limites e justificativas. A velocidade de um equipamento específico não define a aprovação.
+### Como praticar a etapa 18
+
+- Na [estação 007](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/01.01/step-2), selecione 08h15 e depois 08h30. Descreva o que sabe em cada horário. Volte à mesma estação em [D10](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/10.01/step-2) para decidir se há cobertura suficiente.
+- No [coletor P03](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/P03/step-2), interrompa a segunda página e retome. Em [P06](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/P06/step-2), entregue uma lista de exceções que outra equipe consiga investigar.
+- Os 25 editores usam Python no navegador. O [kit do curso](http://127.0.0.1:19487/content/pt/applied-python-data/2026.12/bikes.zip) contém exemplos completos e os arquivos dos projetos. Siga o [roteiro](tools/courses/bikes/pt.md) para usar os pacotes de análise e gravar o relatório localmente.
+- Em [P12](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/P12/step-2), percorra as cinco mensagens. Compare a previsão do editor com a versão que outra pessoa conseguir executar no computador. O [piloto](PILOTO.md#python-para-dados--rede-de-bicicletas) inclui uma variação sem solução pronta.
+
+**Dois tamanhos de laboratório.** Uma amostra determinística pequena permite inspeção manual e correção automática. Um gerador local oferece escala ajustável para medir desempenho. Apresentar o tamanho, as versões e o computador usados. Avaliar equivalência, limites e justificativas. A velocidade de um equipamento específico não define a aprovação.
 
 ## Critérios de aprendizagem e publicação
 
@@ -149,8 +158,8 @@ O painel oferece pergunta, pista e exemplo análogo. O aluno pode rever a execu�
 
 ## Implementação e custo
 
-Cada curso terá manifesto e histórico próprios. Usar as chaves logic, python-foundations e applied-python-data. Somente a primeira está implementada nesta formação. A oficina usa python-for-data. Não reaproveitar essa chave para o conteúdo avançado. As unidades usam Markdown nos dois idiomas com atividades compartilhadas em JSON. Novos recursos entram no registro do motor e na galeria de autoria.
+Cada curso tem manifesto e histórico próprios. As chaves são logic, python-foundations e applied-python-data. A oficina usa python-for-data e preserva seu histórico independente. As unidades usam Markdown nos dois idiomas com atividades compartilhadas em JSON. Novos recursos entram no registro do motor e na galeria de autoria.
 
 Em Lógica, a travessia interpreta regras, os armários executam instruções limitadas e a estante permite comparar percursos sobre listas sintéticas. Os programas Python devem rodar em worker isolado, com interrupção e limites de saída. Começar cada laboratório com dados fictícios locais. Oferecer respostas de API gravadas ou sintéticas e banco local descartável. Para pacotes que não couberem no navegador, testar primeiro uma versão reduzida e distribuir um kit de terminal com dependências fixadas. Validar tamanho, licenças e compatibilidade antes de incluir uma biblioteca no portal. Não exigir conta, chave de API ou nuvem para os exercícios.
 
-O [piloto local de Lógica](PILOTO.md#preparar-a-sessão-de-lógica) está pronto para revisão independente e observação de iniciantes. As 15 h 10 min ainda são uma previsão editorial. Para Fundamentos, revisar os quatro projetos com iniciantes e acompanhar outra pessoa executando a entrega de F12. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).
+O [piloto local de Lógica](PILOTO.md#preparar-a-sessão-de-lógica) está pronto para revisão independente e observação de iniciantes. As 15 h 10 min ainda são uma previsão editorial. Para Fundamentos, revisar os quatro projetos com iniciantes e acompanhar outra pessoa executando a entrega de F12. Para dados, acompanhar a transferência do editor para os arquivos e a revisão de uma correção tardia. Acompanhar cada entrega no [roadmap](ROADMAP.md).

@@ -1,0 +1,144 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O JSON true passa em isinstance(valor, int) no Python. Ele vale uma bicicleta?",
+      "en": "JSON true passes isinstance(value, int) in Python. Does it count as one bike?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Some uma unidade.",
+          "en": "Add one."
+        },
+        "feedback": {
+          "pt": "Em JSON Lines cada linha pode ser analisada isoladamente. Em um documento JSON único com uma lista, um colchete perdido pode impedir a leitura de tudo. O laboratório recebe linhas da origem A.",
+          "en": "In JSON Lines you can parse each line independently. In a single JSON array a missing bracket can prevent the entire file from loading. The lab receives lines from source A."
+        }
+      },
+      {
+        "label": {
+          "pt": "Recuse o tipo.",
+          "en": "Reject that type."
+        },
+        "feedback": {
+          "pt": "bool é uma subclasse de int. O contrato exige o tipo int exato.",
+          "en": "bool subclasses int. The contract requires the exact int type."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-json": {
+    "type": "python",
+    "title": {
+      "pt": "Uma linha interrompe o lote?",
+      "en": "Should one line stop the batch?"
+    },
+    "prompt": {
+      "pt": "Conciliar as linhas por origem e motivo.",
+      "en": "Reconcile lines by source and reason."
+    },
+    "inputs": {
+      "pt": [
+        "lines"
+      ],
+      "en": [
+        "lines"
+      ]
+    },
+    "starter": {
+      "pt": "import json\nbad = []\nfor i, line in enumerate(lines, 1):\n    row = json.loads(line)\nprint(len(lines)-len(bad), bad)",
+      "en": "import json\nbad = []\nfor i, line in enumerate(lines, 1):\n    row = json.loads(line)\nprint(len(lines)-len(bad), bad)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Quebra",
+          "en": "Broken"
+        },
+        "values": [
+          [
+            "{\"bikes\":0}",
+            "{",
+            "{}",
+            "{\"bikes\":2}"
+          ]
+        ],
+        "expected": {
+          "pt": "2 ['A:2:JSON', 'A:3:FIELD']",
+          "en": "2 ['A:2:JSON', 'A:3:FIELD']"
+        },
+        "hint": {
+          "pt": "Capture json.JSONDecodeError dentro do laço e verifique type(x) is int.",
+          "en": "Catch json.JSONDecodeError inside the loop and check type(x) is int."
+        }
+      },
+      {
+        "label": {
+          "pt": "Tipos",
+          "en": "Types"
+        },
+        "values": [
+          [
+            "{\"bikes\":true}",
+            "{\"bikes\":null}",
+            "[]"
+          ]
+        ],
+        "expected": {
+          "pt": "0 ['A:1:TYPE', 'A:2:TYPE', 'A:3:FIELD']",
+          "en": "0 ['A:1:TYPE', 'A:2:TYPE', 'A:3:FIELD']"
+        },
+        "hint": {
+          "pt": "Capture json.JSONDecodeError dentro do laço e verifique type(x) is int.",
+          "en": "Catch json.JSONDecodeError inside the loop and check type(x) is int."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem linhas",
+          "en": "No lines"
+        },
+        "values": [
+          []
+        ],
+        "expected": {
+          "pt": "0 []",
+          "en": "0 []"
+        },
+        "hint": {
+          "pt": "Capture json.JSONDecodeError dentro do laço e verifique type(x) is int.",
+          "en": "Catch json.JSONDecodeError inside the loop and check type(x) is int."
+        }
+      }
+    ],
+    "question": {
+      "pt": "O JSON true passa em isinstance(valor, int) no Python. Ele vale uma bicicleta?",
+      "en": "JSON true passes isinstance(value, int) in Python. Does it count as one bike?"
+    },
+    "hint": {
+      "pt": "Capture json.JSONDecodeError dentro do laço e verifique type(x) is int.",
+      "en": "Catch json.JSONDecodeError inside the loop and check type(x) is int."
+    },
+    "analogy": {
+      "pt": "Um campo presente com null falha em TYPE. Um objeto vazio falha em FIELD.",
+      "en": "A present null field fails TYPE. An empty object fails FIELD."
+    },
+    "feedback": {
+      "pt": "bool é uma subclasse de int. O contrato exige o tipo int exato.",
+      "en": "bool subclasses int. The contract requires the exact int type."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Inclua origem e versão do arquivo. Linha 2 sozinha pode apontar para outro registro amanhã. Guarde o motivo sem copiar dados pessoais para o log.",
+      "en": "Include source and file version. Line 2 alone may point to a different record tomorrow. Log the reason without copying personal details."
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Um cabeçalho invertido permite confiar em alguma posição?",
+      "en": "Can we trust field positions under a reversed header?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Separe o arquivo inteiro.",
+          "en": "Set the whole file aside."
+        },
+        "feedback": {
+          "pt": "Sem conhecer as colunas, a posição de cada valor fica ambígua.",
+          "en": "Without the column contract, the meaning of each position is uncertain."
+        }
+      },
+      {
+        "label": {
+          "pt": "Inverta só a primeira linha de dados.",
+          "en": "Reverse just the first data row."
+        },
+        "feedback": {
+          "pt": "O cabeçalho precisa ser exatamente id,bikes. Cada registro tem dois campos. O código é texto não vazio e bikes aceita só dígitos ASCII. O número da linha inclui o cabeçalho. Nesta amostra cada registro ocupa uma linha.",
+          "en": "The header must be exactly id,bikes. Each record has two fields. The code is nonempty text and bikes accepts ASCII digits only. Line numbers include the header. Each record here fits on one line."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-csv": {
+    "type": "python",
+    "title": {
+      "pt": "O zero que identifica a estação",
+      "en": "The zero that identifies the station"
+    },
+    "prompt": {
+      "pt": "Preservar códigos e localizar rejeições no CSV.",
+      "en": "Preserve codes and locate CSV rejects."
+    },
+    "inputs": {
+      "pt": [
+        "text"
+      ],
+      "en": [
+        "text"
+      ]
+    },
+    "starter": {
+      "pt": "import csv, io\nrows = csv.reader(io.StringIO(text))\ngood, bad = [], []\n# ...\nprint(good, bad)",
+      "en": "import csv, io\nrows = csv.reader(io.StringIO(text))\ngood, bad = [], []\n# ...\nprint(good, bad)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Códigos",
+          "en": "Codes"
+        },
+        "values": [
+          "id,bikes\n007,2\n7,0\nA,\n"
+        ],
+        "expected": {
+          "pt": "['007', '7'] [4]",
+          "en": "['007', '7'] [4]"
+        },
+        "hint": {
+          "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
+          "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+        }
+      },
+      {
+        "label": {
+          "pt": "Invertido",
+          "en": "Reversed"
+        },
+        "values": [
+          "bikes,id\n1,A"
+        ],
+        "expected": {
+          "pt": "FILE",
+          "en": "FILE"
+        },
+        "hint": {
+          "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
+          "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+        }
+      },
+      {
+        "label": {
+          "pt": "Aspas",
+          "en": "Quotes"
+        },
+        "values": [
+          "id,bikes\n\"A,B\",2\nA\n,-2\n"
+        ],
+        "expected": {
+          "pt": "['A,B'] [3, 4]",
+          "en": "['A,B'] [3, 4]"
+        },
+        "hint": {
+          "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
+          "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+        }
+      },
+      {
+        "label": {
+          "pt": "Vazio",
+          "en": "Empty"
+        },
+        "values": [
+          ""
+        ],
+        "expected": {
+          "pt": "FILE",
+          "en": "FILE"
+        },
+        "hint": {
+          "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
+          "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Um cabeçalho invertido permite confiar em alguma posição?",
+      "en": "Can we trust field positions under a reversed header?"
+    },
+    "hint": {
+      "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
+      "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+    },
+    "analogy": {
+      "pt": "O campo entre aspas em \"A,B\",2 é um único código.",
+      "en": "The quoted field in \"A,B\",2 is one code."
+    },
+    "feedback": {
+      "pt": "Sem conhecer as colunas, a posição de cada valor fica ambígua.",
+      "en": "Without the column contract, the meaning of each position is uncertain."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "As listas cobrem registros de dados. Uma falha de cabeçalho exige outra contagem por arquivo. Em CSV com quebras entre aspas, registre também a posição lógica e a linha física final de cada registro.",
+      "en": "The lists cover data records. Track header failures separately by file. For quoted line breaks, record both the logical position and the last physical line of each record."
+    }
+  }
+}

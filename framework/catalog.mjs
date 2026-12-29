@@ -1,3 +1,4 @@
+import {waterfront} from './bikes.mjs'
 import {kinds,toolNames,normalize as norm} from './search-index.mjs'
 import {ticketOffice} from './ticket-office.mjs'
 import {el,link,button} from './dom.mjs'
@@ -23,7 +24,7 @@ function latest(catalog){
   }
   return [...map.values()]
 }
-const artwork=c=>c.id==='data-engineering'?portArt:c.id==='analytics'?observatoryArt:c.id==='logic'?ferry():c.id==='python-foundations'?ticketOffice:sqlArt
+const artwork=c=>c.id==='data-engineering'?portArt:c.id==='analytics'?observatoryArt:c.id==='logic'?ferry():c.id==='applied-python-data'?waterfront():c.id==='python-foundations'?ticketOffice:sqlArt
 function panel(title,body,art,level='h1'){
   return el('div','panorama',el('div','intro',el(level,'',title),el('p','',body)),scene(art))
 }
@@ -110,6 +111,12 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
       root+key(entry)+'/'+(last?'resume':index.units[0].id),'btn')
     banner.firstChild.append(action)
     page.append(back(t('Cursos','Courses'),'courses'),banner)
+    if(key(entry)==='applied-python-data/2026.12'){
+      const kit=link(t('Baixar kit da rede de bicicletas (.zip)','Download the bike network kit (.zip)'),
+        'content/'+lang+'/'+key(entry)+'/bikes.zip','terminalKit')
+      kit.download='bikes-'+lang+'.zip'
+      page.append(el('div','bridgeLinks',kit,link(t('Diagnóstico de Fundamentos','Foundations exit challenge'),root+'python-foundations/2026.12/12.04')))
+    }
     const tabs=el('div','editions',el('strong','',t('Edição','Edition')))
     for(const c of editions){
       const a=link(c.edition+(c.demo?t(' · teste',' · test'):''),detail(c))

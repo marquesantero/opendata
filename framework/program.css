@@ -60,3 +60,19 @@
 .loanPaging button{color:var(--strong);padding:8px 0;font-weight:700}
 .loanDownloads .options{margin-top:16px}
 .loanDownloads .response:empty{display:none}
+.bikeStation{container-type:inline-size;margin:16px 0 0;background:var(--wash);border-radius:14px;overflow:hidden}
+.bikeView svg{display:block;width:100%;height:auto}
+.bikeCaption{padding:12px;text-align:center}
+.bikeSlots{display:flex;flex-wrap:wrap;gap:5px;padding:0 10px 14px}
+.bikeSlots button{flex:1 1 20%;min-width:4.7em;padding:6px 3px;background:transparent;color:inherit;border:1px solid var(--control);border-radius:8px;font-size:.9rem}
+.bikeSlots button[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor;background:var(--pick)}
+.bikeSlots strong{display:block;font-size:1.25rem}
+.bikeStation label,.bikeStation p{padding:0 16px 12px;margin:0}
+.bikeStation input{flex:1;min-width:80px;max-width:100%;accent-color:var(--accent)}
+.bikeDemo{padding:16px;display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.bikeDemo p,.bikeDemo label{padding:0;overflow-wrap:anywhere}
+.bikeLedger{display:grid;gap:8px}
+.bikeRow{display:grid;grid-template-columns:1.6fr repeat(4,1fr);align-items:center;gap:6px;text-align:center}
+.bikeRow span{padding:7px 0;border:1px dashed var(--control);border-radius:5px}
+.bikeRow .seen{border-style:solid;background:var(--pick);font-weight:bold}
+@container (max-width:355px){.bikeSlots button{flex-basis:42%}}

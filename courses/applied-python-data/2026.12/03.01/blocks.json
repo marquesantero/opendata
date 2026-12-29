@@ -1,0 +1,170 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Com limite 2 e dois timeouts, podemos consumir a terceira resposta?",
+      "en": "With a limit of 2 and two timeouts, may we consume a third response?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Pare e registre PARTIAL.",
+          "en": "Stop and record PARTIAL."
+        },
+        "feedback": {
+          "pt": "Uma coleta parcial precisa manter o cursor para uma nova tentativa.",
+          "en": "A partial collection must retain its cursor for a later retry."
+        }
+      },
+      {
+        "label": {
+          "pt": "Tente até conseguir.",
+          "en": "Keep trying until it works."
+        },
+        "feedback": {
+          "pt": "A lista simula respostas consecutivas para o mesmo cursor, a posição de leitura na API. O orçamento inclui a primeira chamada. Um objeto sem ids indica quebra do contrato. Repeti-lo pode esconder o problema.",
+          "en": "The list simulates consecutive responses for one cursor, the API’s reading position. The budget includes the first call. An object without ids breaks the contract. Repeating it can hide the problem."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-api": {
+    "type": "python",
+    "title": {
+      "pt": "Até quando tentar?",
+      "en": "When should we stop retrying?"
+    },
+    "prompt": {
+      "pt": "Limitar tentativas sem esconder uma página inválida.",
+      "en": "Bound retries without hiding an invalid page."
+    },
+    "inputs": {
+      "pt": [
+        "responses",
+        "budget"
+      ],
+      "en": [
+        "responses",
+        "budget"
+      ]
+    },
+    "starter": {
+      "pt": "import json\nstatus, calls = \"PARTIAL\", 0\nfor reply in responses:\n    calls += 1\nprint(status, calls)",
+      "en": "import json\nstatus, calls = \"PARTIAL\", 0\nfor reply in responses:\n    calls += 1\nprint(status, calls)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Recuperou",
+          "en": "Recovered"
+        },
+        "values": [
+          [
+            "TIMEOUT",
+            "{\"ids\":[]}"
+          ],
+          2
+        ],
+        "expected": {
+          "pt": "OK 2",
+          "en": "OK 2"
+        },
+        "hint": {
+          "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
+          "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+        }
+      },
+      {
+        "label": {
+          "pt": "Esgotou",
+          "en": "Exhausted"
+        },
+        "values": [
+          [
+            "TIMEOUT",
+            "TIMEOUT",
+            "{\"ids\":[2]}"
+          ],
+          2
+        ],
+        "expected": {
+          "pt": "PARTIAL 2",
+          "en": "PARTIAL 2"
+        },
+        "hint": {
+          "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
+          "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+        }
+      },
+      {
+        "label": {
+          "pt": "Campo ausente",
+          "en": "Missing field"
+        },
+        "values": [
+          [
+            "{}",
+            "{\"ids\":[]}"
+          ],
+          3
+        ],
+        "expected": {
+          "pt": "FIELD 1",
+          "en": "FIELD 1"
+        },
+        "hint": {
+          "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
+          "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem orçamento",
+          "en": "No budget"
+        },
+        "values": [
+          [
+            "{}"
+          ],
+          0
+        ],
+        "expected": {
+          "pt": "PARTIAL 0",
+          "en": "PARTIAL 0"
+        },
+        "hint": {
+          "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
+          "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Com limite 2 e dois timeouts, podemos consumir a terceira resposta?",
+      "en": "With a limit of 2 and two timeouts, may we consume a third response?"
+    },
+    "hint": {
+      "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
+      "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+    },
+    "analogy": {
+      "pt": "Uma página vazia com cursor seguinte pode ser válida.",
+      "en": "An empty page with a next cursor can be valid."
+    },
+    "feedback": {
+      "pt": "Uma coleta parcial precisa manter o cursor para uma nova tentativa.",
+      "en": "A partial collection must retain its cursor for a later retry."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Informe o cursor, o número de tentativas e a classe da falha. Um timeout pede espera e nova tentativa limitada. Um contrato quebrado exige conferir a origem.",
+      "en": "Include the cursor, attempts and failure class. A timeout calls for a delay and a bounded retry. A broken contract calls for checking the source."
+    }
+  }
+}

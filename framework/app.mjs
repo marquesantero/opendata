@@ -1,3 +1,4 @@
+import {waterfront} from './bikes.mjs'
 import {ticketOffice} from './ticket-office.mjs'
 import {sandbox,examples,owner,getBook,account} from './study.mjs'
 import {markResumed} from './progress.mjs'
@@ -50,8 +51,8 @@ function navigation(lang,t){
 }
 function sidebar(index,unit,base,t,lang){
   const art=el('div','shore')
-  // Both illustrations are trusted local SVGs.
-  art.append(new DOMParser().parseFromString(index.id==='python-foundations'?ticketOffice:coast(),'image/svg+xml').documentElement)
+  // These illustrations are trusted local SVGs.
+  art.append(new DOMParser().parseFromString(index.id==='applied-python-data'?waterfront():index.id==='python-foundations'?ticketOffice:coast(),'image/svg+xml').documentElement)
   const rail=el('aside','rail',art,link(index.title,'#/'+lang+'/courses/'+index.id+'/'+index.edition,'courseName'))
   const nav=el('nav','lessons')
   nav.setAttribute('aria-label',t('Práticas','Practice'))
@@ -280,7 +281,7 @@ async function render(reuse){
       const state=records.get(key)
       if(block.preset==='handoff'&&previous?.drafts[block.id]?.[lang])state[lang]??=previous.drafts[block.id][lang]
       let mounting=true
-      const context={lang,t,signal,state,records,report(pass,options={}){
+      const context={lang,t,signal,state,records,course:index.id,edition:index.edition,report(pass,options={}){
         if(signal.aborted)return
         state.passed=pass
         if(book&&!mounting){

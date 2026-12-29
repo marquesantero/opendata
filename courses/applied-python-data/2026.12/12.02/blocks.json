@@ -1,0 +1,181 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "A mesma correção chegou duas vezes. Quantas vezes o dia entra na lista de trabalho?",
+      "en": "The same correction arrived twice. How many entries does that day need in the work list?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Duas.",
+          "en": "Two."
+        },
+        "feedback": {
+          "pt": "Cada linha traz dia local, estação, horário, revisão. Uma partição corresponde a um dia. Uma revisão nova ou uma chave inédita afeta o dia do evento. Repetições e revisões antigas não mudam o relatório.",
+          "en": "Each row contains local date, station, slot and revision. A partition covers one day. A higher revision or new key affects the event day. Replays and older revisions leave the report unchanged."
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma.",
+          "en": "One."
+        },
+        "feedback": {
+          "pt": "Uma reconstrução usa todas as mudanças válidas do dia.",
+          "en": "One rebuild incorporates all valid changes for that day."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-impact": {
+    "type": "python",
+    "title": {
+      "pt": "O que precisa ser refeito?",
+      "en": "What needs rebuilding?"
+    },
+    "prompt": {
+      "pt": "Selecionar somente as partições afetadas.",
+      "en": "Select only affected partitions."
+    },
+    "inputs": {
+      "pt": [
+        "history",
+        "patch"
+      ],
+      "en": [
+        "history",
+        "patch"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Atrasada",
+          "en": "Late"
+        },
+        "values": [
+          [
+            [
+              "2026-05-01",
+              "A",
+              0,
+              1
+            ]
+          ],
+          [
+            [
+              "2026-05-01",
+              "A",
+              0,
+              2
+            ],
+            [
+              "2026-05-01",
+              "A",
+              0,
+              2
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "['2026-05-01']",
+          "en": "['2026-05-01']"
+        },
+        "hint": {
+          "pt": "Use uma tupla de três campos como chave e um conjunto de dias.",
+          "en": "Use a three-field tuple as key and a set of dates."
+        }
+      },
+      {
+        "label": {
+          "pt": "Antiga",
+          "en": "Old"
+        },
+        "values": [
+          [
+            [
+              "2026-05-02",
+              "B",
+              1,
+              3
+            ]
+          ],
+          [
+            [
+              "2026-05-02",
+              "B",
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        },
+        "hint": {
+          "pt": "Use uma tupla de três campos como chave e um conjunto de dias.",
+          "en": "Use a three-field tuple as key and a set of dates."
+        }
+      },
+      {
+        "label": {
+          "pt": "Nova",
+          "en": "New"
+        },
+        "values": [
+          [],
+          [
+            [
+              "2026-05-03",
+              "C",
+              0,
+              1
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "['2026-05-03']",
+          "en": "['2026-05-03']"
+        },
+        "hint": {
+          "pt": "Use uma tupla de três campos como chave e um conjunto de dias.",
+          "en": "Use a three-field tuple as key and a set of dates."
+        }
+      }
+    ],
+    "question": {
+      "pt": "A mesma correção chegou duas vezes. Quantas vezes o dia entra na lista de trabalho?",
+      "en": "The same correction arrived twice. How many entries does that day need in the work list?"
+    },
+    "hint": {
+      "pt": "Use uma tupla de três campos como chave e um conjunto de dias.",
+      "en": "Use a three-field tuple as key and a set of dates."
+    },
+    "analogy": {
+      "pt": "A estação B no mesmo horário é uma chave diferente de A.",
+      "en": "Station B in the same slot has a different key from A."
+    },
+    "feedback": {
+      "pt": "Uma reconstrução usa todas as mudanças válidas do dia.",
+      "en": "One rebuild incorporates all valid changes for that day."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Uma média móvel retrospectiva pode mudar no dia corrigido e nos seis seguintes. O relatório deste projeto depende apenas do próprio dia.",
+      "en": "A trailing average can change on the corrected day and the next six days. This project’s report depends only on its own day."
+    }
+  }
+}

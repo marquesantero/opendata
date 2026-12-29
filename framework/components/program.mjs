@@ -149,7 +149,7 @@ function explain(r,t){
   return Object.hasOwn(messages,r.error)?messages[r.error]:t('Confira os valores usados nessa linha.','Check the values used on this line.')
 }
 
-export function programPanel(b,{state,t,lang,signal},goTo){
+export function programPanel(b,{state,t,lang,signal,course,edition},goTo){
   const picker=el('select'),data=el('pre','programData'),display=el('div','programDisplay')
   b.scenarios.forEach((s,i)=>picker.add(new Option((i+1)+' · '+s.label,String(i))))
   picker.value=String(state.selectedCase??0)
@@ -317,6 +317,21 @@ export function programPanel(b,{state,t,lang,signal},goTo){
     return failed===-1
   }
   draw()
+  if(course==='applied-python-data'&&edition==='2026.12'&&b.id.startsWith('bike-')){
+    const kit=link(t('Baixar kit da rede de bicicletas (.zip)','Download the bike network kit (.zip)'),
+      'content/'+lang+'/applied-python-data/2026.12/bikes.zip','terminalKit')
+    kit.download='bikes-'+lang+'.zip'
+    tools.append(kit)
+    if(b.id==='bike-sql')tools.append(link(t('Revisar SQL','Review SQL'),'#/'+lang+'/data-engineering/2026.12/03.01','terminalKit'))
+    if(['bike-stock','bike-alert','bike-gaps','bike-report','bike-pages','bike-commit'].includes(b.id)){
+      import('./bike-station.mjs').then(({station})=>{
+        if(signal.aborted)return
+        desk=station(t,b.id)
+        top.append(desk.pane)
+        desk.draw(picker.selectedIndex,b.scenarios[picker.selectedIndex].values)
+      }).catch(()=>top.append(el('p','',t('Recarregue para ver a estação.','Reload to view the station.'))))
+    }
+  }
   if(b.probe==='loans'){
     const slot=el('div')
     help.unshift(slot)

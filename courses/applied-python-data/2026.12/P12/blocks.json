@@ -1,0 +1,210 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O cadastro inclui C sem nenhum evento. C deve sumir do relatório?",
+      "en": "The directory lists C with no events. Should C disappear?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Não, mostre a falta de cobertura.",
+          "en": "No, show the coverage gap."
+        },
+        "feedback": {
+          "pt": "O cadastro define o denominador. Omitir C faria a cobertura parecer melhor.",
+          "en": "The directory defines the denominator. Dropping C would inflate coverage."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, só conte quem respondeu.",
+          "en": "Yes, count only respondents."
+        },
+        "feedback": {
+          "pt": "No editor, processe um dia com quatro horários por estação. Cada evento traz código, posição de 0 a 3, revisão e saldo. Só a maior revisão por chave vale. Ignore códigos desconhecidos. No kit, registre também as rejeições.",
+          "en": "In the editor process one day with four slots per station. Each event contains code, slot from 0 to 3, revision and stock. Keep the highest revision per key. Ignore unknown codes. Also record rejects in the kit."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-report": {
+    "type": "python",
+    "title": {
+      "pt": "Projeto final · O relatório das nove",
+      "en": "Final project · The nine o’clock report"
+    },
+    "prompt": {
+      "pt": "Fechar o turno sem perder estações silenciosas nem ressuscitar saldos antigos.",
+      "en": "Close the shift without losing silent stations or reviving old stock."
+    },
+    "inputs": {
+      "pt": [
+        "stations",
+        "events"
+      ],
+      "en": [
+        "stations",
+        "events"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "São três",
+          "en": "Three slots"
+        },
+        "values": [
+          [
+            "C",
+            "A"
+          ],
+          [
+            [
+              "A",
+              0,
+              1,
+              0
+            ],
+            [
+              "A",
+              1,
+              1,
+              1
+            ],
+            [
+              "A",
+              2,
+              1,
+              0
+            ],
+            [
+              "A",
+              0,
+              2,
+              2
+            ],
+            [
+              "A",
+              0,
+              1,
+              0
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('A', 3, 1, 'PASS'), ('C', 0, 0, 'HOLD')]",
+          "en": "[('A', 3, 1, 'PASS'), ('C', 0, 0, 'HOLD')]"
+        },
+        "hint": {
+          "pt": "Crie uma entrada para cada estação antes de ver os eventos. Conte após resolver as revisões.",
+          "en": "Create an entry for each station before looking at events. Count after resolving revisions."
+        }
+      },
+      {
+        "label": {
+          "pt": "Órfã",
+          "en": "Orphan"
+        },
+        "values": [
+          [
+            "007"
+          ],
+          [
+            [
+              "7",
+              0,
+              1,
+              0
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('007', 0, 0, 'HOLD')]",
+          "en": "[('007', 0, 0, 'HOLD')]"
+        },
+        "hint": {
+          "pt": "Crie uma entrada para cada estação antes de ver os eventos. Conte após resolver as revisões.",
+          "en": "Create an entry for each station before looking at events. Count after resolving revisions."
+        }
+      },
+      {
+        "label": {
+          "pt": "Completa",
+          "en": "Complete"
+        },
+        "values": [
+          [
+            "B"
+          ],
+          [
+            [
+              "B",
+              0,
+              1,
+              0
+            ],
+            [
+              "B",
+              1,
+              1,
+              0
+            ],
+            [
+              "B",
+              2,
+              1,
+              0
+            ],
+            [
+              "B",
+              3,
+              1,
+              0
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('B', 4, 4, 'PASS')]",
+          "en": "[('B', 4, 4, 'PASS')]"
+        },
+        "hint": {
+          "pt": "Crie uma entrada para cada estação antes de ver os eventos. Conte após resolver as revisões.",
+          "en": "Create an entry for each station before looking at events. Count after resolving revisions."
+        }
+      }
+    ],
+    "question": {
+      "pt": "O cadastro inclui C sem nenhum evento. C deve sumir do relatório?",
+      "en": "The directory lists C with no events. Should C disappear?"
+    },
+    "hint": {
+      "pt": "Crie uma entrada para cada estação antes de ver os eventos. Conte após resolver as revisões.",
+      "en": "Create an entry for each station before looking at events. Count after resolving revisions."
+    },
+    "analogy": {
+      "pt": "Uma leitura corrigida de zero para dois deixa de ser uma ocorrência de falta.",
+      "en": "A reading corrected from zero to two no longer counts as an empty dock."
+    },
+    "feedback": {
+      "pt": "O cadastro define o denominador. Omitir C faria a cobertura parecer melhor.",
+      "en": "The directory defines the denominator. Dropping C would inflate coverage."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Compare a carga incremental com a completa. Prove que o dia intacto manteve o arquivo e que o replay não alterou a tabela. Informe horários observados com zero e cobertura. Deixe explícito que a duração exata da falta é desconhecida.",
+      "en": "Compare incremental and full builds. Show that the unaffected day kept its file and replay left the table unchanged. Report observed zero slots and coverage. State that exact shortage duration remains unknown."
+    }
+  }
+}

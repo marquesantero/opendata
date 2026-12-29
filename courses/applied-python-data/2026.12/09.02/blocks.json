@@ -1,0 +1,145 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual lote cabe nesse exemplo?",
+      "en": "How many rows fit in this example?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "O orçamento simplificado usa apenas bytes. Reserve primeiro a parte fixa. Divida o restante pelo tamanho positivo de uma linha e arredonde para baixo. Na prática, buffers e cópias também contam.",
+          "en": "This simple budget uses bytes only. Reserve fixed overhead first. Divide the rest by the positive row size and round down. In practice, buffers and copies matter too."
+        }
+      },
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "feedback": {
+          "pt": "Sobram 600 bytes para registros.",
+          "en": "600 bytes remain for records."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-budget": {
+    "type": "python",
+    "title": {
+      "pt": "Quanto cabe na memória?",
+      "en": "How much fits in memory?"
+    },
+    "prompt": {
+      "pt": "Estimar o lote dentro de um orçamento.",
+      "en": "Estimate batch size within a budget."
+    },
+    "inputs": {
+      "pt": [
+        "limit",
+        "fixed",
+        "per_row"
+      ],
+      "en": [
+        "limit",
+        "fixed",
+        "per_row"
+      ]
+    },
+    "starter": {
+      "pt": "print(limit // per_row)",
+      "en": "print(limit // per_row)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Reserva",
+          "en": "Reserve"
+        },
+        "values": [
+          1000,
+          400,
+          200
+        ],
+        "expected": {
+          "pt": "3",
+          "en": "3"
+        },
+        "hint": {
+          "pt": "Use // e impeça resultados negativos.",
+          "en": "Use // and prevent negative results."
+        }
+      },
+      {
+        "label": {
+          "pt": "Insuficiente",
+          "en": "Too small"
+        },
+        "values": [
+          300,
+          400,
+          200
+        ],
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        },
+        "hint": {
+          "pt": "Use // e impeça resultados negativos.",
+          "en": "Use // and prevent negative results."
+        }
+      },
+      {
+        "label": {
+          "pt": "Resto",
+          "en": "Remainder"
+        },
+        "values": [
+          799,
+          400,
+          200
+        ],
+        "expected": {
+          "pt": "1",
+          "en": "1"
+        },
+        "hint": {
+          "pt": "Use // e impeça resultados negativos.",
+          "en": "Use // and prevent negative results."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual lote cabe nesse exemplo?",
+      "en": "How many rows fit in this example?"
+    },
+    "hint": {
+      "pt": "Use // e impeça resultados negativos.",
+      "en": "Use // and prevent negative results."
+    },
+    "analogy": {
+      "pt": "Se sobram 399 bytes, só cabe uma linha de 200.",
+      "en": "With 399 bytes left, only one 200-byte row fits."
+    },
+    "feedback": {
+      "pt": "Sobram 600 bytes para registros.",
+      "en": "600 bytes remain for records."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "tracemalloc acompanha alocações rastreadas pelo Python. O limite do exercício verifica esse pico, não a memória total do processo. Compare a mesma métrica e o mesmo conjunto de linhas.",
+      "en": "tracemalloc tracks allocations traced by Python. The exercise guard checks that peak rather than total process memory. Compare the same metric over the same rows."
+    }
+  }
+}

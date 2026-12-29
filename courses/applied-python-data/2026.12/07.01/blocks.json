@@ -1,0 +1,147 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O valor 40000 cabe nesse contrato?",
+      "en": "Does 40000 fit the contract?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Não, excede o limite.",
+          "en": "No, it exceeds the limit."
+        },
+        "feedback": {
+          "pt": "O limite superior de um inteiro com sinal de 16 bits é 32767.",
+          "en": "A signed 16-bit integer tops out at 32767."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, é um inteiro.",
+          "en": "Yes, it is an integer."
+        },
+        "feedback": {
+          "pt": "Um esquema declara tipos e campos anuláveis. Neste exercício a coluna aceita inteiros de 0 a 32767 e nulos. Converta também textos formados apenas por dígitos ASCII dentro desse intervalo.",
+          "en": "A schema declares types and nullable fields. Here the column accepts integers from 0 to 32767 and nulls. Also convert strings containing only ASCII digits within that range."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-schema": {
+    "type": "python",
+    "title": {
+      "pt": "Junho chegou como texto",
+      "en": "June arrived as text"
+    },
+    "prompt": {
+      "pt": "Normalizar duas versões sem confundir nulos com erros.",
+      "en": "Normalize two versions without confusing nulls and errors."
+    },
+    "inputs": {
+      "pt": [
+        "rows"
+      ],
+      "en": [
+        "rows"
+      ]
+    },
+    "starter": {
+      "pt": "valid, bad = [], []\nprint(valid, bad)",
+      "en": "valid, bad = [], []\nprint(valid, bad)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Junho",
+          "en": "June"
+        },
+        "values": [
+          [
+            "03",
+            null,
+            "x"
+          ]
+        ],
+        "expected": {
+          "pt": "[3, None] [3]",
+          "en": "[3, None] [3]"
+        },
+        "hint": {
+          "pt": "Teste o tipo antes de chamar isdigit. Converta apenas strings válidas.",
+          "en": "Check the type before calling isdigit. Convert only valid strings."
+        }
+      },
+      {
+        "label": {
+          "pt": "Limites",
+          "en": "Bounds"
+        },
+        "values": [
+          [
+            0,
+            32767,
+            40000,
+            false
+          ]
+        ],
+        "expected": {
+          "pt": "[0, 32767] [3, 4]",
+          "en": "[0, 32767] [3, 4]"
+        },
+        "hint": {
+          "pt": "Teste o tipo antes de chamar isdigit. Converta apenas strings válidas.",
+          "en": "Check the type before calling isdigit. Convert only valid strings."
+        }
+      },
+      {
+        "label": {
+          "pt": "Maio",
+          "en": "May"
+        },
+        "values": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": {
+          "pt": "[1, 2] []",
+          "en": "[1, 2] []"
+        },
+        "hint": {
+          "pt": "Teste o tipo antes de chamar isdigit. Converta apenas strings válidas.",
+          "en": "Check the type before calling isdigit. Convert only valid strings."
+        }
+      }
+    ],
+    "question": {
+      "pt": "O valor 40000 cabe nesse contrato?",
+      "en": "Does 40000 fit the contract?"
+    },
+    "hint": {
+      "pt": "Teste o tipo antes de chamar isdigit. Converta apenas strings válidas.",
+      "en": "Check the type before calling isdigit. Convert only valid strings."
+    },
+    "analogy": {
+      "pt": "\"0\" vira 0. Uma string vazia vai para rejeição.",
+      "en": "\"0\" becomes 0. An empty string goes to rejects."
+    },
+    "feedback": {
+      "pt": "O limite superior de um inteiro com sinal de 16 bits é 32767.",
+      "en": "A signed 16-bit integer tops out at 32767."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "O arquivo final preserva os nulos originais. Os registros malformados precisam de relatório próprio para que ninguém os interprete como leituras ausentes.",
+      "en": "The final file preserves original nulls. Malformed records need their own report so they cannot be mistaken for missing readings."
+    }
+  }
+}

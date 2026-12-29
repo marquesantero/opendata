@@ -1,0 +1,547 @@
+{
+  "schema": 2,
+  "id": "applied-python-data",
+  "edition": "2026.12",
+  "status": "preview",
+  "title": {
+    "pt": "Python para dados",
+    "en": "Python for Data"
+  },
+  "goal": {
+    "pt": "Quando faltaram bicicletas? Investigue leituras, viagens e falhas de comunicação. Escreva Python e SQL no navegador e entregue um relatório diário em Parquet com o kit local.",
+    "en": "When did the stations run out of bikes? Investigate readings, trips and outages. Write Python and SQL in your browser and deliver a daily Parquet report with the local kit."
+  },
+  "prerequisites": {
+    "pt": "Conclua o projeto final de Fundamentos de Python ou resolva o diagnóstico de saída. Para os laboratórios com bibliotecas, use o kit em um computador com Python. Os exemplos pequenos rodam aqui.",
+    "en": "Complete the Python Foundations project or solve its exit challenge. Use the kit on a computer with Python for the library labs. The small examples run here."
+  },
+  "minutes": 3240,
+  "authors": [
+    "Open Data"
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "resources": [],
+  "units": [
+    {
+      "id": "01.01",
+      "title": {
+        "pt": "A estação ficou vazia?",
+        "en": "Was the station empty?"
+      },
+      "minutes": 85,
+      "criteria": {
+        "pt": "Contar observações e zeros separadamente.",
+        "en": "Count observations and zeros separately."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": []
+    },
+    {
+      "id": "01.02",
+      "title": {
+        "pt": "Qual é o dia dessa viagem?",
+        "en": "Which day owns the trip?"
+      },
+      "minutes": 95,
+      "criteria": {
+        "pt": "Converter o instante antes de extrair a data.",
+        "en": "Convert the instant before extracting its date."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "01.01"
+      ]
+    },
+    {
+      "id": "02.01",
+      "title": {
+        "pt": "O zero que identifica a estação",
+        "en": "The zero that identifies the station"
+      },
+      "minutes": 120,
+      "criteria": {
+        "pt": "Preservar códigos e localizar rejeições no CSV.",
+        "en": "Preserve codes and locate CSV rejects."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "01.02"
+      ]
+    },
+    {
+      "id": "02.02",
+      "title": {
+        "pt": "Uma linha interrompe o lote?",
+        "en": "Should one line stop the batch?"
+      },
+      "minutes": 120,
+      "criteria": {
+        "pt": "Conciliar as linhas por origem e motivo.",
+        "en": "Reconcile lines by source and reason."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "02.01"
+      ]
+    },
+    {
+      "id": "03.01",
+      "title": {
+        "pt": "Até quando tentar?",
+        "en": "When should we stop retrying?"
+      },
+      "minutes": 95,
+      "criteria": {
+        "pt": "Limitar tentativas sem esconder uma página inválida.",
+        "en": "Bound retries without hiding an invalid page."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "02.02"
+      ]
+    },
+    {
+      "id": "P03",
+      "title": {
+        "pt": "O coletor parou na segunda página",
+        "en": "The collector stopped after page two"
+      },
+      "minutes": 145,
+      "criteria": {
+        "pt": "Retomar uma coleta sem duplicar viagens.",
+        "en": "Resume collection without duplicating trips."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "03.01"
+      ]
+    },
+    {
+      "id": "04.01",
+      "title": {
+        "pt": "Uma consulta por estação",
+        "en": "One query per station"
+      },
+      "minutes": 115,
+      "criteria": {
+        "pt": "Usar parâmetros para filtrar na origem.",
+        "en": "Use parameters to filter at the source."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P03"
+      ]
+    },
+    {
+      "id": "04.02",
+      "title": {
+        "pt": "Uma viagem com duas tarifas",
+        "en": "One trip with two charges"
+      },
+      "minutes": 125,
+      "criteria": {
+        "pt": "Conferir a cardinalidade e testar rollback.",
+        "en": "Check cardinality and test rollback."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.01"
+      ]
+    },
+    {
+      "id": "05.01",
+      "title": {
+        "pt": "Qual é a ocupação?",
+        "en": "How full is the dock?"
+      },
+      "minutes": 110,
+      "criteria": {
+        "pt": "Distinguir ocupação zero de razão indefinida.",
+        "en": "Distinguish zero occupancy from undefined ratios."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.02"
+      ]
+    },
+    {
+      "id": "05.02",
+      "title": {
+        "pt": "Corrigir uma coluna sem alterar a origem",
+        "en": "Adjust a column without changing the source"
+      },
+      "minutes": 130,
+      "criteria": {
+        "pt": "Aplicar um ajuste por coluna e preservar a entrada.",
+        "en": "Apply one adjustment per column and preserve the input."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.01"
+      ]
+    },
+    {
+      "id": "06.01",
+      "title": {
+        "pt": "A mesma hora aparece duas vezes",
+        "en": "The same hour occurs twice"
+      },
+      "minutes": 130,
+      "criteria": {
+        "pt": "Calcular diferenças em ordem cronológica.",
+        "en": "Compute differences in chronological order."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.02"
+      ]
+    },
+    {
+      "id": "P06",
+      "title": {
+        "pt": "Uma bicicleta a mais na praça",
+        "en": "An extra bike at the square"
+      },
+      "minutes": 170,
+      "criteria": {
+        "pt": "Conciliar saldos e distinguir falta de evidência.",
+        "en": "Reconcile balances and distinguish missing evidence."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "06.01"
+      ]
+    },
+    {
+      "id": "07.01",
+      "title": {
+        "pt": "Junho chegou como texto",
+        "en": "June arrived as text"
+      },
+      "minutes": 115,
+      "criteria": {
+        "pt": "Normalizar duas versões sem confundir nulos com erros.",
+        "en": "Normalize two versions without confusing nulls and errors."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P06"
+      ]
+    },
+    {
+      "id": "07.02",
+      "title": {
+        "pt": "Mil pastas para mil viagens?",
+        "en": "A thousand folders for a thousand trips?"
+      },
+      "minutes": 125,
+      "criteria": {
+        "pt": "Comparar a cardinalidade de duas chaves de partição.",
+        "en": "Compare the cardinality of two partition keys."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "07.01"
+      ]
+    },
+    {
+      "id": "08.01",
+      "title": {
+        "pt": "O filtro chegou à leitura?",
+        "en": "Did the filter reach the scan?"
+      },
+      "minutes": 115,
+      "criteria": {
+        "pt": "Selecionar linhas e colunas antes de materializar.",
+        "en": "Select rows and columns before collecting."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "07.02"
+      ]
+    },
+    {
+      "id": "08.02",
+      "title": {
+        "pt": "As duas equipes chegaram ao mesmo resultado?",
+        "en": "Did both teams get the same result?"
+      },
+      "minutes": 125,
+      "criteria": {
+        "pt": "Testar equivalência com nulos e tolerância absoluta.",
+        "en": "Test equivalence with nulls and absolute tolerance."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "08.01"
+      ]
+    },
+    {
+      "id": "09.01",
+      "title": {
+        "pt": "A média que muda com o lote",
+        "en": "An average that changes with batch size"
+      },
+      "minutes": 115,
+      "criteria": {
+        "pt": "Combinar lotes de tamanhos diferentes.",
+        "en": "Combine uneven batches."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "08.02"
+      ]
+    },
+    {
+      "id": "09.02",
+      "title": {
+        "pt": "Quanto cabe na memória?",
+        "en": "How much fits in memory?"
+      },
+      "minutes": 125,
+      "criteria": {
+        "pt": "Estimar o lote dentro de um orçamento.",
+        "en": "Estimate batch size within a budget."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "09.01"
+      ]
+    },
+    {
+      "id": "10.01",
+      "title": {
+        "pt": "O plantão precisa acordar?",
+        "en": "Should we wake the on-call team?"
+      },
+      "minutes": 120,
+      "criteria": {
+        "pt": "Defender um threshold com evidências.",
+        "en": "Defend a threshold with evidence."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "09.02"
+      ]
+    },
+    {
+      "id": "10.02",
+      "title": {
+        "pt": "Quatro mensagens e uma estação silenciosa",
+        "en": "Four messages and a silent station"
+      },
+      "minutes": 120,
+      "criteria": {
+        "pt": "Separar atraso, duplicata, chave órfã e silêncio.",
+        "en": "Separate lateness, duplicates, orphans and silence."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "10.01"
+      ]
+    },
+    {
+      "id": "11.01",
+      "title": {
+        "pt": "O passado voltou na fila",
+        "en": "An old value returns"
+      },
+      "minutes": 150,
+      "criteria": {
+        "pt": "Impedir que um replay restaure uma versão antiga.",
+        "en": "Prevent replay from restoring an older revision."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "10.02"
+      ]
+    },
+    {
+      "id": "11.02",
+      "title": {
+        "pt": "Gravou, mas confirmou?",
+        "en": "Written or committed?"
+      },
+      "minutes": 150,
+      "criteria": {
+        "pt": "Recuperar a partir da última confirmação.",
+        "en": "Recover from the last commit."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "11.01"
+      ]
+    },
+    {
+      "id": "12.01",
+      "title": {
+        "pt": "Onde começa e termina a lacuna?",
+        "en": "Where does a gap end?"
+      },
+      "minutes": 120,
+      "criteria": {
+        "pt": "Agrupar horários consecutivos sem cobertura.",
+        "en": "Group consecutive missing slots."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "11.02"
+      ]
+    },
+    {
+      "id": "12.02",
+      "title": {
+        "pt": "O que precisa ser refeito?",
+        "en": "What needs rebuilding?"
+      },
+      "minutes": 120,
+      "criteria": {
+        "pt": "Selecionar somente as partições afetadas.",
+        "en": "Select only affected partitions."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "12.01"
+      ]
+    },
+    {
+      "id": "P12",
+      "title": {
+        "pt": "Projeto final · O relatório das nove",
+        "en": "Final project · The nine o’clock report"
+      },
+      "minutes": 300,
+      "criteria": {
+        "pt": "Fechar o turno sem perder estações silenciosas nem ressuscitar saldos antigos.",
+        "en": "Close the shift without losing silent stations or reviving old stock."
+      },
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "12.02"
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "code": "D01",
+      "start": "01.01",
+      "title": {
+        "pt": "O que uma leitura prova?",
+        "en": "What can a reading tell us?"
+      }
+    },
+    {
+      "code": "D02",
+      "start": "02.01",
+      "title": {
+        "pt": "Arquivos imperfeitos",
+        "en": "Imperfect files"
+      }
+    },
+    {
+      "code": "D03",
+      "start": "03.01",
+      "title": {
+        "pt": "Coleta e retomada",
+        "en": "Collection and recovery"
+      }
+    },
+    {
+      "code": "D04",
+      "start": "04.01",
+      "title": {
+        "pt": "SQL no Python",
+        "en": "SQL in Python"
+      }
+    },
+    {
+      "code": "D05",
+      "start": "05.01",
+      "title": {
+        "pt": "NumPy e ocupação",
+        "en": "NumPy and occupancy"
+      }
+    },
+    {
+      "code": "D06",
+      "start": "06.01",
+      "title": {
+        "pt": "pandas e conciliação",
+        "en": "pandas and reconciliation"
+      }
+    },
+    {
+      "code": "D07",
+      "start": "07.01",
+      "title": {
+        "pt": "Arrow e Parquet",
+        "en": "Arrow and Parquet"
+      }
+    },
+    {
+      "code": "D08",
+      "start": "08.01",
+      "title": {
+        "pt": "Polars e planos de execução",
+        "en": "Polars and execution plans"
+      }
+    },
+    {
+      "code": "D09",
+      "start": "09.01",
+      "title": {
+        "pt": "Volume e custo",
+        "en": "Volume and cost"
+      }
+    },
+    {
+      "code": "D10",
+      "start": "10.01",
+      "title": {
+        "pt": "Qualidade e alertas",
+        "en": "Quality and alerts"
+      }
+    },
+    {
+      "code": "D11",
+      "start": "11.01",
+      "title": {
+        "pt": "Correções e recuperação",
+        "en": "Corrections and recovery"
+      }
+    },
+    {
+      "code": "D12",
+      "start": "12.01",
+      "title": {
+        "pt": "Projeto da rede de bicicletas",
+        "en": "Bike network project"
+      }
+    }
+  ]
+}

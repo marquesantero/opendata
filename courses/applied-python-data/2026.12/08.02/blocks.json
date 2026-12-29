@@ -1,0 +1,207 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Se uma equipe omitiu uma estação sem leitura, as tabelas são equivalentes?",
+      "en": "Are the tables equivalent if one team dropped a station with no reading?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, não havia número.",
+          "en": "Yes, there was no number."
+        },
+        "feedback": {
+          "pt": "As linhas são pares de código único e razão. Exija as mesmas chaves. Nulos só combinam entre si. Para números finitos, a diferença absoluta pode atingir tol, inclusive.",
+          "en": "Rows pair a unique code with a ratio. Require identical keys. Null matches only null. For finite numbers the absolute difference may reach tol, inclusive."
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, o conjunto de chaves mudou.",
+          "en": "No, the key set changed."
+        },
+        "feedback": {
+          "pt": "Um registro sem leitura ainda documenta que a estação fazia parte da rede.",
+          "en": "A row with no reading still records membership in the network."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-equal": {
+    "type": "python",
+    "title": {
+      "pt": "As duas equipes chegaram ao mesmo resultado?",
+      "en": "Did both teams get the same result?"
+    },
+    "prompt": {
+      "pt": "Testar equivalência com nulos e tolerância absoluta.",
+      "en": "Test equivalence with nulls and absolute tolerance."
+    },
+    "inputs": {
+      "pt": [
+        "left",
+        "right",
+        "tol"
+      ],
+      "en": [
+        "left",
+        "right",
+        "tol"
+      ]
+    },
+    "starter": {
+      "pt": "print(left == right)",
+      "en": "print(left == right)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Ordem",
+          "en": "Order"
+        },
+        "values": [
+          [
+            [
+              "A",
+              null
+            ],
+            [
+              "B",
+              0.501
+            ]
+          ],
+          [
+            [
+              "B",
+              0.5
+            ],
+            [
+              "A",
+              null
+            ]
+          ],
+          0.01
+        ],
+        "expected": {
+          "pt": "True",
+          "en": "True"
+        },
+        "hint": {
+          "pt": "Construa dois dicionários e compare as chaves. Só subtraia dois números.",
+          "en": "Build two dictionaries and compare keys. Subtract only numbers."
+        }
+      },
+      {
+        "label": {
+          "pt": "Ausência",
+          "en": "Missing"
+        },
+        "values": [
+          [
+            [
+              "A",
+              null
+            ]
+          ],
+          [],
+          0.01
+        ],
+        "expected": {
+          "pt": "False",
+          "en": "False"
+        },
+        "hint": {
+          "pt": "Construa dois dicionários e compare as chaves. Só subtraia dois números.",
+          "en": "Build two dictionaries and compare keys. Subtract only numbers."
+        }
+      },
+      {
+        "label": {
+          "pt": "Zero",
+          "en": "Zero"
+        },
+        "values": [
+          [
+            [
+              "A",
+              null
+            ]
+          ],
+          [
+            [
+              "A",
+              0
+            ]
+          ],
+          0.0
+        ],
+        "expected": {
+          "pt": "False",
+          "en": "False"
+        },
+        "hint": {
+          "pt": "Construa dois dicionários e compare as chaves. Só subtraia dois números.",
+          "en": "Build two dictionaries and compare keys. Subtract only numbers."
+        }
+      },
+      {
+        "label": {
+          "pt": "Diferença",
+          "en": "Difference"
+        },
+        "values": [
+          [
+            [
+              "A",
+              0.2
+            ]
+          ],
+          [
+            [
+              "A",
+              0.3
+            ]
+          ],
+          0.01
+        ],
+        "expected": {
+          "pt": "False",
+          "en": "False"
+        },
+        "hint": {
+          "pt": "Construa dois dicionários e compare as chaves. Só subtraia dois números.",
+          "en": "Build two dictionaries and compare keys. Subtract only numbers."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Se uma equipe omitiu uma estação sem leitura, as tabelas são equivalentes?",
+      "en": "Are the tables equivalent if one team dropped a station with no reading?"
+    },
+    "hint": {
+      "pt": "Construa dois dicionários e compare as chaves. Só subtraia dois números.",
+      "en": "Build two dictionaries and compare keys. Subtract only numbers."
+    },
+    "analogy": {
+      "pt": "Com tolerância 0.01, 0.501 e 0.5 passam. None e 0 falham.",
+      "en": "At tolerance 0.01, 0.501 and 0.5 pass. None and 0 fail."
+    },
+    "feedback": {
+      "pt": "Um registro sem leitura ainda documenta que a estação fazia parte da rede.",
+      "en": "A row with no reading still records membership in the network."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Prefira uma mudança quando a equipe consegue manter a solução e o plano reduz trabalho mensurável. Para uma tabela pequena, clareza e testes existentes também pesam.",
+      "en": "Prefer a change when the team can maintain it and the plan measurably reduces work. For a small table, clarity and existing tests matter too."
+    }
+  }
+}
