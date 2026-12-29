@@ -2,9 +2,11 @@
 
 Às 08h15, Lia chega à estação 007 e encontra o bicicletário vazio. Às 08h30, um colega pergunta se ainda vale a pena ir até lá. Você abre o painel e vê um ponto de interrogação. O que responderia?
 
-A estação deveria enviar uma **leitura** a cada 15 minutos. Cada leitura diz quantas bicicletas havia naquele instante. Às 08h havia duas. Quinze minutos depois, o sensor enviou zero.
+A estação envia uma **leitura** a cada 15 minutos. Cada uma mostra quantas bicicletas havia naquele instante. Compare as duas linhas do meio.
 
-Às 08h30 faltou sinal. Na lista de Python, esse horário aparece como `None`. Às 08h45 chegou uma nova leitura, com uma bicicleta.
+Na tabela, `NULL` indica que faltou uma leitura. Na lista que você vai usar em Python, esse mesmo valor aparece como `None`.
+
+:::shift
 
 :::predict
 
@@ -27,5 +29,7 @@ Troque apenas `if count == 0:` por `if not count:`. Antes de executar de novo, p
 Anote uma linha do relatório diário com estação, data, horários previstos, leituras recebidas e leituras com zero bicicletas. O botão de download permite guardar o código e os dados do caso selecionado. Para as atividades fora do navegador, baixe o kit na página do curso e siga o README.
 
 Um colega escreveu que a estação ficou vazia por meia hora. Quais horários sustentam essa conclusão? Reescreva o aviso com o que você conseguiu confirmar.
+
+:::counts
 
 :::review

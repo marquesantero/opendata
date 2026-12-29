@@ -6,6 +6,10 @@ Assignment gave the same list a second name. That connection is a **reference**.
 
 :::predict
 
+Add C to the trial. With the ticket still on screen, change the assignment to queue.copy(). Watch the number on each list. The diagram replays the operation from the start after each change.
+
+:::reference-map
+
 ## Follow the names
 
 Run before editing. Step to the assignment and look for the # labels. The panel numbers the mutable objects it observes. Matching numbers mean the same object in this run.

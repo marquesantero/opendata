@@ -6,6 +6,10 @@ Agrupe as cobranças por viagem antes de juntar. Uma transação reúne as duas 
 
 :::predict
 
+A estação A registrou as viagens 1 e 2. A viagem 3 saiu de B sem cobrança. Compare LEFT JOIN e INNER JOIN. Depois agrupe as cobranças. Em qual combinação cada viagem aparece exatamente uma vez?
+
+:::fares
+
 ## Conte cada viagem uma vez
 
 Se stop for verdadeiro, desfaça a carga antes de inserir tarifas. Caso contrário confirme as duas gravações. Imprima fetchall() com estação, viagens e centavos, em ordem de estação. Corrija a consulta inicial.
@@ -20,4 +24,8 @@ Antes do JOIN, rode `SELECT id, COUNT(*) FROM fees GROUP BY id`. Localize a viag
 
 Retire a agregação interna. Qual medida muda primeiro? Execute também a interrupção e confirme o que ficou visível.
 
+:::two-joins
+
 :::review
+
+:::revisit

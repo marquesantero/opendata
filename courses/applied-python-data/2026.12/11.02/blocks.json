@@ -162,5 +162,17 @@
       "pt": "Um arquivo pode existir sem estar publicado. O leitor segue a referência confirmada. A troca local do manifesto pressupõe um escritor e o mesmo sistema de arquivos.",
       "en": "A file may exist before publication. Readers follow the committed reference. Local manifest replacement assumes a single writer and one filesystem."
     }
+  },
+  "restart": {
+    "type": "flow",
+    "title": {
+      "pt": "A mesma página entrou duas vezes?",
+      "en": "Did one page count twice?"
+    },
+    "pages": [
+      3,
+      5,
+      1
+    ]
   }
 }

@@ -163,5 +163,27 @@
       "pt": "Com contagens válidas iguais e positivas em todos os lotes, os pesos coincidem. Lotes de mesmo tamanho bruto podem ter quantidades diferentes de nulos.",
       "en": "With equal positive valid counts across batches the weights coincide. Equal raw sizes can hide different null counts."
     }
+  },
+  "averages": {
+    "type": "sandbox",
+    "title": {
+      "pt": "O que acontece se você mover um dos valores?",
+      "en": "What if you move one of the readings?"
+    },
+    "language": "python",
+    "prompt": {
+      "pt": "Compare as médias. Nas duas versões, troque os lotes por [[2, 2], [2, 10]]. Por que os resultados agora coincidem? Procure outra divisão em que a diferença reapareça.",
+      "en": "Compare the averages. In both versions, change the batches to [[2, 2], [2, 10]]. Why do the results now match? Find another split that makes them differ again."
+    },
+    "versions": [
+      {
+        "pt": "lotes = [[2, 2, 2], [10]]\nmedias = [sum(x) / len(x) for x in lotes]\nprint(sum(medias) / len(medias))",
+        "en": "batches = [[2, 2, 2], [10]]\nmeans = [sum(x) / len(x) for x in batches]\nprint(sum(means) / len(means))"
+      },
+      {
+        "pt": "lotes = [[2, 2, 2], [10]]\ntotal = sum(sum(x) for x in lotes)\nn = sum(len(x) for x in lotes)\nprint(total / n)",
+        "en": "batches = [[2, 2, 2], [10]]\ntotal = sum(sum(x) for x in batches)\nn = sum(len(x) for x in batches)\nprint(total / n)"
+      }
+    ]
   }
 }

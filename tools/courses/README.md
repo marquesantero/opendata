@@ -139,6 +139,56 @@ Uma loja entregou **dois pedidos**. O primeiro tinha três itens e o segundo tin
 - [Fechamento de caixa](../../courses/data-engineering/2026.12/X01/blocks.json) · chart cruza dois valores inteiros por código, agrupa por loja e permite filtrar a tabela pelo gráfico ou pelo número do pedido. compare aponta para esse bloco por `ledger` e valida a seleção de chaves divergentes. threshold usa as mesmas linhas, permite corrigir e desfazer ajustes na simulação e bloqueia apenas quando a taxa ultrapassa a tolerância. No exemplo, dois erros em oito pedidos dão 25%. A regra bloqueia com 24% e libera com 25%.
 - **Casos alternativos.** Python testa a saída do exemplo e chama a função indicada em `function` com as listas numéricas de `cases`. SQL recria a tabela para cada caso e compara as linhas em ordem. Cada entrada tem um rótulo e uma dica em PT e EN. A execução para no primeiro erro. Os testes são públicos e formativos. No editor com realce, use Ctrl+Enter ou Cmd+Enter para executar. Para sair do editor pelo teclado, pressione Escape e depois Tab. A opção de editor simples usa um campo de texto.
 
+## Componentes de leitura e experimentação
+
+Para experimentar, abra a [galeria local](http://127.0.0.1:19487/#/pt/@blocks/join). Escolha um componente e abra **Como usar na aula**. Copie a referência para os dois arquivos Markdown e o objeto para `blocks.json`. No ZIP, confira se os destinos dos links também existem na edição que vai receber o exemplo.
+
+### Da pergunta ao experimento
+
+A [aula sobre tarifas](../../courses/applied-python-data/2026.12/04.02/pt.md) mostra uma forma de combinar recursos. Primeiro, pergunte se uma viagem gratuita deve aparecer. Em seguida ofereça três viagens e cobranças. Peça ao aluno que mude uma relação antes de testar a consulta. Por fim, compare duas soluções sobre os mesmos dados. Os testes do editor e a experimentação livre têm papéis distintos. Os dez blocos abaixo não alteram as notas nem os critérios de conclusão.
+
+Exemplo completo para inserir em `blocks.json`. Use `:::fares` em uma linha isolada de cada Markdown.
+
+```json
+{
+  "fares": {
+    "type": "join",
+    "title": {
+      "pt": "Três viagens, quantas linhas?",
+      "en": "Three trips, how many rows?"
+    },
+    "keys": ["1", "2", "3"],
+    "charges": [["1", 80], ["1", 20], ["2", 50]]
+  }
+}
+```
+
+Uma cobrança de 80 e outra de 20 apontam para a viagem 1. Mantendo `LEFT JOIN`, compare quatro linhas antes do agrupamento com três depois dele. A soma permanece em 150 centavos. Se alguém concluir que toda consulta com três linhas está correta, mude para `INNER JOIN` sem agrupar. A viagem 1 aparece duas vezes e a 3 desaparece. Peça que a pessoa confira as chaves.
+
+### Para facilitar a leitura
+
+Cada bloco recebe um `title` com `pt` e `en`. Os textos são exibidos literalmente, inclusive quando contêm sinais de HTML. Use o campo adequado para cada informação.
+
+- [Lista](http://127.0.0.1:19487/#/pt/@blocks/list) · `list` recebe `ordered` e até 12 textos bilíngues em `items`. Use números quando a ordem importar.
+- [Trecho de código](http://127.0.0.1:19487/#/pt/@blocks/snippet) · `snippet` preserva quebras de linha e recuo do campo bilíngue `code`. Escolha `python`, `sql` ou `text` em `language`. O trecho serve para leitura.
+- [Comparação](http://127.0.0.1:19487/#/pt/@blocks/contrast) · `contrast` usa dois objetos em `sides`, cada um com `label` e `body` bilíngues. Use o mesmo dado para explicar duas perguntas diferentes.
+- [Tabela](http://127.0.0.1:19487/#/pt/@blocks/table) · `table` recebe até oito cabeçalhos bilíngues distintos em `headers` e 60 linhas em `rows`. Aceita números finitos, códigos curtos, `null` e textos bilíngues. O título funciona como legenda e o teclado permite rolar a tabela.
+- [Outra aula](http://127.0.0.1:19487/#/pt/@blocks/related) · `related` recebe o ID em `unit` e o número da etapa em `step`, a partir de 1. A compilação resolve o destino entre unidades nativas da mesma edição. Para leitura contínua, use 1. O link acompanha o idioma do leitor.
+
+### Para investigar uma mudança
+
+Os controles permitem restaurar o exemplo. O estado é temporário na aba. Os painéis têm descrição textual e anunciam alterações. Os modelos usam pequenas amostras didáticas.
+
+- [Filtros e colunas](http://127.0.0.1:19487/#/pt/@blocks/lens) · `lens` usa os mesmos campos de `table`. Os filtros de igualdade são combinados com E. Oculte uma coluna usada pelo filtro e observe o que permanece. Deixe ao menos uma coluna visível.
+- [JOIN](http://127.0.0.1:19487/#/pt/@blocks/join) · `join` representa viagens e cobranças. Use até oito códigos únicos em `keys` e 12 pares de código e centavos em `charges`. Os códigos precisam existir na origem. O aluno decide como associar cada cobrança, se mantém viagens sem tarifa e em que momento soma os valores.
+- [Memória](http://127.0.0.1:19487/#/pt/@blocks/memory) · `memory` recebe até seis bilhetes em `values` e seis opções em `additions`. O painel mostra a atribuição e a cópia rasa de uma lista de códigos. Os números identificam objetos no desenho. Não representam endereços físicos.
+- [Fluxo](http://127.0.0.1:19487/#/pt/@blocks/flow) · `flow` recebe até oito inteiros não negativos em `pages`. A queda descarta a memória e mantém o que foi salvo. A simulação permite voltar um passo. Trocar a forma de gravação começa uma nova execução.
+- [Comparar soluções](http://127.0.0.1:19487/#/pt/@blocks/sandbox) · `sandbox` usa `language` com `python` ou `sql`, uma pergunta bilíngue em `prompt` e dois programas bilíngues em `versions`. Cada programa deve trazer seus próprios dados e pode ter até 12 mil caracteres. Coloque o comparador em uma etapa própria. O ambiente só é carregado ao executar. A edição é temporária e separada por idioma. **Copiar para B** substitui o texto de B.
+
+O [exemplo de Python](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/09.01/step-3) compara o texto impresso, inclusive espaços e quebras de linha. O [exemplo SQL](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/04.02/step-3) usa DuckDB e compara os nomes das colunas e as linhas na ordem retornada. Use `ORDER BY` quando a ordem fizer parte da pergunta. Com mais de 50 linhas, o painel mostra uma amostra e pede uma entrada menor. Cada execução começa em um ambiente limpo. Resultados iguais em uma entrada não provam equivalência geral.
+
+Confira o [contrato dos blocos](learning.mjs) e execute `node tools/courses/check-learning.mjs`. Com a prévia aberta e Chromium configurado, rode `node tools/sql-web/course-learning.mjs http://127.0.0.1:19487/` para conferir teclado, temas, idiomas, filtros, falhas, comparação e restauração.
+
 ## Aulas com várias etapas
 
 Defina `"guided": true` na entrada da unidade em `course.json`. Abra cada etapa com `## ` e um título. Escreva ao menos um parágrafo ou atividade antes do próximo título. Mantenha a sequência e os IDs nas duas línguas. Cada etapa pode ter um editor. A troca de etapa encerra a execução em andamento. Aulas sem esse campo mantêm a leitura contínua. Para compartilhar uma etapa, acrescente `/step-3` ao endereço da unidade, por exemplo [a comparação das somas](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/01.01/step-3). A galeria abre a etapa que contém o exemplo.

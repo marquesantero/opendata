@@ -142,5 +142,21 @@
       "pt": "Sim. Uma cópia tem o mesmo conteúdo inicial e identidade própria. O número do painel só faz sentido dentro daquela execução.",
       "en": "Yes. A copy starts with equal contents and has its own identity. The panel number only makes sense within that run."
     }
+  },
+  "reference-map": {
+    "type": "memory",
+    "title": {
+      "pt": "Um bilhete, duas filas?",
+      "en": "One ticket, two queues?"
+    },
+    "values": [
+      "A",
+      "B"
+    ],
+    "additions": [
+      "C",
+      "D",
+      "E"
+    ]
   }
 }

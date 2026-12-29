@@ -1,3 +1,4 @@
+import {learningShapes,compileLearning,resolveReadingLinks} from './learning.mjs'
 import {loanKit} from './loans.mjs'
 import {execFileSync} from 'node:child_process'
 import {materials} from './library.mjs'
@@ -39,6 +40,7 @@ function local(v,lang){
 }
 const cell=v=>text(v)||Number.isFinite(v)
 const shape={
+  ...learningShapes,
   collection:'title mode codes queries hint feedback',
   desk:'title mode roster arrivals other hint feedback',
   algorithm:'title task row need program hint feedback',
@@ -63,6 +65,7 @@ function activity(id,source,lang){
   for(const key of ['title','body','hint','feedback','store'])if(key in b){
     try{b[key]=local(b[key],lang)}catch(e){throw Error(key+' · '+e.message)}
   }
+  if(Object.hasOwn(learningShapes,type))return compileLearning(b,v=>local(v,lang),fields)
   if(program)return compileProgram(b,lang,v=>local(v,lang))
   if(type==='collection'||type==='desk'){
     expect(type==='collection'?validCollection(b):validDesk(b),'Invalid '+type+' scenario')
@@ -231,13 +234,14 @@ export function compileCourse(source,m,{release=false}={}){
           let editors=0
           for(const part of parts){
             if(part.type==='heading')editors=0
-            if(part.kind||['python','sql','algorithm','collection','desk'].includes(part.type))expect(++editors===1,'Use um editor por etapa')
+            if(part.kind||['python','sql','algorithm','collection','desk','sandbox'].includes(part.type))expect(++editors===1,'Use um editor por etapa')
           }
         }
         const keys=parts=>parts.map(b=>[b.type,b.id])
         if(lang==='en')expect(JSON.stringify(keys(units[id]))===JSON.stringify(keys(result.pt.units[id])),'Estrutura PT/EN diferente')
       }catch(error){throw Error(m.id+'/'+m.edition+'/'+id+'/'+lang+': '+error.message)}
     }
+    resolveReadingLinks(index,units)
     if(!release)index.tracking=tracking(index,units)
     result[lang]={index,units,raw}
   }

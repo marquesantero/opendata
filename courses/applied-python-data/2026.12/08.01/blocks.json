@@ -175,5 +175,56 @@
       "pt": "O filtro usa month e bikes. A saída usa station. O leitor pode dispensar trip e note. O kit encontra apenas B, pois A não enviou leitura. No primeiro caso do navegador, A enviou zero e também entra na lista. Para estimar a economia de tempo, meça as duas consultas com o mesmo arquivo.",
       "en": "The filter uses month and bikes. The result uses station. The reader can skip trip and note. The kit finds only B because A sent no reading. In the first browser case, A reported zero and belongs on the list too. To estimate time saved, measure both queries on the same file."
     }
+  },
+  "june": {
+    "type": "lens",
+    "title": {
+      "pt": "Quais colunas você pode esconder?",
+      "en": "Which columns can you hide?"
+    },
+    "headers": [
+      {
+        "pt": "Mês",
+        "en": "Month"
+      },
+      {
+        "pt": "Estação",
+        "en": "Station"
+      },
+      {
+        "pt": "Bicicletas",
+        "en": "Bikes"
+      },
+      {
+        "pt": "Nota",
+        "en": "Note"
+      }
+    ],
+    "rows": [
+      [
+        "06",
+        "B",
+        0,
+        "x"
+      ],
+      [
+        "06",
+        "A",
+        0,
+        "y"
+      ],
+      [
+        "05",
+        "Z",
+        0,
+        "z"
+      ],
+      [
+        "06",
+        "C",
+        null,
+        "w"
+      ]
+    ]
   }
 }

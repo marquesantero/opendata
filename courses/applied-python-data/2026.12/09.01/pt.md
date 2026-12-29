@@ -20,4 +20,6 @@ Anote os pares (soma, quantidade) de cada lote. Para [2, 2, 2] e [10], some (6, 
 
 Reparta as mesmas linhas em lotes diferentes no kit. Em que situação a média simples das médias funciona por construção?
 
+:::averages
+
 :::review

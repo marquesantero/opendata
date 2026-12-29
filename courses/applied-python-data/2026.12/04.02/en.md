@@ -6,6 +6,10 @@ Group charges by trip before joining. A transaction bundles both writes. In SQLi
 
 :::predict
 
+Trips 1 and 2 left station A. Trip 3 left B free of charge. Compare LEFT JOIN and INNER JOIN, then group the charges. Which combination keeps every trip exactly once?
+
+:::fares
+
 ## Count each trip once
 
 If stop is true, roll back before inserting charges. Otherwise commit both writes. Print fetchall() with station, trips and cents in station order. Repair the starter query.
@@ -20,4 +24,8 @@ Before joining, run `SELECT id, COUNT(*) FROM fees GROUP BY id`. Find the trip w
 
 Remove the inner aggregation. Which measure changes first? Also run the interruption and check what remains visible.
 
+:::two-joins
+
 :::review
+
+:::revisit

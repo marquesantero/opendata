@@ -20,4 +20,6 @@ Record (sum, count) per batch. For [2, 2, 2] and [10], combine (6, 3) and (10, 1
 
 Repartition the same rows in the kit. When does the simple mean of means work by construction?
 
+:::averages
+
 :::review

@@ -4,6 +4,10 @@ O arquivo de leituras contém um documento JSON por linha. Um aparelho desligou 
 
 Em JSON Lines cada linha pode ser analisada isoladamente. Em um documento JSON único com uma lista, um colchete perdido pode impedir a leitura de tudo. O laboratório recebe linhas da origem A.
 
+Leia uma linha por vez. Onde o leitor de JSON vai parar? Qual linha dá para ler, mas deixa você sem a quantidade de bicicletas?
+
+:::records
+
 :::predict
 
 ## Separe os erros de leitura e de conteúdo

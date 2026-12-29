@@ -1,5 +1,15 @@
 // Only framework maintainers select executable modules. Content supplies data.
 export const registry = new Map([
+  ['list', () => import('./components/reference.mjs')],
+  ['snippet', () => import('./components/reference.mjs')],
+  ['contrast', () => import('./components/reference.mjs')],
+  ['table', () => import('./components/reference.mjs')],
+  ['related', () => import('./components/reference.mjs')],
+  ['lens', () => import('./components/lens.mjs')],
+  ['join', () => import('./components/join.mjs')],
+  ['memory', () => import('./components/memory.mjs')],
+  ['flow', () => import('./components/flow.mjs')],
+  ['sandbox', () => import('./components/sandbox.mjs')],
   ['collection', () => import('./components/collection.mjs')],
   ['desk', () => import('./components/return-desk.mjs')],
   ['algorithm', () => import('./components/algorithm.mjs')],

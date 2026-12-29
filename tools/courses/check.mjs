@@ -95,19 +95,26 @@ try{
   assert.throws(()=>lesson('Text',{a:blocks.repeat},'pt'))
   const draftRoot=join(root,'author')
   cpSync(path,draftRoot,{recursive:true})
-  const logicDraft=join(root,'logic-author')
-  cpSync('courses/logic/2026.12',logicDraft,{recursive:true})
-  const logicTypes=['logic','algorithm','collection','desk']
+  const authors=new Map([['data-engineering/2026.12',draftRoot]])
+  for(const key of entries.keys()){
+    if(authors.has(key))continue
+    const path=join(root,'author-'+key.split('/')[0],key.split('/')[1])
+    cpSync(join('courses',key),path,{recursive:true})
+    authors.set(key,path)
+  }
+  let additions=0
   let seq=0
   for(const type of types){
     const id='99.'+String(++seq).padStart(2,'0')
-    const folder=logicTypes.includes(type)?logicDraft:draftRoot
+    const [key]=[...authors.keys()].filter(k=>Object.values(entries.get(k).pt.units).some(parts=>parts.some(b=>b.type===type)))
+    const folder=authors.get(key)
+    if(folder===draftRoot)additions++
     createUnit(folder,id,type)
     assert.throws(()=>createUnit(folder,id,type),/existente/)
   }
   assert.throws(()=>createUnit(draftRoot,'../x','choice'))
   const draft=JSON.parse(readFileSync(join(draftRoot,'course.json')))
-  assert.equal(draft.units.length,manifest.units.length+types.size-logicTypes.length)
+  assert.equal(draft.units.length,manifest.units.length+additions)
   assert.equal(draft.units.at(-1).status,'draft')
   const releaseRoot=join(root,'candidates')
   const candidate=join(releaseRoot,'data-engineering','2026.12')

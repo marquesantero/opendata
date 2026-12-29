@@ -4,6 +4,10 @@ The sensor file contains one JSON document per line. A device lost power while w
 
 In JSON Lines you can parse each line independently. In a single JSON array a missing bracket can prevent the entire file from loading. The lab receives lines from source A.
 
+Read one line at a time. Where will the JSON parser fail? Which line can you parse but still get no bike count from?
+
+:::records
+
 :::predict
 
 ## Tell parsing errors from invalid data

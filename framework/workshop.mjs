@@ -1,7 +1,7 @@
 // Bridge for the fixed Farol components. Course JSON cannot name scripts, set
 // HTML or provide a renderer. A fresh instance owns its listeners and state.
 import {el,button,link} from './dom.mjs'
-import {prepare} from './components/code.mjs'
+import {prepare} from './components/scripts.mjs'
 import {checkpoint} from './progress.mjs'
 
 const styles=['aulas','python','sql','model','ingest','processing','delivery','trust','security','infra','arch','product']

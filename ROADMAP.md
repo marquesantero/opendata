@@ -4,7 +4,7 @@
 
 Atualize este arquivo no mesmo commit da entrega. Ao fechar um item, registre a evidência de teste e o que ficou de fora. Uma tarefa parcial permanece aberta.
 
-**Em andamento** · [Etapa 19 e sequência até a 30](#ciclo-de-qualidade-e-expansão--etapas-19-a-30).
+**Em andamento** · [Ciclo de qualidade e expansão, etapas 19 a 30](#ciclo-de-qualidade-e-expansão--etapas-19-a-30).
 
 ## Ordem de desenvolvimento · 29/12/2026
 
@@ -178,9 +178,10 @@ O ponto de partida é a prévia com cinco ofertas, 211 unidades e 28 projetos. E
 
 ### 20 · Expansão do framework de componentes didáticos
 
-- [ ] 20.1 · Permitir listas, código estático, comparações, tabelas com cabeçalho e links internos no formato de autoria. Validar destinos e renderizar por nós do DOM, com exemplos na galeria e leitura por teclado.
-- [ ] 20.2 · Construir visualizadores de tabelas, JOIN, memória e fluxo de dados. O aluno deve conseguir alterar uma entrada, ver o efeito e restaurar o exemplo. Oferecer leitura textual equivalente.
-- [ ] 20.3 · Permitir experimentação livre, comparação de soluções e simulação de falhas. Conferir carregamento sob demanda, saída assistiva e funcionamento nos três temas, inclusive a 320 px.
+- [x] 20.1 · A [galeria local](http://127.0.0.1:19487/#/pt/@blocks/table) passou de 19 para 29 componentes. Listas, trechos de código, comparações, tabelas com cabeçalhos e links internos usam o [formato de autoria](tools/courses/README.md#componentes-de-leitura-e-experimentação). O compilador confere os dois idiomas, a edição e a etapa de destino. O leitor usa elementos do DOM e aceita navegação por teclado.
+- [x] 20.2 · [Filtros e projeção](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/08.01/step-1), [JOIN](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/04.02/step-1), [referências na memória](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/04.02/step-1) e [falha entre gravações](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/11.02/step-3). Cada painel tem entradas ajustáveis, restauração e resultado textual. No ensaio com as páginas 3, 5 e 1, repetir a primeira gravação produziu 12. Salvar o total e o cursor juntos preservou o resultado 9.
+- [x] 20.3 · Comparador livre com [Python](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/09.01/step-3) e [SQL no DuckDB](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/04.02/step-3). As versões rodam separadamente sob demanda. A primeira diferença ganha destaque visual e indicação textual. A exploração é temporária e não concede crédito.
+  - [Verificação dos modelos](tools/courses/check-learning.mjs) para entradas inválidas, referências, ausência de crédito e queda em todas as transições da amostra. O [teste de navegador](tools/sql-web/course-learning.mjs) conferiu os dez componentes em PT e EN com teclado, 320 px, três temas, axe, interrupção e restauração. O teste geral do motor abriu os 29 exemplos de cada idioma. Passaram também `make lint-all check`, progresso local, 160 casos de Python para dados e 114 casos de F04 a F06 no Chromium. A validação com leitores de tela reais e alunos segue pendente em 19.5 e 27.3.
 
 ### 21 · Avaliações, competências, entregas e rubricas
 

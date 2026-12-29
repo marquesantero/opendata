@@ -117,6 +117,7 @@ course-check:
 	node tools/courses/check-algorithm.mjs
 	node tools/courses/check-logic.mjs
 	node tools/courses/check-progress.mjs
+	node tools/courses/check-learning.mjs
 	node tools/courses/check.mjs
 	python3 tools/courses/serve.py --check
 

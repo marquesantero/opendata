@@ -182,5 +182,62 @@
       "pt": "No primeiro caso o JOIN direto conta três viagens em A em vez de duas, embora os 150 centavos continuem certos. Após rollback as duas tabelas devem estar vazias.",
       "en": "The first raw JOIN counts three trips at A instead of two, even though 150 cents is correct. After rollback both tables should be empty."
     }
+  },
+  "fares": {
+    "type": "join",
+    "title": {
+      "pt": "Três viagens, quantas linhas?",
+      "en": "Three trips, how many rows?"
+    },
+    "keys": [
+      "1",
+      "2",
+      "3"
+    ],
+    "charges": [
+      [
+        "1",
+        80
+      ],
+      [
+        "1",
+        20
+      ],
+      [
+        "2",
+        50
+      ]
+    ]
+  },
+  "two-joins": {
+    "type": "sandbox",
+    "title": {
+      "pt": "A mesma receita pode esconder uma viagem a mais",
+      "en": "The same revenue can hide an extra trip"
+    },
+    "language": "sql",
+    "prompt": {
+      "pt": "Execute as duas consultas no DuckDB. Procure a viagem que aparece duas vezes em A. Depois troque LEFT JOIN por INNER JOIN nas duas versões. Qual viagem some? O SQLite da etapa anterior usa as mesmas linhas no primeiro caso.",
+      "en": "Run both queries in DuckDB. Find the trip counted twice in A. Then replace LEFT JOIN with INNER JOIN in both versions. Which trip disappears? The previous SQLite exercise uses the same rows in its first case."
+    },
+    "versions": [
+      {
+        "pt": "WITH trips(id) AS (\n  VALUES (1), (2), (3)\n), fees(id, cents) AS (\n  VALUES (1, 80), (1, 20), (2, 50)\n)\nSELECT count(*) AS trips,\n       sum(cents) AS cents\nFROM trips\nLEFT JOIN fees USING (id)",
+        "en": "WITH trips(id) AS (\n  VALUES (1), (2), (3)\n), fees(id, cents) AS (\n  VALUES (1, 80), (1, 20), (2, 50)\n)\nSELECT count(*) AS trips,\n       sum(cents) AS cents\nFROM trips\nLEFT JOIN fees USING (id)"
+      },
+      {
+        "pt": "WITH trips(id) AS (\n  VALUES (1), (2), (3)\n), fees(id, cents) AS (\n  VALUES (1, 80), (1, 20), (2, 50)\n)\nSELECT count(*) AS trips,\n       sum(cents) AS cents\nFROM trips\nLEFT JOIN (\n  SELECT id, sum(cents) AS cents\n  FROM fees\n  GROUP BY id\n) AS totals USING (id)",
+        "en": "WITH trips(id) AS (\n  VALUES (1), (2), (3)\n), fees(id, cents) AS (\n  VALUES (1, 80), (1, 20), (2, 50)\n)\nSELECT count(*) AS trips,\n       sum(cents) AS cents\nFROM trips\nLEFT JOIN (\n  SELECT id, sum(cents) AS cents\n  FROM fees\n  GROUP BY id\n) AS totals USING (id)"
+      }
+    ]
+  },
+  "revisit": {
+    "type": "related",
+    "title": {
+      "pt": "Rever os parâmetros da consulta por estação",
+      "en": "Review station query parameters"
+    },
+    "unit": "04.01",
+    "step": 2
   }
 }

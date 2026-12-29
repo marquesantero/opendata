@@ -14,6 +14,8 @@ Print status and call count. Retry only TIMEOUT. Stop at OK on receiving ids, ev
 
 The simulator supplies recorded responses. To model a real API delay, record a one-second wait after the first timeout and two after the second. Skip the wait after the last attempt. Test without sleep.
 
+:::response
+
 :::bike-api
 
 ## What should the on-call team know?

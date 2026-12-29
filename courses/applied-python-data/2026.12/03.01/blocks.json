@@ -166,5 +166,27 @@
       "pt": "Informe o cursor, o número de tentativas e a classe da falha. Um timeout pede espera e nova tentativa limitada. Um contrato quebrado exige conferir a origem.",
       "en": "Include the cursor, attempts and failure class. A timeout calls for a delay and a bounded retry. A broken contract calls for checking the source."
     }
+  },
+  "response": {
+    "type": "list",
+    "title": {
+      "pt": "Uma tentativa por vez",
+      "en": "One request at a time"
+    },
+    "ordered": true,
+    "items": [
+      {
+        "pt": "Confira se ainda há tentativas disponíveis. A primeira chamada também entra na conta.",
+        "en": "Check how many attempts remain. The first request counts too."
+      },
+      {
+        "pt": "Em caso de timeout, mantenha o cursor na mesma página.",
+        "en": "After a timeout, keep the cursor on the same page."
+      },
+      {
+        "pt": "Se chegou um documento, procure a chave ids. A lista pode estar vazia.",
+        "en": "If a document arrived, look for the ids key. The list may be empty."
+      }
+    ]
   }
 }

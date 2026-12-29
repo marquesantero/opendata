@@ -14,6 +14,8 @@ Imprima estado e chamadas feitas. Só TIMEOUT permite repetir. Pare em OK ao obt
 
 O simulador entrega respostas gravadas. Se quiser representar a espera de uma API real, registre uma espera de um segundo após o primeiro timeout e dois após o segundo. Não espere depois da última tentativa. Teste sem usar sleep.
 
+:::response
+
 :::bike-api
 
 ## O que avisar ao plantão?

@@ -20,4 +20,8 @@ Commit the first page. Read the second and simulate a crash before committing. C
 
 Use the kit to stop after writing Parquet. Read the manifest before restarting. Compare recovered output with a full rebuild.
 
+The pages contribute 3, 5 and 1. Counting each once gives 9. In this simulation, crash the process after saving 3. Try to reach 12. Then change how the total is saved and investigate why the same crash no longer duplicates a value.
+
+:::restart
+
 :::review

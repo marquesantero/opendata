@@ -1,17 +1,7 @@
 import {programPanel,runProgram} from './program.mjs'
 import {el,button,status,feedback} from '../dom.mjs'
 
-const scripts=new Map()
-export function prepare(path){
-  if(!scripts.has(path))scripts.set(path,new Promise((resolve,reject)=>{
-    const script=el('script')
-    script.src=path
-    script.onload=()=>resolve()
-    script.onerror=()=>{scripts.delete(path);script.remove();reject(Error(path))}
-    document.head.append(script)
-  }))
-  return scripts.get(path)
-}
+import {prepare} from './scripts.mjs'
 function advice(error,t){
   if(/NameError/.test(error))return t('Confira o nome da função e das variáveis. Python distingue maiúsculas de minúsculas.','Check the function and variable names. Python is case-sensitive.')
   if(/IndentationError/.test(error))return t('Recue as linhas que pertencem à função.','Indent the lines inside the function.')

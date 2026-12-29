@@ -6,6 +6,10 @@ Pense em duas decisões. Para escolher as **linhas**, você precisa saber o mês
 
 :::predict
 
+Use o mês 06 e o saldo zero. Deixe só a estação visível. Depois troque zero por NULL. Incluímos C, uma estação sem sinal, para você conferir a diferença.
+
+:::june
+
 ## Siga as três linhas do primeiro caso
 
 Cada linha de `rows` traz mês, estação, saldo e observação. Execute o código inicial. B e A aparecem em junho. Z também tem saldo zero. Por que ela fica fora do roteiro daquele mês?

@@ -150,5 +150,17 @@
       "pt": "Inclua origem e versão do arquivo. Linha 2 sozinha pode apontar para outro registro amanhã. Guarde o motivo sem copiar dados pessoais para o log.",
       "en": "Include source and file version. Line 2 alone may point to a different record tomorrow. Log the reason without copying personal details."
     }
+  },
+  "records": {
+    "type": "snippet",
+    "title": {
+      "pt": "Quatro linhas do primeiro arquivo",
+      "en": "Four lines from the first file"
+    },
+    "language": "text",
+    "code": {
+      "pt": "{\"bikes\":0}\n{\n{}\n{\"bikes\":2}",
+      "en": "{\"bikes\":0}\n{\n{}\n{\"bikes\":2}"
+    }
   }
 }

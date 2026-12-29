@@ -3,6 +3,11 @@ import {registry} from './registry.mjs'
 import {el,link,button,status} from './dom.mjs'
 
 const names={
+  lens:['Filtros e colunas','Filters and columns'],join:['JOIN passo a passo','Tracing a JOIN'],
+  memory:['Referências na memória','References in memory'],flow:['Falha e recuperação','Failure and recovery'],
+  sandbox:['Comparar programas','Compare programs'],
+  list:['Lista','List'],snippet:['Trecho de código','Code sample'],contrast:['Comparação lado a lado','Side-by-side comparison'],
+  table:['Tabela de referência','Reference table'],related:['Link para outra aula','Lesson link'],
   collection:['Coleções e leituras','Collections and reads'],
   desk:['Conferência de registros','Record reconciliation'],
   algorithm:['Editor visual de algoritmos','Visual algorithm editor'],

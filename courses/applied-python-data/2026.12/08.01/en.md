@@ -6,6 +6,10 @@ Think of two decisions. To choose **rows**, you need the month and the bike coun
 
 :::predict
 
+Choose month 06 and a bike count of zero. Leave just the station visible. Then change zero to NULL. We added station C with a missing reading so you can check the difference.
+
+:::june
+
 ## Trace the three rows in the first case
 
 Each row in `rows` contains a month, station ID, bike count and note. Run the starter code. B and A appear in June. Z also has zero bikes. Why does it stay off that month’s route?

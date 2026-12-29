@@ -153,5 +153,101 @@
       "pt": "Das quatro leituras previstas, três chegaram. Só às 08h15 houve confirmação de zero bicicletas. Às 08h30 faltou sinal e às 08h45 havia uma bicicleta. A duração exata da falta continua em aberto.",
       "en": "Three of four scheduled readings arrived. Only the 8:15 AM reading confirmed zero bikes. The signal was lost at 8:30 AM and there was one bike at 8:45 AM. The exact duration of the shortage is still unknown."
     }
+  },
+  "shift": {
+    "type": "table",
+    "title": {
+      "pt": "O que chegou da estação 007",
+      "en": "Readings from station 007"
+    },
+    "headers": [
+      {
+        "pt": "Horário",
+        "en": "Time"
+      },
+      {
+        "pt": "Bicicletas",
+        "en": "Bikes"
+      },
+      {
+        "pt": "Sinal",
+        "en": "Signal"
+      }
+    ],
+    "rows": [
+      [
+        {
+          "pt": "08h",
+          "en": "8 AM"
+        },
+        2,
+        {
+          "pt": "Recebido",
+          "en": "Received"
+        }
+      ],
+      [
+        {
+          "pt": "08h15",
+          "en": "8:15 AM"
+        },
+        0,
+        {
+          "pt": "Recebido",
+          "en": "Received"
+        }
+      ],
+      [
+        {
+          "pt": "08h30",
+          "en": "8:30 AM"
+        },
+        null,
+        {
+          "pt": "Ausente",
+          "en": "Missing"
+        }
+      ],
+      [
+        {
+          "pt": "08h45",
+          "en": "8:45 AM"
+        },
+        1,
+        {
+          "pt": "Recebido",
+          "en": "Received"
+        }
+      ]
+    ]
+  },
+  "counts": {
+    "type": "contrast",
+    "title": {
+      "pt": "Uma linha, duas perguntas",
+      "en": "One row, two questions"
+    },
+    "sides": [
+      {
+        "label": {
+          "pt": "O sensor respondeu?",
+          "en": "Did the sensor report in?"
+        },
+        "body": {
+          "pt": "Um zero confirma que a leitura chegou. Na tabela, NULL indica o horário sem resposta. Em Python, representamos essa ausência com None.",
+          "en": "A zero confirms that a reading came in. NULL marks the missing reading in the table. In Python we represent that gap with None."
+        }
+      },
+      {
+        "label": {
+          "pt": "A estação estava vazia?",
+          "en": "Was the station empty?"
+        },
+        "body": {
+          "pt": "Só uma contagem igual a zero confirma isso. Para 08h30, a resposta mais precisa é “não sabemos”.",
+          "en": "Only a count of zero confirms this. For 8:30 AM, the most accurate answer is “we don’t know.”"
+        }
+      }
+    ]
   }
 }

@@ -20,4 +20,8 @@ Confirme a primeira página. Leia a segunda e simule a queda antes de confirmar.
 
 Use o kit para interromper depois de escrever o Parquet. Leia o manifesto antes da retomada. Compare a saída recuperada com uma reconstrução completa.
 
+As páginas valem 3, 5 e 1. Se cada uma entrar uma única vez, o total será 9. Nesta simulação, faça a coleta cair depois de gravar 3. Tente obter 12. Depois mude a forma de salvar e investigue por que a mesma falha deixa de duplicar o valor.
+
+:::restart
+
 :::review

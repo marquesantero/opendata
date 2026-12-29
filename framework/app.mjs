@@ -231,7 +231,7 @@ async function render(reuse){
     const checks=parts.filter(b=>b.assessed||['choice','number','order','sql','python','compare'].includes(b.type))
     const count=el('span','')
     function recordKey(b){
-      const separate=b.kind||b.scenarios||['collection','desk'].includes(b.type)||(book&&['python','sql','logic','algorithm'].includes(b.type))
+      const separate=b.kind||b.type==='sandbox'||b.scenarios||['collection','desk'].includes(b.type)||(book&&['python','sql','logic','algorithm'].includes(b.type))
       return separate?b.id+':'+lang:b.id
     }
     const earned=new Set(previous?.passed??[])

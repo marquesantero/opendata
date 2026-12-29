@@ -144,7 +144,7 @@ try{
   await click('header .galleryLink')
   await check('.sampleList')
   const types=await p.locator('.sampleList a').evaluateAll(list=>list.map(a=>a.dataset.type))
-  assert.equal(types.length,19)
+  assert.equal(types.length,29)
   await p.evaluate(()=>document.documentElement.style.zoom='200%')
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await p.evaluate(()=>document.documentElement.style.zoom='')
@@ -228,5 +228,5 @@ try{
   }
   assert.deepEqual(errors,[])
   assert.equal(violations.length,0)
-  console.log('Engine · five practices · 19 gallery samples per language · three test cases per runtime · PT/EN · SQL and Python workers · themes, 320–1180 px, keyboard, axe, on-demand loading, retry and no external requests OK')
+  console.log('Engine · five practices · 29 gallery samples per language · three test cases per runtime · PT/EN · SQL and Python workers · themes, 320–1180 px, keyboard, axe, on-demand loading, retry and no external requests OK')
 }finally{await browser.close()}
