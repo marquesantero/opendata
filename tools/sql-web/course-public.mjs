@@ -12,6 +12,28 @@ try{
   for(const lang of ['pt','en']){
     const catalog=await (await page.request.get(base+'content/'+lang+'/catalog.json')).json()
     assert(catalog.length>0)
+    await page.goto(base+'#/'+lang)
+    await page.waitForSelector('main:not([aria-busy]) .showcase')
+    assert.equal(await page.locator('.picks .volume').count(),Math.min(new Set(catalog.map(c=>c.id)).size,5))
+    for(const width of [320,390,640,1280]){
+      await page.setViewportSize({width,height:840})
+      await page.click('.themeSwitch summary')
+      const menu=await page.locator('.themeChoices').boundingBox()
+      assert(menu.x>=0&&menu.x+menu.width<=width,lang+' theme menu at '+width)
+      await page.locator('.themeChoices button').last().click({trial:true})
+      await page.keyboard.press('Escape')
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+    }
+    await page.click('.destinations a[href$="/learning"]')
+    await page.waitForSelector('main:not([aria-busy]) .pathsList')
+    assert.equal(await page.locator('.pathsList a').count(),6)
+    if(await page.locator('html[data-portal]').count()){
+      const plan=await page.locator('.subheading a[href$="/grade/plan"]').evaluate(a=>a.href)
+      await page.goto(plan)
+      await page.click('.platformBack')
+      await page.waitForSelector('.catalogTop')
+      assert.equal(page.url(),base+'#/'+lang+'/courses')
+    }
     for(const {id,edition} of catalog){
       const key=id+'/'+edition
       const index=await (await page.request.get(base+'content/'+lang+'/'+key+'/index.json')).json()

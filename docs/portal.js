@@ -215,6 +215,12 @@ function render(){
  $('.foot').innerHTML='<div>Open Data · '+t('Engenharia de dados','Data engineering')+'</div><div class="inline"><a href="'+portalRepo+'/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">'+t('Contribuir','Contribute')+' ↗</a><a href="'+portalRepo+'" target="_blank" rel="noopener">GitHub ↗</a></div>'
  const platform=document.documentElement.dataset.platform
  if(platform){
+  const back=document.createElement('a')
+  back.href=platform+url('courses')
+  back.textContent=t('← Todos os cursos','← All courses')
+  back.className='platformBack'
+  main.prepend(back)
+  $('.logo').href=platform+'#/'+t('pt','en')
   const group=$('.foot .inline')
   for(const [page,label] of [['terms',t('Termos de uso','Terms of use')],['privacy',t('Privacidade','Privacy')],['licenses',t('Licenças','Licenses')]]){
    const item=document.createElement('a')
