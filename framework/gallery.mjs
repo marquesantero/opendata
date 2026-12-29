@@ -3,6 +3,7 @@ import {registry} from './registry.mjs'
 import {el,link,button,status} from './dom.mjs'
 
 const names={
+  logic:['Execução passo a passo','Step-by-step execution'],
   lab:['Oficina guiada','Guided workshop'],
   chart:['Gráfico e tabela','Chart and table'],compare:['Conciliação','Reconciliation'],threshold:['Simulador de threshold','Threshold simulator'],
   receipt:['Recibo interativo','Interactive receipt'],dataset:['Tabela de dados','Data table'],

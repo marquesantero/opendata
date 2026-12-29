@@ -56,15 +56,18 @@ try{
   assert.throws(()=>lesson('Text',{a:blocks.repeat},'pt'))
   const draftRoot=join(root,'author')
   cpSync(path,draftRoot,{recursive:true})
+  const logicDraft=join(root,'logic-author')
+  cpSync('courses/logic/2026.12',logicDraft,{recursive:true})
   let seq=0
   for(const type of types){
     const id='99.'+String(++seq).padStart(2,'0')
-    createUnit(draftRoot,id,type)
-    assert.throws(()=>createUnit(draftRoot,id,type),/existente/)
+    const folder=type==='logic'?logicDraft:draftRoot
+    createUnit(folder,id,type)
+    assert.throws(()=>createUnit(folder,id,type),/existente/)
   }
   assert.throws(()=>createUnit(draftRoot,'../x','choice'))
   const draft=JSON.parse(readFileSync(join(draftRoot,'course.json')))
-  assert.equal(draft.units.length,manifest.units.length+types.size)
+  assert.equal(draft.units.length,manifest.units.length+types.size-1)
   assert.equal(draft.units.at(-1).status,'draft')
   const releaseRoot=join(root,'candidates')
   const candidate=join(releaseRoot,'data-engineering','2026.12')

@@ -7,6 +7,7 @@ import {tracking} from './tracking.mjs'
 import {areas,expand,curriculum,reference} from './syllabus.mjs'
 import {packageWorkshops} from './workshops.mjs'
 import {resolveLab,lightKit} from './labs.mjs'
+import {policies,validRule,validCase,limit} from '../../framework/components/logic-model.mjs'
 import {registry} from '../../framework/registry.mjs'
 
 import {readJSON as json,validateEdition,loadBlocks} from './edition.mjs'
@@ -32,6 +33,7 @@ function local(v,lang){
 }
 const cell=v=>text(v)||Number.isFinite(v)
 const shape={
+  logic:'title policy mode sample rules cases hint feedback',
   lab:'preset',
   chart:'title groups rows',compare:'title ledger feedback hint',threshold:'title ledger initial',
   note:'body',reveal:'title body',choice:'title options correct',number:'title expected hint feedback',
@@ -47,6 +49,17 @@ function activity(id,source,lang){
   if(type==='lab')return {...b,...resolveLab(b.preset,lang)}
   for(const key of ['title','body','hint','feedback','store'])if(key in b){
     try{b[key]=local(b[key],lang)}catch(e){throw Error(key+' · '+e.message)}
+  }
+  if(type==='logic'){
+    expect(policies.includes(b.policy)&&['trace','edit'].includes(b.mode),'policy / mode')
+    expect(validCase(b.sample)&&Array.isArray(b.cases)&&b.cases.length<=10&&b.cases.every(validCase),'sample / cases')
+    expect(Array.isArray(b.rules)&&b.rules.length<=limit&&b.rules.every(validRule),'rules')
+    if(b.policy==='space'){
+      expect(b.rules.every(([k])=>['fits','small','large','always'].includes(k)),'condition')
+      expect([b.sample,...b.cases].every(c=>c.groups.every(g=>g[1])),'tickets')
+    }
+    b.assessed=b.mode==='edit'
+    expect(b.assessed?b.cases.length>=2:b.rules.length>0,'cases / rules')
   }
   if(type==='chart')validateLedger(b,v=>local(v,lang))
   if(type==='threshold')expect(Number.isInteger(b.initial)&&b.initial>=0&&b.initial<=100,'initial')

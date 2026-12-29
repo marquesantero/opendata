@@ -1,0 +1,207 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "O grupo tem bilhete, mas não cabe. O que a regra “cabe OU tem bilhete” faria?",
+      "en": "A group has a ticket but does not fit. What would “fits OR has a ticket” do?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Tentaria embarcar o grupo.",
+          "en": "It would try to board the group."
+        },
+        "feedback": {
+          "pt": "Um sim basta para OU. O simulador interrompe qualquer tentativa de exceder a capacidade.",
+          "en": "One yes is enough for OR. The simulator stops any attempt to exceed capacity."
+        }
+      },
+      {
+        "label": {
+          "pt": "Deixaria o grupo esperando.",
+          "en": "It would make them wait."
+        },
+        "feedback": {
+          "pt": "Isso é o que queremos, mas OU aceita o bilhete sozinho.",
+          "en": "That is what we want, but OR accepts a ticket alone."
+        }
+      }
+    ]
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Um bilhete não cria lugares",
+      "en": "A ticket cannot create seats"
+    },
+    "mode": "edit",
+    "policy": "tickets",
+    "sample": {
+      "capacity": 4,
+      "groups": [
+        [
+          2,
+          false
+        ],
+        [
+          5,
+          true
+        ],
+        [
+          4,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "either",
+        "board"
+      ]
+    ],
+    "cases": [
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 5,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            5,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 2,
+        "groups": []
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            1,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            5,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 6,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      }
+    ],
+    "hint": {
+      "pt": "O grupo precisa atender às duas exigências ao mesmo tempo. Confira os dois casos com apenas uma resposta positiva.",
+      "en": "Both requirements must hold at once. Check the two cases with just one positive answer."
+    },
+    "feedback": {
+      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
+      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+    }
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Em quantas linhas E e OU produzem respostas diferentes?",
+      "en": "On how many rows do AND and OR disagree?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "Confira as linhas em que uma resposta é sim e a outra é não.",
+      "en": "Look for rows with one yes and one no."
+    },
+    "feedback": {
+      "pt": "Os resultados diferem nos dois casos mistos. Em sim/sim ambos aceitam. Em não/não ambos recusam.",
+      "en": "The two mixed cases differ. With two yeses both accept. With two noes both reject."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma segunda maneira de dizer a mesma coisa",
+      "en": "A second way to say the same thing"
+    },
+    "body": {
+      "pt": "Para embarcar, o grupo precisa caber E ter bilhete. Para esperar, basta faltar lugar OU faltar bilhete. Confira essa inversão nas quatro linhas da sua tabela.",
+      "en": "To board, a group must fit AND have a ticket. To wait, it takes insufficient space OR a missing ticket. Check this reversal against all four rows."
+    }
+  }
+}

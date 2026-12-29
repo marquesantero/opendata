@@ -103,6 +103,7 @@ pilot-check:
 course-preview:
 	python3 tools/courses/serve.py
 course-check:
+	node tools/courses/check-logic.mjs
 	node tools/courses/check-progress.mjs
 	node tools/courses/check.mjs
 	python3 tools/courses/serve.py --check

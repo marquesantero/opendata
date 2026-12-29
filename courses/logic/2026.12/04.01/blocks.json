@@ -1,0 +1,206 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual registro revela um embarque indevido?",
+      "en": "Which record reveals an incorrect boarding?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Lugares livres no fim",
+          "en": "Free seats at the end"
+        },
+        "feedback": {
+          "pt": "Zero é possível com qualquer dos dois grupos.",
+          "en": "Either group could leave zero free seats."
+        }
+      },
+      {
+        "label": {
+          "pt": "Identificação dos grupos a bordo",
+          "en": "IDs of the groups on board"
+        },
+        "feedback": {
+          "pt": "Só B pode embarcar. O identificador distingue duas viagens lotadas.",
+          "en": "Only B may board. The ID distinguishes two full trips."
+        }
+      }
+    ]
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Uma viagem lotada com o grupo errado",
+      "en": "A full boat with the wrong group"
+    },
+    "mode": "edit",
+    "policy": "tickets",
+    "sample": {
+      "capacity": 4,
+      "groups": [
+        [
+          4,
+          false
+        ],
+        [
+          4,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "fits",
+        "board"
+      ]
+    ],
+    "cases": [
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 5,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            5,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 2,
+        "groups": []
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            1,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            5,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 6,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      }
+    ],
+    "hint": {
+      "pt": "Quem caberia, mas precisaria esperar por outro motivo? Confira a primeira regra.",
+      "en": "Who fits but should wait for another reason? Check the first rule."
+    },
+    "feedback": {
+      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
+      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+    }
+  },
+  "transfer": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual teste de um grupo detecta a falta da verificação de bilhete?",
+      "en": "Which single-group test catches the missing ticket check?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Uma vaga, uma pessoa sem bilhete. Deve esperar.",
+          "en": "One seat, one person without a ticket. Must wait."
+        },
+        "feedback": {
+          "pt": "Sem a verificação, essa pessoa embarca.",
+          "en": "Without the check, this person boards."
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma vaga, duas pessoas sem bilhete. Devem esperar.",
+          "en": "One seat, two people without tickets. Must wait."
+        },
+        "feedback": {
+          "pt": "Só o tamanho já impede a entrada. As duas versões passam.",
+          "en": "Size alone blocks entry. Both versions pass."
+        }
+      }
+    ]
+  }
+}

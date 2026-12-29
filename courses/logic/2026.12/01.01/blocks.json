@@ -1,0 +1,126 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Depois que A entra, o que acontece com B?",
+      "en": "Once A boards, what happens to B?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Quatro pessoas de B entram.",
+          "en": "Four people from B board."
+        },
+        "feedback": {
+          "pt": "Só há quatro lugares, mas o grupo de cinco precisa viajar junto.",
+          "en": "Only four seats are free, but all five must travel together."
+        }
+      },
+      {
+        "label": {
+          "pt": "B espera e a equipe chama C.",
+          "en": "B waits and the crew calls C."
+        },
+        "feedback": {
+          "pt": "Sobram quatro lugares. B precisa de cinco. Ainda vale conferir se C cabe.",
+          "en": "Four seats remain. B needs five. We can still check whether C fits."
+        }
+      },
+      {
+        "label": {
+          "pt": "O barco parte imediatamente.",
+          "en": "The boat leaves immediately."
+        },
+        "feedback": {
+          "pt": "Essa seria outra regra. Nesta viagem, a equipe continua chamando os grupos.",
+          "en": "That would be a different policy. Here the crew keeps calling groups."
+        }
+      }
+    ]
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Seis lugares e três grupos",
+      "en": "Six seats and three groups"
+    },
+    "mode": "trace",
+    "policy": "space",
+    "sample": {
+      "capacity": 6,
+      "groups": [
+        [
+          2,
+          true
+        ],
+        [
+          5,
+          true
+        ],
+        [
+          3,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "fits",
+        "board"
+      ]
+    ],
+    "cases": [],
+    "hint": {
+      "pt": "Observe o grupo em destaque e confira os lugares livres.",
+      "en": "Check the highlighted group and the available seats."
+    },
+    "feedback": {
+      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
+      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+    }
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas pessoas estão a bordo no fim?",
+      "en": "How many people are on board at the end?"
+    },
+    "expected": 5,
+    "hint": {
+      "pt": "Some apenas as pessoas dos grupos que entraram. Confira A e C.",
+      "en": "Add only the people who boarded. Check A and C."
+    },
+    "feedback": {
+      "pt": "Duas de A mais três de C. O último lugar fica vazio.",
+      "en": "Two from A and three from C. One seat stays empty."
+    }
+  },
+  "again": {
+    "type": "number",
+    "title": {
+      "pt": "Quantos lugares ficam livres na nova viagem?",
+      "en": "How many seats remain free on the new trip?"
+    },
+    "expected": 1,
+    "hint": {
+      "pt": "Três entram, depois dois. O último grupo precisa de cinco.",
+      "en": "Three board, then two. The last group needs five seats."
+    },
+    "feedback": {
+      "pt": "A ordem mudou e o total ficou igual desta vez. Experimente 5, 2 e 3. O mesmo total pode esconder decisões diferentes.",
+      "en": "The order changed and this time the total stayed the same. Try 5, 2 and 3. Equal totals can hide different decisions."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "O que você acabou de fazer?",
+      "en": "What just happened?"
+    },
+    "body": {
+      "pt": "Você seguiu uma sequência de instruções para tomar uma decisão. Essa sequência é um algoritmo. Uma pessoa pode executá-lo com papel e lápis antes de escrever qualquer programa.",
+      "en": "You followed a sequence of instructions to make a decision. That sequence is an algorithm. A person can carry it out on paper before writing any code."
+    }
+  }
+}

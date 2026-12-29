@@ -1,0 +1,120 @@
+# Da primeira decisão ao primeiro pipeline
+
+[Roadmap](ROADMAP.md#16--lógica-de-programação-e-pensamento-computacional) · [Abrir a prévia local](tools/courses/README.md) · [Conduzir o piloto](PILOTO.md#lógica-de-programação-e-pensamento-computacional)
+
+Um aluno consegue alterar uma linha e obter a resposta certa. Como descobrir se ele saberia começar com a tela vazia? A cada curso, vamos retirar parte da ajuda e propor uma situação que ele ainda não viu.
+
+1. **Lógica de programação e pensamento computacional** · Descrever uma solução que outra pessoa consiga executar. A primeira sequência já está [em prévia](courses/logic/2026.12/course.json).
+2. **Python — Fundamentos da linguagem** · Traduzir uma solução em um programa que outra pessoa consiga executar, testar e alterar. Planejado.
+3. **Python para dados** · Produzir um conjunto de dados confiável, explicar perdas e repetir o processamento com segurança. Planejado.
+
+A [oficina Primeiros passos com Python](courses/python-for-data/2026.12/course.json) fica disponível para quem quer experimentar a linguagem no intervalo entre os dois primeiros cursos. A edição mantém o endereço e os registros de estudo. Concluí-la não dispensa os projetos de Fundamentos. Engenharia de Dados continua independente.
+
+## Como escolher onde começar
+
+- **Nunca programei.** Comece na travessia. Você só precisa comparar números, somar e subtrair. O primeiro contato com símbolos vem acompanhado de uma leitura em voz alta.
+- **Já consigo formular regras.** Tente o projeto dos tablets sem abrir a solução. Se conseguir explicar os saldos e adaptar a regra de parada, experimente Fundamentos. Se o saldo se perder, retome 01.03 e 03.02. Se o problema for a ordem das decisões, retome 02.03 e 03.03.
+- **Já programo.** Para entrar em Python para dados, tente ler um arquivo sem carregar tudo na memória, separar linhas inválidas e testar a transformação em uma função isolada. As revisões indicadas são F05, F07, F08 e F11.
+
+As entradas são recomendações. O catálogo deve manter acesso direto às aulas e um histórico por curso, edição e perfil. Os tempos abaixo incluem prática e projetos e são estimativas de autoria. Validar com iniciantes antes de anunciar duração.
+
+## 1 · Lógica de programação e pensamento computacional
+
+**Primeira sequência em prévia** · 12 aulas, quatro projetos, 48 etapas por idioma, 8 h 35 min estimadas. Aulas na ordem abaixo, com um projeto ao fim de cada módulo. A execução começa com exemplos resolvidos, passa por correções e chega à construção das próprias regras. Cada projeto pede um registro fora da bancada para separar a capacidade de explicar da habilidade de operar a interface.
+
+### L01 · Como uma decisão muda a próxima · 1 h 50 min
+
+Sem pré-requisito de programação. Material de apoio sugerido para todas as aulas de lógica — papel e lápis ou um editor de texto.
+
+- **01.01** · Prever quem embarca, avançar uma instrução, voltar e mudar a ordem da fila. Identificar duas viagens com o mesmo total e passageiros diferentes.
+- **01.02** · Separar dados de entrada, regras, saídas e detalhes dispensáveis. Ordenar ações de acordo com a informação que cada uma usa.
+- **01.03** · Ler uma atribuição, identificar o valor anterior e conferir a soma de vagas e passageiros após cada ação.
+- **P01 · Passagem de plantão.** Entregar um teste de mesa e instruções para uma segunda fila. A pessoa que lê deve chegar aos mesmos saldos sem perguntar o que fazer quando um grupo não cabe.
+
+### L02 · Condições e prioridade · 2 h 10 min
+
+Requer o registro de estado de L01. Agora o aluno altera o procedimento.
+
+- **02.01** · Comparar “caber” com “sobrar espaço”. Reproduzir o erro no limite exato e corrigir a comparação.
+- **02.02** · Prever combinações de tamanho e bilhete. Trocar OU por E e explicar como a negação muda uma decisão.
+- **02.03** · Investigar uma regra que nunca é consultada. Ordenar as verificações e transferir a ideia para descontos no cinema.
+- **P02 · Bilheteria.** Começar com a lista vazia. Aceitar soluções equivalentes. Exigir exemplos que isolem bilhete e capacidade e uma descrição que dispense os nomes dos controles.
+
+### L03 · Repetição e contagem · 2 h 10 min
+
+Requer as condições de L02 e o saldo de L01.
+
+- **03.01** · Testar uma lista vazia e um primeiro grupo grande demais. Apontar o que garante que um atendimento termina.
+- **03.02** · Acompanhar chamadas, grupos aceitos e pessoas em três colunas. Reconciliar o total por duas contas independentes.
+- **03.03** · Comparar passar ao próximo com encerrar. Distinguir “esperou” de “nem foi chamado”.
+- **P03 · Última partida.** Montar a política de reservas e apresentar dois relatórios para a mesma fila. Explicar qual alteração permite ocupar as duas últimas vagas e quem ganha prioridade.
+
+### L04 · Depuração, funções e transferência · 2 h 25 min
+
+Requer o percurso de uma lista de L03. A partir daqui, o aluno escolhe o que testar.
+
+- **04.01** · Achar a primeira divergência apesar do total correto. Reduzir a fila a um contraexemplo de um grupo e guardar um teste de regressão.
+- **04.02** · Definir uma função por parâmetros e resposta. Separar consultar de atualizar. Descobrir por que a função precisa mudar se os lugares tiverem de ser contíguos.
+- **04.03** · Isolar uma condição de cada vez, combinar pedidos para revelar erros de saldo e identificar entradas que a simulação não representa.
+- **P04 · Kits da escola.** Entregar pseudocódigo próprio, saldos por turma, três casos inéditos e uma explicação da mudança de política. Conferir o primeiro cenário na bancada e resolver a mudança à mão. Reservar uma nova fila para a revisão por outra pessoa.
+
+### Próxima expansão de lógica
+
+A prévia cobre decisões sobre filas. Para avaliar se o aluno consegue criar o próprio processo de repetição, precisamos de exercícios nos quais ele controle também a inicialização, o avanço e a parada.
+
+- **L05 · Algoritmos em uma tela vazia.** Após P04, construir instruções com atribuição, decisão e repetição em um editor visual. Mostrar memória antes e depois, permitir pausa e limitar execuções sem avanço. Exercício de busca da primeira vaga contígua e projeto de distribuição de armários.
+- **L06 · Coleções e estratégias.** Após L05, procurar um código ausente, identificar duplicatas, comparar duas estratégias pelo número de leituras e verificar quando ordenar mudaria o resultado. Projeto de conferência de uma devolução de livros com lista incompleta, duplicatas e duas ordens de chegada. Pedir uma solução inédita sem barco, modelo pronto ou nomes de operações sugeridos.
+
+## 2 · Python — Fundamentos da linguagem
+
+**Planejamento** · 46 h estimadas. Entrada por P04 ou diagnóstico equivalente. Cada módulo parte do anterior, exceto quando a dependência está indicada. O aluno começa em um editor no navegador. Ao final reproduz o programa em uma pasta local. Não exigir instalação para as primeiras aulas.
+
+1. **F01 · Ler um programa — 2 h.** Partir de duas decisões escritas em português. Prever a ordem de execução, diferenciar expressão, instrução e saída. Corrigir uma linha com erro de sintaxe e outra com nome inexistente. Entregar uma explicação da linha que falhou.
+2. **F02 · Valores e nomes — 3 h.** Associar nomes a objetos, converter texto e preservar zeros em identificadores. Comparar inteiros, decimais, booleanos, strings e None. Exercício de recibo com quantidade vazia, código 007 e preço em centavos. Testar o que acontece ao trocar o tipo.
+3. **F03 · Decisões e laços — 4 h.** Implementar as regras de L03 com if, elif, for, while, break e continue. Depurar um laço sem avanço e um erro de fronteira. **Projeto de embarque** em arquivo vazio, com casos de igualdade, fila vazia e reserva interrompida.
+4. **F04 · Coleções e referências — 5 h.** Selecionar lista, tupla, conjunto ou dicionário. Praticar índices, fatias, desempacotamento e cópias. Visualizar duas variáveis apontando para a mesma lista e encontrar uma mutação indesejada. Entregar um catálogo que preserve a ordem e detecte códigos repetidos.
+5. **F05 · Funções e escopo — 4 h.** Requer F03 e F04. Separar cálculo de exibição, retorno de efeito colateral, parâmetros posicionais de nomeados. Corrigir argumento padrão mutável. Escrever funções pequenas com documentação, anotações de tipo e testes de exemplo. **Projeto de reservas** com políticas intercambiáveis.
+6. **F06 · Falhas e diagnóstico — 3 h.** Ler um traceback de baixo para cima. Reproduzir, reduzir e corrigir um erro. Tratar exceções específicas, propagar as demais e testar uma pré-condição. Entregar uma mensagem clara com indicação da linha problemática e sem dados sensíveis.
+7. **F07 · Texto, arquivos e recursos — 4 h.** Requer F05 e F06. Trabalhar com pathlib, codificação, quebras de linha, with, CSV e JSON. Lidar com separador em campo entre aspas, arquivo vazio e caracteres acentuados. Entregar ida e volta do arquivo com contagem preservada.
+8. **F08 · Iteração e memória — 4 h.** Comparar lista, compreensão, iterador e gerador. Observar consumo único, produzir lotes com yield e encerrar a leitura antecipadamente. **Projeto de leitura incremental** com gerador que falha se o leitor consumir mais registros do que precisa.
+9. **F09 · Módulos e ambiente — 4 h.** Após F07, separar módulo, pacote e ponto de entrada. Reproduzir uma importação incorreta, criar ambiente virtual, instalar dependências isoladas e registrar versões. Entregar instruções testadas em uma pasta vazia. Oferecer um kit local para o que o navegador não reproduz.
+10. **F10 · Modelar comportamento — 4 h.** Após F05 e F09, comparar um dicionário, uma função e uma classe. Criar uma dataclass, proteger um saldo e compor regras sem estado global. Explicar quando uma função simples já resolve o problema. Testar dois estoques independentes.
+11. **F11 · Testes e manutenção — 4 h.** Requer F08 a F10. Escrever casos parametrizados, usar diretórios temporários, isolar relógio e arquivos, registrar erros com logging. Introduzir uma falha proposital e mostrar qual teste a detecta. Revisar nomes e responsabilidades de funções.
+12. **F12 · Projeto de conclusão — 5 h.** Criar uma ferramenta de empréstimos a partir de uma pasta vazia. Receber movimentações, recusar devoluções impossíveis, preservar registros válidos e exportar saldo e rejeições. Entregar módulos, instruções, exemplos e testes. Uma segunda pessoa executa o projeto e altera a política de renovação sem modificar o leitor.
+
+**Bancadas a desenvolver.** Memória e referências em F04, pilha de chamadas em F05, depurador em F06 e arquivos em F07. Ajudas em três níveis — pergunta, pista e exemplo análogo. Nos projetos, o editor abre vazio. Testes adicionais verificam valores devolvidos, efeitos e arquivos com dados novos. Comparar a implementação do aluno por comportamento observável.
+
+## 3 · Python para dados
+
+**Planejamento** · 54 h estimadas. Requer o projeto F12 ou a demonstração equivalente do diagnóstico. Para D04, oferecer uma revisão de SELECT, JOIN e GROUP BY com acesso às aulas de SQL de Engenharia de Dados. O fio condutor é um serviço de bicicletas compartilhadas. Estações enviam eventos atrasados, arquivos corrigidos e leituras em fusos diferentes. O aluno deve informar quando a rede ficou sem bicicletas e o grau de confiança nessa resposta.
+
+1. **D01 · Pergunta, granularidade e contrato — 3 h.** Identificar o que representa uma linha, escolher chave, unidade, fuso e instante de corte. Comparar evento de retirada com fotografia do estoque. Escrever três perguntas que os dados não respondem e definir a saída diária por estação.
+2. **D02 · Arquivos imperfeitos — 4 h.** Após D01, ler CSV, JSON e JSON Lines, preservar identificadores e validar cabeçalhos, nulos e tipos. Separar registro inválido de arquivo ilegível. Entregar contagens por motivo, origem e linha com reconciliação do total recebido.
+3. **D03 · APIs — 4 h.** Após D02, usar respostas locais paginadas com cursor, repetição, falha temporária e ausência de campo. Simular timeout, limite de tentativas e retorno parcial. **Projeto de coleta** com retomada após a segunda página e prova de que repetir a coleta não duplica eventos.
+4. **D04 · SQL e Python — 4 h.** Após D02 e a revisão de SQL, usar conexão local, consulta parametrizada e transação. Comparar filtrar na origem com trazer tudo. Testar rollback de uma carga interrompida. Entregar agregado por estação sem multiplicar viagens por tarifas.
+5. **D05 · NumPy — 4 h.** Após D02, inspecionar shape e dtype, usar máscaras, operações vetorizadas e broadcasting. Comparar fatia e cópia. Calcular ocupação com capacidade zero e leitura ausente. Confrontar os resultados com um laço simples em uma amostra pequena.
+6. **D06 · pandas — 5 h.** Requer D04 e D05. Selecionar, converter tipos, tratar datas, combinar tabelas, agrupar e usar janelas. Testar cardinalidade de join e horário de verão. **Projeto de conciliação** entre viagens e saldo observado, com relatório das estações que não fecham.
+7. **D07 · Arrow e Parquet — 4 h.** Após D06, declarar esquema, inspecionar metadados, escolher colunas, comparar compressão e particionamento. Exercício com um mês de tipos divergentes. Entregar arquivos relidos, comparar nulos e demonstrar o efeito de particionar por uma chave de alta cardinalidade.
+8. **D08 · Polars e planos de execução — 4 h.** Após D07, portar uma transformação, comparar execução imediata e lazy, localizar filtros e projeções no plano. Verificar igualdade após ordenar, padronizar nulos e declarar tolerâncias numéricas. Justificar a escolha de biblioteca para uma segunda equipe.
+9. **D09 · Volume e custo — 4 h.** Após D08, gerar dados em escala configurável, ler em lotes e medir tempo, memória e bytes processados. Comparar média global com média de médias em lotes desiguais. Entregar execução com limite de memória e resultados equivalentes em dois tamanhos.
+10. **D10 · Qualidade e observabilidade — 4 h.** Requer D03 e D06. Introduzir atrasos, duplicatas, chaves órfãs e estações silenciosas. Medir cobertura e atraso. Justificar um threshold e demonstrar tanto um alerta excessivo quanto uma falha silenciosa. Entregar decisão de publicar ou reter com evidências.
+11. **D11 · Incremental e recuperação — 5 h.** Requer D07, D09 e D10. Definir chave de reprocessamento, marcador de avanço, tratamento de correções e escrita temporária. Interromper entre escrita e confirmação, retomar, verificar idempotência e comparar com a reconstrução completa.
+12. **D12 · Projeto de conclusão — 9 h.** Integrar histórico em arquivo, cadastro SQL e eventos paginados. Publicar uma tabela diária em Parquet, uma consulta de conferência e um relatório de intervalos sem cobertura. Receber uma correção tardia, refazer somente o necessário e provar que o histórico indevido não reapareceu. Entregar código, contratos, testes, relatório, instruções de recuperação e limitações da métrica.
+
+**Dois tamanhos de laboratório.** Uma amostra determinística pequena deve permitir inspeção manual e correção automática. Um gerador local oferece escala ajustável para medir desempenho. Apresentar o tamanho, as versões e o computador usados. Avaliar equivalência, limites e justificativas. A velocidade de um equipamento específico não define a aprovação.
+
+## Critérios de aprendizagem e publicação
+
+- **Antes de programar** · Peça uma previsão. No exemplo guiado o aluno vê os operandos e o resultado. No exercício seguinte, uma regra está errada. No projeto ele precisa escolher as etapas, escrever uma explicação e responder a uma mudança que invalida a resposta decorada.
+- **Correção automática** · Validar decisões intermediárias, resultados e casos alternativos. Mostrar a primeira diferença com as entradas usadas. Incluir vazios, limites, combinações e uma segunda solução aceitável. Evitar atribuir domínio pela simples execução do exemplo.
+- **Revisão dos projetos** · Usar quatro critérios de 0 a 2 pontos cada — clareza da regra, execução correta, cobertura dos testes e adaptação a uma mudança. Zero indica falta de evidência, um indica que houve ajuda e dois indicam trabalho independente. Para recomendar avanço, buscar pelo menos sete pontos, com dois em execução e adaptação. Repetir apenas o exercício associado ao critério frágil. Rubrica para o piloto, sem bloqueio automático ou emissão de certificado.
+- **Revisão editorial** · Um segundo autor executa cada projeto a partir do enunciado e revisa as duas línguas. Em seguida, observar iniciantes resolvendo uma variação sem pistas. Registrar em conjunto onde hesitaram, tempo por módulo e que explicação faltou. Não registrar nomes ou respostas individuais neste repositório.
+- **Publicação** · Exigir paridade de conteúdo PT/EN, teclado, largura de 320 px, três temas, retomada por perfil e isolamento entre cursos. Manter a edição como prévia até a revisão. Os roteiros e critérios não substituem evidência de uso com alunos.
+
+## Implementação e custo
+
+Cada curso terá manifesto e histórico próprios. Usar as chaves logic, python-foundations e applied-python-data. Somente a primeira está implementada nesta formação. A oficina usa python-for-data. Não reaproveitar essa chave para o conteúdo avançado. As unidades usam Markdown nos dois idiomas com atividades compartilhadas em JSON. Novos recursos entram no registro do motor e na galeria de autoria.
+
+O simulador de lógica interpreta uma lista limitada de regras. Os programas Python devem rodar em worker isolado, com interrupção e limites de saída. Começar cada laboratório com dados fictícios locais. Oferecer respostas de API gravadas ou sintéticas e banco local descartável. Para pacotes que não couberem no navegador, testar primeiro uma versão reduzida e distribuir um kit de terminal com dependências fixadas. Validar tamanho, licenças e compatibilidade antes de incluir uma biblioteca no portal. Não exigir conta, chave de API ou nuvem para os exercícios.
+
+A próxima entrega é L05. Em seguida, L06 e piloto de transferência. Para Fundamentos, construir F01 a F03 e validar o editor vazio antes de expandir. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).

@@ -39,7 +39,7 @@ export function discover(index,units,save){
     items.push({unit,title,progressKey:progressKey??unit,optional:optional||undefined,type:unit==='X01'?'practice':unit.startsWith('P')?'project':'lesson'})
     for(const b of units[unit]){
       // Only self-contained activities. Handoff requires evidence from earlier steps.
-      if(!b.title||!(b.kind||['sql','python'].includes(b.type)||b.preset==='incident'))continue
+      if(!b.title||!(b.kind||['sql','python'].includes(b.type)||b.preset==='incident'||b.type==='logic'&&b.assessed))continue
       const tool=b.kind||b.type
       items.push({unit,title:b.title,type:'lab',activity:b.id,tool})
       save(id+'/'+edition+'/labs/'+unit+'-'+b.id,b)

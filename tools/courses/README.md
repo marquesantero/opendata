@@ -6,7 +6,16 @@ Use Node 22 e Python 3 na raiz do repositório. O compilador usa apenas a biblio
 - `node tools/courses/check.mjs` testa o compilador sem navegador. `make course-check` inclui Chromium, Playwright e axe. Para um ambiente novo, use a preparação de navegador descrita em [Operação](../../OPERACAO.md).
 - O servidor local expõe a prévia compilada e o portal estático de referência em `/portal/`. Os arquivos em courses e framework ficam fora do site publicado. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
 
-## Conferir Python para dados
+## Conferir Lógica
+
+Abra a [travessia em português](http://127.0.0.1:19487/#/pt/logic/2026.12/01.01/step-2), o [projeto em inglês](http://127.0.0.1:19487/#/en/logic/2026.12/P02/step-2) ou a [grade](http://127.0.0.1:19487/#/pt/courses/logic/2026.12). Veja [o primeiro exemplo guiado](../../courses/logic/2026.12/01.01/blocks.json) e [um exercício com correção](../../courses/logic/2026.12/03.03/blocks.json).
+
+- O bloco `logic` usa `trace` para acompanhar a execução e `edit` para testar uma lista de até seis regras. Cada regra contém condição e ação. A primeira condição verdadeira decide. Sem correspondência, o grupo espera.
+- Em `sample` e `cases`, use `capacity` de 1 a 8 e `groups` com até oito pares de tamanho (1 a 9) e bilhete (booleano). A fila vazia é válida. Em edição, forneça ao menos dois casos além da amostra. Inclua um cenário que exponha o erro inicial.
+- As políticas são `space` (capacidade, todos com bilhete), `tickets` (exigir bilhete e espaço) e `queue` (encerrar no primeiro grupo com bilhete que não couber). Consulte as [condições e ações](../../framework/components/logic-model.mjs). A interface só oferece as condições aplicáveis à política.
+- Rode `node tools/courses/check-logic.mjs` para conferir saldos, soluções alternativas e dados inválidos. O teste [course-logic](../sql-web/course-logic.mjs) usa a prévia temporária de `make course-check`. Para uma nova política, inclua uma segunda solução correta, um caso de fronteira e uma divergência observável.
+
+## Conferir Primeiros passos com Python
 
 A [edição em português](http://127.0.0.1:19487/#/pt/courses/python-for-data/2026.12) e a [edição em inglês](http://127.0.0.1:19487/#/en/courses/python-for-data/2026.12) usam o mesmo [manifesto](../../courses/python-for-data/2026.12/course.json). Para criar uma aula sem adaptar uma oficina antiga, veja [o primeiro programa](../../courses/python-for-data/2026.12/01.01/pt.md) e os [blocos correspondentes](../../courses/python-for-data/2026.12/01.01/blocks.json). No [projeto de rotas](../../courses/python-for-data/2026.12/P02/blocks.json), a função recebe entradas alternativas.
 

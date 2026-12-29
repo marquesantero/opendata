@@ -1,11 +1,12 @@
 import {el,link,button} from './dom.mjs'
 import {sandbox,examples,owner,shelf,getBook} from './study.mjs'
+import {ferry} from './ferry.mjs'
 import {observatoryArt,portArt,sqlArt} from './art.mjs'
 import {registry} from './registry.mjs'
 
 const key=c=>c.id+'/'+c.edition
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
-const toolName=type=>({sql:'SQL',python:'Python'})[type]
+
 const scene=art=>{
   const source=art.includes('xmlns=')?art:art.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')
   // Trusted portal illustrations only. Course content is rendered as text.
@@ -21,7 +22,7 @@ function latest(catalog){
   }
   return [...map.values()]
 }
-const artwork=c=>c.id==='data-engineering'?portArt:c.id==='analytics'?observatoryArt:sqlArt
+const artwork=c=>c.id==='data-engineering'?portArt:c.id==='analytics'?observatoryArt:c.id==='logic'?ferry():sqlArt
 function panel(title,body,art,level='h1'){
   return el('div','panorama',el('div','intro',el(level,'',title),el('p','',body)),scene(art))
 }
@@ -33,6 +34,7 @@ function line(title,meta,url,tag=''){
 }
 
 export async function directory({lang,t,signal,catalog,load,portalRoot,route,edition,unit,extra}){
+  const toolName=type=>({sql:'SQL',python:'Python',logic:t('Lógica','Logic')})[type]
   const root='#/'+lang+'/'
   const portal=portalRoot+root
   const page=el('section','directory')
@@ -157,7 +159,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   if(route==='search'||route==='lab'){
     const labs=route==='lab'
     const groups=await (labs?labIndex():searchIndex())
-    page.append(labs?panel(t('Laboratório','Lab'),t('Escolha um exercício e teste sua solução no navegador. Aqui você pode errar e recomeçar sem alterar o progresso do curso.','Pick an exercise and try your solution in the browser. You can start over without changing your course progress.'),observatoryArt):el('h1','',t('Buscar','Search')))
+    page.append(labs?panel(t('Laboratório','Lab'),t('Teste regras de embarque, escreva uma consulta ou rode um programa. Aqui você pode recomeçar sem alterar seu progresso no curso.','Try boarding rules, write a query or run a program. Start over whenever you like without changing your course progress.'),observatoryArt):el('h1','',t('Buscar','Search')))
     const rows=[]
     const byCourse=new Map(groups.map(group=>[key(group),group.items]))
     for(const c of catalog){
@@ -295,7 +297,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   page.append(grid)
   const shortcut=link('',root+'lab','labDoor')
   shortcut.append(scene(coast()),el('div','',el('h2','',t('Só quer praticar?','Just here to practice?')),
-    el('p','',t('Teste uma consulta SQL ou rode um programa em Python no navegador.','Try a SQL query or run Python in your browser.'))),
+    el('p','',t('Pratique lógica, Python e SQL direto no navegador.','Practice logic, Python and SQL in your browser.'))),
     el('strong','',t('Abrir laboratório →','Open lab →')))
   page.append(shortcut)
   await resources()

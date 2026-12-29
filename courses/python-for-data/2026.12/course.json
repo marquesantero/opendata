@@ -4,16 +4,16 @@
   "edition": "2026.12",
   "status": "preview",
   "title": {
-    "pt": "Python para dados",
-    "en": "Python for Data"
+    "pt": "Primeiros passos com Python",
+    "en": "First Steps with Python"
   },
   "goal": {
     "pt": "Comece somando duas entregas. Aos poucos, escreva um programa que lê um arquivo CSV da Cesta do Bairro, separa lotes repetidos e calcula quantas caixas cada equipe pode distribuir.",
     "en": "Start with two deliveries. Build up to a program that reads a Neighborhood Pantry CSV file, identifies duplicate batches and tells each team how many boxes it can distribute."
   },
   "prerequisites": {
-    "pt": "Você pode começar sem ter programado. Basta abrir as aulas no navegador.",
-    "en": "No coding experience needed. All you need is a browser."
+    "pt": "Oficina introdutória. Se decisões e repetições ainda são novidade, comece por Lógica de programação e pensamento computacional.",
+    "en": "Introductory workshop. If decisions and loops are new to you, start with Programming Logic and Computational Thinking."
   },
   "minutes": 620,
   "units": [

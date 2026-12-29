@@ -24,11 +24,13 @@ async function tab(){
   })
   return p
 }
+const logicLabs=(await (await fetch(base+'content/pt/labs.json')).json()).find(c=>c.id==='logic').items.length
+assert(logicLabs>0)
 async function measure(path,scale){
   const page=await tab()
   const requests=[]
   page.on('request',r=>requests.push(new URL(r.url()).pathname))
-  if(scale!==2)await page.route('**/content/*/{catalog,search,labs}.json',async route=>{
+  if(scale!==3)await page.route('**/content/*/{catalog,search,labs}.json',async route=>{
     const original=await route.fetch()
     const data=await original.json()
     const more=Array.from({length:Math.max(0,scale-data.length)},(_,n)=>({...data[0],id:'test-'+n}))
@@ -46,7 +48,7 @@ async function measure(path,scale){
   }else{
     assert(!requests.some(s=>s.endsWith('/index.json')||s.includes('/components/')))
     if(path.endsWith('/courses'))assert.equal(await page.locator('.volume').count(),scale)
-    else assert.ok(await page.locator('.listing').count()>=scale*20)
+    else assert.equal(await page.locator('.listing').count(),scale===1?23:scale===2?23+logicLabs:23+logicLabs+36+(scale-3)*23)
   }
   console.log(path,scale,metrics)
   await page.close()
@@ -67,8 +69,8 @@ try{
     }
     await go('courses','.volume')
     await p.evaluate(axe)
-    assert.equal(await p.locator('.volume').count(),3)
-    assert.equal(await p.locator('.volume svg').count(),3)
+    assert.equal(await p.locator('.volume').count(),4)
+    assert.equal(await p.locator('.volume svg').count(),4)
     await p.keyboard.press('/')
     await p.waitForSelector('.finder input:focus')
     assert.equal(await p.locator('.finder select:last-of-type option').count(),7)
@@ -177,7 +179,7 @@ try{
     for(const route of ['home','lab'])await measure('portal/navegacao.html'+prefix+route,1)
     for(const route of ['courses','lab']){
       const a=await measure(prefix+route,1)
-      for(const scale of [2,16]){
+      for(const scale of [2,3,16]){
         const b=await measure(prefix+route,scale)
         assert.equal(b.requests,a.requests)
         assert(b.bytes>a.bytes&&b.bytes-a.bytes<8000*(scale-1))

@@ -1,0 +1,261 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Há quatro lugares e chegam seis pessoas sem bilhete. O que fazer?",
+      "en": "There are four seats and six people arrive without tickets. What should we do?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Passar ao próximo grupo",
+          "en": "Move to the next group"
+        },
+        "feedback": {
+          "pt": "A prioridade é das reservas. O tamanho só importa após verificar o bilhete.",
+          "en": "Reservations have priority. Size only matters once the ticket is checked."
+        }
+      },
+      {
+        "label": {
+          "pt": "Encerrar a fila",
+          "en": "Close the line"
+        },
+        "feedback": {
+          "pt": "O grupo que interrompe a fila precisa ter bilhete.",
+          "en": "A group must hold a ticket to stop the line."
+        }
+      }
+    ]
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Uma vaga, duas pessoas esperando",
+      "en": "One seat, two people waiting"
+    },
+    "mode": "trace",
+    "policy": "queue",
+    "sample": {
+      "capacity": 4,
+      "groups": [
+        [
+          6,
+          false
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "missing",
+        "wait"
+      ],
+      [
+        "fits",
+        "board"
+      ],
+      [
+        "always",
+        "close"
+      ]
+    ],
+    "cases": [],
+    "hint": {
+      "pt": "Observe o grupo em destaque e confira os lugares livres.",
+      "en": "Check the highlighted group and the available seats."
+    },
+    "feedback": {
+      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
+      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+    }
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Quantos grupos a equipe chegou a chamar?",
+      "en": "How many groups did the crew actually call?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "A está sem bilhete. B embarca. C tem bilhete e precisa de dois lugares.",
+      "en": "A has no ticket. B boards. C has a ticket and needs two seats."
+    },
+    "feedback": {
+      "pt": "C encerra a fila. D não chegou a ser avaliado, embora coubesse.",
+      "en": "C stops the line. D was never evaluated, even though the group would fit."
+    }
+  },
+  "repair": {
+    "type": "logic",
+    "title": {
+      "pt": "A ordem das reservas",
+      "en": "Reservation order"
+    },
+    "mode": "edit",
+    "policy": "queue",
+    "sample": {
+      "capacity": 4,
+      "groups": [
+        [
+          6,
+          false
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "missing",
+        "wait"
+      ],
+      [
+        "fits",
+        "board"
+      ],
+      [
+        "always",
+        "wait"
+      ]
+    ],
+    "cases": [
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 5,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            5,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 2,
+        "groups": []
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            1,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            5,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 6,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      }
+    ],
+    "hint": {
+      "pt": "Se a primeira e a segunda regras falharam, o grupo tem bilhete e não cabe. O que acontece com a fila?",
+      "en": "If both earlier rules failed, the group has a ticket and cannot fit. What happens to the line?"
+    },
+    "feedback": {
+      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
+      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+    }
+  }
+}

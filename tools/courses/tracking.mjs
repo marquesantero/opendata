@@ -40,7 +40,7 @@ export function tracking(index,units){
     const required=compatible&&equivalents[id]&&equivalents[id].every(x=>checks.includes(x))?equivalents[id]:checks
     const drafts={}
     for(const part of parts){
-      if(part.kind||['python','sql'].includes(part.type))drafts[part.id]='code'
+      if(part.kind||['python','sql','logic'].includes(part.type))drafts[part.id]='code'
       if(part.preset==='handoff')drafts[part.id]='notes'
     }
     rules[key]={checks,required,drafts,optional:!!rules[key]?.optional,practice:key!==id,

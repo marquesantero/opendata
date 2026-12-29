@@ -2,7 +2,7 @@
 
 Plano de reestruturação · 28/12/2026 · [Roadmap](ROADMAP.md) · [Pesquisa de produto](docs/oferta-de-cursos.md) · [Arquitetura de contas](ARQUITETURA.md)
 
-A [prévia local](tools/courses/README.md) reúne Engenharia de Dados e Python para dados em português e inglês. O [roadmap](ROADMAP.md#14--conversão-custos-e-publicação) separa a validação técnica da decisão de publicar.
+A [prévia local](tools/courses/README.md) reúne Engenharia de Dados, Lógica de programação e pensamento computacional e Primeiros passos com Python em português e inglês. O [roadmap](ROADMAP.md#14--conversão-custos-e-publicação) separa a validação técnica da decisão de publicar.
 
 ## O que muda para quem ensina e para quem estuda
 
@@ -98,9 +98,9 @@ O [teste do portal](tools/sql-web/check-learning.mjs) cobre os três contadores 
 
 Na [prévia multicurso](http://127.0.0.1:19487/?etapa=13#/pt), a marca Open Data leva à última prática. **Cursos** mostra uma capa por curso. A ficha reúne objetivo, duração, pré-requisitos, sequência e seleção de edição. Abrir a ficha ou mudar de idioma preserva a posição. **Meu aprendizado** mostra separadamente cada edição em que houve atividade, com a última tentativa, as conclusões e as revisões. Escolher **Continuar** muda a ordem de retomada sem alterar a revisão do backup, as respostas ou a data de conclusão.
 
-Em Engenharia de Dados, as barras de Meu aprendizado contam as 78 unidades essenciais. Em Python para dados, contam as 15 aulas e os três projetos. A ficha apresenta as aulas opcionais junto à área correspondente e mantém a atividade extra em uma seção própria.
+Em Engenharia de Dados, as barras de Meu aprendizado contam as 78 unidades essenciais. Em Lógica, contam 12 aulas e quatro projetos. Em Primeiros passos com Python, contam as 15 aulas e os três projetos. A ficha apresenta as aulas opcionais junto à área correspondente e mantém a atividade extra em uma seção própria.
 
-O [compilador](tools/courses/discovery.mjs) prepara resumos em PT e EN. A entrada lê o catálogo e a biblioteca. A busca e o Laboratório consultam títulos, tipos, ferramentas e destinos. A lista de retomadas combina esse índice com marcadores locais do perfil, sem ler rascunhos de outros cursos. O Laboratório da edição 2026.12 oferece 23 atividades independentes. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
+O [compilador](tools/courses/discovery.mjs) prepara resumos em PT e EN. A entrada lê o catálogo e a biblioteca. A busca e o Laboratório consultam títulos, tipos, ferramentas e destinos. A lista de retomadas combina esse índice com marcadores locais do perfil, sem ler rascunhos de outros cursos. O Laboratório da edição 2026.12 reúne 23 atividades de Engenharia de Dados, oito de Lógica e 36 de Primeiros passos com Python. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
 
 A Biblioteca conecta quatro notebooks, 61 módulos e seis trilhas aos exercícios. Os módulos apontam para as aulas da edição. O mapa do portal e o plano semanal continuam disponíveis em outra aba. Na prévia, esses destinos usam o portal estático local. A leitura do notebook no GitHub exige abrir o link externo. Uma compilação pública continua exigindo aprovação editorial de todo o conteúdo. Os exemplos de Análise de Dados e da edição 2027.01 existem apenas no ensaio local.
 
@@ -112,11 +112,11 @@ Em 28/12/2026, o [teste de navegação](tools/sql-web/course-catalog.mjs) abriu 
 - **Cursos no motor**. Com uma, duas e 16 ofertas, houve 25 requisições em cada abertura. Em português foram 189.925, 190.171 e 193.634 bytes. Em inglês foram 189.813, 190.035 e 193.162 bytes.
 - **Laboratório no motor**. Na mesma ordem, foram 25 requisições por abertura e 186.265, 189.538 e 235.398 bytes em português. Em inglês foram 186.177, 189.362 e 233.990 bytes.
 
-Na etapa 13, o teste multiplicava os resumos de uma oferta. A partir da etapa 15, a referência com uma oferta isola Engenharia de Dados, a medição com duas usa o catálogo real da prévia e a de 16 completa a lista com cópias de teste de IDs diferentes. Ele falha se aumentar o número de requisições, se cada cópia acrescentar 8.000 bytes ou mais em média ou se a navegação inicial pedir aula, editor ou runtime. Essa simulação mede o crescimento dos índices. A adequação dos títulos e a facilidade de encontrar um curso diferente ainda dependem do [ensaio com pessoas](PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso).
+Na etapa 13, o teste multiplicava os resumos de uma oferta. Na etapa 16, o teste abre uma oferta de Engenharia de Dados, acrescenta Lógica na segunda medição, usa o catálogo real de três ofertas na terceira e completa a lista até 16 com cópias de IDs diferentes. Ele falha se aumentar o número de requisições, se cada cópia acrescentar 8.000 bytes ou mais em média ou se a navegação inicial pedir aula, editor ou runtime. Essa simulação mede o crescimento dos índices. A adequação dos títulos e a facilidade de encontrar um curso diferente ainda dependem do [ensaio com pessoas](PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso).
 
-## Python para dados
+## Primeiros passos com Python
 
-A [edição 2026.12](courses/python-for-data/2026.12/course.json) parte de uma rede fictícia de coleta de alimentos. Quem nunca programou começa executando uma linha pronta. Cada editor traz tudo de que precisa para rodar sozinho. A instrução anterior continua visível ao voltar à etapa durante a sessão. Os exemplos usam nomes curtos de campos em inglês, explicados na aula. Os códigos, as entradas e as saídas são iguais nos dois idiomas.
+A [edição 2026.12](courses/python-for-data/2026.12/course.json) parte de uma rede fictícia de coleta de alimentos. A oficina opcional permite experimentar a linguagem após a primeira prática de lógica. A [formação](FORMACAO.md) reserva a aprendizagem sistemática da linguagem para um curso próprio. Cada editor traz tudo de que precisa para rodar sozinho. A instrução anterior continua visível ao voltar à etapa durante a sessão. Os exemplos usam nomes curtos de campos em inglês, explicados na aula. Os códigos, as entradas e as saídas são iguais nos dois idiomas.
 
 1. **01.01 a P01** · Ler a saída, alterar uma quantidade, localizar um nome errado e preservar zeros em códigos. O projeto pede um plano de viagens para uma van de seis caixas e uma nova decisão quando a carga muda.
 2. **02.01 a P02** · Acompanhar índices, decisões, laços, funções e médias. Planejar viagens por endereço. O avaliador usa quatro listas adicionais. Somar as caixas antes de considerar os endereços dá uma resposta incorreta para duas cargas de uma caixa.
@@ -126,4 +126,12 @@ A [edição 2026.12](courses/python-for-data/2026.12/course.json) parte de uma r
 
 **Evidência e limites.** O [teste de navegador](tools/sql-web/course-python.mjs) aplica as [correções de referência](tools/courses/python-solutions.json) somente no ambiente isolado do portal. Verifica as duas traduções, a igualdade dos programas e a saída das soluções. Nos exercícios iniciais a correção compara a saída do exemplo. Nos projetos P02 e P03 há ainda chamadas com entradas diferentes, que rejeitam uma função que sempre devolva o mesmo número. O aluno guarda o arquivo final e o texto de passagem de turno. O navegador não avalia o recado nem confirma uma entrega real.
 
-**Revisão editorial.** A autoria está identificada como Open Data. A pessoa responsável pela revisão deve ser registrada quando aceitar a tarefa. A [rodada com participantes](PILOTO.md#python-para-dados) e a aprovação para publicar continuam abertas. Os perfis de teste usam somente armazenamento local. Este curso não cria matrícula remota.
+**Revisão editorial.** A autoria está identificada como Open Data. A pessoa responsável pela revisão deve ser registrada quando aceitar a tarefa. A [rodada com participantes](PILOTO.md#primeiros-passos-com-python) e a aprovação para publicar continuam abertas. Os perfis de teste usam somente armazenamento local. Este curso não cria matrícula remota.
+
+## Lógica de programação e pensamento computacional
+
+O [manifesto](courses/logic/2026.12/course.json) organiza quatro módulos de três aulas e um projeto cada. As [instruções de autoria](tools/courses/README.md#conferir-lógica) descrevem o bloco de lógica. A [formação](FORMACAO.md) detalha os objetivos da prévia e das próximas unidades.
+
+O motor carrega a [ilustração](framework/ferry.mjs) no catálogo e busca o [simulador](framework/components/logic.mjs) quando uma etapa o utiliza. Em modo de leitura, a previsão ou a pergunta ao lado vale para o progresso. Em edição, a própria solução é avaliada e as regras podem ser retomadas no perfil local. A posição da animação e a fila experimental são temporárias. A prática avulsa não altera o curso.
+
+Cada passo guarda a decisão e o saldo naquele instante. Voltar seleciona outro estado do histórico. Alterar a entrada ou a lista de regras inicia uma nova execução. Os testes verificam o primeiro desvio por grupo com uma implementação independente das regras do aluno. A bancada não interpreta código livre, não avalia o texto do projeto e não depende de conta ou serviço externo.

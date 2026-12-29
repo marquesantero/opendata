@@ -1,0 +1,230 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual teste isola a exigência de bilhete?",
+      "en": "Which test isolates the ticket requirement?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Quatro pessoas sem bilhete",
+          "en": "Four people without a ticket"
+        },
+        "feedback": {
+          "pt": "O espaço já impediria a entrada. O erro no bilhete poderia passar despercebido.",
+          "en": "Capacity alone blocks boarding. A ticket bug could go unnoticed."
+        }
+      },
+      {
+        "label": {
+          "pt": "Duas pessoas sem bilhete",
+          "en": "Two people without a ticket"
+        },
+        "feedback": {
+          "pt": "Há espaço. Só a falta do bilhete impede o embarque.",
+          "en": "They fit. The missing ticket is the sole reason to wait."
+        }
+      }
+    ]
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Embarque seguro",
+      "en": "Safe boarding"
+    },
+    "mode": "edit",
+    "policy": "tickets",
+    "sample": {
+      "capacity": 3,
+      "groups": [
+        [
+          2,
+          false
+        ],
+        [
+          4,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ]
+    },
+    "rules": [],
+    "cases": [
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 5,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            5,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 2,
+        "groups": []
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            1,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            5,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 6,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      }
+    ],
+    "hint": {
+      "pt": "Tente um grupo com bilhete que cabe exatamente e outro sem bilhete que também cabe. Apenas o primeiro deve entrar.",
+      "en": "Try a ticketed group that fits exactly and an unticketed group that also fits. Only the first may board."
+    },
+    "feedback": {
+      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
+      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+    }
+  },
+  "transfer": {
+    "type": "choice",
+    "title": {
+      "pt": "Quem viaja?",
+      "en": "Who sails?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Só B",
+          "en": "Only B"
+        },
+        "feedback": {
+          "pt": "A não tem bilhete. B ocupa todos os lugares. C fica sem vaga.",
+          "en": "A has no ticket. B fills the boat. C has no seat."
+        }
+      },
+      {
+        "label": {
+          "pt": "A e C",
+          "en": "A and C"
+        },
+        "feedback": {
+          "pt": "Você conferiu o tamanho, mas A não tem bilhete.",
+          "en": "You checked size, but A has no ticket."
+        }
+      },
+      {
+        "label": {
+          "pt": "Só C",
+          "en": "Only C"
+        },
+        "feedback": {
+          "pt": "O grupo B cabe exatamente. Revise a igualdade.",
+          "en": "B fits exactly. Check the equality case."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Como conferir sua entrega",
+      "en": "Check your handover"
+    },
+    "body": {
+      "pt": "Seu texto precisa explicar a igualdade, o bilhete e o que acontece após uma recusa. Teste também a fila vazia. A simulação avalia decisões, enquanto a clareza do texto depende de leitura humana.",
+      "en": "Your note should explain exact fits, tickets and what happens after a group is turned away. Try an empty line too. The simulator checks decisions. A person needs to judge whether your note is clear."
+    }
+  }
+}

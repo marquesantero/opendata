@@ -1,6 +1,6 @@
 # Roadmap do Open Data
 
-[Plano e critérios](PLANO.md) · [Arquitetura proposta](ARQUITETURA.md) · [Operação e testes de aceite](OPERACAO.md)
+[Plano e critérios](PLANO.md) · [Formação em programação](FORMACAO.md) · [Arquitetura proposta](ARQUITETURA.md) · [Operação e testes de aceite](OPERACAO.md)
 
 Atualize este arquivo no mesmo commit da entrega. Ao fechar um item, registre a evidência de teste e o que ficou de fora. Uma tarefa parcial permanece aberta.
 
@@ -105,7 +105,7 @@ A etapa 12 encerra o ensaio local. A prévia ainda não sincroniza várias ofert
 - [x] 13.2 · [Abertura sob demanda](MOTOR.md#medição-da-etapa-13). A entrada do Laboratório no portal caiu de 115 para 55 requisições. No motor, Cursos e Laboratório mantiveram 25 com uma, duas e 16 ofertas simuladas. Os testes do portal cobriram as 86 unidades, o plano semanal, as seis trilhas e os retornos dos 61 módulos em PT e EN.
 - [ ] 13.3 · [Ensaio com participantes](PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso) preparado. A automação verificou busca por teclado, axe, larguras de 320 a 1.220 px, barras de progresso e os três temas. Faltam a observação com alunos, a leitura por tecnologia assistiva e o zoom nativo.
 
-A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os exemplos de teste separados do catálogo padrão. A etapa 15 acrescentou Python para dados ao catálogo local. A publicação e a integração das contas reais com o motor seguem pendentes.
+A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os exemplos de teste separados do catálogo padrão. O catálogo local reúne Engenharia de Dados, Primeiros passos com Python e Lógica de programação e pensamento computacional. A publicação e a integração das contas reais com o motor seguem pendentes.
 
 ### 14 · Conversão, custos e publicação
 
@@ -115,9 +115,34 @@ A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os ex
 
 ### 15 · Segunda oferta interativa
 
-- [x] 15.1 · [Python para dados](courses/python-for-data/2026.12/course.json) em português e inglês, do primeiro programa ao fechamento de uma rede de doações. São 15 aulas e três projetos, com dados sintéticos próprios, 73 etapas e pré-requisitos internos. A área 02 de Engenharia de Dados permanece no curso original.
-- [x] 15.2 · [Autoria e critérios](MOTOR.md#python-para-dados) com os componentes existentes. O [teste das duas ofertas](tools/sql-web/course-python.mjs) percorre as etapas nos dois idiomas, executa os 36 programas no navegador, verifica erros e casos alternativos e confere retomada e isolamento de perfil. Repetidas as verificações da grade de Engenharia de Dados e do catálogo.
-- [ ] 15.3 · [Revisão com iniciantes e segunda autoria](PILOTO.md#python-para-dados). Conferir o tempo real, a clareza das pistas, a transferência para outro arquivo e o recado final. Registrar a revisão editorial independente antes de aprovar a edição para publicação.
+- [x] 15.1 · [Primeiros passos com Python](courses/python-for-data/2026.12/course.json) em português e inglês, do primeiro programa ao fechamento de uma rede de doações. São 15 aulas e três projetos, com dados sintéticos próprios, 73 etapas e pré-requisitos internos. A área 02 de Engenharia de Dados permanece no curso original.
+- [x] 15.2 · [Autoria e critérios](MOTOR.md#primeiros-passos-com-python) com os componentes existentes. O [teste da oficina de Python](tools/sql-web/course-python.mjs) percorre as etapas nos dois idiomas, executa os 36 programas no navegador, verifica erros e casos alternativos e confere retomada e isolamento de perfil. Repetidas as verificações da grade de Engenharia de Dados e do catálogo.
+- [ ] 15.3 · [Revisão com iniciantes e segunda autoria](PILOTO.md#primeiros-passos-com-python). Conferir o tempo real, a clareza das pistas, a transferência para outro arquivo e o recado final. Registrar a revisão editorial independente antes de aprovar a edição para publicação.
+
+### 16 · Lógica de programação e pensamento computacional
+
+- [x] 16.1 · [Planejamento dos três cursos](FORMACAO.md) com entradas, exercícios, projetos, rubrica, sequência de autoria e limites do ambiente local. A oferta da etapa 15 passou a ser uma oficina opcional. O identificador e os registros da edição permanecem os mesmos.
+- [x] 16.2 · [Bancada de decisões](framework/components/logic.mjs) e [modelo](framework/components/logic-model.mjs) com memória, avanço e retorno, teste de mesa, edição de regras e primeira divergência. O [teste local](tools/courses/check-logic.mjs) verifica 15.600 execuções, soluções alternativas, saldo e entradas de autoria inválidas. O percurso da fila é definido pelo simulador.
+- [x] 16.3 · [Prévia L01 a L04](courses/logic/2026.12/course.json) com 12 aulas, quatro projetos e oito laboratórios editáveis no catálogo. O [teste no Chromium](tools/sql-web/course-logic.mjs) percorreu 96 etapas em PT e EN, verificou as respostas, a recuperação de rascunhos e o isolamento entre perfis. A inspeção automática de acessibilidade cobriu a bancada de P02 em três temas a 320 e 1150 px. O texto livre dos projetos exige avaliação humana.
+- [ ] 16.4 · L05, editor visual de instruções. O aluno controla atribuição, desvio, repetição e parada. Verificar limites de passos, ausência de avanço e retomada antes de introduzir busca contígua e o projeto de armários.
+- [ ] 16.5 · L06, coleções e escolha de estratégia. Medir leituras e testar o projeto de devoluções com duplicatas, ausências e mudança de ordem. Incluir um caso de transferência sem o simulador do cais.
+- [ ] 16.6 · [Piloto de Lógica](PILOTO.md#lógica-de-programação-e-pensamento-computacional), revisão independente das duas línguas e estimativas de tempo. Observar a leitura do estado, uma solução criada sem regras prontas e a transferência para outro cenário antes de decidir sobre publicação.
+
+### 17 · Python — Fundamentos da linguagem
+
+- [ ] 17.1 · Abrir curso com chave própria e diagnóstico. F01 a F03, do rastreamento de um programa ao embarque escrito em editor vazio. Verificar novos casos, laços interrompidos e erros compreensíveis no navegador.
+- [ ] 17.2 · F04 a F06, referências, coleções, funções, escopo e depuração. Conferir mutação, chamadas independentes, políticas intercambiáveis e erros específicos.
+- [ ] 17.3 · F07 a F09, arquivos, geradores, módulos e ambiente virtual. Validar leitura incremental e kit de terminal em pasta limpa.
+- [ ] 17.4 · F10 a F12, modelagem, testes e projeto de empréstimos. Executar a entrega de outra pessoa, alterar uma regra, revisar PT/EN e testar o diagnóstico de saída.
+
+### 18 · Python para dados
+
+- [ ] 18.1 · D01 a D04, contrato das estações, arquivos, API paginada simulada e SQL local. Repetir uma coleta interrompida e reconciliar os totais.
+- [ ] 18.2 · D05 a D08, NumPy, pandas, PyArrow, Parquet e Polars. Validar suporte no navegador e kit local antes de firmar dependências. Comparar resultados com tipos, fusos e nulos controlados.
+- [ ] 18.3 · D09 a D11, volume, qualidade e recuperação. Reproduzir alertas excessivos, perda silenciosa e falha antes da confirmação. Comparar cargas completas e incrementais.
+- [ ] 18.4 · D12, projeto da rede de bicicletas. Verificar correção tardia, relatório de cobertura, reprodução em máquina modesta, revisão bilíngue e piloto independente.
+
+As etapas 16 a 18 usam dados sintéticos, navegador e kits locais. Não provisionar serviços, acessar contas reais ou alterar projetos de nuvem para produzir ou conferir essas aulas.
 
 ## Histórico e critérios · progresso individual, matrículas e continuidade entre dispositivos
 

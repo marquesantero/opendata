@@ -1,0 +1,129 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Se havia 7 lugares livres e entraram 3 pessoas, qual valor fica em livres?",
+      "en": "With 7 free seats and 3 people boarding, what value is stored in free?"
+    },
+    "expected": 4,
+    "hint": {
+      "pt": "Comece com 7 e desconte 3.",
+      "en": "Start with 7 and subtract 3."
+    },
+    "feedback": {
+      "pt": "O valor antigo era 7. O novo é 4. A capacidade continua 7.",
+      "en": "The old value was 7. The new value is 4. Capacity is still 7."
+    }
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Um quadro de lugares",
+      "en": "A seat counter"
+    },
+    "mode": "trace",
+    "policy": "space",
+    "sample": {
+      "capacity": 7,
+      "groups": [
+        [
+          3,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          4,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "fits",
+        "board"
+      ]
+    ],
+    "cases": [],
+    "hint": {
+      "pt": "Observe o grupo em destaque e confira os lugares livres.",
+      "en": "Check the highlighted group and the available seats."
+    },
+    "feedback": {
+      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
+      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+    }
+  },
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Que valor permanece igual durante toda a viagem?",
+      "en": "Which value stays constant throughout the trip?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Lugares livres",
+          "en": "Free seats"
+        },
+        "feedback": {
+          "pt": "As vagas caem quando o grupo entra.",
+          "en": "Free seats decrease as people board."
+        }
+      },
+      {
+        "label": {
+          "pt": "Capacidade",
+          "en": "Capacity"
+        },
+        "feedback": {
+          "pt": "O barco continua com sete lugares, ocupados ou livres.",
+          "en": "The boat still has seven seats, occupied or free."
+        }
+      },
+      {
+        "label": {
+          "pt": "Pessoas a bordo",
+          "en": "People on board"
+        },
+        "feedback": {
+          "pt": "O total a bordo aumenta com o embarque.",
+          "en": "The passenger count increases when people board."
+        }
+      }
+    ]
+  },
+  "invariant": {
+    "type": "choice",
+    "title": {
+      "pt": "Em um barco de sete lugares, qual anotação exige revisão?",
+      "en": "Which entry needs review on a seven-seat boat?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "5 a bordo e 3 livres",
+          "en": "5 on board and 3 free"
+        },
+        "feedback": {
+          "pt": "Esses campos somam oito. Procure o primeiro passo em que a conta deixou de fechar.",
+          "en": "Those fields add up to eight. Find the first step where the numbers stopped balancing."
+        }
+      },
+      {
+        "label": {
+          "pt": "4 a bordo e 3 livres",
+          "en": "4 on board and 3 free"
+        },
+        "feedback": {
+          "pt": "Essa soma dá sete, como esperado.",
+          "en": "These add up to seven as expected."
+        }
+      }
+    ]
+  }
+}

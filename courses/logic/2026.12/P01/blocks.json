@@ -1,0 +1,120 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Quantos lugares ficam livres após o segundo grupo?",
+      "en": "How many seats are free after the second group?"
+    },
+    "expected": 5,
+    "hint": {
+      "pt": "Depois do primeiro embarque há cinco vagas. O segundo grupo precisa de seis.",
+      "en": "Five seats remain after the first group. The second needs six."
+    },
+    "feedback": {
+      "pt": "Um grupo em espera não consome vagas. Mantenha o saldo em cinco.",
+      "en": "Waiting groups take no seats. Keep the balance at five."
+    }
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "A travessia das oito",
+      "en": "The eight o’clock crossing"
+    },
+    "mode": "trace",
+    "policy": "space",
+    "sample": {
+      "capacity": 8,
+      "groups": [
+        [
+          3,
+          true
+        ],
+        [
+          6,
+          true
+        ],
+        [
+          2,
+          true
+        ],
+        [
+          3,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "fits",
+        "board"
+      ]
+    ],
+    "cases": [],
+    "hint": {
+      "pt": "Observe o grupo em destaque e confira os lugares livres.",
+      "en": "Check the highlighted group and the available seats."
+    },
+    "feedback": {
+      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
+      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+    }
+  },
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual grupo precisará de outra viagem?",
+      "en": "Which group needs another sailing?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "D",
+          "en": "D"
+        },
+        "feedback": {
+          "pt": "O grupo D ocupa exatamente os três lugares finais.",
+          "en": "D fills the final three seats exactly."
+        }
+      },
+      {
+        "label": {
+          "pt": "B",
+          "en": "B"
+        },
+        "feedback": {
+          "pt": "B encontrou cinco lugares e precisava de seis. A, C e D embarcaram.",
+          "en": "B found five seats but needed six. A, C and D boarded."
+        }
+      }
+    ]
+  },
+  "again": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas pessoas embarcam nessa segunda fila?",
+      "en": "How many people board in the second line?"
+    },
+    "expected": 8,
+    "hint": {
+      "pt": "A igualdade permite embarcar o grupo inteiro.",
+      "en": "An exact fit allows the entire group to board."
+    },
+    "feedback": {
+      "pt": "O primeiro grupo ocupa tudo e o último espera.",
+      "en": "The first group fills the boat. The last group waits."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Compare depois de escrever",
+      "en": "Compare after writing"
+    },
+    "body": {
+      "pt": "Comece com oito vagas. Chame cada grupo uma vez, na ordem de chegada. Quando couber, embarque o grupo inteiro e desconte seu tamanho. Se faltar lugar, mantenha o saldo e chame o próximo. Termine depois do último grupo.",
+      "en": "Start with eight seats. Call each group once in arrival order. When a group fits, board everyone and subtract its size. Otherwise keep the balance and call the next group. Stop after the last group."
+    }
+  }
+}

@@ -1,0 +1,296 @@
+{
+  "schema": 2,
+  "id": "logic",
+  "edition": "2026.12",
+  "status": "preview",
+  "title": {
+    "pt": "Lógica de programação e pensamento computacional",
+    "en": "Programming Logic and Computational Thinking"
+  },
+  "goal": {
+    "pt": "Quem embarca na última travessia? Acompanhe as decisões no cais, encontre erros e crie regras que funcionem até quando a fila muda.",
+    "en": "Who boards the last ferry? Follow decisions at the dock, find mistakes and build rules that still work when the line changes."
+  },
+  "prerequisites": {
+    "pt": "Comece aqui se nunca programou. Para os testes de mesa, tenha papel e lápis ou um editor de texto por perto.",
+    "en": "Start here if you’ve never programmed. Keep a pencil and paper or a text editor handy for tracing."
+  },
+  "minutes": 515,
+  "units": [
+    {
+      "id": "01.01",
+      "title": {
+        "pt": "Quem consegue embarcar?",
+        "en": "Who gets on the boat?"
+      },
+      "minutes": 20,
+      "guided": true,
+      "status": "review",
+      "requires": [],
+      "criteria": {
+        "pt": "Prever uma decisão e explicá-la com o número de lugares livres.",
+        "en": "Predict a decision and explain it using the number of free seats."
+      }
+    },
+    {
+      "id": "01.02",
+      "title": {
+        "pt": "O que precisamos saber?",
+        "en": "What do we need to know?"
+      },
+      "minutes": 25,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "01.01"
+      ],
+      "criteria": {
+        "pt": "Separar entradas, regras e saídas de detalhes irrelevantes.",
+        "en": "Separate inputs, rules and outputs from irrelevant details."
+      }
+    },
+    {
+      "id": "01.03",
+      "title": {
+        "pt": "Onde ficam os valores?",
+        "en": "Where do values go?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "01.02"
+      ],
+      "criteria": {
+        "pt": "Distinguir um valor inicial do estado atual e refazer uma atualização.",
+        "en": "Distinguish the starting value from the current state and replay an update."
+      }
+    },
+    {
+      "id": "P01",
+      "title": {
+        "pt": "Passe o plantão no cais",
+        "en": "Hand over the dock"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "01.03"
+      ],
+      "criteria": {
+        "pt": "Escrever instruções reproduzíveis e verificar uma execução no papel.",
+        "en": "Write reproducible instructions and trace a run on paper."
+      }
+    },
+    {
+      "id": "02.01",
+      "title": {
+        "pt": "Quando dá exatamente?",
+        "en": "What if it fits exactly?"
+      },
+      "minutes": 25,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P01"
+      ],
+      "criteria": {
+        "pt": "Distinguir menor que de menor ou igual e produzir um contraexemplo.",
+        "en": "Distinguish less than from less than or equal to and supply a counterexample."
+      }
+    },
+    {
+      "id": "02.02",
+      "title": {
+        "pt": "Duas perguntas para decidir",
+        "en": "Two questions, one decision"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "02.01"
+      ],
+      "criteria": {
+        "pt": "Combinar condições com E, OU e NÃO e conferir as quatro possibilidades.",
+        "en": "Combine conditions with AND, OR and NOT and check all four combinations."
+      }
+    },
+    {
+      "id": "02.03",
+      "title": {
+        "pt": "Qual regra vem primeiro?",
+        "en": "Which rule goes first?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "02.02"
+      ],
+      "criteria": {
+        "pt": "Entender prioridade, caminhos alternativos e regras que nunca são alcançadas.",
+        "en": "Explain priority, alternative paths and unreachable rules."
+      }
+    },
+    {
+      "id": "P02",
+      "title": {
+        "pt": "Reabra a bilheteria",
+        "en": "Reopen the ticket desk"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "02.03"
+      ],
+      "criteria": {
+        "pt": "Partir de uma lista vazia e construir uma política com duas condições.",
+        "en": "Start with an empty rule list and build a two-condition policy."
+      }
+    },
+    {
+      "id": "03.01",
+      "title": {
+        "pt": "Quando parar de repetir?",
+        "en": "When do we stop repeating?"
+      },
+      "minutes": 25,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P02"
+      ],
+      "criteria": {
+        "pt": "Identificar o passo que faz uma repetição avançar e tratar a fila vazia.",
+        "en": "Find what moves a loop forward and handle an empty line."
+      }
+    },
+    {
+      "id": "03.02",
+      "title": {
+        "pt": "Quantos grupos, quantas pessoas?",
+        "en": "How many groups, how many people?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "03.01"
+      ],
+      "criteria": {
+        "pt": "Distinguir contador, acumulador e saldo ao percorrer uma lista.",
+        "en": "Distinguish a counter, a running total and a balance in a loop."
+      }
+    },
+    {
+      "id": "03.03",
+      "title": {
+        "pt": "Pular ou encerrar?",
+        "en": "Skip or stop?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "03.02"
+      ],
+      "criteria": {
+        "pt": "Distinguir ignorar uma entrada de interromper a repetição.",
+        "en": "Distinguish skipping an entry from ending a loop."
+      }
+    },
+    {
+      "id": "P03",
+      "title": {
+        "pt": "Organize a última partida",
+        "en": "Organize the last departure"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "03.03"
+      ],
+      "criteria": {
+        "pt": "Criar uma repetição com prioridade, parada antecipada e conferência dos totais.",
+        "en": "Build a loop with priority, early exit and a check of totals."
+      }
+    },
+    {
+      "id": "04.01",
+      "title": {
+        "pt": "Qual foi a primeira decisão errada?",
+        "en": "Where did the first decision go wrong?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P03"
+      ],
+      "criteria": {
+        "pt": "Reduzir uma falha a um caso pequeno que permita reproduzi-la.",
+        "en": "Reduce a failure to a small reproducible case."
+      }
+    },
+    {
+      "id": "04.02",
+      "title": {
+        "pt": "A mesma pergunta em outro lugar",
+        "en": "The same question somewhere else"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.01"
+      ],
+      "criteria": {
+        "pt": "Definir uma operação por entradas e saída e reutilizá-la sem alterar o saldo.",
+        "en": "Define an operation by its inputs and output and reuse it without changing the balance."
+      }
+    },
+    {
+      "id": "04.03",
+      "title": {
+        "pt": "Como escolher bons testes?",
+        "en": "How do we choose good tests?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.02"
+      ],
+      "criteria": {
+        "pt": "Criar testes de fronteira, distinguir falhas e declarar limites do modelo.",
+        "en": "Design boundary tests, distinguish failures and state model limits."
+      }
+    },
+    {
+      "id": "P04",
+      "title": {
+        "pt": "Distribua os kits da escola",
+        "en": "Allocate the school kits"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.03"
+      ],
+      "criteria": {
+        "pt": "Entregar instruções próprias, uma simulação, testes e uma justificativa para uma mudança de regra.",
+        "en": "Deliver your own instructions, a simulation, tests and a rationale for a policy change."
+      }
+    }
+  ],
+  "authors": [
+    "Open Data"
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "resources": []
+}

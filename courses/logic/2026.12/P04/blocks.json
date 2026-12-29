@@ -1,0 +1,192 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Quantos tablets restam depois de C, antes de analisar D?",
+      "en": "How many tablets remain after C, before checking D?"
+    },
+    "expected": 4,
+    "hint": {
+      "pt": "B não tem autorização. Verifique se o kit C cabe inteiro.",
+      "en": "B has no approval. Check whether the whole of kit C fits."
+    },
+    "feedback": {
+      "pt": "A recebeu três. B e C aguardam por motivos diferentes. Ainda há quatro tablets.",
+      "en": "A received three. B and C wait for different reasons. Four tablets remain."
+    }
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Valide a distribuição",
+      "en": "Check the allocation"
+    },
+    "mode": "edit",
+    "policy": "tickets",
+    "sample": {
+      "capacity": 7,
+      "groups": [
+        [
+          3,
+          true
+        ],
+        [
+          2,
+          false
+        ],
+        [
+          5,
+          true
+        ],
+        [
+          4,
+          true
+        ]
+      ]
+    },
+    "rules": [],
+    "cases": [
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 5,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            5,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 2,
+        "groups": []
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            1,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            5,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 6,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      }
+    ],
+    "hint": {
+      "pt": "Observe o saldo antes de D. Qual pedido foi atendido por engano ou deixou de ser atendido?",
+      "en": "Check the balance before D. Which request was filled or skipped by mistake?"
+    },
+    "feedback": {
+      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
+      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+    }
+  },
+  "again": {
+    "type": "number",
+    "title": {
+      "pt": "Quanto sobra no fim com essa nova política?",
+      "en": "How many tablets remain under the new policy?"
+    },
+    "expected": 4,
+    "hint": {
+      "pt": "C tem autorização e precisa de cinco. A equipe chega a analisar D?",
+      "en": "C has approval and needs five. Does the team reach D?"
+    },
+    "feedback": {
+      "pt": "O atendimento termina em C. D receberia quatro tablets na política anterior e agora precisa esperar.",
+      "en": "Processing ends at C. D would have received four tablets under the original policy and now has to wait."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Revise seu projeto",
+      "en": "Review your project"
+    },
+    "body": {
+      "pt": "Na primeira política, os saldos são 4, 4, 4 e 0. Na segunda, são 4, 4 e 4. Peça a alguém para executar seu texto com outra fila. A pessoa soube por onde começar, o que atualizar e quando parar? A correção automática confere as decisões dos testes. A explicação e os exemplos próprios precisam de revisão humana.",
+      "en": "Balances under the first policy are 4, 4, 4 and 0. Under the second they are 4, 4 and 4. Ask someone to follow your instructions with a new line. Did they know how to start, what to update and when to stop? Automated checks cover test decisions. Your explanation and original examples need human review."
+    }
+  }
+}

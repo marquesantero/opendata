@@ -135,9 +135,9 @@ Confira se a prática livre preservou a posição, se a retomada abriu a terceir
 
 Repita a navegação com teclado, zoom nativo de 200% e 400%, leitor de tela e temas claro, escuro e rosa. Anote se o leitor anuncia página, filtros, número de resultados, curso, edição e progresso. Verifique a volta da busca pelo histórico e se o foco permanece visível. Registre navegador e leitor utilizados. Não classifique uma combinação que não foi observada.
 
-## Python para dados
+## Primeiros passos com Python
 
-Use os mesmos procedimentos de consentimento e retenção do piloto. Para a [prévia comum aos dois cursos](http://127.0.0.1:19487/#/pt/courses), dispense as edições fictícias. Convide pessoas que nunca programaram. Quem conduz deve evitar apontar os botões ou antecipar o significado das palavras em inglês.
+Use os mesmos procedimentos de consentimento e retenção do piloto. Para a [prévia dos cursos](http://127.0.0.1:19487/#/pt/courses), dispense as edições fictícias. Convide pessoas que nunca programaram. Quem conduz deve evitar apontar os botões ou antecipar o significado das palavras em inglês.
 
 1. **Primeiro contato.** “Chegaram oito caixas de manhã e seis à tarde. Descubra onde fazer essa conta e me mostre o resultado.” Em inglês, “Eight boxes arrived this morning and six this afternoon. Find where to calculate the total and show me the result.” Observe se a pessoa identifica o editor, executa, lê a saída e entende como tentar de novo.
 2. **Depois do primeiro projeto.** “Uma van leva seis caixas. Amanhã teremos doze ou treze. O que você diria a quem dirige?” Em inglês, “A van holds six boxes. Tomorrow we’ll have twelve or thirteen. What would you tell the driver?” Observe como a pessoa distingue cargas cheias de viagens totais.
@@ -146,3 +146,14 @@ Use os mesmos procedimentos de consentimento e retenção do piloto. Para a [pr�
 **Para quem revisa.** A van precisa de duas e três viagens. No fechamento original, cinco aceitos, três inválidos e um reenvio explicam nove mensagens. O arquivo final contém 12 caixas no norte e 9 no sul. Falta uma no sul. Após a substituição, o norte mantém 12 e o sul passa a 11. Aceite uma justificativa que confira as contagens, detalhe os dois saldos e explique a decisão sem compensar pontos entre si. Registre em quais etapas a pessoa precisou de ajuda.
 
 **Segunda autoria.** Em uma cópia local, peça a outra pessoa que mude o exemplo, ajuste a explicação nos dois idiomas e atualize os casos esperados. Anote o tempo gasto em conteúdo, testes e correções, bem como qualquer necessidade de alterar o motor. Registre no processo de revisão quem avaliou a edição e o que permanece pendente.
+
+## Lógica de programação e pensamento computacional
+
+Use o procedimento de consentimento acima, a [prévia local](http://127.0.0.1:19487/#/pt/courses/logic/2026.12) e um perfil fictício separado por sessão. Convide quem nunca programou. Antes de explicar um controle, anote o primeiro gesto e a dúvida da pessoa. Registre tempos e dificuldades agregados, sem dados pessoais.
+
+1. **Prever e voltar.** “O grupo de cinco vai viajar? Mostre a decisão que explica isso.” Em inglês, “Will the group of five travel? Show me the decision that explains why.” Observe se a pessoa encontra o saldo antes de B, em vez de adivinhar pelo total final.
+2. **Construir sem modelo.** Em P02, peça que crie regras e uma fila que mostre por que precisa de bilhete. “O que mudaria se todos tivessem bilhete?” Em inglês, “What would change if everyone had a ticket?” Observe se distingue a fila experimental das filas usadas pelo avaliador.
+3. **Mudar o contexto.** Depois de P04, proponha um almoxarifado com cinco lanternas e pedidos autorizados de 2, 4 e 3. “Atenda na ordem e pule o pedido que não couber. O que muda se precisar parar nele?” Em inglês, “Fill requests in order and skip any request that does not fit. What changes if you must stop there?” Para o observador, sobram zero e três lanternas respectivamente. Peça um teste em que o último pedido caiba exatamente.
+4. **Acesso.** Repetir a edição de uma regra e a leitura do saldo por teclado e com leitor de tela. Registrar rótulos confusos, como a pessoa volta ao grupo com erro e se identifica a diferença entre espera e fim da fila.
+
+Aplique a [rubrica dos projetos](FORMACAO.md#critérios-de-aprendizagem-e-publicação). Ainda não há resultados com participantes para esta sequência. Repetir a tarefa de transferência após L06 com dados novos.
