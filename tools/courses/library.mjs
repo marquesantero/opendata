@@ -20,9 +20,9 @@ export function materials(source,destination,lang){
   const repo='https://github.com/marquesantero/'+(n?'DataCourses':'Cursos')
   const items=Object.entries(books).map(([id,b])=>{
     const [title,summary]=descriptions[id]
-    const path=b.source[n].split('/').map(encodeURIComponent)
+    const folder=encodeURIComponent(b.source[n].split('/')[0])
     return {id,format:'notebook',title:title[n],summary:summary[n],
-      folder:repo+'/tree/main/'+path[0],url:repo+'/blob/main/'+path.join('/'),
+      url:repo+'/tree/main/'+folder,
       keywords:['ipynb',...b.modules.map(m=>m[n+1])].join(' ')}
   })
   const ids=new Set(items.map(item=>item.id))

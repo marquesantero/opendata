@@ -106,9 +106,12 @@ try{
     assert.equal(await p.locator('.material').count(),5)
     assert.equal(await p.locator('main a[href^="#"],main .pathsList,main .bookIndex,main progress,main ol').count(),0)
     const repo='https://github.com/marquesantero/'+(lang==='pt'?'Cursos':'DataCourses')
-    for(const segment of ['/blob/main/','/tree/main/']){
-      const links=p.locator('.materialActions a[href^="'+repo+segment+'"][target="_blank"][rel~="noopener"]')
-      assert.equal(await links.count(),4)
+    assert.equal(await p.locator('.material a[href*="/blob/"],.material a[href$=".ipynb"]').count(),0)
+    const folders=p.locator('.materialActions a[href^="'+repo+'/tree/main/"][target="_blank"][rel~="noopener"]')
+    assert.equal(await folders.count(),4)
+    for(const row of await p.locator('.material:has(h2 a)').all()){
+      assert.equal(await row.locator('.materialActions a').count(),1)
+      assert.equal(await row.locator('h2 a').getAttribute('href'),await row.locator('.materialActions a').getAttribute('href'))
     }
     await p.keyboard.press('/')
     await p.waitForSelector('.library input:focus')
@@ -123,9 +126,7 @@ try{
     await p.selectOption('.library select','notebook')
     await p.fill('.library input','SQL')
     const sql=p.locator('.material:visible').first()
-    const notebook=await sql.locator('h2 a').getAttribute('href')
-    assert(notebook.startsWith(repo+'/blob/main/databricks-sql/')&&notebook.endsWith('.ipynb'))
-    assert.equal(notebook,await sql.locator('.materialActions a').first().getAttribute('href'))
+    assert.equal(await sql.locator('h2 a').getAttribute('href'),repo+'/tree/main/databricks-sql')
     await p.fill('.finder input','VARIANT')
     assert(await sql.isVisible())
     await go('courses','.volume')

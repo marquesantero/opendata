@@ -29,8 +29,8 @@ try{
    const index=new Map(),urls=[]
    for(const [name,{modules}] of Object.entries(modulesByCourse)){
     await show(name)
-    expect(main.querySelector('.topic a[href*="/blob/main/"]')?.href===git()+'/blob/main/'+modulesByCourse[name].source[lang],name+' notebook')
-    expect(main.querySelector('.topic a[href*="/tree/main/"]'),name+' folder')
+    const links=main.querySelectorAll('.topic a')
+    expect(links.length===1&&links[0].href===git()+'/tree/main/'+modulesByCourse[name].source[lang].split('/')[0]+'/',name+' folder')
     expect(!main.querySelector('.modules,.guide,.steps,.sheet .row'),name+' materials only')
     for(const [number] of modules){
      index.set(root+name+'/m'+number,href(Study.companion(name,number)))

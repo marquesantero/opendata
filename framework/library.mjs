@@ -13,8 +13,7 @@ export function renderLibrary({t,items}){
   }
   const actions=item=>{
     const links=el('div','materialActions')
-    if(item.url)links.append(link((item.format==='notebook'?t('Abrir notebook','Open notebook'):t('Abrir link','Open link'))+' ↗',item.url))
-    if(item.folder)links.append(link(t('Pasta no GitHub ↗','GitHub folder ↗'),item.folder))
+    if(item.url)links.append(link((item.format==='notebook'?t('Pasta do curso no GitHub','Course folder on GitHub'):t('Abrir link','Open link'))+' ↗',item.url))
     if(item.file){
       const download=link(t('Baixar ','Download ')+formats[item.format]+' ↓',item.file)
       download.download=item.file.split('/').pop()

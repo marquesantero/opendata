@@ -12,6 +12,6 @@ Use a Biblioteca para distribuir materiais que a pessoa lê, baixa ou abre em ou
 
 ## Notebooks
 
-Os assuntos para busca e os caminhos dos arquivos vêm de [modulos.js](../docs/modulos.js), gerado pelo [indexador](../tools/indexar_modulos.py). Confira a descrição nos dois idiomas no [compilador da Biblioteca](../tools/courses/library.mjs). Use a pasta no GitHub para instruções, scripts e dados auxiliares. O link do notebook abre o arquivo principal.
+Os assuntos para busca e os caminhos dos arquivos vêm de [modulos.js](../docs/modulos.js), gerado pelo [indexador](../tools/indexar_modulos.py). Confira a descrição nos dois idiomas no [compilador da Biblioteca](../tools/courses/library.mjs). Use a pasta no GitHub para instruções, scripts e dados auxiliares.
 
-O título do material abre o arquivo no GitHub. A busca usa os assuntos dos módulos como palavras-chave. Mantenha a lista de materiais sem trilhas, sequência de aulas, páginas de módulos ou progresso.
+O título e o botão do notebook levam à mesma pasta do curso no GitHub. A busca usa os assuntos dos módulos como palavras-chave. Mantenha a lista de materiais sem trilhas, sequência de aulas, páginas de módulos ou progresso.
