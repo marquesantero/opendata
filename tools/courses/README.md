@@ -4,7 +4,18 @@ Use Node 22 e Python 3 na raiz do repositório. O compilador usa apenas a biblio
 
 - `make course-preview` compila em uma pasta temporária e abre um servidor restrito a [este computador](http://127.0.0.1:19487/). Abra o endereço, edite os arquivos e reinicie o comando para recompilar. Ctrl+C encerra a prévia.
 - `node tools/courses/check.mjs` testa o compilador sem navegador. `make course-check` inclui Chromium, Playwright e axe. Para um ambiente novo, use a preparação de navegador descrita em [Operação](../../OPERACAO.md).
-- O servidor só expõe os artefatos da prévia. Os arquivos em courses e framework ficam fora do site publicado. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
+- O servidor local expõe a prévia compilada e o portal estático de referência em `/portal/`. Os arquivos em courses e framework ficam fora do site publicado. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
+
+## Testar o catálogo
+
+Abra [Cursos](http://127.0.0.1:19487/?etapa=13#/pt/courses) ou [Courses](http://127.0.0.1:19487/?etapa=13#/en/courses). O parâmetro `etapa=13` inclui duas amostras fictícias para ensaiar o uso de cursos e edições diferentes. A [prévia padrão](http://127.0.0.1:19487/#/pt/courses) usa só o catálogo compilado. Nenhuma dessas páginas ativa contas reais.
+
+1. Clique em **Visitante** e escolha **Lia**. Abra uma ficha, escolha a edição e responda a uma questão. Repita em outro curso.
+2. Use o logotipo para ver a última prática e **Meu aprendizado** para retomar a menos recente. Troque para **Rui** e confira o histórico separado.
+3. Pressione `/` para buscar. Filtre por curso e tipo. Teste SQL ou Python no **Laboratório** e confira que a atividade avulsa preservou o histórico.
+4. Na **Biblioteca**, escolha um módulo e abra a aula indicada. O plano semanal de Engenharia de Dados usa a grade completa do portal de referência.
+
+O comando `make course-check` inclui as [medições de abertura](../../MOTOR.md#medição-da-etapa-13) com uma, duas e 16 ofertas. Consulte também o [roteiro do piloto](../../PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso).
 
 ## Criar um rascunho a partir de um exemplo
 

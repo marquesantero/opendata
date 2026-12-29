@@ -1,3 +1,4 @@
+import {describe,discover,resources} from './discovery.mjs'
 import {readFileSync,writeFileSync,mkdirSync,readdirSync,cpSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -181,17 +182,20 @@ export function build(destination,source=join(root,'courses'),{release=false}={}
     writeFileSync(path,JSON.stringify(data)+'\n')
   }
   for(const lang of languages){
-    const catalog=[],search=[]
+    const catalog=[],search=[],library=resources(lang)
     const samples=new Map()
     for(const [key,entry] of bundle){
       const {index,units,raw}=entry[lang]
-      const {id,edition,title,goal,minutes}=index
-      catalog.push({id,edition,title,goal,minutes})
+      if(!release)for(const u of index.units.filter(u=>u.reference)){
+        u.notebooks=library.notebooks.flatMap(book=>book.modules.filter(m=>m.unit===u.id)
+          .map(m=>({id:book.id,title:book.title,code:m.code})))
+      }
+      catalog.push(describe(index))
+      search.push(discover(index,units,(path,block)=>save('content/'+lang+'/'+path+'.json',block)))
       save('content/'+lang+'/'+key+'/index.json',index)
       for(const [unit,parts] of Object.entries(units)){
         save('content/'+lang+'/'+key+'/'+unit+'.json',parts)
         const {title,guided}=index.units.find(u=>u.id===unit)
-        search.push({id,edition,unit,title})
         if(parts.some(b=>b.preset==='incident'))save('content/'+lang+'/light.json',lightKit(lang))
         if(release)continue
         let step=0
@@ -206,6 +210,7 @@ export function build(destination,source=join(root,'courses'),{release=false}={}
         }
       }
     }
+    save('content/'+lang+'/library.json',library)
     save('content/'+lang+'/catalog.json',catalog)
     save('content/'+lang+'/search.json',search)
     if(!release)save('content/'+lang+'/examples.json',[...samples.values()])
@@ -213,6 +218,8 @@ export function build(destination,source=join(root,'courses'),{release=false}={}
   const docs=join(root,'docs')
   cpSync(join(root,'framework'),join(destination,'framework'),{recursive:true})
   writeFileSync(join(destination,'framework/zip.mjs'),read(join(docs,'assets/zip.js'))+'\nexport {kitZip}\n')
+  const art=['porto','observatorio','arquivo'].map(file=>read(join(docs,'assets/'+file+'.js')))
+  writeFileSync(join(destination,'framework/art.mjs'),art.join('\n')+'\nexport {portArt,observatoryArt,sqlArt}\n')
   const hashes={}
   for(const language of ['python','sql']){
     const bytes=readFileSync(join(docs,language,'runtime.js'))

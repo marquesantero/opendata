@@ -9,7 +9,7 @@ const Review=(()=>{
   if(!today.length)return ''
   return '<p class="bridge">'+t('Hora de tentar outra amostra. ','Time to try a fresh sample. ')+today.map(relatedUnit).join(' · ')+'</p>'
  }
- const {scenario,count,heading}=ReviewCases
+ const scenario=(...args)=>ReviewCases.scenario(...args)
  function csv(q){
   // Only synthetic records with fixed identifiers and numeric fields are exported.
   return [q.columns,...q.rows].map(row=>row.join(',')).join('\r\n')+'\r\n'
@@ -44,6 +44,7 @@ const Review=(()=>{
   }
  }
  function draw(box,key,v,large=false){
+  const {count,heading}=ReviewCases
   const q=large?ReviewCases.library(key):scenario(key,v),name=key+'-'+q.v+'-'+lang
   const sample=large?t('261 eventos','261 events'):t('Amostra','Sample')+' '+(v+1)+' / '+count
   const next=large?v:(v+1)%count
@@ -147,7 +148,7 @@ const Review=(()=>{
   const box=document.createElement('details')
   box.className='odCase reviewCase'
   article.insertBefore(box,article.querySelector(':scope > .travel, :scope > .nextUnit'))
-  draw(box,key,(Number(read(key+'-sample'))>>>0)%count)
+  draw(box,key,(Number(read(key+'-sample'))>>>0)%ReviewCases.count)
  }
  function agenda(){
   const items=projects.map(id=>[id,Learning.book?.due(id)]).filter(([,when])=>when>0&&when<8640000000000000).sort((a,b)=>a[1]-b[1])

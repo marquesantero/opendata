@@ -79,8 +79,9 @@ function studio(b,ctx){
   const box=el('div','workshop')
   const paragraph=body=>prose({type:'text',body})
   const python=b.kind==='python',key=b.preset
-  if(key.endsWith('warm-1'))box.append(el('p','note',t('Se você já conhece o básico, escolha outra etapa no menu acima. A primeira execução carrega cerca de ','If you know the basics, pick another step above. The first run loads about ')+(python?'17 MB.':'13 MB.')))
-  box.append(el('h3','',b.title),paragraph(b.body))
+  if(!ctx.solo&&key.endsWith('warm-1'))box.append(el('p','note',t('Se você já conhece o básico, escolha outra etapa no menu acima. A primeira execução carrega cerca de ','If you know the basics, pick another step above. The first run loads about ')+(python?'17 MB.':'13 MB.')))
+  if(!ctx.solo)box.append(el('h3','',b.title))
+  box.append(paragraph(b.body))
   if(key==='python-1')box.append(basket(ctx,n=>t('R$ ','$')+n))
   if(key==='sql-1')box.append(grid(['order_id','store_id','amount'],[[1001,'007',120],[1002,'7',80]]))
   if(key==='python-2')box.append(el('pre','tree','/farol/\n  └─ '+t('entrada','input')+'/\n      ├─ orders.csv\n      └─ items.csv'))
@@ -88,7 +89,7 @@ function studio(b,ctx){
   if(key==='sql-2')box.append(el('p','note',t('Depois, tente inserir um preço negativo e leia o erro. Volte a usar VARCHAR e preços positivos para concluir.','Then try a negative price and read the error. Return to VARCHAR and positive prices to finish.')))
   if(key==='audit'){
     const output=records.get('replay:'+lang)?.artifact
-    box.append(el('p','note',output?t('Você está consultando o relatório gerado pelo seu programa.','You’re querying your program’s report.'):t('Você está usando o relatório de referência. Para consultar a sua versão, conclua a etapa de Python.','You’re using the reference report. Complete the Python step to query your own.')))
+    box.append(el('p','note',ctx.solo?t('Esta consulta usa o relatório de referência. No projeto, você pode gerar seu próprio relatório com Python.','This query uses the reference report. In the project you can generate your own report with Python.'):output?t('Você está consultando o relatório gerado pelo seu programa.','You’re querying your program’s report.'):t('Você está usando o relatório de referência. Para consultar a sua versão, conclua a etapa de Python.','You’re using the reference report. Complete the Python step to query your own.')))
     if(output)b={...b,files:{...b.files,'current.json':JSON.stringify(output.state),'history.json':JSON.stringify(output.history),'quarantine.json':JSON.stringify(output.quarantine)}}
   }
   if(b.choices){

@@ -1,0 +1,189 @@
+// Browser regression for discovery, isolation and transfer size. No cloud services.
+import {chromium} from 'playwright-core'
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
+const base=process.argv[2],preview=base+'?etapa=13'
+const errors=[]
+const engineering='data-engineering/2026.12',later='data-engineering/2027.01',analytics='analytics/2026.12'
+const axe=readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8')
+const audit=async page=>{
+  const findings=await page.evaluate(async()=>(await window.axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}))
+    .violations.map(v=>[v.id,v.nodes.slice(0,2).map(n=>[n.target,n.failureSummary])]))
+  assert.deepEqual(findings,[],page.url()+' '+JSON.stringify(findings))
+}
+async function tab(){
+  const p=await browser.newPage({viewport:{width:1220,height:900},reducedMotion:'reduce'})
+  p.on('pageerror',e=>errors.push(e.message))
+  p.setDefaultTimeout(8500)
+  await p.route('**/*',r=>{
+    const url=r.request().url()
+    if(/^https?:/.test(url)&&!url.startsWith(base)){errors.push(url);return r.abort()}
+    return r.continue()
+  })
+  return p
+}
+async function measure(path,scale){
+  const page=await tab()
+  const requests=[]
+  page.on('request',r=>requests.push(new URL(r.url()).pathname))
+  if(scale>1)await page.route('**/content/*/{catalog,search}.json',async route=>{
+    const original=await route.fetch()
+    const data=await original.json()
+    const more=Array.from({length:scale-1},(_,n)=>({...data[0],id:'test-'+n}))
+    await route.fulfill({json:[...data,...more]})
+  })
+  await page.goto(base+path,{waitUntil:'networkidle'})
+  const metrics=await page.evaluate(()=>{
+    const list=performance.getEntries().filter(e=>['navigation','resource'].includes(e.entryType))
+    return {requests:list.length,bytes:list.reduce((s,e)=>s+e.decodedBodySize,0)}
+  })
+  assert(!requests.some(s=>/\/(runtime|editor|runner)\.js|\/labs\/|\/(?:\d\d\.\d\d|P\d\d)\.json/.test(s)),requests.join(' '))
+  if(path.includes('portal/')){
+    assert(!requests.some(s=>/\/(?:ingest|processing|delivery|trust|security|infra|arch|product|sql|python)\/.+\.js/.test(s)))
+    assert.equal(await page.locator('.sqFurther').count(),path.endsWith('/lab')?9:0)
+  }else{
+    assert(!requests.some(s=>s.endsWith('/index.json')||s.includes('/components/')))
+    if(path.endsWith('/courses'))assert.equal(await page.locator('.volume').count(),scale)
+    else assert.ok(await page.locator('.listing').count()>=scale*20)
+  }
+  console.log(path,scale,metrics)
+  await page.close()
+  return metrics
+}
+try{
+  for(const lang of ['pt','en']){
+    const prefix='#/'+lang+'/'
+    const p=await tab()
+    const go=async(path,selector)=>{
+      await p.goto(preview+prefix+path)
+      await p.waitForSelector('main:not([aria-busy]) '+selector)
+    }
+    const choose=async name=>{
+      await p.click('.studyTrigger')
+      await p.click('[data-person='+name+']')
+      await p.waitForSelector('.studyTrigger:text("'+name+'")')
+    }
+    await go('courses','.volume')
+    await p.evaluate(axe)
+    assert.equal(await p.locator('.volume').count(),2)
+    assert.equal(await p.locator('.volume svg').count(),2)
+    await p.keyboard.press('/')
+    await p.waitForSelector('.finder input:focus')
+    assert.equal(await p.locator('.finder select:last-of-type option').count(),7)
+    await p.fill('.finder input',lang==='pt'?'calculo':'calculation')
+    await p.selectOption('.finder select:first-of-type',analytics)
+    await p.selectOption('.finder select:last-of-type','lesson')
+    assert.equal(await p.locator('.listing').count(),1)
+    await p.click('.listing')
+    await p.waitForSelector('.lesson')
+    assert(p.url().endsWith(analytics+'/02.01'))
+    await p.goBack()
+    await p.waitForSelector('.finder')
+    assert.equal(await p.locator('.listing').count(),1)
+    await p.click('.finder button')
+    await p.selectOption('.finder select:last-of-type','notebook')
+    assert.equal(await p.locator('.listing').count(),65)
+    await p.fill('.finder input','zzqq')
+    assert.equal(await p.locator('.listing').count(),0)
+    await p.click('.finder button')
+    await go('courses/'+engineering,'.editions')
+    assert.equal(await p.locator('.editions a').count(),2)
+    await p.click('.editions a:last-child')
+    await p.waitForSelector('.editions a:last-child[aria-current]')
+    assert.equal(await p.locator('.listing').count(),2)
+    await go('library/path-start','.listing')
+    assert.equal(await p.locator('.listing').count(),3)
+    await go('library/sql','.listing')
+    assert.equal(await p.locator('.listing').count(),16)
+    assert((await p.getAttribute('.listing','href')).endsWith(engineering+'/03.01'))
+    assert((await p.getAttribute('.intro a','href')).includes(lang==='pt'?'/Cursos/':'/DataCourses/'))
+    await go('learning','.panorama')
+    assert.deepEqual(await p.evaluate(()=>indexedDB.databases()),[])
+    await choose('Lia')
+    for(const [scope,step] of [[engineering,'2'],[analytics,'0'],[later,'0']]){
+      await go(scope+'/01.01','.stepBar')
+      if(step!=='0')await p.selectOption('.stepBar select',step)
+      await p.locator('.problem button').first().click()
+      if(scope===engineering){
+        await p.click('.studyTrigger')
+        await p.click('.reviewDate')
+        await p.waitForSelector('.studyControls details:not(.otherCourses)')
+        await p.keyboard.press('Escape')
+      }
+    }
+    await go('','.bookmark')
+    assert((await p.getAttribute('.bookmark a','href')).endsWith(later+'/resume'))
+    await go('learning','.topPick')
+    const shelf=()=>p.locator('.bookmark a').evaluateAll(all=>all.map(a=>a.getAttribute('href')))
+    const expected=[later,analytics,engineering].map(scope=>prefix+scope+'/resume')
+    assert.deepEqual(await shelf(),expected)
+    for(const width of [320,1220]){
+      await p.setViewportSize({width,height:900})
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      assert(await p.locator('.bookmark').evaluateAll(items=>items.every(item=>{
+        const box=item.getBoundingClientRect(),meter=item.querySelector('progress').getBoundingClientRect()
+        return meter.top>=box.top&&meter.bottom<=box.bottom&&meter.left>=box.left&&meter.right<=box.right
+      })))
+      await audit(p)
+    }
+    await p.click('.bookmark:nth-of-type(3) a')
+    await p.waitForSelector('.stepBar')
+    assert.equal(await p.inputValue('.stepBar select'),'2')
+    assert(p.url().includes(engineering+'/01.01/at-equal'))
+    await go('learning','.topPick')
+    const resumed=[expected[2],expected[0],expected[1]]
+    assert.deepEqual(await shelf(),resumed)
+    await go('lab','.finder')
+    await p.selectOption('.finder select:first-of-type',engineering)
+    await p.selectOption('.finder select:last-of-type','lab')
+    assert.equal(await p.locator('.listing').count(),1)
+    await p.click('.listing')
+    await p.waitForSelector('.solo .workshop')
+    await p.locator('.workshop .options button:visible').first().click()
+    const blocks=[]
+    p.on('request',r=>{if(r.url().includes('/labs/'))blocks.push(r.url())})
+    for(const [activity,code] of [['02.01-python-warm-1','price = 35\nprint(price)'],['03.01-sql-warm-1','SELECT amount FROM counter ORDER BY id']]){
+      await go('lab/'+engineering+'/'+activity,'.solo .cm-editor')
+      await p.click('.editorTools button')
+      await p.fill('.editor textarea',code)
+      await p.click('.editor .btn')
+      await p.waitForSelector('.editor .right',{timeout:55000})
+      assert.equal(await p.locator('.solo h1').count(),1)
+    }
+    assert.equal(blocks.length,2)
+    await go('learning','.topPick')
+    assert.deepEqual(await shelf(),resumed)
+    assert((await p.locator('.topPick .subject').innerText()).includes('01.01'))
+    await choose('Rui')
+    await p.waitForSelector('.panorama')
+    assert.deepEqual(await shelf(),[])
+    for(const [path,selector] of [['courses','.volume'],['courses/'+engineering,'.editions'],['library','.listing'],['lab','.finder'],['search','.finder'],['learning','.panorama']]){
+      await go(path,selector)
+      for(const [theme,width] of [['light',320],['pink',640],['dark',1220]]){
+        await p.setViewportSize({width,height:900})
+        await p.selectOption('header select',theme)
+        await p.evaluate(()=>document.fonts.ready)
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' '+width)
+        await audit(p)
+      }
+    }
+    const plan=await tab()
+    await plan.goto(base+'portal/navegacao.html'+prefix+'grade/plan')
+    await plan.waitForSelector('.studyPlan[open] [data-week-list] a')
+    await plan.close()
+    await p.close()
+    for(const route of ['home','lab'])await measure('portal/navegacao.html'+prefix+route,1)
+    for(const route of ['courses','lab']){
+      const a=await measure(prefix+route,1)
+      for(const scale of [2,16]){
+        const b=await measure(prefix+route,scale)
+        assert.equal(b.requests,a.requests)
+        assert(b.bytes>a.bytes&&b.bytes-a.bytes<8000*(scale-1))
+      }
+    }
+  }
+  assert.deepEqual(errors,[])
+  console.log('Catalog, discovery, saved scopes, standalone practice, keyboard, axe and transfer budgets OK')
+}finally{await browser.close()}

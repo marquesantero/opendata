@@ -8,8 +8,8 @@
     "en": "Data Engineering"
   },
   "goal": {
-    "pt": "Conferir as vendas da Farol a partir dos pedidos e dos itens.",
-    "en": "Reconcile Farol’s sales using orders and line items."
+    "pt": "Use Python e SQL para conferir as vendas da Farol. Depois, recupere uma carga que parou pela metade sem duplicar pedidos.",
+    "en": "Check Farol’s sales with Python and SQL. Then restart a failed load without counting orders twice."
   },
   "prerequisites": {
     "pt": "Nenhum. Use um navegador atualizado.",

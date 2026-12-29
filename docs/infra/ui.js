@@ -208,8 +208,5 @@ python3 files_lab.py --days 12</pre><p>${t('A coluna application_bytes mostra os
    host.querySelector(`[data-cloud="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('Quanto vale um minuto?','What is a minute worth?')}</h2><p>${t('Investigue uma leitura que falhou e descubra quando vale pagar por mais capacidade.','Diagnose a failed read and decide when extra capacity is worth paying for.')}</p><div class="sqLabs">${['10.01','10.03','10.04','10.05','P10'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Rede privada','Private network'),'Benchmark','Cache',t('Prazos','Deadlines'),t('Recomendar capacidade','Recommend capacity')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,mount,files:C.files,hub}
+ return {data,page,panel,mount,files:C.files}
 })()

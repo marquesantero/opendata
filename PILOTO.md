@@ -120,3 +120,17 @@ Em caso de falha na tela do observador, mantenha a mesma regra de consentimento,
 - Resultado, falha, reprodução, decisão e concordância entre avaliadores
 - Biblioteca, link privado, retomada, caminho escolhido e extensão de Python e SQL
 - Revisão proposta com base no conjunto de sessões, responsável e critério de novo teste
+
+## Descoberta e retomada em mais de um curso
+
+Faça esta rodada separadamente das avaliações de aprendizagem. Use o mesmo consentimento do primeiro encontro e apenas os perfis fictícios. Abra uma janela privada com a [prévia local](tools/courses/README.md#testar-o-catálogo). Feche a janela depois da sessão. Registre em papel o idioma, o tema, a largura, o zoom, a tecnologia assistiva, o primeiro clique, a primeira dúvida e a ajuda necessária. Evite dados pessoais e o conteúdo das respostas.
+
+**Preparação de quem conduz.** Como Lia, responda a uma questão da aula 01.01 na terceira etapa de Engenharia de Dados 2026.12. Responda à primeira questão de Análise de Dados e, depois, à primeira da edição 2027.01 de Engenharia. Volte pelo logotipo. Os nomes e as aulas se repetem de propósito.
+
+1. “Você tem alguns minutos para praticar SQL. Encontre uma consulta e rode um exemplo sem alterar seu curso.” Em inglês, “You have a few minutes to practice SQL. Find a query and run it without changing your course progress.”
+2. “Volte à atividade de Engenharia de Dados que você começou primeiro. Como sabe que voltou ao lugar certo?” Em inglês, “Go back to the Data Engineering activity you started first. How can you tell you’re in the right place?”
+3. “Encontre um módulo de notebook sobre SQL, abra a aula relacionada e volte.” Em inglês, “Find a SQL notebook module, open its related lesson and return.”
+
+Confira se a prática livre preservou a posição, se a retomada abriu a terceira etapa de 2026.12 e se o módulo permitiu voltar à aula. Peça que a pessoa indique qual curso será retomado no próximo acesso. Registre quando ela confundir edição, aula, prática avulsa ou projeto.
+
+Repita a navegação com teclado, zoom nativo de 200% e 400%, leitor de tela e temas claro, escuro e rosa. Anote se o leitor anuncia página, filtros, número de resultados, curso, edição e progresso. Verifique a volta da busca pelo histórico e se o foco permanece visível. Registre navegador e leitor utilizados. Não classifique uma combinação que não foi observada.

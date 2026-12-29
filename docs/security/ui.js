@@ -303,8 +303,5 @@ const SecurityUI=(()=>{
    host.querySelector(`[data-sec="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('O pedido da transportadora','The carrier’s request')}</h2><p>${t('Escolha quais campos usar, teste uma autorização temporária e confira o arquivo que o parceiro receberia.','Choose the fields, test a temporary grant and review the proposed partner file.')}</p><div class="sqLabs">${['09.01','09.02','09.04','09.06','P09'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Classificar dados','Classify data'),t('Testar acessos','Check access'),'Lineage',t('Investigar uma leitura','Investigate a read'),t('Revisar relatório','Review report')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,mount,files:S.files,hub}
+ return {data,page,panel,mount,files:S.files}
 })()

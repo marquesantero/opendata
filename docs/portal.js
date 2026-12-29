@@ -164,7 +164,7 @@ function inside(p){
  const panel=d.ex?`<section class="topic"><h2>${course?t('Por onde começar','Getting started'):toolsByTopic[id]?t('No seu ambiente','In your environment'):t('Um exemplo','An example')}</h2><p>${d.ex}</p>${sample(id)}${course?`<a class="btn" href="${git()}/tree/main/${course[lang]}/" target="_blank" rel="noopener">${t('Abrir curso no GitHub','Open course on GitHub')} ↗</a>`:''}</section>`:''
  const db=id==='db'?'<div class="topic"><h2>'+t('Primeira execução','First run')+'</h2><p>'+t('Leia o guia do curso antes de importar o notebook. Use um schema separado para os exercícios que criam tabelas. Se o desafio é reprocessar arquivos, comece por Ingestão.','Read the course guide before importing the notebook. Use a separate schema for exercises that create tables. Start with Ingestion if you need to replay files.')+'</p></div>':''
  const bridge=id==='library'?'<p class="bridge">'+t('Prefere seguir as aulas em ordem? ','Prefer to take lessons in order? ')+'<a href="'+url('grade')+'">'+t('Ver a grade','View curriculum')+' →</a></p>':''
- return crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+bridge+panel+db+(id==='lab'?SqlCourse.hub()+IngestCourse.hub()+ProcessUI.hub()+OpsUI.hub()+QualityUI.hub()+SecurityUI.hub()+CloudUI.hub()+ArchUI.hub()+ProductUI.hub():'')+(id==='map'?fieldMap(p):'')+(course?'<details class="modules"></details>':'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
+ return crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+bridge+panel+db+(id==='lab'?labDirectory():'')+(id==='map'?fieldMap(p):'')+(course?'<details class="modules"></details>':'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
 }
 let loaded=false
 const scripts=new Map(),readyAreas=new Set()
@@ -173,7 +173,8 @@ const workshopIllustrations=['','oficina','arquivo','arquivo','porto','central',
 function workshopFiles(area){
  const names=[...$('#workshops').content.querySelectorAll('script')].map(s=>s.getAttribute('src'))
  if(!area)return names
- const include=new Set(['assets/'+workshopIllustrations[area-1]+'.js'])
+ if(area==='lab')return names.filter(src=>['assets/zip.js','grade/directory.js','field/light/lab.js'].includes(src))
+ const include=new Set(['grade/cases.js','grade/field.js','grade/basics.js','assets/'+workshopIllustrations[area-1]+'.js'])
  const dirs=new Set([workshopDirs[area-1]])
  if(area>=2){include.add('runtime-cache.js');include.add('aulas/dados.js')}
  if(area<=4)include.add('assets/basket.js')
@@ -183,6 +184,7 @@ function workshopFiles(area){
   // All later workshops use the ingestion desk and the shared SQL table renderer.
   for(const file of ['assets/zip','field/light/lab','field/cluster/report','field/porto/report','python/runner','sql/files','sql/runner','sql/ui','ingest/data','ingest/engine','ingest/lessons','ingest/ui'])include.add(file+'.js')
  }
+ if(area===8)include.add('grade/incident.js')
  if(area===7)include.add('processing/engine.js')
  if(area===12)for(const file of ['trust/data','trust/engine','arch/engine'])include.add(file+'.js')
  return names.filter(src=>include.has(src)||dirs.has(src.split('/')[0]))
@@ -217,10 +219,11 @@ function render(){
  $('.skip').textContent=t('Pular para o conteúdo','Skip to content')
  modal.setAttribute('aria-label',t('Buscar no portal','Search the portal'))
  const area=id==='grade'&&areaFor(path)?areaFor(path).index+1:0
- if(!loaded&&(id==='lab'||(area&&!readyAreas.has(area)))){
+ const workshop=id==='lab'?'lab':area
+ if(!loaded&&workshop&&!readyAreas.has(workshop)){
   const route=location.hash
   main.textContent=t('Abrindo a atividade…','Opening activity…')
-  return loadWorkshops(area).then(()=>{if(location.hash===route){render();position();announce()}},()=>{if(location.hash===route)loadError()})
+  return loadWorkshops(workshop).then(()=>{if(location.hash===route){render();position();announce()}},()=>{if(location.hash===route)loadError()})
  }
  main.innerHTML=id==='home'?home(p):id==='grade'?gradePage(p):id==='learning'?Learning.page():inside(p)
  if(Object.hasOwn(paths,id))mountIndex(id)
@@ -229,10 +232,10 @@ function render(){
   if(typeof PythonCourse!=='undefined')PythonCourse.mount()
   if(typeof SqlCourse!=='undefined')SqlCourse.mount()
   if(typeof IngestCourse!=='undefined')IngestCourse.mount()
-  if(id==="grade")Basics.mount(path)
-  if(id==="grade")Review.mount(path)
+  if(area)Basics.mount(path)
+  if(area)Review.mount(path)
   if(id==="lab")LabAccess.mount(main.querySelector(".sheet"))
-  if(id==="grade")Field.mount(path)
+  if(area)Field.mount(path)
   if(id==="grade"&&path==="08.06")Incident.mount()
  }
  if(id==='grade'&&!findUnit(path))Study.mountPlan()
@@ -322,6 +325,10 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,select,textarea,[contenteditable]')&&!modal.open&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search()}})
 function position(){
  const anchor=location.hash.split('/')[3]
+ if(id==='grade'&&anchor==='plan'){
+  const plan=main.querySelector('.studyPlan')
+  if(plan){plan.open=true;plan.scrollIntoView({block:'start'});return}
+ }
  if(id==='learning'&&anchor==='account'&&Profile.focusAccount())return
  if(id==='grade'&&['labs','servers'].includes(location.hash.split('/')[4])){
   const panel=main.querySelector('.labAccess')

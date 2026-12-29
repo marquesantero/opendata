@@ -101,9 +101,11 @@ A etapa 12 encerra o ensaio local. A prévia ainda não sincroniza várias ofert
 
 ### 13 · Catálogo e navegação
 
-- [ ] 13.1 · Separar Cursos, ficha de curso e Meu aprendizado. Priorizar a última prática na entrada e respeitar a posição de cada curso. Exibir somente cursos disponíveis. Distinguir aulas, projetos, laboratórios e notebooks na busca.
-- [ ] 13.2 · Reduzir a carga inicial do portal e do Laboratório. Comparar requisições e bytes por rota com um catálogo ampliado. Manter os links antigos, os planos semanais e os retornos dos notebooks em PT e EN.
-- [ ] 13.3 · Observar se participantes encontram uma prática e retomam o curso menos recente. Testar com leitor de tela, teclado, zoom e os três temas.
+- [x] 13.1 · [Cursos, ficha e Meu aprendizado](framework/catalog.mjs) no motor local em PT e EN. O [teste no Chromium](tools/sql-web/course-catalog.mjs) verificou duas contas fictícias, dois cursos, duas edições de Engenharia, retomada da atividade menos recente, revisões, busca por tipo e curso e histórico preservado ao praticar SQL e Python fora do curso.
+- [x] 13.2 · [Abertura sob demanda](MOTOR.md#medição-da-etapa-13). A entrada do Laboratório no portal caiu de 115 para 55 requisições. No motor, Cursos e Laboratório mantiveram 25 com uma, duas e 16 ofertas simuladas. Os testes do portal cobriram as 86 unidades, o plano semanal, as seis trilhas e os retornos dos 61 módulos em PT e EN.
+- [ ] 13.3 · [Ensaio com participantes](PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso) preparado. A automação verificou busca por teclado, axe, larguras de 320 a 1.220 px, barras de progresso e os três temas. Faltam a observação com alunos, a leitura por tecnologia assistiva e o zoom nativo.
+
+A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os exemplos de teste separados do catálogo padrão. A oferta real continua sendo Engenharia de Dados. A publicação, as contas remotas e a conversão das demais aulas seguem pendentes.
 
 ### 14 · Conversão, custos e publicação
 

@@ -6,7 +6,7 @@ let profile='',refresh=()=>{}
 const active=()=>Array.from(books.values())
 export const owner=()=>profile
 export const sandbox=authorPreview&&['127.0.0.1','localhost'].includes(location.hostname)
-export const examples=sandbox&&new URLSearchParams(location.search).get('etapa')==='12'
+export const examples=sandbox&&['12','13'].includes(new URLSearchParams(location.search).get('etapa'))
 window.addEventListener('pagehide',()=>active().forEach(book=>book.flush()))
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)active().forEach(book=>book.flush())
@@ -22,6 +22,15 @@ export async function getBook(index){
   }
   return books.get(key)
 }
+export async function shelf(catalog){
+  const who=profile
+  if(!sandbox||!who)return []
+  await Promise.all(active().filter(b=>b.status()==='saving').map(b=>b.flush()))
+  const rows=await bookmarks(who)
+  if(profile!==who)return []
+  return rows.map(row=>({...row,entry:catalog.find(c=>c.id===row.course&&c.edition===row.edition)}))
+    .filter(row=>row.entry).sort((a,b)=>b.updated-a.updated)
+}
 function exportFile(book){
   const data=book.backup()
   const a=el('a')
@@ -31,7 +40,7 @@ function exportFile(book){
   setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
 export function account({book,index,unit,base,lang,t,signal,reset,resume,catalog}){
-  const who=profile,key=unit.progressKey
+  const who=profile,key=unit?.progressKey
   const trigger=button(who||t('Visitante','Guest'),show,'studyTrigger')
   trigger.setAttribute('aria-haspopup','dialog')
   const dialog=el('dialog','studyDialog')
@@ -71,7 +80,7 @@ export function account({book,index,unit,base,lang,t,signal,reset,resume,catalog
     option.setAttribute('aria-pressed',String(person===who))
     choices.append(option)
   }
-  const subtitle=el('strong','studyScope',index.title+' · '+index.edition)
+  const subtitle=el('strong','studyScope',index?index.title+' · '+index.edition:'')
   dialog.append(el('div','studyHead',title,close),note,choices,subtitle,controls,info)
   const pending=el('div','studyPending')
   dialog.append(pending)
@@ -81,13 +90,25 @@ export function account({book,index,unit,base,lang,t,signal,reset,resume,catalog
       try{
         await action()
         if(!signal.aborted)reset()
-      }catch{info.textContent=labels[book.status()]||labels.storage}
+      }catch{info.textContent=labels[book?.status()]||labels.storage}
     },'btn')
     pending.replaceChildren(el('p','',text),el('div','options',go,button(t('Cancelar','Cancel'),()=>pending.replaceChildren())))
     go.focus()
   }
   function draw(){
     controls.replaceChildren()
+    if(!index&&who){
+      const a=el('a','portalLink',t('Ver meu aprendizado →','View my learning →'))
+      a.href='#/'+lang+'/learning'
+      a.onclick=()=>dialog.close()
+      controls.append(a)
+      for(const pending of active().filter(b=>!['saved','saving'].includes(b.status()))){
+        const link=el('a','portalLink',t('Revisar pendências · ','Review unsaved work · ')+pending.index.title+' · '+pending.index.edition)
+        link.href='#/'+lang+'/'+pending.index.id+'/'+pending.index.edition+'/'+pending.index.units[0].id
+        controls.append(link)
+      }
+      return
+    }
     if(!book){
       controls.append(el('p','',t('Como visitante, você pode praticar. Suas tentativas ficam nesta aba até você sair ou recarregar a página.','Guests can practice. Attempts stay in this tab until you leave or reload the page.')))
       return
@@ -114,7 +135,7 @@ export function account({book,index,unit,base,lang,t,signal,reset,resume,catalog
         if(signal.aborted||!recent.isConnected)return
         recent.append(el('summary','',t('Continuar em outros cursos e edições','Resume other courses and editions')))
         for(const row of rows.sort((a,b)=>b.updated-a.updated)){
-          if(row.course===index.id&&row.edition===index.edition)continue
+          if(!row.last||row.course===index.id&&row.edition===index.edition)continue
           const item=catalog.find(c=>c.id===row.course&&c.edition===row.edition)
           if(!item)continue
           const a=el('a','portalLink',item.title+' · '+item.edition)

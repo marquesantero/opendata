@@ -30,6 +30,8 @@ function materials(lang){
     list.forEach(([title,body,code,test,tip],i)=>{
       const key=kind+'-warm-'+(i+1)
       populate(key,kind,{title,body,code,tip,why:t('Você pode mudar os valores e testar outra vez.','Try changing the values and running it again.')})
+      if(key==='python-warm-6')labs.get(key).title=t('Calcule o preço com desconto','Calculate the discounted price')
+      if(key==='sql-warm-4')labs.get(key).title=t('Ordene as vendas válidas por valor','Sort valid sales by amount')
       if(kind==='python')labs.get(key).check='assert '+test
       else Object.assign(labs.get(key),{expected:test,setup:data.counter,
         alternate:{setup:data.counter.replace('15','31').replace('40','19'),

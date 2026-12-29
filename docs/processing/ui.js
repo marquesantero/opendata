@@ -225,8 +225,5 @@ const ProcessUI=(()=>{
    redraw(act)
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('A fila de processamento','The processing queue')}</h2><p>${t('Distribua tarefas entre as vagas disponíveis e decida quando corrigir um painel que já foi publicado.','Assign tasks to available slots and decide when to correct a published dashboard.')}</p><div class="sqLabs">${['06.01','06.02','06.06','P06'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Medir tempos','Measure times'),t('Organizar a fila','Schedule tasks'),t('Testar atrasos','Test late arrivals'),t('Revisar o painel','Revise the dashboard')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,files,mount,hub,ready}
+ return {data,page,panel,files,mount,ready}
 })()

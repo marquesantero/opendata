@@ -281,8 +281,5 @@ const ArchUI=(()=>{
    host.querySelector(`[data-arch="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('Uma arquitetura sob revisão','Architecture under review')}</h2><p>${t('A conexão com Pagamentos caiu no pico. Descubra o que o painel pode mostrar e ensaie a recuperação.','Payments disconnected during peak load. Decide what can stay visible and rehearse recovery.')}</p><div class="sqLabs">${['11.01','11.02','11.03','11.05','P11'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Definir prazo','Set target'),t('Simular pico','Simulate a burst'),t('Comparar desenhos','Compare designs'),t('Recuperar pagamentos','Recover payments'),t('Revisar arquitetura','Review architecture')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,mount,files:E.files,hub}
+ return {data,page,panel,mount,files:E.files}
 })()

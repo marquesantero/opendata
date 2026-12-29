@@ -8,7 +8,7 @@ A [prévia local](tools/courses/README.md) reúne três aulas guiadas, um projet
 
 Uma pessoa que ensina SQL escreve o enunciado, fornece dados, pensa nos erros mais prováveis e define como conferir a resposta. A plataforma oferece editor, execução isolada, dicas, acessibilidade e navegação. Se a aula precisar de um tipo novo de interação, o componente entra na biblioteca após revisão técnica. O próximo autor poderá usá-lo sem copiar a interface.
 
-Quem estuda pode abrir uma aula por link, mudar de idioma e experimentar sem cadastro. O visitante não tem histórico permanente. O aluno autenticado terá um ponto de retorno por curso e edição. A prévia de autoria usa memória volátil e nunca acessa uma conta. Nenhuma atividade de demonstração substitui uma conclusão na grade.
+Quem estuda pode abrir uma aula por link, mudar de idioma e experimentar sem cadastro. O visitante não tem histórico permanente. A prévia de autoria permite testar a retomada por curso e edição com perfis fictícios no IndexedDB local. Cada nova aba começa como visitante. Nenhuma atividade de demonstração substitui uma conclusão na grade.
 
 ## Desenho e responsabilidades
 
@@ -87,3 +87,23 @@ Execute `make course-emulators` no ambiente de [emuladores de matrícula](tools/
 - O cancelamento remove a matrícula da edição escolhida. O titular ainda consegue ler o resumo e solicitar a exclusão durante a janela autorizada. O teste não define um prazo comercial de retenção. As regras negam listagem, acesso de outra conta, texto livre, gravações obsoletas e troca de edição. Não há integração remota da prévia com dados reais.
 
 O [teste do portal](tools/sql-web/check-learning.mjs) cobre os três contadores e o menu em duas línguas. O [teste do motor](tools/sql-web/course-progress.mjs) simula uma falha real de escrita do IndexedDB e verifica a recuperação após recarregar, além dos casos de troca de conta e edição.
+
+## Descoberta e retomada no navegador
+
+Na [prévia multicurso](http://127.0.0.1:19487/?etapa=13#/pt), a marca Open Data leva à última prática. **Cursos** mostra uma capa por curso. A ficha reúne objetivo, duração, pré-requisitos, sequência e seleção de edição. Abrir a ficha ou mudar de idioma preserva a posição. **Meu aprendizado** mostra separadamente cada edição em que houve atividade, com a última tentativa, as conclusões e as revisões. Escolher **Continuar** muda a ordem de retomada sem alterar a revisão do backup, as respostas ou a data de conclusão.
+
+As barras contam as atividades da prévia. A ficha de Engenharia de Dados reúne três aulas, uma prática extra de conciliação e um projeto de ingestão. O caderno da aula mantém os totais da grade de referência, com 66 aulas essenciais, 12 projetos e oito extensões. A prática extra ocupa provisoriamente a rota P01 e usa a chave própria `extra-reconciliation`. Os módulos que remetem ao projeto P01 continuam abrindo a entrega original.
+
+O [compilador](tools/courses/discovery.mjs) prepara resumos em PT e EN. A entrada lê o catálogo e a biblioteca. A busca e o Laboratório consultam títulos, tipos, ferramentas e destinos. A lista de retomadas combina esse índice com marcadores locais do perfil, sem ler rascunhos de outros cursos. O Laboratório da edição 2026.12 oferece 23 atividades independentes. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
+
+A Biblioteca conecta quatro notebooks, 61 módulos e seis trilhas aos exercícios. Os links para a grade completa, o plano semanal e os módulos anteriores abrem em outra aba. Na prévia, esses destinos usam o portal estático local. A leitura do notebook no GitHub exige abrir o link externo. Uma compilação pública continua exigindo aprovação editorial de todo o conteúdo. Os exemplos de Análise de Dados e da edição 2027.01 existem apenas no ensaio local.
+
+### Medição da etapa 13
+
+Em 28/12/2026, o [teste de navegação](tools/sql-web/course-catalog.mjs) abriu cada rota em um contexto novo no Chromium. Os números somam os corpos decodificados do documento e dos recursos após a rede ficar ociosa. Incluem fontes e scripts. Não representam tráfego faturado, tempo de carregamento ou medições em produção.
+
+- **Portal anterior à migração**. Em ambos os idiomas, o início passou de 56 requisições e 508.904 bytes para 52 e 446.157 bytes. O Laboratório passou de 115 e 1.481.238 bytes para 55 e 469.152 bytes. Os nove grupos de práticas e a atividade leve permaneceram disponíveis.
+- **Cursos no motor**. Com uma, duas e 16 ofertas, houve 25 requisições em cada abertura. Em português foram 189.925, 190.171 e 193.634 bytes. Em inglês foram 189.813, 190.035 e 193.162 bytes.
+- **Laboratório no motor**. Na mesma ordem, foram 25 requisições por abertura e 186.265, 189.538 e 235.398 bytes em português. Em inglês foram 186.177, 189.362 e 233.990 bytes.
+
+O teste multiplica os resumos de uma oferta, com IDs diferentes. Ele falha se aumentar o número de requisições, se cada cópia acrescentar 8.000 bytes ou mais em média ou se a navegação inicial pedir aula, editor ou runtime. Essa simulação mede o crescimento dos índices. A adequação dos títulos e a facilidade de encontrar um curso diferente ainda dependem do [ensaio com pessoas](PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso).

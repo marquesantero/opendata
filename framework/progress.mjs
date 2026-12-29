@@ -130,6 +130,14 @@ export async function bookmarks(profile){
   valid(typeof profile==='string'&&profile.length>0,'session')
   return transact(['last',profile])
 }
+// An explicit resume changes shelf ordering only. It must not make an answer
+// appear edited, invalidate another tab's revision or resurrect a deleted book.
+export function markResumed(profile,index,last){
+  return transact(['last',profile,index.id,index.edition],row=>{
+    if(!row||row.last?.unit!==last.unit||row.last?.activity!==last.activity)return row
+    return {...row,updated:Date.now()}
+  })
+}
 function transact(key,fn){
   return new Promise((resolve,reject)=>{
     const request=indexedDB.open('open-data-courses',1)
@@ -151,13 +159,22 @@ function transact(key,fn){
             result=read.result
             if(fn){
               result=fn(result)
+              if(key.length===4){
+                if(result)store.put(result,key)
+                return
+              }
               store.put(result,key)
               // Keep a compact shelf entry in the same transaction as the study
               // record. Listing bookmarks never needs to read another draft.
               const marker=['last',...key]
               const [,course,edition]=key
-              if(result.study?.last)store.put({course,edition,last:result.study.last,updated:result.study.updated},marker)
-              else store.delete(marker)
+              const units=Object.entries(result.study?.units??{})
+              if(units.length){
+                const {last,updated}=result.study
+                const completed=units.filter(([,u])=>u.level===3).map(([id])=>id)
+                const reviews=units.filter(([,u])=>u.reviewAt).map(([id,u])=>[id,u.reviewAt])
+                store.put({course,edition,last,updated,completed,reviews},marker)
+              }else store.delete(marker)
             }
           }catch(error){reason=error;tx.abort()}
         }

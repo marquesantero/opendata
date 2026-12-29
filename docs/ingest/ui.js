@@ -442,8 +442,5 @@ const IngestCourse=(()=>{
   refresh(d)
   $('[data-ing="'+k+'"]')?.focus({preventScroll:true})
  })
- function hub(){
-  return `<section class="sqFurther"><h2>${t('Plantão de ingestão','Ingestion on call')}</h2><p>${t('Receba duas remessas da loja, provoque uma falha e retome a carga sem duplicar valores.','Receive two batches, trigger a crash and recover without double counting.')}</p><div class="sqLabs"><a href="${courseLink('05.01')}">${t('Receber arquivos','Receive files')} →</a><a href="${courseLink('05.03')}/api">${t('API do Banco Mundial','World Bank API')}</a><a href="${courseLink('05.02')}/files">${t('Testar um arquivo','Test a file')}</a><a href="${courseLink('P05')}">${t('Simular incidente','Simulate an incident')}</a></div></section>`
- }
- return {switchProfile,page,mount,hub,criteria}
+ return {switchProfile,page,mount,criteria}
 })()

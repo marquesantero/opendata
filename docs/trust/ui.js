@@ -264,8 +264,5 @@ print(json.dumps([result["action"],len(result["issues"]),result["issues"][:30]])
    host.querySelector(`[data-dq="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('O fechamento contestado','The disputed close')}</h2><p>${t('O caixa bate. Dois pagamentos estão errados. Descubra quais e decida o que liberar.','Cash balances. Two payments are wrong. Find them and decide what to release.')}</p><div class="sqLabs">${['08.01','08.03','08.04','08.05','P08'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Conferir o caixa','Check cash'),t('Comparar pagamentos','Compare payments'),'Thresholds','Data Quality Tax',t('Revisar a edição','Review the release')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,mount,hub,verify,files:Q.files}
+ return {data,page,panel,mount,verify,files:Q.files}
 })()

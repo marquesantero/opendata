@@ -262,8 +262,5 @@ python3 verify.py</pre>`
    host.querySelector(`[data-product="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('O fechamento das 18h','The 18:00 close')}</h2><p>${t('Duas cobranças contestadas. Um saldo que confere. Decida o que pode seguir e passe o plantão para a próxima pessoa.','Two disputed charges and a matching total. Decide what to release and hand over to the next operator.')}</p><div class="sqLabs">${['12.01','12.02','12.04','12.05','P12'].map((id,i)=>`<a href="${courseLink(id)}">${[t('Ouvir as equipes','Interview teams'),t('Testar o aceite','Test acceptance'),t('Reproduzir','Reproduce'),t('Comunicar','Communicate'),t('Projeto final','Capstone')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,mount,files:E.files,hub}
+ return {data,page,panel,mount,files:E.files}
 })()

@@ -1,8 +1,10 @@
 import {sandbox,examples,owner,getBook,account} from './study.mjs'
+import {markResumed} from './progress.mjs'
 import {registry} from './registry.mjs'
 import {el,link,button} from './dom.mjs'
 
 const header=document.querySelector('header'),main=document.querySelector('main')
+const portalRoot=sandbox?'portal/navegacao.html':'https://marquesantero.github.io/opendata/rc/'
 const sessions=new Map()
 const indexes=new Map()
 let controller
@@ -24,14 +26,26 @@ function navigation(lang,t){
     control.setAttribute('aria-pressed',String(code===lang))
     languages.append(control)
   }
-  header.replaceChildren(brand,el('span','preview',t('Prévia do curso','Course preview')),el('div','tools',theme,languages))
+  const jump=document.querySelector('.jump')
+  jump.textContent=t('Pular para o conteúdo','Skip to content')
+  jump.onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()}
+  const nav=el('nav','destinations')
+  nav.setAttribute('aria-label',t('Principal','Main'))
+  const route=location.hash.split('/')[2]
+  for(const [key,title] of [['courses',t('Cursos','Courses')],['learning',t('Meu aprendizado','My learning')],['lab',t('Laboratório','Lab')],['library',t('Biblioteca','Library')]]){
+    const item=link(title,'#/'+lang+'/'+key)
+    if(key===route||key==='courses'&&(!route||/^\d{4}\./.test(location.hash.split('/')[3])))item.setAttribute('aria-current','page')
+    nav.append(item)
+  }
+  const search=link(t('Buscar','Search'),'#/'+lang+'/search','lookup')
+  header.replaceChildren(brand,nav,el('div','tools',search,theme,languages))
   if(authorPreview)header.insertBefore(link(t('Componentes','Components'),'#/'+lang+'/@blocks/chart','galleryLink'),header.lastChild)
 }
 function sidebar(index,unit,base,t,lang){
   const art=el('div','shore')
   // The lighthouse is a fixed, trusted illustration from the portal.
   art.append(new DOMParser().parseFromString(coast(),'image/svg+xml').documentElement)
-  const rail=el('aside','rail',art,el('strong','courseName',index.title))
+  const rail=el('aside','rail',art,link(index.title,'#/'+lang+'/courses/'+index.id+'/'+index.edition,'courseName'))
   const nav=el('nav','lessons')
   nav.setAttribute('aria-label',t('Práticas','Practice'))
   for(const u of index.units){
@@ -52,7 +66,7 @@ function sidebar(index,unit,base,t,lang){
   const u=index.units.find(u=>u.id===unit)
   if(u.criteria)rail.append(el('details','goals',el('summary','',t('Objetivo','Goal')+' · '+u.minutes+' min'),el('p','',u.criteria)))
   if(u.reference){
-    const a=link(t('Abrir a aula no portal ↗','Open in the portal ↗'),'https://marquesantero.github.io/opendata/rc/#/'+lang+'/grade/'+unit,'portalLink')
+    const a=link(t('Abrir a aula no portal ↗','Open in the portal ↗'),portalRoot+'#/'+lang+'/grade/'+unit,'portalLink')
     a.target='_blank'
     a.rel='noopener noreferrer'
     rail.append(a)
@@ -88,7 +102,27 @@ async function render(reuse){
       return
     }
     const catalog=await load(examples?'demo':'catalog',true)
-    const entry=course?catalog.find(c=>c.id===course&&c.edition===edition):catalog[0]
+    const entry=catalog.find(c=>c.id===course&&c.edition===edition)
+    if(!entry&&[undefined,'','home','courses','learning','library','lab','search'].includes(course)){
+      const {directory}=await import('./catalog.mjs')
+      if(signal.aborted)return
+      if(sandbox){
+        const controls=account({lang,t,signal,catalog,reset(){sessions.clear();render()}})
+        header.querySelector('.tools').append(controls.trigger)
+      }
+      const page=await directory({lang,t,signal,catalog,load,portalRoot,route:course||'home',edition,unit,extra})
+      if(signal.aborted)return
+      for(const a of page.querySelectorAll('a[href]')){
+        if(a.getAttribute('href').startsWith('#'))continue
+        a.target='_blank'
+        a.rel='noopener noreferrer'
+        a.title=t('Abre em outra aba','Opens in a new tab')
+      }
+      main.replaceChildren(page)
+      document.title=page.querySelector('h1').textContent+' · Open Data'
+      if(course==='search')page.querySelector('input').focus()
+      return
+    }
     if(!entry||extra.length>1||(!course&&(edition||unit)))throw Error('Course unavailable')
     const prefix=entry.id+'/'+entry.edition+'/'
     const index=await load(prefix+'index',true)
@@ -97,6 +131,10 @@ async function render(reuse){
       if(signal.aborted)return
       const last=saved?.snapshot().last
       const target=index.units.find(u=>u.progressKey===last?.unit)
+      if(target){
+        try{await markResumed(owner(),index,last)}catch{ /* The saved position remains usable. */ }
+        if(signal.aborted)return
+      }
       const suffix=target&&last.activity?'/at-'+last.activity:''
       location.replace('#/'+lang+'/'+prefix+(target??index.units[0]).id+suffix)
       return
@@ -117,11 +155,7 @@ async function render(reuse){
     if(sandbox&&index.tracking){
       const controls=account({book,index,unit:current,base,lang,t,signal,catalog,
         reset(){sessions.clear();render()},
-        resume(target,id){
-          const hash=base+target.id+(id?'/at-'+id:'')
-          if(hash===location.hash)render()
-          else location.hash=hash
-        }})
+        resume(){location.hash=base+'resume'}})
       header.querySelector('.tools').append(controls.trigger)
       if(book){
         rail.querySelector('.notice').textContent=t('Perfil de teste · '+owner()+'. Progresso local por curso e edição.','Test profile · '+owner()+'. Progress is local to this course and edition.')
@@ -211,7 +245,7 @@ async function render(reuse){
     const ref=current.reference
     if(ref){
       const related=(label,id)=>{
-        const a=link(label+' ↗','https://marquesantero.github.io/opendata/rc/#/'+lang+'/grade/'+id,'portalLink')
+        const a=link(label+' ↗',portalRoot+'#/'+lang+'/grade/'+id,'portalLink')
         a.target='_blank'
         a.rel='noopener noreferrer'
         return a
@@ -220,6 +254,9 @@ async function render(reuse){
       for(const value of [ref.goal,ref.practice,ref.challenge,ref.criteria])details.append(el('p','',value))
       for(const id of ref.previous)details.append(related(t('Antes desta aula · ','Before this lesson · ')+id,id))
       if(ref.next)details.append(related(ref.next.id+' · '+ref.next.title,ref.next.id))
+      for(const book of current.notebooks??[]){
+        details.append(link(book.title+' · '+book.code,'#/'+lang+'/library/'+book.id,'portalLink'))
+      }
       article.append(details)
     }
     article.append(bottom)
@@ -241,10 +278,19 @@ async function render(reuse){
   }finally{
     if(!signal.aborted){
       main.removeAttribute('aria-busy')
-      main.focus({preventScroll:true})
+      document.querySelector('.routeName').textContent=document.title
+      if(!main.contains(document.activeElement))main.focus({preventScroll:true})
       scrollTo(0,0)
     }
   }
 }
+window.addEventListener('keydown',event=>{
+  if(event.key!=='/'||event.altKey||event.metaKey||event.ctrlKey||document.querySelector('dialog[open]')||
+     event.target.closest('input,select,textarea,[contenteditable]'))return
+  event.preventDefault()
+  const field=main.querySelector('.finder input')
+  if(field)field.focus()
+  else header.querySelector('.lookup').click()
+})
 window.addEventListener('hashchange',render)
 render()

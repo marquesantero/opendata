@@ -58,7 +58,7 @@ const SqlCourse=(()=>{
   }
  }
  function labLinks(d){
-  return `<div class="sqLabs">${d.hub?`<a href="${courseLink(d.key)}">${t('Primeira aula','First lesson')} →</a>`:''}${(lang?['lab','world','ibge']:modes).map(k=>`<a href="${courseLink(d.key)}/${k}" ${k===d.mode?'aria-current="page"':''}>${labels()[k]}</a>`).join('')}</div>`
+  return `<div class="sqLabs">${(lang?['lab','world','ibge']:modes).map(k=>`<a href="${courseLink(d.key)}/${k}" ${k===d.mode?'aria-current="page"':''}>${labels()[k]}</a>`).join('')}</div>`
  }
  function inputs(d){
   const s=d.item
@@ -428,8 +428,5 @@ ORDER BY table_name, ordinal_position;`)
   }
   if(['more','answer','inspect','tables','restore'].includes(k)||k.startsWith('history-'))$('.workbench').scrollIntoView({block:'nearest'})
  })
- function hub(){
-  return `<section class="sqFurther"><h2>${t('SQL no navegador','SQL in your browser')}</h2><p>${t('Comece com os pedidos da Farol, traga um arquivo ou investigue uma base pública.','Start with Farol’s orders, bring a file or investigate a public dataset.')}</p>${labLinks({key:'03.01',hub:true})}</section>`
- }
- return {page,mount,matches,hub,table}
+ return {page,mount,matches,table}
 })()

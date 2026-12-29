@@ -212,8 +212,5 @@ const OpsUI=(()=>{
    refresh();connect(host,s);host.querySelector(`[data-ops="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('O job das 7h','The 7 am job')}</h2><p>${t('A gravação aconteceu ou só a resposta se perdeu? Confira o recibo antes de repetir a carga.','Did the write fail or was the reply lost? Inspect the receipt before retrying.')}</p><div class="sqLabs">${['07.01','07.03','07.04','P07'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Montar o DAG','Plan the DAG'),t('Testar retries','Test retries'),t('Refazer um lote','Rebuild a batch'),t('Assumir o plantão','Take the shift')][i]} →</a>`).join('')}</div></section>`
- }
- return {page,data,panel,mount,hub,files:()=>Ops.files(lang)}
+ return {page,data,panel,mount,files:()=>Ops.files(lang)}
 })()
