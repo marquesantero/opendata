@@ -186,7 +186,10 @@ const Learning=(()=>{
   // Older summaries have only stages. Fall back to the first unfinished unit.
   const unfinished=sequence.find(u=>units[u.id]&&units[u.id]<3)
   const resume=last&&units[last]!==3?findUnit(last):unfinished||goal
-  return {units,last,resume,done:sequence.filter(u=>units[u.id]===3).length,total:sequence.length}
+  const count=list=>({done:list.filter(u=>units[u.id]===3).length,total:list.length})
+  const core=sequence.filter(u=>!extension(u.id))
+  return {units,last,resume,...count(core),lessons:count(core.filter(u=>!u.id.startsWith('P'))),
+   projects:count(core.filter(u=>u.id.startsWith('P'))),optional:count(sequence.filter(u=>extension(u.id)))}
  }
  function page(preview=null){
   if(!preview&&!book){

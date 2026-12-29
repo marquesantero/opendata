@@ -27,7 +27,7 @@ EMULATOR_HASH = '7ce36de105950172ee6f41100df93c92ba2cd2b2f89cb157740fc1ae808fceb
 
 
 def call(token, operation, variables=None, *, denied=False):
-    method = 'executeQuery' if operation=='MyEnrollment' else 'executeMutation'
+    method = 'executeQuery' if operation.startswith('MyEnrollment') else 'executeMutation'
     headers = {'Content-Type':'application/json'}
     if token:
         headers['X-Firebase-Auth-Token'] = token
@@ -117,6 +117,10 @@ def run(emulator, fd):
         Path('firebase.json').write_text(json.dumps({'emulators':{'auth':{'host':'127.0.0.1','port':9099},'ui':{'enabled':False}}}))
         shutil.copytree(HERE/'dataconnect','dataconnect')
         multi = os.environ.get('ODA_AUTH_DEMO') == '1'
+        courses = os.environ.get('ODA_COURSES') == '1'
+        if courses:
+            import course_emulators
+            course_emulators.connector()
         if multi:
             import auth_demo
             auth_demo.connector()
@@ -140,6 +144,13 @@ def run(emulator, fd):
                         call(token,'MyEnrollment',denied=True)
                 return
             check_invites(users)
+            if courses:
+                rules = course_emulators.scoped_rules(local_rules(users))
+                Path('courses.rules').write_text(rules)
+                with server(['java','-jar',os.environ['ODA_JAR'],'--host','127.0.0.1','--port','8080',
+                             '--project_id',PROJECT,'--single_project_mode','true','--rules','courses.rules'],8080):
+                    course_emulators.exercise(users,call,pg)
+                return
             if multi:
                 rules, unverified = auth_demo.accounts(users, sql, call)
             else:
@@ -227,10 +238,12 @@ def main():
                 # Only the portal socket is reachable from the host. Admin APIs stay inside the namespace.
                 listener=socket.create_server(('127.0.0.1',19379 if multi else 19376))
                 fds=(listener.fileno(),)
+            elif sys.argv[1:]==['--courses']:
+                env['ODA_COURSES']='1'
             elif sys.argv[1:]==['--snapshot']:
                 env['ODA_SNAPSHOT_INPUT']='1'
             elif sys.argv[1:] and not multi:
-                raise SystemExit('Usage: python3 check.py [--preview|--snapshot|--auth-preview|--auth-check]')
+                raise SystemExit('Usage: python3 check.py [--courses|--preview|--snapshot|--auth-preview|--auth-check]')
             command=['unshare','-Un','--map-current-user','--keep-caps','sh','-ec',
                             'ip link set lo up; exec "$@"','sh',sys.executable,'-I',str(HERE/'check.py'),
                             str(emulator),str(fds[0]) if fds else '']

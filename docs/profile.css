@@ -26,7 +26,7 @@
 .profileStudy progress::-webkit-progress-value{background:var(--bar);border-radius:8px}
 .profileStudy progress::-moz-progress-bar{background:var(--bar);border-radius:8px}
 .profileStudy a{margin-top:13px}
-.profileStudy .profileOngoing{margin-top:7px;color:var(--body)}
+.profileStudy .profileBreakdown,.profileStudy .profileOngoing{margin-top:7px;color:var(--body)}
 .profileStudy .profileOngoing+a{margin-top:8px}
 .profileStudy svg,.profileRows svg{flex:none;color:var(--accent)}
 .profileStudy b{display:block;color:var(--accent)}

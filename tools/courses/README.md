@@ -67,7 +67,18 @@ Na [aula sobre pedidos](../../courses/data-engineering/2026.12/01.01/pt.md), `::
 - **SQL** · de `sql-warm-1` a `sql-warm-4` e de `sql-1` a `sql-4`. Os exercícios de escrita conferem a tabela gravada na mesma sessão do banco.
 - **Ingestão** · copie a sequência do [P05](../../courses/data-engineering/2026.12/P05/pt.md). Mantenha os IDs `incident`, `replay`, `audit` e `handoff` para o relatório passar entre as etapas. O SQL indica se recebeu o relatório do aluno ou a referência. O arquivo de plantão reúne código, consulta, evidências disponíveis e anotações. Uma pessoa precisa avaliar a justificativa.
 
-A prévia mantém a etapa atual e as respostas até recarregar ou fechar a aba. Os editores das oficinas separam o código por idioma. A transição usa o conteúdo revisado do portal durante a compilação. Nenhum arquivo recebido de um autor é avaliado como JavaScript. Ao mudar o material compartilhado, rode `make course-check`. O teste abre duas prévias locais e compara as atividades nos dois idiomas antes de executar as soluções.
+Como visitante, você mantém a etapa atual e as respostas até recarregar ou fechar a aba. Os editores das oficinas separam o código por idioma. A transição usa o conteúdo revisado do portal durante a compilação. Nenhum arquivo recebido de um autor é avaliado como JavaScript. Ao mudar o material compartilhado, rode `make course-check`. O teste abre duas prévias locais e compara as atividades nos dois idiomas antes de executar as soluções.
+
+## Experimentar o progresso de duas pessoas
+
+Com `make course-preview` em execução, abra a [prévia de progresso](http://127.0.0.1:19487/?etapa=12#/pt/data-engineering/2026.12/01.01). O parâmetro `etapa=12` acrescenta duas amostras para teste ao seletor de cursos. Elas reutilizam as mesmas duas aulas de propósito. Só o servidor local de autoria gera esse catálogo.
+
+1. No topo, abra **Visitante** e escolha **Lia**. Responda à primeira pergunta. Abra Python e altere um exemplo. Aguarde a indicação de que foi salvo.
+2. Escolha a outra edição ou Análise de Dados. A aula 01.01 tem o mesmo código e começa sem os acertos da Lia no curso anterior. Abra o perfil e procure **Continuar em outros cursos e edições**.
+3. Troque para **Rui**. Volte para **Lia** e use **Continuar**. O editor recupera o rascunho do idioma escolhido. Para testar um conflito, use o mesmo perfil em duas abas antes de alterar as respostas.
+4. Baixe o backup antes de testar a exclusão. O arquivo inclui código e anotações. A restauração substitui apenas o histórico do curso e da edição selecionados no perfil ativo.
+
+Lia e Rui são perfis locais fictícios, sem senha. Use somente dados de teste. A página abre como visitante após uma recarga. Para testar o armazenamento em emuladores, consulte o [ensaio de contas](../../MOTOR.md#ensaio-local-de-progresso).
 
 ## Edições, dados e publicação
 

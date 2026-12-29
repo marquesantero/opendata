@@ -1,3 +1,4 @@
+import {sandbox,examples,owner,getBook,account} from './study.mjs'
 import {registry} from './registry.mjs'
 import {el,link,button} from './dom.mjs'
 
@@ -86,11 +87,20 @@ async function render(reuse){
       if(!signal.aborted)main.replaceChildren(demo)
       return
     }
-    const catalog=await load('catalog',true)
+    const catalog=await load(examples?'demo':'catalog',true)
     const entry=course?catalog.find(c=>c.id===course&&c.edition===edition):catalog[0]
     if(!entry||extra.length>1||(!course&&(edition||unit)))throw Error('Course unavailable')
     const prefix=entry.id+'/'+entry.edition+'/'
     const index=await load(prefix+'index',true)
+    if(unit==='resume'&&sandbox&&owner()){
+      const saved=await getBook(index)
+      if(signal.aborted)return
+      const last=saved?.snapshot().last
+      const target=index.units.find(u=>u.progressKey===last?.unit)
+      const suffix=target&&last.activity?'/at-'+last.activity:''
+      location.replace('#/'+lang+'/'+prefix+(target??index.units[0]).id+suffix)
+      return
+    }
     const pos=unit?index.units.findIndex(u=>u.id===unit):0
     if(pos<0)throw Error('Unit unavailable')
     const current=index.units[pos]
@@ -99,7 +109,25 @@ async function render(reuse){
     if(signal.aborted)return
     const rail=sidebar(index,current.id,base,t,lang)
     const article=el('article','lesson',el('h1','',current.title))
-    const session=JSON.stringify([entry.id,entry.edition,current.id])
+    const book=await getBook(index)
+    if(signal.aborted)return
+    const unitKey=current.progressKey
+    const previous=book?.snapshot().units[unitKey]
+    const session=JSON.stringify([owner(),entry.id,entry.edition,unitKey??current.id])
+    if(sandbox&&index.tracking){
+      const controls=account({book,index,unit:current,base,lang,t,signal,catalog,
+        reset(){sessions.clear();render()},
+        resume(target,id){
+          const hash=base+target.id+(id?'/at-'+id:'')
+          if(hash===location.hash)render()
+          else location.hash=hash
+        }})
+      header.querySelector('.tools').append(controls.trigger)
+      if(book){
+        rail.querySelector('.notice').textContent=t('Perfil de teste · '+owner()+'. Progresso local por curso e edição.','Test profile · '+owner()+'. Progress is local to this course and edition.')
+        article.append(controls.live)
+      }
+    }
     if(!sessions.has(session))sessions.set(session,new Map())
     const records=sessions.get(session)
     const steps=[]
@@ -109,8 +137,9 @@ async function render(reuse){
     }
     if(extra.length){
       const match=/^step-([1-9][0-9]*)$/.exec(extra[0])
-      const requested=match?Number(match[1])-1:-1
-      if(!current.guided||!steps[requested])throw Error('Step unavailable')
+      const target=/^at-([a-z][a-z0-9-]*)$/.exec(extra[0])
+      const requested=target?steps.findIndex(blocks=>blocks.some(b=>b.id===target[1])):match&&current.guided?Number(match[1])-1:-1
+      if(!steps[requested])throw Error('Step unavailable')
       records.set('@step',requested)
     }
     const step=records.get('@step')??0
@@ -119,8 +148,9 @@ async function render(reuse){
     if(signal.aborted)return
     const checks=parts.filter(b=>b.assessed||['choice','number','order','sql','python','compare'].includes(b.type))
     const count=el('span','')
-    const recordKey=b=>b.kind?b.id+':'+lang:b.id
-    const passed=b=>records.get(recordKey(b))?.passed
+    const recordKey=b=>b.kind||book&&['python','sql'].includes(b.type)?b.id+':'+lang:b.id
+    const earned=new Set(previous?.passed??[])
+    const passed=b=>earned.has(b.id)||records.get(recordKey(b))?.passed
     const picker=el('select')
     function update(){
       const n=checks.filter(passed).length
@@ -149,10 +179,25 @@ async function render(reuse){
     }
     shown.forEach((block,i)=>{
       const key=recordKey(block)
-      if(block.id&&!records.has(key))records.set(key,{})
+      if(block.id&&!records.has(key)){
+        const draft=previous?.drafts[block.id]?.[lang]
+        records.set(key,typeof draft==='string'?{source:draft}:{})
+      }
       const state=records.get(key)
-      const context={lang,t,signal,state,records,report(pass){if(!signal.aborted){state.passed=pass;update()}}}
+      if(block.preset==='handoff'&&previous?.drafts[block.id]?.[lang])state[lang]??=previous.drafts[block.id][lang]
+      let mounting=true
+      const context={lang,t,signal,state,records,report(pass,options={}){
+        if(signal.aborted)return
+        state.passed=pass
+        if(book&&!mounting){
+          if(pass)earned.add(block.id)
+          const draft=block.preset==='handoff'?Array.from({length:4},(_,n)=>state[lang][n]??''):state.source
+          book.record({unit:unitKey,activity:block.id,lang,draft,passed:pass,submit:options.submit})
+        }
+        update()
+      }}
       const node=modules[i].mount(block,context)
+      mounting=false
       if(block.id)node.dataset.activity=block.id
       article.append(node)
     })

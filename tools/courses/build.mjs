@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync,cpSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
+import {tracking} from './tracking.mjs'
 import {resolveLab,reference,lightKit} from './labs.mjs'
 import {registry} from '../../framework/registry.mjs'
 
@@ -156,6 +157,7 @@ export function compileCourse(source,m,{release=false}={}){
         if(lang==='en')expect(JSON.stringify(keys(units[id]))===JSON.stringify(keys(result.pt.units[id])),'Estrutura PT/EN diferente')
       }catch(error){throw Error(m.id+'/'+m.edition+'/'+id+'/'+lang+': '+error.message)}
     }
+    if(!release)index.tracking=tracking(index,units)
     result[lang]={index,units,raw}
   }
   return result

@@ -126,7 +126,7 @@ export function incident(b,{state,t,report,lang,signal}){
   draw()
   return box
 }
-export function handoff(b,{state,records,t,lang}){
+export function handoff(b,{state,records,t,lang,report}){
   const box=el('div','workshop',el('p','',b.body),el('p','note',b.tip))
   const fields=t(['Último ponto confirmado','Saldo e condição para publicar','Como repetir a carga','Quem resolve E02 e como tratar v3'],['Last confirmed write','Balance and release conditions','Replay instructions','Who owns E02 and how to handle v3'])
   const notes=state[lang]??=[]
@@ -134,8 +134,9 @@ export function handoff(b,{state,records,t,lang}){
   fields.forEach((label,i)=>{
     const input=el('textarea')
     input.rows=3
+    input.maxLength=12000
     input.value=notes[i]??''
-    input.oninput=()=>{notes[i]=input.value;info.textContent=''}
+    input.oninput=()=>{notes[i]=input.value;info.textContent='';report(false)}
     box.append(el('label','argPicker',label,input))
   })
   const evidence=records.get('incident')?.evidence
@@ -156,6 +157,7 @@ export function handoff(b,{state,records,t,lang}){
       if(!artifact)missing.push(t('relatório Python conferido','verified Python report'))
       if(!query?.passed||!artifact)missing.push(t('auditoria do seu relatório','audit of your report'))
       if(!evidence)missing.push(t('simulação com queda na linha 5','simulation interrupted at row 5'))
+      report(false,{submit:!missing.length})
       info.textContent=missing.length?t('Falta incluir ','Still needed ')+missing.join(', '):t('Registro preenchido. Confira a decisão com quem assume o plantão.','Notes complete. Review the decision with the next shift.')
     }),exportButton),info)
   return box

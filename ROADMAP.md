@@ -93,9 +93,11 @@ A etapa 11 cobre a prévia local. O portal continua atendendo pelas rotas atuais
 
 ### 12 · Progresso independente e contas
 
-- [ ] 12.1 · Adaptar o caderno, posição, revisões, rascunhos e backup ao conjunto perfil, curso, edição, unidade e atividade. Restringir o backup antigo à edição compatível. Separar 78 etapas essenciais das oito opcionais também no perfil.
-- [ ] 12.2 · Validar conflito em duas abas, dois perfis, duas edições, falha de gravação, importação integral e exclusão seletiva. O visitante continua sem histórico persistente.
-- [ ] 12.3 · Usar emuladores de SQL Connect e Firestore. Medir leituras, gravações e armazenamento. Testar acesso entre contas, cancelamento de matrícula e retenção. Concluir 1.4 antes de reabrir o piloto real.
+- [x] 12.1 · [Caderno por perfil, curso e edição](framework/progress.mjs) com posição por atividade, acertos cumulativos, revisão, rascunhos PT/EN e backup por edição. O [adaptador](tools/courses/tracking.mjs) aceita o backup antigo só em Engenharia de Dados 2026.12 e mantém o P01 do portal separado da prática de conciliação. O [perfil do portal](docs/profile.js) separa 66 aulas e 12 projetos essenciais das oito opcionais.
+- [x] 12.2 · [Contratos](tools/courses/check-progress.mjs) e [teste no Chromium](tools/sql-web/course-progress.mjs). Duas abas, dois perfis fictícios, duas edições, outro curso com a mesma aula, edição simultânea, falha de gravação com nova tentativa, restauração integral e exclusão isolada. Para visitantes, apenas estado efêmero. A [prévia local](http://127.0.0.1:19487/?etapa=12#/pt/data-engineering/2026.12/01.01) usa dados de teste.
+- [x] 12.3 · [Ensaio local](tools/architecture/sql-connect/course_emulators.py) com Auth, PostgreSQL, SQL Connect e Firestore. A [medição](MOTOR.md#ensaio-local-de-progresso) cobre três destinos, recusa de acesso cruzado e de versão incorreta, cancelamento com retenção e exclusão seletiva. O documento de teste é um resumo da 01.01. Os rascunhos ficam no navegador.
+
+A etapa 12 encerra o ensaio local. A prévia ainda não sincroniza várias ofertas entre aparelhos reais. **A abertura do piloto continua condicionada a 1.4.** Nenhum provedor, conector ou regra remota foi alterado.
 
 ### 13 · Catálogo e navegação
 

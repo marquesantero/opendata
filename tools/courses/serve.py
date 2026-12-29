@@ -15,6 +15,7 @@ args = parser.parse_args()
 with TemporaryDirectory() as temp:
     site = Path(temp) / "preview"
     subprocess.run(["node", "tools/courses/build.mjs", site], cwd=ROOT, check=True)
+    subprocess.run(["node", "tools/courses/demo.mjs", site], cwd=ROOT, check=True)
     handler = partial(SimpleHTTPRequestHandler, directory=str(site))
     with ThreadingHTTPServer(("127.0.0.1", 0 if args.check else args.port), handler) as server:
         url = f"http://127.0.0.1:{server.server_port}/"
@@ -31,7 +32,7 @@ with TemporaryDirectory() as temp:
                                        cwd=ROOT, check=True, timeout=90)
                     finally:
                         portal.shutdown()
-                for suite in ("engine", "migration"):
+                for suite in ("engine", "course-progress", "migration"):
                     subprocess.run(["node", f"tools/sql-web/{suite}.mjs", url],
                                    cwd=ROOT, check=True, timeout=480)
             finally:

@@ -72,6 +72,11 @@ try{
   Learning.selectProfile(book)
  })
  await signIn(page)
+ const counters=await page.evaluate(()=>{
+  const {done,total,lessons,projects,optional}=Learning.summary({units:{'01.01':3,'02.02':3,P01:3},last:null})
+  return {done,total,lessons,projects,optional}
+ })
+ assert.deepEqual(counters,{done:2,total:78,lessons:{done:1,total:66},projects:{done:1,total:12},optional:{done:1,total:8}})
  await go('pt/grade/02.01')
  await page.waitForSelector('.recordStudy')
  assert.equal(await page.evaluate(()=>Learning.book.snapshot().last),null)
@@ -80,6 +85,8 @@ try{
  await page.waitForFunction(()=>Learning.book.snapshot().units['02.01']===1)
  await profile.click()
  assert.match(await menu.locator('[data-profile=resume]').innerText(),/Continuar · 02.01/)
+ assert.equal(await menu.locator('.profileStudy progress').getAttribute('max'),'78')
+ assert.match(await menu.locator('.profileStudy').innerText(),/0\/66.*0\/12.*0\/8/)
  await page.locator('.themeSwitch summary').click()
  assert.ok(await menu.isHidden())
  await page.keyboard.press('Escape')

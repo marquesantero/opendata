@@ -68,3 +68,22 @@ A amostra de revisão deixa o autor abrir cada unidade diretamente. Os pré-requ
 5. **Arquitetura e entrega.** Converter 11 e 12, os projetos finais e as extensões. Conferir os 78 itens essenciais e as oito extensões separadamente.
 
 Em cada lote, comparar as atividades nas duas línguas, revisar as justificativas com uma pessoa, conferir a navegação e executar os kits. Manter o endereço atual como alternativa até a aprovação. O [adaptador de compilação](tools/courses/labs.mjs) lê fontes conhecidas do portal durante a transição. Antes de remover uma delas, transferir os dados para a edição e repetir os testes com a mesma referência.
+
+## Ensaio local de progresso
+
+O [caderno](framework/progress.mjs) usa uma chave composta de perfil, curso e edição no IndexedDB. A unidade contém acertos identificados pelo código da atividade e rascunhos separados por idioma. O marcador guarda a unidade e a atividade. A listagem de outros cursos usa um índice compacto gravado na mesma transação. Abrir uma aula, trocar o idioma e consultar exemplos não cria um acerto. O lembrete pode ser removido sem apagar a conclusão.
+
+- A primeira conclusão conserva sua data. No formato anterior, a data de conclusão não existia e continua ausente. O P05 deixa a entrega preparada para revisão humana. Os resultados do laboratório precisam ser reproduzidos para gerar as evidências em outra sessão.
+- O backup contém uma edição por arquivo e não leva o identificador do perfil. A pessoa escolhe em qual perfil restaurar. A interface pede confirmação para substituir a cópia local. A validação rejeita estruturas, atividades, tipos e datas incompatíveis antes de gravar. Limite de 2 MiB por arquivo. O backup não constitui prova de conclusão.
+- Se a revisão em disco mudar, a segunda aba mantém seu trabalho em memória. Ela pode baixar a cópia antes de usar a versão salva. A exclusão remove o conteúdo e o marcador e mantém somente um identificador aleatório de revisão sob a chave composta para impedir que uma aba desatualizada recrie o histórico.
+- Os perfis fictícios ficam no mesmo navegador. Qualquer pessoa com acesso a essa prévia local pode selecioná-los. Não usar informações pessoais. Após recarregar, a página volta ao modo visitante até a seleção de um perfil.
+
+### Medição reproduzível
+
+Execute `make course-emulators` no ambiente de [emuladores de matrícula](tools/architecture/sql-connect/README.md). O executor exige o projeto fictício `demo-opendataacademy`, uma rede isolada com somente loopback, um diretório temporário e binários verificados. Os arquivos de conector e as regras de teste existem só nessa cópia. O cenário gera resumos com o [motor](tools/architecture/sql-connect/course-checkpoint.mjs) e exercita o armazenamento separadamente do navegador.
+
+- SQL Connect recebeu 10 consultas, seis mutações autorizadas e três operações recusadas no cenário. A preparação das identidades e dos convites fica fora dessa contagem. As três linhas de matrícula restantes ocuparam 253 bytes pela soma de `pg_column_size` no ensaio, sem índices nem páginas do banco.
+- Firestore recebeu quatro leituras de documentos existentes, uma leitura de documento ausente, cinco gravações, uma exclusão e 12 solicitações recusadas. Os campos serializados em JSON ocuparam 259, 261 e 254 bytes nos três exemplos da 01.01. A medida não inclui índices, metadados, protocolo ou cobrança. Os tamanhos não representam um curso inteiro.
+- O cancelamento remove a matrícula da edição escolhida. O titular ainda consegue ler o resumo e solicitar a exclusão durante a janela autorizada. O teste não define um prazo comercial de retenção. As regras negam listagem, acesso de outra conta, texto livre, gravações obsoletas e troca de edição. Não há integração remota da prévia com dados reais.
+
+O [teste do portal](tools/sql-web/check-learning.mjs) cobre os três contadores e o menu em duas línguas. O [teste do motor](tools/sql-web/course-progress.mjs) simula uma falha real de escrita do IndexedDB e verifica a recuperação após recarregar, além dos casos de troca de conta e edição.
