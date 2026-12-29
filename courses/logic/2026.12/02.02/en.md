@@ -1,8 +1,8 @@
 ## Seats and tickets
 
-Every group on this sailing needs a **ticket**. The crew asks “does it fit?” and “does it have a ticket?”. Each answer is yes or no. A value with those two possibilities is a **Boolean**.
+This time a group might have plenty of room on the ferry and still be turned away. The clerk has two questions to ask. Does the whole group fit? Do they have a **ticket**? Each answer is either yes or no, a kind of value programmers call a **Boolean**.
 
-Use **AND** when both answers must be yes. Use **OR** when at least one yes is enough, including two yeses. **NOT** reverses an answer. “No ticket” is the opposite of “has a ticket”.
+Take a group that fits but forgot its ticket. **AND** requires two yeses, so the group waits. **OR** would let them board with just one yes and also accepts two. **NOT** flips a single answer, turning “has a ticket” into “has no ticket.”
 
 :::decision
 

@@ -1,6 +1,6 @@
 ## Four messages and a silent station
 
-The message counter looks healthy. Station A sent the same reading twice and one message had an unknown station ID. One station still has not replied.
+The message count looks good. Then you notice station A sent the same reading twice and another message carries an unfamiliar code. Which station are you still waiting to hear from?
 
 Each pair contains station and delay in minutes for a single expected slot. Separate orphan codes first. Then flag repeats of known stations. Only the first known message counts toward delay.
 

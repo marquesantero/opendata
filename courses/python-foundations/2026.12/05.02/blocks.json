@@ -122,8 +122,8 @@
       "en": "An area(width, height) function gets both measurements from its caller."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "A cotação muda com o tamanho do grupo. A taxa por pessoa continua disponível para a próxima consulta com o mesmo valor.",
+      "en": "The quote varies with group size. The next caller still gets the original fee per passenger."
     },
     "probe": "scope"
   },

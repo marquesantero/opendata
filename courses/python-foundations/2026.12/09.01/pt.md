@@ -2,7 +2,7 @@
 
 Onze passageiros vão atravessar. O barco leva cinco por viagem. A equipe quer separar o cálculo de viagens da impressão do relatório.
 
-Em Python, um arquivo .py pode servir de **módulo**. Um **pacote** organiza módulos sob um mesmo nome. No kit desta aula, a pasta counter tem um arquivo __init__.py e um módulo policy.py. A instrução `from counter.policy import trips` importa a função de cálculo.
+Para descobrir de onde vem o cálculo, siga `from counter.policy import trips` até os arquivos do kit. Dentro da pasta `counter` você encontra `policy.py`, onde está a função `trips`. Esse arquivo é um **módulo**. Aqui a pasta, que também contém `__init__.py`, reúne os módulos em um **pacote** chamado `counter`.
 
 :::predict
 

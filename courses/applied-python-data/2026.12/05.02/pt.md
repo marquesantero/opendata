@@ -2,7 +2,9 @@
 
 A oficina constatou um desvio por estação. Em cada linha há um horário. Em cada coluna, uma estação. A correção de cada coluna vale para todos os horários.
 
-Broadcasting permite combinar uma matriz de forma (3, 2) com um vetor de forma (2,). A última dimensão coincide. Uma fatia simples de array pode compartilhar memória com a origem.
+Imagine três horários para duas estações. A matriz tem formato `(3, 2)` e o vetor de correções, `(2,)`. Como ambos terminam em 2, o NumPy consegue aplicar as duas correções a cada horário. Esse ajuste de dimensões é o **broadcasting**.
+
+Antes de corrigir uma coluna diretamente, lembre que uma fatia simples pode compartilhar memória com a matriz original.
 
 :::predict
 

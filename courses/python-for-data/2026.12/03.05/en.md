@@ -14,7 +14,7 @@ A **set** holds unique values. Create an empty set with `set()`. Use `seen.add(c
 
 ## Validate before recording
 
-Batch C arrived without a quantity. The supplier corrected it and sent C again. Recording the code before validation would discard the correction. Our rule accepts **the first valid row** for each batch.
+The supplier sent C twice, first with a blank count and then with the correction. What happens to the correction if C is already in `seen`? You need the **first valid row** for each batch. Where in the loop should you record its code?
 
 :::sequence
 

@@ -6,7 +6,9 @@ A biblioteca guarda caixas de cadernos. Cada caderno ocupa um espaço e uma caix
 
 ## Dê um nome à pergunta
 
-Escreva **cabe(quantidade, livres)**. Os dois nomes entre parênteses são **parâmetros**, os lugares que recebem os valores de cada consulta. A função devolve sim quando a quantidade é menor ou igual ao espaço disponível. Ela apenas responde. A equipe atualiza o saldo depois de guardar os cadernos.
+Na chamada **cabe(2, 3)**, por exemplo, queremos guardar dois cadernos e temos três espaços livres. Para reaproveitar a pergunta com outros números, escrevemos **cabe(quantidade, livres)**. Os nomes entre parênteses são os **parâmetros** da função.
+
+A função responde sim quando a quantidade é menor ou igual ao espaço disponível. Quem atualiza a contagem é a equipe, depois de guardar os cadernos.
 
 :::count
 

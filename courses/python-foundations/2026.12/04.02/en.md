@@ -1,25 +1,27 @@
-## Why did the original queue change?
+## Which queue will show the new ticket?
 
-A clerk tries an extra booking before confirming it. She writes `trial = queue` and then `trial.append("C")`. At the next desk, C already appears on the official list.
+The official queue holds tickets A and B. A clerk wants to try adding C before confirming the booking. She writes `trial = queue` and is about to run `trial.append("C")`.
 
-Assignment gave the same list a second name. That connection is a **reference**. The `append` method changes the list in place. We call that change a **mutation**.
+You’re watching the official queue at the next desk. Will you see C when she adds it to the trial?
 
 :::predict
 
-Add C to the trial. With the ticket still on screen, change the assignment to queue.copy(). Watch the number on each list. The diagram replays the operation from the start after each change.
+Add C in the diagram and check the list numbers. While C is still on screen, switch to `queue.copy()`. The diagram replays the steps from the start. Which setup keeps just A and B on your screen?
 
 :::reference-map
 
+With `trial = queue`, both names lead to the same list number. Each name holds a **reference** to that list. When the clerk calls `append` on `trial`, she’s changing the very list you see as `queue`. A change to the object itself is called a **mutation**.
+
 ## Follow the names
 
-Run before editing. Step to the assignment and look for the # labels. The panel numbers the mutable objects it observes. Matching numbers mean the same object in this run.
+Run the starter code and step through to the assignment. Look for the `#` labels. The panel gives each mutable object it tracks a number. Matching numbers within a run mean you’re looking at the same object.
 
-Try `queue.copy()` and compare the numbers before adding a ticket. For lists, `==` compares contents. `is` checks whether both references lead to one object.
+Try `queue.copy()` in the editor. Compare the numbers before adding C. Use `==` to compare the contents of the lists and `is` to find out whether both names refer to the same list.
 
 :::alias
 
 ## Equal contents, same list?
 
-Before adding C, can lists with identical codes have different numbers? Try temporarily removing the append line.
+Take out the `append` line for a moment. Can two lists hold the same tickets and still have different numbers in the panel? Put the line back and check that only the trial gets C.
 
 :::review

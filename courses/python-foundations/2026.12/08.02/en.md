@@ -2,7 +2,7 @@
 
 You inspect the first payment before adding everything up. The total is short by exactly that first amount.
 
-The list is **iterable**. You can start a pass over it. An **iterator** remembers your position in that pass. Create one with `it = iter(values)`.
+The payment list and your place in it are two separate things. The list is **iterable**, so you can start a pass over it. The **iterator** you create with `it = iter(values)` keeps track of where you are in that pass.
 
 :::predict
 

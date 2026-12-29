@@ -2,7 +2,7 @@
 
 Em Parquet, ler só algumas colunas pode reduzir o trabalho. Separar arquivos por mês pode evitar ler meses inteiros. Mas cada pasta com uma única viagem também tem custo.
 
-Cardinalidade é a quantidade de valores distintos. Para comparar duas estratégias, suponha uma gravação e um arquivo por valor distinto. Cada linha traz mês e ID de viagem.
+Quantas pastas você teria ao separar as viagens por mês? E se abrisse uma por viagem? O que interessa aqui é a **cardinalidade**, a quantidade de valores distintos na coluna escolhida. Cada linha traz o mês e o ID da viagem. Para comparar as estratégias, considere uma única gravação que produz um arquivo por valor distinto.
 
 :::predict
 

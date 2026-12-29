@@ -2,7 +2,7 @@
 
 O relógio da estação está três horas atrás do UTC. Uma retirada às 02h59 UTC de 2 de maio ainda pertence ao dia 1º na estação. Uma hora a mais pode mudar o relatório inteiro.
 
-Cada valor traz o próprio deslocamento. fromisoformat lê esse dado. astimezone muda o relógio sem mudar o instante. Aqui usamos um fuso fixo em horas inteiras e fechamos o dia à meia-noite local.
+Se a mesma retirada aparece em dois dias diferentes, qual horário vale para o fechamento? Aqui a equipe encerra o dia à meia-noite da estação. Cada registro traz o próprio deslocamento em relação ao UTC. `fromisoformat` lê esse deslocamento e `astimezone` mostra o mesmo instante no relógio da estação. Nesta aula, a diferença é fixa, em horas inteiras.
 
 :::predict
 

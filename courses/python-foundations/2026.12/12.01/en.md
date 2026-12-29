@@ -10,7 +10,7 @@ The UTF-8 file has a `code,action` header. Every record has exactly two fields a
 
 The function receives an open text file. Use `csv.DictReader(file)` and yield one tuple at a time. Strip surrounding whitespace from both fields. Preserve case, leading zeros and duplicates.
 
-The caller closes the file. Keep iteration over the generator inside the caller’s with block. The panel uses an in-memory file to make comparisons easy.
+The generator may wait until you ask for another row to read from the file. By then, leaving the `with` block would have closed it. Iterate inside the block that opened the file. The panel uses an in-memory file so you can compare runs.
 
 :::movements
 

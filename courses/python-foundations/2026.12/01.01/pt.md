@@ -1,8 +1,10 @@
 ## Você está no cais
 
-O barco tem **seis lugares**. O grupo A tem quatro pessoas com bilhete. B tem três sem bilhete. C tem três com bilhete. D tem duas com bilhete.
+Na fila do barco, quatro pessoas do grupo A já estão com os bilhetes na mão. Atrás delas esperam três do grupo B, ainda sem bilhete. Os grupos C e D têm bilhete e vêm logo depois, com três e duas pessoas, respectivamente. Há **seis lugares** a bordo.
 
-**Primeira decisão.** Se o grupo estiver sem bilhete, passe ao próximo. **Segunda decisão.** Se tiver bilhete, embarque o grupo inteiro quando couber. Se não couber, encerre a chamada para esta viagem.
+A cada chamada, confira primeiro o bilhete. Se o grupo estiver sem bilhete, chame o próximo.
+
+Quando o grupo tem bilhete, a regra muda. Se todos couberem, embarcam juntos. Se faltar lugar, a equipe encerra a chamada desta viagem.
 
 Use papel se ajudar. Escreva quantos lugares restam após cada chamada. Nesta atividade você só precisa seguir as regras. O código vem depois.
 

@@ -8,7 +8,7 @@ In `for size, ticket in line:`, Python assigns each value in the pair to a name 
 
 ## Two ways to leave
 
-The `continue` statement skips the rest of the current pass and moves to the next group. The `break` statement ends the loop. The program resumes on the first line after the loop.
+If you’re still waiting on the dock, it matters whether the crew says “Next group, please” or “Boarding is closed.” `continue` skips the rest of this pass and moves to the next group. `break` takes you straight to the code after the loop.
 
 Here you are checking a fixed maximum group size. The limit does not decrease. You’ll track available seats again in the project.
 

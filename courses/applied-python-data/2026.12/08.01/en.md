@@ -24,6 +24,6 @@ Open `storage.py` in the local kit. The `query` function applies the same rule t
 
 With `pl.read_parquet(file)`, the table is already in memory when `query` starts. With `pl.scan_parquet(file)`, Polars builds a plan and can take filters into account before loading the data. Preparing a query and deferring execution this way is called **lazy evaluation**.
 
-Find the Parquet scan in the output of `plan.explain(optimized=True)`. Which three of the five columns does the query need? Check the result of `plan.collect()`. If the team also wants to read the notes, which extra column would the plan need?
+Find the Parquet scan in `plan.explain(optimized=True)`. Which three of the five columns does Polars need? Compare the scan with `plan.collect()`. Did a column help select rows without appearing in the result? How would a request for the notes change the scan?
 
 :::review

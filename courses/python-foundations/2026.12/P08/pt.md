@@ -1,6 +1,6 @@
 ## Projeto · Pare na última venda pedida
 
-No início do plantão, uma pessoa confere as duas primeiras vendas do turno. O arquivo pode receber novos registros ao longo do dia. A auditoria precisa da amostra assim que estiver pronta.
+O plantão acabou de começar e a auditoria quer conferir as duas primeiras vendas. Depois que a segunda aparecer, por que esperar a próxima linha do arquivo? Ela pode demorar horas para chegar. Entregue a amostra assim que estiver pronta.
 
 Cada linha é um inteiro. Positivos representam vendas. Pule zeros e negativos. Preserve a ordem e os valores repetidos. Se o arquivo acabar cedo, entregue o que tiver encontrado.
 

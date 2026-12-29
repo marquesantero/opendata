@@ -1,8 +1,8 @@
-## Como testar a última vaga?
+## Quando a biblioteca deve recusar a renovação?
 
-Uma pessoa renovou duas vezes e conseguiu uma terceira renovação. A equipe jurava ter testado a regra. O exemplo usado no teste era a primeira renovação.
+A biblioteca permite duas renovações, mas ontem alguém conseguiu a terceira. A equipe abre o teste e encontra uma marca verde. O único pedido que o teste fazia era o primeiro. Em que momento você esperaria ver a resposta mudar?
 
-Escolha três pontos para uma política de duas renovações. Com uma já usada, ainda cabe outra. Com duas ou três usadas, recuse. Você acabou de definir três **casos de teste**.
+Com uma renovação já usada, a pessoa ainda pode pedir outra. E quando já usou duas? E três? Combine cada entrada com a resposta que a biblioteca espera. Cada par forma um **caso de teste**.
 
 :::predict
 

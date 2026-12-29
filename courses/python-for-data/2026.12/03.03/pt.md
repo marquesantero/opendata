@@ -8,7 +8,7 @@ Um **CSV** guarda uma tabela em texto. Neste arquivo, a vírgula separa os campo
 
 ## Leia uma linha por vez
 
-Com `import`, usamos ferramentas que acompanham o Python. `io.StringIO` faz um texto se comportar como um arquivo aberto. Assim você pode alterar o arquivo dentro do editor, sem instalar nada.
+Nesta aula, você pode corrigir uma linha do arquivo no próprio editor. Isso funciona porque `io.StringIO` permite que o leitor de CSV leia o texto como se fosse um arquivo aberto. O comando `import` traz essas ferramentas que já vêm com o Python.
 
 Três aspas de cada lado delimitam um texto de várias linhas. `csv.DictReader` lê o cabeçalho e entrega um dicionário por registro. O laço lê esses registros em sequência.
 

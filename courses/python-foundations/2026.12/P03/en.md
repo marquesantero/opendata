@@ -2,7 +2,7 @@
 
 The boat has six seats. The line is `[[4, True], [3, False], [3, True], [2, True]]`. This time the limit is the number of seats **still available**.
 
-On paper, draw three columns. Record how many groups you’ve called, how many people boarded and how many seats remain. Each call counts, even when a group doesn’t board.
+A passenger notices that the crew called another group but nobody boarded. Could your notes explain that? After every call, record the running number of groups called, people aboard and seats left. Count the call even when the whole group stays ashore.
 
 Skip anyone without tickets. If a ticketed group cannot fit, stop. Otherwise board the entire group. Even with a full boat, keep calling until the line ends or you turn away a ticketed group for lack of space.
 

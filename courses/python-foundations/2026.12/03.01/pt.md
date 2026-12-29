@@ -8,7 +8,7 @@ No cais, a equipe quer saber **por que** um grupo não embarcou. Primeiro confir
 
 ## Um lugar de diferença
 
-A expressão `not bilhete` inverte o valor lógico de `bilhete`. O teste `grupo < livres` pergunta se sobrará espaço. Já `grupo <= livres` admite também a igualdade.
+Imagine três pessoas diante dos três últimos lugares. `grupo < livres` deixaria alguém de fora? Compare com `grupo <= livres`, que também aceita a igualdade. Na verificação do bilhete, `not bilhete` inverte a resposta para que você possa tratar a falta de bilhete primeiro.
 
 :::gate
 

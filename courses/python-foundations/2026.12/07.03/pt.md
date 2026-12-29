@@ -2,7 +2,7 @@
 
 A equipe contou os embarques pelo número de quebras de linha. O último nome ficou de fora. Compare os arquivos no painel com a opção de mostrar as quebras.
 
-LF é a quebra escrita como `\n`. CRLF usa `\r\n`. Ao abrir em modo texto com a configuração padrão, Python reconhece as duas.
+Dois arquivos podem mostrar as mesmas linhas no editor e ocupar tamanhos diferentes. No fim de cada linha, um pode usar só `\n` (LF) e o outro, `\r\n` (CRLF). Ao abrir o arquivo em modo texto com a configuração padrão, o Python reconhece as duas formas de pular uma linha.
 
 :::predict
 

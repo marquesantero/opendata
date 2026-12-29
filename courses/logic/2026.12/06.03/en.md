@@ -2,7 +2,7 @@
 
 The first label on the list is **42**. A reader asks, “Where did 42 appear?” A direct search starts at the first record and stops as soon as it finds the code.
 
-Another idea is to build an **index**. In a single pass through the list, note the first position of each code. Next time, look it up in your notes. Building the index takes a full read of the list and space for the cards.
+If people keep asking where books first appeared, it might pay to look through the entire list once and jot down each code’s first position. That lookup guide is an **index**. It takes time and space to build, even when the first book answers your first question.
 
 :::count
 

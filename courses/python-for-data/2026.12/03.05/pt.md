@@ -14,7 +14,9 @@ Um **conjunto** guarda valores únicos. Crie um conjunto vazio com `set()`. O no
 
 ## Valide antes de guardar
 
-O lote C veio sem quantidade. O fornecedor corrigiu o campo e enviou C novamente. Se guardarmos o código antes da validação, vamos descartar a correção. Nossa regra aceita **a primeira linha válida** de cada lote.
+Na primeira mensagem do lote C, a quantidade veio em branco. Na segunda, o fornecedor preencheu o campo. Se o código C já estiver em `seen` quando a correção chegar, o que vai acontecer com ela?
+
+Queremos a **primeira linha válida** de cada lote. Use essa regra para decidir em que momento registrar o código.
 
 :::sequence
 

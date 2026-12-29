@@ -140,8 +140,8 @@
       "en": "The result of \" 007 \".strip() is \"007\"."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "Compare as entradas com e sem quebra de linha. Agora o último algarismo da quantidade entra na conta nos dois formatos.",
+      "en": "Compare the inputs with and without a line break. The last digit of the count now contributes to the fare in both formats."
     },
     "probe": "diagnose"
   },

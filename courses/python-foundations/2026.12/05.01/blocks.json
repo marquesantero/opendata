@@ -122,8 +122,8 @@
       "en": "In def double(n), the body can be return n * 2."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "Compare uma reserva que cabe com uma recusada. Na recusa, todos os lugares continuam disponíveis para o próximo grupo.",
+      "en": "Compare an accepted request with a refusal. After a refusal, the next group still has all the seats that were free before."
     },
     "probe": "balance"
   },

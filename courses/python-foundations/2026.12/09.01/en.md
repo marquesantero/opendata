@@ -2,7 +2,7 @@
 
 Eleven passengers need to cross. The boat seats five per trip. The crew wants to separate the trip calculation from the printed report.
 
-A Python .py file can serve as a **module**. A **package** groups modules under a common name. In the kit, the counter folder contains __init__.py and a module called policy.py. The statement `from counter.policy import trips` imports the calculation.
+Where does `trips` come from? Trace `from counter.policy import trips` back through the kit. Inside `counter`, the file `policy.py` defines the function. That file is a **module**. The folder, which also contains `__init__.py`, groups modules into a **package** called `counter`.
 
 :::predict
 

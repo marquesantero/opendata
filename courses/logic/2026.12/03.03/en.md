@@ -1,6 +1,8 @@
 ## A new rule at the dock
 
-To honor reservation order, the crew changed the policy. Groups without tickets wait outside the line. If a **ticketed** group cannot fit, nobody behind it is called for this crossing.
+Skipping a large group used to let someone with a later reservation sail first. The crew has changed the rule to protect the order of reservations.
+
+If a **ticketed** group won’t fit, boarding ends. A group with no ticket steps aside and the clerk keeps calling.
 
 :::decision
 

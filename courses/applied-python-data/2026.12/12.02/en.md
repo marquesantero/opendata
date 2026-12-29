@@ -1,6 +1,6 @@
 ## What needs rebuilding?
 
-The correction arrived Tuesday but the reading belongs to Monday. Reprocessing Tuesday alone leaves Monday’s report wrong.
+On Tuesday you receive a correction to Monday’s reading. If you rebuild only Tuesday’s report, what will someone see when they open Monday’s report tomorrow? Each report groups readings by the day they were taken.
 
 Each row contains local date, station, slot and revision. A partition covers one day. A higher revision or new key affects the event day. Replays and older revisions leave the report unchanged.
 

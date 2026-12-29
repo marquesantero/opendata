@@ -2,7 +2,7 @@
 
 You now work for a cooperative. Each line of a text file gives the size of one box. A shipment may include blank lines, negative numbers and typos. The team wants to inspect a sample and resume the file later.
 
-Plan two tests before opening the editor. One should prove that a bad row in the middle does not block the next one. The other should catch a single extra read.
+Pick a short input you can trace on paper. How would you prove the program read past a typo? Which line should still be waiting for the next person who reads from the file? Plan a test for each question before opening the editor.
 
 :::predict
 

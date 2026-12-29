@@ -8,7 +8,7 @@ If the quantity is blank, the team needs to review the sale. But `"0"` is a repo
 
 ## A choice before the calculation
 
-Read `if` as a question and `else` as the alternative. Each line that opens a branch ends in a colon. Lines indented by four spaces belong to that branch.
+Follow the `if` down to the first indented line. That’s where Python goes when the condition holds. The lines under `else` handle the other case. Look for a colon at the end of each branch header and four spaces before the instructions inside it.
 
 Run the receipt on the blank case. The conversion happens too soon. Move the calculation to where you know you have digits. Keep each print in its own branch.
 

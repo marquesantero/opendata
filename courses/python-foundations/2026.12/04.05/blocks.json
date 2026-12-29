@@ -149,8 +149,8 @@
       "en": "At check-in, the first scan admits a guest. Later scans go in the log."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "A primeira lista preserva a ordem em que os bilhetes chegaram. A outra mostra cada reenvio que a equipe precisa investigar.",
+      "en": "The first list keeps the tickets in arrival order. The second accounts for each repeat the crew needs to investigate."
     },
     "preserve": true
   },

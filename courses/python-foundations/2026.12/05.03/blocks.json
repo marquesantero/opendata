@@ -132,8 +132,8 @@
       "en": "An optional address book can default to None and get {} inside the function."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "Compare os turnos. Agora eles só compartilham bilhetes quando recebem a mesma fila.",
+      "en": "Compare the shifts. They now share tickets only when they’re given the same queue."
     },
     "probe": "register"
   },

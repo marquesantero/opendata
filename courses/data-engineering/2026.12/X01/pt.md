@@ -1,4 +1,4 @@
-Às 18h, o caixa e o relatório mostram **R$ 860**. A equipe quer fechar o dia. Antes de liberar os dados, escolha uma loja no gráfico e confira os pedidos.
+São 18h. O caixa fechou em **R$ 860** e o relatório também. A gerente já pode usar esse valor para acertar as contas com cada loja? Escolha uma loja no gráfico e siga os pedidos até o caixa antes de decidir.
 
 :::stores
 

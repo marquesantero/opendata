@@ -10,7 +10,7 @@ Um byte guarda um valor de 0 a 255. Em UTF-8, os bytes de Zoë são 90, 111, 195
 
 Use `texto.encode("utf-8")` para obter bytes e `dados.decode("utf-8")` para recuperar uma string. Alterne entre o texto e os bytes no painel.
 
-`len(texto)` conta pontos de código Unicode. Alguns símbolos visuais juntam mais de um ponto. Aqui os exemplos usam letras já compostas.
+Se o nome ocupa mais bytes do que você esperava, confira o que está contando. `len(texto)` conta pontos de código Unicode. Nos nomes deste exemplo, cada letra já vem composta e ocupa um ponto. Em outros textos, uma letra e seu acento podem ocupar dois pontos e continuar parecendo uma única letra.
 
 :::encoding
 

@@ -8,7 +8,7 @@ A list of counts doesn’t tell us where deliveries went. The team added a batch
 
 ## A record with named fields
 
-A **dictionary** associates keys with values. In `{"hub": "N", "boxes": 8}`, the key "hub" points to "N". Braces enclose the dictionary. Each colon separates a field name from its value.
+Take one receipt, `{"hub": "N", "boxes": 8}`. You can look up the box count by name. To the left of the colon is a **key** like `"boxes"` and to the right is its **value**, here `8`. The braces enclose a **dictionary** of these pairs. We’ll call each receipt `row` in the code.
 
 To read a field, put its name in quotes inside square brackets. Try `row["lot"]` first.
 

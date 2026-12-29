@@ -1,6 +1,8 @@
 ## O primeiro grupo do dia
 
-As portas 2 e 6 estão ocupadas. As outras seis estão livres. Três colegas querem armários lado a lado. A biblioteca sempre entrega o primeiro trecho possível, da esquerda para a direita. Os números começam em 1 e não é permitido dar a volta da última porta para a primeira.
+Três colegas chegam juntos ao balcão e querem armários vizinhos. Das oito portas, só a 2 e a 6 estão ocupadas. Onde você começaria a procurar?
+
+A biblioteca sempre oferece o primeiro trecho que serve, da esquerda para a direita. A numeração começa em 1 e a fileira termina na porta 8, por isso a última porta não é vizinha da primeira.
 
 Antes do editor, escreva uma solução em suas palavras. Como começa? O que muda em uma porta ocupada? Em que momento você tem certeza de que encontrou o primeiro trecho? Quando pode afirmar que não existe um?
 

@@ -8,7 +8,7 @@ Two copies of the same title have different codes. With **35, 35 and 42**, we ha
 
 ## Keep a mark for each code
 
-One way to check is to keep a card for each code. The first time a code appears, start its card at 1. Each time it appears again, add one to that card. The original list stays intact.
+Picture an index card for each code. The first time the scanner reads 35, start a card for 35 and mark one tally. Each later scan adds another mark to that card. You can now count scans and still have the original list to check their order.
 
 Step to the third scan of 35. The dashed outline on the shelf shows where the code first appeared. Below it, **35 × 3** means three records for the same copy.
 

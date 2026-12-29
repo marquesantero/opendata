@@ -2,7 +2,7 @@
 
 The shift ended with two confirmed pages. On restart the server may resend the last trip. Your report must show what has been saved and which page is still pending.
 
-Each local API page is a list of immutable trip IDs. cursor is the next page index, starting at zero. saved holds committed IDs. budget limits the pages to process on this run.
+What does the next shift need to pick up where you left off? `cursor` points to the next page, counting from zero, and `saved` holds the trip IDs you’ve already confirmed. Each page from the local API lists immutable trip IDs. `budget` caps the number of pages you can process on this run.
 
 :::predict
 

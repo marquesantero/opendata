@@ -8,7 +8,9 @@ A van leva **6 caixas** por viagem. No código, `boxes` é a quantidade de caixa
 
 ## Viagem cheia e sobra
 
-Com quantidades positivas, `19 // 6` conta quantos grupos completos de seis conseguimos formar. O operador `%` dá o resto da divisão. Por exemplo, `8 % 3` vale 2, pois dois grupos de três usam seis caixas.
+A cada saída com a van cheia, risque seis caixas da sua lista. Quantas vezes dá para fazer isso com as 19 caixas de hoje? É o que `19 // 6` calcula.
+
+Para saber quantas ficaram no galpão, use `%`. Com oito caixas e uma van menor, de três lugares, `8 % 3` dá 2 porque as duas primeiras viagens levam seis caixas.
 
 :::space
 

@@ -8,7 +8,7 @@ A **CSV** stores a table as text. In this file a comma separates fields. The fir
 
 ## Read one row at a time
 
-Use `import` to access tools that come with Python. `io.StringIO` makes text behave like an open file. You can edit the file inside the example without installing anything.
+You can edit a line of the CSV right here. `io.StringIO` lets the CSV reader work with the text in the editor as though you’d opened a file. Use `import` to bring in these tools from Python’s standard library.
 
 Triple quotes enclose a string that spans multiple lines. `csv.DictReader` reads the header and produces a dictionary per record. The loop reads those records in turn.
 

@@ -1,6 +1,6 @@
 ## June arrived as text
 
-May sent integer stock. June sent "03", null and even "x". If you ignore conversion errors, how will you tell genuine gaps from loss?
+May’s balances were integers. June’s file includes `"03"`, `null` and even `"x"`. If a conversion quietly turns every value it can’t read into `null`, how will you tell which readings were missing in the first place?
 
 A schema declares types and nullable fields. Here the column accepts integers from 0 to 32767 and nulls. Also convert strings containing only ASCII digits within that range.
 

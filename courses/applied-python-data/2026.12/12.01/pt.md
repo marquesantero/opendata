@@ -2,7 +2,7 @@
 
 A estação envia leituras às 08h, 08h15, 08h30 e 08h45. O turno termina às 09h. A manutenção precisa de intervalos, não de uma lista de alertas por minuto.
 
-Cada None representa um horário sem leitura. Agrupe horários ausentes consecutivos. O início faz parte do intervalo. O fim é o primeiro índice fora dele, mesmo que seja o tamanho da lista.
+Se faltarem as leituras das 8h15 e das 8h30, a manutenção precisa investigar uma única interrupção. Agrupe os valores `None` consecutivos. O intervalo começa no índice da primeira ausência e termina **antes** do primeiro índice fora da sequência. Se o sinal não voltar até o fim do turno, use o tamanho da lista como limite final.
 
 :::predict
 

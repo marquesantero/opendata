@@ -8,7 +8,7 @@ The scanner makes a different sound when it recognizes a code it has already see
 
 Choose **Go to end** in arrival order. Then select **Numeric order** and step through again. For each pass, record the first code that appears twice in that order. The number with **#** stays with the original record.
 
-We sort a copy. Equal codes keep their original arrival order. You can return to the original sequence at any time.
+Sorting a copy lets you go back to the arrival log. When two entries share a code, the earlier scan still comes first in the sorted copy.
 
 :::shelf
 

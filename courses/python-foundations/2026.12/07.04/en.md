@@ -2,7 +2,7 @@
 
 The desk exported columns id, name and n. The last one is group size. Code 007 is an identifier. Turning it into 7 can make a booking impossible to find.
 
-This CSV uses a comma as its separator. Inside a quoted field, a comma or even a newline belongs to the value.
+Suppose the name field reads `"Lee, Sam"`. Where would Sam end up if you split the row at every comma? In this CSV the quotes keep the comma inside the name. A quoted field can even contain a line break.
 
 :::predict
 

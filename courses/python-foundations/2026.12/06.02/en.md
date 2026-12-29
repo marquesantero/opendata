@@ -2,7 +2,7 @@
 
 A lookup failed mid-shift. Instead of copying the entire queue, reproduce the lookup with two routes. A has three seats and B has zero. Route C is not registered yet.
 
-Direct access with brackets requires the key to exist. Python signals a missing key with `KeyError`. Compare against the passing case by changing only the requested code.
+Go back to the passing example and change just the code you look up. If you get a `KeyError`, find the square brackets. That lookup relies on the key being in the dictionary.
 
 :::predict
 

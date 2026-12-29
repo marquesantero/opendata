@@ -6,7 +6,7 @@ Na lista **2, 7, 1, 5**, o primeiro grupo já embarcou. A equipe registra uma ch
 
 ## Faça três colunas no papel
 
-Comece com três zeros. Para cada grupo, some uma chamada. Se ele entrar, some um grupo e acrescente o tamanho dele ao total de pessoas. Confira os números após cada decisão.
+Faça três anotações, todas começando em zero. Quando chamar um grupo, aumente o número de chamadas, mesmo que ele fique no cais. Se três pessoas embarcarem juntas, por exemplo, você acrescenta **um** ao número de grupos e **três** ao de passageiros. Confira os três números antes de chamar o próximo grupo.
 
 :::crossing
 

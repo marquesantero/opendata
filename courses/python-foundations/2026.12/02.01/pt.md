@@ -16,7 +16,7 @@ Para calcular uma média, divida o total pelo número de viagens. Em Python, `/`
 
 ## E quando o assunto é dinheiro?
 
-Nem toda fração decimal tem representação binária exata em um float. Experimente substituir o programa anterior por `print(0.1 + 0.2)`. Observe os últimos dígitos e depois restaure o exemplo.
+Experimente `print(0.1 + 0.2)` no editor anterior e olhe os últimos dígitos. Assim como 1 dividido por 3 não cabe em um número finito de casas decimais, algumas frações decimais precisam de uma aproximação na escrita binária de um `float`. Depois do teste, restaure o exemplo.
 
 Na nossa bilheteria os preços são inteiros em centavos. Para três bilhetes a R$ 2,50, escrevemos `3 * 250`. O asterisco significa multiplicação.
 

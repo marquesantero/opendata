@@ -27,6 +27,20 @@ function inspect(parts){
   return issues
 }
 
+// Repeated feedback is a review lead. Two exercises may legitimately share it.
+function repeatedFeedback(units){
+  const locations=new Map()
+  for(const [id,parts] of Object.entries(units)){
+    for(const p of parts){
+      if(p.type!=='python'||!p.feedback)continue
+      const key=clean(p.feedback)
+      if(!locations.has(key))locations.set(key,[])
+      locations.get(key).push(id+'/'+p.id)
+    }
+  }
+  return [...locations.values()].filter(group=>group.length>1)
+}
+
 // Only flag long, strictly alternating runs of binary answers. Positions alone
 // say nothing about the quality of the alternatives in a short sequence.
 function alternating(items){
@@ -43,6 +57,7 @@ const quiz={id:'q',type:'choice',title:'Q',correct:0,options:[{feedback:'Yes'},{
 const sample={id:'p',type:'python',hint:'Check',question:'Q',feedback:'Yes',scenarios:[{hint:'Check'},{hint:'A'},{hint:'a'}]}
 assert.equal(inspect([{type:'text',body:'Try again'},quiz,sample]).length,5)
 assert.deepEqual(inspect([quiz,{...sample,question:'Why?',feedback:'Done',scenarios:[{hint:'B'},{hint:'C'}]}]),[])
+assert.deepEqual(repeatedFeedback({a:[quiz,sample],b:[{...sample,feedback:' YES  '}],c:[{...sample,feedback:'Another result'}]}),[['a/p','b/p']])
 const binary=Array.from({length:14},(_,i)=>({...quiz,correct:i%2}))
 assert.equal(alternating(binary),14)
 assert.equal(alternating([...binary.slice(0,7),{options:[1,2,3],correct:1},...binary.slice(7)]),7)
@@ -59,6 +74,9 @@ for(const [key,course] of build()){
     const run=alternating(choices)
     console.log(key,lang,'· unidades',index.units.length,'· oficinas adaptadas',workshops,
       '· escolhas',choices.length,'· binárias',binaryCount,'· alternância máxima',run,'· casos com pista',scenarios)
+    for(const group of repeatedFeedback(units)){
+      console.warn(key+'/'+lang+' · confira a mesma mensagem de acerto em '+group.join(', '))
+    }
     if(run>=12)failures.push(key+'/'+lang+' · '+run+' respostas binárias alternadas em sequência')
     for(const {id} of index.units){
       for(const issue of inspect(units[id]))failures.push([key,id,lang].join('/')+' · '+issue)

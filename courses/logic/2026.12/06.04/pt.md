@@ -8,7 +8,7 @@ O leitor apita diferente quando reconhece um código que já leu. As seis chegad
 
 Use **Ir ao fim** na ordem de chegada. Depois selecione **Ordem numérica** e avance de novo. Em cada passagem, registre o primeiro código que aparece duas vezes naquela ordem. O número com **#** acompanha o registro original.
 
-Ao ordenar, trabalhamos com uma cópia. Entre códigos iguais, preservamos a ordem de chegada. Você pode voltar à sequência original a qualquer momento.
+Trabalhamos com uma cópia para que você possa voltar à ordem de chegada. Se dois registros tiverem o mesmo código, aquele que chegou primeiro continua à frente do outro na cópia ordenada.
 
 :::shelf
 

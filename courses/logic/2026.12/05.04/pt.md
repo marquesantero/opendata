@@ -2,7 +2,7 @@
 
 Uma aluna quer guardar a mochila e o violão em dois armários vizinhos. As portas 1, 3 e 4 estão livres. A porta 2 está ocupada. Temos três vagas, mas só uma dupla lado a lado. Chamamos de **contíguo** um trecho sem interrupções.
 
-A contagem agora responde a outra pergunta. Quantas portas livres seguidas vimos até aqui? Anote o valor ao passar por cada uma das quatro portas.
+Se você somar todas as vagas, a porta 1 entra na conta. Mas ela ajuda a guardar a mochila ao lado do violão? Passe pelas quatro portas anotando, em cada uma, quantas vagas **seguidas** você acabou de encontrar.
 
 :::decision
 

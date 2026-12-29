@@ -1,6 +1,8 @@
 ## Uma pergunta mais precisa
 
-“O barco vai cheio?” e “Qual grupo vai esperar?” usam os mesmos dados, mas pedem respostas diferentes. O resultado pedido é a **saída**. Os dados que recebemos são as **entradas**.
+O comandante quer saber se o barco vai sair cheio. Já a atendente precisa avisar quem vai ficar no cais. Se você disser apenas “sim”, qual dos dois vai conseguir fazer o trabalho?
+
+A fila e o número de vagas são as **entradas** nos dois casos. O que muda é a **saída**, ou seja, a resposta que cada pessoa precisa receber.
 
 :::decision
 

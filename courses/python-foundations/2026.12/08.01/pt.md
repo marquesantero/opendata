@@ -8,7 +8,7 @@ Você já faria isso com for, if e append. Uma **compreensão de lista** junta e
 
 ## Faça uma lista de pagamentos
 
-Leia `[n * 2 for n in fila if n > 1]` começando pelo for. Para cada n na fila, confira a condição. Se passar, coloque o dobro de n na lista nova. Para [1, 3, 2], o resultado é [6, 4].
+Em `[n * 2 for n in fila if n > 1]`, comece a leitura no meio, pelo `for`. Com `[1, 3, 2]`, o 1 fica de fora por causa do `if`. O 3 passa e só aí entra em cena o `n * 2` do começo. Faça o mesmo com o 2 e confira se chegou a `[6, 4]`.
 
 Agora mantenha o próprio valor de cada venda. Compare o tamanho da lista nova com o da original.
 

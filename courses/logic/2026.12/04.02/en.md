@@ -6,7 +6,9 @@ A library stores boxes of notebooks. Each notebook needs one slot and a box must
 
 ## Name the question
 
-Write **fits(quantity, free)**. The two names in parentheses are **parameters**, placeholders for the values supplied on each call. The function returns yes when the quantity is at most the available space. It only answers. The team updates the balance after storing the contents.
+In **fits(2, 3)** we have two notebooks and three free slots. To ask the same question with any pair of numbers, write **fits(quantity, free)**. Those names in parentheses are the function’s **parameters**.
+
+The function answers yes when the quantity is at most the space available. The staff update the count once the notebooks are on the shelf.
 
 :::count
 

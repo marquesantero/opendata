@@ -2,7 +2,7 @@
 
 A unidade da praça permite uma renovação. A da praia permite duas. As duas registram a operação da mesma forma. O que precisa variar é a permissão.
 
-Em F05 você passou uma função para decidir quais reservas cabiam. Vamos usar a mesma ideia. Uma **política** é a função que recebe a contagem atual e responde True ou False.
+Uma pessoa já renovou uma vez. A resposta ao próximo pedido depende do balcão em que ela está. Vamos passar essa decisão como argumento, como fizemos com as reservas no módulo F05. Aqui chamamos de **política** a função que recebe a contagem atual e responde `True` ou `False`.
 
 :::predict
 

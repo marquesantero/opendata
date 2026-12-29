@@ -1,8 +1,10 @@
 ## Lugar e bilhete
 
-Nesta viagem, todo grupo precisa de **bilhete**. A equipe pergunta “cabe?” e “tem bilhete?”. Cada resposta pode ser sim ou não. Um valor com essas duas possibilidades é chamado de **booleano**.
+Desta vez, o barco pode ter espaço de sobra e ainda assim um grupo ficar no cais. O que mais a equipe precisa conferir?
 
-Use **E** quando as duas respostas precisarem ser sim. Use **OU** quando pelo menos uma bastar, inclusive se ambas forem sim. **NÃO** inverte uma resposta. “Sem bilhete” é o contrário de “tem bilhete”.
+Além de perguntar se todos cabem, ela verifica se o grupo tem **bilhete**. Cada pergunta admite duas respostas, sim ou não. Na programação, chamamos esse tipo de valor de **booleano**.
+
+Pense em um grupo que cabe, mas esqueceu o bilhete. Com **E**, basta faltar uma das condições para o grupo esperar. Com **OU**, uma resposta positiva já seria suficiente, mesmo que a outra fosse negativa. Já **NÃO** inverte uma resposta. Por exemplo, “não tem bilhete” é o oposto de “tem bilhete”.
 
 :::decision
 

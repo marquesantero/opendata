@@ -2,7 +2,7 @@
 
 Das 14 caixas recebidas (`received`), 3 já estão reservadas (`reserved`). Daqui a uma semana, será mais fácil entender `14 - 3` ou `received - reserved`? Vamos dar nomes às quantidades.
 
-Em `received = 14`, o sinal `=` guarda o valor à direita no nome à esquerda. Esse nome é uma **variável**. A próxima linha pode usar o valor guardado.
+Quando escrevemos `received = 14`, damos um nome ao número que veio no recibo. Esse nome é uma **variável**. Se amanhã chegarem 20 caixas, basta mudar o valor à direita do `=`. A conta que usa `received` continua a mesma.
 
 :::free
 

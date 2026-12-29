@@ -8,7 +8,7 @@ Each shelf must keep its count between zero and its initial capacity, even after
 
 ## Follow a request in memory
 
-The `__init__` method sets up each shelf with all its copies available. When you call `a.take(2)`, Python passes `a` to the method as its first argument. Inside the method we call that object `self`. So `self._balance` belongs to the shelf that received the request.
+Which shelf loses two books when you call `a.take(2)`? Python passes `a` as the method’s first argument, named `self` inside the method. That’s how `self._balance` finds the count for that particular shelf. Its `__init__` method set up the starting count with every copy available.
 
 **Try it before fixing it**
 

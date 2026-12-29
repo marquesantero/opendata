@@ -2,7 +2,7 @@
 
 At closing time the program must write a JSON document with two fields. The active field maps checked-out IDs to their renewal counts. The rejected field lists refused positions in arrival order.
 
-After checking out A and refusing an impossible return of B, expect `{"active": {"A": 0}, "rejected": [2]}`. A refusal must preserve earlier successes.
+What happened at the desk if the report reads `{"active": {"A": 0}, "rejected": [2]}`? A went out and hasn’t been renewed. Row 2 tried to return B without a checkout. Which part of the report shows that A’s loan survived the rejection?
 
 :::predict
 

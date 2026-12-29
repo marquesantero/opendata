@@ -2,13 +2,13 @@
 
 Each group is now a list containing a code and a size. In `[["A", 2], ["B", 3]]`, position 0 holds A’s list. The expression `groups[0][1]` reaches the size 2.
 
-A **shallow copy** duplicates the outer container. Both containers still share their inner lists. The first family wants one more seat in a simulation.
+Family A asks for one more seat. You try the same `copy()` trick you used for the ticket queue. This time each entry is itself a list. How far into the booking does the copy reach?
 
 :::predict
 
 ## Copy what will change
 
-The example names both inner references so you can compare them in the panel. Before adding a seat, replace the first inner list in the simulation with a copy.
+Compare the list numbers for family A in the panel. A **shallow copy** creates a new outer list, but both versions still refer to the same booking for A. Give the simulation its own copy of that first booking before adding the seat.
 
 These inputs always contain at least one group. Each group holds a string and an integer, both immutable.
 

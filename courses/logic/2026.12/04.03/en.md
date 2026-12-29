@@ -8,7 +8,7 @@ A school lends tablets in indivisible kits. Each class needs approval and suffic
 
 ## Two requests on the same morning
 
-The solution passed all four trials. But someone forgot to update stock after serving a class. Build a line that reveals this bug. Both requests must fit separately and exceed stock together.
+All four tests passed, yet two classes reserved the same tablets. The stock count never changed after the first handoff. Design a test that catches the mistake with two requests that fit individually but exceed the stock together.
 
 :::decision
 

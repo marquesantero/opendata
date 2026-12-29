@@ -1,6 +1,8 @@
 ## One word changes the result
 
-The manual says “board the group if it fits”. Someone read that as “board only if at least one seat will remain”. In symbols, `group < free` requires a spare seat and `group ≤ free` allows an exact fit.
+Three seats remain and a party of three is next. One clerk waves them aboard. Another insists on keeping a seat free. Which clerk followed the instruction “board the group if it fits”?
+
+Compare `group < free` with `group ≤ free`. Only the second test lets you fill the very last seat.
 
 :::decision
 

@@ -2,7 +2,7 @@
 
 The crew counted passengers by counting newline characters. The last name was missing. Compare the files using the line ending view.
 
-LF is written as `\n`. CRLF uses `\r\n`. Python recognizes both by default when reading text.
+Two files can look identical in an editor and still differ in size. Check how the lines end. One file may use `\n` (LF) and the other `\r\n` (CRLF). Python’s default text mode recognizes both as line endings.
 
 :::predict
 

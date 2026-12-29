@@ -28,7 +28,7 @@ Change only `if count == 0:` to `if not count:`. Before you run it again, predic
 
 Write one daily report row with the station ID, date, scheduled slots, readings received and readings showing zero bikes. The download button saves your code and the data for the selected case. For activities outside the browser, download the kit from the course page and follow its README.
 
-A coworker wrote that the station was empty for half an hour. Which readings support that claim? Rewrite the message using only what you could confirm.
+A teammate drafts a notice saying the station was empty for half an hour. At which times can you actually confirm it was empty? Rewrite the notice so Lia can tell what you know about the gap.
 
 :::counts
 

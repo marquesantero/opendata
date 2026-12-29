@@ -2,7 +2,7 @@
 
 Ontem a bilheteria abriu o relatório com o nome do arquivo. Hoje o mesmo programa foi iniciado na pasta acima e deu FileNotFoundError. O arquivo continua lá. O que mudou?
 
-Um **caminho** indica como chegar ao arquivo. Se você parte da pasta do projeto, `turno/A.csv` significa entrar em turno e procurar A.csv. Um caminho absoluto já inclui a raiz do sistema de arquivos.
+Se eu disser “entre em `turno` e procure `A.csv`”, você ainda precisa saber de onde partir. É assim que funciona um **caminho relativo** como `turno/A.csv`. Aqui partimos da pasta do projeto. Já um caminho absoluto indica o percurso desde a raiz do sistema de arquivos.
 
 :::predict
 

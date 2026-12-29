@@ -156,8 +156,8 @@
       "en": "For three letters from 2, use letters[2:5]."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "Confira a chamada perto do fim da fila. A fatia entrega os bilhetes disponíveis mesmo quando a equipe pede mais.",
+      "en": "Check the call near the end of the queue. The slice returns the tickets still available even if the crew asks for more."
     }
   },
   "review": {

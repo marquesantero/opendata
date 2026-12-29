@@ -2,7 +2,7 @@
 
 Uma fila pode continuar recebendo vendas enquanto o caixa confere a primeira. Como entregar um valor sem esperar o fechamento do turno?
 
-Uma função **geradora** usa yield. Pense em `yield valor` como entregar o valor e guardar o ponto em que a função parou.
+Em uma função **geradora**, `yield valor` entrega uma venda e deixa a função em pausa. Quando o caixa pedir outra, a execução continua do ponto em que parou. Qual é a primeira venda que já dá para entregar?
 
 :::predict
 

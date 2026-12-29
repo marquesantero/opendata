@@ -134,8 +134,8 @@
       "en": "In {\"X\": 0}.get(\"X\"), zero survives."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "A consulta agora distingue uma rota sem vagas, com saldo zero, de uma rota que o cadastro desconhece, indicada por None.",
+      "en": "The lookup now distinguishes a sold-out route with zero seats from an unknown route, marked by None."
     },
     "probe": "lookup"
   },

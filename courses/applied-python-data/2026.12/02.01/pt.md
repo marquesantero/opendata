@@ -1,6 +1,6 @@
 ## O zero que identifica a estação
 
-O mapa distingue 007 de 7. Uma planilha transformou os dois códigos no mesmo número. Você recebeu também o CSV original. Abra-o como texto antes de tentar recuperar o cadastro.
+O mapa tem duas estações, `007` e `7`. Na planilha, as duas aparecem como `7`. Antes de tentar adivinhar onde recolocar os zeros, abra o CSV original como texto. Ainda dá para distinguir as estações ali?
 
 O cabeçalho precisa ser exatamente id,bikes. Cada registro tem dois campos. O código é texto não vazio e bikes aceita só dígitos ASCII. O número da linha inclui o cabeçalho. Nesta amostra cada registro ocupa uma linha.
 

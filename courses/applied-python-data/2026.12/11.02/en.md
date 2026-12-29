@@ -1,6 +1,6 @@
 ## Written or committed?
 
-The temporary write finished. The new version has yet to be published. A reader looking for the newest folder could see unfinished work.
+The job finished writing to a temporary folder and stopped just before publication. Anyone picking the newest folder could read an unconfirmed version. What should readers look for to find the version they can use?
 
 The checkpoint stores the next page index. Advance it only after commit. fail is the index that fails before commit, or −1 for no failure.
 

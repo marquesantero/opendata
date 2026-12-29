@@ -1,6 +1,6 @@
 ## Junho chegou como texto
 
-Maio enviava saldos inteiros. Junho enviou "03", null e até "x". Se converter tudo com erros ignorados, como distinguir ausência legítima de perda?
+Em maio, a equipe recebia saldos inteiros. Agora o arquivo de junho traz `"03"`, `null` e até `"x"`. Se a conversão trocar tudo o que não entender por `null`, como você vai descobrir quais estações já chegaram sem leitura?
 
 Um esquema declara tipos e campos anuláveis. Neste exercício a coluna aceita inteiros de 0 a 32767 e nulos. Converta também textos formados apenas por dígitos ASCII dentro desse intervalo.
 

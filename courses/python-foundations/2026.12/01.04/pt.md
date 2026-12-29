@@ -2,7 +2,7 @@
 
 O caixa tentou mostrar o número do guichê e depois o saldo. Uma das linhas ficou incompleta. Antes de corrigir, execute o programa. Veja se o primeiro número chegou a aparecer.
 
-Um **SyntaxError** indica que o Python não conseguiu interpretar a escrita do programa. Ele verifica o arquivo inteiro antes de executar a primeira instrução.
+Mesmo que a primeira linha esteja certa, você pode ficar sem o recibo. Antes de executar essa linha, o Python verifica a escrita do arquivo inteiro. Se não conseguir interpretar um trecho, avisa com **SyntaxError**.
 
 :::syntax
 

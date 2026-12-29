@@ -2,7 +2,7 @@
 
 Readings are due at 8:00, 8:15, 8:30 and 8:45 AM. The shift ends at 9 AM. Maintenance needs intervals instead of a stream of minute-by-minute alerts.
 
-Each None marks a missing slot. Group consecutive missing slots. Include the start. End at the first index outside the gap, even if it equals the list length.
+If the 8:15 and 8:30 a.m. readings are both missing, maintenance needs one interval to investigate. Group consecutive `None` values. Include the first missing index and stop just before the first index outside the gap. If the gap runs to the end of the shift, use the list length as the end boundary.
 
 :::predict
 

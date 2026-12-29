@@ -2,7 +2,7 @@
 
 In Parquet, selecting a few columns can reduce work. Splitting files by month may let a query skip whole months. Each folder with just one trip also has a cost.
 
-Cardinality counts distinct values. To compare strategies assume one write and one file per distinct value. Each row contains month and trip ID.
+How many folders would a month-based layout create? What about a folder per trip? Count the distinct values in the column you choose. That count is its **cardinality**. Each row has a month and a trip ID. For this comparison, assume a single write creates one file per distinct value.
 
 :::predict
 

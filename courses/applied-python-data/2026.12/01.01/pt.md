@@ -28,7 +28,7 @@ Troque apenas `if count == 0:` por `if not count:`. Antes de executar de novo, p
 
 Anote uma linha do relatório diário com estação, data, horários previstos, leituras recebidas e leituras com zero bicicletas. O botão de download permite guardar o código e os dados do caso selecionado. Para as atividades fora do navegador, baixe o kit na página do curso e siga o README.
 
-Um colega escreveu que a estação ficou vazia por meia hora. Quais horários sustentam essa conclusão? Reescreva o aviso com o que você conseguiu confirmar.
+Um colega quer publicar “A estação ficou meia hora sem bicicletas”. Em quais horários você consegue confirmar que ela estava vazia? Escreva um aviso para Lia que deixe claro o que ainda falta saber sobre o intervalo.
 
 :::counts
 

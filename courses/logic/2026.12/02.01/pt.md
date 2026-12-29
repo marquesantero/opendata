@@ -1,6 +1,8 @@
 ## Uma palavra muda o resultado
 
-O manual diz “o grupo pode entrar se couber”. Uma pessoa entendeu “só pode entrar se ainda sobrar lugar”. São regras diferentes. Em símbolos, `grupo < livres` exige sobra e `grupo ≤ livres` aceita o encaixe exato.
+Restam três lugares e o próximo grupo tem três pessoas. Um atendente deixa o grupo entrar. O outro diz que precisa sobrar pelo menos um lugar. Qual deles seguiu a instrução “embarque o grupo se couber”?
+
+A diferença cabe em um sinal. Com `grupo < livres`, precisa sobrar uma vaga. Com `grupo ≤ livres`, o último lugar também pode ser ocupado.
 
 :::decision
 

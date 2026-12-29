@@ -34,7 +34,7 @@ Choose **Run** or press `Ctrl+Enter` (`Cmd+Enter` on Mac). To leave the editor w
 
 ## Extra practice
 
-A customer placed a $50 order and canceled it moments later. In the `orders` table, **1** in `canceled` marks a cancellation. Select a column to sort or type an ID to find an order.
+A customer canceled a $50 order moments after placing it. Can you find it before you work out the sales total? Look for a **1** in the `canceled` column of `orders`. Select a column heading to sort or type an ID to find an order.
 
 :::orders
 

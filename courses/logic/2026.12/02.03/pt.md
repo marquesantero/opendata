@@ -2,7 +2,7 @@
 
 Cada grupo pode receber uma única decisão. Leia as regras de cima para baixo. A primeira condição verdadeira escolhe a ação. As demais ficam para o próximo grupo, que volta a começar pela primeira regra.
 
-Imagine duas instruções nesta ordem. **1. Sempre esperar.** **2. Se couber, embarcar.**
+Experimente ler estas instruções na ordem em que foram escritas. A primeira diz “todos devem esperar”. A segunda permite embarcar quem couber. O que teria de acontecer para a equipe chegar a consultar a segunda regra?
 
 :::count
 

@@ -2,7 +2,7 @@
 
 A equipe consulta a mesma lista de dois jeitos. Uma vez quer grupos de tamanho par. Depois quer grupos com pelo menos quatro pessoas. O percurso é igual. A pergunta muda.
 
-Em `filtrar(grupos, par)`, passamos a própria função. Em `par(6)`, chamamos a função e obtemos True. O teste de paridade usa o resto da divisão, `6 % 2 == 0`.
+Compare `par(6)` com `filtrar(grupos, par)`. Na primeira linha você já sabe qual grupo testar. A função calcula `6 % 2 == 0` e responde `True`. Na segunda, você entrega a própria função a `filtrar` para que ela faça a pergunta a cada grupo.
 
 :::predict
 

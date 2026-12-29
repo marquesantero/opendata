@@ -2,7 +2,7 @@
 
 Of the 14 boxes, 3 are already reserved. A week from now, which will be easier to read, `14 - 3` or `received - reserved`? Let’s name the quantities.
 
-In `received = 14`, the `=` sign assigns the value on the right to the name on the left. That name is a **variable**. The next line can use the stored value.
+Think about tomorrow’s delivery. If 20 boxes arrive, you can change `received = 14` to `received = 20` and leave the calculation alone. Here `received` is a **variable**, a name you can use to look up the value you assigned with `=`.
 
 :::free
 

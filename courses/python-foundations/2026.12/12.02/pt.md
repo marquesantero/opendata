@@ -1,6 +1,6 @@
 ## Zero renovações ainda é um empréstimo
 
-Para acompanhar um exemplar, use None se estiver disponível e um inteiro se estiver emprestado. Esse inteiro conta as renovações. O dia começa sem empréstimos.
+No início do dia, um exemplar na estante aparece como `None`. Assim que alguém o retira, o registro passa a mostrar `0`. O que o zero está contando? São as renovações daquele empréstimo. Enquanto o livro estiver com a pessoa, esse campo guarda um inteiro.
 
 OUT só vale para um exemplar disponível e inicia o contador em zero. IN só vale para um empréstimo ativo e libera o exemplar. EXT exige um empréstimo ativo e a autorização da política.
 

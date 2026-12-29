@@ -108,7 +108,7 @@ WHERE o.order_id = 1001`
   return [
    [
     step('Pergunta|Question','Quanto vendemos em fevereiro?|How much did we sell in February?',
-     'Na reunião da Farol, Vendas anotou R$ 450 e o Financeiro, R$ 510. Antes de escolher um número, veja o que cada equipe contou. Execute as duas consultas, uma de cada vez.|At Farol’s meeting, Sales wrote down $450 and Finance reported $510. Before choosing a number, check what each team counted. Run both queries, one at a time.',
+     'Na reunião da Farol, Vendas apresentou R$ 450 para fevereiro e o Financeiro, R$ 510. Antes de corrigir um dos relatórios, execute as consultas separadamente. Que data cada equipe usou para incluir uma compra no mês?|Sales reported $450 for February and Finance reported $510. Before changing either report, run the two queries separately. Which date did each team use to decide what belongs in February?',
      sales,amount,'Veja qual coluna de data aparece em cada consulta.|Look at the date column used by each query.',
      'Vendas acompanha os pedidos válidos pela data da compra. O Financeiro acompanha o dinheiro que entrou e saiu pela data do lançamento. O mês tem o mesmo nome nos dois relatórios, mas a data que coloca uma linha nele muda.|Sales tracks eligible orders by purchase date. Finance tracks money in and out by posting date. Both reports say February, yet different dates decide which rows belong there.',
      {variants:[toggle('Vendas|Sales',sales,amount),toggle('Caixa|Cash',cash,money)],panel:'compare'}),
@@ -133,7 +133,7 @@ WHERE o.order_id = 1002;`,[['2026-01-31','E02','2026-02-01',80]],
    ],
    [
     step('Grão|Grain','O que uma linha representa?|What does one row represent?',
-     'Uma compra pode ter vários itens e lançamentos. Selecione cada fato no desenho e confira as chaves. Depois execute a consulta. Compare o número de linhas com o de chaves distintas.|A purchase can have several items and postings. Pick each fact in the diagram and inspect its keys. Run the query. Compare row counts with distinct key counts.',
+     'Siga uma compra que tenha mais de um item ou lançamento. Selecione cada fato no desenho e veja o que identifica uma linha em cada tabela. Ao rodar a consulta, em que casos o número de linhas deve coincidir com o de chaves distintas?|Follow a purchase with multiple items or cash entries. Select each fact in the diagram. What identifies one row in each table? Run the query and compare the row count with the distinct key count.',
      model,keys,'Os itens do pedido cancelado ficaram fora de f_item. Cada posição é única dentro de um pedido.|The canceled order’s items are excluded from f_item. Each position is unique within an order.',
      'O <b>grão</b> diz o que uma linha representa. A tabela fato registra algo que aconteceu. Uma dimensão descreve o contexto, como loja ou dia. As dimensões podem servir a vários fatos com datas de papéis diferentes.|The <b>grain</b> defines one row. A fact table records what happened. A dimension describes context such as store or day. Multiple facts can share dimensions while using dates in different roles.',{panel:'star'}),
     step('Pares|Pairs','Como R$ 120 viraram R$ 480?|How did $120 turn into $480?',
@@ -161,7 +161,7 @@ WHERE o.order_id = 1001;`,[[1001,120,120,100]],'Observe as duas cláusulas GROUP
    ],
    [
     step('Calendário|Calendar','Onde foi parar o dia 5?|Where did February 5 go?',
-     'Entre 4 e 7 de fevereiro, só dois dias tiveram movimento. A equipe precisa de uma linha por dia. Mude o JOIN para preservar todas as datas do calendário d_day.|Only two days had activity from February 4 through 7. The team needs one row per day. Change the join to keep every date in d_day.',
+     'Entre 4 e 7 de fevereiro, houve movimento em apenas dois dias. Quem recebe o relatório precisa distinguir um dia sem vendas de uma data esquecida. Mude o JOIN para que cada dia de <code>d_day</code> nesse intervalo apareça uma vez.|Only two days between February 4 and 7 had activity. Readers need to tell a quiet day from a missing date. Change the JOIN so every date in that range from <code>d_day</code> appears once.',
      `SELECT d.day_id, COALESCE(SUM(c.cash),0) AS net
 FROM d_day d JOIN f_cash c ON c.posted_on = d.day_id
 WHERE d.day_id BETWEEN DATE '2026-02-04' AND DATE '2026-02-07'
@@ -198,7 +198,7 @@ FROM f_cash WHERE available_on > posted_on;`,[['E09','2026-02-06','2026-02-09',3
    ],
    [
     step('Cadastro|Directory','A loja mudou. O passado muda junto?|Should old sales move with the store?',
-     'A loja 007 passou da região Norte para a Sul em 1º de fevereiro. A consulta usa só o cadastro atual. Em qual região ficou a venda de janeiro? Para que pergunta isso seria útil?|Store 007 moved from the North region to the South region on February 1. The query uses only current details. Which region gets the January sale? When would that be useful?',
+     'Em 1º de fevereiro, a loja 007 passou da região Norte para a Sul. Use a consulta com o cadastro atual e procure a venda de janeiro. Se alguém perguntar qual região era responsável por ela na data da compra, essa consulta serve? Para qual pergunta ela serviria?|Store 007 moved from North to South on February 1. Find January’s sale using the current store directory. Can you tell which region was responsible at the time of sale? What question could this query answer instead?',
      `SELECT o.order_id, h.region
 FROM f_order o JOIN store_history h USING (store_id)
 WHERE o.store_id = '007' AND h.valid_to IS NULL
@@ -231,7 +231,7 @@ ORDER BY d.day_id;`})
    ],
    [
     step('Ticket|Order value','Qual é o valor médio de uma compra em cada loja?|What is an average order worth at each store?',
-     'A equipe pediu o ticket médio. Abra a definição de store_metrics no SQL de carga. A view reúne valor vendido e quantidade de compras válidas. Calcule a média de cada loja e confira os denominadores.|The team wants average order value. Inspect store_metrics in the setup SQL. This view stores sales and eligible order counts together. Calculate each store’s average and check the denominators.',
+     'O ticket médio deve responder quanto uma pessoa gasta, em média, por compra. Veja como a view <code>store_metrics</code> reúne vendas e compras válidas no SQL de carga. Calcule a média de cada loja e confira quais compras entraram no denominador.|How much does a customer spend per purchase on average? Open the definition of <code>store_metrics</code> in the setup SQL. Use the sales total and valid purchase count to calculate each store’s average. Which purchases went into the denominator?',
      `SELECT store_id, revenue, orders_sold,
        ROUND(revenue / NULLIF(orders_sold,0),2) AS ticket
 FROM store_metrics ORDER BY store_id;`,[['007',420,4,105],['7',230,3,76.67]],
@@ -270,7 +270,7 @@ FROM balances;`,[[2860,650,630]],
    ],
    [
     step('Edições|Releases','Você consegue reproduzir o relatório de ontem?|Can you reproduce yesterday’s report?',
-     'A equipe guardou duas edições do caixa na tabela published. Consulte a tabela releases. Localize a data de corte de cada edição e o motivo da nova publicação.|The team saved two editions of cash data in published. Query releases. Identify each cutoff date and the reason for the new release.',
+     'Seu relatório de ontem mostra um valor diferente do que aparece hoje. A equipe guardou duas edições do caixa em <code>published</code>. Procure em <code>releases</code> a data de corte de cada edição e o motivo da nova publicação. Qual delas você usaria para reproduzir o que viu ontem?|Yesterday’s cash report differs from the one on screen today. The team kept both editions in <code>published</code>. Look up their cutoff dates and the reason for the update in <code>releases</code>. Which edition would reproduce what you saw yesterday?',
      'SELECT edition, cutoff, reason FROM releases ORDER BY edition;',[['v1','2026-02-08','initial'],['v2','2026-02-09','late E09']],
      'Cada edição tem sua própria chave.|Each release has its own key.',
      'Cada snapshot guarda os registros conhecidos até o corte. O mesmo evento pode aparecer nas duas edições. A chave da publicação é o par edição e evento. Abra o SQL de carga para ver a cópia de cada edição.|Each snapshot keeps rows known by its cutoff. An event can appear in both releases. The published key is the pair of release and event. Open setup SQL to see how each copy was created.',release),
@@ -300,7 +300,7 @@ SELECT (SELECT SUM(cash) FROM published WHERE edition='v1') AS first_total,
    ],
    [
     step('Modelo|Model','O que você entregaria à diretoria?|What would you send to management?',
-     'A diretoria pediu um único número para fevereiro. Decida se isso basta. Revise os dois contratos. Depois devolva nome do fato, número de linhas e chaves distintas para cash, items e orders, nessa ordem.|Management wants a single February figure. Decide whether one is enough. Review the two definitions. Return fact name, row count and distinct keys for cash, items and orders in that order.',
+     'A diretoria quer um único número para fevereiro. Leia os dois contratos e decida se um valor atende às duas perguntas. Para sustentar a resposta, mostre o nome do fato, a contagem de linhas e a de chaves distintas para cash, items e orders, nessa ordem.|The directors want one figure for February. Read both definitions. Could a single figure answer both questions? Back up your decision with the fact name, row count and distinct key count for cash, items and orders, in that order.',
      "SELECT 'orders' AS fact, COUNT(*) AS n FROM f_order;",keys,
      'Use UNION ALL. A chave de f_item inclui order_id e line_id.|Use UNION ALL. The f_item key includes order_id and line_id.',
      'Registre o grão, a data e o responsável de cada indicador. Explique como tratou cancelamentos e estornos. Os contratos e as notas desta etapa acompanham a entrega final.|Record the grain, date and owner for each metric. Explain cancellations and refunds. The definitions and notes from this step accompany the final delivery.',{...release,panel:'contract',memo:'model-contract',answer:model}),

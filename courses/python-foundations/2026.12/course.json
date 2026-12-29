@@ -256,8 +256,8 @@
     {
       "id": "04.02",
       "title": {
-        "pt": "Por que a fila original mudou?",
-        "en": "Why did the original queue change?"
+        "pt": "Em qual fila o bilhete vai aparecer?",
+        "en": "Which queue will show the new ticket?"
       },
       "minutes": 55,
       "guided": true,
@@ -783,8 +783,8 @@
     {
       "id": "11.01",
       "title": {
-        "pt": "Como testar a última vaga?",
-        "en": "How do you test the last slot?"
+        "pt": "Quando a biblioteca deve recusar a renovação?",
+        "en": "When should the library refuse a renewal?"
       },
       "minutes": 45,
       "guided": true,

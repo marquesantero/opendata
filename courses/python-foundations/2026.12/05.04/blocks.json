@@ -127,8 +127,8 @@
       "en": "A name filter could receive str.islower and call test(name)."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "A terceira lista mostra a entrada original. Você pode usá-la de novo para consultar outra regra sem perder nenhum grupo.",
+      "en": "The third list still holds the original input. You can try another rule on it without losing any groups."
     },
     "probe": "policy",
     "preserve": true

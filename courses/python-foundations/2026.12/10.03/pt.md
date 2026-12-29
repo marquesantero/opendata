@@ -8,7 +8,7 @@ O saldo de cada estante precisa ficar entre zero e a capacidade inicial, mesmo d
 
 ## Siga um pedido na memória
 
-O método `__init__` prepara cada estante com todos os exemplares disponíveis. Quando você chama `a.retirar(2)`, Python passa `a` para o método como primeiro argumento. Dentro do método, chamamos esse objeto de `self`. Assim, `self._saldo` pertence à estante que recebeu o pedido.
+Quando você chama `a.retirar(2)`, como o programa sabe de qual estante tirar os livros? O Python passa `a` como primeiro argumento do método. Lá dentro, esse argumento recebe o nome `self`. Assim, `self._saldo` consulta o saldo daquela estante, que `__init__` preparou com todos os exemplares disponíveis.
 
 **Experimente antes de corrigir**
 

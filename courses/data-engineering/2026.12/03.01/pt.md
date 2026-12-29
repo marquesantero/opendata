@@ -34,7 +34,7 @@ Use **Executar** ou pressione `Ctrl+Enter` (`Cmd+Enter` no Mac). Para sair do ed
 
 ## Prática extra
 
-Chegou um pedido de R$ 50, cancelado logo depois. Na tabela `orders`, o valor **1** em `canceled` indica cancelamento. Clique em uma coluna para ordenar ou digite um código para localizar um pedido.
+Um cliente fez um pedido de R$ 50 e cancelou logo depois. Como localizar essa compra antes de conferir a receita? Na tabela `orders`, procure o valor **1** na coluna `canceled`. Você pode clicar no cabeçalho para ordenar ou digitar um código para encontrar o pedido.
 
 :::orders
 

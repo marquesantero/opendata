@@ -10,7 +10,7 @@ Use o Python da pasta .venv com `-m pip install --no-index --find-links wheels -
 
 No navegador, compare a versão solicitada com uma lista de pares de nome e versão. O nome já vem padronizado e aparece no máximo uma vez. Para este exercício, compare os textos exatamente.
 
-No terminal, `-m pip freeze` mostra versões instaladas. Guarde junto a versão do Python. Só a lista do pip não registra o interpretador nem o sistema operacional.
+Se outra pessoa precisar repetir sua instalação, o que ela consegue descobrir com `-m pip freeze`? A lista mostra as versões dos pacotes instalados naquele ambiente. Anote também a versão do Python e o sistema operacional, que ficam fora dessa lista.
 
 :::versions
 

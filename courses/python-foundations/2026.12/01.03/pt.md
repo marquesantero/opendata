@@ -2,7 +2,7 @@
 
 Escreva `livres = 8` em uma linha. Em Python, o sinal `=` liga um nome a um valor. Chamamos essa instrução de **atribuição**.
 
-Na linha seguinte, `livres = livres - 3` usa o valor que já existia. Primeiro calcula 8 menos 3. Só então o nome `livres` passa a indicar o resultado.
+A linha `livres = livres - 3` pode parecer estranha se você ler o sinal como uma igualdade matemática. Comece pela direita, onde `livres` ainda vale 8. Depois de descontar os três lugares vendidos, o Python associa o resultado ao nome da esquerda.
 
 :::new
 

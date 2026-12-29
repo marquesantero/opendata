@@ -2,7 +2,7 @@
 
 A taxa do terminal vale 2 por pessoa. Para um grupo de três, queremos calcular 6 e manter a taxa em 2. O **escopo** determina onde o Python procura cada nome.
 
-Uma atribuição a `taxa` dentro da função torna esse nome local à função, a menos que exista uma declaração especial. Ler esse nome antes de dar um valor local provoca `UnboundLocalError`.
+Você consegue ver `taxa` fora da função. Então por que o Python diz que falta um valor? Neste exemplo, como há uma atribuição a `taxa` dentro da função, o Python trata o nome como local desde o começo dela. A tentativa de ler esse nome antes da atribuição provoca `UnboundLocalError`.
 
 :::predict
 

@@ -1,4 +1,4 @@
-At 6 PM, the till and the report both show **$860**. The team wants to close the books. Before you release the data, pick a store in the chart and check its orders.
+It’s 6 p.m. and both the till and the report show **$860**. Can the manager use the report to settle with each store? Pick a store in the chart and trace its orders back to the till before you decide.
 
 :::stores
 

@@ -1,6 +1,6 @@
 ## The 10:17 crash
 
-A partner resent two payment batches. Each line in events.jsonl describes one change. **UPSERT** records an amount and **DELETE** cancels the key. Keep the deletion version so older events cannot bring the payment back.
+A partner resent two payment batches. What keeps an old charge from coming back after it’s been canceled? Each line in `events.jsonl` describes one change. **UPSERT** records an amount and **DELETE** cancels the key. Keep the cancellation version after removing the charge so you can recognize older messages.
 
 Accept higher versions. For equal versions, compare the operation, amount and event time. An identical copy is a retry. Set conflicting changes aside for investigation.
 

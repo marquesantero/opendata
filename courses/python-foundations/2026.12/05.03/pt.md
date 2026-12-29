@@ -2,7 +2,7 @@
 
 O turno da manhã registrou A. O da tarde chamou a mesma função com B, sem informar fila, e encontrou A lá dentro. Rode o exemplo e procure os números das listas nas duas chamadas.
 
-Em `def registrar(codigo, fila=[]):`, o valor padrão é criado quando a definição é executada. As chamadas que omitem a fila reutilizam aquela lista.
+Quando você lê `def registrar(codigo, fila=[]):`, é tentador imaginar uma fila vazia a cada chamada. Mas o Python cria essa lista quando executa a definição da função. Se os dois turnos omitirem a fila, os dois vão usar a mesma lista.
 
 :::predict
 

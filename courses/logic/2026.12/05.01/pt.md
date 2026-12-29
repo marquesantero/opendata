@@ -2,7 +2,7 @@
 
 Na biblioteca da escola, cada armário tem um número. O primeiro é o **1**. Você está no balcão e quer saber se pode entregar a chave desse armário. Uma porta com cadeado já está ocupada.
 
-Para fazer a pergunta certa, precisamos primeiro apontar para uma porta. Leia **posição ← 1** como “guarde o número 1 em posição”. A seta aponta para o nome que recebe o valor. Isso é uma **atribuição**.
+Se alguém perguntar “está livre?”, a primeira coisa que você vai querer saber é de qual porta a pessoa está falando. Com **posição ← 1**, você guarda o número da primeira porta em **posição**. Essa operação de guardar um valor em um nome se chama **atribuição**.
 
 :::decision
 

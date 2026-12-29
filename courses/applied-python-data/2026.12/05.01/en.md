@@ -10,7 +10,7 @@ Compare that record with a station that has space but lost its signal. One lacks
 
 Run the starter code. `zip(bikes, capacity)` pairs each station’s count with its capacity. Look at the pair that stopped the first run. Then select the case with zero capacity. Does Python report the same error?
 
-For each pair, check that you have a reading and a positive capacity. Keep the fraction when you can divide. Otherwise keep `None`. Print a list in the original order. If you skip a station, the next one will appear in the wrong place.
+The team matches each result to a station by position. If you skip a station with a missing reading, who gets the next station’s number? Keep the fraction wherever you have a reading and a positive capacity. Use `None` to hold every other place, then print the list in its original order.
 
 :::bike-mask
 

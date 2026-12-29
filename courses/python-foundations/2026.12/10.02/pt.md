@@ -2,7 +2,7 @@
 
 Uma anotação como `("007", "OUT")` depende da ordem dos campos. Quem vai ler o código daqui a seis meses precisa lembrar o significado de cada posição.
 
-Uma **classe** descreve um tipo de objeto. Uma **instância** é um objeto desse tipo. Com `@dataclass`, Python gera a inicialização e a comparação por campos. O símbolo @ aplica essa transformação à classe escrita logo abaixo.
+Imagine uma ficha com campos para o código do exemplar e a ação realizada. A **classe** descreve o formato dessa ficha. Cada movimentação que você registra é uma **instância** dela. Ao escrever `@dataclass` logo acima da classe, você pede que o Python prepare a criação dessas fichas e a comparação dos seus campos.
 
 :::predict
 

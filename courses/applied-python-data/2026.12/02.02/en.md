@@ -2,7 +2,7 @@
 
 The sensor file contains one JSON document per line. A device lost power while writing. The team needs the following records and wants to know which line to request again.
 
-In JSON Lines you can parse each line independently. In a single JSON array a missing bracket can prevent the entire file from loading. The lab receives lines from source A.
+A single missing bracket could make a whole JSON array unreadable. Source A uses **JSON Lines**, with a separate document on each line. How could that help you ask the device to resend just the damaged part?
 
 Read one line at a time. Where will the JSON parser fail? Which line can you parse but still get no bike count from?
 

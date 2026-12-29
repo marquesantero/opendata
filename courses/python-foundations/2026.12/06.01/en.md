@@ -2,7 +2,7 @@
 
 The reader received `"3\n"`. The last character represents a line break. On the way to the ticket office, someone decided to always remove the last character. One record arrived without a line break.
 
-A **traceback** shows the chain of calls that ended in an error. Start at the bottom with the error type. Work up to the failing line, then to the caller that supplied the argument. Panel line numbers match the editor.
+Who handed the ticket desk that string? Read the **traceback**, the record of calls leading to the error, from the bottom up. Start with the error type, find the line that failed and trace it back to the caller that supplied the argument. The line numbers match the editor.
 
 :::predict
 

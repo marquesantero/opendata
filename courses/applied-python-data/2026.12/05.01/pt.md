@@ -10,7 +10,9 @@ Compare esse cadastro com o de uma estação que tem vagas, mas cujo sensor fico
 
 Execute o código inicial. `zip(bikes, capacity)` reúne a contagem e a capacidade de cada estação. Observe o par que fez a primeira execução parar. Depois selecione o caso com capacidade zero. O Python aponta o mesmo erro?
 
-Para cada par, decida se há uma leitura e se a capacidade é positiva. Quando puder dividir, guarde a fração. Nos demais casos, guarde `None`. Imprima uma lista na ordem original. Se você pular uma estação, a próxima vai ocupar o lugar errado.
+Quem lê o resultado vai associar a primeira posição à primeira estação, a segunda à segunda e assim por diante. Se você pular uma estação sem leitura, de quem será o próximo valor?
+
+Para cada par com leitura e capacidade positiva, guarde a fração. Nos demais casos, reserve o lugar com `None`. Imprima a lista na ordem original.
 
 :::bike-mask
 

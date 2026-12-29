@@ -1,6 +1,8 @@
 ## Before building the rules
 
-With six seats, A brings four people with tickets, B three without, C three with tickets and D two with tickets. The ticket desk wants to respect reservation order. Write down the calls and circle the group that stops boarding.
+There are six seats. A comes first with four ticket holders, followed by two groups of three. B has no ticket and C has tickets. The last two passengers, group D, both have tickets.
+
+The clerk must honor reservation order. List the groups that actually get called and circle the one that ends boarding.
 
 :::count
 

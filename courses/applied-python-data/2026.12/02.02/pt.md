@@ -2,7 +2,7 @@
 
 O arquivo de leituras contém um documento JSON por linha. Um aparelho desligou durante a escrita. A equipe quer preservar os registros seguintes e saber qual linha pedir de volta.
 
-Em JSON Lines cada linha pode ser analisada isoladamente. Em um documento JSON único com uma lista, um colchete perdido pode impedir a leitura de tudo. O laboratório recebe linhas da origem A.
+Se todas as leituras estivessem em uma única lista JSON, bastaria perder um colchete para comprometer a lista inteira. A origem A usa **JSON Lines**. Cada linha contém um documento independente. Como aproveitar essa divisão para pedir ao aparelho apenas o trecho que falta?
 
 Leia uma linha por vez. Onde o leitor de JSON vai parar? Qual linha dá para ler, mas deixa você sem a quantidade de bicicletas?
 

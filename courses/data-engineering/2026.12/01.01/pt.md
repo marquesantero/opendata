@@ -10,7 +10,7 @@ Abra os dois recibos e confira o que cada pessoa levou.
 
 ## A mesma compra vista de dois jeitos
 
-Uma linha de uma planilha é como uma anotação no caderno. Você pode anotar cada compra ou cada produto que saiu da loja. Alterne entre as tabelas e acompanhe o pedido **1001**.
+Imagine que você anota as compras da Farol num caderno. Ana passa uma vez pelo caixa e leva dois produtos. Você usaria uma linha para a compra ou uma para cada produto? Alterne entre as tabelas e siga o pedido **1001** para ver as duas maneiras de anotar a mesma venda.
 
 Leia da esquerda para a direita para acompanhar uma **linha**. Leia de cima para baixo para seguir uma **coluna**. Experimente destacar as duas, uma de cada vez.
 

@@ -1,6 +1,6 @@
 ## An old value returns
 
-A team corrected the 8 AM count. An old copy arrived afterward. The last packet received can carry an older story.
+The team corrected the 8 a.m. count. A little later the station resent the original, still incorrect, reading. Which count will the next shift see if the program always keeps the last message to arrive?
 
 Each row carries a slot key, integer revision and stock. The key already combines station, date and time. Only a higher revision replaces an earlier one. Equal revisions here have equal values.
 

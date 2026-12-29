@@ -8,7 +8,9 @@ O fechamento de março usa a data da entrega. O arquivo chegou em **1º de abril
 
 ## O mês mudou
 
-`from datetime import date` traz a ferramenta de datas do Python. `date.fromisoformat` transforma um texto ISO em data. A diferença entre duas datas é um intervalo. Use `.days` para consultar quantos dias ele tem. No código, `start` é o início e `end` é o fim do intervalo.
+De 31 de março a 1º de abril passou um dia. Subtrair 31 de 1 não daria essa resposta. Vamos deixar o Python cuidar da mudança de mês.
+
+Com `from datetime import date`, você pode usar `date.fromisoformat` para converter o texto em data. Ao subtrair a data inicial (`start`) da final (`end`), você obtém um intervalo. Consulte `.days` para saber quantos dias se passaram.
 
 :::elapsed
 

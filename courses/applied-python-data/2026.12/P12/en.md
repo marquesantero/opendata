@@ -22,7 +22,7 @@ Print a list of tuples sorted by station ID. Each tuple contains the ID, slots w
 
 Suppose the team raises the minimum to four readings. Which station changes status in the first case? Explain how that can happen without a single bike moving.
 
-The editor tests cover one day. To finish the project, follow D12 in the local kit. Include your code, data contract, Parquet files, SQL query, gaps in coverage, tests and instructions for resuming an interrupted run.
+The editor checks one day of operations. Follow D12 in the local kit to prepare a handoff for the next shift. Include your code, data contract, Parquet files, SQL query and the gaps in coverage. If the run stops halfway through, where should the team restart? Supply recovery instructions and tests they can run to verify the result.
 
 Choose a new correction and write down the expected result. Rebuild the report in a clean folder using only your instructions. Record what changed and what stayed intact. When you can, ask someone else to repeat the test.
 

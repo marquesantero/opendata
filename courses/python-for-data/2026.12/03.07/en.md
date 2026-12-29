@@ -16,7 +16,7 @@ A loop over a dictionary visits its keys. With `sorted(totals)`, the keys come i
 
 ## A repeatable check
 
-An `assert` statement records an expectation. If it is false, the test fails with `AssertionError`. The manifest confirms 18 boxes. Correct the balance at S using the receipts in lesson 03.01 and keep the check.
+The manifest gives you an independent check on the count. Use `assert` to test for 18 boxes on every run. If you see `AssertionError`, go back to the receipts in lesson 03.01. Use them to fix the count for S and keep the test intact.
 
 :::test
 

@@ -8,7 +8,9 @@ A planilha mostra o código do ponto de coleta e as caixas recebidas. Ao copiar 
 
 ## Duas formas de usar o sinal +
 
-Execute antes de editar. Com textos, `+` junta os caracteres. Para transformar o texto "8" no número inteiro 8, use `int("8")`. Quando o valor está em um nome, escreva `int(a)`.
+Execute o exemplo como está. Quando você vê os dois números lado a lado, está vendo o que `+` faz com textos. Para somar as caixas, transforme cada quantidade em um número inteiro. Se `a` contém `"8"`, por exemplo, `int(a)` devolve `8`.
+
+E o código do ponto de coleta? Antes de convertê-lo também, pense no que aconteceria com os zeros de `"007"`.
 
 :::convert
 

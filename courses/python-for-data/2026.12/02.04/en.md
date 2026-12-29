@@ -8,7 +8,7 @@ The word `def` starts the definition. In `def trips(boxes):`, the function is na
 
 ## Returning and displaying
 
-A value returned with `return` can take part in another calculation. The function ends when it reaches `return`. The `print` function writes to the screen. If a function ends without an explicit return value, the result is `None`, which represents the absence of a value.
+A driver can read a number on the screen. What can your program use to add the two shifts together? `return` ends the function and hands the result back to the caller. If the function just calls `print` and runs out of instructions, the caller gets `None`, even though you saw a number on the screen.
 
 :::predict
 

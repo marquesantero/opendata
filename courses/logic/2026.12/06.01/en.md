@@ -2,7 +2,7 @@
 
 “I returned book 17 this morning. Could you check?” The library records the code of each copy as it arrives. The first scans today were **42, 17, 35, 17**.
 
-This sequence is a **list**. It keeps the order and allows repeats. The code identifies a copy. Its position tells us when the scanner recorded that code. We will count positions from 1, just as we did with the lockers.
+A **list** keeps scans in order, including repeated codes. The code tells you which copy came back. Its position tells you when it was scanned relative to the others. For this exercise we count positions from 1, just as we numbered the lockers.
 
 :::count
 

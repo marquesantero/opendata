@@ -2,7 +2,7 @@
 
 In our small model a machine has 1000 bytes free. The reader reserves 400 before the first row. Each record takes another 200. Should you try five rows?
 
-This simple budget uses bytes only. Reserve fixed overhead first. Divide the rest by the positive row size and round down. In practice, buffers and copies matter too.
+How many bytes are still available after the reader starts up? Divide what’s left by the size of a row and count only whole rows. In a real process you’d also need room for buffers and copies.
 
 :::predict
 

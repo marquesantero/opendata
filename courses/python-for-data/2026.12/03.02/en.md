@@ -14,7 +14,7 @@ Start with an empty dictionary, `totals = {}`. The expression `totals.get("N", 0
 
 ## The last batch erased the first
 
-Run the code. Only four boxes show up for N. When a new batch arrives, add its quantity to the balance already stored. Use `totals.get(hub, 0)` to look up that balance.
+Run the code and find N. Where did the first eight boxes go? Writing four in the same spot replaced the earlier count. Use `totals.get(hub, 0)` to look up the running total before adding the next batch.
 
 :::group
 

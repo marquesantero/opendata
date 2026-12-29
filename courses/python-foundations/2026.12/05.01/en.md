@@ -2,7 +2,7 @@
 
 Two desks need the same balance calculation. In `def balance(free, request):`, the names in parentheses are **parameters**. An indented `return` ends the function and hands a value back to its caller.
 
-In `balance(8, 3)`, position matches 8 with free. In `balance(request=3, free=8)`, each argument names its parameter.
+Which number in `balance(8, 3)` is the seat count? You need the parameter order to tell. With `balance(request=3, free=8)`, the names do that work for you, even with the numbers in reverse order.
 
 :::predict
 

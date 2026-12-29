@@ -14,7 +14,7 @@ Leia `for n in boxes:` como “para cada valor da lista boxes, chame o valor da 
 
 ## Um contador começa em zero
 
-Vamos usar o nome `count` para a contagem. Escreva `count = 0` antes da primeira visita. Dentro do laço, o `if` seleciona as visitas com carga. A linha sob o `if` fica oito espaços à direita. Queremos somar uma unidade a cada visita selecionada.
+O caminhão que traz oito caixas conta como uma visita. Por isso, comece com `count = 0` antes do laço e acrescente **uma** unidade quando houver carga. O `if` que verifica a carga fica dentro do laço. A linha que aumenta `count` fica dentro do `if`, com oito espaços de recuo.
 
 :::count
 

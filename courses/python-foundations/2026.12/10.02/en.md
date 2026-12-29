@@ -2,7 +2,7 @@
 
 A note like `("007", "OUT")` depends on field order. Someone reading your code six months from now needs to remember what each position means.
 
-A **class** describes a type of object. An **instance** is an object of that type. With `@dataclass`, Python generates initialization and field comparisons. The @ applies this transformation to the class directly below it.
+Think of a form with spaces for a copy ID and an action. The **class** describes the form. Each completed record is an **instance**. Put `@dataclass` above the class and Python supplies the code to initialize records and compare their fields.
 
 :::predict
 

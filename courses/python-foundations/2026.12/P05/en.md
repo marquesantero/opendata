@@ -2,7 +2,7 @@
 
 The boat has five seats. Groups arrive in order `[3, 2, 1]`. The regular sailing takes anyone who fits. The last sailing holds at least one seat for the crew. A special sailing only accepts groups of a given size that fit.
 
-Consider every group. A refusal does not stop the queue. Each sailing starts fresh with the same input. Write down the accepted sizes and balance for each run.
+You’re comparing three plans for the same queue. Reset to five seats and start with the group of three each time. Keep checking groups after a refusal. For each plan, record who gets aboard and how many seats are left.
 
 :::predict
 

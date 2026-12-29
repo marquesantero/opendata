@@ -6,6 +6,8 @@ Imagine uma conversa entre colegas diante do mesmo resultado. O leitor pode conh
 
 ## A unidade mínima de aprendizagem
 
+Use as etapas abaixo para planejar o percurso. Elas podem ocupar uma demonstração curta ou várias aulas. Se o aluno já conhece a regra, vale começar direto pelo caso que põe a regra em dúvida.
+
 1. **Comece por uma situação.** “Dois pedidos somam R$ 200. Depois de juntar pedidos e itens, a consulta mostra R$ 320. O que entrou duas vezes?”
 2. **Mostre o dado que falta para raciocinar.** “O pedido 1001 custa R$ 120 e tem dois itens. O pedido 1002 custa R$ 80 e tem um.”
 3. **Convide a prever.** “Quantas vezes o total de cada pedido vai aparecer depois do JOIN?”
@@ -32,6 +34,14 @@ Imagine que a pessoa ao seu lado acabou de executar o exemplo e apontou para a t
 **Outra decisão.** “Um colega registrou meia hora sem bicicletas. Quais medições sustentam essa duração?” Um bom fechamento explica o que os dados permitem afirmar e onde termina a evidência.
 
 A conversa muda conforme a experiência do aluno. Em uma aula avançada, a leitura inicial pode ser uma divergência entre dois relatórios. Dê autonomia para escolher a investigação e mantenha as fontes disponíveis para conferência.
+
+### Quando explicar e quando esperar
+
+Na [aula sobre a fila de reservas](../courses/python-foundations/2026.12/04.02/pt.md), a atendente escreve `teste = fila` e acrescenta um bilhete a `teste`. Se o título disser “Por que a fila original mudou?”, a pergunta seguinte sobre o destino do bilhete perde o sentido. Antes da previsão, mostre o que a atendente fez e pergunte em quais telas o bilhete vai aparecer.
+
+Depois da escolha, dê tempo para comparar os números das listas. Agora dá para explicar o termo. “Os dois nomes levam à lista de mesmo número. Ao incluir C pelo nome `teste`, você alterou a lista que o balcão consulta pelo nome `fila`. Essa alteração na própria lista se chama mutação.”
+
+Na revisão, leia a aula até a primeira escolha, incluindo o título, a legenda e o texto alternativo. A pessoa tem os dados para decidir? Alguma dessas partes já revelou a resposta? Repita a leitura depois de escolher uma alternativa errada. O aluno sabe o que conferir na próxima tentativa?
 
 ### O que dizer em cada momento da prática
 
@@ -72,6 +82,8 @@ Ao revisar as duas línguas, refaça o caminho em cada uma delas. “Sem sinal�
 ## Uma aula, duas línguas
 
 O caso, as chaves, a ordem dos eventos e o critério de sucesso precisam coincidir. Escreva cada idioma com naturalidade. Na Farol, os preços são fictícios. Use R$ 200 (BRL) em português e $200 (USD) em inglês. Os números do exercício são os mesmos nas duas edições, sem conversão de câmbio. Confira também os gráficos, contratos, testes e arquivos para download. Em dados de fontes reais, preserve a moeda e a unidade de origem.
+
+Compare as versões pelos passos que o aluno consegue dar. Um parágrafo em inglês pode virar dois em português, e vice-versa. Preserve a posição de cada atividade e o ponto em que a explicação fica disponível. Leia uma versão inteira sem olhar a outra antes de comparar os exemplos. Contar frases ou medir seu tamanho ajuda a escolher trechos para reler, mas não diz se a explicação funciona.
 
 Ao traduzir uma aula, execute também o exemplo. Se a função em inglês devolve `on_time`, a explicação, o teste e o gabarito precisam usar essa mesma grafia. Confira o terminal, as mensagens de erro, os nomes dos arquivos baixados e os comandos do README. Preserve nomes próprios e chaves de APIs externas. Explique em inglês o significado das chaves quando necessário.
 

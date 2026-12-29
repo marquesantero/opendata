@@ -2,7 +2,9 @@
 
 A trip may incur an unlock fee and a time charge. Finance needs trip counts and cents by station. There are two trips at A in the first case. How many rows will a JOIN produce?
 
-Group charges by trip before joining. A transaction bundles both writes. In SQLite, commit confirms pending changes and rollback undoes them. Both tables exist before loading.
+If a trip gets counted twice, trace its two fees through the join. Grouping the fees by trip gives you a single total to match to each trip.
+
+What if the load stops after writing trips but before writing fees? A SQLite **transaction** keeps the two writes together. Use `commit` to confirm pending changes or `rollback` to undo them. Both tables already exist when the load starts.
 
 :::predict
 

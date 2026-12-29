@@ -8,7 +8,7 @@ The March report uses the delivery date. The file arrived on **April 1, 2026**. 
 
 ## The month changed
 
-The line `from datetime import date` brings in Python’s date tool. `date.fromisoformat` converts ISO text to a date. Subtracting two dates gives a time interval. Use `.days` to read the number of days.
+March 31 and April 1 are a day apart. Subtracting the day numbers would give you a very different answer. Import `date` with `from datetime import date` and use `date.fromisoformat` to turn the text into dates. Subtract the start date (`start`) from the end date (`end`) and read `.days` on the resulting interval.
 
 :::elapsed
 

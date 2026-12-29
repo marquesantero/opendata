@@ -2,7 +2,7 @@
 
 Use an **index** to locate a group. If `line = [4, 2, 1]`, then `line[0]` is 4 and `line[2]` is 1. Index 3 is outside the list.
 
-Read `while i < len(line):` as “while i is a valid index”, assuming we start at zero and move forward. The condition is tested before every pass.
+What keeps the program from looking up index 3? Before each pass, `while i < len(line):` checks the index against the length of the line. Start at zero and move forward one place at a time. The loop only runs while there’s a group to check.
 
 :::index
 

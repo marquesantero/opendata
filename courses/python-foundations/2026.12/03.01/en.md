@@ -8,7 +8,7 @@ On the dock, the crew needs to know **why** a group didn’t board. Check ticket
 
 ## One seat makes a difference
 
-The expression `not ticket` reverses the truth value of `ticket`. The test `group < free` asks whether space will be left over. The test `group <= free` includes equality.
+Three people are waiting and exactly three seats remain. Would `group < free` let them board? Compare it with `group <= free`, which includes an exact fit. Earlier in the decision, `not ticket` reverses the ticket check so the crew can handle missing tickets first.
 
 :::gate
 

@@ -2,7 +2,7 @@
 
 O balcão exportou as colunas id, name e n. A última informa o tamanho do grupo. O código 007 é um identificador. Transformá-lo em 7 pode impedir que a reserva seja encontrada.
 
-O arquivo CSV usa uma vírgula como separador. Dentro de um campo entre aspas, uma vírgula ou até uma quebra de linha faz parte do conteúdo.
+Pense em um nome escrito como `"Silva, Ana"` no arquivo. Se você cortar a linha a cada vírgula, em qual coluna vai parar Ana? Neste CSV, as aspas avisam que a vírgula faz parte do nome. Até uma quebra de linha pode fazer parte desse campo.
 
 :::predict
 

@@ -1,6 +1,6 @@
 ## The zero that identifies the station
 
-The map distinguishes 007 from 7. A spreadsheet turned both codes into the same number. You also have the original CSV. Read it as text before trying to restore the directory.
+The map shows two stations, `007` and `7`. In the spreadsheet both appear as `7`. Before guessing which code needs its zeros back, open the original CSV as text. Can you still tell the stations apart?
 
 The header must be exactly id,bikes. Each record has two fields. The code is nonempty text and bikes accepts ASCII digits only. Line numbers include the header. Each record here fits on one line.
 

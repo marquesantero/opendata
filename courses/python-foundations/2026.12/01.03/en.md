@@ -2,7 +2,7 @@
 
 Write `free = 8` on one line. In Python, `=` binds a name to a value. This instruction is called **assignment**.
 
-On the next line, `free = free - 3` uses the previous value. It calculates 8 minus 3 first. Only then does `free` refer to the result.
+Why does `free` appear on both sides of `free = free - 3`? On the right you’re using the count before the sale, still 8. Once Python subtracts the three seats sold, it assigns the new count to the name on the left.
 
 :::new
 

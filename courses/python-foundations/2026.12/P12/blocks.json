@@ -36,8 +36,8 @@
       "en": "Check your reasoning"
     },
     "body": {
-      "pt": "Na amostra do kit, com uma renovação, A termina com uma e B com zero. As recusas são 2, 4 e 6. Ao permitir duas renovações, A termina com duas e a recusa 4 desaparece. O leitor permanece igual. Confira também a devolução seguida de nova retirada.",
-      "en": "In the kit sample with one renewal, A ends with one and B with zero. Refusals are 2, 4 and 6. Allowing two renewals gives A two and removes refusal 4. The reader stays the same. Check a return followed by another checkout too."
+      "pt": "Com o limite de uma renovação, A termina com uma e B com zero. O programa recusa os registros 2, 4 e 6. Agora permita duas renovações e siga o registro 4. A segunda renovação de A passa a valer e sobram as recusas 2 e 6. Só a regra de renovação mudou. O código que lê o arquivo continua o mesmo. Ao devolver e retirar de novo o mesmo exemplar, em quanto começa a contagem?",
+      "en": "With a one-renewal limit, A finishes with one renewal and B with zero. Records 2, 4 and 6 are rejected. Raise the limit to two and follow record 4. A gets a second renewal, leaving just 2 and 6 on the rejection list. You changed the renewal policy and kept the file-reading code intact. What count should you see if someone returns a copy and checks it out again?"
     }
   },
   "loans": {

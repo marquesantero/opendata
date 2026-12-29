@@ -1,6 +1,6 @@
 ## O que precisa ser refeito?
 
-A correção chegou na terça, mas a leitura é de segunda. Reprocessar só o arquivo de terça deixa o erro no relatório de segunda.
+Na terça-feira chegou uma correção para uma leitura de segunda. Imagine que a equipe processe de novo apenas o arquivo de terça. Quem consultar o relatório de segunda amanhã vai ver o valor corrigido? Cada relatório reúne as leituras do dia em que foram feitas.
 
 Cada linha traz dia local, estação, horário, revisão. Uma partição corresponde a um dia. Uma revisão nova ou uma chave inédita afeta o dia do evento. Repetições e revisões antigas não mudam o relatório.
 

@@ -1,6 +1,6 @@
 ## Does an empty visit count?
 
-Three visits brought 8, 0 and 4 boxes. The transport team pays for every visit, including empty ones. The average per visit is the sum divided by the number of visits. Use `/` for division in Python.
+Today’s pickup counts were 8, 0 and 4. Would you divide the total by two or three to report boxes per visit? The carrier bills for every visit, including the empty run. Use `/` for division in Python.
 
 :::check
 

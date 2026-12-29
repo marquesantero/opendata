@@ -1,6 +1,6 @@
 ## Zero renewals still means a loan
 
-Track a copy with None when available or an integer when checked out. That integer counts renewals. Each day starts with no loans.
+Every copy starts the day on the shelf, represented by `None`. A checkout changes that to `0`. Zero what? Renewals on the new loan. As long as the book is out, an integer records how many times the reader has renewed it.
 
 OUT requires an available copy and sets its count to zero. IN requires an active loan and releases the copy. EXT requires both an active loan and permission from the policy.
 

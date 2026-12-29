@@ -1,6 +1,6 @@
 ## An average that changes with batch size
 
-The first batch contains three readings of 2. The second contains only 10. A colleague got 6. Which reading received too much weight?
+Two batches arrive, `[2, 2, 2]` and `[10]`. A teammate averages the two batch means and gets 6. Would you get the same result from a single list of four readings? Which reading got extra weight?
 
 Give every valid reading the same weight. Carry the sum and count across batches. You can discard old rows once those two numbers are updated.
 

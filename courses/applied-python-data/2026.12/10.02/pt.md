@@ -1,6 +1,6 @@
 ## Quatro mensagens e uma estação silenciosa
 
-O contador de mensagens está verde. A estação A enviou a mesma leitura duas vezes e chegou uma mensagem com um código desconhecido. Ainda há uma estação que não respondeu.
+O painel indica que chegaram mensagens suficientes. Mas a estação A mandou a mesma leitura duas vezes e uma das mensagens traz um código que ninguém reconhece. Como descobrir qual estação continua em silêncio?
 
 Cada par contém estação e minutos de atraso para um único horário previsto. Primeiro separe códigos órfãos. Depois marque repetições de estações conhecidas. Só a primeira mensagem conhecida entra no cálculo de atraso.
 

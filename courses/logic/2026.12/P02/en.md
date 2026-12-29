@@ -1,6 +1,6 @@
 ## Turn a request into tests
 
-“No one without a ticket and no standing passengers.” The boat seats three. Find a line that exposes each error separately. Use one group per test and start with an empty boat.
+Everyone needs a ticket and a seat. How would you catch a program that forgot one of those checks? Start each test with an empty three-seat ferry and a single group. Change one condition at a time so you can tell which check made the difference.
 
 :::decision
 

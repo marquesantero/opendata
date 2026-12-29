@@ -8,7 +8,7 @@ Uma escola empresta tablets em kits indivisíveis. Para cada turma, é preciso a
 
 ## Dois pedidos na mesma manhã
 
-A solução passou nos quatro ensaios. Mas alguém esqueceu de atualizar o estoque após atender uma turma. Crie uma fila que revele o erro. Os dois pedidos devem caber separadamente e exceder o estoque quando somados.
+Quatro testes passaram. Ainda assim, duas turmas conseguiram reservar os mesmos tablets porque o estoque continuou igual depois da primeira entrega. Que fila teria revelado o problema? Procure dois pedidos que caibam separadamente, mas que juntos ultrapassem o estoque.
 
 :::decision
 

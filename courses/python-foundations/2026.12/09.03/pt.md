@@ -1,6 +1,8 @@
 ## Qual Python está rodando?
 
-Uma colega instalou o pacote e ainda recebe ModuleNotFoundError. Isso pode acontecer quando um Python instala e outro executa. Um **ambiente virtual** separa os pacotes de um projeto dos demais. Ele usa uma instalação de Python que já existe.
+A instalação terminou sem erro, mas sua colega ainda vê `ModuleNotFoundError`. Antes de instalar o pacote de novo, vale conferir se o Python que roda o programa é o mesmo que recebeu o pacote.
+
+Isso faz diferença quando o projeto usa um **ambiente virtual**. Ele aproveita uma instalação de Python que já existe e mantém os pacotes do projeto separados dos demais.
 
 O módulo sys informa qual executável iniciou o processo, sua versão e a pasta usada pelo ambiente. O painel usa dados fictícios de diagnósticos. Nenhum comando do navegador instala Python no seu computador.
 

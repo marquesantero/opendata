@@ -14,7 +14,7 @@ Comece com um dicionário vazio, `totals = {}`. A expressão `totals.get("N", 0)
 
 ## O último lote apagou o primeiro
 
-Execute o código. Aparecem apenas quatro caixas em N. Ao encontrar outro lote, precisamos somar a quantidade nova ao saldo que já estava guardado. Use `totals.get(hub, 0)` para buscar esse saldo.
+Execute o programa e procure N. O que aconteceu com as oito caixas do primeiro lote quando chegaram mais quatro? A cada linha, o programa está substituindo o saldo. Antes de gravar o novo valor, recupere o anterior com `totals.get(hub, 0)` e some as caixas que acabaram de chegar.
 
 :::group
 

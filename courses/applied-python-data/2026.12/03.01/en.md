@@ -1,6 +1,6 @@
 ## When should we stop retrying?
 
-The station replies with a page or a warning. TIMEOUT means the request did not finish in time. A page missing the ids field needs a different decision.
+Your request for a page of trips timed out (`TIMEOUT`). On another run the server answered, but the page had no `ids` field. Would you retry both requests?
 
 The list simulates consecutive responses for one cursor, the API’s reading position. The budget includes the first call. An object without ids breaks the contract. Repeating it can hide the problem.
 

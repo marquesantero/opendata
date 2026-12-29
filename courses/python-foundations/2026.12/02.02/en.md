@@ -2,7 +2,7 @@
 
 At the counter, **007** identifies a sale. The quantity also arrives as text, for example `"3"`. A sequence of characters in quotes is a **string** of type `str`.
 
-The expression `int("007")` gives the integer 7. The sales system needs all three characters of the code. Convert only the field used in the calculation.
+The sales system looks up a sale by its three-character code. Run `int("007")` and you’d have just the number 7 to give it. Keep the code as text and convert the field you actually need for arithmetic.
 
 :::join
 

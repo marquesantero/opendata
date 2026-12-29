@@ -10,7 +10,7 @@ Use the Python inside .venv with `-m pip install --no-index --find-links wheels 
 
 In the browser, compare the requested version with a list of name and version pairs. Names are already standardized and appear at most once. For this exercise compare the strings exactly.
 
-In the terminal, `-m pip freeze` shows installed versions. Also record your Python version. The pip list alone does not capture the interpreter or operating system.
+Imagine handing the output of `-m pip freeze` to a teammate. They can see which package versions you installed, but which Python were you running, and on what system? Record both alongside the list.
 
 :::versions
 

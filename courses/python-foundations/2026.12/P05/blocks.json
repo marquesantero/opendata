@@ -181,8 +181,8 @@
       "en": "A checkout receives a discount function and calls discount(amount) without knowing which promotion is active."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "Confira quem ficou no cais em cada travessia. A mesma fila deu origem a planos diferentes porque a regra de embarque mudou.",
+      "en": "Check who stayed on the dock for each sailing. The same queue produced different boarding plans as the rule changed."
     },
     "probe": "reserve",
     "preserve": true

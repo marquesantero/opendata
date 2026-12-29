@@ -2,7 +2,7 @@
 
 No guichê, **007** identifica uma venda. A quantidade também chega como texto, por exemplo `"3"`. Uma sequência de caracteres entre aspas é uma **string**, de tipo `str`.
 
-A expressão `int("007")` produz o inteiro 7. Para o sistema de vendas, porém, os três caracteres do código precisam continuar lá. Só converta o campo que entra na conta.
+Se o sistema procurar a venda pelo código `"007"`, será que vai encontrar o número `7`? É isso que sobra depois de `int("007")`. Mantenha os três caracteres do código e converta apenas a quantidade que entra na conta.
 
 :::join
 

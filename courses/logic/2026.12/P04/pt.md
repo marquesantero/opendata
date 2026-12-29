@@ -8,7 +8,9 @@ Escreva instruções para outra pessoa executar à mão. Use uma linha por açã
 
 ## Use o cais para conferir sua ideia
 
-Faça a correspondência. Cada lugar é um tablet. Cada grupo é um pedido. O bilhete representa a autorização. Embarcar significa entregar o kit. Converta suas instruções em regras e compare o histórico com seu papel.
+Você pode usar o simulador do barco para conferir as entregas. Imagine que cada lugar disponível representa um tablet e que o tamanho do grupo indica quantos tablets a turma pediu. O bilhete faz o papel da autorização.
+
+Com essa correspondência, embarcar um grupo equivale a entregar o kit inteiro. Passe suas instruções para o simulador e compare o histórico com suas anotações.
 
 Crie também três testes seus com **Experimentar outra fila**. Inclua um empate com o saldo, uma autorização ausente e uma lista vazia. Anote as entradas e os resultados esperados antes de rodar.
 

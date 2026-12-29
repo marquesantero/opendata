@@ -2,7 +2,9 @@
 
 O turno fechou com duas páginas confirmadas. Ao reiniciar, o servidor pode reenviar a última viagem. Seu relatório precisa indicar o que já foi salvo e qual página falta.
 
-Cada página da API local é uma lista de IDs de viagens imutáveis. cursor é o índice da próxima página, a partir de zero. saved contém IDs já confirmados. budget limita quantas páginas processar nesta execução.
+Imagine que você entrega a coleta ao turno seguinte. Para a equipe saber de onde retomar, `cursor` indica a próxima página, contando a partir de zero. Para reconhecer uma viagem reenviada, `saved` guarda os IDs já confirmados.
+
+Cada página da API local traz uma lista de IDs de viagens que não mudam. O limite de páginas que você pode processar nesta execução está em `budget`.
 
 :::predict
 

@@ -2,7 +2,7 @@
 
 The integration uses three codes. OUT checks out a copy, IN returns it and EXT renews it. For now just recognize the action. The next step decides if it makes sense for the copy.
 
-The logging library lets you assign a severity to messages. Here an unknown row generates a WARNING and the batch continues.
+If the batch finishes after skipping a row, how will the next shift know? Python’s `logging` module lets you choose how serious a message is. Here a `WARNING` flags an unrecognized row while the batch continues.
 
 :::predict
 

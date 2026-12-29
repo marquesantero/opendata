@@ -16,7 +16,7 @@ Click **Run** under the code and wait for the answer. The browser sets up Python
 
 :::first
 
-Read `print(8 + 5)` from the inside out. Python adds the numbers in parentheses. Then `print` displays the result on the screen.
+Read `print(8 + 5)` from the inside out. Python works out how many boxes arrived in both deliveries, then `print` puts that number on the screen.
 
 ## A corrected delivery note
 

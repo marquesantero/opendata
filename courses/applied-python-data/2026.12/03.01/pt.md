@@ -1,6 +1,6 @@
 ## Até quando tentar?
 
-A estação envia a página solicitada ou um aviso. A resposta TIMEOUT indica que o pedido não terminou a tempo. Uma página recebida sem o campo ids exige outra decisão.
+Você pediu uma página de viagens e recebeu `TIMEOUT`. Pode ser que o servidor só precise de mais tempo. Agora imagine que ele respondeu, mas a página veio sem o campo `ids`. Em qual dos dois casos você tentaria de novo?
 
 A lista simula respostas consecutivas para o mesmo cursor, a posição de leitura na API. O orçamento inclui a primeira chamada. Um objeto sem ids indica quebra do contrato. Repeti-lo pode esconder o problema.
 

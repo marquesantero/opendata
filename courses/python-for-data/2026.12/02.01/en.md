@@ -1,6 +1,6 @@
 ## Five entries, one name
 
-A **list** keeps values in order. Write `boxes = [8, 0, 6, 3, 2]`. Brackets enclose the list and commas separate the values. Each entry represents a truck visit, even the one that came back empty.
+The truck came back empty on its second visit. Leave that visit out and the third pickup will look like the second. A **list** keeps the visits in order. In `boxes = [8, 0, 6, 3, 2]`, each entry between the brackets stands for one visit, even the zero.
 
 :::visits
 

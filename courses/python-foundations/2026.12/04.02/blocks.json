@@ -13,8 +13,8 @@
           "en": "One"
         },
         "feedback": {
-          "pt": "Os dois nomes permitem alterar o mesmo objeto.",
-          "en": "Both names can change the same object."
+          "pt": "Quando C entrar, procure no painel o número que aparece ao lado dos dois nomes.",
+          "en": "When C arrives, look for the list number beside each name in the diagram."
         }
       },
       {
@@ -23,8 +23,8 @@
           "en": "Two"
         },
         "feedback": {
-          "pt": "Dois nomes podem apontar para uma única lista.",
-          "en": "Two names can point to a single list."
+          "pt": "Você contou os nomes. Agora confira quantos números de lista aparecem antes de fazer uma cópia.",
+          "en": "You counted the names. How many distinct list numbers can you find before you make a copy?"
         }
       }
     ]
@@ -127,8 +127,8 @@
       "en": "With b = a[:] you also copy the outer list."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "O bilhete novo aparece só no teste. O False no fim da linha confirma que os dois nomes levam a listas diferentes.",
+      "en": "Only the trial got the new ticket. The final False confirms the two names now refer to separate lists."
     },
     "preserve": true
   },

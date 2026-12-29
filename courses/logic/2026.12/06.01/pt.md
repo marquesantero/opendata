@@ -2,7 +2,7 @@
 
 “Devolvi o livro 17 hoje cedo. Você pode conferir?” A biblioteca registra o código de cada exemplar assim que ele chega. As primeiras leituras do dia foram **42, 17, 35, 17**.
 
-Essa sequência é uma **lista**. Ela guarda a ordem e permite repetições. O código identifica um exemplar. A posição indica quando o leitor registrou aquele código. Vamos numerar as posições a partir de 1, como fizemos com os armários.
+Guardamos as leituras em uma **lista** porque importa saber em que ordem os livros chegaram, inclusive quando um código aparece mais de uma vez. O código identifica o exemplar, enquanto a posição informa em que ponto da sequência ele foi lido. Aqui contamos as posições a partir de 1, como nos armários.
 
 :::count
 

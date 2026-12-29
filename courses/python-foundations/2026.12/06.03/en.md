@@ -2,7 +2,7 @@
 
 The agreed input is text. An unreadable quantity goes to review. If the reader sends `None`, another part of the system broke the agreement. The caller needs to find out.
 
-Put the conversion inside `try`. If it raises `ValueError`, Python enters the matching `except ValueError:` block. Other exceptions travel up the calls until they find a handler.
+Keep the `try` block small enough to cover just the conversion. Now `except ValueError:` can send unreadable text for review. What happens if the input is `None`? A different exception travels up the call stack until something handles it or the program stops.
 
 :::predict
 

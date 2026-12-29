@@ -1,6 +1,8 @@
 ## A more precise question
 
-“Will the boat be full?” and “Which group will wait?” use the same data but ask for different results. The result we want is the **output**. The data we receive are the **inputs**.
+The captain asks whether the ferry will be full. The clerk needs to know which group to call back. Could you answer both with a single yes or no?
+
+The queue and the seat count are the **inputs** to both problems. Each person needs a different **output**.
 
 :::decision
 

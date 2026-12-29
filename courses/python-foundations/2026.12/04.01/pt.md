@@ -8,7 +8,7 @@ Uma **fatia** escolhe um trecho. Em `fila[1:3]`, comece na posição 1 e pare an
 
 ## O limite muda com a chamada
 
-O painel fornece a fila, o início e a quantidade pedida. Execute o exemplo. O segundo número da fatia está sendo usado como se fosse uma quantidade. Ele representa uma **posição de parada**.
+Execute o exemplo e procure o primeiro bilhete que ficou de fora. O painel informa onde começar e quantos bilhetes a equipe pediu. Já o segundo número da fatia indica a **posição de parada**. Como chegar a essa posição quando a chamada começa no meio da fila?
 
 Uma fatia pode ultrapassar o fim sem causar erro. Já pedir um item inexistente, como `[][0]`, provoca `IndexError`.
 

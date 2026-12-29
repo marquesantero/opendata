@@ -2,7 +2,7 @@
 
 Você abre uma amostra para ver se o primeiro valor parece correto. Em seguida calcula a soma e descobre que aquele valor ficou de fora.
 
-A lista é **iterável**. Ela permite iniciar um percurso. O **iterador** guarda a posição desse percurso. Crie um com `it = iter(valores)`.
+Pense na diferença entre a lista de pagamentos e o ponto em que você parou de conferir. A lista é **iterável**, ou seja, permite começar um percurso. Ao escrever `it = iter(valores)`, você cria um **iterador** que guarda a posição nesse percurso.
 
 :::predict
 

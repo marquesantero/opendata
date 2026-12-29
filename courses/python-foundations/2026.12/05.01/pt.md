@@ -2,7 +2,7 @@
 
 Dois balcões precisam calcular o mesmo saldo. Em `def saldo(livres, pedido):`, os nomes entre parênteses são **parâmetros**. A linha indentada com `return` encerra a função e entrega um valor a quem chamou.
 
-Na chamada `saldo(8, 3)`, a posição associa 8 a livres. Em `saldo(pedido=3, livres=8)`, cada argumento identifica o parâmetro pelo nome.
+Quem lê `saldo(8, 3)` precisa lembrar qual número indica os lugares livres. A posição do 8 é que o associa a `livres`. Agora leia `saldo(pedido=3, livres=8)`. Mesmo trocando a ordem, os nomes deixam claro o que cada número representa.
 
 :::predict
 

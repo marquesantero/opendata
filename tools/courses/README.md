@@ -106,7 +106,7 @@ A nova unidade nasce no estado `draft`. O comando confere o curso antes de subst
 ## Uma aula em quatro passos
 
 1. Consulte o [manifesto](../../courses/data-engineering/2026.12/course.json). Para ensaiar um curso, crie uma pasta em `courses/<id>/<AAAA.MM>/` com `course.json`. O id começa com letra minúscula e admite letras minúsculas, números e hífen. Use schema 2 e status preview. Declare título, objetivo, pré-requisitos em PT e EN e duração estimada em minutos. A lista units determina a ordem. Cada unidade tem um id como 01.01 ou P01, título e lista requires com os ids dos pré-requisitos anteriores.
-2. Crie a pasta da unidade com `pt.md`, `en.md` e `blocks.json`. Os dois Markdown têm a mesma sequência de tipos e referências. Separe os blocos por uma linha em branco. O título da aula vem do manifesto. O formato inicial suporta parágrafos com negrito e código em linha, títulos de seção com dois sinais de cerquilha e referências a componentes. HTML é texto literal.
+2. Crie a pasta da unidade com `pt.md`, `en.md` e `blocks.json`. Mantenha os títulos de seção, os trechos de explicação e as referências às atividades na mesma ordem nos dois idiomas. Cada trecho de explicação pode ter quantidades diferentes de parágrafos em português e inglês. Consulte o [guia editorial](../../docs/guia-editorial.md#uma-aula-duas-línguas). Separe os blocos por uma linha em branco. O título da aula vem do manifesto. O formato inicial suporta parágrafos com negrito e código em linha, títulos de seção com dois sinais de cerquilha e referências a componentes. HTML é texto literal.
 3. Escreva uma pergunta e dê uma pista útil para quem erra. A referência a seguir usa três sinais de dois-pontos e o id da atividade em uma linha própria.
 
 ```md

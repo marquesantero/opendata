@@ -2,7 +2,7 @@
 
 Para o fechamento, o programa deve gerar um documento JSON com dois campos. Em active ficam os códigos que ainda estão emprestados e o número de renovações. Em rejected ficam as posições recusadas, na ordem de chegada.
 
-Depois de uma retirada de A e de uma devolução impossível de B, esperamos `{"active": {"A": 0}, "rejected": [2]}`. Uma rejeição não apaga o que já deu certo.
+Leia `{"active": {"A": 0}, "rejected": [2]}` como um resumo do balcão. A saiu e ainda não teve renovação. Na segunda linha, alguém tentou devolver B sem ter feito uma retirada. Onde você confere que essa recusa preservou o empréstimo de A?
 
 :::predict
 

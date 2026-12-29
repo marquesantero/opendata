@@ -1,6 +1,6 @@
 ## Final project · The library closes at six
 
-It is 5:50 p.m. The library needs to close the day. Every copy starts available. A duplicate checkout must appear in the report without undoing a previous loan or interrupting the rest of the shift.
+It’s 5:50 p.m. and the library closes in ten minutes. Every copy was available this morning. Now the file shows the same copy being checked out twice in a row. The next shift needs both pieces of information. Keep the original loan active, report the duplicate request and finish processing the file.
 
 Use the next step’s panel to walk through the file. Before advancing, predict which copies are out and which positions were refused. Change the renewal limit and find the first difference.
 

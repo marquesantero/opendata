@@ -2,7 +2,7 @@
 
 At the school library, every locker has a number. The first one is **1**. At the front desk you need to know whether you can hand out that key. A padlock means the locker is taken.
 
-Before asking the question, point to a door. Read **position ← 1** as “store the number 1 in position”. The arrow points at the name that receives the value. This is an **assignment**.
+“Is it free?” only makes sense once you know which door to check. **position ← 1** stores the number of the first door under the name **position**. Storing a value this way is called **assignment**.
 
 :::decision
 

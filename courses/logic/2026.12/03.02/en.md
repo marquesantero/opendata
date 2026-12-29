@@ -6,7 +6,7 @@ In the list **2, 7, 1, 5**, the first group has boarded. The crew records one ca
 
 ## Draw three columns on paper
 
-Start with three zeros. For each group add one call. If they board, add one group and add their size to the number of people. Check the figures after each decision.
+Keep three tallies, starting at zero. Every call counts, even when the group stays on the dock. If three people board together, that adds **one** group but **three** passengers. Check all three tallies before the next call.
 
 :::crossing
 

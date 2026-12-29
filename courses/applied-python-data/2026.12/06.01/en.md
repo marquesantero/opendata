@@ -1,6 +1,6 @@
 ## The same hour occurs twice
 
-In New York at the end of daylight saving time, the clock reads 1:30 AM twice. With different offsets, the second reading can be an hour later.
+Two New York readings both say 1:30 a.m. on the day daylight saving time ends. Before dropping one as a duplicate, compare their **offsets** from UTC. The readings could be an hour apart.
 
 Sort by absolute instant before computing differences. Each pair contains a timestamp with an offset and an integer stock. A two-observation window uses the current and previous row. The first value has no predecessor.
 

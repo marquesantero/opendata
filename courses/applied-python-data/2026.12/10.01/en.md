@@ -2,7 +2,7 @@
 
 One sensor missed a reading. Another vanished all morning. Dispatch needs to separate actionable alerts from noise.
 
-Coverage is readings received divided by readings expected. The threshold is the minimum coverage percentage. Hold the report below it. Every case has scheduled slots.
+What fraction of the scheduled readings came in? Divide the number received by the number expected to get **coverage**. Here the **threshold** is the minimum coverage percentage the team accepts for publication. Hold the report if coverage falls below it. Every example has scheduled readings.
 
 :::predict
 

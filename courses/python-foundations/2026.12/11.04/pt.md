@@ -2,7 +2,7 @@
 
 A biblioteca espera um arquivo por turno com um código de exemplar em cada linha. Sem arquivo a equipe deve investigar a transmissão. Um arquivo presente sem códigos indica um turno sem movimentos.
 
-No teste, `with TemporaryDirectory() as pasta:` cria um diretório só para aquela execução. Abra os testes do painel e veja como cada entrada é preparada.
+Como testar a falta de um arquivo sem apagar o relatório de ninguém? Com `with TemporaryDirectory() as pasta:`, o teste ganha uma pasta só para essa execução. Abra os testes do painel e compare o que cada um coloca lá antes da leitura.
 
 :::predict
 

@@ -2,7 +2,7 @@
 
 Hoje podemos entregar qualquer chave livre, começando pelo menor número. **Enquanto a posição existe** faz uma pergunta antes de cada volta. Se a resposta for sim, o programa executa as instruções dentro de **Repetir** e volta à pergunta.
 
-Imagine que as portas 1 e 2 estejam ocupadas e a 3 esteja livre. Para chegar à terceira, cada tentativa sem sucesso precisa mudar a posição.
+Imagine que as portas 1 e 2 estejam ocupadas e a 3 esteja livre. Depois de conferir a primeira, como o programa sabe que deve olhar a segunda? Acompanhe o valor de **posição** cada vez que a busca encontra uma porta ocupada.
 
 :::count
 

@@ -140,8 +140,8 @@
       "en": "To copy each row of a table, use [row.copy() for row in table]."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "A família ganhou um lugar só na simulação. Compare os dois registros impressos para localizar a quantidade que mudou.",
+      "en": "Only the trial booking gained a seat. Compare the two printed records to see which count changed."
     },
     "preserve": true
   },

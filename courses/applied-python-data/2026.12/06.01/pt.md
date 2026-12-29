@@ -1,6 +1,6 @@
 ## A mesma hora aparece duas vezes
 
-Em Nova York, no fim do horário de verão, o relógio marca 01h30 duas vezes. Com offsets diferentes, a segunda leitura pode ter chegado uma hora depois.
+Em Nova York, duas leituras dizem 01h30 no dia em que termina o horário de verão. Antes de descartar uma delas como repetida, compare a diferença de cada horário em relação ao UTC, o **offset**. Pode ter passado uma hora entre as duas medições.
 
 Ordene pelo instante absoluto antes de calcular diferenças. Cada par traz horário com offset e saldo inteiro. Uma janela de duas observações usa a linha atual e a anterior. O primeiro valor não tem vizinho anterior.
 

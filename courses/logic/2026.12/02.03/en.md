@@ -2,7 +2,7 @@
 
 Each group gets just one decision. Read the rules from top to bottom. The first true condition picks the action. The next group starts again at the first rule.
 
-Imagine these instructions in order. **1. Always wait.** **2. If they fit, board.**
+Suppose the first rule says “Everyone waits.” The next one says “Board the group if it fits.” Can you think of a group that would ever reach that second rule?
 
 :::count
 

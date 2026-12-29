@@ -1,14 +1,16 @@
-## O bilhete que saiu em branco
+## A conta da bilheteria
 
-A bilheteria sabe que há seis lugares e que quatro foram vendidos. O programa calcula `6 - 4`. Mesmo assim, a impressora não recebe nada.
+O barco tem seis lugares e a bilheteria já vendeu quatro. Para avisar quem está na fila, você abre o editor e escreve uma única linha, `6 - 4`.
 
-Um trecho que produz um valor, como `6 - 4`, é uma **expressão**. No editor aqui do curso, o programa roda como um arquivo. Para ver o resultado, escreva `print(6 - 4)`. A função `print` envia o valor para a saída.
+Quanto deu a conta? Agora pense em outra pergunta. O que a pessoa que olha para a tela vai ver?
 
 :::predict
 
 ## Faça a primeira alteração
 
-As linhas em **Dados de entrada** já foram preparadas para você. O nome `lugares` vale 6 no primeiro caso. O nome `vendidos` vale 4. Use esses nomes para que a conta sirva em outras viagens.
+Neste editor, o programa roda como um arquivo. O Python calcula `6 - 4` mesmo quando a saída fica em branco. Chamamos de **expressão** o trecho que produz esse valor. Para mostrar a resposta na tela, use `print(6 - 4)`.
+
+Em **Dados de entrada**, `lugares` vale 6 e `vendidos` vale 4 no primeiro caso. Se você usar esses nomes na conta, a mesma linha também vai servir para as próximas viagens.
 
 Execute o exemplo como está. Depois, envolva a conta em `print(...)` e execute outra vez. A primeira execução pode demorar alguns segundos enquanto o navegador prepara o Python.
 

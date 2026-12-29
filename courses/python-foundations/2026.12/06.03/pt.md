@@ -2,7 +2,7 @@
 
 A entrada combinada é texto. Uma quantidade ilegível vai para revisão. Se o leitor enviar `None`, outra parte do sistema quebrou o combinado. Quem chama a função precisa descobrir isso.
 
-Coloque a conversão no bloco `try`. Se ela levantar `ValueError`, o Python entra no `except ValueError:` correspondente. Outro tipo de exceção continua subindo pelas chamadas até encontrar um tratamento.
+Coloque só a conversão no `try`. Assim, quando chegar um texto ilegível, `except ValueError:` pode encaminhá-lo para revisão. O que você espera ver se chegar `None`? Uma exceção de outro tipo segue para quem chamou a função, até encontrar um tratamento ou encerrar a execução.
 
 :::predict
 

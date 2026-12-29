@@ -1,6 +1,8 @@
 ## Transforme o pedido em testes
 
-“Ninguém sem bilhete e ninguém em pé.” O barco tem três lugares. Pense em uma fila que revele cada erro separadamente. Use um grupo por teste e comece sempre com o barco vazio.
+A equipe combinou que todos precisam de bilhete e que ninguém viaja em pé. Como você descobriria se o programa deixou de conferir uma dessas exigências?
+
+Use um barco vazio com três lugares e um único grupo em cada teste. Mude uma condição por vez para conseguir explicar qual delas fez diferença.
 
 :::decision
 

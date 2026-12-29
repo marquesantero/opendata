@@ -8,7 +8,7 @@ A quantidade precisa ser um inteiro maior que zero. Essa é a **pré-condição*
 
 ## Continue depois da rejeição
 
-Use `enumerate(linhas, start=1)` para obter o número e o registro juntos. Em `for i, (ref, texto) in ...`, o primeiro nome recebe o número e o par recebe os dois campos. Uma **f-string** como `f"Linha {i}"` coloca o valor de i na mensagem.
+Para que o suporte localize o problema sem receber a referência privada, inclua o número da linha no aviso. Com `enumerate(linhas, start=1)`, a primeira linha já vem numerada como 1. Em `for i, (ref, texto) in ...`, `i` recebe o número e os outros dois nomes recebem os campos. Uma **f-string** como `f"Linha {i}"` insere esse número no aviso.
 
 Mantenha o tratamento dentro do laço. Em uma função auxiliar, converta a quantidade e rejeite zero e negativos. Capture apenas `ValueError`. Monte uma mensagem fixa sem incluir o texto recebido nem a mensagem original da conversão.
 

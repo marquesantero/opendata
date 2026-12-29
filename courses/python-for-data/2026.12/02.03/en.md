@@ -14,7 +14,7 @@ Read `for n in boxes:` as â€œfor each value in boxes, call the current value nâ€
 
 ## A counter starts at zero
 
-Set `count = 0` before the first visit. Inside the loop, the `if` selects visits with a load. The line inside the `if` starts eight spaces in. Add one for each qualifying visit.
+Eight boxes on one truck still count as just one visit. Start with `count = 0` before the loop. Inside the loop, use `if` to check for a load. Indent the line that adds one to `count` by eight spaces so it runs only when that check passes.
 
 :::count
 

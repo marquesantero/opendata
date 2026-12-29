@@ -16,7 +16,7 @@ For an average, divide the total by the number of trips. In Python, `/` gives a 
 
 ## What about money?
 
-Some decimal fractions have no exact binary representation as floats. Try replacing the previous program with `print(0.1 + 0.2)`. Look at the last digits and then reset the example.
+Try `print(0.1 + 0.2)` in the previous editor. What do you notice at the far right? Think of writing one third as a decimal. You eventually have to stop writing threes. In binary, even a number like 0.1 needs rounding to fit in a `float`. Restore the example after the experiment.
 
 Our ticket office stores prices as whole cents. For three tickets at $2.50 each, write `3 * 250`. The asterisk means multiplication.
 

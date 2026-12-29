@@ -8,7 +8,7 @@ Cada número em `[7, 5, 0]` representa um endereço. A van leva seis caixas e vo
 
 ## Um resultado certo pode enganar
 
-Alguém propôs `trips(sum(values))`. Para `[6, 6]` dá duas viagens, exatamente o que planejamos. Procure um teste que revele o problema.
+Um colega propôs juntar as quantidades antes de calcular as viagens. Com `[6, 6]`, a conta `trips(sum(values))` dá as duas viagens previstas. Agora passe uma caixa do segundo endereço para o primeiro. O total de caixas mudou? E o de viagens?
 
 :::predict
 

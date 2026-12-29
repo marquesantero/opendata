@@ -10,7 +10,7 @@ A byte holds a value from 0 to 255. The UTF-8 bytes for Zoë are 90, 111, 195 an
 
 Use `text.encode("utf-8")` to get bytes and `data.decode("utf-8")` to get a string back. Switch between text and bytes in the panel.
 
-`len(text)` counts Unicode code points. Some visible symbols combine several points. These examples use precomposed letters.
+How can a name take up more bytes than it has letters? `len(text)` counts Unicode code points. In these examples accented letters come precomposed, one code point each. Elsewhere a letter and its accent may use two code points and still look like one letter.
 
 :::encoding
 

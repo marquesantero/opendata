@@ -2,7 +2,7 @@
 
 A impressora aceita três bilhetes por vez. Uma venda menor no fim do dia também precisa de recibo. Espere o lote encher durante a leitura e entregue a sobra ao chegar ao fim.
 
-Antes de programar, desenhe as bandejas de [1, 2, 3, 4, 5] com limite 2.
+Antes de programar, distribua `[1, 2, 3, 4, 5]` em bandejas de até dois itens. Em que momento você entregaria a bandeja que ficou com um item só?
 
 :::predict
 

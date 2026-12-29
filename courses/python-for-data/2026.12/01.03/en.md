@@ -8,7 +8,7 @@ The spreadsheet shows collection point codes and box counts. The system supplies
 
 ## Two uses of the plus sign
 
-Run the example before editing. With strings, `+` joins characters. To turn the text "8" into the integer 8, use `int("8")`. For a value stored under a name, write `int(a)`.
+Run the starter code and look at where the second digit went. With strings, `+` sticks one piece of text onto the next. For a box count, you want an integer. If `a` holds `"8"`, `int(a)` gives you the number `8`. Would you make the same choice for a pickup code like `"007"`?
 
 :::convert
 

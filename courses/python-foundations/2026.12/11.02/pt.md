@@ -2,7 +2,7 @@
 
 Desta vez a regra já está escrita. Seu trabalho é escrever o teste. O contrato permite uma única renovação por empréstimo.
 
-A instrução `assert condição` levanta AssertionError se a condição for falsa. Em um teste isso é útil. No programa da biblioteca, continue validando as operações com if e exceções. Python pode desativar assert em modo otimizado.
+Um `AssertionError` ajuda a localizar uma regra que falhou no teste. É o que `assert condição` produz quando a condição é falsa. Mas o Python pode desativar esses testes em modo otimizado. Para impedir uma renovação indevida no programa da biblioteca, mantenha a verificação com `if` e exceções.
 
 :::predict
 

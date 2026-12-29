@@ -2,7 +2,7 @@
 
 O barco tem seis lugares. A fila é `[[4, True], [3, False], [3, True], [2, True]]`. Agora o limite é a quantidade de lugares que **ainda estão livres**.
 
-Em uma folha, faça três colunas. Anote quantos grupos já chamou, quantas pessoas embarcaram e quantos lugares sobraram. Cada chamada conta, mesmo que o grupo não embarque.
+Imagine que alguém no cais pergunte por que o número de chamadas aumentou e o barco continua com o mesmo número de passageiros. Para conseguir explicar, anote após cada chamada quantos grupos já chamou, quantas pessoas embarcaram e quantos lugares restam. Inclua na contagem os grupos que ficaram no cais.
 
 Pule quem estiver sem bilhete. Se o grupo com bilhete não couber, termine a chamada. Se couber, embarque todos. Mesmo com o barco cheio, continue chamando até acabar a fila ou até recusar um grupo com bilhete por falta de lugar.
 

@@ -10,7 +10,9 @@ O editor já traz a leitura do CSV. Vamos acrescentar a escrita e a conferência
 
 Use `import json`. Abra o destino com `destino.open("w", encoding="utf-8")` dentro de with. O modo w cria ou substitui o conteúdo. Use só o caminho temporário fornecido.
 
-Chame `json.dump(dados, arquivo, ensure_ascii=False)` uma vez para a lista inteira. Isso mantém os acentos visíveis no arquivo. Em outro with, abra para leitura e use `json.load(arquivo)` para obter os valores de volta.
+A outra equipe vai abrir o arquivo inteiro de uma vez. Grave a lista completa com uma única chamada a `json.dump(dados, arquivo, ensure_ascii=False)`. A última opção deixa os acentos visíveis.
+
+Para conferir o que a equipe vai receber, abra o arquivo para leitura em outro `with` e recupere a lista com `json.load(arquivo)`.
 
 O painel também abre o arquivo por conta própria. Confira tanto a quantidade quanto o conteúdo.
 

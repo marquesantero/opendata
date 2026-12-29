@@ -1,8 +1,10 @@
 ## A última travessia do dia
 
-O barco da Ilha do Farol tem **seis lugares**. Chegam três grupos, nesta ordem. A tem duas pessoas, B tem cinco e C tem três. Cada grupo quer viajar junto.
+Você está no cais da Ilha do Farol e precisa organizar a última viagem do dia. O barco tem **seis lugares** e ninguém quer se separar de quem veio junto.
 
-A regra do cais é simples. Se o grupo inteiro couber, ele embarca. Se faltar lugar, ele espera a próxima viagem e a equipe chama o grupo seguinte.
+Na frente da fila estão as duas pessoas do grupo A. Logo atrás vêm as cinco do grupo B e, por último, as três do grupo C.
+
+Quando chega a vez de um grupo, a equipe confere quantas vagas restam. Se todos couberem, embarcam juntos. Caso contrário, o grupo espera a próxima viagem e a equipe chama quem vem depois.
 
 :::decision
 

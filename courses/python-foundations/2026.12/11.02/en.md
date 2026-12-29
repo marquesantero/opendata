@@ -2,7 +2,7 @@
 
 This time the rule is already written. Your job is to test it. The contract permits one renewal per loan.
 
-The statement `assert condition` raises AssertionError if the condition is false. That is useful in a test. Keep using if and exceptions for business rules. Python can disable assertions in optimized mode.
+When a check fails in a test, `assert` raises `AssertionError` so you can find the broken expectation. Python can skip assertions in optimized mode. Keep the library’s renewal checks in the program itself with `if` and exceptions.
 
 :::predict
 

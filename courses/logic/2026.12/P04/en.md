@@ -8,7 +8,7 @@ Write instructions for someone else to follow by hand. Use one line per action a
 
 ## Use the dock to check your idea
 
-Map the two problems. Each seat is a tablet. Each group is a request. A ticket stands for approval. Boarding means handing out a kit. Turn your instructions into rules and compare the history with your notes.
+Use the ferry simulator to check the handoffs. Each seat stands for a tablet, group size is the number requested and a ticket stands for permission. Boarding a group means handing over the whole kit. Translate your instructions into rules and compare the trace with your notes.
 
 Create three tests of your own with **Try a different line**. Include an exact fit, a missing approval and an empty list. Write the inputs and expected results before running them.
 

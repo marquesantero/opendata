@@ -1,8 +1,8 @@
-## How do you test the last slot?
+## When should the library refuse a renewal?
 
-Someone renewed twice and still got a third renewal. The team remembered testing the rule. Their example was the first renewal.
+A reader just renewed a book for the third time despite a limit of two. The team’s test passed. It only ever asked for the first renewal. Where would you expect the answer to change?
 
-Choose three points for a two-renewal policy. With one used, allow another. With two or three used, refuse. You just defined three **test cases**.
+A reader who has renewed once can renew again. What if they’ve used two renewals? What about three? Pair each input with the decision the library expects. Each pair is a **test case**.
 
 :::predict
 

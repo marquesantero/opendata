@@ -8,7 +8,9 @@ Uma lista de quantidades não diz para onde foi cada entrega. A equipe acrescent
 
 ## Um registro com nomes
 
-Um **dicionário** associa chaves a valores. Em `{"hub": "N", "boxes": 8}`, a chave "hub" leva a "N". Os sinais `{` e `}` marcam o começo e o fim do dicionário. Nos exemplos, `row` significa linha. Os dois-pontos separam o nome do campo do valor.
+No recibo `{"hub": "N", "boxes": 8}`, onde você procuraria a quantidade de caixas? O campo `"boxes"` dá nome ao valor `8`. Chamamos esse par de **chave e valor**. Os dois-pontos separam um do outro.
+
+O conjunto desses pares entre chaves forma um **dicionário**. No código, cada recibo ocupa uma linha, que chamamos de `row`.
 
 Para consultar um campo, coloque o nome entre aspas dentro dos colchetes. Experimente `row["lot"]` primeiro.
 

@@ -22,7 +22,9 @@ Imprima uma lista de tuplas em ordem de código. Cada tupla contém código, hor
 
 Imagine que a equipe aumente o mínimo para quatro leituras. Qual estação muda de decisão no primeiro caso? Explique por que isso pode acontecer sem que nenhuma bicicleta tenha saído do lugar.
 
-Os testes do editor cobrem um dia. Para completar o projeto, siga o roteiro D12 do kit local. Reúna código, contrato, arquivos Parquet, consulta SQL, intervalos sem leitura, testes e instruções para retomar uma execução interrompida.
+O editor confere um dia de operação. Para concluir o projeto, siga o roteiro D12 do kit local e prepare uma entrega que o próximo turno consiga usar. Inclua o código, o contrato, os arquivos Parquet, a consulta SQL e os intervalos sem leitura.
+
+Se a execução parar no meio, de onde a equipe deve retomar? Entregue as instruções de recuperação junto com os testes que comprovam o resultado.
 
 Escolha uma nova correção e anote o resultado esperado. Em uma pasta limpa, reconstrua o relatório seguindo apenas suas instruções. Registre o que mudou e o que ficou intacto. Quando puder, peça a outra pessoa que repita o teste.
 

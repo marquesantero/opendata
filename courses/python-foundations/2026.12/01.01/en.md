@@ -1,8 +1,8 @@
 ## You’re on the dock
 
-The boat has **six seats**. Group A has four people with tickets. B has three without tickets. C has three with tickets. D has two with tickets.
+Four groups are waiting for a ferry with **six seats**. A is first in line with four ticket holders. The three people in B have no tickets. Behind them, C has three passengers and D has two, all with tickets.
 
-**First decision.** If the group has no ticket, move on. **Second decision.** If it has tickets, let the whole group board if it fits. Otherwise, stop calling groups for this crossing.
+Check tickets first. Skip any group without tickets and call the next one. Once a group presents tickets, everyone in it must fit. If they do, let them board together. If they don’t, stop calling groups for this sailing.
 
 Use paper if it helps. Write down how many seats remain after each call. For now, just follow the rules. The code comes later.
 

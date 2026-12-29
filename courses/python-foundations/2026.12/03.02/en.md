@@ -2,7 +2,7 @@
 
 For now, everyone has tickets and we only want to count the line. A **list** holds values in order. In `[2, 5, 3]`, the first group has two people, the second has five and the last has three.
 
-Read `for group in line:` as “for each group in the line”. Each time through, `group` gets the next size. The indented lines repeat. The first unindented line after the block runs when the loop is over.
+Walk through `for group in line:` with the crew. On the first pass `group` holds 2, then 5, then 3. Python repeats the indented instructions for each group. Follow the indentation back to the left to find what happens once the count is over.
 
 :::visits
 

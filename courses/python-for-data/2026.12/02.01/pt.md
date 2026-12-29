@@ -1,6 +1,8 @@
 ## Cinco registros, um nome
 
-Uma **lista** guarda valores em ordem. Escrevemos `boxes = [8, 0, 6, 3, 2]`. Os colchetes cercam a lista e as vírgulas separam os valores. Cada posição representa uma visita do caminhão, inclusive a que voltou vazia.
+Na segunda visita, o caminhão voltou vazio. Se você apagar essa visita do registro, a coleta seguinte vai parecer a segunda do dia.
+
+Para guardar as cinco visitas na ordem em que aconteceram, vamos usar uma **lista**. Em `boxes = [8, 0, 6, 3, 2]`, cada valor entre os colchetes representa uma visita, inclusive o zero.
 
 :::visits
 

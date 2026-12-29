@@ -8,7 +8,7 @@ Each number in `[7, 5, 0]` represents one address. The van holds six boxes and r
 
 ## A correct result can mislead
 
-Someone proposed `trips(sum(values))`. For `[6, 6]` it gives two trips, exactly as planned. Find a test that reveals the problem.
+A teammate suggests calling `trips(sum(values))`. For `[6, 6]` it gives the two trips you expected. Move one box from the second address to the first. Which counts stay the same?
 
 :::predict
 

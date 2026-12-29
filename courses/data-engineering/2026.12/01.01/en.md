@@ -10,7 +10,7 @@ Open both receipts to see what each person bought.
 
 ## Two ways to record a purchase
 
-Think of each row as an entry in a notebook. You could write down each purchase or each product sold. Switch tables and follow order **1001**.
+Imagine keeping Farol’s sales in a notebook. Ana visits the register once and leaves with two items. Would you write one line for the purchase or one for each item? Switch tables and follow order **1001** to see both ways of recording that sale.
 
 Read across to follow a **row**. Read down to follow a **column**. Try highlighting each in turn.
 

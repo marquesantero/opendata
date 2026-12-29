@@ -1,6 +1,8 @@
 ## One variable per question
 
-Now the desk needs the **total** number of available keys. Position tells us which door we are checking. Count tracks how many free doors we have found. Start at position 1 with count 0. For the first question, imagine a row where locker 1 is taken.
+Finding one key was enough last time. Today the library needs a **total**, so you’ll have to check every locker.
+
+Imagine the first door is taken. Your **position** starts at 1 because that’s where you’ll look. Your **count** starts at 0 because you haven’t found a free locker yet. Which number should change after the first check?
 
 :::decision
 

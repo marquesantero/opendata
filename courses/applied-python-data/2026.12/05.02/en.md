@@ -2,7 +2,7 @@
 
 The maintenance team found a bias per station. Each row is a time and each column a station. Each column correction applies at all times.
 
-Broadcasting combines a (3, 2) matrix with a (2,) vector. The last dimensions match. A basic array slice can share memory with its source.
+You have two corrections, one per station, but three rows of measurements. NumPy lines up the trailing 2 in shapes `(3, 2)` and `(2,)` and can use the same corrections across all three times. This is **broadcasting**. Take care when editing a column in place. A basic slice can share memory with the original array.
 
 :::predict
 

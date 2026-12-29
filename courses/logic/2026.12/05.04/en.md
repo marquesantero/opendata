@@ -2,7 +2,7 @@
 
 A student needs neighboring lockers for a backpack and a guitar. Doors 1, 3 and 4 are free. Door 2 is taken. We have three openings but only one adjacent pair. A stretch with no gaps is **contiguous**.
 
-Count now answers a different question. How many free doors in a row have we seen so far? Write down the value after each of the four doors.
+Door 1 counts toward the total. Can it help you put the backpack next to the guitar? Walk along the four doors and record how many free lockers in a row you’ve seen since the last occupied one.
 
 :::decision
 

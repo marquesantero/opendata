@@ -24,6 +24,6 @@ No kit local, abra `storage.py`. A função `query` aplica a mesma regra a outro
 
 Com `pl.read_parquet(file)`, a tabela já está carregada quando `query` começa. Com `pl.scan_parquet(file)`, o Polars monta um plano e pode considerar os filtros antes de carregar os dados. Esse modo de preparar a consulta e adiar a execução se chama **lazy**.
 
-Procure a leitura do Parquet na saída de `plan.explain(optimized=True)`. Das cinco colunas, quais três participam da consulta? Confira o resultado de `plan.collect()`. Se a equipe também quiser ler as observações, qual coluna a mais precisará entrar no plano?
+Com `plan.explain(optimized=True)`, procure o trecho em que o Polars lê o Parquet. Das cinco colunas disponíveis, quais três ele precisa ler? Compare com a saída de `plan.collect()`. Alguma coluna ajudou a escolher as linhas e depois sumiu do resultado? E se a equipe pedir também as observações?
 
 :::review

@@ -2,7 +2,7 @@
 
 Two schools want the same title from the island library. Before promising a delivery, the team needs to simulate a checkout. No books should leave the shelf during the quote.
 
-A dictionary such as `{"A": 3, "B": 5}` stores a count for each branch. The checkout rule answers a different question. Given the available and requested quantities, how many would remain?
+Branch A has three copies and a school wants two. Can you tell the school what would be left without changing the inventory? Look up the branch in `{"A": 3, "B": 5}` and let a function work out the proposed balance.
 
 :::predict
 

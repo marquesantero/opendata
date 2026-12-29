@@ -2,7 +2,7 @@
 
 Uma colega importa a função de viagens para calcular um orçamento. Um relatório aparece antes mesmo de ela chamar a função. A chamada solta de main no fim do arquivo explica a surpresa.
 
-O nome especial `__name__` vale `"__main__"` quando o programa é executado como entrada. Ao importar um módulo, recebe o nome do módulo.
+Como o mesmo arquivo pode saber se foi chamado diretamente ou importado por uma colega? O Python preenche `__name__` com `"__main__"` no arquivo que inicia o programa. Quando importa o arquivo como módulo, usa o nome do módulo.
 
 :::predict
 

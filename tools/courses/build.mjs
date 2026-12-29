@@ -237,7 +237,9 @@ export function compileCourse(source,m,{release=false}={}){
             if(part.kind||['python','sql','algorithm','collection','desk','sandbox'].includes(part.type))expect(++editors===1,'Use um editor por etapa')
           }
         }
-        const keys=parts=>parts.map(b=>[b.type,b.id])
+        // Keep prose in the same teaching slot, but let each language choose
+        // how many paragraphs it needs between headings and activities.
+        const keys=parts=>parts.filter((b,i)=>b.type!=='text'||parts[i-1]?.type!=='text').map(b=>[b.type,b.id])
         if(lang==='en')expect(JSON.stringify(keys(units[id]))===JSON.stringify(keys(result.pt.units[id])),'Estrutura PT/EN diferente')
       }catch(error){throw Error(m.id+'/'+m.edition+'/'+id+'/'+lang+': '+error.message)}
     }

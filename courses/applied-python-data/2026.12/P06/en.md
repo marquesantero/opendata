@@ -1,6 +1,6 @@
 ## An extra bike at the square
 
-A van might have moved bikes without recording a trip. Compare observed stock with the stock explained by trips. Establish a cause only with a second source.
+The crew counted a different number of bikes from what the trip log suggests. A van may have stopped there to move bikes. How big is the discrepancy, and what else would you need to see before attributing it to the van?
 
 stations contains a unique code, opening stock and observed closing stock. changes contains a code and a signed change. All codes exist in the directory. Residual equals observed stock minus opening stock and net changes.
 

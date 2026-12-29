@@ -16,7 +16,7 @@ Um laço sobre o dicionário percorre suas chaves. Com `sorted(totals)`, as chav
 
 ## Uma conferência que se repete
 
-Com `assert`, você registra uma expectativa no programa. Se ela for falsa, o teste falha com `AssertionError`. O manifesto confirma 18 caixas. Corrija o saldo de S com base nos recibos da aula 03.01 e mantenha o teste.
+O manifesto confirma 18 caixas. Com `assert`, você pode pedir ao Python que confira esse total toda vez que rodar o teste. Se aparecer `AssertionError`, a conta divergiu da expectativa. Volte aos recibos da aula 03.01 para corrigir o saldo de S sem mudar o teste.
 
 :::test
 

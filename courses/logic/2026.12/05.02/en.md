@@ -2,7 +2,7 @@
 
 Today we can hand out any available key, starting with the lowest number. **While position is in range** asks a question before each pass. If the answer is yes, the program runs the instructions inside **Repeat** and returns to the question.
 
-Imagine doors 1 and 2 are taken and door 3 is free. To reach the third one, each unsuccessful attempt must change the position.
+Suppose lockers 1 and 2 are taken and locker 3 is free. How does the program know to move on after checking the first door? Watch **position** every time the search finds an occupied locker.
 
 :::count
 

@@ -42,7 +42,7 @@ Choose **Run** or press `Ctrl+Enter` (`Cmd+Enter` on Mac). To leave the editor w
 
 ## Extra practice
 
-The list already has one entry per order. A colleague wrote a function called `total`. The till received **$200**, but the program shows a different amount. Run it and inspect the line starting with `return`.
+The till took **$200**, yet `total` reports a different amount. There’s already one entry per order in the list. Before changing any data, run the example and find `return`. What value is the function handing back to the caller?
 
 :::total
 

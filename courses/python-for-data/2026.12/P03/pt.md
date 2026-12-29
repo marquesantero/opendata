@@ -1,6 +1,8 @@
 ## Antes de prometer as caixas
 
-São 16h. A equipe aceita entrega parcial e espera **12 caixas em N e 10 em S**. Chegaram nove mensagens de entrega. Você precisa decidir se dá para confirmar os dois pedidos hoje.
+São 16h e a equipe precisa avisar os dois pontos de coleta sobre a entrega de hoje. N pediu **12 caixas** e S pediu **10**. Os dois aceitam receber uma parte agora e o restante depois.
+
+Você tem nove mensagens de entrega. O que já pode confirmar para cada ponto?
 
 O arquivo já contém apenas entregas de hoje e todos os lotes têm código. Aceite somente N e S, com quantidades inteiras a partir de zero. Para cada lote, conte só a primeira linha válida na ordem de chegada. As mensagens repetidas deste arquivo têm os mesmos dados.
 

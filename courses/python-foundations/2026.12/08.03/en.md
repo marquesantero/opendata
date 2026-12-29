@@ -2,7 +2,7 @@
 
 Sales can keep coming in while the cashier checks the first one. How can you deliver one sale without waiting for the shift to end?
 
-A **generator function** uses yield. Think of `yield value` as handing over the value and saving your place in the function.
+A **generator function** can hand one sale to the cashier with `yield value` and pause right there. The next request picks up where the function left off. Which sale could you hand over first?
 
 :::predict
 

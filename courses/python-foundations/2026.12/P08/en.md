@@ -1,6 +1,6 @@
 ## Project · Stop at the last requested sale
 
-At the start of a shift, an auditor checks the first two sales. The file may keep growing all day. The auditor needs the sample as soon as it is ready.
+The shift has barely started and an auditor wants the first two sales. Once you have both, the next line could be hours away. How can you hand over the sample without waiting for it?
 
 Each line holds an integer. Positive values are sales. Skip zeros and negatives. Keep order and duplicates. If the file ends early, deliver what you have.
 

@@ -14,7 +14,7 @@ The method `s.isdecimal()` checks for one or more decimal digits. The method `s.
 
 ## Separate records for review
 
-The expression `n is None` checks whether a value is missing. Inside a loop, `continue` skips to the next record. A bad row won’t stop the rest of the file.
+A missing count on one receipt needn’t hold up the rest of the delivery. When the conversion returns `None`, check for it with `n is None`. Inside the loop, `continue` skips the rest of that iteration and moves on to the next receipt.
 
 :::reject
 

@@ -2,7 +2,7 @@
 
 The clerk tried to print the counter number and then the balance. One line was left unfinished. Before fixing it, run the program. Did the first number appear?
 
-A **SyntaxError** means Python could not parse the program. It checks the entire file before running the first instruction.
+Even a perfectly good first line can stay silent. Python checks the syntax of the whole file before running that line. A **SyntaxError** tells you it couldn’t make sense of how part of the program was written.
 
 :::syntax
 

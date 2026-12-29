@@ -42,7 +42,7 @@ Use **Executar** ou pressione `Ctrl+Enter` (`Cmd+Enter` no Mac). Para sair do ed
 
 ## Prática extra
 
-A lista já tem uma entrada por pedido. Uma colega criou uma função chamada `total`, mas o caixa recebeu **R$ 200** e o programa mostra outro valor. Rode o exemplo e examine a linha que começa com `return`.
+O caixa recebeu **R$ 200**, mas a função `total` mostra outro valor. A lista já tem uma entrada por pedido. Antes de mexer nos dados, rode o exemplo e leia a linha que começa com `return`. Que valor a função está entregando para quem fez a pergunta?
 
 :::total
 

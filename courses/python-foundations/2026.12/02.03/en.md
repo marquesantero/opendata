@@ -8,7 +8,7 @@ A comparison produces a **bool** value. The two possible values are `True` and `
 
 ## Ask each question separately
 
-Converting with `bool(value)` gives `False` for zero, an empty string and None. It loses a distinction we need. Look at the types in the panel before editing.
+Could you tell a zero refund from a missing field if all you got back was `False`? That’s what `bool(value)` returns for zero, an empty string and `None`. Check the types in the panel before editing.
 
 :::absence
 

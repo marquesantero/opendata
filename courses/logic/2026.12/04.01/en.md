@@ -1,6 +1,6 @@
 ## Two trips with the same total
 
-There are four seats. A has four people without tickets and B has four with tickets. The report says “full”. Write down who should be aboard. What information is missing from the report?
+The report says “Full.” Two groups of four showed up for a four-seat boat, but only the second group, B, had tickets. Would the report look any different if A had boarded by mistake? Write down what you’d need to check who actually sailed.
 
 :::decision
 

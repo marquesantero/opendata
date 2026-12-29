@@ -14,7 +14,7 @@ A equipe aceita quantidades inteiras a partir de zero. Os espaços nas pontas po
 
 ## Separe as pendências
 
-`n is None` pergunta se o valor está ausente. Um `continue` dentro de um laço pula direto para o próximo registro. Assim uma linha ruim não impede a leitura das outras.
+Uma linha sem quantidade precisa de correção, mas as entregas seguintes ainda entram na conta. Se a conversão devolveu `None`, a condição `n is None` identifica essa ausência. Dentro do laço, `continue` deixa o restante dessa linha de lado e passa à próxima.
 
 :::reject
 

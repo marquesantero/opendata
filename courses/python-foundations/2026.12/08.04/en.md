@@ -2,7 +2,7 @@
 
 The printer takes three tickets at a time. Even a small sale at closing time needs a receipt. Wait for a full batch while reading and deliver any remaining items at the end.
 
-Before coding, sketch the trays for [1, 2, 3, 4, 5] with a limit of 2.
+Sketch the trays for `[1, 2, 3, 4, 5]` with room for two items each. At what point would you send the tray with just one item?
 
 :::predict
 

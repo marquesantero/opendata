@@ -2,7 +2,7 @@
 
 O parceiro reenviou parte do catálogo. Desta vez, ver o mesmo código duas vezes significa que recebemos o mesmo bilhete de novo. A equipe quer duas listas, uma para publicar e outra para investigar.
 
-Em `["B", "A", "B", "B"]`, B chegou antes de A. Cada novo B vai para a segunda lista. Ordenar os códigos em ordem alfabética colocaria A na frente de B.
+Em `["B", "A", "B", "B"]`, o primeiro B chegou antes de A. Se você ordenar a lista para aproximar os códigos iguais, quem vai parecer ter chegado primeiro? Preserve a ordem de chegada e guarde cada reenvio de B para a equipe investigar.
 
 :::predict
 

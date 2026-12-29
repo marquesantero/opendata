@@ -2,7 +2,7 @@
 
 The town branch allows one renewal. The beach branch allows two. Both record the transaction the same way. Only permission varies.
 
-In F05 you passed a function to decide which bookings would fit. Use that idea again. A **policy** is a function that takes the current count and answers True or False.
+A reader has already renewed once. Whether they can renew again depends on the branch. Remember passing a booking rule as an argument in F05? Here the rule is a **policy** function that takes the current count and returns `True` or `False`.
 
 :::predict
 

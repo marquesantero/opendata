@@ -2,7 +2,7 @@
 
 Yesterday the ticket office opened a report using just its name. Today someone ran the same program from the parent folder and got FileNotFoundError. The file is still there. What changed?
 
-A **path** tells you how to reach a file. From the project directory, `shift/A.csv` means open shift and look for A.csv. An absolute path includes the root of the file system.
+“Look in `shift` for `A.csv`” only helps if you know where to start. That’s how a **relative path** such as `shift/A.csv` works. Here you start in the project folder. An absolute path gives directions all the way from the file system root.
 
 :::predict
 

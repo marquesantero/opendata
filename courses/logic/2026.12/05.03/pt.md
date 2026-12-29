@@ -1,6 +1,8 @@
 ## Uma anotação para cada pergunta
 
-Agora o balcão precisa do **total** de chaves disponíveis. A posição indica qual porta estamos olhando. A contagem registra quantas portas livres já encontramos. Comece com posição 1 e contagem 0. Para a primeira pergunta, imagine uma fileira em que a porta 1 esteja ocupada.
+Até agora bastava encontrar uma chave livre. Hoje a biblioteca quer saber o **total** disponível, então você vai precisar percorrer a fileira inteira.
+
+Para começar, imagine que a primeira porta esteja ocupada. A **posição** já vale 1 porque é ali que você vai olhar. A **contagem** ainda vale 0 porque você não encontrou nenhuma porta livre. Qual desses números deve mudar depois da primeira verificação?
 
 :::decision
 

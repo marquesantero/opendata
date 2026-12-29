@@ -1,6 +1,6 @@
 ## Uma bicicleta a mais na praça
 
-Uma van pode ter redistribuído bicicletas sem registrar a viagem. Compare o saldo observado com o saldo que as viagens explicam. Não atribua causa sem uma segunda fonte.
+Pelas viagens registradas, você esperava encontrar um certo número de bicicletas na estação. Na contagem da equipe, o saldo é outro. Uma van pode ter passado por lá. Como medir a diferença e que registro você pediria antes de atribuí-la à van?
 
 stations traz código único, saldo inicial e saldo final observado. changes traz código e variação assinada. As estações existem no cadastro. O resíduo é o observado menos a soma do saldo inicial com as variações.
 

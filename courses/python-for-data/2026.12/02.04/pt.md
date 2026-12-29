@@ -8,7 +8,9 @@ A palavra `def` inicia a definição. Em `def trips(boxes):`, o nome da função
 
 ## Devolver e mostrar
 
-O valor devolvido por `return` pode entrar em outra conta. A função termina quando chega ao `return`. Já `print` escreve na tela. Se uma função termina sem devolver um valor explícito, o resultado é `None`, que representa ausência de valor.
+Para informar o motorista, você pode mostrar o número de viagens com `print`. Mas e se ainda precisar somar as viagens dos dois turnos? É para isso que serve `return`. Ele encerra a função e entrega um valor que você pode usar na soma.
+
+Se a função apenas imprimir o número e chegar ao fim, quem a chamou vai receber `None`, que indica a ausência de um valor.
 
 :::predict
 

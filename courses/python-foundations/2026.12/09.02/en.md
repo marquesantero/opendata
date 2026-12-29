@@ -2,7 +2,7 @@
 
 A colleague imports the trip function to prepare a quote. A report appears before she even calls the function. An unconditional call to main at the bottom of the file explains the surprise.
 
-The special name `__name__` is `"__main__"` when the program runs as the entry point. During an import it holds the module name.
+How can the file tell whether your colleague imported it or ran it directly? Check `__name__`. Python sets it to `"__main__"` in the program’s entry point and to the module’s name on import.
 
 :::predict
 

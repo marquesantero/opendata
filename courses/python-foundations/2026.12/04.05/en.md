@@ -2,7 +2,7 @@
 
 A partner resent part of the catalog. This time a repeated code means we received the same ticket again. The crew needs two lists, one to publish and one to investigate.
 
-In `["B", "A", "B", "B"]`, B arrived before A. Each later B goes on the second list. Sorting would change arrival order.
+In `["B", "A", "B", "B"]`, B got there first. Sorting would put the matching codes together, but who would appear to have arrived first? Keep the arrival order and set aside each repeat of B for investigation.
 
 :::predict
 

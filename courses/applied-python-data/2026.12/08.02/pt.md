@@ -1,6 +1,6 @@
 ## As duas equipes chegaram ao mesmo resultado?
 
-As equipes usam pandas e Polars. A ordem mudou e uma razão tem mais casas decimais. Antes de migrar, combinem o que significa igualdade.
+A equipe refez em Polars um relatório que rodava em pandas. As linhas mudaram de ordem e uma proporção ganhou casas decimais. O que você compararia para decidir se a equipe pode usar o novo relatório amanhã?
 
 As linhas são pares de código único e razão. Exija as mesmas chaves. Nulos só combinam entre si. Para números finitos, a diferença absoluta pode atingir tol, inclusive.
 

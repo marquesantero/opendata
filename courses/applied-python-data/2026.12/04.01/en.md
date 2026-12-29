@@ -2,7 +2,7 @@
 
 The team wants the number of departures at station 007. The city file is large. Ask the database for just the count at the requested station.
 
-In SQL, SELECT picks the output, WHERE filters rows and GROUP BY forms groups. JOIN combines tables using a key. If these terms are new, start with area 03 of Data Engineering.
+What should the database send back? `WHERE` narrows the trips down to the ones you need and `SELECT` specifies the result. For a count per station, use `GROUP BY`. If the details live in two tables, `JOIN` matches rows using a key. You can practice these queries in area 03 of Data Engineering before calling them from Python.
 
 :::predict
 

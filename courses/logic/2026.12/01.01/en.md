@@ -1,8 +1,8 @@
 ## The last crossing of the day
 
-The boat to Lighthouse Island has **six seats**. Three groups arrive in order. A has two people, B has five and C has three. Each group wants to travel together.
+You’re boarding the last ferry from Farol Island. There are **six seats** and three groups waiting in line. Two people are first in line (A), followed by a group of five (B) and a group of three (C). Everyone wants to travel with their group.
 
-The dock has a simple rule. If the whole group fits, they board. Otherwise they wait for the next sailing and the crew calls the next group.
+If a whole group fits, everyone in it boards. Otherwise the group waits for the next ferry and you call the next group in line.
 
 :::decision
 

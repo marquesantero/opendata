@@ -1,6 +1,8 @@
 ## Duas viagens com o mesmo total
 
-Há quatro lugares. A tem quatro pessoas sem bilhete e B tem quatro com bilhete. O relatório diz “lotação completa”. Anote qual grupo deveria estar a bordo. Que informação falta no relatório para conferir a decisão?
+“Lotação completa”, diz o relatório. O barco tem quatro lugares e chegaram dois grupos de quatro pessoas. A diferença é que só o segundo grupo, B, tem bilhete.
+
+Se alguém tivesse deixado A entrar por engano, o relatório seria diferente? Anote o que você precisaria ver para confirmar quem embarcou.
 
 :::decision
 

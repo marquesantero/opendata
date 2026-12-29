@@ -1,6 +1,6 @@
 ## Before you promise any boxes
 
-It’s 4 PM. The team accepts partial deliveries and expects **12 boxes at N and 10 at S**. Nine delivery messages have arrived. Decide whether both requests can be confirmed today.
+It’s 4 p.m. and two pickup locations are waiting for a call. N requested **12 boxes** and S requested **10**. Both will take a partial delivery. Based on the nine messages you’ve received, what can you promise each location today?
 
 The file contains only today’s deliveries and every batch has a code. Accept only N and S, with whole quantities starting at zero. Count the first valid row for each batch in arrival order. Repeated valid messages in this file carry identical data.
 

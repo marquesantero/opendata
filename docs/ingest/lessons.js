@@ -157,7 +157,7 @@ for v in (False, None, -1, 4.5, "5", {}, {"currency":"${foreign}","value":1}):
   return [
    [
     step('Chegada|Arrival','Chegaram oito linhas. São oito compras?|Eight lines arrived. Are they eight orders?',
-     'O parceiro da Farol entregou dois lotes de atualizações de saldo. Esta é uma fonte nova, independente do extrato da área 04. Abra as linhas 1 e 3. O que mudou entre elas?|Farol’s partner sent two batches of balance updates. This feed is independent of the statement in area 04. Open lines 1 and 3. What changed between them?',
+     'Dois lotes de atualizações de saldo acabaram de chegar à Farol. A fonte é outra, independente do extrato da área 04. Compare as linhas 1 e 3. O que se repetiu e o que mudou? Use essa diferença para decidir o que cada linha representa.|Farol just received two batches of balance updates from a new source, separate from the statement in area 04. Compare lines 1 and 3. Which fields stayed the same and which changed? What does that tell you about what one line represents?',
      'Compare a hora de chegada com a hora do evento.|Compare arrival time with event time.',
      'Cada linha do JSONL contém um objeto JSON. O mesmo evento pode chegar mais de uma vez. A linha identifica a entrega física. O par id e version identifica a mudança que precisamos avaliar. Os horários são do mesmo dia e fuso.|Each JSONL line holds one JSON object. One event can arrive multiple times. Line number identifies the delivery. The id and version pair identifies the change we must evaluate. All times share a day and time zone.',
      {panel:'raw',...python(reader,'assert len(events)==8 and events[0]["id"]==events[2]["id"] and events[0]["arrival"]!=events[2]["arrival"]')}),
@@ -196,7 +196,7 @@ print(lines == Path("events.jsonl").read_text().splitlines())`,'assert issues ==
 
    [
     step('Manifesto|Manifest','Como saber se a entrega veio inteira?|Did the whole batch arrive?',
-     'Antes de abrir o lote, o parceiro manda um manifesto. É uma lista com o nome de cada arquivo, o lote, o número de registros e o tamanho em bytes. Complete a última medida e confira A e B.|Before the batch, the partner sends a manifest with file name, batch ID, record count and size in bytes. Complete the final measure and check A and B.',
+     'Como descobrir se ficou faltando parte da entrega antes de ler os pedidos? O parceiro envia um <b>manifesto</b> com o nome do arquivo, o lote, o número de registros e o tamanho em bytes. Complete a medida que falta e confira os lotes A e B.|Could you spot an incomplete delivery before reading any orders? The partner sends a <b>manifest</b> listing the file name, batch, record count and size in bytes. Fill in the missing measurement and check batches A and B.',
      'read_bytes preserva inclusive o último caractere de quebra de linha. Conte os bytes de raw.|read_bytes includes even the final line break. Count the bytes in raw.',
      'O manifesto esperado deve vir de uma fonte confiável. Calcular o esperado a partir do arquivo já cortado faria a validação passar. Aqui as referências foram calculadas antes das falhas.|The expected manifest must come from a trusted source. Deriving expectations from a truncated file would let it pass. Here references were computed before faults were introduced.',
      python(manifest.replace('len(raw))','0)'),`assert describe("A")==("A","A.jsonl",3,308)
@@ -222,7 +222,7 @@ assert receive(b"a",b"a")=="same"`)),
    ],
    [
     step('Páginas|Pages','O que vem depois da página 1?|What follows page 1?',
-     'A API da loja devolve no máximo três pedidos por vez. Siga os tokens start, p7k e x2q. Eles representam posições que só a origem interpreta. Compare o número de linhas com o de pedidos distintos.|The store API returns at most three orders per request. Follow start, p7k and x2q. Only the source interprets these tokens. Compare the row count with distinct orders.',
+     'A API da loja entrega no máximo três pedidos por página. Para pedir a próxima, devolva o token que a loja enviou. Só ela sabe interpretar essa posição. Siga start, p7k e x2q. Ao final, o número de linhas coincide com o de pedidos distintos?|The store API returns up to three orders per page. To keep reading, send back the token it gives you. Only the store knows what position the token represents. Follow start, p7k and x2q. How does the final row count compare with the number of distinct orders?',
      'O próximo token vem da resposta. None encerra a leitura.|The next token comes from the response. None ends the read.',
      'O cursor marca de onde continuar. As páginas desta simulação são estáveis. Em uma API real, confirme validade do token e consistência da listagem enquanto a origem recebe novas linhas.|A cursor marks where to resume. These simulated pages are stable. On real APIs, check token lifetime and whether concurrent writes can change the listing.',
      python(paging,'assert len(sink)==8 and cursor is None and sink["1001"]["store_id"]=="007"')) ,
@@ -245,7 +245,7 @@ assert fetch([403,200])==("stop",[])`,{solution:retries,panel:'limit'})),
    ],
    [
     step('Snapshot|Snapshot','O banco muda enquanto você lê?|Does the database change while you read?',
-     'Uma extração começa às 10h03. A tabela previous guarda a cópia de três pedidos naquele instante. Atualizamos 1004 e removemos 1002 da origem. Confira os valores antigos e os atuais lado a lado.|An extract starts at 10:03. The previous table holds three orders at that instant. We updated 1004 and removed 1002 from the source. Compare the old and current values.',
+     'Às 10h03, a extração guardou em <code>previous</code> a cópia de três pedidos. Enquanto você lê, a origem altera o 1004 e remove o 1002. Coloque a cópia e os dados atuais lado a lado. Como você identificaria o pedido que sumiu?|At 10:03 a.m. the extract saved three orders in <code>previous</code>. While you read them, the source updates 1004 and removes 1002. Compare the saved and current rows side by side. How can you spot the missing order?',
      'Parta da cópia completa e preserve suas linhas no JOIN.|Start from the complete copy and preserve its rows in the join.',
      'Um snapshot é um retrato consistente de um conjunto definido. Aqui o SQL de carga cria essa cópia antes das alterações. Em produção, confirme se todas as páginas enxergam a mesma versão e quais filtros delimitam a origem.|A snapshot is a consistent view of a defined set. The setup SQL copies it before updates. In production check that pages use the same version and that the source scope is explicit.',
      sql('SELECT id, p.total AS old_total, s.total AS current_total\nFROM previous p LEFT JOIN src s USING (id) ORDER BY id;',[[1001,120,120],[1002,80,null],[1004,150,155]],changes)),
@@ -267,7 +267,7 @@ assert fetch([403,200])==("stop",[])`,{solution:retries,panel:'limit'})),
    ],
    [
     step('Fila|Queue','Três mensagens e só dois saldos|Three messages, two balances',
-     'Processe as três primeiras linhas, uma por vez. Antes da terceira, estime se o saldo vai aumentar. Abra o histórico para comparar as decisões.|Process the first three rows one at a time. Before the third, predict whether the balance will grow. Check the decisions in the log.',
+     'Acompanhe o saldo depois de cada uma das duas primeiras mensagens. Antes de processar a terceira, decida se espera um aumento e por quê. Processe a mensagem e abra o histórico. Que informação explica a decisão do programa?|Track the balance through the first two messages, one at a time. Before processing the third, decide whether you expect the balance to rise. Open the history after processing it. Which detail explains the program’s decision?',
      'A hora de chegada mudou. Compare ID, versão, operação, valor e hora do evento.|Arrival time changed. Compare ID, version, operation, amount and event time.',
      'O offset identifica uma posição na fila. Aqui usamos o número da linha em uma única sequência. Uma posição diferente pode entregar o mesmo evento. O UPSERT substitui o saldo de uma chave. Somar todos os valores recebidos duplicaria créditos.|An offset identifies a queue position. Here the line number belongs to a single sequence. Different positions can carry the same event. An upsert replaces a key’s balance. Adding every incoming amount would duplicate credits.',
      {panel:'queue',limit:3}),
@@ -291,7 +291,7 @@ assert process(lines,[8])["state"]==result["state"]`))
    ],
    [
     step('Extensão|Extension','Uma coluna nova derruba o consumidor?|Will one extra field break the reader?',
-     'O parceiro incluiu source. Compare um consumidor que valida a lista exata de campos com outro que escolhe os campos necessários. Confira o que ficou guardado no original.|The partner added source. Compare a reader requiring an exact set of fields with one selecting only the fields it needs. Check what remains in the original.',
+     'O parceiro acrescentou a coluna source. Uma equipe exige a lista exata de campos e outra lê só os que usa. Compare o que acontece com a mesma entrega em cada caso. Se amanhã precisarem dessa coluna, o que poderão recuperar do arquivo original?|The partner added a source column. One team checks the exact field list and another reads only the fields it uses. Try the same delivery with each. If they need that column tomorrow, what can they recover from the original?',
      'Mantenha os campos extras no bruto, mesmo que a projeção ainda não os use.|Keep new fields in raw storage even when the projection ignores them.',
      'Uma extensão opcional pode ser compatível para um leitor e quebrar outro. Combine a mudança com os consumidores e mantenha testes para as duas versões.|An optional extension can be safe for one reader and break another. Coordinate changes with consumers and keep tests for both versions.',
      python(load+`
@@ -320,7 +320,7 @@ assert json.loads(rejected["raw"])["amount"]["value"]==75`))
    ],
    [
     step('Incidente|Incident','A carga caiu às 10h17. De onde você retoma?|The load crashed at 10:17. Where do you resume?',
-     'O parceiro não sabe o que foi confirmado. Processe até o DELETE. Simule a queda, retome do começo e repita o lote completo. Compare a posição, o saldo e a quarentena. Guarde a evidência do teste.|The partner does not know what committed. Process through DELETE. Simulate the crash, restart from the beginning and repeat the full batch. Compare position, balance and quarantine. Save the evidence.',
+     'O parceiro vai reenviar tudo porque perdeu a confirmação. Processe até o DELETE e simule a queda. Anote a posição, o saldo e a quarentena. Retome do começo e repita o lote completo. Ao comparar os resultados, que evidência você guardaria para mostrar se algum pagamento voltou a valer?|The partner lost the acknowledgment and plans to resend everything. Process through DELETE and simulate the crash. Note the position, balance and quarantined records. Restart from the beginning and replay the full batch. Keep evidence that would show whether a canceled payment came back.',
      'A interrupção acontece depois da gravação da linha 5. Preserve o estado ao retomar.|The interruption occurs after line 5 commits. Preserve state on recovery.',
      'Aqui o destino preserva as escritas confirmadas e o consumidor perde o cursor. Essa escolha é proposital. Em produção, teste também falhas na gravação do histórico e do próprio checkpoint.|Here the destination retains committed writes while the consumer loses its cursor. In production also test failures during audit logging and checkpoint persistence.',
      {panel:'incident'}),

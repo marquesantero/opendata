@@ -8,7 +8,7 @@ A **slice** picks a stretch of items. In `queue[1:3]`, start at position 1 and s
 
 ## A moving boundary
 
-The panel supplies the queue, the start and the requested count. Run the example. The second slice number is being treated as a count. It actually tells Python **where to stop**.
+Run the example and find the first ticket that got left out. The crew gives you a starting point and a count. The second number in a slice is a **stop position**. How would you work it out if the crew started halfway through the queue?
 
 A slice may run past the end. Asking for a missing item, as in `[][0]`, raises `IndexError`.
 

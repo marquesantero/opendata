@@ -2,7 +2,7 @@
 
 Um teste escrito na sexta falhou na segunda. Ele comparava uma data fixa com o dia em que o computador executava o programa.
 
-Vamos receber uma função que devolve a data de retirada. Assim o teste pode escolher o dia. Em produção a biblioteca fornece seu relógio. Essa técnica se chama **injeção de dependência**.
+Para repetir na segunda o que aconteceu na sexta, o teste precisa escolher a data. Passe à função de empréstimo uma função que informa o dia da retirada. O teste pode fornecer a sexta-feira e a biblioteca pode usar seu relógio habitual. Dar a quem chama essa escolha é um exemplo de **injeção de dependência**.
 
 :::predict
 

@@ -1,6 +1,6 @@
 ## O passado voltou na fila
 
-Uma equipe corrigiu o estoque das oito. Depois chegou uma cópia antiga. O último pacote recebido pode contar uma história mais velha.
+A equipe corrigiu o saldo das 8h. Pouco depois, a estação reenviou a leitura original, ainda com o valor errado. Se o programa guardar sempre a última mensagem que chegou, qual saldo o próximo turno vai encontrar?
 
 Cada linha traz chave do horário, revisão inteira e saldo. A chave já reúne estação, dia e hora. Só uma revisão maior substitui a anterior. Revisões iguais neste exercício têm valores iguais.
 

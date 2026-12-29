@@ -2,7 +2,7 @@
 
 Um computador tem 1000 bytes livres no modelo reduzido. O leitor reserva 400 antes da primeira linha. Cada registro ocupa mais 200. Vale tentar um lote de cinco?
 
-O orçamento simplificado usa apenas bytes. Reserve primeiro a parte fixa. Divida o restante pelo tamanho positivo de uma linha e arredonde para baixo. Na prática, buffers e cópias também contam.
+Comece pelos bytes que já estão ocupados antes de ler o primeiro registro. Quanto sobra para as linhas? Divida o espaço restante pelo tamanho de uma linha e conte apenas linhas inteiras. Num processo real, você também precisaria descontar a memória usada por buffers e cópias.
 
 :::predict
 

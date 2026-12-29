@@ -1,6 +1,8 @@
 ## Uma nova regra no cais
 
-Para respeitar a ordem das reservas, a equipe mudou a política. Quem está sem bilhete aguarda fora da fila. Se um grupo **com bilhete** não couber, ninguém atrás dele será chamado nesta viagem.
+Até aqui, quando um grupo era grande demais, a equipe procurava outro que coubesse. Isso permitia que alguém com uma reserva posterior viajasse primeiro.
+
+Para respeitar a ordem das reservas, a equipe agora encerra a chamada assim que um grupo **com bilhete** não cabe. Quem está sem bilhete aguarda fora da fila e a chamada continua.
 
 :::decision
 

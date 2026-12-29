@@ -2,7 +2,7 @@
 
 The terminal fee is 2 per person. For a group of three we need a total of 6 while the fee stays 2. **Scope** determines where Python looks up a name.
 
-Assigning to `fee` inside a function makes it local unless explicitly declared otherwise. Reading that local before assigning it raises `UnboundLocalError`.
+How can a fee be missing when it’s right there above the function? In this example an assignment to `fee` inside the function makes it a local name throughout the function. Reading that local name before it gets a value raises `UnboundLocalError`.
 
 :::predict
 

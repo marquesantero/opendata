@@ -1,6 +1,8 @@
 ## A queda às 10h17
 
-O parceiro reenviou dois lotes de pagamentos. Cada linha de events.jsonl traz uma mudança. **UPSERT** registra um valor e **DELETE** cancela a chave. Guarde a versão do cancelamento para impedir que um evento antigo desfaça a exclusão.
+O parceiro reenviou dois lotes de pagamentos. Entre as mensagens pode haver uma cobrança que já foi cancelada. Como impedir que ela volte a aparecer no saldo?
+
+Cada linha de `events.jsonl` traz uma mudança. **UPSERT** registra um valor e **DELETE** cancela a chave. Mesmo depois de retirar a cobrança do saldo, guarde a versão do cancelamento para reconhecer mensagens mais antigas.
 
 Aceite versões maiores. Se a versão se repetir, compare operação, valor e hora do evento. Uma cópia idêntica é um reenvio. Isole versões iguais com conteúdo diferente para investigação.
 

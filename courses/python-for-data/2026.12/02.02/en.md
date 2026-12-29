@@ -6,7 +6,7 @@ A comparison asks a question. `7 > 6` means “is seven greater than six?” The
 
 ## When should we alert the team?
 
-Read `if` as a test and `else` as the alternative. A colon starts each branch. The four spaces before each `print` show which branch it belongs to. This is called **indentation**.
+Which message would you see if the condition were true? Follow the colon after `if` down to the indented `print`. The four spaces at the start of the line put it inside that branch. The other `print` belongs to `else`. Python uses this **indentation** to group instructions.
 
 The code uses 1 to request another trip and 0 to skip it. It requests a trip even when the van is exactly full.
 

@@ -2,7 +2,9 @@
 
 A primeira etiqueta da lista é **42**. Alguém pergunta “em que posição apareceu o 42?” Uma busca direta começa no primeiro registro e termina assim que encontra o código.
 
-Outra ideia é preparar um **índice**. Em uma passagem pela lista, anote a primeira posição de cada código. Da próxima vez, consulte a anotação. O preparo exige ler a lista inteira e reservar espaço para as fichas.
+E se o balcão receber a mesma pergunta várias vezes? Talvez valha a pena percorrer toda a lista uma vez e anotar a primeira posição de cada código. Esse guia de consulta é um **índice**.
+
+Antes de escolher, lembre que montar o índice também dá trabalho. Você precisa ler até o fim e reservar espaço para as anotações, mesmo que a primeira pergunta seja sobre o primeiro livro.
 
 :::count
 

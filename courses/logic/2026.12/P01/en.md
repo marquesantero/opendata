@@ -1,6 +1,6 @@
 ## Prepare a sheet
 
-The boat has eight seats and the line is **3, 6, 2, 3**. Write one row per group with free seats before, decision and free seats after. This manual walk-through is called a **desk check**. You play the computer.
+You’re in charge of an eight-seat ferry. The groups arrive in this order, **3, 6, 2, 3**. Try a **desk check** before running the simulation. Work through the rules by hand, recording one line per group with the seats available before the call, your decision and the seats left afterward.
 
 :::count
 

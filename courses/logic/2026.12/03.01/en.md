@@ -6,7 +6,7 @@ The group list changes with each sailing. “Call A, call B, call C” stops wor
 
 ## The same group again?
 
-Imagine a clerk who moves to the next name only when someone boards. The first group has five people and there are two seats. The clerk keeps calling the same group. What would move the line along?
+Five people are waiting for two seats. The clerk asks them to wait, looks back at the list and calls the very same group. If boarding is the only thing that moves the clerk down the list, how can the line ever move again?
 
 :::crossing
 

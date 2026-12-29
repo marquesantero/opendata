@@ -1,8 +1,10 @@
 ## A value that changes
 
-Picture a board with three fields. **Capacity** is the number of seats. **On board** counts passengers. **Free** shows how many more seats we can offer. The values at one moment form the **state**.
+Someone takes over at the dock halfway through boarding. What would they need to see on the board to pick up where you left off? The ferry’s **capacity**, the passengers **on board** and the seats still **free** tell them the current **state** of boarding.
 
-A **variable** names a value we can update. In `free ← free − group`, start on the right of the arrow. Subtract the group size from the number of free seats. The arrow tells you where to store the result. It replaces the previous value of `free`.
+Say two people board when six seats are free. You erase the 6 under `free` and write 4. We call `free` a **variable** because its value can change as we go.
+
+Read `free ← free − group` from the right. Use the old seat count to work out the new one, then store the result where the arrow points.
 
 :::count
 

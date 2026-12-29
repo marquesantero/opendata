@@ -8,7 +8,7 @@ You could use for, if and append. A **list comprehension** brings those operatio
 
 ## Build a list of payments
 
-Read `[n * 2 for n in queue if n > 1]` starting with for. For each n in the queue, check the condition. If it passes, put twice n in the new list. For [1, 3, 2], you get [6, 4].
+Try reading `[n * 2 for n in queue if n > 1]` from the middle. The `for` picks up 1 from `[1, 3, 2]` and the `if` filters it out. The 3 gets through, so now you go back to the start and double it. Follow 2 through the same steps and check your result against `[6, 4]`.
 
 This time keep each sale unchanged. Compare the size of the new list with the original.
 

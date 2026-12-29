@@ -1,6 +1,8 @@
 ## Projeto final · A biblioteca fecha às seis
 
-São 17h50. A biblioteca precisa fechar as movimentações do dia. Cada exemplar começa disponível. Uma retirada duplicada deve ir para o relatório, sem apagar um empréstimo anterior nem interromper o restante do turno.
+São 17h50 e a biblioteca fecha em dez minutos. Todos os exemplares começaram o dia na estante. Ao conferir o movimento, você encontra duas retiradas seguidas do mesmo exemplar. O que o próximo turno precisa saber?
+
+Mantenha o primeiro empréstimo, registre a recusa do segundo pedido e continue lendo as movimentações até o fim do arquivo.
 
 Use o painel da próxima etapa para percorrer o arquivo. Antes de avançar, anote quais exemplares estão fora e em que posições houve recusas. Mude o limite de renovações e procure a primeira diferença.
 

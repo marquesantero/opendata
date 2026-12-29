@@ -16,7 +16,7 @@ Clique em **Executar** abaixo do código e espere a resposta aparecer. Na primei
 
 :::first
 
-Leia `print(8 + 5)` de dentro para fora. O Python calcula a soma entre parênteses. Depois, `print` mostra o resultado na tela.
+Imagine que você está no balcão e alguém pede o total das duas entregas. Em `print(8 + 5)`, a conta entre parênteses resolve a primeira parte do trabalho. O `print` põe a resposta na tela para você ler em voz alta.
 
 ## Chegou uma correção
 

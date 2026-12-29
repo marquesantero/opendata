@@ -6,7 +6,7 @@ A lista de grupos muda a cada viagem. Escrever “chame A, chame B, chame C” d
 
 ## O mesmo grupo outra vez?
 
-Considere um atendente que só passa ao próximo nome quando alguém embarca. O primeiro grupo tem cinco pessoas e há dois lugares. A cada tentativa, o atendente volta a chamar o mesmo grupo. O que faria a fila andar?
+Há duas vagas e o primeiro grupo tem cinco pessoas. O atendente chama o grupo, confere as vagas e pede que ele espere. Quando olha a lista de novo, lá está o mesmo nome. Se ele só passar ao próximo quando alguém embarcar, como vai sair dessa situação?
 
 :::crossing
 

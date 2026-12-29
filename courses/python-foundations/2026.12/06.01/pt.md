@@ -2,7 +2,7 @@
 
 O leitor recebeu `"3\n"`. O último caractere representa uma quebra de linha. Na passagem para a bilheteria, alguém decidiu remover sempre o último caractere. Um registro veio sem a quebra.
 
-O **traceback** é o caminho das chamadas que terminaram em erro. Comece embaixo, pelo tipo de erro. Suba até a linha que falhou e depois até quem forneceu o argumento. Os números no painel correspondem ao editor.
+Quando o programa para, como descobrir quem entregou o texto à bilheteria? Leia o **traceback** de baixo para cima. A última linha identifica o erro. Logo acima dela, procure a instrução que falhou e depois a chamada que forneceu o argumento. Os números remetem às linhas do editor.
 
 :::predict
 

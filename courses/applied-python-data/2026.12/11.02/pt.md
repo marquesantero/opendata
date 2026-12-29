@@ -1,6 +1,6 @@
 ## Gravou, mas confirmou?
 
-A gravação temporária terminou. Faltou publicar a nova versão. Um leitor pode enxergar o arquivo incompleto se procurar a pasta mais recente.
+O programa terminou de escrever na pasta temporária e parou antes de publicar a nova versão. A equipe que abrir a pasta mais recente pode encontrar dados que ainda aguardam confirmação. Que sinal ela deveria procurar para saber qual versão usar?
 
 O marcador guarda o índice da próxima página. Só o avance depois da confirmação. fail indica o índice que falha antes da confirmação, ou −1 para uma execução sem falhas.
 

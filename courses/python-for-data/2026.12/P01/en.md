@@ -8,7 +8,7 @@ The van carries **6 boxes** per trip. Today’s slips show "14" and "5". No boxe
 
 ## Full trips and leftovers
 
-For positive quantities, `19 // 6` counts complete groups of six. The `%` operator gives the remainder. For instance, `8 % 3` is 2 because two groups of three use six boxes.
+Cross six boxes off the manifest every time a full van leaves. How many full loads can you send? Python gives you that count with `19 // 6`. The `%` operator tells you what’s left. For instance, `8 % 3` is 2 because two loads of three take care of six boxes.
 
 :::space
 

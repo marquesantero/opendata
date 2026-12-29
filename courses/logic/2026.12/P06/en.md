@@ -1,6 +1,6 @@
 ## The report looks balanced
 
-The school expected five copies. The scanner logged seven passes. Someone subtracted two repeated scans and announced that all five books had come back. What would you check before closing the shift?
+The school expected five books back. Staff saw seven scans, subtracted two repeats and signed off for the day. What if one of the five books came from a different class? Decide which codes you’d compare before trusting that count.
 
 :::decision
 

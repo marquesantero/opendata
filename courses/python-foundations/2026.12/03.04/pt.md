@@ -8,7 +8,7 @@ Em `for tamanho, bilhete in fila:`, o Python dá um nome a cada valor do par a c
 
 ## Duas formas de sair
 
-A instrução `continue` pula o restante da volta atual e passa ao próximo grupo. A instrução `break` encerra o laço inteiro. O programa segue na primeira linha depois do laço.
+“Chame o próximo” e “encerre o embarque” têm efeitos bem diferentes para quem ainda está no cais. Com `continue`, o programa deixa de lado o restante da volta atual e chama o próximo grupo. Com `break`, sai do laço e segue para a primeira instrução depois dele.
 
 Neste ensaio há uma única verificação de tamanho máximo por grupo. O limite é fixo e não diminui. O saldo de lugares volta no projeto.
 

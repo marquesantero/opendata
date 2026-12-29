@@ -2,7 +2,7 @@
 
 Na biblioteca da ilha, duas escolas pedem o mesmo título. Antes de prometer a entrega, a equipe quer simular uma retirada. Nenhum livro deve sair da estante durante a consulta.
 
-Um dicionário como `{"A": 3, "B": 5}` guarda uma contagem por filial. A regra de retirada responde a outra pergunta. Dadas a quantidade disponível e a solicitada, quanto sobraria?
+Se A tem três exemplares e uma escola pede dois, a equipe pode dizer quanto sobraria sem mexer no estoque. Use `{"A": 3, "B": 5}` para consultar o saldo de cada filial e use uma função para simular a retirada.
 
 :::predict
 

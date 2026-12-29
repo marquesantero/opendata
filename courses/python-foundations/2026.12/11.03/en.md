@@ -2,7 +2,7 @@
 
 A test written on Friday failed on Monday. It compared a fixed date with the day the computer ran the program.
 
-Pass in a function that returns the checkout date. A test can choose the day. In production the library provides its own clock. This technique is called **dependency injection**.
+To replay Friday’s checkout on Monday, let the test supply a function that always returns Friday’s date. The library can supply its usual clock when it runs the same code. Passing in the clock this way is an example of **dependency injection**.
 
 :::predict
 

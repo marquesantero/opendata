@@ -8,7 +8,7 @@ A quantity must be a positive integer. This is the **precondition** for acceptin
 
 ## Continue after a rejection
 
-Use `enumerate(rows, start=1)` to get the row number and record together. In `for i, (ref, text) in ...`, the first name receives the number and the pair gets both fields. An **f-string** like `f"Line {i}"` inserts the value of i into the message.
+Give support a row number they can use without seeing the private reference. `enumerate(rows, start=1)` numbers the first record 1. In `for i, (ref, text) in ...`, `i` gets the number and the other names get the fields. An **f-string** such as `f"Line {i}"` puts the number in the message.
 
 Keep error handling inside the loop. Use a helper to convert the quantity and reject zero and negative values. Catch only `ValueError`. Build a fixed message without including the raw input or the original conversion message.
 

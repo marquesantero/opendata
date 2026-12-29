@@ -6,7 +6,7 @@ Uma comparação faz uma pergunta. `7 > 6` significa “sete é maior que seis?�
 
 ## Quando avisar a equipe?
 
-Leia `if` como “se” e `else` como “caso contrário”. Os dois-pontos abrem cada caminho. As quatro posições em branco no início de cada `print` mostram a qual caminho a linha pertence. Isso se chama **indentação**.
+Olhe para os dois `print`. Qual deles você leria se a condição fosse verdadeira? O recuo de quatro espaços mostra qual mensagem pertence ao `if` (“se”) e qual pertence ao `else` (“caso contrário”). É assim que a **indentação** agrupa as linhas que vêm depois dos dois-pontos.
 
 O código usa 1 para pedir outra viagem e 0 para dispensá-la. Ele pede outra viagem mesmo quando a van está exatamente cheia.
 

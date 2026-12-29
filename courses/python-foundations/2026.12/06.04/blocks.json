@@ -191,8 +191,8 @@
       "en": "In a price list, row 4 may have an invalid price even if the error occurs on program line 12."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "O suporte consegue localizar cada recusa pelo número da linha. Confira como os registros válidos mantêm a ordem de chegada.",
+      "en": "Support can locate each rejection by row number. Notice how the accepted records stay in arrival order."
     },
     "probe": "report",
     "preserve": true

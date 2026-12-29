@@ -8,7 +8,7 @@ Uma comparação produz um valor do tipo **bool**. Os dois valores possíveis s�
 
 ## Faça as perguntas separadamente
 
-A conversão `bool(valor)` resulta em `False` para zero, texto vazio e None. Ela perde uma distinção que precisamos manter. Leia os tipos no painel antes de editar.
+Imagine que você só recebeu `False` como resposta. O caixa registrou zero, deixou o campo em branco ou nem enviou o campo? `bool(valor)` dá a mesma resposta nos três casos. Antes de editar, procure no painel o tipo de cada valor.
 
 :::absence
 

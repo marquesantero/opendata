@@ -2,7 +2,9 @@
 
 Uma viagem pode gerar taxa de abertura e cobrança por tempo. O financeiro quer contar viagens e somar centavos por estação. No primeiro caso há duas viagens em A. Quantas linhas haverá depois do JOIN?
 
-Agrupe as cobranças por viagem antes de juntar. Uma transação reúne as duas gravações. Em SQLite, commit confirma e rollback desfaz as mudanças pendentes. As tabelas já existem antes da carga.
+Se uma viagem aparecer duas vezes na conta, procure as duas tarifas antes de alterar a consulta. Agrupar as cobranças por viagem permite relacionar cada viagem a um único total.
+
+Há outro risco na carga. E se o programa parar entre a gravação das viagens e a das tarifas? No SQLite, uma **transação** reúne as duas gravações. `commit` confirma as mudanças pendentes e `rollback` as desfaz. As tabelas já existiam antes do início da carga.
 
 :::predict
 

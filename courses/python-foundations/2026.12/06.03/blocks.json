@@ -134,8 +134,8 @@
       "en": "A dictionary reader can handle KeyError without hiding a division error."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "O texto inválido pode seguir para revisão. Já o TypeError chega a quem chamou a função, que pode investigar a origem do dado.",
+      "en": "Invalid text can go for review. A TypeError reaches the caller, where the team can investigate what sent the wrong kind of input."
     },
     "probe": "convert"
   },

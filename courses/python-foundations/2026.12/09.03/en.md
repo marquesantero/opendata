@@ -1,6 +1,6 @@
 ## Which Python is running?
 
-A teammate installed the package but still gets ModuleNotFoundError. That can happen when one Python installs and another runs. A **virtual environment** keeps project packages separate. It uses an existing Python installation.
+Your teammate installed the package successfully. Why would the next run still report `ModuleNotFoundError`? Check whether the interpreter that got the package is the one running the code. A **virtual environment** uses an existing Python installation while keeping the project’s packages separate.
 
 The sys module reports the executable, its version and the environment directory. This panel uses fictional diagnostics. Browser exercises do not install Python on your computer.
 

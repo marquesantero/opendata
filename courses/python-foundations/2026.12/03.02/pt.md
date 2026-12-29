@@ -2,7 +2,7 @@
 
 Por enquanto, todos têm bilhete e queremos só contar a fila. Uma **lista** reúne valores em ordem. Em `[2, 5, 3]`, o primeiro grupo tem duas pessoas, o segundo tem cinco e o último tem três.
 
-Leia `for grupo in fila:` como “para cada grupo na fila”. A cada volta, `grupo` recebe o próximo tamanho. As linhas recuadas se repetem. A primeira linha sem recuo após o bloco é executada ao sair do laço.
+Ao ler `for grupo in fila:`, imagine a equipe chamando um grupo por vez. Na primeira volta, `grupo` vale 2. Na seguinte, vale 5. A cada chamada, o Python repete as linhas recuadas. A primeira linha depois do laço, sem esse recuo, só vem quando a contagem acaba.
 
 :::visits
 

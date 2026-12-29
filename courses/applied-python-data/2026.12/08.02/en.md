@@ -1,6 +1,6 @@
 ## Did both teams get the same result?
 
-The teams use pandas and Polars. Row order changed and one ratio has more decimal places. Before migrating, agree on what equality means.
+The team rebuilt a pandas report in Polars. The rows came back in a different order and one ratio has more decimal places. What would you compare before letting tomorrow’s shift switch to the new report?
 
 Rows pair a unique code with a ratio. Require identical keys. Null matches only null. For finite numbers the absolute difference may reach tol, inclusive.
 

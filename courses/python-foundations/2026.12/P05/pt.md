@@ -2,7 +2,7 @@
 
 O barco tem cinco lugares. Os grupos chegam na ordem `[3, 2, 1]`. A travessia comum aceita quem couber. Na última saída do dia é preciso guardar pelo menos um lugar para a equipe. A saída especial só recebe grupos do tamanho indicado, se couberem.
 
-Percorra todos os grupos. Uma recusa não interrompe a fila. Cada travessia começa do zero com a mesma entrada. Anote os aceitos e o saldo de cada simulação.
+Pense nas três travessias como planos para a mesma fila. A cada simulação, devolva os cinco lugares ao barco e comece pelo grupo de três. Mesmo depois de recusar um grupo, confira se o próximo pode embarcar. Registre os grupos aceitos e os lugares livres em cada plano.
 
 :::predict
 

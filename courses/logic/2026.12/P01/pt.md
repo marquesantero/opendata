@@ -1,6 +1,8 @@
 ## Prepare uma folha
 
-O barco tem oito lugares e a fila é **3, 6, 2, 3**. Escreva uma linha por grupo com vagas antes, decisão e vagas depois. Um **teste de mesa** é essa execução manual, em que você faz o papel do computador.
+Agora é sua vez de conduzir o embarque. Há oito lugares e os grupos chegam na ordem **3, 6, 2, 3**. Antes de abrir a simulação, faça no papel o que o programa faria. É o que chamamos de **teste de mesa**.
+
+Reserve uma linha para cada grupo. Nela, anote quantas vagas havia quando você o chamou, qual foi sua decisão e quantas vagas sobraram.
 
 :::count
 

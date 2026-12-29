@@ -1,8 +1,10 @@
 ## Uma anotação que muda
 
-Imagine um quadro com três campos. **Capacidade** é o total de lugares. **A bordo** é a quantidade de passageiros. **Livres** é o que ainda podemos oferecer. O conjunto desses valores em um instante é o **estado**.
+Imagine que outra pessoa vai assumir o embarque agora. O que ela precisa encontrar no quadro do cais? Além da **capacidade** do barco, interessa saber quantas pessoas já estão **a bordo** e quantos lugares continuam **livres**. Esses valores, naquele momento, descrevem o **estado** do embarque.
 
-Uma **variável** dá nome a um valor que podemos atualizar. Em `livres ← livres − grupo`, comece à direita da seta. Desconte o tamanho do grupo do número de lugares livres. A seta indica onde guardar o resultado. Ele substitui o valor anterior de `livres`.
+Se havia seis vagas e duas pessoas embarcaram, você apaga o 6 e escreve 4 no campo `livres`. Esse nome que usamos para guardar um valor que pode mudar é uma **variável**.
+
+Leia `livres ← livres − grupo` começando pela conta à direita. Você usa o número antigo de vagas para calcular o novo. Só então guarda o resultado onde a seta aponta.
 
 :::count
 

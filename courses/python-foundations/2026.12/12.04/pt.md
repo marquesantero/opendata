@@ -2,7 +2,7 @@
 
 Agora você está em uma cooperativa. Cada linha de um arquivo de texto informa o tamanho de uma caixa. Um lote pode ter linhas vazias, números negativos e erros de digitação. A equipe quer consultar uma amostra e retomar o arquivo depois.
 
-Planeje dois testes antes de abrir o editor. Um deles deve demonstrar que uma linha ruim no meio não impede a leitura da próxima. O outro precisa detectar uma leitura a mais.
+Escolha uma sequência curta que você consiga acompanhar no papel. Se houver um erro de digitação no meio, como provar que o programa leu a próxima linha? E qual linha deveria continuar disponível quando alguém retomasse o arquivo? Transforme essas duas perguntas em testes antes de abrir o editor.
 
 :::predict
 

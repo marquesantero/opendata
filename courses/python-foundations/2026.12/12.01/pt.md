@@ -10,7 +10,7 @@ O arquivo UTF-8 tem cabeçalho `code,action`. Cada registro possui exatamente do
 
 A função recebe um arquivo de texto já aberto. Use `csv.DictReader(arquivo)` e entregue uma tupla por vez com yield. Retire espaços das pontas dos dois campos com strip. Preserve maiúsculas, zeros e repetições.
 
-Quem abriu o arquivo vai fechá-lo. Durante o processamento, mantenha o percurso do gerador dentro desse with. O painel usa um arquivo em memória para facilitar a comparação.
+O gerador pode precisar do arquivo só quando alguém pedir a próxima linha. Se o `with` já tiver terminado, o arquivo estará fechado. Por isso, deixe o percurso dentro do `with` de quem abriu o arquivo. No painel, vamos usar um arquivo em memória para comparar os resultados.
 
 :::movements
 

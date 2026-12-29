@@ -8,7 +8,7 @@ Dois exemplares do mesmo título têm códigos diferentes. Se aparecerem **35, 3
 
 ## Deixe uma marca para cada código
 
-Uma forma de conferir é separar uma ficha por código. Ao vê-lo pela primeira vez, abra uma ficha com 1. A cada nova leitura do mesmo código, aumente o número da ficha. A lista original continua inteira.
+Imagine uma ficha para cada código. Na primeira vez que o aparelho lê o 35, por exemplo, você abre a ficha 35 e faz uma marca. Quando o mesmo código aparece de novo, basta aumentar o número nessa ficha. Assim você consegue contar as passagens sem apagar nada da lista original.
 
 Avance até a terceira leitura de 35. Na estante, o contorno tracejado indica onde o código apareceu pela primeira vez. Abaixo, **35 × 3** significa três registros do mesmo exemplar.
 

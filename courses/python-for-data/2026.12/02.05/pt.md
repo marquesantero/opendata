@@ -1,6 +1,6 @@
 ## Uma visita vazia entra na média?
 
-Três visitas trouxeram 8, 0 e 4 caixas. A equipe de transporte paga por visita, inclusive quando o caminhão volta vazio. A média por visita é a soma dividida pela quantidade de visitas. Para dividir em Python, use `/`.
+O relatório do dia mostra 8, 0 e 4 caixas. Ao calcular a média por visita para a equipe que paga o transporte, você dividiria o total por dois ou por três? Lembre que a transportadora cobra até a viagem em que o caminhão voltou vazio. Em Python, a divisão se escreve com `/`.
 
 :::check
 

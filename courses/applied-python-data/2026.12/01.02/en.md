@@ -2,7 +2,7 @@
 
 The station clock is three hours behind UTC. A checkout at 02:59 UTC on May 2 still belongs to May 1 at the station. One hour can change the whole report.
 
-Each timestamp carries an offset. fromisoformat reads it. astimezone changes the clock while preserving the instant. Here we use a fixed whole-hour offset and close the day at local midnight.
+Which date goes on the report when the same trip shows up on two different days? The station closes its books at local midnight. Use `fromisoformat` to read the offset included in each timestamp and `astimezone` to see that same instant on the station clock. This exercise uses a fixed offset in whole hours.
 
 :::predict
 

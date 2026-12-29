@@ -2,7 +2,7 @@
 
 The crew searches the same list twice. First they want groups of even size. Then they want groups of at least four. The traversal stays the same. The question changes.
 
-In `select_groups(groups, even)`, we pass the function itself. In `even(6)`, we call it and get True. The test uses the remainder of division, `6 % 2 == 0`.
+With `even(6)` you’ve picked a group and asked a question. The test `6 % 2 == 0` gives you `True`. In `select_groups(groups, even)` you pass the question along as a function so it can be asked of every group.
 
 :::predict
 

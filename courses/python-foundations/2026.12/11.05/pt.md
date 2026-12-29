@@ -2,7 +2,7 @@
 
 A integração usa três códigos. OUT registra uma retirada, IN uma devolução e EXT uma renovação. Neste exercício, basta conferir a ação. A próxima etapa vai decidir se a operação faz sentido para aquele exemplar.
 
-A biblioteca logging permite classificar mensagens por gravidade. Aqui uma linha desconhecida gera um aviso de nível WARNING. O lote pode continuar.
+A equipe precisa descobrir que uma linha ficou de fora, mesmo que o lote chegue ao fim. Com o módulo `logging`, você escolhe a gravidade do recado. Aqui o nível `WARNING` sinaliza uma linha desconhecida e o processamento pode continuar.
 
 :::predict
 

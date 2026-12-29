@@ -9,8 +9,8 @@
     "options": [
       {
         "label": {
-          "pt": "Conjunto de códigos",
-          "en": "Set of codes"
+          "pt": "Conjunto de códigos, como {\"A\", \"B\"}",
+          "en": "A set of codes, like {\"A\", \"B\"}"
         },
         "feedback": {
           "pt": "Ele responde se o código existe, mas não guarda o total associado.",
@@ -19,8 +19,8 @@
       },
       {
         "label": {
-          "pt": "Dicionário",
-          "en": "Dictionary"
+          "pt": "Dicionário, como {\"A\": 2, \"B\": 3}",
+          "en": "A dictionary, like {\"A\": 2, \"B\": 3}"
         },
         "feedback": {
           "pt": "A chave leva ao total acumulado.",
@@ -167,8 +167,8 @@
       "en": "To count letters, use counts[x] = counts.get(x, 0) + 1."
     },
     "feedback": {
-      "pt": "Os resultados conferem. Siga para a próxima etapa.",
-      "en": "All results match. Continue to the next step."
+      "pt": "O primeiro número conta os códigos distintos. O segundo reúne todos os lugares solicitados com o código consultado.",
+      "en": "The first number counts distinct codes. The second adds up all the seats requested under the code you looked up."
     }
   },
   "review": {

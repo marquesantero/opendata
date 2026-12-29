@@ -2,7 +2,7 @@
 
 Um sensor falhou uma vez. Outro sumiu a manhã inteira. A central precisa separar o alerta que pede ação da oscilação que pode esperar.
 
-Cobertura é o número de leituras recebidas dividido pelo número esperado. O threshold é a cobertura mínima em porcentagem. Abaixo dele, retenha o relatório. Todos os casos têm horários previstos.
+De todos os horários previstos, em quantos a estação respondeu? Divida o número de leituras recebidas pelo número esperado para obter a **cobertura**. O **threshold** é a porcentagem mínima de cobertura que a equipe aceita para publicar. Se ficar abaixo dela, segure o relatório. Todos os casos têm horários previstos.
 
 :::predict
 

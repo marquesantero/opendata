@@ -1,6 +1,8 @@
 ## Antes de montar as regras
 
-Com seis vagas, A traz quatro pessoas com bilhete, B traz três sem bilhete, C traz três com bilhete e D traz duas com bilhete. A bilheteria quer preservar a ordem de quem tem reserva. Faça a lista de chamadas e circule o grupo que interrompe o atendimento.
+Você tem seis lugares e quatro grupos na fila. A tem quatro pessoas com bilhete. Em seguida vêm dois grupos de três, B sem bilhete e C com bilhete. Por último estão as duas pessoas de D, ambas com bilhete.
+
+A bilheteria quer preservar a ordem das reservas. Anote quem a equipe chega a chamar e circule o grupo que faz a chamada terminar.
 
 :::count
 

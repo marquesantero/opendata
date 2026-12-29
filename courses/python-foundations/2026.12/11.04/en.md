@@ -2,7 +2,7 @@
 
 The library expects one file per shift with a copy ID on each line. If the file is missing, staff need to investigate delivery. A file with no codes means a quiet shift.
 
-In the check, `with TemporaryDirectory() as folder:` creates a directory just for that run. Open the panel checks to see how each input is prepared.
+How do you test a missing file without deleting anyone’s report? `with TemporaryDirectory() as folder:` gives the test its own folder for this run. Open the checks in the panel and compare what each one puts there before reading.
 
 :::predict
 
