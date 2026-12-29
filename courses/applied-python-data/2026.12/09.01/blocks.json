@@ -8,6 +8,26 @@
     "options": [
       {
         "label": {
+          "pt": "6",
+          "en": "6"
+        },
+        "feedback": {
+          "pt": "A média dos dois lotes deu o mesmo peso a uma leitura e a três juntas. Quanto vale cada leitura na conta final?",
+          "en": "Averaging the batches gave one reading as much weight as three together. How much should each reading count?"
+        }
+      },
+      {
+        "label": {
+          "pt": "16",
+          "en": "16"
+        },
+        "feedback": {
+          "pt": "Esse é o total das quatro leituras. Como você o distribuiria igualmente entre elas?",
+          "en": "That is the total of all four readings. How would you share it equally among them?"
+        }
+      },
+      {
+        "label": {
           "pt": "4",
           "en": "4"
         },
@@ -15,19 +35,9 @@
           "pt": "O lote com um único valor representa um quarto das observações.",
           "en": "The single-value batch represents one quarter of observations."
         }
-      },
-      {
-        "label": {
-          "pt": "6",
-          "en": "6"
-        },
-        "feedback": {
-          "pt": "Cada leitura válida merece o mesmo peso. Guarde soma e quantidade entre lotes. Você pode liberar as linhas antigas assim que atualizar esses dois números.",
-          "en": "Give every valid reading the same weight. Carry the sum and count across batches. You can discard old rows once those two numbers are updated."
-        }
       }
     ],
-    "correct": 0
+    "correct": 2
   },
   "bike-mean": {
     "type": "python",
@@ -74,8 +84,8 @@
           "en": "4.0"
         },
         "hint": {
-          "pt": "Atualize soma e quantidade dentro do laço interno.",
-          "en": "Update sum and count inside the inner loop."
+          "pt": "Escreva os quatro valores lado a lado, sem separar os lotes. Confira o divisor usado no fim.",
+          "en": "Write all four values side by side with no batch boundaries. Check the divisor at the end."
         }
       },
       {
@@ -96,8 +106,8 @@
           "en": "None"
         },
         "hint": {
-          "pt": "Atualize soma e quantidade dentro do laço interno.",
-          "en": "Update sum and count inside the inner loop."
+          "pt": "Nenhuma leitura entrou na soma. O que o relatório pede quando não há divisor válido?",
+          "en": "No readings contributed to the sum. What should the report show when there is no valid divisor?"
         }
       },
       {
@@ -121,14 +131,14 @@
           "en": "0.5"
         },
         "hint": {
-          "pt": "Atualize soma e quantidade dentro do laço interno.",
-          "en": "Update sum and count inside the inner loop."
+          "pt": "O zero aumenta a quantidade de leituras mesmo sem alterar a soma. Confira o que acontece com None.",
+          "en": "Zero adds a reading without changing the sum. Check what happens with None."
         }
       }
     ],
     "question": {
-      "pt": "Qual é a média das quatro leituras?",
-      "en": "What is the mean across all four readings?"
+      "pt": "Que dois números você guardaria se precisasse apagar cada lote logo depois de ler?",
+      "en": "Which two numbers would you keep if you had to discard each batch immediately after reading it?"
     },
     "hint": {
       "pt": "Atualize soma e quantidade dentro do laço interno.",
@@ -139,8 +149,8 @@
       "en": "An empty batch adds zero to both sum and count."
     },
     "feedback": {
-      "pt": "O lote com um único valor representa um quarto das observações.",
-      "en": "The single-value batch represents one quarter of observations."
+      "pt": "O tamanho dos lotes pode mudar sem alterar o peso de cada leitura. Experimente mover o 10 para o primeiro lote.",
+      "en": "Batch sizes can change without affecting the weight of each reading. Try moving the 10 into the first batch."
     }
   },
   "review": {

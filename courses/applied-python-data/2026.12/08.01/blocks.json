@@ -8,6 +8,16 @@
     "options": [
       {
         "label": {
+          "pt": "Sim, só aparece o código na saída.",
+          "en": "Yes, the output only lists codes."
+        },
+        "feedback": {
+          "pt": "Imagine duas linhas da mesma estação, uma com zero e outra com três bicicletas. Sem bikes, como decidir qual passa?",
+          "en": "Imagine two rows for the same station, one with zero bikes and one with three. Without bikes, how would you pick the matching row?"
+        }
+      },
+      {
+        "label": {
           "pt": "Não, o filtro usa essa coluna.",
           "en": "No, the predicate needs it."
         },
@@ -15,19 +25,9 @@
           "pt": "Uma coluna usada no filtro pode desaparecer da saída e ainda ser necessária durante a leitura.",
           "en": "A filter column can disappear from the result and still be needed during scanning."
         }
-      },
-      {
-        "label": {
-          "pt": "Sim, só aparece o código na saída.",
-          "en": "Yes, the output only lists codes."
-        },
-        "feedback": {
-          "pt": "Projeção escolhe colunas. Filtro escolhe linhas. A execução lazy adia o trabalho até que você peça o resultado. Um plano permite ver se a biblioteca pode levar essas escolhas para perto da leitura.",
-          "en": "Projection chooses columns. Filtering chooses rows. Lazy execution defers work until you request results. A plan shows whether the library can move these choices closer to the scan."
-        }
       }
     ],
-    "correct": 0
+    "correct": 1
   },
   "bike-plan": {
     "type": "python",
@@ -87,8 +87,8 @@
           "en": "['A', 'B']"
         },
         "hint": {
-          "pt": "Use um conjunto e uma condição explícita para zero.",
-          "en": "Use a set and an explicit test for zero."
+          "pt": "Z também tem saldo zero. Confira o mês dessa linha e a ordem dos códigos que sobraram.",
+          "en": "Z has zero bikes too. Check its month and the order of the remaining IDs."
         }
       },
       {
@@ -112,8 +112,8 @@
           "en": "[]"
         },
         "hint": {
-          "pt": "Use um conjunto e uma condição explícita para zero.",
-          "en": "Use a set and an explicit test for zero."
+          "pt": "Uma leitura ausente também faz um teste de valor lógico falhar. Compare explicitamente com o saldo procurado.",
+          "en": "A missing reading also tests as false. Compare the reading explicitly with the count you want."
         }
       },
       {
@@ -143,14 +143,14 @@
           "en": "['A']"
         },
         "hint": {
-          "pt": "Use um conjunto e uma condição explícita para zero.",
-          "en": "Use a set and an explicit test for zero."
+          "pt": "Duas observações da mesma estação passaram pelo filtro. Quantas estações a equipe precisa visitar?",
+          "en": "Two observations from the same station passed the filter. How many stations does the team need to visit?"
         }
       }
     ],
     "question": {
-      "pt": "Para filtrar saldo zero, dá para ignorar bikes durante a leitura?",
-      "en": "Can the scan skip bikes when filtering for zero stock?"
+      "pt": "Quais colunas você precisa ler para decidir e qual delas precisa mostrar?",
+      "en": "Which columns do you need to make the decision, and which one do you need to show?"
     },
     "hint": {
       "pt": "Use um conjunto e uma condição explícita para zero.",
@@ -161,8 +161,8 @@
       "en": "Selecting a name at the end still requires reading the month."
     },
     "feedback": {
-      "pt": "Uma coluna usada no filtro pode desaparecer da saída e ainda ser necessária durante a leitura.",
-      "en": "A filter column can disappear from the result and still be needed during scanning."
+      "pt": "O resultado contém os códigos que atendem aos dois filtros, sem repetições. Confira no plano quais colunas o leitor usou.",
+      "en": "The result lists each ID matching both filters once. Check the plan to see which columns the reader used."
     }
   },
   "review": {
@@ -172,8 +172,8 @@
       "en": "Check your reasoning"
     },
     "body": {
-      "pt": "A nota não participa do filtro nem da saída. O plano indica oportunidades. Para afirmar quanto foi economizado, meça a execução com os mesmos arquivos.",
-      "en": "Notes affect neither filter nor result. The plan shows opportunities. Measure execution on the same files before claiming savings."
+      "pt": "O filtro usa month e bikes. A saída usa station. O leitor pode dispensar trip e note. O kit encontra apenas B, pois A não enviou leitura. No primeiro caso do navegador, A enviou zero e também entra na lista. Para estimar a economia de tempo, meça as duas consultas com o mesmo arquivo.",
+      "en": "The filter uses month and bikes. The result uses station. The reader can skip trip and note. The kit finds only B because A sent no reading. In the first browser case, A reported zero and belongs on the list too. To estimate time saved, measure both queries on the same file."
     }
   }
 }

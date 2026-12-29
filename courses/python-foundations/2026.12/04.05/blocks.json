@@ -5,18 +5,8 @@
       "pt": "Quantas entradas ficam na segunda lista?",
       "en": "How many entries go on the second list?"
     },
-    "correct": 0,
+    "correct": 1,
     "options": [
-      {
-        "label": {
-          "pt": "2",
-          "en": "2"
-        },
-        "feedback": {
-          "pt": "A primeira ocorrência de B é válida.",
-          "en": "The first B is valid."
-        }
-      },
       {
         "label": {
           "pt": "1",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "Há um código repetido e dois reenvios desse código.",
           "en": "One code is repeated, with two extra deliveries."
+        }
+      },
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "A primeira ocorrência de B é válida.",
+          "en": "The first B is valid."
         }
       }
     ]

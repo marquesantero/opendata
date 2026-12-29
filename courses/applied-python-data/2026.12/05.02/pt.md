@@ -6,7 +6,7 @@ Broadcasting permite combinar uma matriz de forma (3, 2) com um vetor de forma (
 
 :::predict
 
-## No navegador
+## Siga a correção de cada estação
 
 Imprima uma nova matriz somando adjust a cada linha. Preserve matrix. Rode também o caso retangular para detectar uma troca de eixo.
 
@@ -16,7 +16,7 @@ Em `matrix[:, 0]`, o primeiro seletor pega todas as linhas. O segundo escolhe a 
 
 :::bike-axis
 
-## Agora é com você
+## Uma fatia pode mudar a matriz original?
 
 Em tables.py, mude um elemento da fatia de NumPy e depois da cópia. Imprima a matriz original após cada mudança. Faça a mesma experiência com uma lista de listas.
 

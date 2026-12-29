@@ -2,20 +2,10 @@
   "predict": {
     "type": "choice",
     "title": {
-      "pt": "Qual lote cabe nesse exemplo?",
-      "en": "How many rows fit in this example?"
+      "pt": "Quantas linhas cabem, no máximo, nos 1.000 bytes disponíveis?",
+      "en": "At most, how many rows fit in the 1,000 available bytes?"
     },
     "options": [
-      {
-        "label": {
-          "pt": "5",
-          "en": "5"
-        },
-        "feedback": {
-          "pt": "O orçamento simplificado usa apenas bytes. Reserve primeiro a parte fixa. Divida o restante pelo tamanho positivo de uma linha e arredonde para baixo. Na prática, buffers e cópias também contam.",
-          "en": "This simple budget uses bytes only. Reserve fixed overhead first. Divide the rest by the positive row size and round down. In practice, buffers and copies matter too."
-        }
-      },
       {
         "label": {
           "pt": "3",
@@ -25,9 +15,29 @@
           "pt": "Sobram 600 bytes para registros.",
           "en": "600 bytes remain for records."
         }
+      },
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "Cinco linhas ocupariam os mil bytes inteiros. Onde caberiam os bytes reservados pelo leitor?",
+          "en": "Five rows would take all one thousand bytes. Where would the reader fit its reserved space?"
+        }
+      },
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "Depois da reserva e de duas linhas, ainda sobram 200 bytes. Confira o custo de mais uma linha.",
+          "en": "After the reservation and two rows, 200 bytes remain. Check the cost of one more row."
+        }
       }
     ],
-    "correct": 1
+    "correct": 0
   },
   "bike-budget": {
     "type": "python",
@@ -71,8 +81,8 @@
           "en": "3"
         },
         "hint": {
-          "pt": "Use // e impeça resultados negativos.",
-          "en": "Use // and prevent negative results."
+          "pt": "Desenhe os 1.000 bytes e risque os 400 do leitor antes de separar blocos de 200.",
+          "en": "Draw the 1,000 bytes and cross out the reader’s 400 before marking blocks of 200."
         }
       },
       {
@@ -90,8 +100,8 @@
           "en": "0"
         },
         "hint": {
-          "pt": "Use // e impeça resultados negativos.",
-          "en": "Use // and prevent negative results."
+          "pt": "A reserva sozinha ultrapassa o limite. Qual é a menor quantidade possível de linhas?",
+          "en": "The reservation alone exceeds the limit. What is the smallest possible number of rows?"
         }
       },
       {
@@ -109,14 +119,14 @@
           "en": "1"
         },
         "hint": {
-          "pt": "Use // e impeça resultados negativos.",
-          "en": "Use // and prevent negative results."
+          "pt": "Restam 399 bytes. Veja o que acontece se arredondar para cima e conferir o custo de duas linhas.",
+          "en": "You have 399 bytes left. What happens if you round up and check the cost of two rows?"
         }
       }
     ],
     "question": {
-      "pt": "Qual lote cabe nesse exemplo?",
-      "en": "How many rows fit in this example?"
+      "pt": "Se entrar mais uma linha, quanto o processo inteiro vai ocupar?",
+      "en": "If you add one more row, how much memory will the entire process need?"
     },
     "hint": {
       "pt": "Use // e impeça resultados negativos.",
@@ -127,8 +137,8 @@
       "en": "With 399 bytes left, only one 200-byte row fits."
     },
     "feedback": {
-      "pt": "Sobram 600 bytes para registros.",
-      "en": "600 bytes remain for records."
+      "pt": "O lote cabe no orçamento simplificado. Para decidir o tamanho em uso real, meça também o pico de memória.",
+      "en": "The batch fits this simplified budget. Measure peak memory before picking a real batch size."
     }
   },
   "review": {

@@ -6,7 +6,7 @@ Rows pair a unique code with a ratio. Require identical keys. Null matches only 
 
 :::predict
 
-## In your browser
+## Match stations by ID
 
 Print True or False. Compare lists regardless of order. Check keys before values.
 
@@ -16,7 +16,7 @@ A dictionary keeps a single value per key. Before using it on new data compare t
 
 :::bike-equal
 
-## Your turn
+## Is it worth switching libraries?
 
 Submit the kit comparison. Include types, nulls and order. Which team could benefit from lazy execution? When would you keep existing code?
 

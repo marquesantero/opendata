@@ -6,7 +6,7 @@ Coverage is readings received divided by readings expected. The threshold is the
 
 :::predict
 
-## In your browser
+## Move the threshold from 75% to 76%
 
 Print received count and PASS or HOLD. Use the input threshold. Try another policy on the panel and compare both decisions before editing.
 
@@ -16,7 +16,7 @@ Use the arrow keys to move from 75% to 76%. What changed in the data? Return to 
 
 :::bike-alert
 
-## Your turn
+## What does it cost to release incomplete data?
 
 On the first sample compare 100% and 75%. Then try zero on the silent station. Explain which error costs more for bike redistribution.
 

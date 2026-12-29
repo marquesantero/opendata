@@ -6,7 +6,7 @@ Em SQL, SELECT escolhe a saída, WHERE filtra as linhas e GROUP BY forma grupos.
 
 :::predict
 
-## No navegador
+## Passe o código como parâmetro
 
 O exemplo cria um SQLite descartável. Rode e acrescente WHERE station = ? à consulta. Passe (target,) como segundo argumento de execute. Imprima só a contagem, inclusive quando o código tem apóstrofo.
 
@@ -16,7 +16,7 @@ Em `execute("SELECT ? + ?", (2, 3))` os pontos de interrogação ocupam as posi�
 
 :::bike-sql
 
-## Agora é com você
+## Quem desaparece no agrupamento?
 
 Compare a quantidade de linhas transferidas com SELECT station FROM trips. Depois agrupe por estação e explique por que uma estação sem viagens não aparece.
 

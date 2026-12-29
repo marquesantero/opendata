@@ -2,10 +2,20 @@
   "predict": {
     "type": "choice",
     "title": {
-      "pt": "Com 2, 0, None e 1, quantas leituras confirmam falta de bicicletas?",
-      "en": "With 2, 0, None and 1, how many readings confirm an empty dock?"
+      "pt": "Com 2, 0, None e 1, quantas leituras confirmam que a estação estava vazia?",
+      "en": "Given 2, 0, None and 1, how many readings confirm that the station was empty?"
     },
     "options": [
+      {
+        "label": {
+          "pt": "Duas.",
+          "en": "Two."
+        },
+        "feedback": {
+          "pt": "Você incluiu o horário em que a estação ficou sem sinal? Como saber se havia bicicletas naquele instante?",
+          "en": "Did you include the time when the station went offline? Could you tell how many bikes were there then?"
+        }
+      },
       {
         "label": {
           "pt": "Uma.",
@@ -18,16 +28,16 @@
       },
       {
         "label": {
-          "pt": "Duas.",
-          "en": "Two."
+          "pt": "Três.",
+          "en": "Three."
         },
         "feedback": {
-          "pt": "Uma viagem registra uma saída. Uma leitura registra quantas bicicletas estavam disponíveis naquele instante. Na estação 007 esperamos uma leitura a cada 15 minutos a partir das 08h. Zero é uma contagem. None indica que o sinal faltou.",
-          "en": "A trip records a departure. A reading records how many bikes were available at one instant. At station 007 we expect a reading every 15 minutes starting at 8 AM. Zero is a count. None means the signal was missing."
+          "pt": "Três horários têm resposta. Em quantos deles havia pelo menos uma bicicleta?",
+          "en": "Three slots have readings. How many of them show at least one bike?"
         }
       }
     ],
-    "correct": 0
+    "correct": 1
   },
   "bike-stock": {
     "type": "python",
@@ -70,8 +80,8 @@
           "en": "3 1"
         },
         "hint": {
-          "pt": "Teste a ausência com is None antes de contar as bicicletas.",
-          "en": "Check for missing data with is None before counting bikes."
+          "pt": "Compare o segundo horário com o terceiro. Só um deles traz uma contagem de bicicletas.",
+          "en": "Compare the second and third slots. Only one gives you a bike count."
         }
       },
       {
@@ -90,8 +100,8 @@
           "en": "0 0"
         },
         "hint": {
-          "pt": "Teste a ausência com is None antes de contar as bicicletas.",
-          "en": "Check for missing data with is None before counting bikes."
+          "pt": "O sensor ficou fora do ar o tempo todo. De onde viria a confirmação de uma estação vazia?",
+          "en": "The sensor was offline the whole time. What evidence would you have that the station was empty?"
         }
       },
       {
@@ -111,14 +121,14 @@
           "en": "3 2"
         },
         "hint": {
-          "pt": "Teste a ausência com is None antes de contar as bicicletas.",
-          "en": "Check for missing data with is None before counting bikes."
+          "pt": "Cada zero é uma leitura recebida. Veja se o primeiro contador também aumenta nesses dois horários.",
+          "en": "Each zero is a reading. Check that your first counter advances in both slots too."
         }
       }
     ],
     "question": {
-      "pt": "Com 2, 0, None e 1, quantas leituras confirmam falta de bicicletas?",
-      "en": "With 2, 0, None and 1, how many readings confirm an empty dock?"
+      "pt": "Se o sensor enviar zero, qual dos dois contadores deve mudar?",
+      "en": "When the sensor sends a zero, which counters should change?"
     },
     "hint": {
       "pt": "Teste a ausência com is None antes de contar as bicicletas.",
@@ -129,8 +139,8 @@
       "en": "A disconnected thermometer does not indicate zero degrees either."
     },
     "feedback": {
-      "pt": "Só o segundo horário tem uma medição igual a zero.",
-      "en": "Only the second slot has a measured zero."
+      "pt": "Agora dá para separar duas perguntas. Quantas vezes a estação respondeu? Em quantas dessas respostas ela estava vazia?",
+      "en": "You can now answer two questions. How often did the station report in? How many of those readings showed no bikes?"
     }
   },
   "review": {
@@ -140,8 +150,8 @@
       "en": "Check your reasoning"
     },
     "body": {
-      "pt": "A chave é estação e data local. A tabela não revela quanto tempo durou a falta, quantas pessoas desistiram nem se uma van retirou bicicletas. No primeiro caso, uma das três leituras recebidas mostrou zero.",
-      "en": "The key is station and local date. The table cannot tell you how long the shortage lasted, how many people left or whether a van removed bikes. One of the three readings received in the first case was zero."
+      "pt": "Das quatro leituras previstas, três chegaram. Só às 08h15 houve confirmação de zero bicicletas. Às 08h30 faltou sinal e às 08h45 havia uma bicicleta. A duração exata da falta continua em aberto.",
+      "en": "Three of four scheduled readings arrived. Only the 8:15 AM reading confirmed zero bikes. The signal was lost at 8:30 AM and there was one bike at 8:45 AM. The exact duration of the shortage is still unknown."
     }
   }
 }

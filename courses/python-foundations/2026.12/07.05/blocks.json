@@ -5,18 +5,8 @@
       "pt": "O código 007 voltou como 7. As contagens batem. Podemos entregar?",
       "en": "ID 007 came back as 7. The counts match. Ready to ship?"
     },
-    "correct": 0,
+    "correct": 1,
     "options": [
-      {
-        "label": {
-          "pt": "Ainda precisamos comparar os valores e tipos.",
-          "en": "We still need to compare values and types."
-        },
-        "feedback": {
-          "pt": "Uma coluna pode mudar sem afetar a contagem.",
-          "en": "A column can change without affecting the count."
-        }
-      },
       {
         "label": {
           "pt": "Sim, não perdemos linhas.",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "Os totais escondem a mudança no código.",
           "en": "The totals hide the ID change."
+        }
+      },
+      {
+        "label": {
+          "pt": "Ainda precisamos comparar os valores e tipos.",
+          "en": "We still need to compare values and types."
+        },
+        "feedback": {
+          "pt": "Uma coluna pode mudar sem afetar a contagem.",
+          "en": "A column can change without affecting the count."
         }
       }
     ]

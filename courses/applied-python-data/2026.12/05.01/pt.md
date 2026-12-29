@@ -1,23 +1,25 @@
-## Qual é a ocupação?
+## Dá para calcular a ocupação?
 
-Duas bicicletas em quatro vagas ocupam 50%. E se o cadastro informar zero vagas? Um número bonito no gráfico pode esconder um cadastro quebrado.
+A estação do mercado tem quatro vagas e duas bicicletas. A ocupação é `2 / 4`, ou 50%. Na estação do parque, o cadastro indica zero vagas e o sensor informa uma bicicleta. Que valor você colocaria no gráfico?
 
-A máscara é uma sequência de decisões, uma por posição. Só divida quando houver leitura e capacidade positiva. Em NumPy, shape mostra as dimensões e dtype informa como os valores são representados.
+Compare esse cadastro com o de uma estação que tem vagas, mas cujo sensor ficou sem sinal. Em um caso falta uma capacidade válida. No outro falta a contagem de bicicletas.
 
 :::predict
 
-## No navegador
+## Descubra onde a divisão falha
 
-Imprima uma lista de razões na ordem de entrada, com None onde a conta for indefinida. As listas têm o mesmo tamanho. Vamos usar seu laço para conferir a versão vetorizada do kit.
+Execute o código inicial. `zip(bikes, capacity)` reúne a contagem e a capacidade de cada estação. Observe o par que fez a primeira execução parar. Depois selecione o caso com capacidade zero. O Python aponta o mesmo erro?
 
-**Do laço para o vetor**
-
-No kit, leia `np.divide(readings, spaces, out=out, where=mask)` da direita para a esquerda. A máscara escolhe posições. O vetor out guarda as respostas. Só então pense na divisão. Antes de rodar, desenhe a máscara para [2, None, 0, 1] com capacidades [4, 5, 4, 0].
+Para cada par, decida se há uma leitura e se a capacidade é positiva. Quando puder dividir, guarde a fração. Nos demais casos, guarde `None`. Imprima uma lista na ordem original. Se você pular uma estação, a próxima vai ocupar o lugar errado.
 
 :::bike-mask
 
-## Agora é com você
+## Faça a mesma conta com NumPy
 
-Rode python tables.py no kit. Inspecione a forma e o tipo dos dois vetores. Troque uma capacidade por zero e compare np.divide, where e out com o seu laço.
+No kit local, abra `tables.py`. A função `occupancy` recebe quatro leituras, `[2, None, 0, 1]`, e quatro capacidades, `[4, 5, 4, 0]`. Escreva `True` ou `False` em cada posição para indicar se a divisão pode acontecer. Você acabou de montar uma **máscara**.
+
+Com o ambiente do kit preparado, execute `python tables.py`. Na primeira linha, `shape` mostra as dimensões dos vetores e `dtype` indica como os números estão representados. Compare sua máscara com a saída de `print(mask)`, que você pode inserir logo antes do `return` em `occupancy`.
+
+Em `np.divide(readings, spaces, out=out, where=mask)`, a máscara escolhe onde escrever em `out`. Troque a última capacidade de zero para quatro. Preveja qual posição muda e confira o novo valor.
 
 :::review

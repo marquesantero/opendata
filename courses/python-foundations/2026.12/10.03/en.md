@@ -1,23 +1,29 @@
-## One shelf cannot lend for another
+## Each shelf keeps its own count
 
-At the desk a quote has become a real transaction. After each checkout the next request must see the updated balance. It must stay between zero and the initial capacity. A condition that must remain true after every operation is an **invariant**.
+A reader asks for two books. Shelf A has three copies and shelf B has one. You take both books from A. The next reader asks for two more from that same shelf. What should the system do?
 
-The `__init__` method sets up each new shelf. In `a.take(1)`, Python supplies the shelf itself as the first argument. By convention we call that argument self.
+Each shelf must keep its count between zero and its initial capacity, even after a request is refused. A rule that holds after every operation is called an **invariant**.
 
 :::predict
 
-## Keep the count on each shelf
+## Follow a request in memory
 
-The editor already separates the internal count from the public view. With `@property`, you can read `a.balance` without parentheses. Direct assignment fails because the property has no setter.
+The `__init__` method sets up each shelf with all its copies available. When you call `a.take(2)`, Python passes `a` to the method as its first argument. Inside the method we call that object `self`. So `self._balance` belongs to the shelf that received the request.
 
-Repair the two methods. Each takes an integer quantity and returns True on success or False on refusal. Check before changing anything. Starting capacity is a nonnegative integer.
+**Try it before fixing it**
 
-The `__repr__` method controls how a shelf appears in the panel. Read Shelf(2/3) as two available copies out of three. After running, select the first case and step through the first checkout. Select Program in the call stack to see both shelves, a and b, in memory.
+Run the starter code and open the second case. Someone asks for three books when there are only two. On which line does the count go out of bounds? Select **Program** in the call list and compare `a` and `b`. The `__repr__` method helps you read the display. `Shelf(2/3)` means two of three copies are available.
+
+**Turn down a request without changing the count**
+
+Fix `take` and `give_back`. Each method receives an integer. Accept only positive quantities that keep the count within bounds. For a valid request, update the count and return `True`. Otherwise, return `False` and leave the shelf as it was.
 
 :::shelves
 
-## An outside edit
+## Who can change the count?
 
-Try assigning to `a.balance` after creating a shelf. Why does an internal field still require care from maintainers?
+With `@property` you can read `a.balance` without calling a method with parentheses. This class only defines how to read the property. What happens if you try `a.balance = 50` after creating the shelf?
+
+Now imagine someone changing `a._balance` directly. Which check in your methods would they bypass?
 
 :::review

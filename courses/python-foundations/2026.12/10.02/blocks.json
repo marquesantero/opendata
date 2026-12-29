@@ -5,18 +5,8 @@
       "pt": "O código 007 identifica o exemplar. Qual tipo preserva esse código?",
       "en": "Copy ID 007 must survive the trip. Which type keeps it intact?"
     },
-    "correct": 1,
+    "correct": 0,
     "options": [
-      {
-        "label": {
-          "pt": "int",
-          "en": "int"
-        },
-        "feedback": {
-          "pt": "Converter para inteiro perderia dois zeros.",
-          "en": "Converting to an integer loses two zeros."
-        }
-      },
       {
         "label": {
           "pt": "str",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "Zeros à esquerda fazem parte da identificação.",
           "en": "The leading zeros belong to the ID."
+        }
+      },
+      {
+        "label": {
+          "pt": "int",
+          "en": "int"
+        },
+        "feedback": {
+          "pt": "Converter para inteiro perderia dois zeros.",
+          "en": "Converting to an integer loses two zeros."
         }
       }
     ]

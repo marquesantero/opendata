@@ -6,7 +6,7 @@ Each local API page is a list of immutable trip IDs. cursor is the next page ind
 
 :::predict
 
-## Test your solution
+## Simulate a crash before committing
 
 Print the next cursor and sorted unique IDs after processing up to budget pages. Stop at the end of the list. Run collect.py in the kit to reproduce the interruption with a state file.
 
@@ -16,7 +16,7 @@ In the panel read a page and simulate a crash before committing. Inspect the rem
 
 :::bike-pages
 
-## Your turn
+## Compare a restart with a full run
 
 Compare one full run with two separate runs. Make the collector reread the last page. Record cursors, IDs and count. Where would stopping the process be dangerous?
 

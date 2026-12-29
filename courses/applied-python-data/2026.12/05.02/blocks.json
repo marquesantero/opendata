@@ -12,8 +12,8 @@
           "en": "One time."
         },
         "feedback": {
-          "pt": "Broadcasting permite combinar uma matriz de forma (3, 2) com um vetor de forma (2,). A última dimensão coincide. Uma fatia simples de array pode compartilhar memória com a origem.",
-          "en": "Broadcasting combines a (3, 2) matrix with a (2,) vector. The last dimensions match. A basic array slice can share memory with its source."
+          "pt": "Com três horários, onde estaria o ajuste do terceiro? Confira o que ocupa cada coluna.",
+          "en": "With three time slots, where would the third adjustment come from? Check what each column represents."
         }
       },
       {
@@ -85,8 +85,8 @@
           "en": "[[2, 1], [3, 2], [4, 3]]"
         },
         "hint": {
-          "pt": "Crie uma nova lista por linha com zip(row, adjust).",
-          "en": "Build a fresh list for each row with zip(row, adjust)."
+          "pt": "A primeira coluna ganha uma unidade em todos os horários. Acompanhe só essa coluna até a última linha.",
+          "en": "The first column gains one unit at every time slot. Follow that column all the way down."
         }
       },
       {
@@ -112,8 +112,8 @@
           "en": "[[5], [3]]"
         },
         "hint": {
-          "pt": "Crie uma nova lista por linha com zip(row, adjust).",
-          "en": "Build a fresh list for each row with zip(row, adjust)."
+          "pt": "Mesmo com uma estação, cada horário continua sendo uma linha. Confira os colchetes da saída.",
+          "en": "Even with one station, each time slot is still a row. Check the brackets in your output."
         }
       },
       {
@@ -132,14 +132,14 @@
           "en": "[]"
         },
         "hint": {
-          "pt": "Crie uma nova lista por linha com zip(row, adjust).",
-          "en": "Build a fresh list for each row with zip(row, adjust)."
+          "pt": "Sem horários, não há primeira linha para consultar. Veja se seu código depende de matrix[0].",
+          "en": "With no time slots, there is no first row to inspect. Does your code rely on matrix[0]?"
         }
       }
     ],
     "question": {
-      "pt": "O vetor tem dois ajustes para três horários. O que cada ajuste representa?",
-      "en": "Two adjustments cover three times. What does each adjustment represent?"
+      "pt": "Ao passar para a linha seguinte, de qual posição do vetor de ajustes você parte?",
+      "en": "When you move to the next row, where do you start in the adjustment vector?"
     },
     "hint": {
       "pt": "Crie uma nova lista por linha com zip(row, adjust).",
@@ -150,8 +150,8 @@
       "en": "Adding [1, 0] to [2, 4] gives [3, 4]."
     },
     "feedback": {
-      "pt": "Cada linha recebe o mesmo vetor de correções, na ordem das colunas.",
-      "en": "Every row receives the same corrections in column order."
+      "pt": "A correção segue a estação ao longo dos horários. Agora compare a matriz original com a corrigida.",
+      "en": "Each adjustment follows its station across time slots. Now compare the original matrix with the corrected one."
     }
   },
   "review": {

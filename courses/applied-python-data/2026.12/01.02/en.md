@@ -6,7 +6,7 @@ Each timestamp carries an offset. fromisoformat reads it. astimezone changes the
 
 :::predict
 
-## In your browser
+## Which side of midnight?
 
 Count instants whose local date equals day. The starter compares dates before conversion. Run the first case and find the trip assigned to the wrong day.
 
@@ -16,7 +16,7 @@ Write down two timestamps. Subtract three hours from each. Compare the resulting
 
 :::bike-cut
 
-## Your turn
+## What if the clocks change in summer?
 
 A city changes clocks in summer. What should replace the constant offset? Also record the stock unit and your policy for a timestamp without an offset.
 

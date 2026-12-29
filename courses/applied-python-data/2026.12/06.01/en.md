@@ -6,7 +6,7 @@ Sort by absolute instant before computing differences. Each pair contains a time
 
 :::predict
 
-## In your browser
+## Which reading came first?
 
 Sort pairs by offset-aware time. Print consecutive stock changes, omitting the first position. Cross-check with pandas, pd.to_datetime with utc=True and diff in the kit.
 
@@ -16,7 +16,7 @@ In tables.py compare `rolling(2)` with `rolling("2h")`. One looks at two rows. T
 
 :::bike-window
 
-## Your turn
+## Two rows or two hours?
 
 In the kit select the code as a string and the stock as nullable Int64. Compare a two-reading moving average with a two-hour window after removing a reading.
 

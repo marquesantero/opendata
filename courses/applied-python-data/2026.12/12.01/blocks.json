@@ -22,8 +22,8 @@
           "en": "(2, 3)"
         },
         "feedback": {
-          "pt": "Cada None representa um horário sem leitura. Agrupe horários ausentes consecutivos. O início faz parte do intervalo. O fim é o primeiro índice fora dele, mesmo que seja o tamanho da lista.",
-          "en": "Each None marks a missing slot. Group consecutive missing slots. Include the start. End at the first index outside the gap, even if it equals the list length."
+          "pt": "O intervalo termina antes do segundo índice. Quais posições a fatia stock[2:3] cobre?",
+          "en": "The interval stops before the second index. Which positions does stock[2:3] cover?"
         }
       }
     ],
@@ -70,8 +70,8 @@
           "en": "[(1, 3)]"
         },
         "hint": {
-          "pt": "Guarde o início até encontrar uma leitura. Feche qualquer intervalo aberto após o laço.",
-          "en": "Remember the start until you find a reading. Close any open interval after the loop."
+          "pt": "As duas ausências são vizinhas. Confira se a segunda apagou o índice em que a falha começou.",
+          "en": "The two missing slots are adjacent. Did the second one overwrite the start of the gap?"
         }
       },
       {
@@ -92,8 +92,8 @@
           "en": "[(0, 1), (3, 4)]"
         },
         "hint": {
-          "pt": "Guarde o início até encontrar uma leitura. Feche qualquer intervalo aberto após o laço.",
-          "en": "Remember the start until you find a reading. Close any open interval after the loop."
+          "pt": "O primeiro horário tem índice zero e o segundo tem saldo zero. Qual deles representa uma falha?",
+          "en": "The first slot has index zero and the second has a zero count. Which one represents an outage?"
         }
       },
       {
@@ -114,8 +114,8 @@
           "en": "[(0, 4)]"
         },
         "hint": {
-          "pt": "Guarde o início até encontrar uma leitura. Feche qualquer intervalo aberto após o laço.",
-          "en": "Remember the start until you find a reading. Close any open interval after the loop."
+          "pt": "Ao terminar o laço, o intervalo ainda está aberto. Qual índice representa o fim do turno?",
+          "en": "The gap is still open when the loop finishes. Which index marks the end of the shift?"
         }
       },
       {
@@ -136,14 +136,14 @@
           "en": "[]"
         },
         "hint": {
-          "pt": "Guarde o início até encontrar uma leitura. Feche qualquer intervalo aberto após o laço.",
-          "en": "Remember the start until you find a reading. Close any open interval after the loop."
+          "pt": "Todos os horários têm resposta. Confira se os dois saldos iguais a zero abriram lacunas indevidas.",
+          "en": "Every slot has a reading. Did either of the zero counts start a gap by mistake?"
         }
       }
     ],
     "question": {
-      "pt": "Se faltarem os dois últimos horários, qual o intervalo em índices a partir de zero?",
-      "en": "If the last two slots are missing, what is the zero-based interval?"
+      "pt": "Se nenhuma leitura chegar depois da falha, o que marca o fim da lacuna?",
+      "en": "If no reading arrives after an outage, what marks the end of the gap?"
     },
     "hint": {
       "pt": "Guarde o início até encontrar uma leitura. Feche qualquer intervalo aberto após o laço.",
@@ -154,8 +154,8 @@
       "en": "[None, 0, None] has two gaps, (0, 1) and (2, 3)."
     },
     "feedback": {
-      "pt": "A diferença entre fim e início é a quantidade de horários perdidos.",
-      "en": "End minus start gives the number of missed slots."
+      "pt": "Cada intervalo pode ser usado como uma fatia da lista. O tamanho da fatia indica quantos horários ficaram sem leitura.",
+      "en": "Each interval works as a list slice. Its length tells you how many scheduled readings were missing."
     }
   },
   "review": {

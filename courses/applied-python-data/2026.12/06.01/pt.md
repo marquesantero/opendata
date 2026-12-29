@@ -6,7 +6,7 @@ Ordene pelo instante absoluto antes de calcular diferenças. Cada par traz horá
 
 :::predict
 
-## No navegador
+## Qual leitura veio primeiro?
 
 Ordene os pares pelo horário com fuso. Imprima as variações consecutivas do saldo, sem a primeira posição. No kit, confira com pandas, pd.to_datetime com utc=True e diff.
 
@@ -16,7 +16,7 @@ Em tables.py, compare `rolling(2)` e `rolling("2h")`. A primeira operação olha
 
 :::bike-window
 
-## Agora é com você
+## Duas linhas ou duas horas?
 
 No kit, selecione o código como string e o saldo como Int64 anulável. Compare uma média móvel de duas observações com uma janela de duas horas após remover uma leitura.
 

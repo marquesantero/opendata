@@ -5,18 +5,8 @@
       "pt": "A sai, B volta sem empréstimo e A é renovado. Qual linha deve ser recusada?",
       "en": "A goes out, B returns without a loan and A is renewed. Which row should be refused?"
     },
-    "correct": 0,
+    "correct": 1,
     "options": [
-      {
-        "label": {
-          "pt": "A segunda",
-          "en": "The second"
-        },
-        "feedback": {
-          "pt": "A continua emprestado e recebe uma renovação se a regra permitir.",
-          "en": "A stays out and gets a renewal if policy allows."
-        }
-      },
       {
         "label": {
           "pt": "Todo o arquivo",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "Uma recusa de negócio afeta apenas o pedido em questão.",
           "en": "A business refusal affects only that request."
+        }
+      },
+      {
+        "label": {
+          "pt": "A segunda",
+          "en": "The second"
+        },
+        "feedback": {
+          "pt": "A continua emprestado e recebe uma renovação se a regra permitir.",
+          "en": "A stays out and gets a renewal if policy allows."
         }
       }
     ]

@@ -6,7 +6,7 @@ As linhas são pares de código único e razão. Exija as mesmas chaves. Nulos s
 
 :::predict
 
-## No navegador
+## Compare as estações pelo código
 
 Imprima True ou False. Compare as duas listas independentemente da ordem. Verifique as chaves antes dos valores.
 
@@ -16,7 +16,7 @@ Um dicionário mantém um único valor por chave. Antes de usá-lo com dados nov
 
 :::bike-equal
 
-## Agora é com você
+## Vale a pena trocar de biblioteca?
 
 Entregue a comparação do kit. Inclua tipos, nulos e ordenação. Qual equipe se beneficiaria da execução lazy? Quando manter o código que já existe?
 

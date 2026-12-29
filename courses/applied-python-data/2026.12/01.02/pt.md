@@ -6,7 +6,7 @@ Cada valor traz o próprio deslocamento. fromisoformat lê esse dado. astimezone
 
 :::predict
 
-## No navegador
+## De que lado da meia-noite?
 
 Conte os instantes cuja data local é igual a day. O código inicial compara a data antes da conversão. Rode o primeiro caso e descubra qual viagem foi parar no dia errado.
 
@@ -16,7 +16,7 @@ Escreva dois horários em uma folha. Subtraia três horas de cada um. Compare a 
 
 :::bike-cut
 
-## Agora é com você
+## E se o fuso mudar no verão?
 
 Uma cidade muda de horário no verão. Qual informação deve substituir o deslocamento constante? Registre também a unidade do estoque e como tratar uma leitura sem fuso.
 

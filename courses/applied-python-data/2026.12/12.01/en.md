@@ -6,7 +6,7 @@ Each None marks a missing slot. Group consecutive missing slots. Include the sta
 
 :::predict
 
-## In your browser
+## Mark the start and end of each outage
 
 Print ordered (start, end) pairs. A zero reading ends a gap. Test a completely silent shift as well.
 
@@ -16,7 +16,7 @@ Mark the four slots from 0 to 3. Position 4 is the end boundary at 9 AM. Mark an
 
 :::bike-gaps
 
-## Your turn
+## Turn indices into times
 
 Convert indices to times in the kit. Write a customer support sentence explaining what happened during the first interval.
 

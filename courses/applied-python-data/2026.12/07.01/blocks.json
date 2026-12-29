@@ -22,8 +22,8 @@
           "en": "Yes, it is an integer."
         },
         "feedback": {
-          "pt": "Um esquema declara tipos e campos anuláveis. Neste exercício a coluna aceita inteiros de 0 a 32767 e nulos. Converta também textos formados apenas por dígitos ASCII dentro desse intervalo.",
-          "en": "A schema declares types and nullable fields. Here the column accepts integers from 0 to 32767 and nulls. Also convert strings containing only ASCII digits within that range."
+          "pt": "O tipo está certo. Compare agora o valor com o maior saldo permitido pelo contrato.",
+          "en": "The type fits. Now compare the value with the largest count the contract allows."
         }
       }
     ],
@@ -69,8 +69,8 @@
           "en": "[3, None] [3]"
         },
         "hint": {
-          "pt": "Teste o tipo antes de chamar isdigit. Converta apenas strings válidas.",
-          "en": "Check the type before calling isdigit. Convert only valid strings."
+          "pt": "O texto 03 contém só dígitos. Compare com x e observe qual deles precisa de uma posição na lista de erros.",
+          "en": "The string 03 contains only digits. Compare it with x. Which one needs a place in the error list?"
         }
       },
       {
@@ -91,8 +91,8 @@
           "en": "[0, 32767] [3, 4]"
         },
         "hint": {
-          "pt": "Teste o tipo antes de chamar isdigit. Converta apenas strings válidas.",
-          "en": "Check the type before calling isdigit. Convert only valid strings."
+          "pt": "Confira as duas extremidades do intervalo e o tipo exato de False. O Python permite comparar False com zero.",
+          "en": "Check both endpoints and the exact type of False. Python allows you to compare False with zero."
         }
       },
       {
@@ -111,14 +111,14 @@
           "en": "[1, 2] []"
         },
         "hint": {
-          "pt": "Teste o tipo antes de chamar isdigit. Converta apenas strings válidas.",
-          "en": "Check the type before calling isdigit. Convert only valid strings."
+          "pt": "Os dois valores já são inteiros. Veja se sua validação aceita também dados no formato anterior.",
+          "en": "Both values are already integers. Does your validation also accept the earlier format?"
         }
       }
     ],
     "question": {
-      "pt": "O valor 40000 cabe nesse contrato?",
-      "en": "Does 40000 fit the contract?"
+      "pt": "Depois da conversão, como distinguir um nulo que veio da origem de um texto rejeitado?",
+      "en": "After conversion, how can you tell a source null from rejected text?"
     },
     "hint": {
       "pt": "Teste o tipo antes de chamar isdigit. Converta apenas strings válidas.",
@@ -129,8 +129,8 @@
       "en": "\"0\" becomes 0. An empty string goes to rejects."
     },
     "feedback": {
-      "pt": "O limite superior de um inteiro com sinal de 16 bits é 32767.",
-      "en": "A signed 16-bit integer tops out at 32767."
+      "pt": "A lista de posições permite voltar às linhas rejeitadas sem misturá-las aos nulos enviados pela origem.",
+      "en": "The position list lets you trace rejected rows separately from nulls sent by the source."
     }
   },
   "review": {

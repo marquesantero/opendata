@@ -6,7 +6,7 @@ The header must be exactly id,bikes. Each record has two fields. The code is non
 
 :::predict
 
-## In your browser
+## Find the rejected row
 
 Use csv.reader. Print FILE for a missing or different header. Otherwise print two lists on one line, valid codes and invalid line numbers. The starter already handles quoted fields.
 
@@ -16,7 +16,7 @@ In a scratch copy, use `print(list(rows))` just after creating the reader. The o
 
 :::bike-csv
 
-## Your turn
+## Try an extra column
 
 Add a short row and a row with an extra column. Explain why the two list lengths measure intake only after the header passes.
 

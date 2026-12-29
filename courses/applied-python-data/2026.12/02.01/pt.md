@@ -6,7 +6,7 @@ O cabeçalho precisa ser exatamente id,bikes. Cada registro tem dois campos. O c
 
 :::predict
 
-## No navegador
+## Localize a linha que falhou
 
 Use csv.reader. Imprima FILE para cabeçalho ausente ou diferente. Caso contrário imprima duas listas na mesma linha, códigos válidos e números de linhas inválidas. O esqueleto já preserva campos entre aspas.
 
@@ -16,7 +16,7 @@ Em uma cópia, use `print(list(rows))` logo após criar o leitor. O resultado mo
 
 :::bike-csv
 
-## Agora é com você
+## Teste uma coluna a mais
 
 Acrescente uma linha curta e uma com coluna extra. Explique por que a soma das duas listas mede o volume recebido só quando o cabeçalho passa.
 

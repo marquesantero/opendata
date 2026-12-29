@@ -2,32 +2,42 @@
   "predict": {
     "type": "choice",
     "title": {
-      "pt": "Um cabeçalho invertido permite confiar em alguma posição?",
-      "en": "Can we trust field positions under a reversed header?"
+      "pt": "O arquivo começa com bikes,id. O que fazer antes de importar as linhas?",
+      "en": "The file starts with bikes,id. What should you do before importing any rows?"
     },
     "options": [
-      {
-        "label": {
-          "pt": "Separe o arquivo inteiro.",
-          "en": "Set the whole file aside."
-        },
-        "feedback": {
-          "pt": "Sem conhecer as colunas, a posição de cada valor fica ambígua.",
-          "en": "Without the column contract, the meaning of each position is uncertain."
-        }
-      },
       {
         "label": {
           "pt": "Inverta só a primeira linha de dados.",
           "en": "Reverse just the first data row."
         },
         "feedback": {
-          "pt": "O cabeçalho precisa ser exatamente id,bikes. Cada registro tem dois campos. O código é texto não vazio e bikes aceita só dígitos ASCII. O número da linha inclui o cabeçalho. Nesta amostra cada registro ocupa uma linha.",
-          "en": "The header must be exactly id,bikes. Each record has two fields. The code is nonempty text and bikes accepts ASCII digits only. Line numbers include the header. Each record here fits on one line."
+          "pt": "Se as colunas mudaram de posição no arquivo inteiro, o que acontece a partir da segunda viagem?",
+          "en": "If the columns moved throughout the file, what happens from the second trip onward?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Aceite se os nomes das colunas forem os mesmos.",
+          "en": "Accept it if the column names match in any order."
+        },
+        "feedback": {
+          "pt": "Aqui o leitor usa posições fixas. Que valor ele interpretaria como código se a primeira coluna fosse bikes?",
+          "en": "This reader uses fixed positions. What would it treat as the ID if bikes came first?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Separe o arquivo para revisão.",
+          "en": "Set the file aside for review."
+        },
+        "feedback": {
+          "pt": "Sem conhecer as colunas, a posição de cada valor fica ambígua.",
+          "en": "Without the column contract, the meaning of each position is uncertain."
         }
       }
     ],
-    "correct": 0
+    "correct": 2
   },
   "bike-csv": {
     "type": "python",
@@ -65,8 +75,8 @@
           "en": "['007', '7'] [4]"
         },
         "hint": {
-          "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
-          "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+          "pt": "Compare 007 e 7 como texto. Ao numerar as rejeições, lembre que o cabeçalho ocupa a primeira linha.",
+          "en": "Compare 007 and 7 as text. When numbering rejected records, count the header as line one."
         }
       },
       {
@@ -82,8 +92,8 @@
           "en": "FILE"
         },
         "hint": {
-          "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
-          "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+          "pt": "Confira a ordem dos campos antes de interpretar o primeiro registro.",
+          "en": "Check the field order before interpreting the first record."
         }
       },
       {
@@ -99,8 +109,8 @@
           "en": "['A,B'] [3, 4]"
         },
         "hint": {
-          "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
-          "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+          "pt": "A vírgula entre aspas faz parte do código. Conte os campos que o leitor de CSV entregou antes de acessar o segundo.",
+          "en": "The quoted comma belongs to the ID. Count the fields returned by the CSV reader before accessing the second one."
         }
       },
       {
@@ -116,14 +126,14 @@
           "en": "FILE"
         },
         "hint": {
-          "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
-          "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+          "pt": "Sem a primeira linha, como confirmar que o arquivo segue o contrato?",
+          "en": "With no first row, how could you verify that the file follows the contract?"
         }
       }
     ],
     "question": {
-      "pt": "Um cabeçalho invertido permite confiar em alguma posição?",
-      "en": "Can we trust field positions under a reversed header?"
+      "pt": "Como separar um problema no formato do arquivo de um erro em uma linha?",
+      "en": "How can you tell a file format problem from a bad row?"
     },
     "hint": {
       "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
@@ -134,8 +144,8 @@
       "en": "The quoted field in \"A,B\",2 is one code."
     },
     "feedback": {
-      "pt": "Sem conhecer as colunas, a posição de cada valor fica ambígua.",
-      "en": "Without the column contract, the meaning of each position is uncertain."
+      "pt": "Os códigos mantiveram a grafia original e cada rejeição pode ser localizada no CSV.",
+      "en": "The IDs retain their original spelling, and you can trace each rejection to its CSV record."
     }
   },
   "review": {

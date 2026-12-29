@@ -8,6 +8,16 @@
     "options": [
       {
         "label": {
+          "pt": "Sim, o relógio basta.",
+          "en": "Yes, the clock is enough."
+        },
+        "feedback": {
+          "pt": "A hora impressa é igual, mas um registro traz −04:00 e o outro −05:00. Converta os dois para UTC e compare.",
+          "en": "The clocks match, but one record says −04:00 and the other −05:00. Convert both to UTC and compare."
+        }
+      },
+      {
+        "label": {
           "pt": "Não, compare os instantes.",
           "en": "No, compare instants."
         },
@@ -15,19 +25,9 @@
           "pt": "01h30 com offset −04 vem antes de 01h30 com −05.",
           "en": "01:30 at −04 comes before 01:30 at −05."
         }
-      },
-      {
-        "label": {
-          "pt": "Sim, o relógio basta.",
-          "en": "Yes, the clock is enough."
-        },
-        "feedback": {
-          "pt": "Ordene pelo instante absoluto antes de calcular diferenças. Cada par traz horário com offset e saldo inteiro. Uma janela de duas observações usa a linha atual e a anterior. O primeiro valor não tem vizinho anterior.",
-          "en": "Sort by absolute instant before computing differences. Each pair contains a timestamp with an offset and an integer stock. A two-observation window uses the current and previous row. The first value has no predecessor."
-        }
       }
     ],
-    "correct": 0
+    "correct": 1
   },
   "bike-window": {
     "type": "python",
@@ -74,8 +74,8 @@
           "en": "[-3]"
         },
         "hint": {
-          "pt": "Use datetime.fromisoformat como parte da chave de ordenação.",
-          "en": "Use datetime.fromisoformat as part of the sort key."
+          "pt": "01h30 com −04:00 corresponde a 05h30 UTC. Qual é a hora em UTC do outro registro?",
+          "en": "1:30 AM at −04:00 is 5:30 AM UTC. What is the other timestamp in UTC?"
         }
       },
       {
@@ -96,8 +96,8 @@
           "en": "[]"
         },
         "hint": {
-          "pt": "Use datetime.fromisoformat como parte da chave de ordenação.",
-          "en": "Use datetime.fromisoformat as part of the sort key."
+          "pt": "Uma variação precisa de duas leituras consecutivas. Quantos pares você consegue formar aqui?",
+          "en": "A change needs two consecutive readings. How many pairs can you form here?"
         }
       },
       {
@@ -122,14 +122,14 @@
           "en": "[2]"
         },
         "hint": {
-          "pt": "Use datetime.fromisoformat como parte da chave de ordenação.",
-          "en": "Use datetime.fromisoformat as part of the sort key."
+          "pt": "Às 01h havia quatro bicicletas. Confira o sinal da mudança até as 02h.",
+          "en": "At 1 AM there were four bikes. Check the sign of the change by 2 AM."
         }
       }
     ],
     "question": {
-      "pt": "Podemos descartar a segunda leitura só porque a hora local se repete?",
-      "en": "Can we drop the second reading just because the local time repeats?"
+      "pt": "Qual medição vem primeiro quando os relógios locais discordam sobre a ordem?",
+      "en": "Which reading comes first when the local clocks disagree about the order?"
     },
     "hint": {
       "pt": "Use datetime.fromisoformat como parte da chave de ordenação.",
@@ -140,8 +140,8 @@
       "en": "Balances 4, 2 and 5 give changes of −2 and 3."
     },
     "feedback": {
-      "pt": "01h30 com offset −04 vem antes de 01h30 com −05.",
-      "en": "01:30 at −04 comes before 01:30 at −05."
+      "pt": "As variações agora seguem a passagem do tempo, mesmo quando os registros chegam fora de ordem.",
+      "en": "The changes now follow elapsed time even when readings arrive out of order."
     }
   },
   "review": {

@@ -6,7 +6,7 @@ Cada None representa um horário sem leitura. Agrupe horários ausentes consecut
 
 :::predict
 
-## No navegador
+## Marque o início e o fim de cada falha
 
 Imprima a lista de pares (início, fim) em ordem. Uma leitura zero encerra uma lacuna. Teste também um turno inteiro sem comunicação.
 
@@ -16,7 +16,7 @@ Marque as quatro posições de 0 a 3. A posição 4 é a borda final, às 09h. M
 
 :::bike-gaps
 
-## Agora é com você
+## Converta as posições em horários
 
 Converta os índices em horários no kit. Escreva uma frase de atendimento explicando o que aconteceu durante o primeiro intervalo.
 

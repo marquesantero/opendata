@@ -6,7 +6,7 @@ The checkpoint stores the next page index. Advance it only after commit. fail is
 
 :::predict
 
-## In your browser
+## Interrupt a page before it commits
 
 Each page has a value to add. Print the committed cursor and the sum of all committed pages, including those before this run.
 
@@ -16,7 +16,7 @@ Commit the first page. Read the second and simulate a crash before committing. C
 
 :::bike-commit
 
-## Your turn
+## Recover the report using the manifest
 
 Use the kit to stop after writing Parquet. Read the manifest before restarting. Compare recovered output with a full rebuild.
 

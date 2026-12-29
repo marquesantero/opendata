@@ -6,7 +6,7 @@ This simple budget uses bytes only. Reserve fixed overhead first. Divide the res
 
 :::predict
 
-## In your browser
+## How many rows fit in the batch?
 
 Print the largest allowed row count. If overhead alone exceeds the budget, print zero and do not start the reader.
 
@@ -16,7 +16,7 @@ Run `python scale.py --rows 101` in a terminal. The first line identifies your e
 
 :::bike-budget
 
-## Your turn
+## Measure peak memory use
 
 Run scale.py at two sizes. Record bytes, peak, time, version and machine. Reduce the budget until the guard trips. What did the measurement miss?
 

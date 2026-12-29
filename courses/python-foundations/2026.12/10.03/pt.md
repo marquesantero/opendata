@@ -1,23 +1,29 @@
-## Uma estante não pode emprestar pela outra
+## Cada estante tem seu próprio saldo
 
-No balcão, a consulta virou uma operação real. Depois de cada retirada, o próximo pedido precisa ver o novo saldo. Ele deve permanecer entre zero e a capacidade inicial. Uma condição que precisa continuar verdadeira após cada operação é uma **invariante**.
+Uma leitora pede dois livros. A estante A tem três exemplares e a B tem um. Você atende o pedido pela A. Agora chega outra pessoa e pede mais dois da mesma estante. O que o sistema deveria fazer?
 
-O método `__init__` prepara cada nova estante. Em `a.retirar(1)`, Python passa a própria estante como primeiro argumento. Por convenção esse argumento se chama self.
+O saldo de cada estante precisa ficar entre zero e a capacidade inicial, mesmo depois de um pedido recusado. Uma regra que continua valendo depois de cada operação é uma **invariante**.
 
 :::predict
 
-## Guarde o saldo na própria estante
+## Siga um pedido na memória
 
-O editor já separa o saldo interno da leitura pública. Com `@property`, podemos consultar `a.saldo` sem parênteses. Como não definimos uma função de escrita para essa propriedade, a atribuição direta falha.
+O método `__init__` prepara cada estante com todos os exemplares disponíveis. Quando você chama `a.retirar(2)`, Python passa `a` para o método como primeiro argumento. Dentro do método, chamamos esse objeto de `self`. Assim, `self._saldo` pertence à estante que recebeu o pedido.
 
-Corrija os dois métodos. Cada um recebe uma quantidade inteira, devolve True se conseguir atender ao pedido e False se recusar. Confira o saldo antes de mudar qualquer coisa. A capacidade inicial é um inteiro não negativo.
+**Experimente antes de corrigir**
 
-O método `__repr__` define como uma estante aparece no painel. Leia Estante(2/3) como dois exemplares disponíveis de um total de três. Depois de executar, selecione o primeiro caso e avance até a primeira retirada. Na lista de chamadas, selecione Programa para comparar as estantes a e b lado a lado na memória.
+Execute o código inicial e abra o segundo caso. Há dois exemplares e alguém pede três. Em qual linha o saldo sai do intervalo permitido? Selecione **Programa** na lista de chamadas e compare `a` e `b`. O método `__repr__` ajuda a ler o painel. `Estante(2/3)` indica dois exemplares disponíveis de um total de três.
+
+**Recuse o pedido sem mexer no saldo**
+
+Corrija `retirar` e `devolver`. Cada método recebe um inteiro. Aceite apenas quantidades positivas que mantenham o saldo dentro dos limites. Se o pedido for válido, atualize o saldo e devolva `True`. Se precisar recusar, devolva `False` e deixe a estante como estava.
 
 :::shelves
 
-## Uma alteração por fora
+## Quem pode alterar o saldo?
 
-Tente escrever em `a.saldo` depois de criar a estante. Por que guardar a contagem em um campo interno ainda exige cuidado de quem mantém o código?
+Com `@property`, você pode ler `a.saldo` sem chamar um método com parênteses. Esta classe só define a leitura da propriedade. O que acontece se você tentar `a.saldo = 50` depois de criar a estante?
+
+Agora imagine alguém alterando `a._saldo` diretamente. Que verificação dos seus métodos essa pessoa deixaria de fazer?
 
 :::review

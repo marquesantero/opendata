@@ -8,16 +8,6 @@
     "options": [
       {
         "label": {
-          "pt": "Não, espere uma viagem nova.",
-          "en": "No, wait for a new trip."
-        },
-        "feedback": {
-          "pt": "Cada página da API local é uma lista de IDs de viagens imutáveis. cursor é o índice da próxima página, a partir de zero. saved contém IDs já confirmados. budget limita quantas páginas processar nesta execução.",
-          "en": "Each local API page is a list of immutable trip IDs. cursor is the next page index, starting at zero. saved holds committed IDs. budget limits the pages to process on this run."
-        }
-      },
-      {
-        "label": {
           "pt": "Sim, depois de conferir a página.",
           "en": "Yes, after checking the page."
         },
@@ -25,9 +15,19 @@
           "pt": "Uma página confirmada pode acrescentar zero viagens. Deixar o cursor nela cria um laço.",
           "en": "A committed page may add zero trips. Leaving the cursor there creates a loop."
         }
+      },
+      {
+        "label": {
+          "pt": "Não, espere uma viagem nova.",
+          "en": "No, wait for a new trip."
+        },
+        "feedback": {
+          "pt": "Imagine receber a mesma página na próxima execução. O que permitiria chegar à página seguinte?",
+          "en": "Imagine getting the same page on your next run. How would you ever reach the following page?"
+        }
       }
     ],
-    "correct": 1
+    "correct": 0
   },
   "bike-pages": {
     "type": "python",
@@ -87,8 +87,8 @@
           "en": "2 ['a', 'b', 'c']"
         },
         "hint": {
-          "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
-          "en": "Start with set(saved). Update the set before advancing the position."
+          "pt": "A viagem b aparece nas duas páginas. Conte à parte quantas páginas você leu e quantos IDs reuniu.",
+          "en": "Trip b appears on both pages. Count the pages you read separately from the IDs you collected."
         }
       },
       {
@@ -124,8 +124,8 @@
           "en": "3 ['a', 'b', 'c', 'd']"
         },
         "hint": {
-          "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
-          "en": "Start with set(saved). Update the set before advancing the position."
+          "pt": "O cursor já aponta para a terceira página. Recupere também as viagens das duas primeiras.",
+          "en": "The cursor already points to the third page. Bring back the trips from the first two pages too."
         }
       },
       {
@@ -162,8 +162,8 @@
           "en": "3 ['a', 'b', 'c', 'd']"
         },
         "hint": {
-          "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
-          "en": "Start with set(saved). Update the set before advancing the position."
+          "pt": "Todos os IDs já estão salvos. O que muda quando você confirma mais uma página conhecida?",
+          "en": "All IDs are already saved. What changes when you confirm another familiar page?"
         }
       },
       {
@@ -198,14 +198,14 @@
           "en": "1 ['a', 'b']"
         },
         "hint": {
-          "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
-          "en": "Start with set(saved). Update the set before advancing the position."
+          "pt": "A cota acabou antes da primeira chamada. Compare o estado de saída com o que você recebeu.",
+          "en": "The budget ran out before the first call. Compare your final state with what you received."
         }
       }
     ],
     "question": {
-      "pt": "A página só repete IDs salvos. O cursor avança?",
-      "en": "The page only repeats saved IDs. Should the cursor advance?"
+      "pt": "Quais informações você precisa guardar para retomar sem duplicar uma viagem?",
+      "en": "What do you need to save to resume without duplicating a trip?"
     },
     "hint": {
       "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
@@ -216,8 +216,8 @@
       "en": "If a and b already exist, a page with b and c adds only c."
     },
     "feedback": {
-      "pt": "Uma página confirmada pode acrescentar zero viagens. Deixar o cursor nela cria um laço.",
-      "en": "A committed page may add zero trips. Leaving the cursor there creates a loop."
+      "pt": "O cursor acompanha as páginas processadas. O conjunto de IDs acompanha as viagens distintas.",
+      "en": "The cursor tracks processed pages. The set of IDs tracks distinct trips."
     }
   },
   "review": {

@@ -1,14 +1,16 @@
 ## Uma linha interrompe o lote?
 
-O arquivo de viagens contém um documento JSON por linha. Um aparelho desligou durante a escrita. A equipe quer preservar os registros seguintes e saber qual linha pedir de volta.
+O arquivo de leituras contém um documento JSON por linha. Um aparelho desligou durante a escrita. A equipe quer preservar os registros seguintes e saber qual linha pedir de volta.
 
 Em JSON Lines cada linha pode ser analisada isoladamente. Em um documento JSON único com uma lista, um colchete perdido pode impedir a leitura de tudo. O laboratório recebe linhas da origem A.
 
 :::predict
 
-## No navegador
+## Separe os erros de leitura e de conteúdo
 
-Imprima o número de aceites e a lista de falhas na ordem recebida. Use A:linha:JSON para sintaxe inválida, A:linha:FIELD para objeto ausente ou sem bikes, A:linha:TYPE para valor que não seja inteiro não negativo. Comece em 1.
+Imprima a quantidade de registros aceitos e a lista de falhas na ordem de chegada. Numere as linhas a partir de 1. Se a linha 2 da origem A tiver um JSON incompleto, por exemplo, registre `A:2:JSON`.
+
+Use `FIELD` quando o JSON for válido, mas o resultado não for um objeto ou faltar a chave `bikes`. Com a chave presente, aceite apenas inteiros a partir de zero. Use `TYPE` nos demais casos, inclusive para booleanos e nulos.
 
 **Por que o erro aparece no meio?**
 
@@ -16,8 +18,8 @@ Experimente `json.loads('{}')` e `json.loads('{')` separadamente. O primeiro pro
 
 :::bike-json
 
-## Agora é com você
+## A linha 2 veio de qual arquivo?
 
-Conte os motivos com Counter e mostre que aceites e falhas somam o recebido. Repita com a origem B. Qual identificador precisa acompanhar a linha 2?
+Conte as falhas por motivo com `Counter`. Confira se a soma de registros aceitos e rejeitados bate com o total de linhas. Repita com a origem B. Qual identificador precisa acompanhar a linha 2?
 
 :::review

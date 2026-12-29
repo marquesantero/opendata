@@ -6,7 +6,7 @@ stations traz código único, saldo inicial e saldo final observado. changes tra
 
 :::predict
 
-## Teste sua solução
+## Reconstitua o saldo da estação
 
 Imprima uma lista de tuplas (código, resíduo) só para divergências, em ordem de código. Use None se faltar saldo final. Conserve estações sem movimentos.
 
@@ -16,7 +16,7 @@ No kit, `indicator=True` acrescenta a coluna _merge. Observe left_only, right_on
 
 :::bike-balance
 
-## Agora é com você
+## Investigue o que ficou sem explicação
 
 Refaça com groupby e merge no kit. Duplique a chave no cadastro, teste validate e entregue a lista de pendências com uma hipótese verificável para cada uma.
 

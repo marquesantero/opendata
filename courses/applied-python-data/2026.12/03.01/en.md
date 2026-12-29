@@ -6,7 +6,7 @@ The list simulates consecutive responses for one cursor, the API’s reading pos
 
 :::predict
 
-## In your browser
+## Count the requests
 
 Print status and call count. Retry only TIMEOUT. Stop at OK on receiving ids, even if empty, or FIELD if missing. Use PARTIAL if you run out of attempts or replies.
 
@@ -16,7 +16,7 @@ The simulator supplies recorded responses. To model a real API delay, record a o
 
 :::bike-api
 
-## Your turn
+## What should the on-call team know?
 
 Compare exhausting the budget with receiving a document without ids. What would you include in an on-call alert?
 

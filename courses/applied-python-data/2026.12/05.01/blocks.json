@@ -22,8 +22,18 @@
           "en": "No, drop all zeros."
         },
         "feedback": {
-          "pt": "A máscara é uma sequência de decisões, uma por posição. Só divida quando houver leitura e capacidade positiva. Em NumPy, shape mostra as dimensões e dtype informa como os valores são representados.",
-          "en": "A mask is a sequence of decisions, one per position. Divide only with a reading and positive capacity. In NumPy, shape gives the dimensions and dtype tells you how values are represented."
+          "pt": "Experimente dividir zero por quatro. Agora inverta a conta. Em qual delas falta um resultado definido?",
+          "en": "Try dividing zero by four. Now reverse the calculation. Which one has no defined result?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, com ocupação 1.0.",
+          "en": "Yes, with occupancy 1.0."
+        },
+        "feedback": {
+          "pt": "Quatro vagas livres significam que a estação está cheia ou vazia? Verifique se você calculou a fração livre ou a ocupada.",
+          "en": "Four spaces are free. Is the station full or empty? Check whether you calculated the free or occupied fraction."
         }
       }
     ],
@@ -76,8 +86,8 @@
           "en": "[0.5, None, 0.0]"
         },
         "hint": {
-          "pt": "Percorra zip(bikes, capacity). Verifique os dois valores antes da divisão.",
-          "en": "Loop over zip(bikes, capacity). Check both values before dividing."
+          "pt": "Compare a segunda e a terceira posição. Qual delas recebeu uma leitura do sensor?",
+          "en": "Compare the second and third positions. Which one got a reading from the sensor?"
         }
       },
       {
@@ -100,8 +110,8 @@
           "en": "[None, 0.25]"
         },
         "hint": {
-          "pt": "Percorra zip(bikes, capacity). Verifique os dois valores antes da divisão.",
-          "en": "Loop over zip(bikes, capacity). Check both values before dividing."
+          "pt": "Há uma leitura no primeiro horário, mas a capacidade cadastrada é zero. Confira quando a divisão acontece.",
+          "en": "The first slot has a reading but the recorded capacity is zero. Check when the division takes place."
         }
       },
       {
@@ -122,14 +132,14 @@
           "en": "[1.0]"
         },
         "hint": {
-          "pt": "Percorra zip(bikes, capacity). Verifique os dois valores antes da divisão.",
-          "en": "Loop over zip(bikes, capacity). Check both values before dividing."
+          "pt": "A estação está cheia. A saída pede uma fração. O que você obteria se multiplicasse por cem?",
+          "en": "The station is full. The output asks for a fraction. What would multiplying by a hundred give you?"
         }
       }
     ],
     "question": {
-      "pt": "Uma estação sem bicicletas, com quatro vagas, entra no cálculo?",
-      "en": "Does an empty four-space dock count?"
+      "pt": "Quais duas informações você precisa conferir em cada posição antes de dividir?",
+      "en": "Which two pieces of information do you need to check at each position before dividing?"
     },
     "hint": {
       "pt": "Percorra zip(bikes, capacity). Verifique os dois valores antes da divisão.",
@@ -140,8 +150,8 @@
       "en": "Three occupied spaces out of four give 0.75."
     },
     "feedback": {
-      "pt": "Zero no numerador é válido. Zero no denominador torna a razão indefinida.",
-      "en": "A zero numerator is valid. A zero denominator leaves the ratio undefined."
+      "pt": "A lista preserva a posição de cada estação. Quem lê o resultado consegue distinguir uma estação vazia de um cálculo impossível.",
+      "en": "Every station keeps its place in the list. Readers can tell an empty station from an undefined ratio."
     }
   },
   "review": {
@@ -151,8 +161,8 @@
       "en": "Check your reasoning"
     },
     "body": {
-      "pt": "O vetor de saída começa com NaN. A máscara permite escrever só nas posições válidas. O laço usa None para comunicar a mesma ausência. Compare as posições ausentes antes dos números.",
-      "en": "The output starts filled with NaN. The mask allows writes only at valid positions. The loop uses None for the same absence. Compare missing positions before numbers."
+      "pt": "A máscara inicial é [True, False, True, False]. O vetor out começa preenchido com NaN e recebe 0.5 e 0.0 nas posições válidas. Com quatro vagas na última posição, a fração passa a ser 0.25. O laço do navegador usa None onde o vetor usa NaN.",
+      "en": "The initial mask is [True, False, True, False]. The output array starts filled with NaN and receives 0.5 and 0.0 at the valid positions. With four spaces in the last position, the fraction there becomes 0.25. The browser loop uses None where the array uses NaN."
     }
   }
 }

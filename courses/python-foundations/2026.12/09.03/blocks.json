@@ -5,18 +5,8 @@
       "pt": "O terminal mostra (.venv). O que confirma qual Python iniciou o programa?",
       "en": "The prompt shows (.venv). What confirms which Python started the program?"
     },
-    "correct": 0,
+    "correct": 1,
     "options": [
-      {
-        "label": {
-          "pt": "O caminho em sys.executable",
-          "en": "The path in sys.executable"
-        },
-        "feedback": {
-          "pt": "É o executável do processo atual.",
-          "en": "It identifies the current process executable."
-        }
-      },
       {
         "label": {
           "pt": "O nome da pasta aberta",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "Vários interpretadores podem trabalhar na mesma pasta.",
           "en": "Several interpreters can work in the same folder."
+        }
+      },
+      {
+        "label": {
+          "pt": "O caminho em sys.executable",
+          "en": "The path in sys.executable"
+        },
+        "feedback": {
+          "pt": "É o executável do processo atual.",
+          "en": "It identifies the current process executable."
         }
       }
     ]

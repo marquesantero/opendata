@@ -1,12 +1,12 @@
 ## Quatro mensagens e uma estação silenciosa
 
-O contador de mensagens está verde. Um replay repetiu uma viagem e um código desconhecido apareceu. Ainda há uma estação que não respondeu.
+O contador de mensagens está verde. A estação A enviou a mesma leitura duas vezes e chegou uma mensagem com um código desconhecido. Ainda há uma estação que não respondeu.
 
 Cada par contém estação e minutos de atraso para um único horário previsto. Primeiro separe códigos órfãos. Depois marque repetições de estações conhecidas. Só a primeira mensagem conhecida entra no cálculo de atraso.
 
 :::predict
 
-## No navegador
+## Quem respondeu e quem ficou de fora?
 
 Imprima quatro contagens em ordem. Órfãs, duplicadas, atrasadas acima de limit e estações silenciosas. Atraso igual ao limite é aceitável.
 
@@ -16,7 +16,7 @@ Uma leitura feita às 08h e recebida às 08h08 tem atraso de oito minutos. Atras
 
 :::bike-lag
 
-## Agora é com você
+## Mesmo volume, cobertura diferente
 
 Crie dois lotes com a mesma quantidade de mensagens e coberturas diferentes. Escreva uma decisão de publicação com o nome das estações afetadas e a próxima ação.
 

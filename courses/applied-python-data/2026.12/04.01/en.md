@@ -6,7 +6,7 @@ In SQL, SELECT picks the output, WHERE filters rows and GROUP BY forms groups. J
 
 :::predict
 
-## In your browser
+## Pass the station ID as a parameter
 
 The example creates a disposable SQLite database. Run it and add WHERE station = ? to the query. Pass (target,) as the second argument to execute. Print only the count, including codes with an apostrophe.
 
@@ -16,7 +16,7 @@ In `execute("SELECT ? + ?", (2, 3))` the question marks stand in for values. The
 
 :::bike-sql
 
-## Your turn
+## Which stations disappear when you group?
 
 Compare rows transferred with SELECT station FROM trips. Then group by station and explain why a station without trips disappears.
 

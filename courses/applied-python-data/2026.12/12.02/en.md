@@ -6,7 +6,7 @@ Each row contains local date, station, slot and revision. A partition covers one
 
 :::predict
 
-## In your browser
+## Find the days that changed
 
 Print unique affected dates in order. history has one revision per key. Compare patch with updated state at each row.
 
@@ -16,7 +16,7 @@ Imagine May corrections arriving in June. List arrival dates on one sheet and ch
 
 :::bike-impact
 
-## Your turn
+## What if the report uses seven days of history?
 
 What if the report included a seven-day moving average? Record which dependency changes.
 

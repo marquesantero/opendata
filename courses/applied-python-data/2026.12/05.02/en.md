@@ -6,7 +6,7 @@ Broadcasting combines a (3, 2) matrix with a (2,) vector. The last dimensions ma
 
 :::predict
 
-## In your browser
+## Follow each station’s adjustment
 
 Print a new matrix by adding adjust to every row. Preserve matrix. Run the rectangular case to catch an axis swap.
 
@@ -16,7 +16,7 @@ In `matrix[:, 0]` the first selector takes all rows. The second picks the first 
 
 :::bike-axis
 
-## Your turn
+## Can a slice change the original array?
 
 In tables.py change an element of a NumPy slice and then of a copy. Print the original matrix after each edit. Repeat with a nested list.
 

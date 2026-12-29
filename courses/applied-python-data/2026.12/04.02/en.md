@@ -6,7 +6,7 @@ Group charges by trip before joining. A transaction bundles both writes. In SQLi
 
 :::predict
 
-## In your browser
+## Count each trip once
 
 If stop is true, roll back before inserting charges. Otherwise commit both writes. Print fetchall() with station, trips and cents in station order. Repair the starter query.
 
@@ -16,7 +16,7 @@ Before joining, run `SELECT id, COUNT(*) FROM fees GROUP BY id`. Find the trip w
 
 :::bike-join
 
-## Your turn
+## What remained after the rollback?
 
 Remove the inner aggregation. Which measure changes first? Also run the interruption and check what remains visible.
 

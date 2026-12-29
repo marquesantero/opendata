@@ -6,7 +6,7 @@ O marcador guarda o índice da próxima página. Só o avance depois da confirma
 
 :::predict
 
-## No navegador
+## Interrompa a confirmação de uma página
 
 Cada página contém um valor a somar. Imprima o cursor confirmado e a soma de todas as páginas confirmadas, inclusive as anteriores ao início desta execução.
 
@@ -16,7 +16,7 @@ Confirme a primeira página. Leia a segunda e simule a queda antes de confirmar.
 
 :::bike-commit
 
-## Agora é com você
+## Recupere o relatório pelo manifesto
 
 Use o kit para interromper depois de escrever o Parquet. Leia o manifesto antes da retomada. Compare a saída recuperada com uma reconstrução completa.
 

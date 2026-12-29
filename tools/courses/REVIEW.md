@@ -2,6 +2,24 @@
 
 Registre no PR o curso, a edição, a unidade e o resultado observado. Use exemplos fictícios. O autor prepara o rascunho e o mantém em revisão até receber a conferência técnica e pedagógica. O status no arquivo registra a decisão editorial. A validação automática não comprova aprovação humana.
 
+## Como revisar a condução da aula
+
+Consulte os [exemplos do guia editorial](../../docs/guia-editorial.md#como-uma-aula-do-open-data-deve-soar). Leia a aula uma vez como estudante em cada idioma. Registre em qual etapa precisou de informação que ainda não estava disponível.
+
+- [ ] Qual decisão a pessoa consegue tomar com os dados que vê? Confira se horários, unidades, nomes e quantidades batem entre a história, o painel, a entrada e a saída.
+- [ ] Qual erro de raciocínio cada alternativa representa? Marque as incorretas e tente de novo. A mensagem aponta algo concreto que vale rever?
+- [ ] Faça o programa acertar um caso e errar outro. Abra a pista do caso que falhou. Ela ajuda a investigar aquele dado sem pressupor a causa do erro?
+- [ ] No kit local, o aluno sabe onde executar o comando, o que procurar na saída e quais diferenças em relação ao navegador são intencionais?
+- [ ] Mude uma regra ou um dado antes de abrir a conferência. Anote uma resposta aceitável e a evidência necessária para justificá-la. Se houver entrega, é possível distinguir os exemplos resolvidos do que falta entregar?
+
+### O que a verificação automática cobre
+
+Execute `node tools/courses/check-editorial.mjs` na raiz ou rode `make check`. O [verificador](check-editorial.mjs) percorre as edições compiladas em PT e EN. Conta unidades, oficinas adaptadas, escolhas, questões binárias e casos com pistas. As oficinas incorporadas têm seus próprios controles e ficam fora da inspeção interna. Os editores sem casos individuais ficam fora da contagem de pistas.
+
+O teste sinaliza cópia literal de um parágrafo na resposta de uma escolha, repetição da pergunta ou do acerto no editor e pistas idênticas dentro do mesmo programa. A comparação normaliza espaços, maiúsculas e Unicode. Uma sequência de 12 ou mais respostas binárias estritamente alternadas também pede revisão. Esse limiar é uma convenção de manutenção para detectar padrões longos. Não há meta de quantidade de opções, divisão de acertos por posição ou tamanho de texto.
+
+Uma formulação diferente pode continuar dando a mesma pista. Leia as mensagens lado a lado e confira os exemplos no navegador. O teste não determina se a explicação está correta, se as traduções têm o mesmo sentido ou se o aluno consegue trabalhar sem ajuda.
+
 ## Revisão técnica
 
 - [ ] Conferir autoria, licença e origem de cada recurso. A referência inclui versão. Identificadores e pré-requisitos permanecem válidos.

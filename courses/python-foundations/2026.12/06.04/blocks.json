@@ -5,18 +5,8 @@
       "pt": "Qual mensagem ajuda a corrigir o pedido sem expor sua referência?",
       "en": "Which message helps fix a request without exposing its reference?"
     },
-    "correct": 1,
+    "correct": 0,
     "options": [
-      {
-        "label": {
-          "pt": "Registro rejeitado",
-          "en": "Record rejected"
-        },
-        "feedback": {
-          "pt": "O suporte ainda teria que procurar a linha e a coluna.",
-          "en": "Support would still need to find the row and field."
-        }
-      },
       {
         "label": {
           "pt": "Linha 2 · quantidade inválida",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "Informa a posição e o campo.",
           "en": "It gives the position and the field."
+        }
+      },
+      {
+        "label": {
+          "pt": "Registro rejeitado",
+          "en": "Record rejected"
+        },
+        "feedback": {
+          "pt": "O suporte ainda teria que procurar a linha e a coluna.",
+          "en": "Support would still need to find the row and field."
         }
       }
     ]

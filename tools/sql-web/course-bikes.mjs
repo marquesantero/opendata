@@ -58,7 +58,15 @@ try{
       await go(lang,id,1)
       await p.waitForFunction(title=>document.querySelector('.lesson h2')?.textContent===title,parts[0].body)
       const prediction=parts.find(b=>b.type==='choice')
-      await p.locator('[data-activity="predict"] button').nth(prediction.correct).click()
+      const quiz=p.locator('[data-activity="predict"]')
+      for(const [i,opt] of prediction.options.entries()){
+        if(i===prediction.correct)continue
+        await quiz.locator('button').nth(i).click()
+        assert.ok((await quiz.locator('.retry').textContent()).includes(opt.feedback),lang+' '+id+' option '+i)
+        await fit()
+      }
+      await quiz.locator('button').nth(prediction.correct).click()
+      assert.ok((await quiz.locator('.right').textContent()).includes(prediction.options[prediction.correct].feedback))
       await fit()
       await go(lang,id,2)
       await p.click('.editorTools button')
@@ -93,9 +101,20 @@ try{
         assert.equal(await p.locator('.bikeRow span').first().innerText(),'2')
         assert.match(await p.innerText('.bikeDemo p'),/revis.*2/)
         await audit()
-        await run("print([])",false)
+      }
+      // Produce a normal but incorrect output, so every case shows its own hint.
+      await run(id==='01.01'?task.starter.replace('count == 0','not count'):'print("?")',false)
+      if(id==='01.01'){
+        assert.equal(await p.locator('.programPair pre').first().textContent(),'3 2')
+        await run('print("?")',false)
+      }
+      for(const [i,c] of task.scenarios.entries()){
+        await p.locator('.caseTabs button').nth(i).click()
+        assert.ok((await p.locator('.programDisplay').textContent()).includes(c.hint),lang+' '+id+' hint '+i)
+        await fit()
       }
       await run(answers[id+'/'+task.id],true)
+      assert.ok((await output()).includes(task.feedback))
       for(const [i,c] of task.scenarios.entries()){
         await p.locator('.caseTabs button').nth(i).click()
         assert.equal(await p.locator('.programPair pre').first().textContent(),c.expected)

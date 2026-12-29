@@ -12,14 +12,14 @@
           "en": "Yes, if the total matches."
         },
         "feedback": {
-          "pt": "Cada par contém estação e minutos de atraso para um único horário previsto. Primeiro separe códigos órfãos. Depois marque repetições de estações conhecidas. Só a primeira mensagem conhecida entra no cálculo de atraso.",
-          "en": "Each pair contains station and delay in minutes for a single expected slot. Separate orphan codes first. Then flag repeats of known stations. Only the first known message counts toward delay."
+          "pt": "Se o código X chegar no lugar de C, quem pode afirmar que o sensor de C respondeu?",
+          "en": "If ID X arrives instead of C, what evidence do you have that C reported in?"
         }
       },
       {
         "label": {
-          "pt": "Não.",
-          "en": "No."
+          "pt": "Não, ainda falta uma estação cadastrada.",
+          "en": "No, a registered station is still missing."
         },
         "feedback": {
           "pt": "Só o cadastro informa quem deveria responder.",
@@ -92,8 +92,8 @@
           "en": "1 1 1 1"
         },
         "hint": {
-          "pt": "Use um conjunto para códigos conhecidos já vistos. Conte o que falta no final.",
-          "en": "Keep a set of known codes already seen. Count missing ones at the end."
+          "pt": "Marque X como desconhecida e circule só a primeira mensagem de A. Qual estação do cadastro ainda falta?",
+          "en": "Mark X as unknown and circle only the first message from A. Which registered station is still missing?"
         }
       },
       {
@@ -118,8 +118,8 @@
           "en": "0 0 0 0"
         },
         "hint": {
-          "pt": "Use um conjunto para códigos conhecidos já vistos. Conte o que falta no final.",
-          "en": "Keep a set of known codes already seen. Count missing ones at the end."
+          "pt": "A mensagem chegou no último minuto permitido. Releia a regra para o instante exato do limite.",
+          "en": "The message arrived at the last permitted minute. Check what the rule says about the exact cutoff."
         }
       },
       {
@@ -140,14 +140,14 @@
           "en": "0 0 0 2"
         },
         "hint": {
-          "pt": "Use um conjunto para códigos conhecidos já vistos. Conte o que falta no final.",
-          "en": "Keep a set of known codes already seen. Count missing ones at the end."
+          "pt": "Mesmo sem mensagens, o cadastro indica de quem a equipe esperava resposta. Comece por essa lista.",
+          "en": "Even with no messages, the directory tells you who should have reported. Start with that list."
         }
       }
     ],
     "question": {
-      "pt": "Um código fora do cadastro cobre uma estação ausente?",
-      "en": "Can an unknown code cover a missing station?"
+      "pt": "Qual é a primeira mensagem de cada estação conhecida e quanto tempo ela levou para chegar?",
+      "en": "Which message came first for each registered station, and how late was it?"
     },
     "hint": {
       "pt": "Use um conjunto para códigos conhecidos já vistos. Conte o que falta no final.",
@@ -158,8 +158,8 @@
       "en": "A late message still documents contact. Measure timeliness separately."
     },
     "feedback": {
-      "pt": "Só o cadastro informa quem deveria responder.",
-      "en": "Only the directory tells us who should reply."
+      "pt": "Agora a equipe pode investigar separadamente uma falha de cadastro, uma repetição, um atraso e uma estação sem resposta.",
+      "en": "The team can now investigate an unknown ID, a duplicate, a delay and a silent station separately."
     }
   },
   "review": {

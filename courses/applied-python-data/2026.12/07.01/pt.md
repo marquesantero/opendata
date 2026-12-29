@@ -6,7 +6,7 @@ Um esquema declara tipos e campos anuláveis. Neste exercício a coluna aceita i
 
 :::predict
 
-## No navegador
+## Separe ausências e valores inválidos
 
 Imprima duas listas, os valores aceitos na ordem de entrada, incluindo None, e as posições rejeitadas a partir de 1. Rejeite booleanos.
 
@@ -16,7 +16,7 @@ Em `pa.field("bikes", pa.int16())` o tipo permite valores negativos. Nossa regra
 
 :::bike-schema
 
-## Agora é com você
+## Confira o que chegou ao Parquet
 
 Abra o esquema em storage.py. Tente gravar os dados brutos de junho. Depois grave a coluna normalizada e compare contagem de nulos e registros rejeitados.
 

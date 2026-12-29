@@ -1,23 +1,29 @@
-## Final project · The nine o’clock report
+## Final project · The 9 AM report
 
-At nine dispatch decides where to send the van. You receive a directory, history and correction pages. Report shift conditions and explain where evidence is still insufficient.
+At 9 AM, dispatch needs to decide where to send the van. One station sent several messages about the same time slot. Another was silent all morning. Can the team have the same confidence in both bike counts?
 
-In the editor process one day with four slots per station. Each event contains code, slot from 0 to 3, revision and stock. Keep the highest revision per key. Ignore unknown codes. Also record rejects in the kit.
+You have a station directory and four scheduled slots per station. Each event gives the station ID, a slot index from 0 to 3, a revision and a bike count. Start by deciding what should appear in the report even if no messages arrive.
 
 :::predict
 
-## Test your solution
+## Follow a correction before writing code
 
-Print tuples sorted by code in a list with code, received readings, zeros and decision. Use PASS for at least three of four readings and HOLD otherwise. Equal revisions always carry identical values.
+Advance to the third event in the panel. Write down how many slots at A have readings and how many show zero bikes. Move forward one event and count again. Before opening the fifth event, decide what should happen if an old version arrives again.
 
-**Follow the replay**
+**The reporting rule**
 
-Before writing, advance to event three in the panel. Count zeros at A. Compare events four and five and decide which one should survive. In the next case check why 7 and 007 give different results.
+For each station and slot, keep the count with the highest revision. Equal revisions carry the same count. In the editor, ignore IDs outside the directory. In the kit, record those rejections for investigation.
+
+Print a list of tuples sorted by station ID. Each tuple contains the ID, slots with readings, slots with zero bikes and the decision. Use `PASS` for at least three readings and `HOLD` otherwise. The decision tells you whether you have enough data to publish that station’s report.
 
 :::bike-report
 
-## Your turn
+## Hand over to the next shift
 
-Finish the handoff on your computer. Follow D12 in the kit. Include code, contract, Parquet files, SQL query, gaps, tests and recovery instructions. Hand the folder to someone else and request a new correction.
+Suppose the team raises the minimum to four readings. Which station changes status in the first case? Explain how that can happen without a single bike moving.
+
+The editor tests cover one day. To finish the project, follow D12 in the local kit. Include your code, data contract, Parquet files, SQL query, gaps in coverage, tests and instructions for resuming an interrupted run.
+
+Choose a new correction and write down the expected result. Rebuild the report in a clean folder using only your instructions. Record what changed and what stayed intact. When you can, ask someone else to repeat the test.
 
 :::review

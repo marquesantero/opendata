@@ -6,7 +6,7 @@ Cada linha traz dia local, estação, horário, revisão. Uma partição corresp
 
 :::predict
 
-## No navegador
+## Descubra quais dias mudaram
 
 Imprima os dias afetados, únicos e em ordem. history tem uma revisão por chave. Compare patch com o estado atualizado a cada linha.
 
@@ -16,7 +16,7 @@ Imagine a atualização de maio chegando em junho. Guarde em uma folha os dias d
 
 :::bike-impact
 
-## Agora é com você
+## E se o relatório usar sete dias de histórico?
 
 Qual seria o impacto se o relatório incluísse uma média móvel de sete dias? Registre a dependência que muda.
 

@@ -6,7 +6,7 @@ stations contains a unique code, opening stock and observed closing stock. chang
 
 :::predict
 
-## Test your solution
+## Reconstruct the closing count
 
 Print a list of (code, residual) tuples only for exceptions, sorted by code. Use None for a missing closing stock. Keep stations with no movements.
 
@@ -16,7 +16,7 @@ In the kit `indicator=True` adds the _merge column. Look for left_only, right_on
 
 :::bike-balance
 
-## Your turn
+## Investigate each unexplained difference
 
 Repeat with groupby and merge in the kit. Duplicate a directory key, test validate and submit exceptions with one testable hypothesis each.
 

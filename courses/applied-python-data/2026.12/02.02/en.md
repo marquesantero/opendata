@@ -1,14 +1,16 @@
 ## Should one line stop the batch?
 
-The trip file contains one JSON document per line. A device lost power while writing. The team needs the following records and wants to know which line to request again.
+The sensor file contains one JSON document per line. A device lost power while writing. The team needs the following records and wants to know which line to request again.
 
 In JSON Lines you can parse each line independently. In a single JSON array a missing bracket can prevent the entire file from loading. The lab receives lines from source A.
 
 :::predict
 
-## In your browser
+## Tell parsing errors from invalid data
 
-Print the accepted count and the ordered list of issues. Use A:line:JSON for syntax, A:line:FIELD for a non-object or missing bikes and A:line:TYPE for anything other than a nonnegative integer. Start at 1.
+Print the number of accepted records and a list of issues in the order they arrived. Number the lines from 1. For example, if line 2 from source A contains incomplete JSON, record `A:2:JSON`.
+
+Use `FIELD` when the JSON is valid but the result is not an object or the `bikes` key is missing. When the key is present, accept only integers from zero up. Use `TYPE` for other values, including booleans and nulls.
 
 **Why does it fail midway?**
 
@@ -16,8 +18,8 @@ Try `json.loads('{}')` and `json.loads('{')` separately. The first produces an e
 
 :::bike-json
 
-## Your turn
+## Which file did line 2 come from?
 
-Count reasons with Counter and show that accepted and rejected counts add up to intake. Repeat with source B. What must accompany line 2?
+Use `Counter` to count failures by reason. Check that accepted and rejected records add up to the number of lines. Repeat with source B. What must accompany line 2?
 
 :::review

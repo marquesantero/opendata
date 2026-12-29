@@ -1,23 +1,31 @@
 ## A estação ficou vazia?
 
-Às oito, Lia encontra o bicicletário vazio. Na central, alguém diz que não houve retiradas na última hora. As duas histórias podem ser verdadeiras. Como você verificaria?
+Às 08h15, Lia chega à estação 007 e encontra o bicicletário vazio. Às 08h30, um colega pergunta se ainda vale a pena ir até lá. Você abre o painel e vê um ponto de interrogação. O que responderia?
 
-Uma viagem registra uma saída. Uma leitura registra quantas bicicletas estavam disponíveis naquele instante. Na estação 007 esperamos uma leitura a cada 15 minutos a partir das 08h. Zero é uma contagem. None indica que o sinal faltou.
+A estação deveria enviar uma **leitura** a cada 15 minutos. Cada leitura diz quantas bicicletas havia naquele instante. Às 08h havia duas. Quinze minutos depois, o sensor enviou zero.
+
+Às 08h30 faltou sinal. Na lista de Python, esse horário aparece como `None`. Às 08h45 chegou uma nova leitura, com uma bicicleta.
 
 :::predict
 
-## No navegador
+## Compare 08h15 e 08h30
 
-Percorra os horários no painel. Depois rode o exemplo. A primeira saída conta leituras recebidas. A segunda conta os zeros. Troque a condição por “if not count” e procure o primeiro caso em que a conclusão muda.
+No painel, selecione os dois horários. Em qual deles você poderia avisar ao seu colega que a estação estava vazia?
 
-**Antes de começar**
+**Acompanhe os dois contadores**
 
-O editor já recebe os dados de cada caso. Use **Executar** para testar todos. Clique em uma saída e avance linha por linha. O botão de download salva o código e os dados do caso escolhido. A partir de D05, o README do kit conduz a parte com bibliotecas.
+O editor já recebe a lista `stock` de cada caso. Clique em **Executar**. No primeiro caso, a saída `3 1` indica três leituras recebidas e uma delas com zero bicicletas. Avance pelo código e veja o que acontece com `seen` e `empty` quando o laço chega a `None`.
+
+**Experimente um atalho**
+
+Troque apenas `if count == 0:` por `if not count:`. Antes de executar de novo, preveja o que vai acontecer no caso **Sem sinal**. O Python considera tanto zero quanto `None` falsos nessa condição. Que aviso equivocado isso poderia gerar? Restaure a comparação e confira os três casos.
 
 :::bike-stock
 
-## Agora é com você
+## O que você diria à equipe?
 
-Descreva uma linha da tabela diária com estação, data, leituras previstas, recebidas e zeros. Anote três perguntas que essa tabela deixa em aberto.
+Anote uma linha do relatório diário com estação, data, horários previstos, leituras recebidas e leituras com zero bicicletas. O botão de download permite guardar o código e os dados do caso selecionado. Para as atividades fora do navegador, baixe o kit na página do curso e siga o README.
+
+Um colega escreveu que a estação ficou vazia por meia hora. Quais horários sustentam essa conclusão? Reescreva o aviso com o que você conseguiu confirmar.
 
 :::review

@@ -6,7 +6,7 @@ Cada linha traz chave do horário, revisão inteira e saldo. A chave já reúne 
 
 :::predict
 
-## No navegador
+## Qual revisão deve ficar?
 
 Combine saved e incoming. Imprima uma lista de pares (chave, saldo) em ordem de chave. Guarde a revisão ao comparar, mesmo sem exibi-la.
 
@@ -16,7 +16,7 @@ Na planilha de controle, separe o momento da leitura do instante de chegada. Esc
 
 :::bike-revision
 
-## Agora é com você
+## Dois saldos para a mesma revisão
 
 Em network.py, altere o valor sem mudar a revisão. Observe a falha e explique por que escolher o maior saldo introduziria viés.
 

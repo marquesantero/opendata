@@ -240,8 +240,8 @@
           "en": "Last seat"
         },
         "hint": {
-          "pt": "Na primeira linha, use o saldo a cada chamada. Na segunda, teste o alvo com as vagas iniciais.",
-          "en": "For the first line, use the remaining seats on each call. For the second, test the target against the initial seats."
+          "pt": "O grupo de três chega primeiro. Mesmo com cinco vagas, qual é o maior grupo permitido nesta saída?",
+          "en": "The group of three arrives first. Even with five seats available, what is the largest group allowed on this trip?"
         },
         "expected": {
           "pt": "([2, 1], 2)\nTrue",
@@ -259,8 +259,8 @@
           "en": "No requests"
         },
         "hint": {
-          "pt": "Na primeira linha, use o saldo a cada chamada. Na segunda, teste o alvo com as vagas iniciais.",
-          "en": "For the first line, use the remaining seats on each call. For the second, test the target against the initial seats."
+          "pt": "Com a fila vazia, o saldo inicial fica intacto. A segunda linha ainda testa um grupo de três.",
+          "en": "With an empty queue, the initial seat count stays intact. The second line still tests a group of three."
         },
         "expected": {
           "pt": "([], 5)\nFalse",
@@ -282,8 +282,8 @@
           "en": "First refusal"
         },
         "hint": {
-          "pt": "Na primeira linha, use o saldo a cada chamada. Na segunda, teste o alvo com as vagas iniciais.",
-          "en": "For the first line, use the remaining seats on each call. For the second, test the target against the initial seats."
+          "pt": "A recusa do grupo de seis deixa quatro lugares. Confira o saldo após cada dupla.",
+          "en": "Turning away six leaves four seats. Check how many remain after each pair."
         },
         "expected": {
           "pt": "([2, 2], 0)\nTrue",
@@ -304,8 +304,8 @@
           "en": "Full boat"
         },
         "hint": {
-          "pt": "Na primeira linha, use o saldo a cada chamada. Na segunda, teste o alvo com as vagas iniciais.",
-          "en": "For the first line, use the remaining seats on each call. For the second, test the target against the initial seats."
+          "pt": "Um grupo pequeno ainda precisa de lugar no barco. Quantas vagas havia no início?",
+          "en": "Even a small group needs a seat. How many seats were free at the start?"
         },
         "expected": {
           "pt": "([], 0)\nFalse",
@@ -328,8 +328,8 @@
           "en": "New target"
         },
         "hint": {
-          "pt": "Na primeira linha, use o saldo a cada chamada. Na segunda, teste o alvo com as vagas iniciais.",
-          "en": "For the first line, use the remaining seats on each call. For the second, test the target against the initial seats."
+          "pt": "Na segunda linha, teste o grupo de três com as seis vagas iniciais. Qual regra ainda o impede de embarcar?",
+          "en": "On the second line, test a group of three against the original six seats. Which rule still keeps them from boarding?"
         },
         "expected": {
           "pt": "([2, 1, 2], 1)\nFalse",

@@ -12,8 +12,8 @@
           "en": "The 1st."
         },
         "feedback": {
-          "pt": "Cada valor traz o próprio deslocamento. fromisoformat lê esse dado. astimezone muda o relógio sem mudar o instante. Aqui usamos um fuso fixo em horas inteiras e fechamos o dia à meia-noite local.",
-          "en": "Each timestamp carries an offset. fromisoformat reads it. astimezone changes the clock while preserving the instant. Here we use a fixed whole-hour offset and close the day at local midnight."
+          "pt": "Volte três horas a partir das 03h. Ao chegar exatamente à meia-noite, confira a data no calendário.",
+          "en": "Count back three hours from 3 AM. At exactly midnight, check the calendar date."
         }
       },
       {
@@ -74,8 +74,8 @@
           "en": "1"
         },
         "hint": {
-          "pt": "Aplique .astimezone(zone) ao resultado de fromisoformat.",
-          "en": "Apply .astimezone(zone) to the result of fromisoformat."
+          "pt": "Os instantes estão separados por um minuto. Escreva a hora local de cada lado da meia-noite.",
+          "en": "The timestamps are a minute apart. Write down the local time on either side of midnight."
         }
       },
       {
@@ -96,8 +96,8 @@
           "en": "2"
         },
         "hint": {
-          "pt": "Aplique .astimezone(zone) ao resultado de fromisoformat.",
-          "en": "Apply .astimezone(zone) to the result of fromisoformat."
+          "pt": "O segundo horário já vem com +02:00. Confira se você aplicou o deslocamento duas vezes.",
+          "en": "The second timestamp already has a +02:00 offset. Did you apply it twice?"
         }
       },
       {
@@ -115,14 +115,14 @@
           "en": "0"
         },
         "hint": {
-          "pt": "Aplique .astimezone(zone) ao resultado de fromisoformat.",
-          "en": "Apply .astimezone(zone) to the result of fromisoformat."
+          "pt": "Comece com o total que você mostraria antes de ler a primeira viagem.",
+          "en": "Start with the count you would show before reading the first trip."
         }
       }
     ],
     "question": {
-      "pt": "Às 03h00 UTC do dia 2, qual dia começa em UTC−3?",
-      "en": "At 03:00 UTC on the 2nd, which day starts in UTC−3?"
+      "pt": "O que se perde se você extrair a data antes de mudar de fuso?",
+      "en": "What information do you lose if you take the date before changing time zones?"
     },
     "hint": {
       "pt": "Aplique .astimezone(zone) ao resultado de fromisoformat.",
@@ -133,8 +133,8 @@
       "en": "00:30 at UTC+2 is 22:30 UTC the previous day."
     },
     "feedback": {
-      "pt": "O início entra no novo dia. O mesmo instante nunca pertence a dois dias.",
-      "en": "The start belongs to the new day. No instant belongs to two days."
+      "pt": "Seu recorte acompanha a meia-noite da estação mesmo quando a origem registra outro fuso.",
+      "en": "Your daily count follows midnight at the station even when the source uses a different time zone."
     }
   },
   "review": {

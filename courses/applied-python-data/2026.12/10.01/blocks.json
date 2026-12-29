@@ -22,8 +22,8 @@
           "en": "No, it must exceed 75%."
         },
         "feedback": {
-          "pt": "Cobertura é o número de leituras recebidas dividido pelo número esperado. O threshold é a cobertura mínima em porcentagem. Abaixo dele, retenha o relatório. Todos os casos têm horários previstos.",
-          "en": "Coverage is readings received divided by readings expected. The threshold is the minimum coverage percentage. Hold the report below it. Every case has scheduled slots."
+          "pt": "A equipe combinou um mínimo de 75%. Qual é a diferença entre atingir o mínimo e ficar acima dele?",
+          "en": "The team agreed on a minimum of 75%. How does meeting the minimum differ from exceeding it?"
         }
       }
     ],
@@ -73,8 +73,8 @@
           "en": "3 PASS"
         },
         "hint": {
-          "pt": "Compare received * 100 com threshold * len(stock).",
-          "en": "Compare received * 100 against threshold * len(stock)."
+          "pt": "A conta dá exatamente 75%. Confira se o operador escolhido aceita a igualdade.",
+          "en": "The rate is exactly 75%. Check whether your comparison includes equality."
         }
       },
       {
@@ -96,8 +96,8 @@
           "en": "0 HOLD"
         },
         "hint": {
-          "pt": "Compare received * 100 com threshold * len(stock).",
-          "en": "Compare received * 100 against threshold * len(stock)."
+          "pt": "Os quatro horários estavam previstos. Quantos deles receberam uma leitura de fato?",
+          "en": "All four slots were scheduled. How many actually received a reading?"
         }
       },
       {
@@ -119,14 +119,14 @@
           "en": "3 HOLD"
         },
         "hint": {
-          "pt": "Compare received * 100 com threshold * len(stock).",
-          "en": "Compare received * 100 against threshold * len(stock)."
+          "pt": "O zero conta como resposta. Mesmo assim, qual horário falta para chegar a 100%?",
+          "en": "Zero counts as a response. Even so, which slot is missing for 100% coverage?"
         }
       }
     ],
     "question": {
-      "pt": "Com três de quatro leituras e threshold de 75%, o relatório passa?",
-      "en": "With three of four readings and a threshold of 75%, does the report pass?"
+      "pt": "Se o threshold mudar, qual parte do resultado deve continuar igual?",
+      "en": "If the threshold changes, which part of the result should stay the same?"
     },
     "hint": {
       "pt": "Compare received * 100 com threshold * len(stock).",
@@ -137,8 +137,8 @@
       "en": "Zero bikes counts as a received signal."
     },
     "feedback": {
-      "pt": "A igualdade passa na regra combinada. Mudar o operador muda a decisão.",
-      "en": "Equality passes under this rule. Changing the operator changes the decision."
+      "pt": "A contagem mostra a evidência disponível. A regra de publicação decide se essa evidência basta.",
+      "en": "The count shows how much evidence you have. The release rule decides whether it is enough."
     }
   },
   "review": {

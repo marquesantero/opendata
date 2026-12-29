@@ -6,7 +6,7 @@ Cada página da API local é uma lista de IDs de viagens imutáveis. cursor é o
 
 :::predict
 
-## Teste sua solução
+## Simule uma queda entre a leitura e a confirmação
 
 Imprima o próximo cursor e a lista ordenada dos IDs únicos após processar até budget páginas. Pare no fim da lista. No kit, rode collect.py e reproduza a interrupção com o arquivo de estado.
 
@@ -16,7 +16,7 @@ No painel, leia a página e simule a queda antes de confirmar. Veja qual cursor 
 
 :::bike-pages
 
-## Agora é com você
+## Compare a retomada com a execução completa
 
 Compare a execução completa com duas execuções separadas. Faça o coletor reler a última página. Anote cursores, IDs e total. Em que ponto seria perigoso encerrar o processo?
 

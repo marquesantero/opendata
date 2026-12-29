@@ -8,16 +8,6 @@
     "options": [
       {
         "label": {
-          "pt": "Duas.",
-          "en": "Two."
-        },
-        "feedback": {
-          "pt": "Cada linha traz dia local, estação, horário, revisão. Uma partição corresponde a um dia. Uma revisão nova ou uma chave inédita afeta o dia do evento. Repetições e revisões antigas não mudam o relatório.",
-          "en": "Each row contains local date, station, slot and revision. A partition covers one day. A higher revision or new key affects the event day. Replays and older revisions leave the report unchanged."
-        }
-      },
-      {
-        "label": {
           "pt": "Uma.",
           "en": "One."
         },
@@ -25,9 +15,19 @@
           "pt": "Uma reconstrução usa todas as mudanças válidas do dia.",
           "en": "One rebuild incorporates all valid changes for that day."
         }
+      },
+      {
+        "label": {
+          "pt": "Duas.",
+          "en": "Two."
+        },
+        "feedback": {
+          "pt": "A lista organiza o trabalho por dia. Que informação nova a segunda cópia acrescentaria à reconstrução?",
+          "en": "The work list is organized by day. What new information would the second copy add to the rebuild?"
+        }
       }
     ],
-    "correct": 1
+    "correct": 0
   },
   "bike-impact": {
     "type": "python",
@@ -88,8 +88,8 @@
           "en": "['2026-05-01']"
         },
         "hint": {
-          "pt": "Use uma tupla de três campos como chave e um conjunto de dias.",
-          "en": "Use a three-field tuple as key and a set of dates."
+          "pt": "A segunda correção tem a mesma chave e revisão da primeira. Verifique quando a data entra na lista.",
+          "en": "Both corrections share a key and revision. Check when the date enters the work list."
         }
       },
       {
@@ -120,8 +120,8 @@
           "en": "[]"
         },
         "hint": {
-          "pt": "Use uma tupla de três campos como chave e um conjunto de dias.",
-          "en": "Use a three-field tuple as key and a set of dates."
+          "pt": "A versão 3 já está publicada. O que a versão 2 mudaria no estado atual?",
+          "en": "Version 3 is already published. What would version 2 change in the current state?"
         }
       },
       {
@@ -145,14 +145,14 @@
           "en": "['2026-05-03']"
         },
         "hint": {
-          "pt": "Use uma tupla de três campos como chave e um conjunto de dias.",
-          "en": "Use a three-field tuple as key and a set of dates."
+          "pt": "Essa chave ainda não existe no histórico. Veja se sua comparação também admite a primeira leitura.",
+          "en": "This key has no history yet. Does your comparison also admit a first reading?"
         }
       }
     ],
     "question": {
-      "pt": "A mesma correção chegou duas vezes. Quantas vezes o dia entra na lista de trabalho?",
-      "en": "The same correction arrived twice. How many entries does that day need in the work list?"
+      "pt": "Como saber se uma revisão recebida realmente muda a partição já publicada?",
+      "en": "How can you tell whether an incoming revision actually changes a published partition?"
     },
     "hint": {
       "pt": "Use uma tupla de três campos como chave e um conjunto de dias.",
@@ -163,8 +163,8 @@
       "en": "Station B in the same slot has a different key from A."
     },
     "feedback": {
-      "pt": "Uma reconstrução usa todas as mudanças válidas do dia.",
-      "en": "One rebuild incorporates all valid changes for that day."
+      "pt": "Cada dia afetado aparece uma vez. A equipe pode reprocessar só as datas que receberam mudança.",
+      "en": "Each affected day appears once. The team can rebuild only the dates that changed."
     }
   },
   "review": {

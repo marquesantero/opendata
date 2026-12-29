@@ -5,18 +5,8 @@
       "pt": "Hoje é 28 de fevereiro de 2024. Qual é o prazo de um dia corrido?",
       "en": "It is February 28, 2024. What is one calendar day later?"
     },
-    "correct": 0,
+    "correct": 1,
     "options": [
-      {
-        "label": {
-          "pt": "29 de fevereiro",
-          "en": "February 29"
-        },
-        "feedback": {
-          "pt": "É um ano bissexto.",
-          "en": "It is a leap year."
-        }
-      },
       {
         "label": {
           "pt": "1º de março",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "Em 2024 fevereiro teve 29 dias.",
           "en": "February had 29 days in 2024."
+        }
+      },
+      {
+        "label": {
+          "pt": "29 de fevereiro",
+          "en": "February 29"
+        },
+        "feedback": {
+          "pt": "É um ano bissexto.",
+          "en": "It is a leap year."
         }
       }
     ]

@@ -8,6 +8,16 @@
     "options": [
       {
         "label": {
+          "pt": "Tente até conseguir.",
+          "en": "Keep trying until it works."
+        },
+        "feedback": {
+          "pt": "A terceira chamada também consome uma tentativa. Quantas ainda restam depois do segundo timeout?",
+          "en": "The third call costs an attempt too. How many are left after the second timeout?"
+        }
+      },
+      {
+        "label": {
           "pt": "Pare e registre PARTIAL.",
           "en": "Stop and record PARTIAL."
         },
@@ -15,19 +25,9 @@
           "pt": "Uma coleta parcial precisa manter o cursor para uma nova tentativa.",
           "en": "A partial collection must retain its cursor for a later retry."
         }
-      },
-      {
-        "label": {
-          "pt": "Tente até conseguir.",
-          "en": "Keep trying until it works."
-        },
-        "feedback": {
-          "pt": "A lista simula respostas consecutivas para o mesmo cursor, a posição de leitura na API. O orçamento inclui a primeira chamada. Um objeto sem ids indica quebra do contrato. Repeti-lo pode esconder o problema.",
-          "en": "The list simulates consecutive responses for one cursor, the API’s reading position. The budget includes the first call. An object without ids breaks the contract. Repeating it can hide the problem."
-        }
       }
     ],
-    "correct": 0
+    "correct": 1
   },
   "bike-api": {
     "type": "python",
@@ -71,8 +71,8 @@
           "en": "OK 2"
         },
         "hint": {
-          "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
-          "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+          "pt": "Uma lista vazia ainda é uma resposta com o campo ids. Verifique se você testou a presença da chave.",
+          "en": "An empty list is still a response with an ids field. Check whether you tested for the key."
         }
       },
       {
@@ -93,8 +93,8 @@
           "en": "PARTIAL 2"
         },
         "hint": {
-          "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
-          "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+          "pt": "A resposta útil ficou fora da cota. Examine quais posições o laço realmente visitou.",
+          "en": "The useful response is outside your allowance. Check which positions the loop actually visited."
         }
       },
       {
@@ -114,8 +114,8 @@
           "en": "FIELD 1"
         },
         "hint": {
-          "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
-          "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+          "pt": "O servidor respondeu, mas mudou o formato. Confira se o código repetiu uma chamada reservada a timeouts.",
+          "en": "The server replied in a different format. Did your code retry a request that should only be retried on timeout?"
         }
       },
       {
@@ -134,14 +134,14 @@
           "en": "PARTIAL 0"
         },
         "hint": {
-          "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
-          "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+          "pt": "Confira o limite antes de ler a primeira resposta. Até uma tentativa malsucedida teria custo.",
+          "en": "Check the limit before reading the first response. Even a failed attempt would cost a call."
         }
       }
     ],
     "question": {
-      "pt": "Com limite 2 e dois timeouts, podemos consumir a terceira resposta?",
-      "en": "With a limit of 2 and two timeouts, may we consume a third response?"
+      "pt": "O que encerra a coleta primeiro, uma resposta válida, um erro de formato ou o limite de chamadas?",
+      "en": "Which ends the request loop first, a valid response, a format error or the call limit?"
     },
     "hint": {
       "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
@@ -152,8 +152,8 @@
       "en": "An empty page with a next cursor can be valid."
     },
     "feedback": {
-      "pt": "Uma coleta parcial precisa manter o cursor para uma nova tentativa.",
-      "en": "A partial collection must retain its cursor for a later retry."
+      "pt": "O total de chamadas explica quanto da cota foi usado, inclusive nas tentativas sem resposta.",
+      "en": "Your call count accounts for the quota spent, including requests that timed out."
     }
   },
   "review": {

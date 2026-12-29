@@ -6,7 +6,7 @@ Each row carries a slot key, integer revision and stock. The key already combine
 
 :::predict
 
-## In your browser
+## Which revision should you keep?
 
 Combine saved and incoming. Print a list of (key, stock) pairs ordered by key. Keep the revision during comparison even though you omit it from output.
 
@@ -16,7 +16,7 @@ Track the reading time separately from arrival time. Write the reading key in an
 
 :::bike-revision
 
-## Your turn
+## Two counts for the same revision
 
 In network.py change a value without changing the revision. Observe the failure and explain why selecting the larger stock would introduce bias.
 

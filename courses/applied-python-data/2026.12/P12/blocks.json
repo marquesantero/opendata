@@ -8,26 +8,36 @@
     "options": [
       {
         "label": {
-          "pt": "Não, mostre a falta de cobertura.",
-          "en": "No, show the coverage gap."
-        },
-        "feedback": {
-          "pt": "O cadastro define o denominador. Omitir C faria a cobertura parecer melhor.",
-          "en": "The directory defines the denominator. Dropping C would inflate coverage."
-        }
-      },
-      {
-        "label": {
           "pt": "Sim, só conte quem respondeu.",
           "en": "Yes, count only respondents."
         },
         "feedback": {
-          "pt": "No editor, processe um dia com quatro horários por estação. Cada evento traz código, posição de 0 a 3, revisão e saldo. Só a maior revisão por chave vale. Ignore códigos desconhecidos. No kit, registre também as rejeições.",
-          "en": "In the editor process one day with four slots per station. Each event contains code, slot from 0 to 3, revision and stock. Keep the highest revision per key. Ignore unknown codes. Also record rejects in the kit."
+          "pt": "Se o relatório começar pelas mensagens, onde a equipe verá que precisa verificar o sensor de C?",
+          "en": "If you start the report from incoming messages, where will the team see that C’s sensor needs attention?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Mantenha C com quatro saldos iguais a zero.",
+          "en": "Keep C with four zero readings."
+        },
+        "feedback": {
+          "pt": "Quatro zeros diriam que o sensor respondeu em todos os horários. Que evidência existe para essa afirmação?",
+          "en": "Four zeros would mean the sensor reported in every slot. What evidence supports that claim?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, mostre a falta de cobertura.",
+          "en": "No, show the coverage gap."
+        },
+        "feedback": {
+          "pt": "Imagine que só existam A e C. Se A responder nos quatro horários e C em nenhum, a rede terá 4 de 8 leituras. Omitir C faria a cobertura parecer de 100%.",
+          "en": "Imagine a network with just A and C. If A reports four times and C never reports, you have 4 of 8 readings. Dropping C would make coverage look like 100%."
         }
       }
     ],
-    "correct": 0
+    "correct": 2
   },
   "bike-report": {
     "type": "python",
@@ -56,8 +66,8 @@
     "scenarios": [
       {
         "label": {
-          "pt": "São três",
-          "en": "Three slots"
+          "pt": "Três horários com leitura",
+          "en": "Three slots with readings"
         },
         "values": [
           [
@@ -102,8 +112,8 @@
           "en": "[('A', 3, 1, 'PASS'), ('C', 0, 0, 'HOLD')]"
         },
         "hint": {
-          "pt": "Crie uma entrada para cada estação antes de ver os eventos. Conte após resolver as revisões.",
-          "en": "Create an entry for each station before looking at events. Count after resolving revisions."
+          "pt": "A mudou o saldo do primeiro horário na revisão 2. Refaça a contagem de zeros depois de escolher a versão de cada horário.",
+          "en": "Revision 2 changed A’s first reading. Recount zeros after selecting the version for each slot."
         }
       },
       {
@@ -129,8 +139,8 @@
           "en": "[('007', 0, 0, 'HOLD')]"
         },
         "hint": {
-          "pt": "Crie uma entrada para cada estação antes de ver os eventos. Conte após resolver as revisões.",
-          "en": "Create an entry for each station before looking at events. Count after resolving revisions."
+          "pt": "Compare 007 e 7 exatamente como chegaram. Qual deles está no cadastro?",
+          "en": "Compare 007 and 7 exactly as received. Which one is registered?"
         }
       },
       {
@@ -174,14 +184,14 @@
           "en": "[('B', 4, 4, 'PASS')]"
         },
         "hint": {
-          "pt": "Crie uma entrada para cada estação antes de ver os eventos. Conte após resolver as revisões.",
-          "en": "Create an entry for each station before looking at events. Count after resolving revisions."
+          "pt": "B informou zero em cada horário. Quantas dessas mensagens contam para a cobertura?",
+          "en": "B reported zero in every slot. How many of those messages count toward coverage?"
         }
       }
     ],
     "question": {
-      "pt": "O cadastro inclui C sem nenhum evento. C deve sumir do relatório?",
-      "en": "The directory lists C with no events. Should C disappear?"
+      "pt": "Depois de aplicar as correções, como explicar a diferença entre leituras recebidas e horários com saldo zero?",
+      "en": "After applying corrections, how would you explain the difference between readings received and slots with no bikes?"
     },
     "hint": {
       "pt": "Crie uma entrada para cada estação antes de ver os eventos. Conte após resolver as revisões.",
@@ -192,8 +202,8 @@
       "en": "A reading corrected from zero to two no longer counts as an empty dock."
     },
     "feedback": {
-      "pt": "O cadastro define o denominador. Omitir C faria a cobertura parecer melhor.",
-      "en": "The directory defines the denominator. Dropping C would inflate coverage."
+      "pt": "Você conferiu cobertura, revisões e estações sem sinal nos exemplos do editor. Agora falta demonstrar que outra pessoa consegue refazer o fechamento.",
+      "en": "You checked coverage, revisions and silent stations in the editor. Now show that someone else can reproduce the report."
     }
   },
   "review": {
@@ -203,8 +213,8 @@
       "en": "Check your reasoning"
     },
     "body": {
-      "pt": "Compare a carga incremental com a completa. Prove que o dia intacto manteve o arquivo e que o replay não alterou a tabela. Informe horários observados com zero e cobertura. Deixe explícito que a duração exata da falta é desconhecida.",
-      "en": "Compare incremental and full builds. Show that the unaffected day kept its file and replay left the table unchanged. Report observed zero slots and coverage. State that exact shortage duration remains unknown."
+      "pt": "A tem três horários com leitura e apenas um com saldo zero depois da correção. Se o mínimo subir para quatro, A passa de PASS para HOLD. C continua sem leituras. Compare a reconstrução com a carga incremental e confira se repetir a correção preserva o resultado e os arquivos dos dias intactos.",
+      "en": "After the correction, A has three readings and only one zero. Raising the minimum to four changes A from PASS to HOLD. C still has no readings. Compare the full and incremental builds. Check that replaying the correction preserves the result and leaves files for unaffected days untouched."
     }
   }
 }

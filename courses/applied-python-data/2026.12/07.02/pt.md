@@ -6,7 +6,7 @@ Cardinalidade é a quantidade de valores distintos. Para comparar duas estratég
 
 :::predict
 
-## No navegador
+## Conte arquivos com duas chaves diferentes
 
 Imprima a quantidade de arquivos por mês e por ID, nessa ordem. Conte cada valor distinto só uma vez.
 
@@ -16,7 +16,7 @@ Um arquivo pode ser dividido internamente em grupos de linhas. Em cada grupo, os
 
 :::bike-files
 
-## Agora é com você
+## Compare as pastas no disco
 
 No kit, compare os bytes com e sem compressão e releia só a coluna bikes. Compare também o número real de arquivos das duas pastas e justifique uma escolha.
 

@@ -8,6 +8,26 @@
     "options": [
       {
         "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "Cinco foi o último saldo recebido. Compare os números das revisões antes de substituir o que já estava salvo.",
+          "en": "Five was the last count to arrive. Compare revision numbers before replacing the saved reading."
+        }
+      },
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "feedback": {
+          "pt": "Três identifica a versão da leitura. Qual valor de estoque essa versão registrou?",
+          "en": "Three identifies the reading’s version. What bike count did that version record?"
+        }
+      },
+      {
+        "label": {
           "pt": "0",
           "en": "0"
         },
@@ -15,19 +35,9 @@
           "pt": "A revisão determina precedência. A chegada serve para controlar a coleta.",
           "en": "Revision determines precedence. Arrival order tracks collection."
         }
-      },
-      {
-        "label": {
-          "pt": "5",
-          "en": "5"
-        },
-        "feedback": {
-          "pt": "Cada linha traz chave do horário, revisão inteira e saldo. A chave já reúne estação, dia e hora. Só uma revisão maior substitui a anterior. Revisões iguais neste exercício têm valores iguais.",
-          "en": "Each row carries a slot key, integer revision and stock. The key already combines station, date and time. Only a higher revision replaces an earlier one. Equal revisions here have equal values."
-        }
       }
     ],
-    "correct": 0
+    "correct": 2
   },
   "bike-revision": {
     "type": "python",
@@ -80,8 +90,8 @@
           "en": "[('A', 0)]"
         },
         "hint": {
-          "pt": "Use um dicionário de pares (revisão, saldo) por chave.",
-          "en": "Keep a dictionary of (revision, stock) pairs keyed by slot."
+          "pt": "A revisão salva é maior que a recebida. Confira se o zero armazenado passou por um teste de valor lógico.",
+          "en": "The saved revision is newer. Check whether you tested the stored zero for truthiness."
         }
       },
       {
@@ -115,8 +125,8 @@
           "en": "[('A', 0), ('B', 1)]"
         },
         "hint": {
-          "pt": "Use um dicionário de pares (revisão, saldo) por chave.",
-          "en": "Keep a dictionary of (revision, stock) pairs keyed by slot."
+          "pt": "Apareceu uma estação nova e B ganhou uma correção. Confira as duas entradas antes de ordenar.",
+          "en": "A new station appeared and B got a correction. Check both entries before sorting."
         }
       },
       {
@@ -144,14 +154,14 @@
           "en": "[('A', 2)]"
         },
         "hint": {
-          "pt": "Use um dicionário de pares (revisão, saldo) por chave.",
-          "en": "Keep a dictionary of (revision, stock) pairs keyed by slot."
+          "pt": "O mesmo evento apareceu duas vezes. Compare quantas chaves distintas há antes e depois da segunda cópia.",
+          "en": "The same event appeared twice. Compare the number of distinct keys before and after the second copy."
         }
       }
     ],
     "question": {
-      "pt": "A revisão 3 informa zero. A revisão 2 chega depois com cinco. Qual fica?",
-      "en": "Revision 3 says zero. Revision 2 arrives later with five. Which stays?"
+      "pt": "Além do saldo, qual informação precisa sobreviver até a próxima remessa?",
+      "en": "Besides the count, what needs to survive until the next batch?"
     },
     "hint": {
       "pt": "Use um dicionário de pares (revisão, saldo) por chave.",
@@ -162,8 +172,8 @@
       "en": "A higher revision can reduce stock."
     },
     "feedback": {
-      "pt": "A revisão determina precedência. A chegada serve para controlar a coleta.",
-      "en": "Revision determines precedence. Arrival order tracks collection."
+      "pt": "A estação conserva a leitura mais recente pela revisão, inclusive quando o saldo corrigido é zero.",
+      "en": "Each station keeps the latest reading by revision, even when the corrected count is zero."
     }
   },
   "review": {

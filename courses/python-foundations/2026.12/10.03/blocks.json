@@ -5,18 +5,8 @@
       "pt": "A tem dois livros. B tem um. Sai um livro de A. Quantos ficam em B?",
       "en": "A has two books and B has one. One leaves A. How many remain in B?"
     },
-    "correct": 0,
+    "correct": 1,
     "options": [
-      {
-        "label": {
-          "pt": "1",
-          "en": "1"
-        },
-        "feedback": {
-          "pt": "Só A recebeu o pedido.",
-          "en": "Only A got the request."
-        }
-      },
       {
         "label": {
           "pt": "0",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "Isso indicaria um saldo compartilhado.",
           "en": "That would suggest a shared count."
+        }
+      },
+      {
+        "label": {
+          "pt": "1",
+          "en": "1"
+        },
+        "feedback": {
+          "pt": "Só A recebeu o pedido.",
+          "en": "Only A got the request."
         }
       }
     ]

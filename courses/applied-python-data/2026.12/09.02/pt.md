@@ -6,7 +6,7 @@ O orçamento simplificado usa apenas bytes. Reserve primeiro a parte fixa. Divid
 
 :::predict
 
-## No navegador
+## Quantas linhas cabem no lote?
 
 Imprima o maior número de linhas permitido. Se nem a parte fixa couber, imprima zero e não inicie o leitor.
 
@@ -16,7 +16,7 @@ No terminal, rode `python scale.py --rows 101`. A primeira linha indica o ambien
 
 :::bike-budget
 
-## Agora é com você
+## Meça o pico de memória
 
 Execute scale.py com dois tamanhos. Anote bytes, pico, tempo, versão e máquina. Diminua o orçamento até acionar a proteção. O que ficou fora da medição?
 

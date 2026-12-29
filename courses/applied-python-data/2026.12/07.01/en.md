@@ -6,7 +6,7 @@ A schema declares types and nullable fields. Here the column accepts integers fr
 
 :::predict
 
-## In your browser
+## Separate missing and invalid values
 
 Print two lists, accepted values in input order including None, and rejected positions starting at 1. Reject booleans.
 
@@ -16,7 +16,7 @@ In `pa.field("bikes", pa.int16())` the type allows negative values. Our business
 
 :::bike-schema
 
-## Your turn
+## Check what made it into Parquet
 
 Open the schema in storage.py. Try writing raw June values. Then write the normalized column and compare null and rejection counts.
 

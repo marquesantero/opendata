@@ -6,7 +6,7 @@ Cobertura é o número de leituras recebidas dividido pelo número esperado. O t
 
 :::predict
 
-## No navegador
+## Mova o threshold de 75% para 76%
 
 Imprima o total recebido e PASS ou HOLD. Use o threshold dos dados. Experimente outra política no painel e compare as duas decisões antes de editar.
 
@@ -16,7 +16,7 @@ Use as setas no controle para ir de 75% a 76%. O que mudou nos dados? Volte a 75
 
 :::bike-alert
 
-## Agora é com você
+## Quanto custa liberar dados incompletos?
 
 Com a primeira amostra, compare 100% e 75%. Depois reduza a zero com a estação silenciosa. Explique qual erro custa mais para quem planeja redistribuir bicicletas.
 

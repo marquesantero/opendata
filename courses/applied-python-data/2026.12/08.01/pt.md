@@ -1,23 +1,25 @@
-## O filtro chegou à leitura?
+## Quais estações ficaram vazias em junho?
 
-A manutenção só quer saber quais estações ficaram vazias em junho. O arquivo também contém observações de maio e uma coluna longa de comentários.
+A equipe de manutenção quer uma lista de códigos. O arquivo traz dois meses de leituras e uma coluna de observações que ocupa quase metade da tela. Antes de abrir o arquivo inteiro, quais colunas você pediria?
 
-Projeção escolhe colunas. Filtro escolhe linhas. A execução lazy adia o trabalho até que você peça o resultado. Um plano permite ver se a biblioteca pode levar essas escolhas para perto da leitura.
+Pense em duas decisões. Para escolher as **linhas**, você precisa saber o mês e quantas bicicletas havia na estação. Esse é o filtro. Para escolher as **colunas** da resposta, basta guardar o código da estação. Essa escolha se chama projeção.
 
 :::predict
 
-## No navegador
+## Siga as três linhas do primeiro caso
 
-Cada linha traz mês, código, saldo e nota. Imprima os códigos distintos em ordem para o mês solicitado com saldo igual a zero. Exclua nulos.
+Cada linha de `rows` traz mês, estação, saldo e observação. Execute o código inicial. B e A aparecem em junho. Z também tem saldo zero. Por que ela fica fora do roteiro daquele mês?
 
-**Quando o trabalho começa?**
-
-Compare `pl.read_parquet(file)` com `pl.scan_parquet(file)`. A segunda chamada prepara uma consulta. Use `plan.explain()` para inspecionar as etapas e `plan.collect()` para pedir o resultado.
+Use o mês recebido em `month`. Mantenha apenas saldos iguais a zero, descarte códigos repetidos e imprima a lista de códigos em ordem alfabética. Teste também o caso em que a estação ficou sem sinal.
 
 :::bike-plan
 
-## Agora é com você
+## Confira o plano de leitura no Polars
 
-Em storage.py, compare read_parquet com scan_parquet. Localize a leitura, a seleção e a projeção em explain. Qual coluna o leitor pode pular?
+No kit local, abra `storage.py`. A função `query` aplica a mesma regra a outro arquivo. Em junho, a estação 007 tem três bicicletas, A está sem leitura e B tem zero. Anote quais códigos espera ver antes de executar `python storage.py`.
+
+Com `pl.read_parquet(file)`, a tabela já está carregada quando `query` começa. Com `pl.scan_parquet(file)`, o Polars monta um plano e pode considerar os filtros antes de carregar os dados. Esse modo de preparar a consulta e adiar a execução se chama **lazy**.
+
+Procure a leitura do Parquet na saída de `plan.explain(optimized=True)`. Das cinco colunas, quais três participam da consulta? Confira o resultado de `plan.collect()`. Se a equipe também quiser ler as observações, qual coluna a mais precisará entrar no plano?
 
 :::review

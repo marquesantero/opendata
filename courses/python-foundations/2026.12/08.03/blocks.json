@@ -5,18 +5,8 @@
       "pt": "O que acontece ao chamar uma função que contém yield?",
       "en": "What happens when you call a function containing yield?"
     },
-    "correct": 1,
+    "correct": 0,
     "options": [
-      {
-        "label": {
-          "pt": "O primeiro pagamento sai imediatamente.",
-          "en": "The first payment comes out immediately."
-        },
-        "feedback": {
-          "pt": "Ainda falta pedir um valor com next ou for.",
-          "en": "You still need to request a value with next or for."
-        }
-      },
       {
         "label": {
           "pt": "Você recebe um gerador.",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "O corpo começa quando você pede o primeiro item.",
           "en": "The body starts when you request the first item."
+        }
+      },
+      {
+        "label": {
+          "pt": "O primeiro pagamento sai imediatamente.",
+          "en": "The first payment comes out immediately."
+        },
+        "feedback": {
+          "pt": "Ainda falta pedir um valor com next ou for.",
+          "en": "You still need to request a value with next or for."
         }
       }
     ]

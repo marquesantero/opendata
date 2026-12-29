@@ -6,7 +6,7 @@ Give every valid reading the same weight. Carry the sum and count across batches
 
 :::predict
 
-## In your browser
+## Calculate the mean one batch at a time
 
 Print the global mean ignoring None. Print None if no valid readings exist. Make one pass without building another list.
 
@@ -16,7 +16,7 @@ Record (sum, count) per batch. For [2, 2, 2] and [10], combine (6, 3) and (10, 1
 
 :::bike-mean
 
-## Your turn
+## Change the batch boundaries
 
 Repartition the same rows in the kit. When does the simple mean of means work by construction?
 

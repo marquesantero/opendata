@@ -6,7 +6,7 @@ Cardinality counts distinct values. To compare strategies assume one write and o
 
 :::predict
 
-## In your browser
+## Count files under two partition schemes
 
 Print file counts by month and by ID, in that order. Count each distinct value once.
 
@@ -16,7 +16,7 @@ Files can be divided into row groups. Each group stores values by column. Change
 
 :::bike-files
 
-## Your turn
+## Compare the folders on disk
 
 In the kit compare bytes with and without compression and read just bikes. Compare actual file counts in both directories and justify a choice.
 

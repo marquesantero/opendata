@@ -6,7 +6,7 @@ A lista simula respostas consecutivas para o mesmo cursor, a posição de leitur
 
 :::predict
 
-## No navegador
+## Conte as tentativas de coleta
 
 Imprima estado e chamadas feitas. Só TIMEOUT permite repetir. Pare em OK ao obter ids, mesmo vazio, ou em FIELD se faltar o campo. Use PARTIAL se faltarem tentativas ou respostas.
 
@@ -16,7 +16,7 @@ O simulador entrega respostas gravadas. Se quiser representar a espera de uma AP
 
 :::bike-api
 
-## Agora é com você
+## O que avisar ao plantão?
 
 Compare esgotar o orçamento com receber um documento sem ids. O que você incluiria no aviso ao plantão?
 

@@ -1,12 +1,12 @@
 ## Four messages and a silent station
 
-The message counter looks healthy. A replay repeated a trip and an unknown code appeared. One station still has not replied.
+The message counter looks healthy. Station A sent the same reading twice and one message had an unknown station ID. One station still has not replied.
 
 Each pair contains station and delay in minutes for a single expected slot. Separate orphan codes first. Then flag repeats of known stations. Only the first known message counts toward delay.
 
 :::predict
 
-## In your browser
+## Who reported in and who was missing?
 
 Print four counts in order. Orphans, duplicates, delays above limit and silent stations. A delay equal to the limit is acceptable.
 
@@ -16,7 +16,7 @@ A reading taken at 8 AM and received at 8:08 AM is eight minutes late. A delay a
 
 :::bike-lag
 
-## Your turn
+## Same volume, different coverage
 
 Create batches with equal message counts but different coverage. Write a release decision naming affected stations and the next action.
 

@@ -5,18 +5,8 @@
       "pt": "Uma função só imprime 5 e chega ao fim. O que ela devolve?",
       "en": "A function only prints 5 and reaches its end. What does it return?"
     },
-    "correct": 1,
+    "correct": 0,
     "options": [
-      {
-        "label": {
-          "pt": "5",
-          "en": "5"
-        },
-        "feedback": {
-          "pt": "Veja a diferença entre a saída e o valor usado na próxima conta.",
-          "en": "Distinguish screen output from the value used in the next calculation."
-        }
-      },
       {
         "label": {
           "pt": "None",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "A tela recebeu 5. O chamador recebeu None.",
           "en": "The screen got 5. The caller got None."
+        }
+      },
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "Veja a diferença entre a saída e o valor usado na próxima conta.",
+          "en": "Distinguish screen output from the value used in the next calculation."
         }
       }
     ]

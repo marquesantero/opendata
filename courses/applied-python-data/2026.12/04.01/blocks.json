@@ -8,6 +8,26 @@
     "options": [
       {
         "label": {
+          "pt": "Nenhuma linha.",
+          "en": "No row."
+        },
+        "feedback": {
+          "pt": "O filtro deixou a entrada vazia. Agora imagine o resultado de contar as linhas restantes em uma única célula.",
+          "en": "The filter left no input rows. What would you put in a single cell showing the count of remaining rows?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma linha com NULL.",
+          "en": "One row containing NULL."
+        },
+        "feedback": {
+          "pt": "Compare o que faria SUM sem valores com a pergunta de COUNT sobre quantas linhas sobraram.",
+          "en": "Compare SUM over no values with COUNT asking how many rows remain."
+        }
+      },
+      {
+        "label": {
           "pt": "Uma linha com zero.",
           "en": "One row containing zero."
         },
@@ -15,19 +35,9 @@
           "pt": "A agregação global produz um resultado mesmo quando o filtro elimina tudo.",
           "en": "A global aggregate produces a result even if the filter removes every row."
         }
-      },
-      {
-        "label": {
-          "pt": "Nenhuma linha.",
-          "en": "No row."
-        },
-        "feedback": {
-          "pt": "Em SQL, SELECT escolhe a saída, WHERE filtra as linhas e GROUP BY forma grupos. JOIN combina tabelas por uma chave. Se esses termos ainda são novos, faça uma pausa na área 03 de Engenharia de Dados.",
-          "en": "In SQL, SELECT picks the output, WHERE filters rows and GROUP BY forms groups. JOIN combines tables using a key. If these terms are new, start with area 03 of Data Engineering."
-        }
       }
     ],
-    "correct": 0
+    "correct": 2
   },
   "bike-sql": {
     "type": "python",
@@ -72,8 +82,8 @@
           "en": "2"
         },
         "hint": {
-          "pt": "fetchone() devolve uma tupla. Leia a posição 0.",
-          "en": "fetchone() returns a tuple. Read position 0."
+          "pt": "Se a coluna virar um número, como distinguir as duas grafias do código?",
+          "en": "If the column becomes numeric, how will you distinguish the two spellings of the ID?"
         }
       },
       {
@@ -93,8 +103,8 @@
           "en": "1"
         },
         "hint": {
-          "pt": "fetchone() devolve uma tupla. Leia a posição 0.",
-          "en": "fetchone() returns a tuple. Read position 0."
+          "pt": "O apóstrofo pertence ao código. Passe o valor separadamente ao executar a consulta.",
+          "en": "The apostrophe belongs to the ID. Pass the value separately when you execute the query."
         }
       },
       {
@@ -113,14 +123,14 @@
           "en": "0"
         },
         "hint": {
-          "pt": "fetchone() devolve uma tupla. Leia a posição 0.",
-          "en": "fetchone() returns a tuple. Read position 0."
+          "pt": "Veja o que fetchone() devolve para uma contagem sem correspondências. Qual posição guarda o total?",
+          "en": "Inspect what fetchone() returns for a count with no matches. Which position holds the total?"
         }
       }
     ],
     "question": {
-      "pt": "A estação não tem viagens. Quanto devolve COUNT(*) sem GROUP BY?",
-      "en": "A station has no trips. What does COUNT(*) return without GROUP BY?"
+      "pt": "Qual parte da consulta deve ficar fixa quando muda o código da estação?",
+      "en": "Which part of the query should stay fixed when the station ID changes?"
     },
     "hint": {
       "pt": "fetchone() devolve uma tupla. Leia a posição 0.",
@@ -131,8 +141,8 @@
       "en": "In (7,), the comma creates a one-item tuple."
     },
     "feedback": {
-      "pt": "A agregação global produz um resultado mesmo quando o filtro elimina tudo.",
-      "en": "A global aggregate produces a result even if the filter removes every row."
+      "pt": "A mesma consulta funciona com zeros à esquerda, apóstrofo e estação sem viagens.",
+      "en": "The same query handles leading zeros, an apostrophe and a station with no trips."
     }
   },
   "review": {

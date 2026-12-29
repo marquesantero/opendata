@@ -12,8 +12,8 @@
           "en": "Only if a charge exists."
         },
         "feedback": {
-          "pt": "Agrupe as cobranças por viagem antes de juntar. Uma transação reúne as duas gravações. Em SQLite, commit confirma e rollback desfaz as mudanças pendentes. As tabelas já existem antes da carga.",
-          "en": "Group charges by trip before joining. A transaction bundles both writes. In SQLite, commit confirms pending changes and rollback undoes them. Both tables exist before loading."
+          "pt": "A equipe quer contar todas as viagens. Onde aparece uma viagem que não gerou linha na tabela de cobranças?",
+          "en": "The team wants a count of all trips. Where would a trip appear if it generated no fee record?"
         }
       },
       {
@@ -97,8 +97,8 @@
           "en": "[('A', 2, 150), ('B', 1, 0)]"
         },
         "hint": {
-          "pt": "Substitua fees no JOIN por uma subconsulta com SELECT id, SUM(c) AS c FROM fees GROUP BY id.",
-          "en": "Replace fees in the JOIN with a subquery using SELECT id, SUM(c) AS c FROM fees GROUP BY id."
+          "pt": "A viagem 1 tem duas cobranças. Confira quantas linhas ela gera antes de agrupar por estação.",
+          "en": "Trip 1 has two fees. How many rows does it produce before you group by station?"
         }
       },
       {
@@ -126,8 +126,8 @@
           "en": "[]"
         },
         "hint": {
-          "pt": "Substitua fees no JOIN por uma subconsulta com SELECT id, SUM(c) AS c FROM fees GROUP BY id.",
-          "en": "Replace fees in the JOIN with a subquery using SELECT id, SUM(c) AS c FROM fees GROUP BY id."
+          "pt": "A interrupção vem depois da inserção das viagens. Confira se essa escrita está dentro da transação desfeita.",
+          "en": "The interruption comes after inserting trips. Check that this write belongs to the transaction you rolled back."
         }
       },
       {
@@ -150,14 +150,14 @@
           "en": "[('Z', 1, 0)]"
         },
         "hint": {
-          "pt": "Substitua fees no JOIN por uma subconsulta com SELECT id, SUM(c) AS c FROM fees GROUP BY id.",
-          "en": "Replace fees in the JOIN with a subquery using SELECT id, SUM(c) AS c FROM fees GROUP BY id."
+          "pt": "Procure Z logo após o JOIN. Se ela ainda aparece, verifique a soma quando não há tarifa.",
+          "en": "Look for Z right after the JOIN. If it is still there, check the sum when there is no fee."
         }
       }
     ],
     "question": {
-      "pt": "Uma viagem gratuita sem cobrança deve aparecer?",
-      "en": "Should a free trip with no charge appear?"
+      "pt": "Depois do JOIN, uma linha representa uma viagem ou uma cobrança?",
+      "en": "After the JOIN, does a row represent a trip or a charge?"
     },
     "hint": {
       "pt": "Substitua fees no JOIN por uma subconsulta com SELECT id, SUM(c) AS c FROM fees GROUP BY id.",
@@ -168,8 +168,8 @@
       "en": "Two receipts for 80 and 20 charge 100 cents for one trip."
     },
     "feedback": {
-      "pt": "O LEFT JOIN preserva a viagem e COALESCE troca uma soma ausente por zero.",
-      "en": "LEFT JOIN keeps the trip and COALESCE turns a missing sum into zero."
+      "pt": "O relatório preserva a quantidade de viagens e a soma das tarifas. Uma interrupção deixa a carga inteira de fora.",
+      "en": "The report preserves trip counts and total fees. An interrupted load leaves the whole batch out."
     }
   },
   "review": {

@@ -6,7 +6,7 @@ Agrupe as cobranças por viagem antes de juntar. Uma transação reúne as duas 
 
 :::predict
 
-## No navegador
+## Conte cada viagem uma vez
 
 Se stop for verdadeiro, desfaça a carga antes de inserir tarifas. Caso contrário confirme as duas gravações. Imprima fetchall() com estação, viagens e centavos, em ordem de estação. Corrija a consulta inicial.
 
@@ -16,7 +16,7 @@ Antes do JOIN, rode `SELECT id, COUNT(*) FROM fees GROUP BY id`. Localize a viag
 
 :::bike-join
 
-## Agora é com você
+## O que sobrou depois do rollback?
 
 Retire a agregação interna. Qual medida muda primeiro? Execute também a interrupção e confirme o que ficou visível.
 

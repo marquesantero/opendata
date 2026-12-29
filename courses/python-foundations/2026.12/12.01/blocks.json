@@ -5,18 +5,8 @@
       "pt": "O leitor encontra a ação desconhecida X. O que deve fazer?",
       "en": "The reader finds an unknown action X. What should it do?"
     },
-    "correct": 1,
+    "correct": 0,
     "options": [
-      {
-        "label": {
-          "pt": "Pular a linha.",
-          "en": "Skip it."
-        },
-        "feedback": {
-          "pt": "Isso deslocaria todas as posições seguintes.",
-          "en": "That shifts all subsequent positions."
-        }
-      },
       {
         "label": {
           "pt": "Entregar o registro à regra.",
@@ -25,6 +15,16 @@
         "feedback": {
           "pt": "A posição do erro precisa aparecer no relatório.",
           "en": "The position of the error belongs in the report."
+        }
+      },
+      {
+        "label": {
+          "pt": "Pular a linha.",
+          "en": "Skip it."
+        },
+        "feedback": {
+          "pt": "Isso deslocaria todas as posições seguintes.",
+          "en": "That shifts all subsequent positions."
         }
       }
     ]

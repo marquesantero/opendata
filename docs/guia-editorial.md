@@ -1,4 +1,4 @@
-# Como escrever para quem está aprendendo engenharia de dados
+# Como escrever para quem está aprendendo no Open Data
 
 [Voltar à proposta de estrutura](estrutura.md)
 
@@ -15,6 +15,40 @@ Imagine uma conversa entre colegas diante do mesmo resultado. O leitor pode conh
 
 O conceito termina com uma pergunta que o aluno consegue testar. Na consulta rápida, ofereça a definição e o exemplo de imediato. Na trilha, preserve o caminho para a próxima etapa.
 
+## Como uma aula do Open Data deve soar
+
+Imagine que a pessoa ao seu lado acabou de executar o exemplo e apontou para a tela. O que ela precisa enxergar para entender o resultado? Comece por aí. Se o texto servir para qualquer aula depois de trocar o nome da ferramenta, procure o dado ou a decisão que está faltando.
+
+### Um exemplo do começo ao fim
+
+**A situação.** “Às 08h15, Lia encontrou a estação vazia. Às 08h30, o painel mostrou um ponto de interrogação. Você avisaria a um colega que ainda não há bicicletas?”
+
+**A leitura do dado.** Mostre os quatro horários de uma estação e a lista `[2, 0, None, 1]`. Pergunte quantas leituras chegaram e em quantas havia zero bicicletas. Deixe o aluno selecionar os horários antes de mostrar a conta.
+
+**A explicação.** A saída `3 1` tem dois números porque fazemos duas perguntas. Às 08h15 o zero entra nas duas contagens. Às 08h30 a ausência de sinal fica fora das duas. Esse é o momento de mostrar as duas condições no programa.
+
+**A experiência.** Convide a trocar `count == 0` por `not count`. Peça uma previsão para o caso sem sinal, deixe a pessoa executar e indique como recuperar a comparação original. Valorize também quem encontra outra solução válida.
+
+**Outra decisão.** “Um colega registrou meia hora sem bicicletas. Quais medições sustentam essa duração?” Um bom fechamento explica o que os dados permitem afirmar e onde termina a evidência.
+
+A conversa muda conforme a experiência do aluno. Em uma aula avançada, a leitura inicial pode ser uma divergência entre dois relatórios. Dê autonomia para escolher a investigação e mantenha as fontes disponíveis para conferência.
+
+### O que dizer em cada momento da prática
+
+- **Antes de executar**, proponha uma decisão com os dados necessários à vista. Se houver uma escolha, escreva uma alternativa para cada raciocínio plausível. Duas bastam quando há duas decisões defensáveis. Leia as opções em voz alta e procure pistas involuntárias, como a única frase detalhada ser sempre a certa.
+- **Ao responder**, explique a consequência da escolha. Para quem contou duas faltas, pergunte “Você incluiu o horário em que a estação ficou sem sinal?”. Para quem contou três, pergunte “Dessas três leituras, quantas mostram pelo menos uma bicicleta?”. Evite repetir o enunciado.
+- **No editor**, dê uma pergunta que ajude a elaborar o algoritmo. Reserve a pista geral para a regra e a pista do caso para um dado que merece inspeção. Um caso pode falhar por vários motivos. Use “Confira se…” quando a execução só permite ver uma diferença na saída.
+- **Depois do acerto**, ajude a interpretar a saída e indique o próximo uso da ideia. Se houver uma entrega fora do editor, deixe claro o que falta produzir. O programa passar nos casos disponíveis é uma evidência limitada.
+- **Na conferência**, dê ao aluno uma maneira de refazer a conta e verificar uma mudança de regra. Se uma resposta exigir julgamento, apresente os critérios e uma justificativa possível.
+
+### Do navegador para o computador
+
+Dê a cada etapa um título que permita reencontrar a tarefa. “Confira o plano de leitura no Polars” ajuda a retomar uma atividade dias depois. Identifique a pasta, a preparação, o comando, o dado que mudou e a parte da saída que interessa. Explique o que o navegador executa e o que depende do kit.
+
+Na aula sobre projeção, A e B têm saldo zero na amostra do navegador. No arquivo do kit, A ficou sem leitura. Um aluno que encontrou só B no Polars precisa conseguir descobrir por que os resultados diferem. Para comparar o desempenho de duas ferramentas, use o mesmo arquivo e registre as condições da medição.
+
+Ao revisar as duas línguas, refaça o caminho em cada uma delas. “Sem sinal” e “Offline” identificam o mesmo caso. Um aluno que busca o controle pela palavra do texto deve encontrá-lo na tela. Preserve os identificadores do programa que a pessoa realmente executa.
+
 ## Português técnico, sem perder o leitor
 
 - Prefira “Compare os valores por pedido” a “Proceda à validação da consistência dos montantes”.
@@ -23,7 +57,7 @@ O conceito termina com uma pergunta que o aluno consegue testar. Na consulta rá
 - Preserve termos como JOIN, schema, threshold, backfill, drift, watermark, shuffle e skew quando ajudarem a conversar com a equipe ou localizar a documentação. Cadastre sinônimos em português na busca.
 - Desenvolva siglas no primeiro uso de uma página que possa ser lida sozinha. “Change Data Capture (CDC) registra mudanças na origem para atualizar o destino.”
 - Diga o que a pessoa vai fazer. Troque “É fácil” por uma orientação concreta. Troque “Incorreto” por “Essa conta exclui os três pedidos ainda em aberto. Quais pedidos deveriam entrar no total?”
-- Dê nomes de ação aos botões, como “Comparar as versões”, “Abrir o notebook” e “Rever a regra”. Sinalize quando o aluno vai sair do portal.
+- Dê nomes de ação aos botões, como “Comparar as versões”, “Pasta do curso no GitHub” e “Rever a regra”. Sinalize quando o aluno vai sair do portal.
 - Use “simulação” para uma representação e “executar” quando o código realmente roda. Informe o ambiente e possíveis custos antes do primeiro passo que cria recursos.
 
 ## Textos da interface
