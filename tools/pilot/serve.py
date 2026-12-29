@@ -52,6 +52,7 @@ def serve(folder, policy):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--logic", action="store_true", help="Use the Logic course and observation desk")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--staged", action="store_true", help="Local rehearsal only")
     args = parser.parse_args()
@@ -66,27 +67,33 @@ def main():
         rev = pages.git("rev-parse", "--verify", target+"^{commit}").decode().strip()
     with tempfile.TemporaryDirectory(prefix="open-data-pilot-") as tmp:
         student, observer = Path(tmp)/"student", Path(tmp)/"observer"
-        pages.export(student, rev)
-        observer.mkdir()
-        # Take both sides from the same Git snapshot. Never serve the checkout or submissions.
-        for name in ["index.html", "observer.js", "records.js", "pilot.css", "task.html", "task.js"]:
-            folder = student if name.startswith("task.") else observer
-            (folder/name).write_bytes(pages.git("show", f"{rev}:tools/pilot/{name}"))
-        (student/"pilot.css").write_bytes((observer/"pilot.css").read_bytes())
+        if args.logic:
+            from logic import prepare
+            edition = prepare(student, observer, rev, pages.git)
+        else:
+            pages.export(student, rev)
+            observer.mkdir()
+            # Take both sides from the same Git snapshot. Never serve the checkout or submissions.
+            for name in ["index.html", "observer.js", "records.js", "pilot.css", "task.html", "task.js"]:
+                folder = student if name.startswith("task.") else observer
+                (folder/name).write_bytes(pages.git("show", f"{rev}:tools/pilot/{name}"))
+            (student/"pilot.css").write_bytes((observer/"pilot.css").read_bytes())
+            edition = re.search(r"version:'([0-9.]+)'", (student/"grade/edition.js").read_text())[1]
         html = (student/"index.html").read_text()
         policy = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', html)[1]
         policy = re.sub(r"connect-src [^;]+;", "connect-src 'self' blob:;", policy)
-        edition = re.search(r"version:'([0-9.]+)'", (student/"grade/edition.js").read_text())[1]
         with serve(student, policy) as portal:
             config = f"const pilot={{portal:'{portal}',revision:'{rev}',edition:'{edition}'}}\n"
             (observer/"config.js").write_text(config)
             restricted = "default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'"
             with serve(observer, restricted) as desk:
                 if args.check:
-                    subprocess.run(["node", "tools/sql-web/pilot.mjs"], check=True, cwd=ROOT,
+                    suite = "logic-pilot" if args.logic else "pilot"
+                    subprocess.run(["node", f"tools/sql-web/{suite}.mjs"], check=True, cwd=ROOT,
                                    env=dict(os.environ, DESK=desk, STUDENT=portal), timeout=240)
                 else:
-                    print(f"Open Data · {edition} · {rev[:10]}\nObservador  {desk}\nAluno       {portal}#/pt/home", flush=True)
+                    route = f"logic/{edition}/01.01/step-1" if args.logic else "home"
+                    print(f"Open Data · {edition} · {rev[:10]}\nObservador  {desk}\nAluno       {portal}#/pt/{route}", flush=True)
                     print("Encerre com Ctrl+C. Guarde as fichas em pasta privada fora do projeto.", flush=True)
                     try:
                         Event().wait()

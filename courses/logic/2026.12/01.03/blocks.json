@@ -2,8 +2,8 @@
   "count": {
     "type": "number",
     "title": {
-      "pt": "Se havia 7 lugares livres e entraram 3 pessoas, qual valor fica em livres?",
-      "en": "With 7 free seats and 3 people boarding, what value is stored in free?"
+      "pt": "Um barco de 7 lugares está vazio. Depois que 3 pessoas embarcam, qual é o novo valor de livres?",
+      "en": "A boat with 7 seats starts out empty. After 3 people board, what value is stored in free?"
     },
     "expected": 4,
     "hint": {

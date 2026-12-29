@@ -10,7 +10,7 @@ Outra ideia é preparar um **índice**. Em uma passagem pela lista, anote a prim
 
 Agora a equipe procura **42, 17 e 99**. Na primeira estratégia, cada busca recomeça na esquerda. Na segunda, o índice fica pronto uma vez e atende aos três pedidos. Ao ler o 17 pela segunda vez, preserve a posição anotada na primeira.
 
-Avance até o fim. Confira se as respostas das duas colunas coincidem. Uma leitura é o exame de um registro da lista. Uma consulta ao índice é um pedido feito ao mapa pronto. Os contadores medem ações diferentes. Eles não medem segundos.
+Avance até o fim. Confira se as respostas das duas colunas coincidem. Uma leitura é o exame de um registro da lista. Quando o índice já está pronto, procurar uma posição nele conta como uma consulta. Compare as leituras da lista e as consultas ao índice separadamente. Esses números, por si só, não dizem quantos segundos cada estratégia leva.
 
 :::shelf
 

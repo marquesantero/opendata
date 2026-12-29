@@ -32,8 +32,8 @@
   "crossing": {
     "type": "logic",
     "title": {
-      "pt": "Uma vaga, duas pessoas esperando",
-      "en": "One seat, two people waiting"
+      "pt": "Uma vaga para um grupo de dois",
+      "en": "One seat for a group of two"
     },
     "mode": "trace",
     "policy": "queue",

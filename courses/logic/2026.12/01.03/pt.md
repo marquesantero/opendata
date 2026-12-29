@@ -2,7 +2,7 @@
 
 Imagine um quadro com três campos. **Capacidade** é o total de lugares. **A bordo** é a quantidade de passageiros. **Livres** é o que ainda podemos oferecer. O conjunto desses valores em um instante é o **estado**.
 
-Uma **variável** dá nome a um valor que podemos atualizar. Leia `livres ← livres − grupo` assim. Use o valor anterior de livres, subtraia o tamanho do grupo e guarde a resposta em livres.
+Uma **variável** dá nome a um valor que podemos atualizar. Em `livres ← livres − grupo`, comece à direita da seta. Desconte o tamanho do grupo do número de lugares livres. A seta indica onde guardar o resultado. Ele substitui o valor anterior de `livres`.
 
 :::count
 

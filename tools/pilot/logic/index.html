@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lógica · Ficha de observação</title>
+<link rel="stylesheet" href="pilot.css">
+<link rel="stylesheet" href="desk.css">
+<script src="config.js"></script>
+<script src="plan.js"></script>
+<script type="module" src="desk.mjs"></script>
+<main class="page">
+<header><strong>Open Data</strong><span id="edition"></span></header>
+<h1>Diário de observação</h1>
+<p id="notice" role="alert"></p>
+<section id="setup">
+<p>Deixe esta janela só com quem observa. Para testar uma atividade, use o ensaio fictício. A ficha fica na memória até você baixar uma cópia.</p>
+<div class="line">
+<label>Tipo de sessão<select id="mode"></select></label>
+<label>Idioma da aula<select id="lang"><option value="pt">Português</option><option value="en">English</option></select></label>
+</div>
+<div id="permission" hidden>
+<blockquote id="script"></blockquote>
+<label class="tick"><input type="checkbox" id="consent">A pessoa concordou. Expliquei como pedir exclusão e combinei o descarte em até 30 dias do primeiro encontro.</label>
+</div>
+<div class="actions"><button id="begin">Começar ficha</button><button id="cancel" hidden class="secondary">Cancelar</button></div>
+<details id="files"><summary>Retomar ou comparar fichas</summary>
+<p>Use a última cópia de cada ficha. Para comparar, escolha três ou mais fichas do mesmo tipo, idioma e revisão.</p>
+<label>Retomar uma ficha<input type="file" id="resume" accept=".json"></label>
+<label>Comparar fichas<input type="file" multiple id="compare" accept=".json"></label>
+<pre id="summary" role="status"></pre>
+</details>
+</section>
+<section id="session" hidden>
+<div class="mast"><strong id="badge"></strong><span id="tally"></span></div>
+<p>Entregue o código da ficha à pessoa. Para continuar outro dia, baixe o arquivo e guarde-o em uma pasta privada fora do projeto.</p>
+<p id="saved" role="status"></p>
+<label>Atividade<select id="activity"></select></label>
+<section id="task">
+<h2 tabindex="-1" id="title"></h2>
+<blockquote id="prompt"></blockquote>
+<div class="actions" id="links"></div>
+<details id="answers"><summary>Guia de observação</summary><p id="key"></p>
+<p id="review" hidden>Faça a atividade antes de consultar a solução. Confira os termos nos botões, valores, exemplos e feedback. Compare com a outra língua depois da primeira tentativa. Anote correções editoriais por aula fora da ficha.</p></details>
+<div class="clock">
+<div class="clocks"><div>Tempo ativo<span id="work">00:00</span></div><div>Espera técnica<span id="wait">00:00</span></div></div>
+<div class="actions"><button id="play">Iniciar</button><button id="delay">Marcar espera</button><button id="pause">Pausar</button><button id="reset">Reiniciar atividade</button></div>
+<p id="timing" role="status">Inicie ao terminar de ler o pedido. Pause nos intervalos.</p>
+</div>
+<form id="observation">
+<p>Pause ao terminar a tarefa. Se um critério não pôde ser avaliado, marque “Não observado”.</p>
+<div class="line" id="fields"></div>
+<button>Registrar atividade</button>
+</form>
+</section>
+
+<details><summary>Atividades registradas</summary><ol id="rows"></ol></details>
+<div class="actions"><button id="download">Baixar ficha</button><button id="discard" class="secondary">Descartar e sair</button></div>
+</section>
+<footer>Uso local · Sem gravação ou envio de respostas. Apague também as cópias em Downloads e na lixeira ao encerrar o prazo de guarda.</footer>
+</main>
+</html>

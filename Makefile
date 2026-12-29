@@ -94,6 +94,12 @@ lint-all:
 	python3 tools/lint/run.py --all
 
 .PHONY: pilot pilot-check
+.PHONY: logic-pilot logic-pilot-check
+logic-pilot:
+	python3 tools/pilot/serve.py --logic
+logic-pilot-check:
+	python3 tools/pilot/serve.py --logic --check --staged
+
 pilot:
 	python3 tools/pilot/serve.py
 pilot-check:

@@ -20,7 +20,7 @@ Open **Read as pseudocode**. Compare the indented lines with your original plan.
 
 ## Explain the last refusal
 
-After two bookings, the third group asked for two lockers. A colleague suggested treating doors 1 and 8 as neighbors. Write a short reply using the row layout and the library rule.
+After two bookings, the third group asked for two lockers. A colleague suggested assigning lockers 1 and 8. Check whether both are free and whether they would make a valid pair even in an empty row. Write a short reply using the row layout and the library rule.
 
 :::again
 

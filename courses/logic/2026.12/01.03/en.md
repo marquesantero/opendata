@@ -2,7 +2,7 @@
 
 Picture a board with three fields. **Capacity** is the number of seats. **On board** counts passengers. **Free** shows how many more seats we can offer. The values at one moment form the **state**.
 
-A **variable** names a value we can update. Read `free ← free − group` like this. Take the previous value of free, subtract the group size and store the result in free.
+A **variable** names a value we can update. In `free ← free − group`, start on the right of the arrow. Subtract the group size from the number of free seats. The arrow tells you where to store the result. It replaces the previous value of `free`.
 
 :::count
 

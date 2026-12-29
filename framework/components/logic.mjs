@@ -54,6 +54,7 @@ export function mount(b,{t,state,report}){
   },'addRule')
   const reset=button(t('Restaurar regras','Reset rules'),()=>{
     rules.splice(0,rules.length,...structuredClone(b.rules))
+    drawRules()
     change()
   })
   if(edit)program.append(el('div','ruleTools',add,reset))
@@ -107,6 +108,8 @@ export function mount(b,{t,state,report}){
     }
     position.textContent=cursor+' / '+(frames.length-1)
     range.value=cursor
+    range.setAttribute('aria-valuetext',t('Passo ','Step ')+cursor+t(' de ',' of ')+(frames.length-1)
+      +t('. A bordo, ','. On board, ')+occupied+t('. Lugares livres, ','. Free seats, ')+f.free+'.')
     prev.disabled=first.disabled=cursor===0
     next.disabled=finish.disabled=cursor===frames.length-1
     table.replaceChildren(...frames.slice(0,cursor+1).map((r,j)=>el('tr','',el('td','',String(j)),el('td','',sample.groups[r.i]?letter(r.i):'—'),el('td','',describe(r)),el('td','',String(r.free)))))
@@ -160,7 +163,7 @@ export function mount(b,{t,state,report}){
     drawSettings()
     update(at)
   }
-  function drawSettings(){
+  function drawSettings(focusIndex){
     const counts=Array.from({length:9},(_,i)=>String(i+1))
     const capacity=t('Lugares','Seats')
     controls.replaceChildren(el('label','',capacity,picker(counts.slice(0,8),sample.capacity,capacity,v=>{sample.capacity=Number(v);update()})))
@@ -171,17 +174,20 @@ export function mount(b,{t,state,report}){
         const pass=el('input')
         pass.type='checkbox'
         pass.checked=ok
+        pass.setAttribute('aria-label',t('Bilhete','Ticket')+' · '+label)
         pass.onchange=()=>{sample.groups[i][1]=pass.checked;update()}
         row.append(el('label','',pass,t('Bilhete','Ticket')))
       }
-      const remove=button('×',()=>{sample.groups.splice(i,1);drawSettings();update()})
+      const remove=button('×',()=>{sample.groups.splice(i,1);drawSettings(i);update()})
       remove.setAttribute('aria-label',t('Excluir grupo ','Delete group ')+letter(i))
       row.append(remove)
       controls.append(row)
     })
-    const append=button(t('+ Grupo','+ Group'),()=>{sample.groups.push([1,true]);drawSettings();update()})
+    const append=button(t('+ Grupo','+ Group'),()=>{sample.groups.push([1,true]);drawSettings(sample.groups.length-1);update()})
     append.disabled=sample.groups.length>=8
-    controls.append(append,button(t('Fila original','Original line'),()=>swap(b.sample)))
+    const original=button(t('Fila original','Original line'),()=>{swap(b.sample);controls.lastElementChild.focus()})
+    controls.append(append,original)
+    if(focusIndex!==undefined)(controls.querySelectorAll(':scope > div select')[focusIndex]??append).focus()
   }
   function verify(){
     checks.replaceChildren()

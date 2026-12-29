@@ -4,7 +4,7 @@
 
 Atualize este arquivo no mesmo commit da entrega. Ao fechar um item, registre a evidência de teste e o que ficou de fora. Uma tarefa parcial permanece aberta.
 
-## Ordem de desenvolvimento · 28/12/2026
+## Ordem de desenvolvimento · 29/12/2026
 
 O ciclo começa pela conta do aluno. As etapas abaixo organizam o trabalho por resultado esperado. Os registros F–H detalham a evolução técnica. Aplicar as mudanças primeiro em português e inglês, com dados fictícios, emuladores e recursos locais, sem faturamento ou acesso ao projeto mobile. A versão para visitantes continua disponível sem cadastro e sem histórico permanente de estudo.
 
@@ -127,6 +127,10 @@ A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os ex
 - [x] 16.4 · [L05 e projeto de armários](FORMACAO.md#l05--do-papel-ao-programa--3-h-15-min) em PT e EN. O [editor](framework/components/algorithm.mjs) permite atribuir, decidir, repetir e devolver uma resposta. O [teste do motor](tools/courses/check-algorithm.mjs) cobriu 5.610 casos, ciclos, limite de 120 instruções e uma solução alternativa. O [teste no Chromium](tools/sql-web/course-algorithm.mjs) montou P05 do zero, verificou reservas sucessivas, retomada por perfil, teclado, telas pequenas e três temas. A [comparação de passagens](tools/sql-web/course-watch.mjs) confirmou pausa automática, mudança da posição após corrigir o laço e download do pseudocódigo nos dois idiomas. A prévia usa perfis locais. A explicação do projeto e o uso por iniciantes aguardam revisão em 16.6.
 - [x] 16.5 · [L06 e projeto de devoluções](FORMACAO.md#l06--coleções-e-estratégias-de-resolução-de-problemas--3-h-20-min) em PT e EN. A [estante](framework/components/collection.mjs) compara buscas, distingue consultas ao índice e preserva a ordem original. O [balcão](framework/components/return-desk.mjs) reúne dois turnos e uma tarefa de transferência com texto livre, prática adicional e exportação. O [teste do modelo](tools/courses/check-collections.mjs) percorreu 9.841 sequências. O [teste no Chromium](tools/sql-web/course-collections.mjs) verificou respostas, retomada, isolamento, downloads e acessibilidade automática em três temas. As explicações e a transferência sem ajuda aguardam avaliação humana.
 - [ ] 16.6 · [Piloto de Lógica](PILOTO.md#lógica-de-programação-e-pensamento-computacional), revisão independente das duas línguas e estimativas de tempo. Observar a leitura do estado, a montagem de P05 sem instruções prontas, a conferência de P06 e a transferência para um cenário inédito antes de decidir sobre publicação.
+  - [x] 16.6a · Preparação editorial em PT e EN. Revisadas as instruções sobre estado, fila, prateleira, repetição, reservas e índice. O [recálculo](tools/pilot/check-logic.mjs) conferiu números e ordem dos blocos nas 26 unidades, os seis projetos e duas variantes de transferência. As previsões de 110, 130, 130, 145, 195 e 200 minutos somam 15 h 10 min.
+  - [x] 16.6b · [Ensaio local](PILOTO.md#preparar-a-sessão-de-lógica) com `make logic-pilot`. O [teste no Chromium](tools/sql-web/logic-pilot.mjs) percorreu 156 etapas e 32 cartões em PT e EN a 320 px, com axe. Verificou consentimento, retomada, isolamento do guia, rubrica e consolidação de fichas fictícias. O ensaio por teclado cobre o saldo disponível no controle de passos, a restauração das regras e o foco ao editar a fila. `make course-check` passou com a edição em prévia.
+  - [ ] 16.6c · Um segundo autor resolve P01–P06, revisa as 26 unidades nos dois idiomas e confere as correções. Registrar a revisão por edição, sem respostas no repositório.
+  - [ ] 16.6d · Observar iniciantes, inclusive com teclado e leitor de tela. Conferir a transferência inédita, medir tempos de módulos completos e decidir se a edição está pronta para publicação.
 
 ### 17 · Python — Fundamentos da linguagem
 

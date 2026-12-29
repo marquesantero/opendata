@@ -20,7 +20,7 @@ Abra **Ler como pseudocódigo**. Compare as linhas recuadas com a solução que 
 
 ## Explique a última recusa
 
-Depois das duas reservas, o terceiro grupo pediu dois armários. Um colega sugeriu liberar as portas 1 e 8 como se fossem vizinhas. Escreva uma resposta curta usando o desenho da fileira e a regra da biblioteca.
+Depois das duas reservas, o terceiro grupo pediu dois armários. Um colega sugeriu entregar os armários 1 e 8. Verifique se os dois estão livres e se formariam um par válido mesmo com a fileira vazia. Escreva uma resposta curta usando o desenho da fileira e a regra da biblioteca.
 
 :::again
 

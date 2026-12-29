@@ -10,7 +10,7 @@ Another idea is to build an **index**. In a single pass through the list, note t
 
 Now the team needs **42, 17 and 99**. In the first strategy each search restarts on the left. In the second, the index is built once for all three requests. When 17 appears again, keep its first position.
 
-Step to the end. Check whether the two answer columns match. A read examines one list record. An index lookup asks the finished map for a code. The counters measure different actions. They do not measure seconds.
+Step to the end. Check whether the two answer columns match. A read examines one list record. Once the index is ready, checking it for a code counts as one lookup. Compare list reads and index lookups separately. These counts alone cannot tell you how many seconds either strategy takes.
 
 :::shelf
 

@@ -1,6 +1,6 @@
 ## Will it fit on the shelf?
 
-A library stores boxes of notebooks. Each notebook needs one slot and a box must be emptied in full. Before touching the shelf, the team asks “will it fit?”. The answer can be **yes** or **no**.
+A library stores boxes of notebooks. Each notebook needs one slot and a box must be emptied in full. Before touching the shelf, the team asks, “Will it fit?” The answer can be **yes** or **no**.
 
 :::decision
 
