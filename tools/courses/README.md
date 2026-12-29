@@ -4,7 +4,7 @@ Use Node 22 e Python 3 na raiz do repositório. O compilador usa apenas a biblio
 
 - `make course-preview` compila em uma pasta temporária e abre um servidor restrito a [este computador](http://127.0.0.1:19487/). Abra o endereço, edite os arquivos e reinicie o comando para recompilar. Ctrl+C encerra a prévia.
 - `node tools/courses/check.mjs` testa o compilador sem navegador. `make course-check` inclui Chromium, Playwright e axe. Para um ambiente novo, use a preparação de navegador descrita em [Operação](../../OPERACAO.md).
-- O servidor local expõe a prévia compilada e o portal estático de referência em `/portal/`. Os arquivos em courses e framework ficam fora do site publicado. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
+- O servidor local expõe a prévia compilada e o portal estático de referência em `/portal/`. O site público recebe os módulos do motor e o conteúdo compilado, sem a galeria de autoria ou os perfis de teste. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
 
 ## Conferir Lógica
 
@@ -217,7 +217,7 @@ Lia e Rui são perfis locais fictícios, sem senha. Use somente dados de teste. 
 
 O manifesto guarda autoria e licença do curso e de cada recurso compartilhado. Em cada unidade, `minutes` informa a estimativa e `criteria` descreve a evidência de aprendizagem nos dois idiomas. A soma das durações deve coincidir com a do curso. Ao trocar o conteúdo de uma base, crie outra versão, como `orders@2`, dentro de `shared`. Atualize `resources` e as referências em `blocks.json` apenas após revisar quem usa a versão anterior. O [exemplo de SQL](../../courses/data-engineering/2026.12/03.01/blocks.json) usa [orders@1](../../courses/data-engineering/2026.12/shared/orders@1.json).
 
-O comando `node tools/courses/build.mjs --public` somente valida o conjunto inteiro. Para montar um pacote estático local, informe também uma pasta de saída nova. O compilador exige `published` na edição, nas unidades e nos recursos. A amostra atual deve ser recusada. A validação ocorre antes da escrita. O empacotador gera índices explícitos por idioma e omite exemplos de autoria. Nenhum desses comandos envia o conteúdo para um servidor. Não inclua segredos ou material confidencial no Git, mesmo em rascunhos.
+O comando `node tools/courses/build.mjs --public` somente valida o conjunto inteiro. Para montar um pacote estático local, informe também uma pasta de saída nova. O compilador exige `published` na edição, nas unidades e nos recursos. Uma edição em prévia ou uma unidade em revisão bloqueia o pacote. A validação ocorre antes da escrita. O empacotador gera índices explícitos por idioma e omite exemplos de autoria. Nenhum desses comandos envia o conteúdo para um servidor. Não inclua segredos ou material confidencial no Git, mesmo em rascunhos.
 
 ## Para quem mantém a biblioteca
 

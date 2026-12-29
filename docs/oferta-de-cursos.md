@@ -4,6 +4,12 @@
 
 **Proposta de produto · 28 de dezembro de 2026.** A análise compara páginas de curso, documentação e centrais de ajuda de dez plataformas. Os exemplos foram escolhidos pela proximidade com o Open Data. A pesquisa não mede satisfação, eficácia pedagógica nem participação de mercado. As telas descritas pelos fornecedores podem variar entre planos e contas.
 
+## Primeira visita e retorno · 29 de dezembro de 2026
+
+O [Curso em Vídeo](https://www.cursoemvideo.com/) organiza a entrada pelo objetivo de quem estuda. A [Dataquest](https://www.dataquest.io/) mostra o que a pessoa pode praticar antes de apresentar a oferta completa. A [Khan Academy](https://support.khanacademy.org/hc/en-us/articles/115003342971-How-do-I-edit-the-My-Courses-section-on-my-Home-page) apresenta a unidade a iniciar ou retomar em cada curso escolhido.
+
+No Open Data, a primeira visita inclui um pequeno desafio de contagem no farol e três sugestões de curso. A busca fica no cabeçalho. Quem tem progresso no piloto vê até três atividades recentes com a aula exata para retomar. O histórico completo fica em Meu aprendizado. Visitantes não têm histórico. A escolha de três sugestões é uma hipótese de design para testar com alunos.
+
 ## A escolha central
 
 Uma pessoa chega ao site com uma dúvida de SQL. Outra quer aprender engenharia de dados desde o começo. Uma terceira já fez metade de dois cursos e tem quinze minutos para estudar. Hoje, a grade de Engenharia de Dados concentra essas três experiências.

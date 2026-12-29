@@ -46,13 +46,13 @@ O [verificador](tools/check_labs_local.py) reutiliza as dependências preparadas
 
 Em 28/12/2026, o ensaio completo levou 52,7 s na Giro e 156,7 s no Porto. Sem VM, levou 49,6 s e 114,1 s, respectivamente. A primeira chamada semanal executou as duas etapas e a segunda não iniciou serviços. Os tempos dependem da máquina e excluem o preparo.
 
-## Versão candidata de 28/12/2026
+## Publicação para visitantes · edição 2026.12
 
-A publicação mantém a raiz no commit `c8f4cbb`. O [empacotador](tools/pages.py) lê somente os arquivos de `docs` no Git e monta a candidata em `/rc/`. Os dois endereços compartilham a origem do navegador. O caminho serve para testar a navegação, sem isolamento de segurança entre os sites. As contas reais ficam fora do pacote. O piloto privado continua separado.
+A raiz abre a plataforma. O catálogo fica em `#/pt/courses` e `#/en/courses`. O endereço `navegacao.html` preserva a referência de Engenharia de Dados, inclusive o plano semanal. No Pages, `/rc/` mantém os links anteriores e `/anterior/` guarda a versão de `c8f4cbb`.
 
-Para repetir o ensaio em um clone com o histórico completo, rode `make setup`, `python3 tools/pages.py _site` e `python3 tools/browser.py --candidate`. O destino precisa estar livre. Para ensaiar alterações já adicionadas ao índice, use `--staged` ao empacotar. No CI, os testes conferem as duas línguas, os três temas, a cópia entre origens, o kit Porto e as 12 áreas no caminho da candidata.
+Rode `make setup`, `python3 tools/pages.py _site` e `python3 tools/browser.py --candidate` em um clone com histórico completo. A pasta de destino deve ser nova. Use `--staged` para ensaiar o índice do Git. Para o Hosting, use `python3 tools/pages.py --intentus /tmp/opendata-site` com outra pasta livre. A compilação não envia dados à nuvem.
 
-Se a candidata tiver um problema, mantenha os links da raiz e reverta a entrega pelo fluxo de PR. Confira a raiz depois da publicação. A promoção exige retirar a fixação da raiz, refazer a verificação dos caminhos e definir o destino dos links de teste. A promoção do site não ativa login ou faturamento.
+O [empacotador](tools/pages.py) compila o conteúdo com `--public`, verifica os arquivos e mantém contas e autoria fora da entrega. Confirme as duas línguas, uma aula de cada curso, a busca e os links antigos. O Pages segue o fluxo de PR. A publicação do Hosting deve usar somente o site e projeto `opendataacademy`. Para reverter, restaure a versão anterior do Hosting e reverta a alteração no Pages via PR.
 
 ### Teclado e leitor de tela
 
@@ -81,7 +81,7 @@ O [guia de execução](tools/architecture/README.md) indica versões, restriçõ
 
 ### Privacidade nesta edição local
 
-A candidata do GitHub Pages e o site da Intentus abrem para visitantes. Não há login público, backup de conta nem histórico permanente de aulas nessa versão. O navegador pode manter o tema e rascunhos da sessão. A raiz antiga do GitHub Pages usa um modelo anterior de armazenamento local. Perfis e progresso individual estão em teste separado com emuladores descartáveis. Na falta de IndexedDB, o modo em memória perde os registros ao recarregar ou fechar a aba.
+A candidata do GitHub Pages e o site da Intentus abrem para visitantes. Não há login público, backup de conta nem histórico permanente de aulas nessa versão. O navegador pode manter o tema e rascunhos da sessão. A cópia em `/anterior/` do GitHub Pages usa um modelo anterior de armazenamento local. Perfis e progresso individual estão em teste separado com emuladores descartáveis. Na falta de IndexedDB, o modo em memória perde os registros ao recarregar ou fechar a aba.
 
 Em computador compartilhado, usar um perfil separado. Fazer uma cópia antes de limpar o armazenamento. A limpeza pelo navegador afeta a origem inteira, inclusive outros projetos do mesmo host. As APIs públicas do IBGE e do Banco Mundial continuam opcionais e recebem a consulta e o IP quando acionadas. O acesso ao host de conteúdo também produz requisições normais de rede. A hospedagem real precisará de nova avaliação de contas, retenção, exclusão, contato do responsável e transferências antes de H1.
 

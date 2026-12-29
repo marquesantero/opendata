@@ -112,6 +112,12 @@ try{
     cpSync(join('courses',key),path,{recursive:true})
     authors.set(key,path)
   }
+  for(const folder of authors.values()){
+    const file=join(folder,"course.json")
+    const copy=JSON.parse(readFileSync(file))
+    if(copy.status==="published")assert.throws(()=>createUnit(folder,"99.01","choice"),/prévia/)
+    writeFileSync(file,JSON.stringify({...copy,status:"preview"}))
+  }
   let additions=0
   let seq=0
   for(const type of types){

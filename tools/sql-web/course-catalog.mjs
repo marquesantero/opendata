@@ -66,10 +66,21 @@ try{
     home.on('request',r=>requests.push(new URL(r.url()).pathname))
     const url=base+'#/'+lang
     await home.goto(url,{waitUntil:'networkidle'})
+    assert.equal(await home.locator('.picks .volume').count(),3)
+    assert.equal(await home.locator('.destinations [aria-current]').count(),0)
+    assert.equal(await home.getAttribute('.welcome .btn','href'),prefix+'logic/2026.12/01.01')
+    assert.equal(await home.getAttribute('.subheading a','href'),prefix+'courses')
     await home.evaluate(axe)
+    await audit(home)
+    await home.click('.boatOptions button:last-child')
+    assert.match(await home.textContent('.boatResult'),/passagens|trips/)
+    await home.click('.boatOptions button:first-child')
+    assert.match(await home.textContent('.boatResult'),/Lua|Moon/)
+    assert.deepEqual(await home.evaluate(()=>indexedDB.databases()),[])
     await chooseTheme(home,'dark')
     for(const width of [320,375,760,768,1190,1360]){
       await home.setViewportSize({width,height:740})
+      assert(await home.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+' '+width)
       await home.click('.themeSwitch summary')
       const panel=home.locator('.themeChoices')
       const box=await panel.boundingBox()
@@ -77,7 +88,8 @@ try{
       await panel.locator('button').last().click({trial:true})
       await home.keyboard.press('Escape')
     }
-    await home.click('.findAll')
+    assert.equal(await home.locator('a[href$="/search"]').count(),1)
+    await home.keyboard.press('/')
     await home.waitForSelector('dialog input:focus')
     assert.equal(home.url(),url)
     await home.fill('dialog input','p')
@@ -206,7 +218,8 @@ try{
       }
     }
     await go('','.bookmark')
-    assert((await p.getAttribute('.bookmark a','href')).endsWith(later+'/resume'))
+    assert.equal(await p.locator('.welcome').count(),0)
+    assert.deepEqual(await p.locator('.bookmark a').evaluateAll(all=>all.map(a=>a.hash)),[later,analytics,engineering].map(scope=>prefix+scope+'/resume'))
     await go('learning','.topPick')
     const shelf=()=>p.locator('.bookmark a').evaluateAll(all=>all.map(a=>a.getAttribute('href')))
     const expected=[later,analytics,engineering].map(scope=>prefix+scope+'/resume')

@@ -35,6 +35,34 @@ function line(title,meta,url,tag=''){
   return a
 }
 
+function welcome(root,t,first){
+  const intro=el('div','intro',
+    el('h1','',t('Programação e dados na prática','Hands-on programming and data skills')),
+    el('p','',t('Da primeira regra de lógica a um projeto de engenharia de dados. Faça os cursos gratuitos e teste seu código aqui mesmo, no navegador.','Start with a simple rule or build a data pipeline. Take free courses and run your code right in the browser.')),
+    link(first?t('Começar do zero →','Start from scratch →'):t('Ver cursos →','Browse courses →'),first?root+key(first)+'/01.01':root+'courses','btn'))
+  const question=el('strong','',t('Quantos barcos diferentes passaram pelo farol?','How many different boats passed the lighthouse?'))
+  question.id='boatQuestion'
+  const times=t(['8h','9h','10h'],['8 AM','9 AM','10 AM'])
+  const boats=t(['Lua','Sol','Lua'],['Moon','Sun','Moon'])
+  const log=el('ol','passages',...boats.map((name,i)=>el('li','',el('small','',times[i]),name)))
+  const result=el('p','boatResult')
+  result.setAttribute('role','status')
+  const options=el('div','boatOptions')
+  options.setAttribute('role','group')
+  options.setAttribute('aria-labelledby',question.id)
+  for(const n of [2,3]){
+    const pick=button(t(n+' barcos',n+' boats'),()=>{
+      for(const b of options.children)b.setAttribute('aria-pressed',String(b===pick))
+      result.textContent=n===2?t('Isso! Lua passou duas vezes e Sol, uma. São três passagens de dois barcos.','Yes! Moon passed twice and Sun once. That’s three trips by two boats.'):
+        t('Você contou as passagens. Compare o nome do primeiro barco com o do último.','You counted the trips. Compare the first and last boat names.')
+    })
+    pick.setAttribute('aria-pressed','false')
+    options.append(pick)
+  }
+  const activity=el('div','boatActivity',scene(coast()),log,el('div','boatChoice',question,options),result)
+  return el('div','welcome',intro,activity)
+}
+
 export async function directory({lang,t,signal,catalog,load,portalRoot,route,edition,unit,extra}){
   const tools=toolNames(t)
   const toolName=type=>tools[type]
@@ -223,11 +251,12 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     page.append(el('h1','',t('Meu aprendizado','My learning')))
     if(saved.length&&sandbox)page.append(el('p','guideNote',t('As barras contam aulas e projetos essenciais. As atividades opcionais ficam na ficha de cada curso.','The bars count core lessons and projects. See each course outline for optional activities.')))
   }
-  if(saved.length&&(learning||route==='home')){
-    const recent=saved.filter(s=>s.last)
+  const home=route==='home'
+  const recent=saved.filter(s=>s.last)
+  if(saved.length&&(learning||home)){
     if(!learning&&recent.length)page.append(el('h1','',t('Continue de onde parou','Pick up where you left off')))
     const reviews=[]
-    for(const row of learning?saved:recent.slice(0,1)){
+    for(const row of learning?saved:recent.slice(0,3)){
       const c=row.entry
       const units=await load(key(c)+'/outline',true)
       const current=units.find(i=>i.progressKey===row.last?.unit)
@@ -252,7 +281,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
         if(u)reviews.push({when,u,c})
       }
     }
-    if(reviews.length){
+    if(learning&&reviews.length){
       page.append(el('h2','sectionTitle',t('Revisões','Reviews')))
       for(const {when,c,u} of reviews.sort((a,b)=>a.when-b.when)){
         const date=new Date(when).toLocaleDateString(t('pt-BR','en-US'))
@@ -268,24 +297,46 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
       const visitor=sandbox&&!owner()
       const welcome=panel(t('Por onde começar?','Where to start?'),
         visitor?t('Escolha um perfil de teste para salvar suas atividades neste navegador. Como visitante, você também pode fazer as aulas.','Choose a test profile to save your work in this browser. Guests can also take lessons.'):
-        !sandbox?t('As aulas estão abertas para visitantes. O progresso por conta está disponível apenas na prévia local.','Lessons are open to guests. Account progress is available only in the local preview.'):t('Depois da primeira tentativa, você poderá voltar à atividade por aqui.','Once you try an activity, you can return to it here.'),coast(),'h2')
+        !sandbox?t('Você pode fazer as aulas sem cadastro. Para voltar a uma atividade, salve o link nos favoritos.','You can take lessons without an account. Bookmark an activity to come back to it later.'):t('Depois da primeira tentativa, você poderá voltar à atividade por aqui.','Once you try an activity, you can return to it here.'),coast(),'h2')
       welcome.firstChild.append(visitor?button(t('Escolher perfil','Choose profile'),()=>document.querySelector('.studyTrigger').click(),'btn'):link(t('Ver cursos →','Browse courses →'),root+'courses','btn'))
       page.append(welcome)
     }
     return page
   }
-  const heading=page.querySelector('h1')?'h2':'h1'
-  const title=el(heading,'',t('Cursos','Courses'))
-  const find=link(t('Buscar aulas e projetos','Find lessons and projects'),root+'search','findAll')
-  find.append(el('kbd','','/'))
-  page.append(el('div','catalogTop',title,find))
-  const grid=el('div','collection')
-  for(const c of courses){
+  if(home){
+    if(!recent.length)page.append(welcome(root,t,courses.find(c=>c.id==='logic'&&c.edition==='2026.12')))
+    const heading=recent.length?t('Outros cursos','More courses'):t('Por onde começar?','Where to start')
+    page.append(el('div','subheading',el('h2','',heading),link(t('Ver catálogo →','Full catalog →'),root+'courses','returnLink')))
+  }else page.append(el('h1','catalogTop',t('Cursos','Courses')))
+  const grid=el('div',home?'collection picks':'collection')
+  const suggestions=[
+    ['logic',t('Nunca programou? Decida quem embarca na balsa e transforme sua escolha em uma regra.','New to coding? Decide who gets on the ferry and turn that choice into a rule.')],
+    ['python-foundations',t('Já conhece a lógica? Escreva um programa em Python para organizar as reservas de uma viagem.','Know the basics of logic? Write a Python program to manage bookings for a trip.')],
+    ['data-engineering',t('Por que o valor das vendas aumentou ao juntar duas tabelas? Confira os pedidos da loja Farol.','Why did sales go up after joining two tables? Check the orders at the Farol store.')]
+  ]
+  const shown=home?[...new Set([...suggestions.map(([id])=>courses.find(c=>c.id===id)),...courses])]
+    .filter(c=>c&&!c.demo&&!recent.some(r=>r.entry.id===c.id)).slice(0,3):courses
+  for(const c of shown){
+    if(home){
+      const a=link('',detail(c),'volume')
+      a.append(scene(artwork(c)),el('div','bookTitle',el('h3','',c.title),el('span','direction','→')),
+        el('p','',suggestions.find(([id])=>id===c.id)?.[1]??c.goal))
+      grid.append(a)
+      continue
+    }
     const editions=catalog.filter(i=>i.id===c.id)
     const a=link('',detail(c),'volume')
     a.append(scene(artwork(c)),el('div','bookTitle',el('h2','',c.title),el('span','direction','→')),
       el('p','',c.goal),el('small','',duration(c)+(editions.length>1?' · '+editions.length+t(' edições',' editions'):'')))
     grid.append(a)
+  }
+  if(home){
+    if(shown.length)page.append(grid)
+    else page.lastChild.firstChild.textContent=t('Continue praticando','Keep practicing')
+    page.append(el('div','homeLinks',
+      line(t('Laboratório','Lab'),t('Resolva um exercício de lógica, Python ou SQL.','Try a logic, Python or SQL exercise.'),root+'lab'),
+      line(t('Biblioteca','Library'),t('Consulte guias e baixe notebooks para estudar.','Browse guides and download notebooks.'),root+'library')))
+    return page
   }
   page.append(grid)
   const shortcut=link('',root+'lab','labDoor')

@@ -1,20 +1,20 @@
 <p align="right"><strong>Português</strong> · <a href="README.en.md">English</a></p>
 
-[![Open Data — Engenharia de dados na prática. 12 áreas, 74 aulas, 148 exercícios e 12 projetos.](.github/readme/cover-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/home)
+[![Open Data — Engenharia de dados na prática. 12 áreas, 74 aulas, 148 exercícios e 12 projetos.](.github/readme/cover-pt.png)](https://marquesantero.github.io/opendata/#/pt/home)
 
 <p align="center">
-  <a href="https://marquesantero.github.io/opendata/rc/#/pt/grade/01.01"><strong>Primeira&nbsp;aula →</strong></a> ·
-  <a href="https://marquesantero.github.io/opendata/rc/#/pt/grade">Grade</a> ·
-  <a href="https://marquesantero.github.io/opendata/rc/#/pt/lab">Laboratório&nbsp;SQL</a>
+  <a href="https://opendata.intentus.dev/#/pt/courses"><strong>Todos os cursos →</strong></a> ·
+  <a href="https://marquesantero.github.io/opendata/#/pt/logic/2026.12/01.01">Começar do zero</a> ·
+  <a href="https://marquesantero.github.io/opendata/#/pt/lab">Laboratório</a>
 </p>
 
-O Open Data é uma formação gratuita em engenharia de dados. Você aprende a investigar problemas como este, com **Python e SQL no navegador**, sem instalar nada para começar.
+O Open Data reúne cursos gratuitos de lógica, Python e engenharia de dados em português e inglês. Você pode resolver exercícios e executar **Python e SQL no navegador**. Veja um exemplo de Engenharia de Dados.
 
 [![Dois pedidos viram três linhas depois do JOIN. O pedido 1001 aparece duas vezes, uma por item. Abra o experimento para comparar.](.github/readme/join-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/join)
 
 [Abra o experimento](https://marquesantero.github.io/opendata/rc/#/pt/join) e alterne entre **Antes do JOIN** e **Depois do JOIN**. Acompanhe o pedido 1001. Quantas vezes o valor dele entra na soma?
 
-> O [portal da Intentus](https://opendata.intentus.dev/#/pt/home) e a [versão de teste no GitHub Pages](https://marquesantero.github.io/opendata/rc/#/pt/home) oferecem as mesmas aulas para visitantes. O progresso não fica salvo. Guarde o link da aula e baixe seus arquivos antes de fechar a aba. O login ainda está em teste local. [Versão anterior no GitHub Pages](https://marquesantero.github.io/opendata/#/pt/home)
+> Estude na [Intentus](https://opendata.intentus.dev/#/pt) ou no [GitHub Pages](https://marquesantero.github.io/opendata/#/pt). O acesso é livre e o progresso dos visitantes não fica salvo. Guarde o link da aula e baixe seus arquivos antes de fechar a aba.
 
 ## Por onde começar?
 

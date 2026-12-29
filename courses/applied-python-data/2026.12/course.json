@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "applied-python-data",
   "edition": "2026.12",
-  "status": "preview",
+  "status": "published",
   "title": {
     "pt": "Python para dados",
     "en": "Python for Data"
@@ -34,7 +34,7 @@
         "en": "Count observations and zeros separately."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": []
     },
     {
@@ -49,7 +49,7 @@
         "en": "Convert the instant before extracting its date."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.01"
       ]
@@ -66,7 +66,7 @@
         "en": "Preserve codes and locate CSV rejects."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.02"
       ]
@@ -83,7 +83,7 @@
         "en": "Reconcile lines by source and reason."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.01"
       ]
@@ -100,7 +100,7 @@
         "en": "Bound retries without hiding an invalid page."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.02"
       ]
@@ -117,7 +117,7 @@
         "en": "Resume collection without duplicating trips."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.01"
       ]
@@ -134,7 +134,7 @@
         "en": "Use parameters to filter at the source."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P03"
       ]
@@ -151,7 +151,7 @@
         "en": "Check cardinality and test rollback."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.01"
       ]
@@ -168,7 +168,7 @@
         "en": "Distinguish zero occupancy from undefined ratios."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.02"
       ]
@@ -185,7 +185,7 @@
         "en": "Apply one adjustment per column and preserve the input."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.01"
       ]
@@ -202,7 +202,7 @@
         "en": "Compute differences in chronological order."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.02"
       ]
@@ -219,7 +219,7 @@
         "en": "Reconcile balances and distinguish missing evidence."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "06.01"
       ]
@@ -236,7 +236,7 @@
         "en": "Normalize two versions without confusing nulls and errors."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P06"
       ]
@@ -253,7 +253,7 @@
         "en": "Compare the cardinality of two partition keys."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "07.01"
       ]
@@ -270,7 +270,7 @@
         "en": "Select rows and columns before collecting."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "07.02"
       ]
@@ -287,7 +287,7 @@
         "en": "Test equivalence with nulls and absolute tolerance."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "08.01"
       ]
@@ -304,7 +304,7 @@
         "en": "Combine uneven batches."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "08.02"
       ]
@@ -321,7 +321,7 @@
         "en": "Estimate batch size within a budget."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "09.01"
       ]
@@ -338,7 +338,7 @@
         "en": "Defend a threshold with evidence."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "09.02"
       ]
@@ -355,7 +355,7 @@
         "en": "Separate lateness, duplicates, orphans and silence."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "10.01"
       ]
@@ -372,7 +372,7 @@
         "en": "Prevent replay from restoring an older revision."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "10.02"
       ]
@@ -389,7 +389,7 @@
         "en": "Recover from the last commit."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "11.01"
       ]
@@ -406,7 +406,7 @@
         "en": "Group consecutive missing slots."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "11.02"
       ]
@@ -423,7 +423,7 @@
         "en": "Select only affected partitions."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "12.01"
       ]
@@ -440,7 +440,7 @@
         "en": "Close the shift without losing silent stations or reviving old stock."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "12.02"
       ]

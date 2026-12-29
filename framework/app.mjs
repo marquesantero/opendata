@@ -6,7 +6,7 @@ import {registry} from './registry.mjs'
 import {el,link,button} from './dom.mjs'
 
 const header=document.querySelector('header'),main=document.querySelector('main')
-const portalRoot=sandbox?'portal/navegacao.html':'https://marquesantero.github.io/opendata/rc/'
+const portalRoot=sandbox?'portal/navegacao.html':document.documentElement.dataset.portal||'https://marquesantero.github.io/opendata/rc/'
 const sessions=new Map()
 const indexes=new Map()
 let controller
@@ -16,6 +16,7 @@ function navigation(lang,t){
   logo.alt=''
   const brand=link('Open Data','#/'+lang,'logo')
   brand.prepend(logo)
+  if(!location.hash.split('/')[2]||location.hash.split('/')[2]==='home')brand.setAttribute('aria-current','page')
   // The shared illustration contains only fixed theme labels and SVG assets.
   const theme=new DOMParser().parseFromString(appearance.control(t),'text/html').body.firstElementChild
   const languages=el('div','lang')
@@ -32,7 +33,7 @@ function navigation(lang,t){
   const route=location.hash.split('/')[2]
   for(const [key,title] of [['courses',t('Cursos','Courses')],['learning',t('Meu aprendizado','My learning')],['lab',t('Laboratório','Lab')],['library',t('Biblioteca','Library')]]){
     const item=link(title,'#/'+lang+'/'+key)
-    if(key===route||key==='courses'&&(!route||/^\d{4}\./.test(location.hash.split('/')[3])))item.setAttribute('aria-current','page')
+    if(key===route||key==='courses'&&/^\d{4}\./.test(location.hash.split('/')[3]))item.setAttribute('aria-current','page')
     nav.append(item)
   }
   const search=link('','#/'+lang+'/search','lookup search')
@@ -132,7 +133,6 @@ async function render(reuse){
         show()
       }
       if(course!=='library')header.querySelector('.lookup').onclick=launch
-      main.addEventListener('click',event=>{if(event.target.closest('.findAll'))launch(event)},{signal})
       if(history.state?.lookup?.modal&&history.state.lookup.hash===location.hash)show()
     }else header.querySelector('.lookup').onclick=event=>{event.preventDefault();main.querySelector('.finder input')?.focus()}
     const entry=catalog.find(c=>c.id===course&&c.edition===edition)
@@ -154,6 +154,11 @@ async function render(reuse){
       main.replaceChildren(page)
       document.title=page.querySelector('h1').textContent+' · Open Data'
       if(course==='search')page.querySelector('input').focus()
+      return
+    }
+    // Bookmarks from the original engineering portal keep their language and step.
+    if(!entry&&document.documentElement.dataset.portal&&/^[a-z][a-z0-9-]*$/.test(course??'')){
+      location.replace(portalRoot+location.hash)
       return
     }
     if(!entry||extra.length>1||(!course&&(edition||unit)))throw Error('Course unavailable')

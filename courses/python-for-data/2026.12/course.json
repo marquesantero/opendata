@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "python-for-data",
   "edition": "2026.12",
-  "status": "preview",
+  "status": "published",
   "title": {
     "pt": "Primeiros passos com Python",
     "en": "First Steps with Python"
@@ -29,7 +29,7 @@
         "en": "Run a calculation, edit a line and read the output."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": []
     },
     {
@@ -44,7 +44,7 @@
         "en": "Store values in variables and find a misspelled name."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.01"
       ]
@@ -61,7 +61,7 @@
         "en": "Convert quantities to numbers while preserving leading zeros in codes."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.02"
       ]
@@ -78,7 +78,7 @@
         "en": "Convert two inputs, count full trips and decide whether to come back."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.03"
       ]
@@ -95,7 +95,7 @@
         "en": "Read list positions and distinguish a row count from a sum."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P01"
       ]
@@ -112,7 +112,7 @@
         "en": "Compare values, test boundaries and choose a branch."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.01"
       ]
@@ -129,7 +129,7 @@
         "en": "Use a for loop and trace a counter through a list."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.02"
       ]
@@ -146,7 +146,7 @@
         "en": "Define a function, pass an argument and use the returned value."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.03"
       ]
@@ -163,7 +163,7 @@
         "en": "Choose a denominator and avoid division by zero."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.04"
       ]
@@ -180,7 +180,7 @@
         "en": "Write and test a function that sums trips for independent loads, including empty ones."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.05"
       ]
@@ -197,7 +197,7 @@
         "en": "Read fields by name and iterate over a list of records."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P02"
       ]
@@ -214,7 +214,7 @@
         "en": "Accumulate values by key and reconcile the result against the overall total."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.01"
       ]
@@ -231,7 +231,7 @@
         "en": "Use csv.DictReader and convert fields before summing."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.02"
       ]
@@ -248,7 +248,7 @@
         "en": "Validate nonnegative integers without stopping the batch."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.03"
       ]
@@ -265,7 +265,7 @@
         "en": "Use a set to count only the first valid occurrence of a batch."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.04"
       ]
@@ -282,7 +282,7 @@
         "en": "Parse ISO dates and apply an inclusive cutoff."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.05"
       ]
@@ -299,7 +299,7 @@
         "en": "Generate a CSV in a stable order and check its contents with assert."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.06"
       ]
@@ -316,7 +316,7 @@
         "en": "Audit a CSV, reconcile location totals and justify a distribution decision."
       },
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.07"
       ]
@@ -325,7 +325,7 @@
   "resources": [
     {
       "ref": "visits@1",
-      "status": "review",
+      "status": "published",
       "authors": [
         "Open Data"
       ],
@@ -333,7 +333,7 @@
     },
     {
       "ref": "batches@1",
-      "status": "review",
+      "status": "published",
       "authors": [
         "Open Data"
       ],

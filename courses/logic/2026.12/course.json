@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "logic",
   "edition": "2026.12",
-  "status": "preview",
+  "status": "published",
   "title": {
     "pt": "Lógica de programação e pensamento computacional",
     "en": "Programming Logic and Computational Thinking"
@@ -25,7 +25,7 @@
       },
       "minutes": 20,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [],
       "criteria": {
         "pt": "Prever uma decisão e explicá-la com o número de lugares livres.",
@@ -40,7 +40,7 @@
       },
       "minutes": 25,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.01"
       ],
@@ -57,7 +57,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.02"
       ],
@@ -74,7 +74,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.03"
       ],
@@ -91,7 +91,7 @@
       },
       "minutes": 25,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P01"
       ],
@@ -108,7 +108,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.01"
       ],
@@ -125,7 +125,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.02"
       ],
@@ -142,7 +142,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.03"
       ],
@@ -159,7 +159,7 @@
       },
       "minutes": 25,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P02"
       ],
@@ -176,7 +176,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.01"
       ],
@@ -193,7 +193,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.02"
       ],
@@ -210,7 +210,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.03"
       ],
@@ -227,7 +227,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P03"
       ],
@@ -244,7 +244,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.01"
       ],
@@ -261,7 +261,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.02"
       ],
@@ -278,7 +278,7 @@
       },
       "minutes": 55,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.03"
       ],
@@ -295,7 +295,7 @@
       },
       "minutes": 25,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P04"
       ],
@@ -312,7 +312,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.01"
       ],
@@ -329,7 +329,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.02"
       ],
@@ -346,7 +346,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.03"
       ],
@@ -363,7 +363,7 @@
       },
       "minutes": 60,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.04"
       ],
@@ -380,7 +380,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P05"
       ],
@@ -397,7 +397,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "06.01"
       ],
@@ -414,7 +414,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "06.02"
       ],
@@ -431,7 +431,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "06.03"
       ],
@@ -448,7 +448,7 @@
       },
       "minutes": 60,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "06.04"
       ],

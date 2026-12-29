@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "python-foundations",
   "edition": "2026.12",
-  "status": "preview",
+  "status": "published",
   "title": {
     "pt": "Python — Fundamentos da linguagem",
     "en": "Python Fundamentals"
@@ -25,7 +25,7 @@
       },
       "minutes": 20,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [],
       "criteria": {
         "pt": "Prever uma decisão e explicar por que a equipe não chamou o último grupo.",
@@ -40,7 +40,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.01"
       ],
@@ -57,7 +57,7 @@
       },
       "minutes": 30,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.02"
       ],
@@ -74,7 +74,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.03"
       ],
@@ -91,7 +91,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "01.04"
       ],
@@ -108,7 +108,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.01"
       ],
@@ -125,7 +125,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.02"
       ],
@@ -142,7 +142,7 @@
       },
       "minutes": 60,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.03"
       ],
@@ -159,7 +159,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "02.04"
       ],
@@ -176,7 +176,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.01"
       ],
@@ -193,7 +193,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.02"
       ],
@@ -210,7 +210,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.03"
       ],
@@ -227,7 +227,7 @@
       },
       "minutes": 75,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "03.04"
       ],
@@ -244,7 +244,7 @@
       },
       "minutes": 50,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P03"
       ],
@@ -261,7 +261,7 @@
       },
       "minutes": 55,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.01"
       ],
@@ -278,7 +278,7 @@
       },
       "minutes": 55,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.02"
       ],
@@ -295,7 +295,7 @@
       },
       "minutes": 60,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.03"
       ],
@@ -312,7 +312,7 @@
       },
       "minutes": 80,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.04"
       ],
@@ -329,7 +329,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "04.05"
       ],
@@ -346,7 +346,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.01"
       ],
@@ -363,7 +363,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.02"
       ],
@@ -380,7 +380,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.03"
       ],
@@ -397,7 +397,7 @@
       },
       "minutes": 70,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "05.04"
       ],
@@ -414,7 +414,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P05"
       ],
@@ -431,7 +431,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "06.01"
       ],
@@ -448,7 +448,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "06.02"
       ],
@@ -465,7 +465,7 @@
       },
       "minutes": 60,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "06.03"
       ],
@@ -482,7 +482,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "06.04"
       ],
@@ -499,7 +499,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "07.01"
       ],
@@ -516,7 +516,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "07.02"
       ],
@@ -533,7 +533,7 @@
       },
       "minutes": 55,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "07.03"
       ],
@@ -550,7 +550,7 @@
       },
       "minutes": 65,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "07.04"
       ],
@@ -567,7 +567,7 @@
       },
       "minutes": 35,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "07.05"
       ],
@@ -584,7 +584,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "08.01"
       ],
@@ -601,7 +601,7 @@
       },
       "minutes": 40,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "08.02"
       ],
@@ -618,7 +618,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "08.03"
       ],
@@ -635,7 +635,7 @@
       },
       "minutes": 80,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "08.04"
       ],
@@ -652,7 +652,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P08"
       ],
@@ -669,7 +669,7 @@
       },
       "minutes": 50,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "09.01"
       ],
@@ -686,7 +686,7 @@
       },
       "minutes": 65,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "09.02"
       ],
@@ -703,7 +703,7 @@
       },
       "minutes": 80,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "09.03"
       ],
@@ -720,7 +720,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "09.04"
       ],
@@ -737,7 +737,7 @@
       },
       "minutes": 55,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "10.01"
       ],
@@ -754,7 +754,7 @@
       },
       "minutes": 80,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "10.02"
       ],
@@ -771,7 +771,7 @@
       },
       "minutes": 60,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "10.03"
       ],
@@ -788,7 +788,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "10.04"
       ],
@@ -805,7 +805,7 @@
       },
       "minutes": 50,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "11.01"
       ],
@@ -822,7 +822,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "11.02"
       ],
@@ -839,7 +839,7 @@
       },
       "minutes": 50,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "11.03"
       ],
@@ -856,7 +856,7 @@
       },
       "minutes": 50,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "11.04"
       ],
@@ -873,7 +873,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "11.05"
       ],
@@ -890,7 +890,7 @@
       },
       "minutes": 55,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "12.01"
       ],
@@ -907,7 +907,7 @@
       },
       "minutes": 45,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "12.02"
       ],
@@ -924,7 +924,7 @@
       },
       "minutes": 105,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "12.03"
       ],
@@ -941,7 +941,7 @@
       },
       "minutes": 50,
       "guided": true,
-      "status": "review",
+      "status": "published",
       "requires": [
         "P12"
       ],

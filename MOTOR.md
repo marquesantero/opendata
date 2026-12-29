@@ -2,7 +2,7 @@
 
 Plano de reestruturação · 28/12/2026 · [Roadmap](ROADMAP.md) · [Pesquisa de produto](docs/oferta-de-cursos.md) · [Arquitetura de contas](ARQUITETURA.md)
 
-A [prévia local](tools/courses/README.md) reúne Engenharia de Dados, Lógica de programação e pensamento computacional, Primeiros passos com Python e Python — Fundamentos da linguagem em português e inglês. O [roadmap](ROADMAP.md#14--conversão-custos-e-publicação) separa a validação técnica da decisão de publicar.
+A edição 2026.12 reúne cinco cursos em português e inglês. Depois de duas rodadas de revisão editorial, o responsável pelo projeto solicitou a publicação para visitantes. O estado `published` indica a disponibilidade do material. A validação com alunos e o piloto de contas seguem separados. Consulte a [prévia local](tools/courses/README.md) e o [roteiro de publicação](OPERACAO.md).
 
 ## O que muda para quem ensina e para quem estuda
 
@@ -16,7 +16,7 @@ Quem estuda pode abrir uma aula por link, mudar de idioma e experimentar sem cad
 2. **Compilação local e CI.** Validar identificadores, sequência, pré-requisitos, traduções, tipos permitidos e respostas. Gerar catálogo resumido por idioma, índice por curso e edição, e arquivos pequenos para cada aula. Impedir publicação de rascunhos. Uma falha de validação interrompe a montagem. Os artefatos gerados são descartáveis.
 3. **Framework do Open Data.** O carregador lê o catálogo, o índice escolhido e a aula solicitada. O registro associa tipos conhecidos a componentes revisados. Cada componente recebe conteúdo, idioma, estado isolado e um sinal para encerrar o trabalho na saída. A página controla foco, mensagens, navegação e cancelamento. O componente desconhece banco, autenticação e regras de matrícula.
 4. **Execução.** Reutilizar os interpretadores, workers e política de segurança do portal. Um interpretador só é necessário quando o aluno executa código. Dados, código e saídas ficam no navegador. Arquivos fornecidos pelo aluno não entram em logs, progresso ou backups. O material estático e seus gabaritos são públicos e servem para estudo. Uma prova certificadora exigiria um projeto de avaliação separado.
-5. **Publicação.** A prévia nasce fora de docs e usa servidor exclusivo de loopback. No futuro, o empacotador de Pages e o de Hosting receberão a mesma saída estática revisada. Sem servidor de conteúdo, banco para aulas, contratação de serviços ou uso do projeto mobile. Monitorar tamanho transferido, minutos de CI, armazenamento e cotas antes de publicar. Manter os links existentes em PT e EN.
+5. **Publicação.** A prévia nasce fora de docs e usa servidor exclusivo de loopback. O empacotador de Pages e do Hosting usa a mesma saída estática revisada. Sem servidor de conteúdo, banco para aulas, contratação de serviços ou uso do projeto mobile. Monitorar tamanho transferido, minutos de CI, armazenamento e cotas antes de publicar. Manter os links existentes em PT e EN.
 6. **Dados do aluno.** O PostgreSQL segue responsável pela matrícula. Firestore guarda perfil e progresso segregado por curso e edição. A autenticação identifica o aluno. Integrar apenas depois de testar offline e em emuladores. O conteúdo público funciona mesmo com a camada de conta desligada.
 
 ## Biblioteca e experiência
@@ -71,7 +71,7 @@ As unidades 01.01, 02.01, 03.01 e P05 usam os blocos da biblioteca. As outras 82
 
 Execute `make course-check` e `make lint-all check` na raiz. A [comparação no navegador](tools/sql-web/course-workshops.mjs) abre, lado a lado, a referência e a prévia. Compara os quatro passos das 82 oficinas nas duas línguas, incluindo os programas iniciais no editor simples. O [ensaio com o editor completo](tools/sql-web/course-rehearsal.mjs) executa Python e SQL, troca de perfil, abre a bancada de ingestão, simula a falta de um módulo, volta à referência e confere o histórico após a recuperação. Também envia uma resposta incorreta nos 12 projetos para testar o link de revisão, abre as práticas leves P05 a P12 e verifica o ZIP gerado na entrega final. O compilador compara os 12 ZIPs de P07 a P12 com as cópias de origem.
 
-Para reproduzir o pacote de visitante, indique uma pasta nova fora de `docs/` com `node tools/courses/build.mjs /tmp/open-data-ensaio --rehearsal`. O ensaio local ocupa cerca de 34 MB, dos quais 30 MB correspondem aos dois ambientes de execução. Os testes de navegação bloqueiam requisições externas. As consultas opcionais ao IBGE e ao Banco Mundial dependem de uma ação do aluno. O pacote de ensaio não deve ser publicado. A opção `--public` continua recusando esta edição sem aprovação.
+Para reproduzir o pacote de visitante, indique uma pasta nova fora de `docs/` com `node tools/courses/build.mjs /tmp/open-data-ensaio --rehearsal`. O ensaio local ocupa cerca de 34 MB, dos quais 30 MB correspondem aos dois ambientes de execução. Os testes de navegação bloqueiam requisições externas. As consultas opcionais ao IBGE e ao Banco Mundial dependem de uma ação do aluno. O pacote de ensaio não deve ser publicado. A opção `--public` exige a publicação explícita da edição, das unidades e dos recursos.
 
 Se uma oficina falhar ao carregar, o link de recuperação abre a mesma unidade no portal de referência. Para desfazer o ensaio, retorne à versão anterior do site, sem excluir os dados locais. Os históricos dos dois motores são independentes. O teste verifica que o histórico do motor sobrevive à troca. A migração de contas reais, a verificação com participantes e a remoção das dependências de `docs/` seguem pendentes.
 
@@ -132,7 +132,7 @@ A [edição 2026.12](courses/python-for-data/2026.12/course.json) parte de uma r
 
 **Evidência e limites.** O [teste de navegador](tools/sql-web/course-python.mjs) aplica as [correções de referência](tools/courses/python-solutions.json) somente no ambiente isolado do portal. Verifica as duas traduções, a igualdade dos programas e a saída das soluções. Nos exercícios iniciais a correção compara a saída do exemplo. Nos projetos P02 e P03 há ainda chamadas com entradas diferentes, que rejeitam uma função que sempre devolva o mesmo número. O aluno guarda o arquivo final e o texto de passagem de turno. O navegador não avalia o recado nem confirma uma entrega real.
 
-**Revisão editorial.** A autoria está identificada como Open Data. A pessoa responsável pela revisão deve ser registrada quando aceitar a tarefa. A [rodada com participantes](PILOTO.md#primeiros-passos-com-python) e a aprovação para publicar continuam abertas. Os perfis de teste usam somente armazenamento local. Este curso não cria matrícula remota.
+**Revisão editorial.** A autoria está identificada como Open Data. A pessoa responsável pela revisão deve ser registrada quando aceitar a tarefa. A [rodada com participantes](PILOTO.md#primeiros-passos-com-python) continua em aberto. Os perfis de teste usam somente armazenamento local. Este curso não cria matrícula remota.
 
 ## Lógica de programação e pensamento computacional
 

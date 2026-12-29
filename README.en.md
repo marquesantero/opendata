@@ -1,20 +1,20 @@
 <p align="right"><a href="README.md">Português</a> · <strong>English</strong></p>
 
-[![Open Data — Hands-on data engineering. 12 areas, 74 lessons, 148 exercises and 12 projects.](.github/readme/cover-en.png)](https://marquesantero.github.io/opendata/rc/#/en/home)
+[![Open Data — Hands-on data engineering. 12 areas, 74 lessons, 148 exercises and 12 projects.](.github/readme/cover-en.png)](https://marquesantero.github.io/opendata/#/en/home)
 
 <p align="center">
-  <a href="https://marquesantero.github.io/opendata/rc/#/en/grade/01.01"><strong>First&nbsp;lesson →</strong></a> ·
-  <a href="https://marquesantero.github.io/opendata/rc/#/en/grade">Curriculum</a> ·
-  <a href="https://marquesantero.github.io/opendata/rc/#/en/lab">SQL&nbsp;lab</a>
+  <a href="https://opendata.intentus.dev/#/en/courses"><strong>All courses →</strong></a> ·
+  <a href="https://marquesantero.github.io/opendata/#/en/logic/2026.12/01.01">Start from scratch</a> ·
+  <a href="https://marquesantero.github.io/opendata/#/en/lab">Lab</a>
 </p>
 
-Open Data is a free, hands-on data engineering course. You'll investigate problems like this one using **Python and SQL in your browser**. There's nothing to install to get started.
+Open Data offers free courses in programming logic, Python and data engineering in English and Portuguese. Try exercises and run **Python and SQL in your browser**. Here’s an example from Data Engineering.
 
 [![A JOIN turns two orders into three rows. Order 1001 appears once for each item. Open the experiment to compare the two views.](.github/readme/join-en.png)](https://marquesantero.github.io/opendata/rc/#/en/join)
 
 [Open the experiment](https://marquesantero.github.io/opendata/rc/#/en/join) and switch between **Before JOIN** and **After JOIN**. Follow order 1001. How many times does its value get counted?
 
-> The [Intentus portal](https://opendata.intentus.dev/#/en/home) and the [GitHub Pages release candidate](https://marquesantero.github.io/opendata/rc/#/en/home) offer the same lessons to guests. Your progress isn't saved. Bookmark the lesson and download your files before closing the tab. Sign-in is still being tested locally. [Previous version on GitHub Pages](https://marquesantero.github.io/opendata/#/en/home)
+> Study on [Intentus](https://opendata.intentus.dev/#/en) or [GitHub Pages](https://marquesantero.github.io/opendata/#/en). Both are free. Guest progress isn’t saved, so bookmark the lesson and download your files before closing the tab.
 
 ## Where should I start?
 

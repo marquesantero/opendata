@@ -9,10 +9,11 @@ const manifest=JSON.parse(readFileSync(path+'/course.json'))
 const answers=JSON.parse(readFileSync('tools/courses/foundation-solutions.json'))
 const course=compileCourse(path,manifest)
 assert.equal(manifest.id,'python-foundations')
-assert.equal(manifest.status,'preview')
+assert.equal(manifest.status,'published')
 assert.throws(()=>compileCourse(path,{...manifest,chapters:manifest.chapters.slice().reverse()}),/chapters/)
 assert.throws(()=>compileCourse(path,{...manifest,chapters:[manifest.chapters[0],manifest.chapters[0]]}),/order/)
-assert.throws(()=>compileCourse(path,manifest,{release:true}),/sem aprovação/)
+assert.throws(()=>compileCourse(path,{...manifest,status:'preview'},{release:true}),/sem aprovação/)
+compileCourse(path,manifest,{release:true})
 const durations=manifest.chapters.map(()=>0)
 manifest.units.forEach((u,i)=>{
   durations[Number(u.id.replace('P','').slice(0,2))-1]+=u.minutes
