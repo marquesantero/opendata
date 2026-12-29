@@ -93,8 +93,9 @@ async function render(reuse){
   const [,language,course,edition,unit,...extra]=location.hash.split('/')
   const lang=language==='en'?'en':'pt'
   const t=(pt,en)=>lang==='en'?en:pt
-  if(course==='library'&&edition?.startsWith('path-')&&!unit){
-    location.replace('#/'+lang+'/courses/'+edition)
+  if(course==='library'&&edition!==undefined){
+    // Old notebook and path bookmarks now open the materials shelf.
+    location.replace('#/'+lang+'/library')
     return
   }
   document.documentElement.lang=t('pt-BR','en')

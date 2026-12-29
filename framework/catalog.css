@@ -132,15 +132,13 @@
 .areaList .kind{width:60px}
 @media(max-width:600px){.areaList summary{gap:8px}.areaList summary strong{font-size:18px}.areaList .listing{padding-inline:12px}.areaList summary span{white-space:normal}}
 
-/* Library covers and notebook contents */
+/* Library materials */
 .library{max-width:990px;margin-inline:auto}
 .library>p{max-width:72ch}
-.library>h2{margin:30px 0 6px}
-.library .material:not([hidden]),.bookHead{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start;padding:26px 4px;border-top:1px solid var(--line)}
+.library .material:not([hidden]){display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:start;padding:26px 4px;border-top:1px solid var(--line)}
 .library .material h2{font-size:clamp(21px,2.4vw,27px);margin:4px 0 8px}
-.library .material p,.bookHead h1{margin:0}
-.library .material small,.bookHead small{color:var(--sub)}
-.library .material .moduleHint:not(:empty){margin-top:8px;color:var(--strong);font-weight:600}
+.library .material p{margin:0}
+.library .material small{color:var(--sub)}
 .materialActions{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:15px;font-weight:700;color:var(--strong)}
 .library a:hover{text-decoration:underline;text-underline-offset:4px}
 .bookCover{position:relative;display:grid;place-items:center;width:88px;aspect-ratio:4/5;background:#f2ce88;color:#30251f;font:700 14px monospace;letter-spacing:.06em;border:1px solid;border-radius:3px 7px 7px 3px;box-shadow:inset 0 -5px #fff7df,inset 0 -6px currentColor,inset 9px 0 #30251f21}
@@ -150,12 +148,8 @@
 .bookCover[data-book=quality]{background:#ccc4ef}
 .bookCover[data-book=ingest]{background:#ffa98b}
 .bookCover[data-book=join]{background:#afd6ec}
-.bookIndex{padding:0;list-style:none}
-.bookIndex li{display:flex;gap:18px;border-top:1px solid var(--line);padding:14px 2px}
-.bookIndex span{font-variant-numeric:tabular-nums;color:var(--strong);font-weight:700;min-width:3ch}
 @media(max-width:600px){
- .library .material:not([hidden]),.bookHead{gap:14px;padding:20px 0}
+ .library .material:not([hidden]){gap:14px;padding:20px 0}
  .bookCover{width:52px;font-size:10px;letter-spacing:0}
  .materialActions{gap:12px 18px}
- .bookHead h1{font-size:28px}
 }

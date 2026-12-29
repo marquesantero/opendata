@@ -5,13 +5,13 @@ import {runInNewContext} from 'node:vm'
 const books=runInNewContext(readFileSync(new URL('../../docs/modulos.js',import.meta.url),'utf8')+'\n;modulesByCourse')
 const descriptions={
   sql:[['SQL avançado no Databricks','Advanced Databricks SQL'],
-    ['Investigue um JOIN que duplicou a receita e pratique janelas, Delta Lake e CDC.','Track down a JOIN that inflated revenue and practice window functions, Delta Lake and CDC.']],
+    ['Exemplos de JOIN, funções de janela, Delta Lake e CDC em SQL.','SQL examples covering joins, window functions, Delta Lake and CDC.']],
   model:[['Modelagem de dados e métricas','Data modeling and metrics'],
-    ['Descubra por que Vendas e Financeiro chegaram a totais diferentes para o mesmo mês.','Find out why Sales and Finance reported different totals for the same month.']],
+    ['Estudo de caso sobre a diferença entre os totais de Vendas e Financeiro no mesmo mês.','A case study on why Sales and Finance reported different totals for the same month.']],
   ingest:[['Ingestão de dados com SQL e PySpark','Data ingestion with SQL and PySpark'],
-    ['Carregue arquivos em lotes e refaça uma carga. A pasta do curso inclui os dados e os scripts.','Load files in batches and rerun a batch. The course folder includes the data and scripts.']],
+    ['Scripts e dados de exemplo para carga e reprocessamento de arquivos em lotes.','Scripts and sample data for loading files in batches and rerunning a batch.']],
   quality:[['Qualidade de dados','Data quality'],
-    ['Concilie pagamentos e escolha quando uma diferença justifica um alerta.','Reconcile payments and decide when a discrepancy warrants an alert.']]
+    ['Exemplos de conciliação de pagamentos e definição de thresholds para alertas.','Examples of payment reconciliation and alert thresholds.']]
 }
 const extensions={pdf:/\.pdf$/,word:/\.docx?$/,markdown:/\.md$/}
 
@@ -23,7 +23,7 @@ export function materials(source,destination,lang){
     const path=b.source[n].split('/').map(encodeURIComponent)
     return {id,format:'notebook',title:title[n],summary:summary[n],
       folder:repo+'/tree/main/'+path[0],url:repo+'/blob/main/'+path.join('/'),
-      modules:b.modules.map(m=>({code:m[0],title:m[n+1]}))}
+      keywords:['ipynb',...b.modules.map(m=>m[n+1])].join(' ')}
   })
   const ids=new Set(items.map(item=>item.id))
   for(const item of JSON.parse(readFileSync(join(source,'materials.json'),'utf8'))){

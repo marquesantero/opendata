@@ -31,9 +31,8 @@ try{
     await show(name)
     expect(main.querySelector('.topic a[href*="/blob/main/"]')?.href===git()+'/blob/main/'+modulesByCourse[name].source[lang],name+' notebook')
     expect(main.querySelector('.topic a[href*="/tree/main/"]'),name+' folder')
-    for(const [number,title,en] of modules){
-     const row=main.querySelector('#m'+number)
-     expect(row?.textContent===number+' · '+(lang?en:title)&&!row.querySelector('a'),name+' '+number)
+    expect(!main.querySelector('.modules,.guide,.steps,.sheet .row'),name+' materials only')
+    for(const [number] of modules){
      index.set(root+name+'/m'+number,href(Study.companion(name,number)))
     }
    }
@@ -68,7 +67,7 @@ try{
   await page.goto(base+root+'grade/02.01')
   await page.locator('.lessonReferences summary').click()
   await page.click('.lessonReferences a[href="'+root+'ingest/m00"]')
-  await page.waitForSelector('.modules[open] #m00.found')
+  await page.waitForSelector('.topic #m00.found')
   await page.goBack()
   await page.waitForSelector('.lessonReferences')
   assert.equal(new URL(page.url()).hash,root+'grade/02.01')
@@ -81,7 +80,7 @@ try{
   assert.equal(await page.locator('dialog [data-sample]').count(),0)
   await page.click('dialog .results a')
   await page.waitForSelector('#m00.found')
-  assert.equal(await page.locator('#m00 b').textContent(),'00 · '+title)
+  assert.equal(await page.locator('#m00').textContent(),'00 · '+title)
   assert.equal(await page.locator('[data-sample]').count(),0)
   await page.goto(base+root+'grade/02.01')
   await page.waitForSelector('.lessonReferences')

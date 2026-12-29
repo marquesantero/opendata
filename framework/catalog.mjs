@@ -84,7 +84,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   if(extra.length||unit&&route!=='courses'||edition&&!['courses','library'].includes(route))throw Error('Invalid route')
   if(route==='library'){
     const {renderLibrary}=await import('./library.mjs')
-    return renderLibrary({t,root,items:await load('library',true),id:edition})
+    return renderLibrary({t,items:await load('library',true)})
   }
   if(route==='courses'&&edition?.startsWith('path-')&&!unit){
     const path=(await load('paths',true)).find(p=>'path-'+p.id===edition)

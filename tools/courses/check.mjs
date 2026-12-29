@@ -132,9 +132,8 @@ try{
     }
     const books=JSON.parse(readFileSync(join(dir,'library.json')))
     assert.equal(books.filter(b=>b.format==='notebook').length,4)
-    const modules=books.flatMap(b=>b.modules??[])
-    assert.equal(modules.length,61)
-    assert(modules.every(m=>!Object.hasOwn(m,'unit')))
+    assert(books.every(b=>!['modules','units','tracks','progressKey'].some(k=>Object.hasOwn(b,k))))
+    assert(books.find(b=>b.id==='sql').keywords.includes('VARIANT'))
     assert.equal(JSON.parse(readFileSync(join(dir,'paths.json'))).length,6)
     assert(!readFileSync(join(dir,'data-engineering/2026.12/index.json'),'utf8').includes('"notebooks"'))
     assert(!existsSync(join(dir,'demo.json')))

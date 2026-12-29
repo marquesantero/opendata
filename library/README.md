@@ -10,8 +10,8 @@ Use a Biblioteca para distribuir materiais que a pessoa lê, baixa ou abre em ou
 4. Para referências externas, use `format` igual a `link` e um campo `url` com endereço HTTPS em cada idioma. Confira o destino, a licença de distribuição e o acesso sem credenciais.
 5. Execute `node tools/courses/check.mjs` e abra a [prévia em português](http://127.0.0.1:19487/#/pt/library) e a [prévia em inglês](http://127.0.0.1:19487/#/en/library) depois de iniciar `python3 tools/courses/serve.py`.
 
-## Cursos em notebooks
+## Notebooks
 
-Os títulos, os números dos módulos e os caminhos dos arquivos vêm de [modulos.js](../docs/modulos.js), gerado pelo [indexador](../tools/indexar_modulos.py). Confira a descrição nos dois idiomas no [compilador da Biblioteca](../tools/courses/library.mjs). Use a pasta no GitHub para instruções, scripts e dados auxiliares. O link do notebook abre o arquivo principal.
+Os assuntos para busca e os caminhos dos arquivos vêm de [modulos.js](../docs/modulos.js), gerado pelo [indexador](../tools/indexar_modulos.py). Confira a descrição nos dois idiomas no [compilador da Biblioteca](../tools/courses/library.mjs). Use a pasta no GitHub para instruções, scripts e dados auxiliares. O link do notebook abre o arquivo principal.
 
-A busca inclui os títulos dos módulos. O número de cada módulo é o que aparece no notebook. Não atribua a ele o identificador de uma aula interativa.
+O título do material abre o arquivo no GitHub. A busca usa os assuntos dos módulos como palavras-chave. Mantenha a lista de materiais sem trilhas, sequência de aulas, páginas de módulos ou progresso.

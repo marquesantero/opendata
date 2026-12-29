@@ -32,7 +32,7 @@ const toolsByTopic={
 }
 function extendCatalog(p,add,t,lang){
  add('base',null,t('Trilhas','Paths'),t('Se é sua primeira vez aqui, comece por “Da linha ao indicador”. Você pode praticar no navegador.','New to data? Start with “From row to metric.” You can practice in your browser.'),'fundamentos foundations formação',Object.keys(tracks))
- add('library',null,t('Biblioteca','Library'),t('Consulte um conceito ou escolha um curso com notebooks para praticar.','Look up a concept or choose a course with hands-on notebooks.'),'cursos guias courses referência',['courses','concepts'])
+ add('library',null,t('Biblioteca','Library'),t('Consulte conceitos e abra os notebooks no GitHub.','Look up concepts and open notebooks on GitHub.'),'cursos guias courses referência',['courses','concepts'])
  add('concepts','library',t('Conceitos','Concepts'),t('Encontre uma explicação curta e um exercício para testar o que entendeu.','Find a short explanation and a problem to check your understanding.'),'glossário glossary fundamentos',['grain','check','repeat',...Object.keys(concepts)])
  p.courses.parent='library'
  for(const k of ['grain','repeat','check'])p[k].parent='concepts'

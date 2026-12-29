@@ -35,7 +35,7 @@ function catalog(){
  const p={}
  const add=(k,parent,title,summary,keys='',related=[],ex='')=>p[k]={parent,title,summary,keys,related,ex}
  add('lab',null,t('Laboratório','Lab'),t('Descubra por que uma venda foi contada duas vezes ou faça consultas com dados públicos.','Find out why a sale was counted twice or query public datasets.'),'',['join','money','replay'])
- add('courses',null,t('Cursos em notebooks','Notebook courses'),t('Abra os notebooks no Databricks para executar exemplos, resolver exercícios e conferir as soluções.','Open the notebooks in Databricks to run examples, try exercises and check your answers.'),'',['model','quality','ingest','sql'])
+ add('courses',null,'Notebooks',t('Abra os notebooks no Databricks para executar exemplos, resolver exercícios e conferir as soluções.','Open the notebooks in Databricks to run examples, try exercises and check your answers.'),'',['model','quality','ingest','sql'])
  add('grain','base',t('O que uma linha representa?','What does one row represent?'),t('Uma linha pode ser um pedido inteiro ou só um item dele. Essa diferença define a granularidade.','A row can stand for an entire order or one of its items. This is the grain of the data.'),'grain granularidade chave cardinalidade',['join','model'],t('Imagine um pedido de R$ 120 com dois itens. Na tabela de pedidos, o código 1001 aparece uma vez. Na tabela de itens, aparece duas. Para somar a receita, você precisa contar o total de cada pedido uma única vez.','Imagine a $120 order with two items. Order 1001 appears once in the orders table and twice in the items table. For revenue, count each order total exactly once.'))
  add('check','base',t('Conciliação por chave','Reconciliation by key'),t('Como verificar se o dinheiro foi registrado no pedido certo?','How can you tell whether each payment was credited to the right order?'),'qualidade reconciliation conciliacao',['money','quality'],t('Compare primeiro quais pedidos aparecem em cada fonte. Depois, confira o valor por pedido. Se um recebeu R$ 10 a mais e outro R$ 10 a menos, a soma geral esconde as duas divergências.','First compare the set of order IDs in each source. Then compare amounts per order. An extra $10 on one and a missing $10 on another cancel out in the total.'))
  add('repeat','base',t('Idempotência','Idempotency'),t('O que deve acontecer quando o mesmo lote chega duas vezes?','What should happen if the same batch arrives twice?'),'reprocessar reprocessamento duplicado replay backfill',['replay','ingest'],t('Uma operação idempotente produz o mesmo estado de negócio quando repetida com a mesma entrada. Um pagamento reenviado deve contar só uma vez. Para isso, precisamos distinguir uma repetição de um novo pagamento legítimo.','Repeating an idempotent operation with the same input leaves the business state unchanged. A retried payment should count once. You need to distinguish a retry from a new payment.'))
@@ -97,7 +97,7 @@ function closeThemes(restoreFocus=false){
  if(restoreFocus)menu.querySelector('summary').focus({preventScroll:true})
 }
 function home(p){
- const subtitles=[t('Escolha uma trilha ou siga a grade completa.','Choose a learning path or follow the full curriculum.'),t('Execute código e teste soluções no navegador.','Run code and test your ideas in the browser.'),t('Consulte conceitos e encontre cursos em notebooks.','Look up concepts and find notebook courses.'),t('Veja exemplos em Python, PostgreSQL, Spark e Databricks.','See examples in Python, PostgreSQL, Spark and Databricks.')]
+ const subtitles=[t('Escolha uma trilha ou siga a grade completa.','Choose a learning path or follow the full curriculum.'),t('Execute código e teste soluções no navegador.','Run code and test your ideas in the browser.'),t('Consulte conceitos e notebooks.','Browse concepts and notebooks.'),t('Veja exemplos em Python, PostgreSQL, Spark e Databricks.','See examples in Python, PostgreSQL, Spark and Databricks.')]
  return hero()+ '<div class="entryLesson"><div class="coastPanel">'+coast()+'</div><span>'+t('É sua primeira aula?','First lesson?')+'</span><a href="'+courseLink('01.01')+'">'+t('Comece com duas compras na loja Farol','Start with two purchases at Farol')+' →</a></div>' +'<div class="shelf">'+topKeys.map((k,i)=>`<a class="tile" href="${url(k)}">${icon(i)}${arrow}<h3>${p[k].title}</h3><p>${subtitles[i]}</p></a>`).join('')+'</div>'+title(t('Por onde começar?','Where should I start?'))+rows(['start','grade','map'])
 }
 function quiz(k){
@@ -132,20 +132,16 @@ function trackGuide(p){
  const list=tracks[activeTrack][6],i=list.indexOf(id),k=list[i+1]
  return '<div class="guide"><a href="'+url(activeTrack)+'">'+p[activeTrack].title+' · '+t('Etapa ','Step ')+(i+1)+' / '+list.length+'</a><div class="steps">'+list.map((x,j)=>'<a href="'+url(x)+'/'+activeTrack+'" '+(i===j?'aria-current="step"':'')+'>'+p[x].title+'</a>').join('')+'</div>'+(k?'<a class="btn" href="'+url(k)+'/'+activeTrack+'">'+t('Continuar','Continue')+arrow+'</a>':'<b>'+t('Para concluir, responda com suas palavras','To finish, explain in your own words')+'</b><p>'+tracks[activeTrack][7+lang]+'</p>'+cta('base',t('Ver outras trilhas','View other paths')))+'</div>'
 }
-function mountIndex(k){
- const details=main.querySelector('.modules')
- const summary=document.createElement('summary'),intro=document.createElement('p')
- const {modules}=modulesByCourse[k]
- summary.textContent=t('Ver os ','Browse all ')+modules.length+t(' módulos',' modules')
- intro.textContent=t('Use o número ou o título para localizar o módulo no notebook.','Find each module in the notebook by its number or title.')
- details.append(summary,intro)
- for(const m of modules){
-  const row=document.createElement('div'),label=document.createElement('b')
-  row.id='m'+m[0]
-  label.textContent=m[0]+' · '+m[lang+1]
-  row.append(label)
-  details.append(row)
- }
+// An old lesson or search bookmark may cite one section of the file.
+function showNotebookReference(k,anchor){
+ const section=modulesByCourse[k].modules.find(m=>'m'+m[0]===anchor)
+ if(!section)return
+ const label=document.createElement('b')
+ label.id=anchor
+ label.textContent=section[0]+' · '+section[lang+1]
+ const citation=document.createElement('p')
+ citation.append(t('No notebook · ','In the notebook · '),label)
+ main.querySelector('.topic').prepend(citation)
 }
 function sample(k){
  const a=toolsByTopic[k]
@@ -157,10 +153,12 @@ function inside(p){
  const crumb=crumbs(p)
  const labels={sql:t('Avançado','Advanced'),quality:t('Intermediário a avançado','Intermediate to advanced'),model:t('SQL intermediário','Intermediate SQL'),ingest:'SQL · PySpark'}
  const index=topKeys.indexOf(sectionOf(id,p))
- const head=(course?'<div class="pill">Databricks · '+t('Curso em notebook','Notebook course')+' · '+labels[id]+'</div>':'')+'<h1>'+d.title+'</h1><p class="lead">'+d.summary+'</p>'
- const panel=d.ex?`<section class="topic"><h2>${course?t('Por onde começar','Getting started'):toolsByTopic[id]?t('No seu ambiente','In your environment'):t('Um exemplo','An example')}</h2><p>${d.ex}</p>${sample(id)}${course?`<a class="btn" href="${git()}/tree/main/${course[lang]}/" target="_blank" rel="noopener">${t('Pasta do curso no GitHub','Course folder on GitHub')} ↗</a> <a class="btn" href="${git()}/blob/main/${modulesByCourse[id].source[lang]}" target="_blank" rel="noopener noreferrer">${t('Abrir notebook','Open notebook')} ↗</a>`:''}</section>`:''
+ const head=(course?'<div class="pill">Databricks · Notebook · '+labels[id]+'</div>':'')+'<h1>'+d.title+'</h1><p class="lead">'+d.summary+'</p>'
+ const panel=d.ex?`<section class="topic"><h2>${course?t('Arquivos e instruções','Files and instructions'):toolsByTopic[id]?t('No seu ambiente','In your environment'):t('Um exemplo','An example')}</h2><p>${d.ex}</p>${sample(id)}${course?`<a class="btn" href="${git()}/tree/main/${course[lang]}/" target="_blank" rel="noopener">${t('Pasta no GitHub','GitHub folder')} ↗</a> <a class="btn" href="${git()}/blob/main/${modulesByCourse[id].source[lang]}" target="_blank" rel="noopener noreferrer">${t('Abrir notebook','Open notebook')} ↗</a>`:''}</section>`:''
  const db=id==='db'?'<div class="topic"><h2>'+t('Primeira execução','First run')+'</h2><p>'+t('Leia o guia do curso antes de importar o notebook. Use um schema separado para os exercícios que criam tabelas. Se o desafio é reprocessar arquivos, comece por Ingestão.','Read the course guide before importing the notebook. Use a separate schema for exercises that create tables. Start with Ingestion if you need to replay files.')+'</p></div>':''
- return crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+panel+db+(id==='lab'?labDirectory():'')+(id==='map'?fieldMap(p):'')+(course?'<details class="modules"></details>':'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
+ const sheet=crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+panel
+ if(course)return sheet+'</section>'
+ return sheet+db+(id==='lab'?labDirectory():'')+(id==='map'?fieldMap(p):'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
 }
 let loaded=false
 const scripts=new Map(),readyAreas=new Set()
@@ -222,7 +220,7 @@ function render(){
   return loadWorkshops(workshop).then(()=>{if(location.hash===route){render();position();announce()}},()=>{if(location.hash===route)loadError()})
  }
  main.innerHTML=id==='home'?home(p):id==='grade'?gradePage(p):id==='learning'?Learning.page():inside(p)
- if(Object.hasOwn(paths,id))mountIndex(id)
+ if(Object.hasOwn(paths,id)&&path)showNotebookReference(id,path)
  if(id==='grade'&&area&&!location.hash.split('/')[4])Study.mountReferences(path,p)
  if(loaded||readyAreas.size){
   if(typeof PythonCourse!=='undefined')PythonCourse.mount()
@@ -335,7 +333,7 @@ function position(){
   if(part){part.open=true;part.scrollIntoView({block:'center'});return}
  }
  const row=paths[id]&&/^m[0-9]+$/.test(anchor)?document.getElementById(anchor):null
- if(row){row.parentElement.open=true;row.classList.add('found');row.scrollIntoView({block:'center'})}
+ if(row){row.classList.add('found');row.scrollIntoView({block:'center'})}
  else window.scrollTo(0,0)
 }
 $('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()}
