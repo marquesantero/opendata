@@ -52,8 +52,10 @@ function activity(id,source,lang){
   expect(slug(id)&&registry.has(type)&&Object.hasOwn(shape,type),'Componente inválido: '+id)
   const cases=['python','sql'].includes(type)&&Object.hasOwn(source,'cases')
   const program=type==='python'&&Object.hasOwn(source,'scenarios')
-  if(program)fields(source,'type title prompt inputs scenarios starter question hint analogy feedback'+(Object.hasOwn(source,'from')?' from':''))
-  else fields(source,'type '+shape[type]+(cases?(type==='python'?' function cases':' cases'):''))
+  if(program){
+    const options=['from','probe','preserve'].filter(key=>Object.hasOwn(source,key))
+    fields(source,['type title prompt inputs scenarios starter question hint analogy feedback',...options].join(' '))
+  }else fields(source,'type '+shape[type]+(cases?(type==='python'?' function cases':' cases'):''))
   const b={...source,id}
   if(type==='lab')return {...b,...resolveLab(b.preset,lang)}
   for(const key of ['title','body','hint','feedback','store'])if(key in b){

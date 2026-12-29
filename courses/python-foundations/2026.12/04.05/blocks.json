@@ -1,0 +1,168 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Quantas entradas ficam na segunda lista?",
+      "en": "How many entries go on the second list?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "A primeira ocorrência de B é válida.",
+          "en": "The first B is valid."
+        }
+      },
+      {
+        "label": {
+          "pt": "1",
+          "en": "1"
+        },
+        "feedback": {
+          "pt": "Há um código repetido e dois reenvios desse código.",
+          "en": "One code is repeated, with two extra deliveries."
+        }
+      }
+    ]
+  },
+  "catalog": {
+    "type": "python",
+    "title": {
+      "pt": "Monte as duas listas",
+      "en": "Build both lists"
+    },
+    "prompt": {
+      "pt": "Imprima as listas de códigos únicos e de reenvios, nessa ordem, na mesma linha. Preserve a entrada.",
+      "en": "Print the unique codes and the repeated deliveries, in that order, on one line. Preserve the input."
+    },
+    "inputs": {
+      "pt": [
+        "codigos"
+      ],
+      "en": [
+        "codes"
+      ]
+    },
+    "starter": {
+      "pt": "vistos = set()\nunicos = []\nrepetidos = []\nprint(unicos, repetidos)",
+      "en": "seen = set()\nunique = []\nrepeats = []\nprint(unique, repeats)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            "B",
+            "A",
+            "B",
+            "B"
+          ]
+        ],
+        "label": {
+          "pt": "Dois reenvios",
+          "en": "Two retries"
+        },
+        "hint": {
+          "pt": "B entra duas vezes na segunda lista.",
+          "en": "B goes on the second list twice."
+        },
+        "expected": {
+          "pt": "['B', 'A'] ['B', 'B']",
+          "en": "['B', 'A'] ['B', 'B']"
+        }
+      },
+      {
+        "values": [
+          []
+        ],
+        "label": {
+          "pt": "Nada recebido",
+          "en": "No deliveries"
+        },
+        "hint": {
+          "pt": "As duas listas começam vazias.",
+          "en": "Both lists start empty."
+        },
+        "expected": {
+          "pt": "[] []",
+          "en": "[] []"
+        }
+      },
+      {
+        "values": [
+          [
+            "007",
+            "7",
+            "007"
+          ]
+        ],
+        "label": {
+          "pt": "Zeros à esquerda",
+          "en": "Leading zeros"
+        },
+        "hint": {
+          "pt": "007 e 7 são distintos.",
+          "en": "007 and 7 are distinct."
+        },
+        "expected": {
+          "pt": "['007', '7'] ['007']",
+          "en": "['007', '7'] ['007']"
+        }
+      },
+      {
+        "values": [
+          [
+            "Z",
+            "A",
+            "C",
+            "A",
+            "Z"
+          ]
+        ],
+        "label": {
+          "pt": "Ordem diferente",
+          "en": "Different order"
+        },
+        "hint": {
+          "pt": "O reenvio de A chegou antes do de Z.",
+          "en": "A was resent before Z."
+        },
+        "expected": {
+          "pt": "['Z', 'A', 'C'] ['A', 'Z']",
+          "en": "['Z', 'A', 'C'] ['A', 'Z']"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quando você consulta os vistos?",
+      "en": "When do you check what you have seen?"
+    },
+    "hint": {
+      "pt": "Teste antes de adicionar o código ao conjunto.",
+      "en": "Check before adding to the set."
+    },
+    "analogy": {
+      "pt": "No credenciamento, a primeira leitura libera a entrada. As seguintes ficam no histórico.",
+      "en": "At check-in, the first scan admits a guest. Later scans go in the log."
+    },
+    "feedback": {
+      "pt": "Os resultados conferem. Siga para a próxima etapa.",
+      "en": "All results match. Continue to the next step."
+    },
+    "preserve": true
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Cada chegada tem um único destino. Trocar B e A na primeira lista preserva a contagem e perde a ordem. Confira as duas propriedades.",
+      "en": "Each arrival has exactly one destination. Swapping B and A preserves the count and loses the order. Check both properties."
+    }
+  }
+}

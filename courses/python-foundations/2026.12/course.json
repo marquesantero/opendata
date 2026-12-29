@@ -8,14 +8,14 @@
     "en": "Python Fundamentals"
   },
   "goal": {
-    "pt": "Na bilheteria da Ilha do Farol, um grupo ficou no cais mesmo com vagas no barco. Acompanhe o programa linha por linha, investigue recibos e escreva a regra de embarque em um editor vazio.",
-    "en": "At the island ticket office, a group stayed on the dock even though seats were available. Follow Python line by line, investigate receipts and write the boarding program from scratch."
+    "pt": "Na bilheteria da Ilha do Farol, investigue uma fila que mudou sozinha, escreva regras de reserva e descubra por que um pedido falhou. Execute Python no navegador e acompanhe cada chamada.",
+    "en": "At the island ticket office, investigate a queue that changed unexpectedly, write booking rules and find out why a request failed. Run Python in your browser and follow each call."
   },
   "prerequisites": {
     "pt": "Se você já consegue descrever uma sequência de decisões, faça o diagnóstico. Se precisar praticar, retome o projeto P04 de Lógica. Você pode fazer as primeiras aulas no navegador, sem instalar Python.",
     "en": "If you can describe a sequence of decisions, try the starting exercise. For practice, revisit project P04 in Programming Logic. You can take these lessons in your browser without installing Python."
   },
-  "minutes": 540,
+  "minutes": 1260,
   "units": [
     {
       "id": "01.01",
@@ -235,6 +235,244 @@
         "pt": "Escrever o programa do zero, validar chamadas e saldos e justificar uma mudança de política.",
         "en": "Write the program from scratch, verify calls and balances and explain a policy change."
       }
+    },
+    {
+      "id": "04.01",
+      "title": {
+        "pt": "Quem está na próxima saída?",
+        "en": "Who is on the next sailing?"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P03"
+      ],
+      "criteria": {
+        "pt": "Separar um trecho da fila e explicar qual posição ficou de fora.",
+        "en": "Slice a queue and explain which position was left out."
+      }
+    },
+    {
+      "id": "04.02",
+      "title": {
+        "pt": "Por que a fila original mudou?",
+        "en": "Why did the original queue change?"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.01"
+      ],
+      "criteria": {
+        "pt": "Identificar dois nomes para a mesma lista e criar uma cópia independente.",
+        "en": "Identify two names for one list and create an independent copy."
+      }
+    },
+    {
+      "id": "04.03",
+      "title": {
+        "pt": "Uma cópia dentro da outra",
+        "en": "A copy inside a copy"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.02"
+      ],
+      "criteria": {
+        "pt": "Isolar uma alteração em uma lista de grupos.",
+        "en": "Isolate an edit to a list of groups."
+      }
+    },
+    {
+      "id": "04.04",
+      "title": {
+        "pt": "Quatro formas de guardar os bilhetes",
+        "en": "Four ways to store tickets"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.03"
+      ],
+      "criteria": {
+        "pt": "Escolher a coleção pela pergunta e somar quantidades por código.",
+        "en": "Choose a collection for the question and total quantities by code."
+      }
+    },
+    {
+      "id": "04.05",
+      "title": {
+        "pt": "Um catálogo sem duplicatas",
+        "en": "A catalog without duplicates"
+      },
+      "minutes": 80,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.04"
+      ],
+      "criteria": {
+        "pt": "Preservar a primeira ocorrência e listar cada repetição posterior.",
+        "en": "Keep first occurrences in order and record every later repeat."
+      }
+    },
+    {
+      "id": "05.01",
+      "title": {
+        "pt": "Quem recebe a resposta?",
+        "en": "Who gets the answer?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "04.05"
+      ],
+      "criteria": {
+        "pt": "Devolver um valor e combinar argumentos posicionais e nomeados.",
+        "en": "Return a value and combine positional and keyword arguments."
+      }
+    },
+    {
+      "id": "05.02",
+      "title": {
+        "pt": "O mesmo nome em dois lugares",
+        "en": "One name in two places"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.01"
+      ],
+      "criteria": {
+        "pt": "Localizar um nome no escopo certo e acompanhar chamadas aninhadas.",
+        "en": "Locate a name in the right scope and follow nested calls."
+      }
+    },
+    {
+      "id": "05.03",
+      "title": {
+        "pt": "Um turno herdou a fila do outro",
+        "en": "One shift inherited another’s queue"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.02"
+      ],
+      "criteria": {
+        "pt": "Evitar estado compartilhado acidental e respeitar uma lista recebida.",
+        "en": "Avoid accidental shared state and honor a supplied list."
+      }
+    },
+    {
+      "id": "05.04",
+      "title": {
+        "pt": "A regra também pode ser um argumento",
+        "en": "A rule can be an argument"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.03"
+      ],
+      "criteria": {
+        "pt": "Receber uma função e aplicá-la a cada grupo sem alterar a entrada.",
+        "en": "Accept a function and apply it to each group without changing the input."
+      }
+    },
+    {
+      "id": "P05",
+      "title": {
+        "pt": "Projeto · Reservas para três travessias",
+        "en": "Project · Bookings for three crossings"
+      },
+      "minutes": 70,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.04"
+      ],
+      "criteria": {
+        "pt": "Entregar uma função que aceite políticas diferentes, conserve a fila e reproduza o saldo.",
+        "en": "Deliver a function that accepts different policies, preserves the queue and reproduces the balance."
+      }
+    },
+    {
+      "id": "06.01",
+      "title": {
+        "pt": "Por onde começar a ler o erro?",
+        "en": "Where do you start reading an error?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P05"
+      ],
+      "criteria": {
+        "pt": "Seguir a pilha até a conversão que falhou e corrigir a causa.",
+        "en": "Follow a stack to a failed conversion and correct the cause."
+      }
+    },
+    {
+      "id": "06.02",
+      "title": {
+        "pt": "Reduza o caso até sobrar a causa",
+        "en": "Reduce the case to its cause"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "06.01"
+      ],
+      "criteria": {
+        "pt": "Separar chave ausente de saldo zero com um exemplo mínimo.",
+        "en": "Distinguish a missing key from zero with a minimal example."
+      }
+    },
+    {
+      "id": "06.03",
+      "title": {
+        "pt": "Qual falha cabe tratar aqui?",
+        "en": "Which failure belongs here?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "06.02"
+      ],
+      "criteria": {
+        "pt": "Recuperar um ValueError e deixar um TypeError chegar ao chamador.",
+        "en": "Recover from ValueError and let TypeError reach the caller."
+      }
+    },
+    {
+      "id": "06.04",
+      "title": {
+        "pt": "Qual linha precisa de correção?",
+        "en": "Which row needs fixing?"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "06.03"
+      ],
+      "criteria": {
+        "pt": "Validar uma pré-condição, continuar o lote e relatar a linha sem expor dados.",
+        "en": "Validate a precondition, continue the batch and report the row without exposing data."
+      }
     }
   ],
   "authors": [
@@ -265,6 +503,30 @@
       "title": {
         "pt": "Decisões e laços",
         "en": "Decisions and loops"
+      }
+    },
+    {
+      "code": "F04",
+      "start": "04.01",
+      "title": {
+        "pt": "Coleções e referências",
+        "en": "Collections and references"
+      }
+    },
+    {
+      "code": "F05",
+      "start": "05.01",
+      "title": {
+        "pt": "Funções e escopo",
+        "en": "Functions and scope"
+      }
+    },
+    {
+      "code": "F06",
+      "start": "06.01",
+      "title": {
+        "pt": "Falhas e diagnóstico",
+        "en": "Failures and debugging"
       }
     }
   ]

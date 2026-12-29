@@ -1,3 +1,4 @@
+import {probes} from '../../framework/components/probes.mjs'
 // Course data describes inputs and outputs. Only the framework builds the tracing script.
 import {requireField as check} from './edition.mjs'
 const identifier=/^[a-z][a-z0-9_]{0,35}$/
@@ -8,6 +9,8 @@ function value(x,depth=0){
 }
 export function compileProgram(b,lang,local){
   const {inputs,scenarios,starter}=b
+  if(Object.hasOwn(b,'preserve'))check(b.preserve===true,'preserve')
+  if(Object.hasOwn(b,'probe'))check(typeof b.probe==='string'&&Object.hasOwn(probes,b.probe)&&b.id===b.probe,'probe')
   check(Object.keys(inputs).sort().join()==='en,pt'&&Object.keys(starter).sort().join()==='en,pt','inputs / starter')
   for(const l of ['pt','en']){
     const names=inputs[l]

@@ -1,0 +1,153 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual erro int(None) produz?",
+      "en": "What does int(None) raise?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "TypeError",
+          "en": "TypeError"
+        },
+        "feedback": {
+          "pt": "None tem um tipo inadequado para essa conversão.",
+          "en": "None has the wrong type for this conversion."
+        }
+      },
+      {
+        "label": {
+          "pt": "ValueError",
+          "en": "ValueError"
+        },
+        "feedback": {
+          "pt": "Compare com int(\"x\"). Ali o tipo é aceito e o conteúdo falha.",
+          "en": "Compare with int(\"x\"). Its type is accepted but its contents fail."
+        }
+      }
+    ]
+  },
+  "convert": {
+    "type": "python",
+    "title": {
+      "pt": "Reduza o alcance do except",
+      "en": "Narrow the handler"
+    },
+    "prompt": {
+      "pt": "Devolva o inteiro ou None para texto inválido. Deixe TypeError se propagar. Não devolva o nome da exceção.",
+      "en": "Return the integer or None for invalid text. Let TypeError propagate. Do not return the exception name."
+    },
+    "inputs": {
+      "pt": [
+        "texto"
+      ],
+      "en": [
+        "text"
+      ]
+    },
+    "starter": {
+      "pt": "def ler(texto):\n    try:\n        return int(texto)\n    except Exception:\n        return None",
+      "en": "def parse(text):\n    try:\n        return int(text)\n    except Exception:\n        return None"
+    },
+    "scenarios": [
+      {
+        "values": [
+          null
+        ],
+        "label": {
+          "pt": "Tipo inesperado",
+          "en": "Unexpected type"
+        },
+        "hint": {
+          "pt": "O chamador precisa receber TypeError.",
+          "en": "The caller needs to receive TypeError."
+        },
+        "expected": {
+          "pt": "TypeError",
+          "en": "TypeError"
+        }
+      },
+      {
+        "values": [
+          "x"
+        ],
+        "label": {
+          "pt": "Texto inválido",
+          "en": "Invalid text"
+        },
+        "hint": {
+          "pt": "Trate ValueError aqui.",
+          "en": "Handle ValueError here."
+        },
+        "expected": {
+          "pt": "None",
+          "en": "None"
+        }
+      },
+      {
+        "values": [
+          "0"
+        ],
+        "label": {
+          "pt": "Zero",
+          "en": "Zero"
+        },
+        "hint": {
+          "pt": "Zero é um inteiro válido nesta aula.",
+          "en": "Zero is a valid integer here."
+        },
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        }
+      },
+      {
+        "values": [
+          "007"
+        ],
+        "label": {
+          "pt": "Conversão",
+          "en": "Conversion"
+        },
+        "hint": {
+          "pt": "Aqui 007 é quantidade, não código.",
+          "en": "Here 007 is a count, not a code."
+        },
+        "expected": {
+          "pt": "7",
+          "en": "7"
+        }
+      }
+    ],
+    "question": {
+      "pt": "O que o tratamento atual esconde?",
+      "en": "What does the current handler hide?"
+    },
+    "hint": {
+      "pt": "Nomeie só o erro de conteúdo na cláusula except.",
+      "en": "Name only the content error in the except clause."
+    },
+    "analogy": {
+      "pt": "Um leitor de dicionário pode tratar KeyError sem esconder um erro de divisão.",
+      "en": "A dictionary reader can handle KeyError without hiding a division error."
+    },
+    "feedback": {
+      "pt": "Os resultados conferem. Siga para a próxima etapa.",
+      "en": "All results match. Continue to the next step."
+    },
+    "probe": "convert"
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Não. Uma string segue o fluxo normal. Uma exceção interrompe esse fluxo até encontrar um tratamento compatível.",
+      "en": "No. A string follows normal control flow. An exception interrupts that flow until a matching handler is found."
+    }
+  }
+}

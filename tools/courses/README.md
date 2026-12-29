@@ -40,7 +40,16 @@ Comece pelo [diagnóstico](http://127.0.0.1:19487/#/pt/python-foundations/2026.1
 
 O [exemplo da bilheteria](../../courses/python-foundations/2026.12/02.04/blocks.json) usa um bloco Python com `scenarios`. Declare os nomes de entrada em `inputs` nas duas línguas, na mesma ordem. Cada caso define valores, saída, título e pista. O editor recebe apenas o programa do aluno. O download inclui a entrada selecionada. O campo opcional `from` inicia um editor vazio com uma cópia do rascunho de uma atividade anterior da mesma unidade e idioma. Um rascunho próprio tem prioridade.
 
-O interpretador roda em um worker local. O painel mostra até 60 passos do programa principal, dez nomes por passo e uma prévia dos valores. O exercício interrompe programas acima de 1.500 passos ou 2.048 caracteres de saída. O limite de tempo do worker continua valendo. Compare resultados usando `node tools/courses/check-foundations.mjs` e `node tools/sql-web/course-foundations.mjs http://127.0.0.1:19487/` com a prévia aberta. Os [programas de referência](foundation-solutions.json) são usados pelos testes e ficam fora do pacote do aluno.
+O interpretador roda em um worker local. A reprodução registra o início da execução, até 60 eventos e no máximo dez nomes por escopo. O painel identifica listas, dicionários e conjuntos por número dentro de cada execução. O mesmo número indica o mesmo objeto. Um número novo pode aparecer mesmo quando o conteúdo parece igual. Tipos e valores são prévias. O painel limita o histórico total a 90.000 bytes e avisa quando exibe apenas o começo.
+
+Use os controles de linha para localizar a próxima ocorrência gravada, com retorno à primeira quando necessário. O painel também mostra o escopo de quem chamou uma função, os argumentos locais, o retorno e as exceções. Uma exceção capturada pode aparecer na reprodução de um programa correto. Os limites são 1.500 eventos de linha e 2.048 caracteres de saída por caso, além do tempo máximo do worker.
+
+**Como conferir as funções**
+
+- O campo opcional `probe` deve corresponder ao identificador da atividade e a uma entrada em [probes.mjs](../../framework/components/probes.mjs). As chamadas são parte do motor. O aluno pode lê-las no painel e o download inclui as chamadas e a entrada selecionada. Os testes comparam a saída dessas chamadas e não exigem uma implementação específica.
+- Use `preserve: true` quando os dados recebidos devem continuar iguais no fim. A comparação cobre o estado final dos dados de entrada, inclusive listas internas. Para verificar identidade ou efeitos entre chamadas, use uma chamada que observe essas propriedades, como no [registro de turnos](../../courses/python-foundations/2026.12/05.03/blocks.json).
+- Em [P05](../../courses/python-foundations/2026.12/P05/blocks.json), `reserve` testa três políticas e repete a primeira. A etapa `limited` copia o rascunho inicial e testa uma quarta política com uma fila e um grupo isolado. Os casos usam apenas valores fictícios. O painel mostra entradas e erros a quem está praticando. Não use dados pessoais.
+- Execute `node tools/courses/check-foundations.mjs` e `node tools/sql-web/course-foundations.mjs http://127.0.0.1:19487/` com a prévia aberta. O primeiro teste recalcula as saídas. O segundo executa os programas no Chromium. As [soluções de referência](foundation-solutions.json) ficam fora do pacote do aluno.
 
 ## Conferir Primeiros passos com Python
 

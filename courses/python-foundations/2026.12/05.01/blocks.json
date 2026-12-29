@@ -1,0 +1,141 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Uma função só imprime 5 e chega ao fim. O que ela devolve?",
+      "en": "A function only prints 5 and reaches its end. What does it return?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "Veja a diferença entre a saída e o valor usado na próxima conta.",
+          "en": "Distinguish screen output from the value used in the next calculation."
+        }
+      },
+      {
+        "label": {
+          "pt": "None",
+          "en": "None"
+        },
+        "feedback": {
+          "pt": "A tela recebeu 5. O chamador recebeu None.",
+          "en": "The screen got 5. The caller got None."
+        }
+      }
+    ]
+  },
+  "balance": {
+    "type": "python",
+    "title": {
+      "pt": "Um cálculo, duas chamadas",
+      "en": "One calculation, two calls"
+    },
+    "prompt": {
+      "pt": "Devolva os lugares restantes. Se o grupo inteiro não couber, mantenha o saldo. Não imprima dentro da função.",
+      "en": "Return the remaining seats. If the entire group cannot fit, keep the balance. Do not print inside the function."
+    },
+    "inputs": {
+      "pt": [
+        "livres",
+        "pedido"
+      ],
+      "en": [
+        "free",
+        "request"
+      ]
+    },
+    "starter": {
+      "pt": "def saldo(livres, pedido):\n    print(livres - pedido)",
+      "en": "def balance(free, request):\n    print(free - request)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          8,
+          3
+        ],
+        "label": {
+          "pt": "Há lugar",
+          "en": "Seats available"
+        },
+        "hint": {
+          "pt": "A segunda chamada ainda parte de 8.",
+          "en": "The second call still starts at 8."
+        },
+        "expected": {
+          "pt": "5 8",
+          "en": "5 8"
+        }
+      },
+      {
+        "values": [
+          2,
+          2
+        ],
+        "label": {
+          "pt": "Últimos lugares",
+          "en": "Last seats"
+        },
+        "hint": {
+          "pt": "A igualdade permite embarcar.",
+          "en": "An exact fit is allowed."
+        },
+        "expected": {
+          "pt": "0 2",
+          "en": "0 2"
+        }
+      },
+      {
+        "values": [
+          2,
+          3
+        ],
+        "label": {
+          "pt": "Não cabe",
+          "en": "Too large"
+        },
+        "hint": {
+          "pt": "Recuse o grupo inteiro.",
+          "en": "Decline the whole group."
+        },
+        "expected": {
+          "pt": "2 2",
+          "en": "2 2"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quem já imprime o resultado?",
+      "en": "Who already prints the result?"
+    },
+    "hint": {
+      "pt": "Use return nos dois caminhos.",
+      "en": "Return a value on both paths."
+    },
+    "analogy": {
+      "pt": "Em def dobro(n), o corpo pode ser return n * 2.",
+      "en": "In def double(n), the body can be return n * 2."
+    },
+    "feedback": {
+      "pt": "Os resultados conferem. Siga para a próxima etapa.",
+      "en": "All results match. Continue to the next step."
+    },
+    "probe": "balance"
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Os resultados são 5 e 3. Nomear os argumentos deixa o papel de cada número visível na chamada.",
+      "en": "The results are 5 and 3. Keyword arguments make each number’s role visible at the call site."
+    }
+  }
+}

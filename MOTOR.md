@@ -2,7 +2,7 @@
 
 Plano de reestruturação · 28/12/2026 · [Roadmap](ROADMAP.md) · [Pesquisa de produto](docs/oferta-de-cursos.md) · [Arquitetura de contas](ARQUITETURA.md)
 
-A [prévia local](tools/courses/README.md) reúne Engenharia de Dados, Lógica de programação e pensamento computacional e Primeiros passos com Python em português e inglês. O [roadmap](ROADMAP.md#14--conversão-custos-e-publicação) separa a validação técnica da decisão de publicar.
+A [prévia local](tools/courses/README.md) reúne Engenharia de Dados, Lógica de programação e pensamento computacional, Primeiros passos com Python e Python — Fundamentos da linguagem em português e inglês. O [roadmap](ROADMAP.md#14--conversão-custos-e-publicação) separa a validação técnica da decisão de publicar.
 
 ## O que muda para quem ensina e para quem estuda
 
@@ -98,9 +98,9 @@ O [teste do portal](tools/sql-web/check-learning.mjs) cobre os três contadores 
 
 Na [prévia multicurso](http://127.0.0.1:19487/?etapa=13#/pt), a marca Open Data leva à última prática. **Cursos** mostra uma capa por curso. A ficha reúne objetivo, duração, pré-requisitos, sequência e seleção de edição. Abrir a ficha ou mudar de idioma preserva a posição. **Meu aprendizado** mostra separadamente cada edição em que houve atividade, com a última tentativa, as conclusões e as revisões. Escolher **Continuar** muda a ordem de retomada sem alterar a revisão do backup, as respostas ou a data de conclusão.
 
-Em Engenharia de Dados, as barras de Meu aprendizado contam as 78 unidades essenciais. Em Lógica, contam 20 aulas e seis projetos. Em Primeiros passos com Python, contam as 15 aulas e os três projetos. A ficha apresenta as aulas opcionais junto à área correspondente e mantém a atividade extra em uma seção própria.
+Em Engenharia de Dados, as barras de Meu aprendizado contam as 78 unidades essenciais. Em Lógica, contam 20 aulas e seis projetos. Em Primeiros passos com Python, contam as 15 aulas e os três projetos. Em Fundamentos, contam 25 aulas e dois projetos. A ficha apresenta as aulas opcionais junto à área correspondente e mantém a atividade extra em uma seção própria.
 
-O [compilador](tools/courses/discovery.mjs) prepara resumos em PT e EN. A entrada lê o catálogo e a biblioteca. A busca e o Laboratório consultam títulos, tipos, ferramentas e destinos. A lista de retomadas combina esse índice com marcadores locais do perfil, sem ler rascunhos de outros cursos. O Laboratório da edição 2026.12 reúne 23 atividades de Engenharia de Dados, 19 de Lógica e 36 de Primeiros passos com Python. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
+O [compilador](tools/courses/discovery.mjs) prepara resumos em PT e EN. A entrada lê o catálogo e as trilhas. A Biblioteca carrega seu próprio índice ao abrir. A busca e o Laboratório consultam títulos, tipos, ferramentas e destinos. A lista de retomadas combina esse índice com marcadores locais do perfil, sem ler rascunhos de outros cursos. O Laboratório da edição 2026.12 reúne 23 atividades de Engenharia de Dados, 19 de Lógica, 36 de Primeiros passos com Python e 29 de Fundamentos. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
 
 **Cursos** reúne as aulas interativas, os projetos e as seis trilhas curtas. **Meu aprendizado** mostra o progresso dessas atividades. A [Biblioteca](library/README.md) tem catálogo e busca próprios para materiais de consulta. Cada notebook aponta para a pasta do curso no GitHub, onde ficam também os arquivos de apoio. Os assuntos dos módulos servem apenas à busca. Consultar ou baixar um material dispensa matrícula e não altera o progresso.
 

@@ -1,0 +1,185 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Você precisa consultar o total pelo código. O que usar?",
+      "en": "You need the total for a given code. What fits?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Conjunto de códigos",
+          "en": "Set of codes"
+        },
+        "feedback": {
+          "pt": "Ele responde se o código existe, mas não guarda o total associado.",
+          "en": "It tells you whether a code exists but holds no associated total."
+        }
+      },
+      {
+        "label": {
+          "pt": "Dicionário",
+          "en": "Dictionary"
+        },
+        "feedback": {
+          "pt": "A chave leva ao total acumulado.",
+          "en": "The key leads to the running total."
+        }
+      }
+    ]
+  },
+  "stock": {
+    "type": "python",
+    "title": {
+      "pt": "Dois pedidos com o mesmo código",
+      "en": "Two requests with one code"
+    },
+    "prompt": {
+      "pt": "Imprima a quantidade de códigos distintos e o total do código consultado. Use zero se ele não aparecer.",
+      "en": "Print the distinct code count and the requested code’s total. Use zero if it never appears."
+    },
+    "inputs": {
+      "pt": [
+        "linhas",
+        "busca"
+      ],
+      "en": [
+        "rows",
+        "key"
+      ]
+    },
+    "starter": {
+      "pt": "totais = {}\nfor linha in linhas:\n    codigo, n = tuple(linha)\n    totais[codigo] = n\nprint(len(totais), totais[busca])",
+      "en": "totals = {}\nfor row in rows:\n    code, n = tuple(row)\n    totals[code] = n\nprint(len(totals), totals[key])"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            [
+              "A",
+              2
+            ],
+            [
+              "B",
+              1
+            ],
+            [
+              "A",
+              3
+            ]
+          ],
+          "A"
+        ],
+        "label": {
+          "pt": "Mais três",
+          "en": "Three more"
+        },
+        "hint": {
+          "pt": "A recebeu 2 e depois 3.",
+          "en": "A got 2 and then 3."
+        },
+        "expected": {
+          "pt": "2 5",
+          "en": "2 5"
+        }
+      },
+      {
+        "values": [
+          [],
+          "C"
+        ],
+        "label": {
+          "pt": "Sem pedidos",
+          "en": "No requests"
+        },
+        "hint": {
+          "pt": "A consulta não deve criar uma chave.",
+          "en": "Looking up a code should not add a key."
+        },
+        "expected": {
+          "pt": "0 0",
+          "en": "0 0"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "007",
+              4
+            ],
+            [
+              "7",
+              2
+            ]
+          ],
+          "7"
+        ],
+        "label": {
+          "pt": "Dois códigos",
+          "en": "Two codes"
+        },
+        "hint": {
+          "pt": "Não converta códigos em inteiros.",
+          "en": "Keep codes as strings."
+        },
+        "expected": {
+          "pt": "2 2",
+          "en": "2 2"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "B",
+              5
+            ]
+          ],
+          "A"
+        ],
+        "label": {
+          "pt": "Ausente",
+          "en": "Missing"
+        },
+        "hint": {
+          "pt": "Há um código, mas não é A.",
+          "en": "There is one code, but it is not A."
+        },
+        "expected": {
+          "pt": "1 0",
+          "en": "1 0"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual valor você está substituindo?",
+      "en": "What are you overwriting?"
+    },
+    "hint": {
+      "pt": "Leia o total antigo antes de somar.",
+      "en": "Read the old total before adding."
+    },
+    "analogy": {
+      "pt": "Para contar letras, use contagem[x] = contagem.get(x, 0) + 1.",
+      "en": "To count letters, use counts[x] = counts.get(x, 0) + 1."
+    },
+    "feedback": {
+      "pt": "Os resultados conferem. Siga para a próxima etapa.",
+      "en": "All results match. Continue to the next step."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "O conjunto permite consultar com in. Ele elimina repetições e não garante a ordem de chegada. Para saber quem chegou primeiro, conserve a lista.",
+      "en": "Use in to check membership. A set removes repeats and does not guarantee arrival order. Keep the list to tell who arrived first."
+    }
+  }
+}

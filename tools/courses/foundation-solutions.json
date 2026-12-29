@@ -54,5 +54,65 @@
   "P03/tomorrow": {
     "pt": "chamados = 0\nlivres = capacidade\nfor tamanho, bilhete in fila:\n    chamados = chamados + 1\n    if bilhete and tamanho <= livres:\n        livres = livres - tamanho\nprint(chamados, capacidade - livres, livres)",
     "en": "calls = 0\nfree = capacity\nfor size, ticket in line:\n    calls = calls + 1\n    if ticket and size <= free:\n        free = free - size\nprint(calls, capacity - free, free)"
+  },
+  "04.01/window": {
+    "pt": "print(fila[inicio:inicio + quantidade])",
+    "en": "print(queue[start:start + count])"
+  },
+  "04.02/alias": {
+    "pt": "teste = fila.copy()\nteste.append(novo)\nprint(fila, teste, fila is teste)",
+    "en": "trial = queue.copy()\ntrial.append(new)\nprint(queue, trial, queue is trial)"
+  },
+  "04.03/nested": {
+    "pt": "sim = grupos.copy()\nsim[0] = grupos[0].copy()\na = grupos[0]\nb = sim[0]\nb[1] += 1\nprint(a, b, a is b)",
+    "en": "trial = groups.copy()\ntrial[0] = groups[0].copy()\na = groups[0]\nb = trial[0]\nb[1] += 1\nprint(a, b, a is b)"
+  },
+  "04.04/stock": {
+    "pt": "totais = {}\nfor linha in linhas:\n    codigo, n = tuple(linha)\n    totais[codigo] = totais.get(codigo, 0) + n\nprint(len(totais), totais.get(busca, 0))",
+    "en": "totals = {}\nfor row in rows:\n    code, n = tuple(row)\n    totals[code] = totals.get(code, 0) + n\nprint(len(totals), totals.get(key, 0))"
+  },
+  "04.05/catalog": {
+    "pt": "vistos = set()\nunicos = []\nrepetidos = []\nfor codigo in codigos:\n    if codigo in vistos:\n        repetidos.append(codigo)\n    else:\n        vistos.add(codigo)\n        unicos.append(codigo)\nprint(unicos, repetidos)",
+    "en": "seen = set()\nunique = []\nrepeats = []\nfor code in codes:\n    if code in seen:\n        repeats.append(code)\n    else:\n        seen.add(code)\n        unique.append(code)\nprint(unique, repeats)"
+  },
+  "05.01/balance": {
+    "pt": "def saldo(livres, pedido):\n    if pedido > livres:\n        return livres\n    return livres - pedido",
+    "en": "def balance(free, request):\n    if request > free:\n        return free\n    return free - request"
+  },
+  "05.02/scope": {
+    "pt": "def calcular(n, taxa):\n    return taxa * n\n\ndef cotar(grupo):\n    return calcular(grupo, taxa)",
+    "en": "def calculate(n, fee):\n    return fee * n\n\ndef quote(group):\n    return calculate(group, fee)"
+  },
+  "05.03/register": {
+    "pt": "def registrar(codigo, fila=None):\n    if fila is None:\n        fila = []\n    fila.append(codigo)\n    return fila",
+    "en": "def register(code, queue=None):\n    if queue is None:\n        queue = []\n    queue.append(code)\n    return queue"
+  },
+  "05.04/policy": {
+    "pt": "def filtrar(grupos: list[int], regra) -> list[int]:\n    \"\"\"Devolve os tamanhos aceitos, em ordem.\"\"\"\n    return [n for n in grupos if regra(n)]",
+    "en": "def select_groups(groups: list[int], rule) -> list[int]:\n    \"\"\"Return accepted sizes in order.\"\"\"\n    return [n for n in groups if rule(n)]"
+  },
+  "P05/reserve": {
+    "pt": "def reservar(fila: list[int], livres: int, regra) -> tuple[list[int], int]:\n    \"\"\"Aplica a regra a cada grupo sem mudar a fila.\"\"\"\n    # Com dois lugares e regra normal, [3, 2] gera ([2], 0).\n    aceitos = []\n    for tamanho in fila:\n        if regra(tamanho, livres):\n            aceitos.append(tamanho)\n            livres -= tamanho\n    return aceitos, livres",
+    "en": "def reserve(queue: list[int], free: int, rule) -> tuple[list[int], int]:\n    \"\"\"Apply the rule to each group without changing the queue.\"\"\"\n    # With two seats and the regular rule, [3, 2] yields ([2], 0).\n    accepted = []\n    for size in queue:\n        if rule(size, free):\n            accepted.append(size)\n            free -= size\n    return accepted, free"
+  },
+  "06.01/diagnose": {
+    "pt": "def quantidade(valor):\n    limpo = valor.strip()\n    return int(limpo)\n\ndef total(texto, preco):\n    return quantidade(texto) * preco",
+    "en": "def quantity(value):\n    clean = value.strip()\n    return int(clean)\n\ndef total(text, price):\n    return quantity(text) * price"
+  },
+  "06.02/lookup": {
+    "pt": "def consultar(codigo):\n    vagas = {\"A\": 3, \"B\": 0}\n    return vagas.get(codigo)",
+    "en": "def lookup(code):\n    seats = {\"A\": 3, \"B\": 0}\n    return seats.get(code)"
+  },
+  "06.03/convert": {
+    "pt": "def ler(texto):\n    try:\n        return int(texto)\n    except ValueError:\n        return None",
+    "en": "def parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None"
+  },
+  "06.04/report": {
+    "pt": "def validar(texto):\n    n = int(texto)\n    if n <= 0:\n        raise ValueError(\"quantidade inválida\")\n    return n\n\ndef conferir(linhas):\n    aceitos = []\n    erros = []\n    for i, (ref, texto) in enumerate(linhas, start=1):\n        try:\n            n = validar(texto)\n        except ValueError:\n            erros.append(f\"Linha {i} · quantidade inválida\")\n            continue\n        aceitos.append(n)\n    return aceitos, erros",
+    "en": "def validate(text):\n    n = int(text)\n    if n <= 0:\n        raise ValueError(\"invalid quantity\")\n    return n\n\ndef check(rows):\n    accepted = []\n    errors = []\n    for i, (ref, text) in enumerate(rows, start=1):\n        try:\n            n = validate(text)\n        except ValueError:\n            errors.append(f\"Line {i} · invalid quantity\")\n            continue\n        accepted.append(n)\n    return accepted, errors"
+  },
+  "P05/limited": {
+    "pt": "def reservar(fila: list[int], livres: int, regra) -> tuple[list[int], int]:\n    \"\"\"Aplica a regra a cada grupo sem mudar a fila.\"\"\"\n    # Com dois lugares e regra normal, [3, 2] gera ([2], 0).\n    aceitos = []\n    for tamanho in fila:\n        if regra(tamanho, livres):\n            aceitos.append(tamanho)\n            livres -= tamanho\n    return aceitos, livres\n\ndef dupla(n, vagas):\n    return n <= 2 and n <= vagas",
+    "en": "def reserve(queue: list[int], free: int, rule) -> tuple[list[int], int]:\n    \"\"\"Apply the rule to each group without changing the queue.\"\"\"\n    # With two seats and the regular rule, [3, 2] yields ([2], 0).\n    accepted = []\n    for size in queue:\n        if rule(size, free):\n            accepted.append(size)\n            free -= size\n    return accepted, free\n\ndef pair(n, seats):\n    return n <= 2 and n <= seats"
   }
 }

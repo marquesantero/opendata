@@ -26,7 +26,7 @@ async function tab(){
 }
 const labs=await (await fetch(base+'content/pt/labs.json')).json()
 assert.equal(labs.length,4)
-assert.equal(labs.find(c=>c.id==='python-foundations').items.length,14)
+assert.equal(labs.find(c=>c.id==='python-foundations').items.length,29)
 const labCount=scale=>labs.slice(0,scale).reduce((n,g)=>n+g.items.length,0)+Math.max(0,scale-labs.length)*labs[0].items.length
 async function measure(path,scale){
   const page=await tab()

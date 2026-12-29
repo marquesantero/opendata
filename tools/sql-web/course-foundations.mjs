@@ -45,8 +45,8 @@ try{
     await p.goto('about:blank')
     const data=async id=>(await p.request.get(base+'content/'+lang+'/'+course+'/'+id+'.json')).json()
     const index=await data('index')
-    assert.equal(index.units.length,13)
-    assert.equal(index.minutes,540)
+    assert.equal(index.units.length,27)
+    assert.equal(index.minutes,1260)
     for(const [i,u] of index.units.entries()){
       assert.deepEqual(u.requires,i?[index.units[i-1].id]:[])
       const parts=await data(u.id)
@@ -77,7 +77,34 @@ try{
             assert.equal(await p.inputValue('.programInput select'),'1')
           }else{
             await run(starter,false)
-            const error={syntax:'SyntaxError',name:'NameError',walk:'StepLimit',sale:'ValueError'}[part.id]
+            if(part.id==='reserve'){
+              assert.equal(starter,'')
+              await run(lang==='pt'?'def reservar(fila, livres, regra):\n    return [], livres':'def reserve(queue, free, rule):\n    return [], free',false)
+              assert.equal(await p.locator('.caseTabs button').count(),5)
+            }
+            if(part.id==='alias'){
+              await p.locator('.programDisplay input').press('End')
+              assert.match(await p.innerText('.objectMap'),/, .* → #1/)
+            }
+            if(part.id==='catalog'){
+              await run(solution+'\n'+(lang==='pt'?'codigos':'codes')+'.append("extra")',false)
+              assert.match(await p.innerText('.fault'),/entrada mudou|input changed/)
+            }
+            if(part.id==='convert'){
+              await run(solution.replace('except ValueError:', 'except TypeError:\n        return "TypeError"\n    except ValueError:'),false)
+              assert.equal(await p.locator('.programPair pre').first().textContent(),"'TypeError'")
+            }
+            if(part.id==='scope'||part.id==='diagnose'){
+              assert.equal(await p.locator('.programTrace button').count(),2)
+              assert.equal(await p.locator('.callStack button').count(),3)
+              await p.locator('.callStack button').first().click()
+              assert.match(await p.innerText('.programMemory'),/taxa|fee|texto|text/)
+              await p.locator('.programTrace button').last().click()
+              const line=part.id==='scope'?2:3
+              assert.equal(await p.locator('.editor textarea').evaluate(e=>e.value.slice(e.selectionStart,e.selectionEnd)),starter.split('\n')[line-1])
+              await audit()
+            }
+            const error={scope:'UnboundLocalError',diagnose:'ValueError',lookup:'KeyError',syntax:'SyntaxError',name:'NameError',walk:'StepLimit',sale:'ValueError'}[part.id]
             if(error)assert.match(await p.innerText('.fault'),new RegExp(error))
             if(part.id==='name'){
               assert.equal(await p.innerText('.programPair pre:first-of-type >> nth=0'),'1')
@@ -103,6 +130,30 @@ try{
             assert.equal(await p.locator('.programPair pre').first().textContent(),c.expected)
             await fit()
             trials++
+          }
+          if(part.id==='alias'){
+            await buttons.first().click()
+            await p.locator('.programDisplay input').press('End')
+            assert.match(await p.innerText('.objectMap'),/#1[\s\S]*#2/)
+            await audit()
+          }
+          if(part.id==='reserve'){
+            await buttons.first().click()
+            const download=p.waitForEvent('download')
+            await p.locator('.editor .options').first().locator('button').last().click()
+            const text=readFileSync(await (await download).path(),'utf8')
+            assert(text.includes(solution)&&text.includes(lang==='pt'?'def especial':'def special'))
+            await audit()
+          }
+          if(part.id==='report'){
+            await buttons.first().click()
+            await p.locator('.programStops button').last().click()
+            assert.match(await p.innerText('.programDisplay .readout'),/ValueError/)
+            assert(!/R7|R2|R9/.test(await p.locator('.programPair pre').first().textContent()))
+            await p.selectOption('.programStops select','2')
+            await p.locator('.programStops button').first().click()
+            assert.match(await p.innerText('.programDisplay .readout'),/(Linha|Line) 2/)
+            await audit()
           }
           if(part.id==='timing'){
             await buttons.first().click()
@@ -130,6 +181,11 @@ try{
             await run(solution.replace('        break','        continue'),false)
             await run(solution,true)
           }
+          if(part.id==='limited'){
+            await go(lang,'P05',2)
+            await p.click('.editorTools button')
+            assert.equal(await p.inputValue('.editor textarea'),answers['P05/reserve'][lang])
+          }
           if(part.id==='tomorrow'){
             await go(lang,'P03',2)
             await p.click('.editorTools button')
@@ -142,8 +198,8 @@ try{
       assert.equal(step,3)
     }
   }
-  assert.equal(visits,78)
-  assert.equal(solved,28)
+  assert.equal(visits,162)
+  assert.equal(solved,58)
   await go('pt','P03',2)
   await pick('Lia')
   await p.click('.editorTools button')

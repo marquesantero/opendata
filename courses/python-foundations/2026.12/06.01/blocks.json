@@ -1,0 +1,159 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Se o texto for \"3\", o que resta após [:-1]?",
+      "en": "If the text is \"3\", what remains after [:-1]?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Uma string vazia",
+          "en": "An empty string"
+        },
+        "feedback": {
+          "pt": "O recorte removeu o único dígito.",
+          "en": "The slice removed the only digit."
+        }
+      },
+      {
+        "label": {
+          "pt": "O número 3",
+          "en": "The number 3"
+        },
+        "feedback": {
+          "pt": "A fatia ainda produz texto e exclui o último caractere.",
+          "en": "The slice still produces text and excludes the last character."
+        }
+      }
+    ]
+  },
+  "diagnose": {
+    "type": "python",
+    "title": {
+      "pt": "Encontre o primeiro valor errado",
+      "en": "Find the first wrong value"
+    },
+    "prompt": {
+      "pt": "Calcule o preço total em centavos para entradas com ou sem quebra de linha. Corrija a preparação do texto.",
+      "en": "Calculate the total in cents with or without a trailing newline. Fix the text preparation."
+    },
+    "inputs": {
+      "pt": [
+        "texto",
+        "preco"
+      ],
+      "en": [
+        "text",
+        "price"
+      ]
+    },
+    "starter": {
+      "pt": "def quantidade(valor):\n    limpo = valor[:-1]\n    return int(limpo)\n\ndef total(texto, preco):\n    return quantidade(texto) * preco",
+      "en": "def quantity(value):\n    clean = value[:-1]\n    return int(clean)\n\ndef total(text, price):\n    return quantity(text) * price"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "3",
+          120
+        ],
+        "label": {
+          "pt": "Um dígito",
+          "en": "One digit"
+        },
+        "hint": {
+          "pt": "A entrada já era válida.",
+          "en": "The input was already valid."
+        },
+        "expected": {
+          "pt": "360",
+          "en": "360"
+        }
+      },
+      {
+        "values": [
+          "12",
+          100
+        ],
+        "label": {
+          "pt": "Falha silenciosa",
+          "en": "Silent failure"
+        },
+        "hint": {
+          "pt": "Perder o 2 não gera exceção, mas altera a conta.",
+          "en": "Losing the 2 changes the total without raising an exception."
+        },
+        "expected": {
+          "pt": "1200",
+          "en": "1200"
+        }
+      },
+      {
+        "values": [
+          "3\n",
+          120
+        ],
+        "label": {
+          "pt": "Com quebra",
+          "en": "With newline"
+        },
+        "hint": {
+          "pt": "O último caractere é uma quebra.",
+          "en": "The last character is a newline."
+        },
+        "expected": {
+          "pt": "360",
+          "en": "360"
+        }
+      },
+      {
+        "values": [
+          " 04 ",
+          5
+        ],
+        "label": {
+          "pt": "Espaços",
+          "en": "Spaces"
+        },
+        "hint": {
+          "pt": "Espaços nas pontas não mudam a quantidade.",
+          "en": "Surrounding spaces do not change the quantity."
+        },
+        "expected": {
+          "pt": "20",
+          "en": "20"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Onde o dígito desaparece?",
+      "en": "Where does the digit disappear?"
+    },
+    "hint": {
+      "pt": "Observe o valor imediatamente antes de int.",
+      "en": "Inspect the value just before int."
+    },
+    "analogy": {
+      "pt": "Com \" 007 \".strip() o resultado é \"007\".",
+      "en": "The result of \" 007 \".strip() is \"007\"."
+    },
+    "feedback": {
+      "pt": "Os resultados conferem. Siga para a próxima etapa.",
+      "en": "All results match. Continue to the next step."
+    },
+    "probe": "diagnose"
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Converter \"1\" funciona, mas a entrada era \"12\". O total deve ser 1200 centavos. Um teste precisa comparar o valor também.",
+      "en": "Converting \"1\" works, but the input was \"12\". The total should be 1200 cents. A test must check the actual value too."
+    }
+  }
+}

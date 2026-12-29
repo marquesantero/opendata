@@ -1,0 +1,151 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Em que momento criar uma fila nova?",
+      "en": "When should you create a fresh queue?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Uma vez antes da primeira chamada",
+          "en": "Once before the first call"
+        },
+        "feedback": {
+          "pt": "Assim a segunda chamada ainda depende da primeira.",
+          "en": "That still lets the first call affect the second."
+        }
+      },
+      {
+        "label": {
+          "pt": "A cada chamada que omite a fila",
+          "en": "On each call without a queue"
+        },
+        "feedback": {
+          "pt": "Cada turno começa com sua própria lista.",
+          "en": "Each shift starts with its own list."
+        }
+      }
+    ]
+  },
+  "register": {
+    "type": "python",
+    "title": {
+      "pt": "Uma lista emprestada ou nova?",
+      "en": "A supplied list or a new one?"
+    },
+    "prompt": {
+      "pt": "Acrescente o código e devolva a lista. Se receber uma fila, altere e devolva a própria fila.",
+      "en": "Append the code and return the list. When given a queue, update and return that same queue."
+    },
+    "inputs": {
+      "pt": [
+        "primeiro",
+        "segundo",
+        "fila"
+      ],
+      "en": [
+        "first",
+        "second",
+        "queue"
+      ]
+    },
+    "starter": {
+      "pt": "def registrar(codigo, fila=[]):\n    fila.append(codigo)\n    return fila",
+      "en": "def register(code, queue=[]):\n    queue.append(code)\n    return queue"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "A",
+          "B",
+          [
+            "X"
+          ]
+        ],
+        "label": {
+          "pt": "Dois turnos",
+          "en": "Two shifts"
+        },
+        "hint": {
+          "pt": "A primeira lista não recebe B.",
+          "en": "The first list never gets B."
+        },
+        "expected": {
+          "pt": "['A'] ['B'] ['X', 'A'] True False",
+          "en": "['A'] ['B'] ['X', 'A'] True False"
+        }
+      },
+      {
+        "values": [
+          "007",
+          "007",
+          []
+        ],
+        "label": {
+          "pt": "Fila cedida vazia",
+          "en": "Empty supplied queue"
+        },
+        "hint": {
+          "pt": "Uma lista vazia também tem identidade.",
+          "en": "An empty list has identity too."
+        },
+        "expected": {
+          "pt": "['007'] ['007'] ['007'] True False",
+          "en": "['007'] ['007'] ['007'] True False"
+        }
+      },
+      {
+        "values": [
+          "C",
+          "D",
+          [
+            "Y",
+            "Z"
+          ]
+        ],
+        "label": {
+          "pt": "Fila em andamento",
+          "en": "Queue in use"
+        },
+        "hint": {
+          "pt": "Preserve Y e Z.",
+          "en": "Keep Y and Z."
+        },
+        "expected": {
+          "pt": "['C'] ['D'] ['Y', 'Z', 'C'] True False",
+          "en": "['C'] ['D'] ['Y', 'Z', 'C'] True False"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quem criou a lista usada na terceira chamada?",
+      "en": "Who created the third call’s list?"
+    },
+    "hint": {
+      "pt": "Se a fila for vazia, if not fila também seria verdadeiro. Teste especificamente None.",
+      "en": "An empty queue also makes if not queue true. Test for None specifically."
+    },
+    "analogy": {
+      "pt": "Uma agenda opcional pode começar como None e receber {} dentro da função.",
+      "en": "An optional address book can default to None and get {} inside the function."
+    },
+    "feedback": {
+      "pt": "Os resultados conferem. Siga para a próxima etapa.",
+      "en": "All results match. Continue to the next step."
+    },
+    "probe": "register"
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "As listas têm conteúdo igual e identidades diferentes. Se o turno A acrescentar algo amanhã, o turno B continua independente.",
+      "en": "The lists have equal contents and distinct identities. Tomorrow’s changes to shift A leave shift B untouched."
+    }
+  }
+}

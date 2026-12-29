@@ -12,12 +12,12 @@ assert.equal(manifest.status,'preview')
 assert.throws(()=>compileCourse(path,{...manifest,chapters:manifest.chapters.slice().reverse()}),/chapters/)
 assert.throws(()=>compileCourse(path,{...manifest,chapters:[manifest.chapters[0],manifest.chapters[0]]}),/order/)
 assert.throws(()=>compileCourse(path,manifest,{release:true}),/sem aprovação/)
-const durations=[0,0,0]
+const durations=manifest.chapters.map(()=>0)
 manifest.units.forEach((u,i)=>{
   durations[Number(u.id.replace('P','').slice(0,2))-1]+=u.minutes
   assert.deepEqual(u.requires,i?[manifest.units[i-1].id]:[])
 })
-assert.deepEqual(durations,[120,180,240])
+assert.deepEqual(durations,[120,180,240,300,240,180])
 const count=(line,capacity,skip)=>{
   let calls=0,aboard=0
   for(const [size,ticket] of line){
@@ -28,19 +28,21 @@ const count=(line,capacity,skip)=>{
   }
   return [calls,aboard,capacity-aboard].join(' ')
 }
+// The fixtures use simple strings without quotes, matching Python's list display.
+const show=values=>'['+values.map(v=>typeof v==='string'?"'"+v+"'":v).join(', ')+']'
 const ids=new Set()
 let runs=0
 for(const lang of ['pt','en']){
   const {index,units}=course[lang]
-  assert.equal(index.units.length,13)
-  assert.deepEqual(index.chapters.map(c=>index.units.filter(u=>u.chapter===c.code).length),[4,4,5])
+  assert.equal(index.units.length,27)
+  assert.deepEqual(index.chapters.map(c=>index.units.filter(u=>u.chapter===c.code).length),[4,4,5,5,5,4])
   for(const [unit,parts] of Object.entries(units)){
     assert.equal(parts.filter(p=>p.type==='heading').length,3)
     for(const b of parts.filter(p=>p.scenarios)){
       ids.add(unit+'/'+b.id)
       assert(answers[unit+'/'+b.id][lang])
       assert.equal(index.tracking.rules[unit].drafts[b.id],'code')
-      if(unit==='P03')assert.equal(b.starter,'')
+      if(unit.startsWith('P'))assert.equal(b.starter,'')
       for(const [i,c] of b.scenarios.entries()){
         assert(!assignments(b,i).includes('null'))
         const [a,d,e]=c.values
@@ -65,6 +67,49 @@ for(const lang of ['pt','en']){
           case 'count':result=a.length+' '+a.reduce((s,n)=>s+n,0);break
           case 'walk':result=a.reduce((s,n)=>s+n,0);break
           case 'boarding':case 'tomorrow':result=count(d,a,b.id==='tomorrow');break
+          case 'window':result=show(a.slice(d,d+e));break
+          case 'alias':result=show(a)+' '+show([...a,d])+' False';break
+          case 'nested':result=show(a[0])+' '+show([a[0][0],a[0][1]+1])+' False';break
+          case 'stock':{
+            const totals=new Map()
+            for(const [key,size] of a)totals.set(key,(totals.get(key)??0)+size)
+            result=totals.size+' '+(totals.get(d)??0)
+            break
+          }
+          case 'catalog':result=show([...new Set(a)])+' '+show(a.filter((x,j)=>j!==a.indexOf(x)));break
+          case 'balance':result=(a<d?a:a-d)+' '+a;break
+          case 'scope':result=a*d+' '+d;break
+          case 'register':result=[show([a]),show([d]),show([...e,a]),'True False'].join(' ');break
+          case 'policy':result=[a.filter(n=>n%2===0),a.filter(n=>n>=4),a].map(show).join(' ');break
+          case 'reserve':case 'limited':{
+            const booking=(seats,keep,target,max=Infinity)=>{
+              const chosen=[]
+              for(const n of a)if(n<=max&&n+keep<=seats&&(!target||target===n)){
+                chosen.push(n)
+                seats-=n
+              }
+              return '('+show(chosen)+', '+seats+')'
+            }
+            if(b.id==='limited'){
+              result=booking(d,0,null,2)+'\n'+(e<=Math.min(2,d)?'True':'False')
+              break
+            }
+            result=[booking(d,0),booking(d,1),booking(d,0,e),booking(d,0),show(a)].join('\n')
+            break
+          }
+          case 'diagnose':result=Number(a)*d;break
+          case 'lookup':result=({A:3,B:0}[a]??'None')+' 3';break
+          case 'convert':result=a===null?'TypeError':Number.isNaN(Number(a))?'None':Number(a);break
+          case 'report':{
+            const accepted=[],issues=[]
+            for(const [j,[,text]] of a.entries()){
+              if(text===null){result='TypeError';break}
+              if(Number(text)>0)accepted.push(Number(text))
+              else issues.push(lang==='pt'?'Linha '+(j+1)+' · quantidade inválida':'Line '+(j+1)+' · invalid quantity')
+            }
+            result??='('+show(accepted)+', '+show(issues)+')'
+            break
+          }
           default:assert.fail(b.id)
         }
         assert.equal(String(result),c.expected,unit+'/'+b.id+' '+c.label)
@@ -77,6 +122,7 @@ assert.deepEqual([...ids].sort(),Object.keys(answers).sort())
 const {boarding,tomorrow}=JSON.parse(readFileSync(path+'/P03/blocks.json'))
 const parse=b=>lesson(':::boarding\n\n:::tomorrow',{boarding:b,tomorrow},'pt')
 for(const invalid of [{inputs:{pt:['capacidade','for'],en:['capacity','line']}},{starter:{pt:'x',en:''}},
+  {preserve:'true'},{probe:'eval'},{probe:'reserve'},{probe:'constructor'},
   {scenarios:[boarding.scenarios[0],boarding.scenarios[0]]},{from:'tomorrow'},{scenarios:[]}]){
   assert.throws(()=>parse({...boarding,...invalid}))
 }

@@ -1,0 +1,21 @@
+## A catalog without duplicates
+
+A partner resent part of the catalog. This time a repeated code means we received the same ticket again. The crew needs two lists, one to publish and one to investigate.
+
+In `["B", "A", "B", "B"]`, B arrived before A. Each later B goes on the second list. Sorting would change arrival order.
+
+:::predict
+
+## Build both lists
+
+Use `in` to check a set. For each incoming code, first decide whether it has appeared. Then update the set and the appropriate list.
+
+A **comprehension** such as `[x for x in codes if x != ""]` can filter blanks. These codes are already filled in. An explicit loop makes the two lists easier to follow.
+
+:::catalog
+
+## Can counts be misleading?
+
+Count both lists. Why must their sizes add up to the input size? Give an example where the count works but the order is wrong.
+
+:::review
