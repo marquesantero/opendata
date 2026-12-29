@@ -5,7 +5,7 @@
 Um aluno consegue alterar uma linha e obter a resposta certa. Como descobrir se ele saberia começar com a tela vazia? A cada curso, vamos retirar parte da ajuda e propor uma situação que ele ainda não viu.
 
 1. **Lógica de programação e pensamento computacional** · Descrever uma solução que outra pessoa consiga executar. Os seis módulos estão [em prévia](courses/logic/2026.12/course.json).
-2. **Python — Fundamentos da linguagem** · Traduzir uma solução em um programa que outra pessoa consiga executar, testar e alterar. Os [seis primeiros módulos](courses/python-foundations/2026.12/course.json) estão em prévia local.
+2. **Python — Fundamentos da linguagem** · Traduzir uma solução em um programa que outra pessoa consiga executar, testar e alterar. Os [12 módulos](courses/python-foundations/2026.12/course.json) estão em prévia local.
 3. **Python para dados** · Produzir um conjunto de dados confiável, explicar perdas e repetir o processamento com segurança. Planejado.
 
 A [oficina Primeiros passos com Python](courses/python-for-data/2026.12/course.json) fica disponível para quem quer experimentar a linguagem no intervalo entre os dois primeiros cursos. A edição mantém o endereço e os registros de estudo. Concluí-la não dispensa os projetos de Fundamentos. Engenharia de Dados continua independente.
@@ -84,7 +84,7 @@ O verificador de P06 confere os registros, as ausências e a ordem dos atendimen
 
 ## 2 · Python — Fundamentos da linguagem
 
-**Prévia local de F01 a F09** · [Abrir o curso](http://127.0.0.1:19487/#/pt/courses/python-foundations/2026.12). As 38 aulas e os três projetos têm previsão de 33 h. O plano completo prevê 46 h. Entrada por P04 ou diagnóstico equivalente. Cada módulo parte do anterior, exceto quando a dependência está indicada. O aluno começa em um editor no navegador. Ao final reproduz o programa em uma pasta local. Não exigir instalação para as primeiras aulas.
+**Prévia local de F01 a F12** · [Abrir o curso](http://127.0.0.1:19487/#/pt/courses/python-foundations/2026.12). As 51 aulas e os quatro projetos têm previsão de 46 h, incluindo a prática no terminal. Entrada por P04 ou diagnóstico equivalente. Cada módulo parte do anterior, exceto quando a dependência está indicada. O aluno começa em um editor no navegador. Ao final reproduz o programa em uma pasta local. Não exigir instalação para as primeiras aulas.
 
 1. **F01 · Ler um programa — 2 h.** Partir de duas decisões escritas em português. Prever a ordem de execução, diferenciar expressão, instrução e saída. Corrigir uma linha com erro de sintaxe e outra com nome inexistente. Entregar uma explicação da linha que falhou.
 2. **F02 · Valores e nomes — 3 h.** Associar nomes a objetos, converter texto e preservar zeros em identificadores. Comparar inteiros, decimais, booleanos, strings e None. Exercício de recibo com quantidade vazia, código 007 e preço em centavos. Testar o que acontece ao trocar o tipo.
@@ -112,6 +112,13 @@ O painel oferece pergunta, pista e exemplo análogo. O aluno pode rever a execu�
 - Comece pelo [arquivo da bilheteria](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/07.03/step-2). Alterne entre o texto, as quebras e os bytes. Em seguida, abra o CSV com uma quebra dentro do nome. Compare linhas físicas e registros lógicos. Reabra o JSON e confira o código 007.
 - No [projeto de leitura incremental](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/P08/step-2), preveja a última leitura necessária. Use a régua para rever os registros consumidos. Compare o laço que interrompe a leitura com uma tentativa de converter toda a origem em lista. Os dois programas podem parecer equivalentes em um arquivo pequeno.
 - Na [aula de módulos](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/09.01/step-2), baixe o ZIP e leia o projeto. Na aula de ambiente, confira o interpretador. Na última aula, instale a dependência que acompanha o kit e mude a capacidade. O navegador simula os diagnósticos. A entrega inclui a reprodução no terminal com Python 3.10 ou superior, venv e pip.
+
+**Como praticar em F10 a F12**
+
+- Compare a [simulação de retirada](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/10.01) com as [duas estantes](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/10.03). A simulação não muda o saldo. Na operação real, confira o saldo de cada estante antes e depois da tentativa.
+- Na [aula de asserções](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/11.02/step-2), escreva um teste para a primeira renovação e outro para o limite. Retire um de cada vez e identifique a falha que escapou. Depois, reproduza as datas, os arquivos ausentes e os avisos sem dados privados.
+- No [projeto de empréstimos](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/P12), acompanhe o quarto registro com os dois limites de renovação. Na entrega independente, use os arquivos de partida e programe os módulos em uma pasta nova. O botão de baixar o projeto com o código do editor fornece uma versão com apoio para comparar depois da tentativa.
+- No [diagnóstico de saída](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/12.04), resolva uma situação nova. Explique como a função lida com uma linha inválida e como comprovar que a posição de leitura foi preservada. A decisão de seguir para Python para dados também considera o código, os testes e a reprodução do projeto por outra pessoa.
 
 ## 3 · Python para dados
 
@@ -146,4 +153,4 @@ Cada curso terá manifesto e histórico próprios. Usar as chaves logic, python-
 
 Em Lógica, a travessia interpreta regras, os armários executam instruções limitadas e a estante permite comparar percursos sobre listas sintéticas. Os programas Python devem rodar em worker isolado, com interrupção e limites de saída. Começar cada laboratório com dados fictícios locais. Oferecer respostas de API gravadas ou sintéticas e banco local descartável. Para pacotes que não couberem no navegador, testar primeiro uma versão reduzida e distribuir um kit de terminal com dependências fixadas. Validar tamanho, licenças e compatibilidade antes de incluir uma biblioteca no portal. Não exigir conta, chave de API ou nuvem para os exercícios.
 
-O [piloto local de Lógica](PILOTO.md#preparar-a-sessão-de-lógica) está pronto para revisão independente e observação de iniciantes. As 15 h 10 min ainda são uma previsão editorial. Para Fundamentos, revisar os três projetos com iniciantes, observar a execução do kit por outra pessoa e seguir para modelagem e testes em F10 e F11. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).
+O [piloto local de Lógica](PILOTO.md#preparar-a-sessão-de-lógica) está pronto para revisão independente e observação de iniciantes. As 15 h 10 min ainda são uma previsão editorial. Para Fundamentos, revisar os quatro projetos com iniciantes e acompanhar outra pessoa executando a entrega de F12. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).

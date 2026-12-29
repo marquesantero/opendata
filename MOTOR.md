@@ -98,7 +98,7 @@ O [teste do portal](tools/sql-web/check-learning.mjs) cobre os três contadores 
 
 Na [prévia multicurso](http://127.0.0.1:19487/?etapa=13#/pt), a marca Open Data leva à última prática. **Cursos** mostra uma capa por curso. A ficha reúne objetivo, duração, pré-requisitos, sequência e seleção de edição. Abrir a ficha ou mudar de idioma preserva a posição. **Meu aprendizado** mostra separadamente cada edição em que houve atividade, com a última tentativa, as conclusões e as revisões. Escolher **Continuar** muda a ordem de retomada sem alterar a revisão do backup, as respostas ou a data de conclusão.
 
-Em Engenharia de Dados, as barras de Meu aprendizado contam as 78 unidades essenciais. Em Lógica, contam 20 aulas e seis projetos. Em Primeiros passos com Python, contam as 15 aulas e os três projetos. Em Fundamentos, contam 38 aulas e três projetos. A ficha apresenta as aulas opcionais junto à área correspondente e mantém a atividade extra em uma seção própria.
+Em Engenharia de Dados, as barras de Meu aprendizado contam as 78 unidades essenciais. Em Lógica, contam 20 aulas e seis projetos. Em Primeiros passos com Python, contam as 15 aulas e os três projetos. Em Fundamentos, contam 51 aulas e quatro projetos. A ficha apresenta as aulas opcionais junto à área correspondente e mantém a atividade extra em uma seção própria.
 
 O [compilador](tools/courses/discovery.mjs) prepara resumos em PT e EN. A entrada lê o catálogo e as trilhas. A Biblioteca carrega seu próprio índice ao abrir. Para retomar o estudo na página inicial, o motor combina o marcador local do perfil com o resumo da edição em andamento.
 
@@ -106,7 +106,7 @@ O campo **Buscar** e o atalho `/` abrem a [busca de cursos](framework/search.mjs
 
 O compilador divide os títulos e metadados em blocos de até 32 entradas por edição. Um índice de sequências de duas e três letras aponta para os blocos candidatos. A cada consulta, o navegador espera 220 ms após a última alteração e cancela a requisição anterior. Consulta o mapa de blocos, no máximo uma parte do índice de letras e até três blocos de metadados. Confere todos os termos, ignorando acentos e diferenças entre maiúsculas e minúsculas. Exibe até oito resultados por vez. Se ainda houver blocos a consultar, o aluno pode continuar a busca. A contagem vale apenas para a página exibida. A janela mantém até 12 arquivos em memória e descarta essa cópia ao fechar.
 
-O Laboratório da edição 2026.12 reúne 23 atividades de Engenharia de Dados, 19 de Lógica, 36 de Primeiros passos com Python e 43 de Fundamentos. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
+O Laboratório da edição 2026.12 reúne 23 atividades de Engenharia de Dados, 19 de Lógica, 36 de Primeiros passos com Python e 57 de Fundamentos. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
 
 **Cursos** reúne as aulas interativas, os projetos e as seis trilhas curtas. **Meu aprendizado** mostra o progresso dessas atividades. A [Biblioteca](library/README.md) tem catálogo e busca próprios para materiais de consulta. Cada notebook aponta para a pasta do curso no GitHub, onde ficam também os arquivos de apoio. Os assuntos dos módulos servem apenas à busca. Consultar ou baixar um material dispensa matrícula e não altera o progresso.
 
@@ -164,3 +164,13 @@ No balcão, o rascunho guarda as duas fichas de cada atividade, o turno visível
 Os laboratórios de F07 e F08 usam o mesmo editor das funções, com casos executados no Python do navegador. O [visor de arquivos](framework/components/stream-view.mjs) exibe o texto de entrada, as terminações LF e CRLF e os bytes UTF-8. Em P08 o painel lê a contagem observada no gerador, permite voltar na sequência de entradas e mostra o primeiro pedido indevido. A quantidade de leituras se refere aos registros pedidos pelo código Python. O sistema operacional pode antecipar blocos de bytes.
 
 O [kit local](tools/courses/terminal.py) está disponível em P08 e F09. O ZIP por idioma inclui um pacote executável, uma dependência didática com versão fixa, a amostra CSV, os roteiros de terminal e um [experimento de memória](tools/courses/terminal-memory.py). O [teste de reprodução](tools/courses/check-terminal.py) confere o total e a quantidade de leituras. O pico de memória é uma observação local e não serve como nota. O portal não consulta o computador do aluno para confirmar a entrega.
+
+## 17.4 · Modelagem, testes e empréstimos
+
+Na [aula das estantes](courses/python-foundations/2026.12/10.03/pt.md), a representação do objeto mostra saldo e capacidade em cada etapa gravada. As verificações de F11 passam implementações corretas e com defeito ao teste escrito pelo aluno. O relógio é uma função fornecida pelo painel, os arquivos ficam em pastas temporárias e os avisos de logging vão para um buffer em memória.
+
+O [livro de empréstimos](framework/components/loan-desk.mjs) é carregado ao abrir o editor de P12. O aluno escolhe um registro ou percorre as fichas em ordem. Trocar o limite recalcula a simulação na mesma posição. O editor usa as entradas do cenário original. A [conferência independente](tools/courses/check-foundations.mjs) compara cada estado com uma segunda implementação da regra.
+
+Os [arquivos de apoio](tools/courses/loans.mjs) são carregados quando o aluno pede um ZIP. O navegador monta a entrega localmente. Os arquivos de partida contêm dados, testes, licença e instruções. O projeto com apoio acrescenta o leitor, a política, o ponto de entrada e o código do editor em rules.py. O editor exporta a tentativa atual, inclusive se ainda estiver incompleta. O portal não recebe o código do aluno.
+
+Na última aula, a verificação usa uma conversão isolada, uma amostra de itens e o próximo registro disponível. O primeiro ponto de divergência sugere uma aula para revisão. A [sessão de transferência](PILOTO.md#python--fundamentos-da-linguagem--f10-a-f12) complementa o teste automatizado.

@@ -52,7 +52,7 @@ with TemporaryDirectory() as temp:
                               "course-python", "course-logic", "course-algorithm", "course-watch", "course-collections"):
                     subprocess.run(["node", f"tools/sql-web/{suite}.mjs", url],
                                    cwd=ROOT, check=True, timeout=480)
-                for group in ("F01", "F04", "F07"):
+                for group in ("F01", "F04", "F07", "F10"):
                     subprocess.run(["node", "tools/sql-web/course-foundations.mjs", url, group],
                                    cwd=ROOT, check=True, timeout=480)
             finally:

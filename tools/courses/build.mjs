@@ -1,3 +1,4 @@
+import {loanKit} from './loans.mjs'
 import {execFileSync} from 'node:child_process'
 import {materials} from './library.mjs'
 import {compileProgram} from './program.mjs'
@@ -269,6 +270,7 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
       search.push(discover(index,units,(path,block)=>save('content/'+lang+'/'+path+'.json',block)))
       if(rehearsal||release)delete index.tracking
       save('content/'+lang+'/'+key+'/index.json',index)
+      if(key==='python-foundations/2026.12'&&units.P12)save('content/'+lang+'/'+key+'/loans.json',loanKit(lang))
       for(const [unit,parts] of Object.entries(units)){
         save('content/'+lang+'/'+key+'/'+unit+'.json',parts)
         const {title,guided}=index.units.find(u=>u.id===unit)

@@ -1,0 +1,367 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "A sai, B volta sem empréstimo e A é renovado. Qual linha deve ser recusada?",
+      "en": "A goes out, B returns without a loan and A is renewed. Which row should be refused?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "A segunda",
+          "en": "The second"
+        },
+        "feedback": {
+          "pt": "A continua emprestado e recebe uma renovação se a regra permitir.",
+          "en": "A stays out and gets a renewal if policy allows."
+        }
+      },
+      {
+        "label": {
+          "pt": "Todo o arquivo",
+          "en": "The whole file"
+        },
+        "feedback": {
+          "pt": "Uma recusa de negócio afeta apenas o pedido em questão.",
+          "en": "A business refusal affects only that request."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Na amostra do kit, com uma renovação, A termina com uma e B com zero. As recusas são 2, 4 e 6. Ao permitir duas renovações, A termina com duas e a recusa 4 desaparece. O leitor permanece igual. Confira também a devolução seguida de nova retirada.",
+      "en": "In the kit sample with one renewal, A ends with one and B with zero. Refusals are 2, 4 and 6. Allowing two renewals gives A two and removes refusal 4. The reader stays the same. Check a return followed by another checkout too."
+    }
+  },
+  "loans": {
+    "type": "python",
+    "title": {
+      "pt": "A vez do seu programa",
+      "en": "Your program takes over"
+    },
+    "prompt": {
+      "pt": "Devolva (ativos, erros). A saída de teste mostra os pares em ordem de código e os números das recusas.",
+      "en": "Return (active, errors). The check prints the pairs sorted by ID and the refused positions."
+    },
+    "inputs": {
+      "pt": [
+        "movimentos",
+        "limite"
+      ],
+      "en": [
+        "movements",
+        "limit"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            [
+              "A",
+              "OUT"
+            ],
+            [
+              "B",
+              "IN"
+            ],
+            [
+              "A",
+              "EXT"
+            ],
+            [
+              "A",
+              "EXT"
+            ],
+            [
+              "B",
+              "OUT"
+            ],
+            [
+              "B",
+              "OUT"
+            ]
+          ],
+          1
+        ],
+        "label": {
+          "pt": "Fechamento",
+          "en": "Closing time"
+        },
+        "hint": {
+          "pt": "A renovação extra e a retirada duplicada são recusadas.",
+          "en": "Refuse the extra renewal and the duplicate checkout."
+        },
+        "expected": {
+          "pt": "[('A', 1), ('B', 0)] [2, 4, 6]\n[('A', 1), ('B', 0)] [2, 4, 6]",
+          "en": "[('A', 1), ('B', 0)] [2, 4, 6]\n[('A', 1), ('B', 0)] [2, 4, 6]"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "A",
+              "OUT"
+            ],
+            [
+              "B",
+              "IN"
+            ],
+            [
+              "A",
+              "EXT"
+            ],
+            [
+              "A",
+              "EXT"
+            ],
+            [
+              "B",
+              "OUT"
+            ],
+            [
+              "B",
+              "OUT"
+            ]
+          ],
+          2
+        ],
+        "label": {
+          "pt": "Política nova",
+          "en": "New policy"
+        },
+        "hint": {
+          "pt": "Só a quarta decisão muda.",
+          "en": "Only decision four changes."
+        },
+        "expected": {
+          "pt": "[('A', 2), ('B', 0)] [2, 6]\n[('A', 2), ('B', 0)] [2, 6]",
+          "en": "[('A', 2), ('B', 0)] [2, 6]\n[('A', 2), ('B', 0)] [2, 6]"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "A",
+              "OUT"
+            ],
+            [
+              "A",
+              "EXT"
+            ],
+            [
+              "A",
+              "IN"
+            ],
+            [
+              "A",
+              "OUT"
+            ]
+          ],
+          1
+        ],
+        "label": {
+          "pt": "Novo empréstimo",
+          "en": "Fresh loan"
+        },
+        "hint": {
+          "pt": "Zere o contador ao emprestar novamente.",
+          "en": "Reset the count on a new loan."
+        },
+        "expected": {
+          "pt": "[('A', 0)] []\n[('A', 0)] []",
+          "en": "[('A', 0)] []\n[('A', 0)] []"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "",
+              "OUT"
+            ],
+            [
+              "A",
+              "X"
+            ],
+            [
+              "B",
+              "EXT"
+            ],
+            [
+              "007",
+              "OUT"
+            ]
+          ],
+          2
+        ],
+        "label": {
+          "pt": "Erros antes de um acerto",
+          "en": "Errors before a valid row"
+        },
+        "hint": {
+          "pt": "Processe a última linha.",
+          "en": "Keep the last row."
+        },
+        "expected": {
+          "pt": "[('007', 0)] [1, 2, 3]\n[('007', 0)] [1, 2, 3]",
+          "en": "[('007', 0)] [1, 2, 3]\n[('007', 0)] [1, 2, 3]"
+        }
+      },
+      {
+        "values": [
+          [],
+          1
+        ],
+        "label": {
+          "pt": "Sem movimentos",
+          "en": "Quiet shift"
+        },
+        "hint": {
+          "pt": "Comece com estruturas vazias.",
+          "en": "Start with empty structures."
+        },
+        "expected": {
+          "pt": "[] []\n[] []",
+          "en": "[] []\n[] []"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "7",
+              "OUT"
+            ],
+            [
+              "007",
+              "OUT"
+            ],
+            [
+              "7",
+              "IN"
+            ],
+            [
+              "7",
+              "IN"
+            ]
+          ],
+          1
+        ],
+        "label": {
+          "pt": "Dois códigos",
+          "en": "Two IDs"
+        },
+        "hint": {
+          "pt": "Não converta os códigos em números.",
+          "en": "Keep the IDs as strings."
+        },
+        "expected": {
+          "pt": "[('007', 0)] [4]\n[('007', 0)] [4]",
+          "en": "[('007', 0)] [4]\n[('007', 0)] [4]"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "A",
+              "OUT"
+            ],
+            [
+              "A",
+              "EXT"
+            ],
+            [
+              "A",
+              "IN"
+            ]
+          ],
+          0
+        ],
+        "label": {
+          "pt": "Sem renovação",
+          "en": "No renewal"
+        },
+        "hint": {
+          "pt": "A devolução continua válida.",
+          "en": "The return remains valid."
+        },
+        "expected": {
+          "pt": "[] [2]\n[] [2]",
+          "en": "[] [2]\n[] [2]"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "A",
+              "OUT"
+            ],
+            [
+              "B",
+              "OUT"
+            ],
+            [
+              "B",
+              "EXT"
+            ],
+            [
+              "A",
+              "IN"
+            ],
+            [
+              "B",
+              "EXT"
+            ]
+          ],
+          1
+        ],
+        "label": {
+          "pt": "Contadores independentes",
+          "en": "Independent counts"
+        },
+        "hint": {
+          "pt": "Cada código tem seu próprio contador.",
+          "en": "Each ID has its own count."
+        },
+        "expected": {
+          "pt": "[('B', 1)] [5]\n[('B', 1)] [5]",
+          "en": "[('B', 1)] [5]\n[('B', 1)] [5]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Como distinguir código ausente de contador zero?",
+      "en": "How do you distinguish a missing ID from a zero count?"
+    },
+    "hint": {
+      "pt": "Use codigo in ativos. Para remover, use del ativos[codigo].",
+      "en": "Use code in active. To remove one, use del active[code]."
+    },
+    "analogy": {
+      "pt": "Se C volta duas vezes após uma retirada, só a segunda devolução é recusada.",
+      "en": "If C comes back twice after a checkout, refuse only the second return."
+    },
+    "feedback": {
+      "pt": "Os turnos fecharam com os saldos e as recusas esperados. Baixe seu projeto e confira a execução fora do editor.",
+      "en": "The balances and refusals match for every shift. Download your project and check the run outside the editor."
+    },
+    "preserve": true,
+    "probe": "loans"
+  }
+}

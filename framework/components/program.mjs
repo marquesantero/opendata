@@ -1,6 +1,6 @@
 import {fileView,readingLog} from './stream-view.mjs'
 import {calls} from './probes.mjs'
-import {el,button,feedback} from '../dom.mjs'
+import {el,button,feedback,link} from '../dom.mjs'
 
 // The existing Python runner executes this script in a disposable worker. No expected
 // results enter Python. Limit the trace separately from the worker's hard deadline.
@@ -129,6 +129,7 @@ export async function runProgram(b,source,ctx,onCancel){
 
 function explain(r,t){
   const messages={
+    AssertionError:t('Uma condição do teste não foi atendida. Abra as chamadas do painel e confira o valor e o tipo devolvidos.','A test condition failed. Open the panel checks and inspect the returned value and type.'),
     ReadAhead:t('A amostra já estava completa. Pare assim que aceitar a última venda.','The sample was complete. Stop as soon as you accept the last sale.'),
     FileNotFoundError:t('Confira o caminho e veja se o bloco de escrita chegou a criar o arquivo.','Check the path and whether the writing block created the file.'),
     ModuleNotFoundError:t('Confira a grafia do módulo e o ambiente que está executando o programa.','Check the module spelling and the environment running the program.'),
@@ -148,7 +149,7 @@ function explain(r,t){
   return Object.hasOwn(messages,r.error)?messages[r.error]:t('Confira os valores usados nessa linha.','Check the values used on this line.')
 }
 
-export function programPanel(b,{state,t,lang},goTo){
+export function programPanel(b,{state,t,lang,signal},goTo){
   const picker=el('select'),data=el('pre','programData'),display=el('div','programDisplay')
   b.scenarios.forEach((s,i)=>picker.add(new Option((i+1)+' · '+s.label,String(i))))
   picker.value=String(state.selectedCase??0)
@@ -165,6 +166,7 @@ export function programPanel(b,{state,t,lang},goTo){
   const probe=calls(b,lang)
   if(probe)tools.append(el('details','reveal',el('summary','',t('Como o painel testa sua função','How the panel tests your function')),el('pre','programData',probe)))
   const source=()=>state.source??b.starter
+  let desk
   const download=button(t('Baixar programa','Download program'),()=>{
     const a=el('a')
     a.download=t('programa.py','program.py')
@@ -176,6 +178,7 @@ export function programPanel(b,{state,t,lang},goTo){
     const i=picker.selectedIndex
     data.textContent=assignments(b,i)
     viewer?.show(b.scenarios[i].values[0])
+    desk?.draw(i,b.scenarios[i].values)
     display.replaceChildren()
     download.disabled=!source().trim()
     const rows=state.trials
@@ -203,6 +206,17 @@ export function programPanel(b,{state,t,lang},goTo){
     }else if(row.mutated){
       display.append(el('p','fault',t('A entrada mudou durante a execução. Compare as referências antes da primeira alteração.','The input changed during the run. Compare references before the first edit.')))
     }else if(!row.pass)display.append(el('p','',b.scenarios[i].hint))
+    if(b.probe==='handoff'&&!row.pass){
+      const got=row.output.split('\n'),expected=b.scenarios[i].expected.split('\n')
+      const [lesson,topic]=row.error==='ValueError'||!row.error&&got[0]!==expected[0]
+        ?['06.03',t('Rever conversões e exceções','Review conversions and exceptions')]
+        :row.error==='NameError'||row.error==='SyntaxError'
+        ?['05.01',t('Rever funções e argumentos','Review functions and arguments')]
+        :got[1]===expected[1]
+        ?['P08',t('Rever o ponto de parada da leitura','Review when to stop reading')]
+        :['08.03',t('Rever como produzir um valor por vez','Review how to yield one value at a time')]
+      display.append(link(topic+' →','#/'+lang+'/python-foundations/2026.12/'+lesson,'terminalKit exitReview'))
+    }
     const comparison=el('div','programPair')
     for(const [label,value] of [[t('Sua saída','Your output'),row.output||t('Sem saída','No output')],[t('Saída esperada','Expected output'),b.scenarios[i].expected]]){
       comparison.append(el('div','',el('strong','',label),el('pre','',value)))
@@ -303,5 +317,16 @@ export function programPanel(b,{state,t,lang},goTo){
     return failed===-1
   }
   draw()
+  if(b.probe==='loans'){
+    const slot=el('div')
+    help.unshift(slot)
+    import('./loan-desk.mjs').then(({loanDesk})=>{
+      if(signal.aborted)return
+      desk=loanDesk({lang,t,signal},source)
+      top.append(desk.pane)
+      slot.append(desk.files)
+      desk.draw(picker.selectedIndex,b.scenarios[picker.selectedIndex].values)
+    }).catch(()=>{slot.textContent=t('Recarregue a página para abrir a simulação e os arquivos.','Reload the page to open the simulation and files.')})
+  }
   return {tools,display,help,draw,receive,download}
 }

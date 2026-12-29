@@ -6,10 +6,10 @@ import {chromium} from 'playwright-core'
 
 const base=process.argv[2],course='python-foundations/2026.12'
 // Keep each local preview check bounded as more chapters are added.
-const groups={F01:[1,3,78,28,104],F04:[4,6,84,30,114],F07:[7,9,84,28,120]}
+const groups={F01:[1,3,78,28,104],F04:[4,6,84,30,114],F07:[7,9,84,28,120],F10:[10,12,84,28,128]}
 const group=process.argv[3]
 if(group)assert(Object.hasOwn(groups,group))
-const [first,last,steps,labs,cases]=group?groups[group]:[1,9,246,86,338]
+const [first,last,steps,labs,cases]=group?groups[group]:[1,12,330,114,466]
 const answers=JSON.parse(readFileSync(new URL('../courses/foundation-solutions.json',import.meta.url)))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
 const p=await browser.newPage({reducedMotion:'reduce',viewport:{width:320,height:840}})
@@ -51,8 +51,8 @@ try{
     await p.goto('about:blank')
     const data=async id=>(await p.request.get(base+'content/'+lang+'/'+course+'/'+id+'.json')).json()
     const index=await data('index')
-    assert.equal(index.units.length,41)
-    assert.equal(index.minutes,1980)
+    assert.equal(index.units.length,55)
+    assert.equal(index.minutes,2760)
     for(const [i,u] of index.units.entries()){
       assert.deepEqual(u.requires,i?[index.units[i-1].id]:[])
       const chapter=Number(u.chapter.slice(1))
@@ -76,7 +76,27 @@ try{
           await p.click('.editorTools button')
           const starter=part.from?answers[u.id+'/'+part.from][lang]:part.starter
           assert.equal(await p.inputValue('.editor textarea'),starter)
-          if(part.id==='sample'){
+          if(part.id==='loans'||part.id==='handoff'){
+            assert.equal(starter,'')
+            await run('',false)
+            if(part.id==='loans'){
+              await p.waitForSelector('.loanDesk')
+              await p.locator('.loanSlips button').nth(3).click()
+              assert.match(await p.innerText('.loanDetail'),/2, 4/)
+              await p.selectOption('.loanDesk select','2')
+              assert.match(await p.innerText('.loanDetail'),/A · 2/)
+              assert.equal(await p.locator('.loanDownloads button').last().isDisabled(),true)
+              await audit()
+              await run(solution.replace(lang==='pt'?'permite(ativos[codigo])':'allow(active[code])','True'),false)
+            }else{
+              await run(solution.replace(lang==='pt'?'enumerate(arquivo, 1)':'enumerate(file, 1)',lang==='pt'?'enumerate(list(arquivo), 1)':'enumerate(list(file), 1)'),false)
+              assert.equal(await p.locator('.programInput select').inputValue(),'0')
+              assert.match(await p.getAttribute('.exitReview','href'),/P08$/)
+              await run(solution.replace('n > 0','n >= 0'),false)
+              await p.locator('.caseTabs button').nth(2).click()
+              assert.match(await p.getAttribute('.exitReview','href'),/06\.03$/)
+            }
+          }else if(part.id==='sample'){
             assert.equal(starter,'')
             await run(solution.replace(lang==='pt'?'in origem':'in source',lang==='pt'?'in list(origem)':'in list(source)'),false)
             assert.match(await p.innerText('.fault'),/ReadAhead/)
@@ -142,6 +162,27 @@ try{
             assert.equal(await p.locator('.programPair pre').first().textContent(),c.expected)
             await fit()
             trials++
+          }
+          if(part.id==='shelves'){
+            await buttons.first().click()
+            await p.locator('.programDisplay input').press('End')
+            await p.locator('.callStack button').first().click()
+            assert.match(await p.innerText('.programMemory'),/(Estante|Shelf)\(2\/3\)/)
+            assert.match(await p.innerText('.programMemory'),/(Estante|Shelf)\(1\/1\)/)
+          }
+          if(part.id==='loans'){
+            for(const [i,suffix] of ['starter','project'].entries()){
+              const download=p.waitForEvent('download')
+              await p.locator('.loanDownloads button').nth(i).click()
+              const file=await download
+              assert.equal(readFileSync(await file.path()).subarray(0,2).toString(),'PK')
+              if(process.env.OD_TEST_KITS)await file.saveAs(process.env.OD_TEST_KITS+'/'+lang+'-'+suffix+'.zip')
+            }
+            await buttons.first().click()
+            for(const theme of ['light','dark','pink']){
+              await chooseTheme(p,theme)
+              await audit()
+            }
           }
           if(part.id==='alias'){
             await buttons.first().click()

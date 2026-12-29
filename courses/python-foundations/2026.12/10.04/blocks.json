@@ -1,0 +1,137 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Um empréstimo já teve uma renovação. A política permite duas. Ainda pode renovar?",
+      "en": "A loan has been renewed once. The policy allows two renewals. Can it renew again?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Não",
+          "en": "No"
+        },
+        "feedback": {
+          "pt": "Conte renovações já concedidas antes de decidir.",
+          "en": "Count renewals already granted before deciding."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim",
+          "en": "Yes"
+        },
+        "feedback": {
+          "pt": "Uma já foi usada e resta outra.",
+          "en": "One has been used and one remains."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Uma função que sempre devolve False suspende as renovações. O processamento das retiradas e devoluções pode continuar igual. Um contador global misturaria exemplares e turnos.",
+      "en": "A function that always returns False suspends renewals. Checkouts and returns can continue unchanged. A global counter would mix copies and shifts."
+    }
+  },
+  "renew": {
+    "type": "python",
+    "title": {
+      "pt": "Troque a regra",
+      "en": "Swap the rule"
+    },
+    "prompt": {
+      "pt": "Devolva a nova contagem. Não fixe o limite no código.",
+      "en": "Return the new count. Keep the limit out of your code."
+    },
+    "inputs": {
+      "pt": [
+        "usadas"
+      ],
+      "en": [
+        "used"
+      ]
+    },
+    "starter": {
+      "pt": "def renovar(usadas, regra):\n    return usadas + 1",
+      "en": "def renew(used, rule):\n    return used + 1"
+    },
+    "scenarios": [
+      {
+        "values": [
+          0
+        ],
+        "label": {
+          "pt": "Primeira vez",
+          "en": "First time"
+        },
+        "hint": {
+          "pt": "Ambas permitem.",
+          "en": "Both allow it."
+        },
+        "expected": {
+          "pt": "[1, 1, 1]",
+          "en": "[1, 1, 1]"
+        }
+      },
+      {
+        "values": [
+          1
+        ],
+        "label": {
+          "pt": "Regras diferentes",
+          "en": "Different rules"
+        },
+        "hint": {
+          "pt": "Só a segunda permite.",
+          "en": "Only the second allows it."
+        },
+        "expected": {
+          "pt": "[1, 2, 1]",
+          "en": "[1, 2, 1]"
+        }
+      },
+      {
+        "values": [
+          2
+        ],
+        "label": {
+          "pt": "Limite atingido",
+          "en": "At the limit"
+        },
+        "hint": {
+          "pt": "Preserve a contagem.",
+          "en": "Keep the count."
+        },
+        "expected": {
+          "pt": "[2, 2, 2]",
+          "en": "[2, 2, 2]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Você recebeu a função ou o resultado dela?",
+      "en": "Did you receive a function or its answer?"
+    },
+    "hint": {
+      "pt": "Coloque os parênteses ao consultar a regra.",
+      "en": "Use parentheses to call the rule."
+    },
+    "analogy": {
+      "pt": "Uma regra pode devolver n < 3.",
+      "en": "A rule might return n < 3."
+    },
+    "feedback": {
+      "pt": "A regra mudou sem afetar a repetição da primeira chamada.",
+      "en": "Changing the policy left the repeated first call intact."
+    },
+    "preserve": true,
+    "probe": "renew"
+  }
+}

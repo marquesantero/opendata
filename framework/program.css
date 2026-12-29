@@ -42,3 +42,21 @@
 .readStrip .pending{color:var(--sub);border-style:dashed}
 .readingLog>span{font-size:14px;white-space:pre-wrap}
 .terminalKit{justify-self:start;font-weight:bold;color:var(--strong);text-decoration:underline;text-underline-offset:4px}
+
+/* The numbered slips keep their original order when a renewal rule changes. */
+.loanDesk{margin-top:16px;border-block:2px solid var(--control);padding:14px 0;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+.loanTitle,.loanPaging,.loanTitle label,.loanBalance{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.loanTitle,.loanPaging{justify-content:space-between}
+.loanTitle label,.loanPaging strong,.loanDesk small{font-size:14px}
+.loanSlips{display:grid;grid-template-columns:repeat(auto-fit,minmax(55px,1fr));gap:6px}
+.loanSlips:empty{display:none}
+.loanSlips button{display:grid;gap:4px;justify-items:center;background:var(--panel);border:1px solid var(--control);border-radius:4px 4px 11px 11px;padding:6px 0;line-height:1.3}
+.loanSlips small{border-bottom:1px dashed var(--control);padding-bottom:4px;width:100%;font-variant-numeric:tabular-nums}
+.loanSlips code{background:transparent;padding:0;font-size:13px}
+.loanSlips button[aria-pressed=true],.loanSlips button:hover{background:var(--pick);border-color:var(--strong);color:var(--strong);box-shadow:inset 0 -4px var(--strong)}
+.loanDetail{display:grid;gap:6px;padding:15px;background:var(--wash);border-left:4px solid var(--accent);border-radius:0 8px 8px 0}
+.loanDetail>small{margin-top:5px}
+.loanBalance code{background:var(--panel);padding:4px 9px}
+.loanPaging button{color:var(--strong);padding:8px 0;font-weight:700}
+.loanDownloads .options{margin-top:16px}
+.loanDownloads .response:empty{display:none}

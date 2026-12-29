@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {compileCourse,lesson} from './build.mjs'
+import {ledger} from '../../framework/components/loan-desk.mjs'
 import {assignments} from '../../framework/components/program.mjs'
 
 const path='courses/python-foundations/2026.12'
@@ -17,7 +18,7 @@ manifest.units.forEach((u,i)=>{
   durations[Number(u.id.replace('P','').slice(0,2))-1]+=u.minutes
   assert.deepEqual(u.requires,i?[manifest.units[i-1].id]:[])
 })
-assert.deepEqual(durations,[120,180,240,300,240,180,240,240,240])
+assert.deepEqual(durations,[120,180,240,300,240,180,240,240,240,240,240,300])
 const count=(line,capacity,skip)=>{
   let calls=0,aboard=0
   for(const [size,ticket] of line){
@@ -30,12 +31,20 @@ const count=(line,capacity,skip)=>{
 }
 // The fixtures use simple strings without quotes, matching Python's list display.
 const show=values=>'['+values.map(v=>typeof v==='string'?"'"+v+"'":v).join(', ')+']'
+const bool=v=>v?'True':'False'
+const report=(items,rejected)=>'['+items.slice().sort().map(([k,n])=>"('"+k+"', "+n+")").join(', ')+'] '+show(rejected)
+function move(old,action,max){
+  if(old===null)return action==='OUT'?[0,true]:[null,false]
+  if(action==='IN')return [null,true]
+  if(action==='EXT'&&old<max)return [old+1,true]
+  return [old,false]
+}
 const ids=new Set()
 let runs=0
 for(const lang of ['pt','en']){
   const {index,units}=course[lang]
-  assert.equal(index.units.length,41)
-  assert.deepEqual(index.chapters.map(c=>index.units.filter(u=>u.chapter===c.code).length),[4,4,5,5,5,4,5,5,4])
+  assert.equal(index.units.length,55)
+  assert.deepEqual(index.chapters.map(c=>index.units.filter(u=>u.chapter===c.code).length),[4,4,5,5,5,4,5,5,4,4,5,5])
   for(const [unit,parts] of Object.entries(units)){
     assert.equal(parts.filter(p=>p.type==='heading').length,3)
     for(const b of parts.filter(p=>p.scenarios)){
@@ -146,6 +155,56 @@ for(const lang of ['pt','en']){
           case 'versions':{
             const actual=new Map(a).get('od-fares')
             result=actual===d?'OK':actual??'None'
+            break
+          }
+          case 'preview':result=(d>0&&d<=a?a-d:a)+' 0';break
+          case 'record':result=a+' '+d+' '+bool(d===e)+'\nTrue';break
+          case 'shelves':{
+            const take=d>0&&d<=a,left=take?a-d:a,back=e>0&&left+e<=a
+            result=bool(take)+' '+left+' 1\n'+bool(back)+' '+(back?left+e:left)+' 1\nTrue'
+            break
+          }
+          case 'renew':result=show([1,2,1].map(n=>a+Number(a<n)));break
+          case 'matrix':result=show(a.flatMap(([n,max,answer],j)=>answer===(d?n<=max:n<max)?[]:[j+1]));break
+          case 'boundary':result=bool(a!==0);break
+          case 'clock':result=new Date(Date.parse(a+'T00:00:00Z')+d*86400000).toISOString().slice(0,10)+' 1';break
+          case 'isolated':result=a===null?'None':show(a.split('\n').map(v=>v.trim()).filter(Boolean));break
+          case 'auditlog':{
+            const errors=a.flatMap(([,code],i)=>['IN','OUT','EXT'].includes(code)?[]:['WARNING '+(lang==='pt'?'Linha ':'Row ')+(i+1)])
+            result=(a.length-errors.length)+' '+show(errors)
+            break
+          }
+          case 'movements':result='True ['+a.trimEnd().split(/\r?\n/).slice(1).map(line=>{
+            const [id,action]=line.split(',').map(x=>x.trim())
+            return "('"+id+"', '"+action+"')"
+          }).join(', ')+']';break
+          case 'transition':{
+            const [value,ok]=move(a,d,e)
+            result='('+(value??'None')+', '+bool(ok)+')'
+            break
+          }
+          case 'publish':result=report(a,d);break
+          case 'loans':{
+            const state=new Map(),errors=[]
+            const frames=ledger(a,d)
+            for(const [j,[code,action]] of a.entries()){
+              const [value,ok]=move(state.get(code)??null,action,d)
+              if(!code||!ok)errors.push(j+1)
+              else if(value===null)state.delete(code)
+              else state.set(code,value)
+              assert.deepEqual(frames[j].active,state)
+              assert.deepEqual(frames[j].rejected,errors)
+            }
+            const final=report([...state],errors)
+            result=final+'\n'+final
+            break
+          }
+          case 'handoff':{
+            const rows=a?a.split('\n'):[]
+            if(rows.at(-1)==='')rows.pop()
+            const convert=v=>/^\d+$/.test(v.trim())&&Number(v)>0?Number(v):'None'
+            const pairs=rows.slice(0,d).map((v,i)=>'('+(i+1)+', '+convert(v)+')')
+            result=convert(e)+'\n['+pairs.join(', ')+']\n'+(d<rows.length?"'"+rows[d]+"'":'None')
             break
           }
           default:assert.fail(b.id)

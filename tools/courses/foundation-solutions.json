@@ -170,5 +170,61 @@
   "09.04/versions": {
     "pt": "def conferir(pacotes, alvo):\n    atual = dict(pacotes).get(\"od-fares\")\n    return \"OK\" if atual == alvo else atual",
     "en": "def check(packages, target):\n    current = dict(packages).get(\"od-fares\")\n    return \"OK\" if current == target else current"
+  },
+  "10.01/preview": {
+    "pt": "def simular(saldo, pedido):\n    return saldo - pedido if 0 < pedido <= saldo else saldo",
+    "en": "def preview(stock, request):\n    return stock - request if 0 < request <= stock else stock"
+  },
+  "10.02/record": {
+    "pt": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Movimento:\n    codigo: str\n    acao: str",
+    "en": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Movement:\n    code: str\n    action: str"
+  },
+  "10.03/shelves": {
+    "pt": "class Estante:\n    def __init__(self, capacidade):\n        self.capacidade = capacidade\n        self._saldo = capacidade\n\n    def __repr__(self):\n        return f\"Estante({self._saldo}/{self.capacidade})\"\n\n    @property\n    def saldo(self):\n        return self._saldo\n\n    def retirar(self, n):\n        if not 0 < n <= self._saldo:\n            return False\n        self._saldo -= n\n        return True\n\n    def devolver(self, n):\n        if not 0 < n <= self.capacidade - self._saldo:\n            return False\n        self._saldo += n\n        return True",
+    "en": "class Shelf:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self._balance = capacity\n\n    def __repr__(self):\n        return f\"Shelf({self._balance}/{self.capacity})\"\n\n    @property\n    def balance(self):\n        return self._balance\n\n    def take(self, n):\n        if not 0 < n <= self._balance:\n            return False\n        self._balance -= n\n        return True\n\n    def give_back(self, n):\n        if not 0 < n <= self.capacity - self._balance:\n            return False\n        self._balance += n\n        return True"
+  },
+  "10.04/renew": {
+    "pt": "def renovar(usadas, regra):\n    return usadas + 1 if regra(usadas) else usadas",
+    "en": "def renew(used, rule):\n    return used + 1 if rule(used) else used"
+  },
+  "11.01/matrix": {
+    "pt": "def conferir(casos, regra):\n    erros = []\n    for i, (n, limite, esperado) in enumerate(casos, 1):\n        if regra(n, limite) != esperado:\n            erros.append(i)\n    return erros",
+    "en": "def check(cases, rule):\n    errors = []\n    for i, (n, limit, expected) in enumerate(cases, 1):\n        if rule(n, limit) != expected:\n            errors.append(i)\n    return errors"
+  },
+  "11.02/boundary": {
+    "pt": "def testar(regra):\n    assert regra(0)\n    assert not regra(1)",
+    "en": "def test(rule):\n    assert rule(0)\n    assert not rule(1)"
+  },
+  "11.03/clock": {
+    "pt": "from datetime import timedelta\n\ndef vencer(relogio, dias):\n    return relogio() + timedelta(days=dias)",
+    "en": "from datetime import timedelta\n\ndef due(clock, days):\n    return clock() + timedelta(days=days)"
+  },
+  "11.04/isolated": {
+    "pt": "def codigos(caminho):\n    try:\n        linhas = caminho.read_text(encoding=\"utf-8\").splitlines()\n    except FileNotFoundError:\n        return None\n    return [s.strip() for s in linhas if s.strip()]",
+    "en": "def codes(path):\n    try:\n        lines = path.read_text(encoding=\"utf-8\").splitlines()\n    except FileNotFoundError:\n        return None\n    return [s.strip() for s in lines if s.strip()]"
+  },
+  "11.05/auditlog": {
+    "pt": "def validar(linhas, log):\n    total = 0\n    for i, (_, acao) in enumerate(linhas, 1):\n        if acao in {\"OUT\", \"IN\", \"EXT\"}:\n            total += 1\n        else:\n            log.warning(\"Linha %s\", i)\n    return total",
+    "en": "def validate(rows, log):\n    total = 0\n    for i, (_, action) in enumerate(rows, 1):\n        if action in {\"OUT\", \"IN\", \"EXT\"}:\n            total += 1\n        else:\n            log.warning(\"Row %s\", i)\n    return total"
+  },
+  "12.01/movements": {
+    "pt": "import csv\n\ndef ler(arquivo):\n    for r in csv.DictReader(arquivo):\n        yield r[\"code\"].strip(), r[\"action\"].strip()",
+    "en": "import csv\n\ndef read(file):\n    for r in csv.DictReader(file):\n        yield r[\"code\"].strip(), r[\"action\"].strip()"
+  },
+  "12.02/transition": {
+    "pt": "def aplicar(estado, acao, permite):\n    if acao == \"OUT\" and estado is None:\n        return 0, True\n    if acao == \"IN\" and estado is not None:\n        return None, True\n    if acao == \"EXT\" and estado is not None and permite(estado):\n        return estado + 1, True\n    return estado, False",
+    "en": "def apply(state, action, allow):\n    if action == \"OUT\" and state is None:\n        return 0, True\n    if action == \"IN\" and state is not None:\n        return None, True\n    if action == \"EXT\" and state is not None and allow(state):\n        return state + 1, True\n    return state, False"
+  },
+  "12.03/publish": {
+    "pt": "import json\n\ndef gravar(pares, erros, destino):\n    with destino.open(\"w\", encoding=\"utf-8\") as f:\n        json.dump({\"active\": dict(pares), \"rejected\": erros}, f)",
+    "en": "import json\n\ndef write(pairs, errors, target):\n    with target.open(\"w\", encoding=\"utf-8\") as f:\n        json.dump({\"active\": dict(pairs), \"rejected\": errors}, f)"
+  },
+  "P12/loans": {
+    "pt": "def processar(movimentos, permite):\n    ativos = {}\n    erros = []\n    for i, (codigo, acao) in enumerate(movimentos, 1):\n        if not codigo:\n            erros.append(i)\n        elif acao == \"OUT\" and codigo not in ativos:\n            ativos[codigo] = 0\n        elif acao == \"IN\" and codigo in ativos:\n            del ativos[codigo]\n        elif acao == \"EXT\" and codigo in ativos and permite(ativos[codigo]):\n            ativos[codigo] += 1\n        else:\n            erros.append(i)\n    return ativos, erros",
+    "en": "def process(movements, allow):\n    active = {}\n    errors = []\n    for i, (code, action) in enumerate(movements, 1):\n        if not code:\n            errors.append(i)\n        elif action == \"OUT\" and code not in active:\n            active[code] = 0\n        elif action == \"IN\" and code in active:\n            del active[code]\n        elif action == \"EXT\" and code in active and allow(active[code]):\n            active[code] += 1\n        else:\n            errors.append(i)\n    return active, errors"
+  },
+  "12.04/handoff": {
+    "pt": "def converter(texto):\n    try:\n        n = int(texto)\n    except ValueError:\n        return None\n    return n if n > 0 else None\n\ndef auditar(arquivo):\n    for i, linha in enumerate(arquivo, 1):\n        yield i, converter(linha)",
+    "en": "def convert(text):\n    try:\n        n = int(text)\n    except ValueError:\n        return None\n    return n if n > 0 else None\n\ndef audit(file):\n    for i, line in enumerate(file, 1):\n        yield i, convert(line)"
   }
 }

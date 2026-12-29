@@ -56,7 +56,15 @@ Use os controles de linha para localizar a próxima ocorrência gravada, com ret
 - As atividades de F07 recebem texto sintético. As [chamadas do painel](../../framework/components/probes.mjs) gravam os bytes em uma pasta temporária do Python e conferem a saída da função. O [visor](../../framework/components/stream-view.mjs) apresenta a mesma entrada como texto, quebras ou bytes. Não use arquivos pessoais.
 - No [projeto P08](../../courses/python-foundations/2026.12/P08/pt.md), a origem conta os registros entregues e sinaliza ReadAhead quando há outro pedido depois de atingir a meta. O caso com limite zero deve encerrar antes do primeiro pedido. A régua reconstitui o consumo da origem. A lista sintética do painel serve para visualização. Para comparar a memória usada na leitura de arquivos maiores, use memory.py no kit.
 - O [gerador](terminal.py) reúne as instruções em [português](terminal-pt.md) e [inglês](terminal-en.md), o projeto, a licença e uma dependência própria em formato wheel. O build usa a biblioteca padrão. O instalador do exercício só consulta a pasta wheels. Execute `python3 -B tools/courses/check-terminal.py` para testar os comandos do guia do sistema atual em duas pastas temporárias por idioma. Isso requer Python 3.10 ou superior com venv e pip.
-- Para testar apenas as aulas desta etapa, use `node tools/sql-web/course-foundations.mjs http://127.0.0.1:19487/ F07`. Os argumentos F01, F04 e F07 selecionam grupos de três capítulos. Sem argumento extra o teste percorre o curso inteiro.
+- Para testar apenas as aulas desta etapa, use `node tools/sql-web/course-foundations.mjs http://127.0.0.1:19487/ F07`. Os argumentos F01, F04, F07 e F10 selecionam grupos de três capítulos. Sem argumento extra o teste percorre o curso inteiro.
+
+**Modelagem, testes e projeto final**
+
+O [livro de empréstimos](../../framework/components/loan-desk.mjs) simula a regra do balcão. Para conferir a sequência, selecione a quarta ficha e troque o limite de 1 para 2. Compare com as chamadas de P12 e verifique os dois ZIPs. A atividade 12.04 testa uma situação nova e encaminha o aluno para revisão quando a saída diverge.
+
+- `python3 -B tools/courses/check-loans.py` monta uma entrega com a solução de referência em pasta temporária, roda os testes, muda só a política, confere o relatório e introduz um defeito para verificar se o teste o detecta.
+- Para conferir também os downloads, crie uma pasta temporária vazia. Informe o caminho absoluto em `OD_TEST_KITS` ao executar `node tools/sql-web/course-foundations.mjs http://127.0.0.1:19487/ F10`. Passe o mesmo diretório como último argumento de `python3 -B tools/courses/check-loans.py`. O teste compara os arquivos com os modelos locais e só executa o código de referência do repositório.
+- Confira os guias em [português](loans-pt.md) e [inglês](loans-en.md) e o [roteiro de entrega independente](../../PILOTO.md#python--fundamentos-da-linguagem--f10-a-f12).
 
 ## Conferir Primeiros passos com Python
 

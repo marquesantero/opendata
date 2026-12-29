@@ -1,0 +1,185 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "A tem dois livros. B tem um. Sai um livro de A. Quantos ficam em B?",
+      "en": "A has two books and B has one. One leaves A. How many remain in B?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "1",
+          "en": "1"
+        },
+        "feedback": {
+          "pt": "Só A recebeu o pedido.",
+          "en": "Only A got the request."
+        }
+      },
+      {
+        "label": {
+          "pt": "0",
+          "en": "0"
+        },
+        "feedback": {
+          "pt": "Isso indicaria um saldo compartilhado.",
+          "en": "That would suggest a shared count."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Uma propriedade sem setter impede atribuir a saldo pela interface pública. O sublinhado em _saldo indica uso interno por convenção. Quem mantém a classe ainda precisa respeitar essa convenção.",
+      "en": "A property without a setter prevents public assignment to balance. The underscore in _balance marks it as internal by convention. Maintainers still need to honor that convention."
+    }
+  },
+  "shelves": {
+    "type": "python",
+    "title": {
+      "pt": "Recuse sem mudar o saldo",
+      "en": "Refuse without changing the balance"
+    },
+    "prompt": {
+      "pt": "Aceite apenas quantidades positivas, sem ultrapassar os limites. Preserve a propriedade de leitura.",
+      "en": "Allow only positive quantities within bounds. Keep the read-only property."
+    },
+    "inputs": {
+      "pt": [
+        "inicio",
+        "pedido",
+        "volta"
+      ],
+      "en": [
+        "initial",
+        "request",
+        "returned"
+      ]
+    },
+    "starter": {
+      "pt": "class Estante:\n    def __init__(self, capacidade):\n        self.capacidade = capacidade\n        self._saldo = capacidade\n\n    def __repr__(self):\n        return f\"Estante({self._saldo}/{self.capacidade})\"\n\n    @property\n    def saldo(self):\n        return self._saldo\n\n    def retirar(self, n):\n        self._saldo -= n\n        return True\n\n    def devolver(self, n):\n        self._saldo += n\n        return True",
+      "en": "class Shelf:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self._balance = capacity\n\n    def __repr__(self):\n        return f\"Shelf({self._balance}/{self.capacity})\"\n\n    @property\n    def balance(self):\n        return self._balance\n\n    def take(self, n):\n        self._balance -= n\n        return True\n\n    def give_back(self, n):\n        self._balance += n\n        return True"
+    },
+    "scenarios": [
+      {
+        "values": [
+          3,
+          2,
+          1
+        ],
+        "label": {
+          "pt": "Devolução parcial",
+          "en": "Partial return"
+        },
+        "hint": {
+          "pt": "Devolva uma das duas cópias.",
+          "en": "Return one of the two copies."
+        },
+        "expected": {
+          "pt": "True 1 1\nTrue 2 1\nTrue",
+          "en": "True 1 1\nTrue 2 1\nTrue"
+        }
+      },
+      {
+        "values": [
+          2,
+          3,
+          1
+        ],
+        "label": {
+          "pt": "Duas recusas",
+          "en": "Two refusals"
+        },
+        "hint": {
+          "pt": "A estante continua cheia.",
+          "en": "The shelf is still full."
+        },
+        "expected": {
+          "pt": "False 2 1\nFalse 2 1\nTrue",
+          "en": "False 2 1\nFalse 2 1\nTrue"
+        }
+      },
+      {
+        "values": [
+          3,
+          3,
+          4
+        ],
+        "label": {
+          "pt": "Uma a mais",
+          "en": "One too many"
+        },
+        "hint": {
+          "pt": "A retirada é válida. A devolução excede o total.",
+          "en": "The checkout is valid. The return exceeds capacity."
+        },
+        "expected": {
+          "pt": "True 0 1\nFalse 0 1\nTrue",
+          "en": "True 0 1\nFalse 0 1\nTrue"
+        }
+      },
+      {
+        "values": [
+          2,
+          0,
+          -1
+        ],
+        "label": {
+          "pt": "Quantidades inválidas",
+          "en": "Invalid quantities"
+        },
+        "hint": {
+          "pt": "Recuse ambas.",
+          "en": "Refuse both."
+        },
+        "expected": {
+          "pt": "False 2 1\nFalse 2 1\nTrue",
+          "en": "False 2 1\nFalse 2 1\nTrue"
+        }
+      },
+      {
+        "values": [
+          2,
+          2,
+          2
+        ],
+        "label": {
+          "pt": "Ida e volta",
+          "en": "Round trip"
+        },
+        "hint": {
+          "pt": "Inclua a igualdade nos dois limites.",
+          "en": "Include equality at both limits."
+        },
+        "expected": {
+          "pt": "True 0 1\nTrue 2 1\nTrue",
+          "en": "True 0 1\nTrue 2 1\nTrue"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quantas saíram até agora?",
+      "en": "How many are out right now?"
+    },
+    "hint": {
+      "pt": "A capacidade menos o saldo dá o máximo que pode voltar.",
+      "en": "Capacity minus balance gives the largest valid return."
+    },
+    "analogy": {
+      "pt": "Em uma estante de cinco com quatro livros, só cabe uma devolução.",
+      "en": "A five-book shelf holding four can take one return."
+    },
+    "feedback": {
+      "pt": "A segunda estante conservou seu saldo mesmo quando a primeira recebeu uma devolução impossível.",
+      "en": "The second shelf kept its count even when the first received an impossible return."
+    },
+    "preserve": true,
+    "probe": "shelves"
+  }
+}

@@ -8,14 +8,14 @@
     "en": "Python Fundamentals"
   },
   "goal": {
-    "pt": "Na bilheteria da Ilha do Farol, investigue uma fila que mudou sozinha, escreva regras de reserva e confira arquivos de vendas. Execute Python no navegador e leve o programa para o terminal.",
-    "en": "At the island ticket office, investigate a queue that changed unexpectedly, write booking rules and check sales files. Run Python in the browser and take the project to your terminal."
+    "pt": "Comece na bilheteria da ilha, aprenda a investigar erros e teste suas próprias regras. No projeto final, entregue um programa de empréstimos que outra pessoa possa executar e adaptar.",
+    "en": "Start at the island ticket office, learn to investigate errors and test your own rules. For the final project, deliver a library loan program someone else can run and adapt."
   },
   "prerequisites": {
     "pt": "Se você já consegue descrever uma sequência de decisões, faça o diagnóstico. Se precisar praticar, retome o projeto P04 de Lógica. Você pode fazer as primeiras aulas no navegador, sem instalar Python.",
     "en": "If you can describe a sequence of decisions, try the starting exercise. For practice, revisit project P04 in Programming Logic. You can take these lessons in your browser without installing Python."
   },
-  "minutes": 1980,
+  "minutes": 2760,
   "units": [
     {
       "id": "01.01",
@@ -711,6 +711,244 @@
         "pt": "Instalar uma versão local, executar o pacote e registrar o ambiente em pasta limpa.",
         "en": "Install a local version, run the package and record the environment in a clean folder."
       }
+    },
+    {
+      "id": "10.01",
+      "title": {
+        "pt": "Ainda há exemplares na estante?",
+        "en": "Are there any copies left?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "09.04"
+      ],
+      "criteria": {
+        "pt": "Calcular a disponibilidade sem alterar os dados do balcão.",
+        "en": "Compute availability without changing the desk records."
+      }
+    },
+    {
+      "id": "10.02",
+      "title": {
+        "pt": "Dois campos que ninguém deveria trocar",
+        "en": "Two fields that should stay put"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "10.01"
+      ],
+      "criteria": {
+        "pt": "Criar um registro imutável com dataclass e preservar códigos como texto.",
+        "en": "Create a frozen dataclass and keep IDs as text."
+      }
+    },
+    {
+      "id": "10.03",
+      "title": {
+        "pt": "Uma estante não pode emprestar pela outra",
+        "en": "One shelf cannot lend for another"
+      },
+      "minutes": 80,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "10.02"
+      ],
+      "criteria": {
+        "pt": "Proteger o saldo e manter instâncias independentes.",
+        "en": "Guard a balance and keep instances independent."
+      }
+    },
+    {
+      "id": "10.04",
+      "title": {
+        "pt": "Uma política para cada balcão",
+        "en": "A policy for each desk"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "10.03"
+      ],
+      "criteria": {
+        "pt": "Trocar uma função de decisão sem alterar a operação.",
+        "en": "Swap a decision function without changing the operation."
+      }
+    },
+    {
+      "id": "11.01",
+      "title": {
+        "pt": "Como testar a última vaga?",
+        "en": "How do you test the last slot?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "10.04"
+      ],
+      "criteria": {
+        "pt": "Verificar várias combinações com uma tabela de casos.",
+        "en": "Check several combinations with one table of cases."
+      }
+    },
+    {
+      "id": "11.02",
+      "title": {
+        "pt": "Seu teste percebe uma regra quebrada?",
+        "en": "Can your test spot a broken rule?"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "11.01"
+      ],
+      "criteria": {
+        "pt": "Escrever asserções que aceitem a regra correta e detectem duas falhas.",
+        "en": "Write assertions that accept the correct rule and expose two faults."
+      }
+    },
+    {
+      "id": "11.03",
+      "title": {
+        "pt": "Um teste que funciona amanhã",
+        "en": "A test that still works tomorrow"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "11.02"
+      ],
+      "criteria": {
+        "pt": "Receber o relógio como função e calcular prazos em datas fixas.",
+        "en": "Inject a clock function and calculate deadlines on fixed dates."
+      }
+    },
+    {
+      "id": "11.04",
+      "title": {
+        "pt": "E se o arquivo nem chegou?",
+        "en": "What if the file never arrived?"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "11.03"
+      ],
+      "criteria": {
+        "pt": "Isolar testes em pasta temporária e distinguir ausência de arquivo vazio.",
+        "en": "Isolate file tests in a temporary folder and distinguish missing from empty."
+      }
+    },
+    {
+      "id": "11.05",
+      "title": {
+        "pt": "O que o plantão precisa saber?",
+        "en": "What does the next shift need to know?"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "11.04"
+      ],
+      "criteria": {
+        "pt": "Registrar a posição do erro com logging e evitar identificadores pessoais.",
+        "en": "Log the position of an error without personal identifiers."
+      }
+    },
+    {
+      "id": "12.01",
+      "title": {
+        "pt": "Um arquivo para o próximo turno",
+        "en": "A file for the next shift"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "11.05"
+      ],
+      "criteria": {
+        "pt": "Entregar pares de código e ação sem perder a ordem do CSV.",
+        "en": "Yield pairs of IDs and actions in CSV order."
+      }
+    },
+    {
+      "id": "12.02",
+      "title": {
+        "pt": "Zero renovações ainda é um empréstimo",
+        "en": "Zero renewals still means a loan"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "12.01"
+      ],
+      "criteria": {
+        "pt": "Decidir uma operação sem confundir ausência com zero.",
+        "en": "Decide a transaction without confusing zero with absence."
+      }
+    },
+    {
+      "id": "12.03",
+      "title": {
+        "pt": "O arquivo que a próxima equipe vai ler",
+        "en": "The file the next shift will read"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "12.02"
+      ],
+      "criteria": {
+        "pt": "Gravar um relatório JSON com saldo por exemplar e posições recusadas.",
+        "en": "Write a JSON report with active loans by copy and rejected positions."
+      }
+    },
+    {
+      "id": "P12",
+      "title": {
+        "pt": "Projeto final · A biblioteca fecha às seis",
+        "en": "Final project · The library closes at six"
+      },
+      "minutes": 105,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "12.03"
+      ],
+      "criteria": {
+        "pt": "Entregar um processador de empréstimos com política substituível, exemplos e testes reproduzíveis.",
+        "en": "Deliver a loan processor with a replaceable policy, examples and reproducible tests."
+      }
+    },
+    {
+      "id": "12.04",
+      "title": {
+        "pt": "Diagnóstico de saída · A primeira remessa",
+        "en": "Exit check · The first shipment"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P12"
+      ],
+      "criteria": {
+        "pt": "Transferir leitura incremental, validação e testes para um arquivo novo.",
+        "en": "Apply incremental reading, validation and testing to a new file."
+      }
     }
   ],
   "authors": [
@@ -789,6 +1027,30 @@
       "title": {
         "pt": "Módulos e ambiente",
         "en": "Modules and environments"
+      }
+    },
+    {
+      "code": "F10",
+      "start": "10.01",
+      "title": {
+        "pt": "Objetos e regras",
+        "en": "Objects and rules"
+      }
+    },
+    {
+      "code": "F11",
+      "start": "11.01",
+      "title": {
+        "pt": "Testes e manutenção",
+        "en": "Testing and maintenance"
+      }
+    },
+    {
+      "code": "F12",
+      "start": "12.01",
+      "title": {
+        "pt": "Empréstimos na biblioteca",
+        "en": "Library loans"
       }
     }
   ]
