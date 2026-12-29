@@ -5,6 +5,11 @@ import {readFileSync} from 'node:fs'
 import {chromium} from 'playwright-core'
 
 const base=process.argv[2],course='python-foundations/2026.12'
+// Keep each local preview check bounded as more chapters are added.
+const groups={F01:[1,3,78,28,104],F04:[4,6,84,30,114],F07:[7,9,84,28,120]}
+const group=process.argv[3]
+if(group)assert(Object.hasOwn(groups,group))
+const [first,last,steps,labs,cases]=group?groups[group]:[1,9,246,86,338]
 const answers=JSON.parse(readFileSync(new URL('../courses/foundation-solutions.json',import.meta.url)))
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
 const p=await browser.newPage({reducedMotion:'reduce',viewport:{width:320,height:840}})
@@ -46,10 +51,12 @@ try{
     await p.goto('about:blank')
     const data=async id=>(await p.request.get(base+'content/'+lang+'/'+course+'/'+id+'.json')).json()
     const index=await data('index')
-    assert.equal(index.units.length,27)
-    assert.equal(index.minutes,1260)
+    assert.equal(index.units.length,41)
+    assert.equal(index.minutes,1980)
     for(const [i,u] of index.units.entries()){
       assert.deepEqual(u.requires,i?[index.units[i-1].id]:[])
+      const chapter=Number(u.chapter.slice(1))
+      if(chapter<first||chapter>last)continue
       const parts=await data(u.id)
       let step=0
       for(const part of parts){
@@ -69,7 +76,11 @@ try{
           await p.click('.editorTools button')
           const starter=part.from?answers[u.id+'/'+part.from][lang]:part.starter
           assert.equal(await p.inputValue('.editor textarea'),starter)
-          if(part.id==='boarding'){
+          if(part.id==='sample'){
+            assert.equal(starter,'')
+            await run(solution.replace(lang==='pt'?'in origem':'in source',lang==='pt'?'in list(origem)':'in list(source)'),false)
+            assert.match(await p.innerText('.fault'),/ReadAhead/)
+          }else if(part.id==='boarding'){
             assert.equal(part.starter,'')
             await run('',false)
             assert.equal(await p.locator('.caseTabs').count(),0)
@@ -138,6 +149,32 @@ try{
             assert.match(await p.innerText('.objectMap'),/#1[\s\S]*#2/)
             await audit()
           }
+          if(part.id==='sample'){
+            await buttons.first().click()
+            const range=p.locator('.readingLog input')
+            assert.equal(await range.inputValue(),'4')
+            assert.equal(await p.locator('.readStrip .pending').count(),1)
+            await range.press('Home')
+            assert.equal(await p.locator('.readStrip .pending').count(),5)
+            await range.press('End')
+            await audit()
+          }
+          if(part.id==='csvrows'){
+            await buttons.nth(1).click()
+            await p.locator('.fileView button').nth(1).click()
+            assert.match(await p.innerText('.fileView pre'),/CRLF.*LF/s)
+            await p.locator('.fileView button').last().click()
+            assert.match(await p.innerText('.fileView pre'),/^105 100 44/)
+            await audit()
+          }
+          if(part.id==='versions'){
+            const download=p.waitForEvent('download')
+            await p.click('.terminalKit')
+            const file=await download
+            assert.equal(file.suggestedFilename(),'terminal-'+lang+'.zip')
+            assert.equal(readFileSync(await file.path()).subarray(0,2).toString(),'PK')
+            await audit()
+          }
           if(part.id==='reserve'){
             await buttons.first().click()
             const download=p.waitForEvent('download')
@@ -199,8 +236,9 @@ try{
       assert.equal(step,3)
     }
   }
-  assert.equal(visits,162)
-  assert.equal(solved,58)
+  assert.equal(visits,steps)
+  assert.equal(solved,labs)
+  assert.equal(trials,cases)
   await go('pt','P03',2)
   await pick('Lia')
   await p.click('.editorTools button')

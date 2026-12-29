@@ -84,7 +84,7 @@ O verificador de P06 confere os registros, as ausências e a ordem dos atendimen
 
 ## 2 · Python — Fundamentos da linguagem
 
-**Prévia local de F01 a F06** · [Abrir o curso](http://127.0.0.1:19487/#/pt/courses/python-foundations/2026.12). As 25 aulas e os dois projetos têm previsão de 21 h. O plano completo prevê 46 h. Entrada por P04 ou diagnóstico equivalente. Cada módulo parte do anterior, exceto quando a dependência está indicada. O aluno começa em um editor no navegador. Ao final reproduz o programa em uma pasta local. Não exigir instalação para as primeiras aulas.
+**Prévia local de F01 a F09** · [Abrir o curso](http://127.0.0.1:19487/#/pt/courses/python-foundations/2026.12). As 38 aulas e os três projetos têm previsão de 33 h. O plano completo prevê 46 h. Entrada por P04 ou diagnóstico equivalente. Cada módulo parte do anterior, exceto quando a dependência está indicada. O aluno começa em um editor no navegador. Ao final reproduz o programa em uma pasta local. Não exigir instalação para as primeiras aulas.
 
 1. **F01 · Ler um programa — 2 h.** Partir de duas decisões escritas em português. Prever a ordem de execução, diferenciar expressão, instrução e saída. Corrigir uma linha com erro de sintaxe e outra com nome inexistente. Entregar uma explicação da linha que falhou.
 2. **F02 · Valores e nomes — 3 h.** Associar nomes a objetos, converter texto e preservar zeros em identificadores. Comparar inteiros, decimais, booleanos, strings e None. Exercício de recibo com quantidade vazia, código 007 e preço em centavos. Testar o que acontece ao trocar o tipo.
@@ -105,7 +105,13 @@ O verificador de P06 confere os registros, as ausências e a ordem dos atendimen
 - Na [cotação](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/05.02/step-2), alterne entre o programa e as duas funções na mesma chamada. No [projeto de reservas](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/P05/step-2), comece com um editor vazio. Use a terceira etapa para testar uma política própria sem perder a primeira solução.
 - No [diagnóstico de cobrança](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/06.01/step-2), vá da última linha do traceback à chamada que forneceu o texto. No [lote final](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/06.04/step-2), diferencie a linha do programa da linha dos dados e verifique se a mensagem protege a referência do pedido.
 
-O painel oferece pergunta, pista e exemplo análogo. O aluno pode rever a execução gravada, comparar escopos e localizar exceções. A clareza do código, a justificativa das decisões e o uso por outra pessoa exigem revisão humana. F07 acrescentará a leitura de arquivos.
+O painel oferece pergunta, pista e exemplo análogo. O aluno pode rever a execução gravada, comparar escopos e localizar exceções. A clareza do código, a justificativa das decisões e o uso por outra pessoa exigem revisão humana.
+
+**Como praticar em F07 a F09**
+
+- Comece pelo [arquivo da bilheteria](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/07.03/step-2). Alterne entre o texto, as quebras e os bytes. Em seguida, abra o CSV com uma quebra dentro do nome. Compare linhas físicas e registros lógicos. Reabra o JSON e confira o código 007.
+- No [projeto de leitura incremental](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/P08/step-2), preveja a última leitura necessária. Use a régua para rever os registros consumidos. Compare o laço que interrompe a leitura com uma tentativa de converter toda a origem em lista. Os dois programas podem parecer equivalentes em um arquivo pequeno.
+- Na [aula de módulos](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/09.01/step-2), baixe o ZIP e leia o projeto. Na aula de ambiente, confira o interpretador. Na última aula, instale a dependência que acompanha o kit e mude a capacidade. O navegador simula os diagnósticos. A entrega inclui a reprodução no terminal com Python 3.10 ou superior, venv e pip.
 
 ## 3 · Python para dados
 
@@ -140,4 +146,4 @@ Cada curso terá manifesto e histórico próprios. Usar as chaves logic, python-
 
 Em Lógica, a travessia interpreta regras, os armários executam instruções limitadas e a estante permite comparar percursos sobre listas sintéticas. Os programas Python devem rodar em worker isolado, com interrupção e limites de saída. Começar cada laboratório com dados fictícios locais. Oferecer respostas de API gravadas ou sintéticas e banco local descartável. Para pacotes que não couberem no navegador, testar primeiro uma versão reduzida e distribuir um kit de terminal com dependências fixadas. Validar tamanho, licenças e compatibilidade antes de incluir uma biblioteca no portal. Não exigir conta, chave de API ou nuvem para os exercícios.
 
-O [piloto local de Lógica](PILOTO.md#preparar-a-sessão-de-lógica) está pronto para revisão independente e observação de iniciantes. As 15 h 10 min ainda são uma previsão editorial. Para Fundamentos, revisar os projetos de embarque e reservas com iniciantes e preparar os arquivos de F07. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).
+O [piloto local de Lógica](PILOTO.md#preparar-a-sessão-de-lógica) está pronto para revisão independente e observação de iniciantes. As 15 h 10 min ainda são uma previsão editorial. Para Fundamentos, revisar os três projetos com iniciantes, observar a execução do kit por outra pessoa e seguir para modelagem e testes em F10 e F11. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).

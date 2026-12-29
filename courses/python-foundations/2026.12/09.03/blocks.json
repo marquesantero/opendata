@@ -1,0 +1,172 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O terminal mostra (.venv). O que confirma qual Python iniciou o programa?",
+      "en": "The prompt shows (.venv). What confirms which Python started the program?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "O caminho em sys.executable",
+          "en": "The path in sys.executable"
+        },
+        "feedback": {
+          "pt": "É o executável do processo atual.",
+          "en": "It identifies the current process executable."
+        }
+      },
+      {
+        "label": {
+          "pt": "O nome da pasta aberta",
+          "en": "The current directory name"
+        },
+        "feedback": {
+          "pt": "Vários interpretadores podem trabalhar na mesma pasta.",
+          "en": "Several interpreters can work in the same folder."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "No ambiente criado com venv, sys.prefix aponta para o ambiente e difere de sys.base_prefix. Confira também o caminho de pip com -m pip --version. Se ele não estiver no ambiente, pare antes de instalar.",
+      "en": "In a venv, sys.prefix points to the environment and differs from sys.base_prefix. Also check the pip path with -m pip --version. If it is outside the environment, stop before installing."
+    }
+  },
+  "environment": {
+    "type": "python",
+    "title": {
+      "pt": "O ambiente está pronto?",
+      "en": "Is the environment ready?"
+    },
+    "prompt": {
+      "pt": "Devolva True só se as duas condições forem satisfeitas.",
+      "en": "Return True only if both conditions hold."
+    },
+    "inputs": {
+      "pt": [
+        "prefixo",
+        "base",
+        "maior",
+        "menor"
+      ],
+      "en": [
+        "prefix",
+        "base",
+        "major",
+        "minor"
+      ]
+    },
+    "starter": {
+      "pt": "def pronto(prefixo, base, maior, menor):\n    return maior >= 3",
+      "en": "def ready(prefix, base, major, minor):\n    return major >= 3"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "/x/.venv",
+          "/usr",
+          3,
+          10
+        ],
+        "label": {
+          "pt": "No limite",
+          "en": "At the minimum"
+        },
+        "hint": {
+          "pt": "Inclua a versão mínima.",
+          "en": "Include the minimum version."
+        },
+        "expected": {
+          "pt": "True",
+          "en": "True"
+        }
+      },
+      {
+        "values": [
+          "/usr",
+          "/usr",
+          3,
+          12
+        ],
+        "label": {
+          "pt": "Python base",
+          "en": "Base Python"
+        },
+        "hint": {
+          "pt": "Compare os prefixos.",
+          "en": "Compare prefixes."
+        },
+        "expected": {
+          "pt": "False",
+          "en": "False"
+        }
+      },
+      {
+        "values": [
+          "/x/.venv",
+          "/usr",
+          3,
+          9
+        ],
+        "label": {
+          "pt": "Versão anterior",
+          "en": "Earlier version"
+        },
+        "hint": {
+          "pt": "9 é menor que 10.",
+          "en": "9 is less than 10."
+        },
+        "expected": {
+          "pt": "False",
+          "en": "False"
+        }
+      },
+      {
+        "values": [
+          "C:/X/.venv",
+          "C:/Python",
+          3,
+          12
+        ],
+        "label": {
+          "pt": "No Windows",
+          "en": "On Windows"
+        },
+        "hint": {
+          "pt": "Compare sem depender de barras específicas.",
+          "en": "Avoid assumptions about separators."
+        },
+        "expected": {
+          "pt": "True",
+          "en": "True"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Uma versão recente basta?",
+      "en": "Is a recent version enough?"
+    },
+    "hint": {
+      "pt": "Una os dois testes com and.",
+      "en": "Combine both checks with and."
+    },
+    "analogy": {
+      "pt": "(3, 12) vem depois de (3, 9).",
+      "en": "(3, 12) comes after (3, 9)."
+    },
+    "feedback": {
+      "pt": "O diagnóstico simulado passou. Agora compare com os caminhos do seu ambiente local.",
+      "en": "The simulated diagnostic passed. Compare it with the paths in your own environment."
+    },
+    "preserve": true,
+    "probe": "environment"
+  }
+}

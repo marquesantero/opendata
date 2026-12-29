@@ -1,0 +1,160 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O erro diz No module named maths. Qual é a primeira conferência?",
+      "en": "The error says No module named maths. What should you check first?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Confira o nome do módulo.",
+          "en": "Check the module name."
+        },
+        "feedback": {
+          "pt": "O módulo da biblioteca padrão se chama math.",
+          "en": "The standard library module is called math."
+        }
+      },
+      {
+        "label": {
+          "pt": "Instale maths na máquina.",
+          "en": "Install maths on your machine."
+        },
+        "feedback": {
+          "pt": "Um erro de digitação não pede instalação.",
+          "en": "A typo does not call for an installation."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "No kit, counter é o pacote e policy.py contém a regra. A partir da pasta do README, python -m counter inicia o pacote após a instalação de F09.04. Um arquivo local chamado csv.py poderia esconder o módulo padrão csv.",
+      "en": "In the kit, counter is the package and policy.py holds the rule. From the README folder, python -m counter runs the package after the installation in F09.04. A local file named csv.py could hide the standard csv module."
+    }
+  },
+  "imports": {
+    "type": "python",
+    "title": {
+      "pt": "Quantas viagens?",
+      "en": "How many trips?"
+    },
+    "prompt": {
+      "pt": "Corrija a importação e devolva o menor número de viagens.",
+      "en": "Fix the import and return the minimum trip count."
+    },
+    "inputs": {
+      "pt": [
+        "pessoas",
+        "lugares"
+      ],
+      "en": [
+        "people",
+        "seats"
+      ]
+    },
+    "starter": {
+      "pt": "from maths import ceil\n\ndef viagens(pessoas, lugares):\n    return ceil(pessoas / lugares)",
+      "en": "from maths import ceil\n\ndef trips(people, seats):\n    return ceil(people / seats)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          11,
+          5
+        ],
+        "label": {
+          "pt": "Barco parcial",
+          "en": "Partly full boat"
+        },
+        "hint": {
+          "pt": "Arredonde para cima.",
+          "en": "Round up."
+        },
+        "expected": {
+          "pt": "3",
+          "en": "3"
+        }
+      },
+      {
+        "values": [
+          10,
+          5
+        ],
+        "label": {
+          "pt": "Lotação exata",
+          "en": "Exact fit"
+        },
+        "hint": {
+          "pt": "Não acrescente outra viagem.",
+          "en": "Do not add a trip."
+        },
+        "expected": {
+          "pt": "2",
+          "en": "2"
+        }
+      },
+      {
+        "values": [
+          0,
+          3
+        ],
+        "label": {
+          "pt": "Sem passageiros",
+          "en": "No passengers"
+        },
+        "hint": {
+          "pt": "Zero viagens.",
+          "en": "Zero trips."
+        },
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        }
+      },
+      {
+        "values": [
+          1,
+          8
+        ],
+        "label": {
+          "pt": "Uma pessoa",
+          "en": "One passenger"
+        },
+        "hint": {
+          "pt": "É preciso sair uma vez.",
+          "en": "One trip is needed."
+        },
+        "expected": {
+          "pt": "1",
+          "en": "1"
+        }
+      }
+    ],
+    "question": {
+      "pt": "O nome inclui um s?",
+      "en": "Does the name end in s?"
+    },
+    "hint": {
+      "pt": "Releia a primeira linha.",
+      "en": "Reread the first line."
+    },
+    "analogy": {
+      "pt": "ceil(1.1) devolve 2.",
+      "en": "ceil(1.1) returns 2."
+    },
+    "feedback": {
+      "pt": "Confira a diferença entre dez e onze passageiros. Uma pessoa a mais exigiu outra viagem.",
+      "en": "Compare ten and eleven passengers. One extra passenger required another trip."
+    },
+    "preserve": true,
+    "probe": "imports"
+  }
+}

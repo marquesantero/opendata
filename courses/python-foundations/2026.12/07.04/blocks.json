@@ -1,0 +1,171 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Quantos campos há em 007,\"Lee, Jo\",2?",
+      "en": "How many fields are in 007,\"Lee, Jo\",2?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "feedback": {
+          "pt": "split(\",\") dividiria o nome no meio.",
+          "en": "split(\",\") would split the name in two."
+        }
+      },
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "feedback": {
+          "pt": "O nome ocupa um campo.",
+          "en": "The name takes one field."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "No segundo caso há três linhas físicas, incluindo o cabeçalho. O leitor produz um único registro de dados. Para comparar importações, conte os registros que saem do leitor.",
+      "en": "The second case has three physical lines including the header. The reader yields just one data record. Compare imports by counting the records the reader returns."
+    }
+  },
+  "csvrows": {
+    "type": "python",
+    "title": {
+      "pt": "Preserve o código",
+      "en": "Keep the ID intact"
+    },
+    "prompt": {
+      "pt": "Devolva uma lista de listas [id, nome, quantidade] na ordem original.",
+      "en": "Return a list of [id, name, quantity] lists in the original order."
+    },
+    "inputs": {
+      "pt": [
+        "texto"
+      ],
+      "en": [
+        "text"
+      ]
+    },
+    "starter": {
+      "pt": "import csv\n\ndef ler(caminho):\n    return []",
+      "en": "import csv\n\ndef read(path):\n    return []"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "id,name,n\n007,\"Lee, Jo\",2\n008,Zoë,3\n"
+        ],
+        "label": {
+          "pt": "Vírgula no nome",
+          "en": "Comma in a name"
+        },
+        "hint": {
+          "pt": "As aspas protegem a vírgula.",
+          "en": "The quotes protect the comma."
+        },
+        "expected": {
+          "pt": "[['007', 'Lee, Jo', 2], ['008', 'Zoë', 3]]",
+          "en": "[['007', 'Lee, Jo', 2], ['008', 'Zoë', 3]]"
+        }
+      },
+      {
+        "values": [
+          "id,name,n\r\n003,\"A\nB\",4\r\n"
+        ],
+        "label": {
+          "pt": "Quebra no campo",
+          "en": "Embedded newline"
+        },
+        "hint": {
+          "pt": "Há um só registro de dados.",
+          "en": "There is only one data record."
+        },
+        "expected": {
+          "pt": "[['003', 'A\\nB', 4]]",
+          "en": "[['003', 'A\\nB', 4]]"
+        }
+      },
+      {
+        "values": [
+          "id,name,n\n"
+        ],
+        "label": {
+          "pt": "Só cabeçalho",
+          "en": "Header only"
+        },
+        "hint": {
+          "pt": "O cabeçalho dá nomes aos campos.",
+          "en": "The header supplies field names."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      },
+      {
+        "values": [
+          ""
+        ],
+        "label": {
+          "pt": "Arquivo vazio",
+          "en": "Empty file"
+        },
+        "hint": {
+          "pt": "Não invente um registro.",
+          "en": "Do not invent a row."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      },
+      {
+        "values": [
+          "id,name,n\n001,\"O\"\"Neil\",0"
+        ],
+        "label": {
+          "pt": "Aspas dentro do campo",
+          "en": "Embedded quote"
+        },
+        "hint": {
+          "pt": "Duas aspas representam uma.",
+          "en": "Two quotes stand for one."
+        },
+        "expected": {
+          "pt": "[['001', 'O\"Neil', 0]]",
+          "en": "[['001', 'O\"Neil', 0]]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "O código deve participar de uma soma?",
+      "en": "Will the ID be added to anything?"
+    },
+    "hint": {
+      "pt": "Monte uma lista com os três campos e use append dentro do laço.",
+      "en": "Build a three-field list and append it inside the loop."
+    },
+    "analogy": {
+      "pt": "A linha 009,Ana,1 vira [\"009\", \"Ana\", 1].",
+      "en": "The row 009,Ana,1 becomes [\"009\", \"Ana\", 1]."
+    },
+    "feedback": {
+      "pt": "Até o nome com quebra de linha ficou em um único registro.",
+      "en": "Even the name with a newline stayed in one record."
+    },
+    "preserve": true,
+    "probe": "csvrows"
+  }
+}

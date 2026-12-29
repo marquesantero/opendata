@@ -196,3 +196,13 @@ Use a prévia local e as regras de consentimento deste roteiro. Trabalhe com os 
 5. **Nota ao suporte.** No [lote de reservas](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/06.04/step-2), peça que a pessoa informe a linha e o motivo da rejeição. Confira se preserva as outras quantidades e omite a referência privada. Troque para o caso de integração e peça que explique por que o chamador deve receber a exceção.
 
 Se a pessoa trava na interface, registre o controle e o texto que procurou. Se ela encontra o controle e erra a previsão, anote a hipótese que usou. Essa distinção orienta a próxima revisão da aula. As tarefas acima são um roteiro de observação. Ainda faltam sessões com participantes.
+
+## Python — Fundamentos da linguagem · F07 a F09
+
+Use somente os casos fictícios da prévia. A pessoa pode estudar no celular e voltar à parte do terminal em outro encontro. Se ela não tiver permissão para instalar programas, registre essa limitação separadamente. Dispense capturas do caminho pessoal, do nome de usuário e da tela de terminal.
+
+1. **Arquivo com uma surpresa.** Na [leitura de CSV](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/07.04/step-2), peça uma previsão sobre o segundo arquivo antes de executar. Observe se a pessoa consegue distinguir o cabeçalho, a quebra entre aspas e o fim do registro. Na volta do JSON, peça uma mudança que passaria despercebida se a única comparação fosse de contagem.
+2. **O pedido a mais.** No [projeto](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/P08/step-2), proponha uma entrada nova com 0, 5, −2, 3 e 9. Peça duas vendas. Observe se a pessoa escolhe parar ao aceitar 3. Troque o limite para zero e pergunte se pode ler o primeiro registro. Peça que provoque e explique ReadAhead.
+3. **Entrega a outra pessoa.** Na [última aula](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/09.04/step-2), entregue só o ZIP e o roteiro do aluno a alguém que ainda não conhece o material. Observe a escolha do interpretador, o primeiro erro e a primeira execução bem-sucedida. Mude a capacidade para 4. Para 11 pessoas, são 3 viagens. Peça outra capacidade que altere esse total e uma previsão antes de rodar.
+
+Anote a primeira instrução ambígua e as palavras usadas para pedir ajuda. As conferências automáticas em Linux ainda precisam ser complementadas por observação em outros sistemas e por revisão humana nos dois idiomas.

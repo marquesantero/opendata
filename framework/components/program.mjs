@@ -1,3 +1,4 @@
+import {fileView,readingLog} from './stream-view.mjs'
 import {calls} from './probes.mjs'
 import {el,button,feedback} from '../dom.mjs'
 
@@ -17,6 +18,8 @@ class Buffer(io.StringIO):
 
 def run(values):
     scope = dict(zip(payload['names'], values))
+    if payload['entry']:
+        scope['__name__'] = '__main__' if values[0] else 'counter'
     buf = Buffer()
     frames = []
     count = 0
@@ -88,6 +91,8 @@ def run(values):
         trace = [[f.name[:36],f.lineno] for f in traceback.extract_tb(exc.__traceback__) if f.filename == 'exercise.py'][-8:]
         result['trace'] = trace
         result.update(error=type(exc).__name__, detail=str(exc)[:180], line=getattr(exc,'lineno',None) or (trace[-1][1] if trace else None))
+    if payload['sample']:
+        result['reads'] = len(scope.get('_reads', []))
     result.update(output=buf.getvalue().strip(), frames=frames, more=len(frames)>=61)
     return result
 
@@ -102,13 +107,18 @@ while len(json.dumps(rows,ensure_ascii=False).encode())>90000:
 Path(payload['report']).write_text(json.dumps(rows,ensure_ascii=False))
 `
 const literal=v=>Array.isArray(v)?'['+v.map(literal).join(', ')+']':v===null?'None':v===true?'True':v===false?'False':JSON.stringify(v)
-export const assignments=(b,i)=>b.inputs.map((name,k)=>name+' = '+literal(b.scenarios[i].values[k])).join('\n')
+export function assignments(b,i){
+  const lines=b.inputs.map((name,k)=>name+' = '+literal(b.scenarios[i].values[k]))
+  // Preserve the selected import/launch simulation in the downloaded exercise too.
+  if(b.probe==='entry')lines.push('__name__ = "__main__" if '+b.inputs[0]+' else "counter"')
+  return lines.join('\n')
+}
 
 export async function runProgram(b,source,ctx,onCancel){
   const english=ctx.lang==='en'
   const report=english?'accepted.json':'aceitos.json'
   const task={source:driver,english,checks:'',args:[],files:{'exercise.json':JSON.stringify({
-    names:b.inputs,source,preserve:!!b.preserve,probe:calls(b,ctx.lang),cases:b.scenarios.map(c=>c.values),report
+    names:b.inputs,entry:b.probe==='entry',sample:b.probe==='sample',source,preserve:!!b.preserve,probe:calls(b,ctx.lang),cases:b.scenarios.map(c=>c.values),report
   })}}
   const reply=await new Promise(done=>onCancel(PythonRunner.launch(task,e=>{if(e.kind!=='ready')done(e)})))
   if(!reply.result?.files?.[report])return {issue:reply.kind}
@@ -119,6 +129,10 @@ export async function runProgram(b,source,ctx,onCancel){
 
 function explain(r,t){
   const messages={
+    ReadAhead:t('A amostra já estava completa. Pare assim que aceitar a última venda.','The sample was complete. Stop as soon as you accept the last sale.'),
+    FileNotFoundError:t('Confira o caminho e veja se o bloco de escrita chegou a criar o arquivo.','Check the path and whether the writing block created the file.'),
+    ModuleNotFoundError:t('Confira a grafia do módulo e o ambiente que está executando o programa.','Check the module spelling and the environment running the program.'),
+    StopIteration:t('O iterador acabou. Use next com um valor padrão se o fim for esperado.','The iterator ran out. Use next with a default if the end is expected.'),
     SyntaxError:t('Confira aspas, parênteses e os dois-pontos que abrem um bloco. Confira também a linha anterior.','Check quotes, parentheses and the colon that starts a block. Check the previous line too.'),
     NameError:t('Procure a primeira vez que esse nome recebe um valor. Confira a grafia e as maiúsculas.','Find where this name first gets a value. Check the spelling and capitalization.'),
     IndentationError:t('Alinhe as instruções do mesmo bloco. Use quatro espaços para entrar em um bloco.','Align lines in the same block. Indent by four spaces to start a block.'),
@@ -140,6 +154,14 @@ export function programPanel(b,{state,t,lang},goTo){
   picker.value=String(state.selectedCase??0)
   const top=el('div','programInput',el('label','',t('Dados de entrada','Input data'),picker),data)
   const tools=el('div','programLab',el('p','',b.prompt),top)
+  const viewer=['encoding','lines','csvrows','roundtrip'].includes(b.id)&&typeof b.scenarios[0].values[0]==='string'?fileView(t):null
+  if(viewer)top.append(viewer.pane)
+  if(['sample','imports','entry','environment','versions'].includes(b.probe)){
+    const kit=el('a','terminalKit',t('Baixar kit do terminal (.zip)','Download terminal kit (.zip)'))
+    kit.href='content/'+lang+'/python-foundations/2026.12/terminal-'+lang+'.zip'
+    kit.download='terminal-'+lang+'.zip'
+    tools.append(kit)
+  }
   const probe=calls(b,lang)
   if(probe)tools.append(el('details','reveal',el('summary','',t('Como o painel testa sua função','How the panel tests your function')),el('pre','programData',probe)))
   const source=()=>state.source??b.starter
@@ -153,6 +175,7 @@ export function programPanel(b,{state,t,lang},goTo){
   function draw(){
     const i=picker.selectedIndex
     data.textContent=assignments(b,i)
+    viewer?.show(b.scenarios[i].values[0])
     display.replaceChildren()
     download.disabled=!source().trim()
     const rows=state.trials
@@ -166,6 +189,7 @@ export function programPanel(b,{state,t,lang},goTo){
       tabs.append(choice)
     })
     display.append(tabs,el('strong','',b.scenarios[i].label),el('pre','programData',data.textContent))
+    if(b.probe==='sample')display.append(readingLog(t,...b.scenarios[i].values,row))
     if(row.error){
       const where=row.line?t(' na linha ',' on line ')+row.line:''
       display.append(el('p','fault',row.error+where+(row.detail?' · '+row.detail:'')),el('p','',explain(row,t)))

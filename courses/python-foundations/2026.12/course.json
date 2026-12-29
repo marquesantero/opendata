@@ -8,14 +8,14 @@
     "en": "Python Fundamentals"
   },
   "goal": {
-    "pt": "Na bilheteria da Ilha do Farol, investigue uma fila que mudou sozinha, escreva regras de reserva e descubra por que um pedido falhou. Execute Python no navegador e acompanhe cada chamada.",
-    "en": "At the island ticket office, investigate a queue that changed unexpectedly, write booking rules and find out why a request failed. Run Python in your browser and follow each call."
+    "pt": "Na bilheteria da Ilha do Farol, investigue uma fila que mudou sozinha, escreva regras de reserva e confira arquivos de vendas. Execute Python no navegador e leve o programa para o terminal.",
+    "en": "At the island ticket office, investigate a queue that changed unexpectedly, write booking rules and check sales files. Run Python in the browser and take the project to your terminal."
   },
   "prerequisites": {
     "pt": "Se você já consegue descrever uma sequência de decisões, faça o diagnóstico. Se precisar praticar, retome o projeto P04 de Lógica. Você pode fazer as primeiras aulas no navegador, sem instalar Python.",
     "en": "If you can describe a sequence of decisions, try the starting exercise. For practice, revisit project P04 in Programming Logic. You can take these lessons in your browser without installing Python."
   },
-  "minutes": 1260,
+  "minutes": 1980,
   "units": [
     {
       "id": "01.01",
@@ -473,6 +473,244 @@
         "pt": "Validar uma pré-condição, continuar o lote e relatar a linha sem expor dados.",
         "en": "Validate a precondition, continue the batch and report the row without exposing data."
       }
+    },
+    {
+      "id": "07.01",
+      "title": {
+        "pt": "Onde ficou o arquivo?",
+        "en": "Where did the file go?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "06.04"
+      ],
+      "criteria": {
+        "pt": "Montar um caminho relativo e separar pasta, nome e extensão.",
+        "en": "Build a relative path and identify its parent, name and suffix."
+      }
+    },
+    {
+      "id": "07.02",
+      "title": {
+        "pt": "O acento virou dois bytes",
+        "en": "One letter, two bytes"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "07.01"
+      ],
+      "criteria": {
+        "pt": "Medir texto e bytes em UTF-8 e verificar a decodificação.",
+        "en": "Measure text and UTF-8 bytes and verify decoding."
+      }
+    },
+    {
+      "id": "07.03",
+      "title": {
+        "pt": "O último nome sumiu",
+        "en": "The last name went missing"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "07.02"
+      ],
+      "criteria": {
+        "pt": "Ler com with, fechar o recurso e contar linhas sem depender da quebra final.",
+        "en": "Use with, close the stream and count lines even without a final newline."
+      }
+    },
+    {
+      "id": "07.04",
+      "title": {
+        "pt": "Uma vírgula no sobrenome",
+        "en": "A comma in the surname"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "07.03"
+      ],
+      "criteria": {
+        "pt": "Ler registros CSV com aspas, quebras internas e códigos com zeros.",
+        "en": "Read quoted CSV records, embedded newlines and zero-padded IDs."
+      }
+    },
+    {
+      "id": "07.05",
+      "title": {
+        "pt": "O que voltou do JSON?",
+        "en": "What came back from JSON?"
+      },
+      "minutes": 65,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "07.04"
+      ],
+      "criteria": {
+        "pt": "Gravar, reabrir e comparar os registros com a origem.",
+        "en": "Write, reopen and compare records with their source."
+      }
+    },
+    {
+      "id": "08.01",
+      "title": {
+        "pt": "Preciso guardar todos os valores?",
+        "en": "Do I need to keep every value?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "07.05"
+      ],
+      "criteria": {
+        "pt": "Filtrar com uma compreensão e distinguir tamanho da saída e memória adicional.",
+        "en": "Filter with a comprehension and distinguish output size from extra memory."
+      }
+    },
+    {
+      "id": "08.02",
+      "title": {
+        "pt": "Por que a segunda leitura veio vazia?",
+        "en": "Why was the second read empty?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "08.01"
+      ],
+      "criteria": {
+        "pt": "Usar iter, next e um valor padrão para demonstrar consumo único.",
+        "en": "Use iter, next and a default to demonstrate single-pass consumption."
+      }
+    },
+    {
+      "id": "08.03",
+      "title": {
+        "pt": "Pause depois de cada venda",
+        "en": "Pause after each sale"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "08.02"
+      ],
+      "criteria": {
+        "pt": "Produzir valores com yield e retomar uma função geradora.",
+        "en": "Yield values and resume a generator function."
+      }
+    },
+    {
+      "id": "08.04",
+      "title": {
+        "pt": "O último lote ficou no balcão",
+        "en": "The last batch stayed behind"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "08.03"
+      ],
+      "criteria": {
+        "pt": "Produzir lotes independentes e conservar a sobra final.",
+        "en": "Yield independent batches and keep the final partial batch."
+      }
+    },
+    {
+      "id": "P08",
+      "title": {
+        "pt": "Projeto · Pare na última venda pedida",
+        "en": "Project · Stop at the last requested sale"
+      },
+      "minutes": 80,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "08.04"
+      ],
+      "criteria": {
+        "pt": "Ler um fluxo uma única vez e demonstrar que a leitura para no limite pedido.",
+        "en": "Read a stream once and prove it stops at the requested limit."
+      }
+    },
+    {
+      "id": "09.01",
+      "title": {
+        "pt": "Onde o Python procura um módulo?",
+        "en": "Where does Python look for a module?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P08"
+      ],
+      "criteria": {
+        "pt": "Corrigir uma importação e distinguir módulo e pacote.",
+        "en": "Repair an import and distinguish modules from packages."
+      }
+    },
+    {
+      "id": "09.02",
+      "title": {
+        "pt": "Importar sem imprimir",
+        "en": "Import without printing"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "09.01"
+      ],
+      "criteria": {
+        "pt": "Separar o ponto de entrada da função importável.",
+        "en": "Separate the entry point from an importable function."
+      }
+    },
+    {
+      "id": "09.03",
+      "title": {
+        "pt": "Qual Python está rodando?",
+        "en": "Which Python is running?"
+      },
+      "minutes": 65,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "09.02"
+      ],
+      "criteria": {
+        "pt": "Criar um venv e identificar seu intérprete e versão.",
+        "en": "Create a venv and identify its interpreter and version."
+      }
+    },
+    {
+      "id": "09.04",
+      "title": {
+        "pt": "Outra pessoa consegue repetir?",
+        "en": "Can someone else reproduce the run?"
+      },
+      "minutes": 80,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "09.03"
+      ],
+      "criteria": {
+        "pt": "Instalar uma versão local, executar o pacote e registrar o ambiente em pasta limpa.",
+        "en": "Install a local version, run the package and record the environment in a clean folder."
+      }
     }
   ],
   "authors": [
@@ -527,6 +765,30 @@
       "title": {
         "pt": "Falhas e diagnóstico",
         "en": "Failures and debugging"
+      }
+    },
+    {
+      "code": "F07",
+      "start": "07.01",
+      "title": {
+        "pt": "Arquivos de texto",
+        "en": "Text files"
+      }
+    },
+    {
+      "code": "F08",
+      "start": "08.01",
+      "title": {
+        "pt": "Iteração e memória",
+        "en": "Iteration and memory"
+      }
+    },
+    {
+      "code": "F09",
+      "start": "09.01",
+      "title": {
+        "pt": "Módulos e ambiente",
+        "en": "Modules and environments"
       }
     }
   ]

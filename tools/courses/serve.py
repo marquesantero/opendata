@@ -49,8 +49,11 @@ with TemporaryDirectory() as temp:
                     finally:
                         portal.shutdown()
                 for suite in ("engine", "course-progress", "course-catalog", "migration", "course-workshops", "course-rehearsal",
-                              "course-python", "course-logic", "course-algorithm", "course-watch", "course-collections", "course-foundations"):
+                              "course-python", "course-logic", "course-algorithm", "course-watch", "course-collections"):
                     subprocess.run(["node", f"tools/sql-web/{suite}.mjs", url],
+                                   cwd=ROOT, check=True, timeout=480)
+                for group in ("F01", "F04", "F07"):
+                    subprocess.run(["node", "tools/sql-web/course-foundations.mjs", url, group],
                                    cwd=ROOT, check=True, timeout=480)
             finally:
                 server.shutdown()

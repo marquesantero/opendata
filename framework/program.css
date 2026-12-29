@@ -32,3 +32,13 @@
 .programStops select,.callStack button{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .callStack button[aria-pressed=true]{background:var(--pick);border-color:var(--strong);color:var(--strong)}
 .programDisplay .readout,.programTrace button{overflow-wrap:anywhere;max-width:100%}
+.fileView,.readingLog{display:grid;gap:10px;margin-top:12px;min-width:0}
+.fileView .programData,.readingLog{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0}
+.fileView .options{gap:6px}
+.fileView .options button{font-size:14px;padding:8px 10px}
+.fileView button[aria-pressed=true],.readStrip .taken{background:var(--pick);color:var(--strong);border-color:var(--strong)}
+.readStrip{display:flex;flex-wrap:wrap;gap:4px}
+.readStrip span{font:600 16px/1.6 monospace;border:1px solid var(--control);border-radius:5px;padding:4px 10px;white-space:pre}
+.readStrip .pending{color:var(--sub);border-style:dashed}
+.readingLog>span{font-size:14px;white-space:pre-wrap}
+.terminalKit{justify-self:start;font-weight:bold;color:var(--strong);text-decoration:underline;text-underline-offset:4px}

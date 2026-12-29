@@ -17,7 +17,7 @@ manifest.units.forEach((u,i)=>{
   durations[Number(u.id.replace('P','').slice(0,2))-1]+=u.minutes
   assert.deepEqual(u.requires,i?[manifest.units[i-1].id]:[])
 })
-assert.deepEqual(durations,[120,180,240,300,240,180])
+assert.deepEqual(durations,[120,180,240,300,240,180,240,240,240])
 const count=(line,capacity,skip)=>{
   let calls=0,aboard=0
   for(const [size,ticket] of line){
@@ -34,8 +34,8 @@ const ids=new Set()
 let runs=0
 for(const lang of ['pt','en']){
   const {index,units}=course[lang]
-  assert.equal(index.units.length,27)
-  assert.deepEqual(index.chapters.map(c=>index.units.filter(u=>u.chapter===c.code).length),[4,4,5,5,5,4])
+  assert.equal(index.units.length,41)
+  assert.deepEqual(index.chapters.map(c=>index.units.filter(u=>u.chapter===c.code).length),[4,4,5,5,5,4,5,5,4])
   for(const [unit,parts] of Object.entries(units)){
     assert.equal(parts.filter(p=>p.type==='heading').length,3)
     for(const b of parts.filter(p=>p.scenarios)){
@@ -108,6 +108,44 @@ for(const lang of ['pt','en']){
               else issues.push(lang==='pt'?'Linha '+(j+1)+' · quantidade inválida':'Line '+(j+1)+' · invalid quantity')
             }
             result??='('+show(accepted)+', '+show(issues)+')'
+            break
+          }
+          case 'paths':result=a+' '+d+' '+(d.includes('.')?d.slice(d.lastIndexOf('.')):'-');break
+          case 'encoding':result=[...a].length+' '+Buffer.byteLength(a)+' True';break
+          case 'lines':{
+            const lines=a.match(/[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$/g)??[]
+            result='('+lines.length+', '+lines.filter(line=>line.trim()).length+')'
+            break
+          }
+          case 'csvrows':case 'roundtrip':{
+            // Manually transcribed records independent of Python's CSV and JSON readers.
+            const rows=new Map([
+              ['id,name,n\n007,"Lee, Jo",2\n008,Zoë,3\n',["['007', 'Lee, Jo', 2]","['008', 'Zoë', 3]"]],
+              ['id,name,n\r\n003,"A\nB",4\r\n',["['003', 'A\\nB', 4]"]],
+              ['id,name,n\n',[]],['',[]],['id,name,n\n001,"O""Neil",0',["['001', 'O\"Neil', 0]"]]
+            ]).get(a)
+            assert(rows)
+            result=(b.id==='roundtrip'?'('+rows.length+', '+rows.length+', True)\n':'')+'['+rows.join(', ')+']'
+            break
+          }
+          case 'positive':result=show(a.filter(n=>n>0));break
+          case 'cursor':case 'sales':{
+            const list=b.id==='cursor'?a:a.filter(n=>n>0)
+            result=(list[0]??'None')+' '+show(list.slice(1))+(b.id==='cursor'?' []':'')
+            break
+          }
+          case 'batches':result='['+Array.from({length:Math.ceil(a.length/d)},(_,j)=>show(a.slice(j*d,(j+1)*d))).join(', ')+']';break
+          case 'sample':{
+            const sales=a.flatMap((n,j)=>n>0?[{n,j}]:[]).slice(0,d)
+            result=show(sales.map(s=>s.n))+' '+(!d?0:sales.length<d?a.length:sales.at(-1).j+1)
+            break
+          }
+          case 'imports':result=Math.ceil(a/d);break
+          case 'entry':result=(a?(lang==='pt'?'Viagens ':'Trips ')+Math.ceil(d/e)+'\n':'')+Math.ceil(d/e);break
+          case 'environment':result=a!==d&&(e>3||e===3&&c.values[3]>=10)?'True':'False';break
+          case 'versions':{
+            const actual=new Map(a).get('od-fares')
+            result=actual===d?'OK':actual??'None'
             break
           }
           default:assert.fail(b.id)

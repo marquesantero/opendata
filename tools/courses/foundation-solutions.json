@@ -114,5 +114,61 @@
   "P05/limited": {
     "pt": "def reservar(fila: list[int], livres: int, regra) -> tuple[list[int], int]:\n    \"\"\"Aplica a regra a cada grupo sem mudar a fila.\"\"\"\n    # Com dois lugares e regra normal, [3, 2] gera ([2], 0).\n    aceitos = []\n    for tamanho in fila:\n        if regra(tamanho, livres):\n            aceitos.append(tamanho)\n            livres -= tamanho\n    return aceitos, livres\n\ndef dupla(n, vagas):\n    return n <= 2 and n <= vagas",
     "en": "def reserve(queue: list[int], free: int, rule) -> tuple[list[int], int]:\n    \"\"\"Apply the rule to each group without changing the queue.\"\"\"\n    # With two seats and the regular rule, [3, 2] yields ([2], 0).\n    accepted = []\n    for size in queue:\n        if rule(size, free):\n            accepted.append(size)\n            free -= size\n    return accepted, free\n\ndef pair(n, seats):\n    return n <= 2 and n <= seats"
+  },
+  "07.01/paths": {
+    "pt": "from pathlib import Path\np = Path(pasta) / nome\nprint(p.parent.as_posix(), p.name, p.suffix or \"-\")",
+    "en": "from pathlib import Path\np = Path(folder) / name\nprint(p.parent.as_posix(), p.name, p.suffix or \"-\")"
+  },
+  "07.02/encoding": {
+    "pt": "dados = texto.encode(\"utf-8\")\nprint(len(texto), len(dados), dados.decode(\"utf-8\") == texto)",
+    "en": "data = text.encode(\"utf-8\")\nprint(len(text), len(data), data.decode(\"utf-8\") == text)"
+  },
+  "07.03/lines": {
+    "pt": "def contar(caminho):\n    linhas = nomes = 0\n    with caminho.open(\"r\", encoding=\"utf-8\") as arquivo:\n        for linha in arquivo:\n            linhas += 1\n            if linha.strip():\n                nomes += 1\n    return linhas, nomes",
+    "en": "def count(path):\n    lines = names = 0\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        for line in file:\n            lines += 1\n            if line.strip():\n                names += 1\n    return lines, names"
+  },
+  "07.04/csvrows": {
+    "pt": "import csv\n\ndef ler(caminho):\n    dados = []\n    with caminho.open(encoding=\"utf-8\", newline=\"\") as arquivo:\n        for r in csv.DictReader(arquivo):\n            dados.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return dados",
+    "en": "import csv\n\ndef read(path):\n    data = []\n    with path.open(encoding=\"utf-8\", newline=\"\") as file:\n        for r in csv.DictReader(file):\n            data.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return data"
+  },
+  "07.05/roundtrip": {
+    "pt": "import csv\n\ndef ler(caminho):\n    dados = []\n    with caminho.open(encoding=\"utf-8\", newline=\"\") as arquivo:\n        for r in csv.DictReader(arquivo):\n            dados.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return dados\n\ndef exportar(origem, destino):\n    dados = ler(origem)\n    import json\n    with destino.open(\"w\", encoding=\"utf-8\") as arquivo:\n        json.dump(dados, arquivo, ensure_ascii=False)\n    with destino.open(encoding=\"utf-8\") as arquivo:\n        volta = json.load(arquivo)\n    return len(dados), len(volta), dados == volta",
+    "en": "import csv\n\ndef read(path):\n    data = []\n    with path.open(encoding=\"utf-8\", newline=\"\") as file:\n        for r in csv.DictReader(file):\n            data.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return data\n\ndef export(source, target):\n    data = read(source)\n    import json\n    with target.open(\"w\", encoding=\"utf-8\") as file:\n        json.dump(data, file, ensure_ascii=False)\n    with target.open(encoding=\"utf-8\") as file:\n        restored = json.load(file)\n    return len(data), len(restored), data == restored"
+  },
+  "08.01/positive": {
+    "pt": "print([v for v in valores if v > 0])",
+    "en": "print([v for v in values if v > 0])"
+  },
+  "08.02/cursor": {
+    "pt": "it = iter(valores)\nprint(next(it, None), list(it), list(it))",
+    "en": "it = iter(values)\nprint(next(it, None), list(it), list(it))"
+  },
+  "08.03/sales": {
+    "pt": "def vendas(origem):\n    for v in origem:\n        if v > 0:\n            yield v",
+    "en": "def sales(source):\n    for v in source:\n        if v > 0:\n            yield v"
+  },
+  "08.04/batches": {
+    "pt": "def lotes(origem, tamanho):\n    lote = []\n    for v in origem:\n        lote.append(v)\n        if len(lote) == tamanho:\n            yield lote\n            lote = []\n    if lote:\n        yield lote",
+    "en": "def batches(source, size):\n    batch = []\n    for v in source:\n        batch.append(v)\n        if len(batch) == size:\n            yield batch\n            batch = []\n    if batch:\n        yield batch"
+  },
+  "P08/sample": {
+    "pt": "def amostra(origem, limite):\n    vendas = []\n    if limite == 0:\n        return vendas\n    for valor in origem:\n        if valor > 0:\n            vendas.append(valor)\n            if len(vendas) == limite:\n                break\n    return vendas",
+    "en": "def sample(source, limit):\n    sales = []\n    if limit == 0:\n        return sales\n    for value in source:\n        if value > 0:\n            sales.append(value)\n            if len(sales) == limit:\n                break\n    return sales"
+  },
+  "09.01/imports": {
+    "pt": "from math import ceil\n\ndef viagens(pessoas, lugares):\n    return ceil(pessoas / lugares)",
+    "en": "from math import ceil\n\ndef trips(people, seats):\n    return ceil(people / seats)"
+  },
+  "09.02/entry": {
+    "pt": "from math import ceil\n\ndef viagens(pessoas, lugares):\n    return ceil(pessoas / lugares)\n\ndef main():\n    print(\"Viagens\", viagens(pessoas, lugares))\n\nif __name__ == \"__main__\":\n    main()",
+    "en": "from math import ceil\n\ndef trips(people, seats):\n    return ceil(people / seats)\n\ndef main():\n    print(\"Trips\", trips(people, seats))\n\nif __name__ == \"__main__\":\n    main()"
+  },
+  "09.03/environment": {
+    "pt": "def pronto(prefixo, base, maior, menor):\n    return prefixo != base and (maior, menor) >= (3, 10)",
+    "en": "def ready(prefix, base, major, minor):\n    return prefix != base and (major, minor) >= (3, 10)"
+  },
+  "09.04/versions": {
+    "pt": "def conferir(pacotes, alvo):\n    atual = dict(pacotes).get(\"od-fares\")\n    return \"OK\" if atual == alvo else atual",
+    "en": "def check(packages, target):\n    current = dict(packages).get(\"od-fares\")\n    return \"OK\" if current == target else current"
   }
 }

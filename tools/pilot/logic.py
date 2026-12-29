@@ -10,7 +10,7 @@ import tarfile
 
 def prepare(student, observer, rev, git):
     source = student.parent / "source"
-    snapshot = git("archive", rev, "docs", "library", "courses", "framework", "tools/courses", "tools/pilot")
+    snapshot = git("archive", rev, "LICENSE", "docs", "library", "courses", "framework", "tools/courses", "tools/pilot")
     with tarfile.open(fileobj=io.BytesIO(snapshot)) as archive:
         for item in archive:
             if item.isdir():

@@ -59,6 +59,8 @@ select{font-size:14px;padding:6px 9px}
 .retry{color:var(--warn-text);background:var(--warn)}
 .editor textarea,.terminal{display:block;box-sizing:border-box;font:16px/1.6 ui-monospace,monospace;white-space:pre;overflow:auto;width:100%;border:0;border-radius:12px;padding:18px;margin:14px 0;resize:vertical;background:var(--code);color:var(--code-text)}
 .editor textarea[readonly]{opacity:.8}
+/* Keep the hit target still when editing collapses the previous results. */
+.editor .btn:hover{transform:none}
 .editor .reveal{margin-top:18px}
 .terminal{white-space:pre-wrap;max-height:280px}
 .terminal[hidden]{display:none}

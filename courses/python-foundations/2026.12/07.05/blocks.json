@@ -1,0 +1,171 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O código 007 voltou como 7. As contagens batem. Podemos entregar?",
+      "en": "ID 007 came back as 7. The counts match. Ready to ship?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Ainda precisamos comparar os valores e tipos.",
+          "en": "We still need to compare values and types."
+        },
+        "feedback": {
+          "pt": "Uma coluna pode mudar sem afetar a contagem.",
+          "en": "A column can change without affecting the count."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, não perdemos linhas.",
+          "en": "Yes, we kept every row."
+        },
+        "feedback": {
+          "pt": "Os totais escondem a mudança no código.",
+          "en": "The totals hide the ID change."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Durante a comparação, as listas original e relida coexistem. Isso funciona com a amostra pequena. Para um dia inteiro de vendas, pense em como conferir uma parte de cada vez.",
+      "en": "Both the original and restored lists exist during comparison. That works with this small sample. For a full day of sales, think about checking one portion at a time."
+    }
+  },
+  "roundtrip": {
+    "type": "python",
+    "title": {
+      "pt": "Confira a ida e a volta",
+      "en": "Check the round trip"
+    },
+    "prompt": {
+      "pt": "Escreva o JSON. Devolva a contagem inicial, a final e se as listas são iguais, em uma tupla.",
+      "en": "Write the JSON. Return a tuple with the original count, the final count and whether the lists match."
+    },
+    "inputs": {
+      "pt": [
+        "texto"
+      ],
+      "en": [
+        "text"
+      ]
+    },
+    "starter": {
+      "pt": "import csv\n\ndef ler(caminho):\n    dados = []\n    with caminho.open(encoding=\"utf-8\", newline=\"\") as arquivo:\n        for r in csv.DictReader(arquivo):\n            dados.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return dados\n\ndef exportar(origem, destino):\n    dados = ler(origem)",
+      "en": "import csv\n\ndef read(path):\n    data = []\n    with path.open(encoding=\"utf-8\", newline=\"\") as file:\n        for r in csv.DictReader(file):\n            data.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return data\n\ndef export(source, target):\n    data = read(source)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "id,name,n\n007,\"Lee, Jo\",2\n008,Zoë,3\n"
+        ],
+        "label": {
+          "pt": "Vírgula no nome",
+          "en": "Comma in a name"
+        },
+        "hint": {
+          "pt": "As aspas protegem a vírgula.",
+          "en": "The quotes protect the comma."
+        },
+        "expected": {
+          "pt": "(2, 2, True)\n[['007', 'Lee, Jo', 2], ['008', 'Zoë', 3]]",
+          "en": "(2, 2, True)\n[['007', 'Lee, Jo', 2], ['008', 'Zoë', 3]]"
+        }
+      },
+      {
+        "values": [
+          "id,name,n\r\n003,\"A\nB\",4\r\n"
+        ],
+        "label": {
+          "pt": "Quebra no campo",
+          "en": "Embedded newline"
+        },
+        "hint": {
+          "pt": "Há um só registro de dados.",
+          "en": "There is only one data record."
+        },
+        "expected": {
+          "pt": "(1, 1, True)\n[['003', 'A\\nB', 4]]",
+          "en": "(1, 1, True)\n[['003', 'A\\nB', 4]]"
+        }
+      },
+      {
+        "values": [
+          "id,name,n\n"
+        ],
+        "label": {
+          "pt": "Só cabeçalho",
+          "en": "Header only"
+        },
+        "hint": {
+          "pt": "O cabeçalho dá nomes aos campos.",
+          "en": "The header supplies field names."
+        },
+        "expected": {
+          "pt": "(0, 0, True)\n[]",
+          "en": "(0, 0, True)\n[]"
+        }
+      },
+      {
+        "values": [
+          ""
+        ],
+        "label": {
+          "pt": "Arquivo vazio",
+          "en": "Empty file"
+        },
+        "hint": {
+          "pt": "Não invente um registro.",
+          "en": "Do not invent a row."
+        },
+        "expected": {
+          "pt": "(0, 0, True)\n[]",
+          "en": "(0, 0, True)\n[]"
+        }
+      },
+      {
+        "values": [
+          "id,name,n\n001,\"O\"\"Neil\",0"
+        ],
+        "label": {
+          "pt": "Aspas dentro do campo",
+          "en": "Embedded quote"
+        },
+        "hint": {
+          "pt": "Duas aspas representam uma.",
+          "en": "Two quotes stand for one."
+        },
+        "expected": {
+          "pt": "(1, 1, True)\n[['001', 'O\"Neil', 0]]",
+          "en": "(1, 1, True)\n[['001', 'O\"Neil', 0]]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quando termina o primeiro with?",
+      "en": "Where does the first with end?"
+    },
+    "hint": {
+      "pt": "Abra o segundo arquivo só depois de sair do bloco de escrita.",
+      "en": "Open for reading after leaving the writing block."
+    },
+    "analogy": {
+      "pt": "Uma origem sem linhas gera um arquivo com dois caracteres, [ e ].",
+      "en": "An empty source produces a file with two characters, [ and ]."
+    },
+    "feedback": {
+      "pt": "O painel abriu o JSON e encontrou os mesmos registros, inclusive os zeros à esquerda dos códigos.",
+      "en": "The panel reopened the JSON and found the same records, including the leading zeros in the IDs."
+    },
+    "preserve": true,
+    "probe": "roundtrip"
+  }
+}

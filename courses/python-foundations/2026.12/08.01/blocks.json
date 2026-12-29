@@ -1,0 +1,165 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Um milhão de pagamentos positivos. Quantos itens terá a lista filtrada?",
+      "en": "A million positive payments. How many items will the filtered list hold?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Um por vez",
+          "en": "One at a time"
+        },
+        "feedback": {
+          "pt": "Cada valor é avaliado em separado, mas a lista guarda todos os aprovados.",
+          "en": "Each value is checked separately, but the list keeps all matches."
+        }
+      },
+      {
+        "label": {
+          "pt": "Um milhão",
+          "en": "One million"
+        },
+        "feedback": {
+          "pt": "A compreensão cria a lista inteira.",
+          "en": "The comprehension builds the entire list."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Para mostrar o detalhe, a lista é útil. Para somar, um laço pode acumular os valores positivos em um único total. A lista de entrada do exercício ainda existe nos dois casos.",
+      "en": "A list helps when displaying details. For a sum, a loop can add positive values to one running total. The input list still exists in both exercises."
+    }
+  },
+  "positive": {
+    "type": "python",
+    "title": {
+      "pt": "Separe as vendas",
+      "en": "Separate the sales"
+    },
+    "prompt": {
+      "pt": "Use uma compreensão e imprima a lista de valores positivos.",
+      "en": "Use a comprehension and print the list of positive values."
+    },
+    "inputs": {
+      "pt": [
+        "valores"
+      ],
+      "en": [
+        "values"
+      ]
+    },
+    "starter": {
+      "pt": "print(valores)",
+      "en": "print(values)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            3,
+            0,
+            2,
+            -1
+          ]
+        ],
+        "label": {
+          "pt": "Turno misto",
+          "en": "Mixed shift"
+        },
+        "hint": {
+          "pt": "Mantenha a ordem de chegada.",
+          "en": "Keep arrival order."
+        },
+        "expected": {
+          "pt": "[3, 2]",
+          "en": "[3, 2]"
+        }
+      },
+      {
+        "values": [
+          []
+        ],
+        "label": {
+          "pt": "Fila vazia",
+          "en": "Empty queue"
+        },
+        "hint": {
+          "pt": "A lista de saída fica vazia.",
+          "en": "The output list stays empty."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      },
+      {
+        "values": [
+          [
+            0,
+            -1
+          ]
+        ],
+        "label": {
+          "pt": "Sem pagamentos",
+          "en": "No payments"
+        },
+        "hint": {
+          "pt": "Zero não indica pagamento.",
+          "en": "Zero is not a payment."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      },
+      {
+        "values": [
+          [
+            4,
+            4,
+            1
+          ]
+        ],
+        "label": {
+          "pt": "Valores iguais",
+          "en": "Equal amounts"
+        },
+        "hint": {
+          "pt": "Dois valores iguais podem ser duas compras.",
+          "en": "Equal amounts can be separate purchases."
+        },
+        "expected": {
+          "pt": "[4, 4, 1]",
+          "en": "[4, 4, 1]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Zero é uma venda?",
+      "en": "Is zero a sale?"
+    },
+    "hint": {
+      "pt": "À esquerda do for fica o valor que entra na lista.",
+      "en": "The expression before for supplies the value to keep."
+    },
+    "analogy": {
+      "pt": "[n for n in [1, 2] if n > 1] produz [2].",
+      "en": "[n for n in [1, 2] if n > 1] produces [2]."
+    },
+    "feedback": {
+      "pt": "Compare o turno misto com o de vendas iguais. A ordem e as repetições foram preservadas.",
+      "en": "Compare the mixed shift with the repeated sales. Both order and duplicates survived."
+    },
+    "preserve": true
+  }
+}
