@@ -101,7 +101,8 @@ export function attempt(index,study,event,now=Date.now()){
   valid(accepts(spec,activity))
   const u=study.units[unit]??=blank()
   if(draft!==undefined)(u.drafts[activity]??={})[lang]=structuredClone(draft)
-  if(passed&&spec.checks.includes(activity)&&!u.passed.includes(activity))u.passed.push(activity)
+  const credit=spec.steps?event.credit:activity
+  if(passed&&spec.checks.includes(credit)&&!u.passed.includes(credit))u.passed.push(credit)
   if(submit&&spec.manual)u.submittedAt=now
   if(u.level!==3){
     u.level=2
@@ -138,6 +139,11 @@ export function markResumed(profile,index,last){
     return {...row,updated:Date.now()}
   })
 }
+// A separate atomic record mirrors the checkpoint lab without putting imported
+// files or raw input in the learner's progress backup.
+export function checkpoint(profile,index,currency,apply){
+  return transact(['checkpoint',profile,index.id,index.edition,currency],apply)
+}
 function transact(key,fn){
   return new Promise((resolve,reject)=>{
     const request=indexedDB.open('open-data-courses',1)
@@ -159,6 +165,11 @@ function transact(key,fn){
             result=read.result
             if(fn){
               result=fn(result)
+              if(key.length===5){
+                if(result)store.put(result,key)
+                else store.delete(key)
+                return
+              }
               if(key.length===4){
                 if(result)store.put(result,key)
                 return
@@ -174,7 +185,10 @@ function transact(key,fn){
                 const completed=units.filter(([,u])=>u.level===3).map(([id])=>id)
                 const reviews=units.filter(([,u])=>u.reviewAt).map(([id,u])=>[id,u.reviewAt])
                 store.put({course,edition,last,updated,completed,reviews},marker)
-              }else store.delete(marker)
+              }else{
+                store.delete(marker)
+                if(!result.study)for(const currency of ['BRL','USD'])store.delete(['checkpoint',...key,currency])
+              }
             }
           }catch(error){reason=error;tx.abort()}
         }

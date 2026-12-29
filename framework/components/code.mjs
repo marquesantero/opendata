@@ -1,7 +1,7 @@
 import {el,button,status,feedback} from '../dom.mjs'
 
 const scripts=new Map()
-function prepare(path){
+export function prepare(path){
   if(!scripts.has(path))scripts.set(path,new Promise((resolve,reject)=>{
     const script=el('script')
     script.src=path

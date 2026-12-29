@@ -2,7 +2,7 @@
 
 Plano de reestruturação · 28/12/2026 · [Roadmap](ROADMAP.md) · [Pesquisa de produto](docs/oferta-de-cursos.md) · [Arquitetura de contas](ARQUITETURA.md)
 
-A [prévia local](tools/courses/README.md) reúne três aulas guiadas, um projeto de ingestão, uma prática de conciliação e 15 tipos de bloco na galeria bilíngue. O [roadmap](ROADMAP.md#11--migração-gradual-das-aulas) registra as verificações e as condições para substituir as rotas atuais.
+A [prévia local](tools/courses/README.md) reúne a grade de Engenharia de Dados em português e inglês. O [roadmap](ROADMAP.md#14--conversão-custos-e-publicação) separa a validação técnica da decisão de publicar.
 
 ## O que muda para quem ensina e para quem estuda
 
@@ -57,17 +57,23 @@ Cada família deve ter uma amostra pequena, testes em PT e EN, temas claro, escu
 
 **15 · Nova oferta.** Exigir objetivo independente, dados, projeto, critérios e responsável editorial. Validar com uma segunda autoria sem editar o núcleo. Nenhuma oferta fictícia no catálogo público. Reavaliar filtros e formações quando houver demanda observada.
 
-## Ordem dos próximos lotes
+## Conversão das 12 áreas
 
-A amostra de revisão deixa o autor abrir cada unidade diretamente. Os pré-requisitos no manifesto organizam apenas essa amostra. Em cada aula, os links do portal apontam para a sequência integral. Para a conversão da etapa 14, siga os requisitos da grade publicada.
+A ficha da edição 2026.12 abre na área da última atividade. Quem chega pela primeira vez vê os fundamentos. São 66 aulas essenciais, 12 projetos e oito aulas opcionais. As estimativas de tempo da ficha somam os intervalos da grade, incluindo as opcionais. A conciliação X01 é uma prática extra. Seu histórico continua identificado por `extra-reconciliation`. P01 identifica o projeto de entregas desde a primeira posição reservada a projetos no caderno original.
 
-1. **Fundamentos e P01.** Migrar 01.02 a 01.06 e o projeto de entregas. Reservar o ID P01 para esse projeto. Transferir a prática de conciliação usada na prévia para uma atividade complementar com identidade própria antes de vincular progresso real.
-2. **Programação e SQL.** Completar as áreas 02 e 03 com P02 e P03. Conferir execução local, arquivos, editor, reabertura e os casos alternativos.
-3. **Modelagem, ingestão e processamento.** Converter 04, 05 e 06 com seus projetos. Reintegrar P05 depois de 05.06. Conferir contratos, replay e paridade dos kits leves e distribuídos.
-4. **Operação e governança.** Converter 07, 08 e 09 com os respectivos projetos, depois 10. Preservar as dependências entre incidentes, qualidade, acesso e custos.
-5. **Arquitetura e entrega.** Converter 11 e 12, os projetos finais e as extensões. Conferir os 78 itens essenciais e as oito extensões separadamente.
+As unidades 01.01, 02.01, 03.01 e P05 usam os blocos da biblioteca. As outras 82 usam um [adaptador de oficina](framework/workshop.mjs) dentro do motor. Assim, a simulação que o aluno já conhece, os erros previstos, os editores, os dados e os critérios de cada exercício continuam tendo uma única fonte. A migração de rotas e progresso está pronta para ensaio. A autoria dessas oficinas ainda depende dos arquivos do portal em `docs/`.
 
-Em cada lote, comparar as atividades nas duas línguas, revisar as justificativas com uma pessoa, conferir a navegação e executar os kits. Manter o endereço atual como alternativa até a aprovação. O [adaptador de compilação](tools/courses/labs.mjs) lê fontes conhecidas do portal durante a transição. Antes de remover uma delas, transferir os dados para a edição e repetir os testes com a mesma referência.
+- O [compilador da grade](tools/courses/syllabus.mjs) lê uma lista fixa de fontes e resolve requisitos, títulos, duração e critérios no idioma escolhido. O [empacotador](tools/courses/workshops.mjs) monta módulos por área. O manifesto não aceita endereços de scripts. Uma visita a 01.02 dispensa os outros onze módulos e os dois ambientes de execução.
+- Cada oficina tem quatro etapas. A posição e os acertos são independentes. A navegação nunca concede aprovação. Nas atividades abertas sem verificador, o aluno compara a resposta com os critérios antes de registrar a própria revisão. Os exercícios de entrega continuam sujeitos a avaliação humana quando prevista.
+- Os perfis fictícios recuperam a posição, os acertos e os rascunhos de código compatíveis por idioma. Os controles de simulação e as anotações avulsas podem durar apenas durante a sessão. Use os botões de download para guardar as entregas. O checkpoint do laboratório de ingestão fica separado por perfil, edição, curso e moeda. Apagar o histórico dessa edição também remove esses checkpoints. O backup de progresso não inclui os arquivos importados.
+
+### Como conferir a conversão
+
+Execute `make course-check` e `make lint-all check` na raiz. A [comparação no navegador](tools/sql-web/course-workshops.mjs) abre, lado a lado, a referência e a prévia. Compara os quatro passos das 82 oficinas nas duas línguas, incluindo os programas iniciais no editor simples. O [ensaio com o editor completo](tools/sql-web/course-rehearsal.mjs) executa Python e SQL, troca de perfil, abre a bancada de ingestão, simula a falta de um módulo, volta à referência e confere o histórico após a recuperação. Também envia uma resposta incorreta nos 12 projetos para testar o link de revisão, abre as práticas leves P05 a P12 e verifica o ZIP gerado na entrega final. O compilador compara os 12 ZIPs de P07 a P12 com as cópias de origem.
+
+Para reproduzir o pacote de visitante, indique uma pasta nova fora de `docs/` com `node tools/courses/build.mjs /tmp/open-data-ensaio --rehearsal`. O ensaio local ocupa cerca de 34 MB, dos quais 30 MB correspondem aos dois ambientes de execução. Os testes de navegação bloqueiam requisições externas. As consultas opcionais ao IBGE e ao Banco Mundial dependem de uma ação do aluno. O pacote de ensaio não deve ser publicado. A opção `--public` continua recusando esta edição sem aprovação.
+
+Se uma oficina falhar ao carregar, o link de recuperação abre a mesma unidade no portal de referência. Para desfazer o ensaio, retorne à versão anterior do site, sem excluir os dados locais. Os históricos dos dois motores são independentes. O teste verifica que o histórico do motor sobrevive à troca. A migração de contas reais, a verificação com participantes e a remoção das dependências de `docs/` seguem pendentes.
 
 ## Ensaio local de progresso
 
@@ -92,11 +98,11 @@ O [teste do portal](tools/sql-web/check-learning.mjs) cobre os três contadores 
 
 Na [prévia multicurso](http://127.0.0.1:19487/?etapa=13#/pt), a marca Open Data leva à última prática. **Cursos** mostra uma capa por curso. A ficha reúne objetivo, duração, pré-requisitos, sequência e seleção de edição. Abrir a ficha ou mudar de idioma preserva a posição. **Meu aprendizado** mostra separadamente cada edição em que houve atividade, com a última tentativa, as conclusões e as revisões. Escolher **Continuar** muda a ordem de retomada sem alterar a revisão do backup, as respostas ou a data de conclusão.
 
-As barras contam as atividades da prévia. A ficha de Engenharia de Dados reúne três aulas, uma prática extra de conciliação e um projeto de ingestão. O caderno da aula mantém os totais da grade de referência, com 66 aulas essenciais, 12 projetos e oito extensões. A prática extra ocupa provisoriamente a rota P01 e usa a chave própria `extra-reconciliation`. Os módulos que remetem ao projeto P01 continuam abrindo a entrega original.
+As barras de Meu aprendizado contam as 78 unidades essenciais. A ficha apresenta as aulas opcionais junto à área correspondente e mantém a atividade extra em uma seção própria.
 
 O [compilador](tools/courses/discovery.mjs) prepara resumos em PT e EN. A entrada lê o catálogo e a biblioteca. A busca e o Laboratório consultam títulos, tipos, ferramentas e destinos. A lista de retomadas combina esse índice com marcadores locais do perfil, sem ler rascunhos de outros cursos. O Laboratório da edição 2026.12 oferece 23 atividades independentes. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
 
-A Biblioteca conecta quatro notebooks, 61 módulos e seis trilhas aos exercícios. Os links para a grade completa, o plano semanal e os módulos anteriores abrem em outra aba. Na prévia, esses destinos usam o portal estático local. A leitura do notebook no GitHub exige abrir o link externo. Uma compilação pública continua exigindo aprovação editorial de todo o conteúdo. Os exemplos de Análise de Dados e da edição 2027.01 existem apenas no ensaio local.
+A Biblioteca conecta quatro notebooks, 61 módulos e seis trilhas aos exercícios. Os módulos apontam para as aulas da edição. O mapa do portal e o plano semanal continuam disponíveis em outra aba. Na prévia, esses destinos usam o portal estático local. A leitura do notebook no GitHub exige abrir o link externo. Uma compilação pública continua exigindo aprovação editorial de todo o conteúdo. Os exemplos de Análise de Dados e da edição 2027.01 existem apenas no ensaio local.
 
 ### Medição da etapa 13
 

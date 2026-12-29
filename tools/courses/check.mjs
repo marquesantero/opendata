@@ -14,7 +14,7 @@ try{
   const types=new Set()
   for(const {pt,en} of entries.values()){
     assert.deepEqual(Object.keys(pt.units),Object.keys(en.units))
-    for(const unit of Object.values(pt.units))for(const b of unit)types.add(b.type)
+    for(const unit of Object.values(pt.units))for(const b of unit)if(b.type!=='workshop')types.add(b.type)
   }
   assert.deepEqual(types,new Set(registry.keys()))
   for(const loader of registry.values())assert.equal(typeof (await loader()).mount,'function')
@@ -82,19 +82,30 @@ try{
     assert(!existsSync(target))
   }
   const wrong=structuredClone(ready)
-  wrong.units[2].criteria.en=''
-  assert.throws(()=>compileCourse(candidate,wrong),/course.json.*units\[2\].criteria.en/)
+  wrong.units[0].criteria.en=''
+  assert.throws(()=>compileCourse(candidate,wrong),/course.json.*units\[0\].criteria.en/)
   const invalid=structuredClone(ready)
   invalid.resources[0].ref='orders@2'
   assert.throws(()=>compileCourse(candidate,invalid),/blocks.json.*orders.resource/)
   writeFileSync(join(candidate,'course.json'),JSON.stringify(ready))
   writeFileSync(join(candidate,'internal.md'),'UNPUBLISHED')
   build(target,releaseRoot,{release:true})
+  for(const file of ['gallery','draft'])assert(!existsSync(join(target,'framework',file+'.mjs')))
+  assert(!readFileSync(join(target,'hashes.js'),'utf8').includes('authorPreview=true'))
+  const folders=['delivery','trust','security','infra','arch','product']
+  for(const [i,folder] of folders.entries()){
+    for(const lang of ['','en']){
+      const file=join(folder,lang,'P'+String(i+7).padStart(2,'0')+'.zip')
+      assert(readFileSync(join(target,file)).equals(readFileSync(join('docs',file))),file)
+    }
+  }
   for(const lang of ['pt','en']){
     const dir=join(target,'content',lang)
     for(const name of ['catalog.json','search.json','data-engineering/2026.12/index.json']){
       assert(!readFileSync(join(dir,name),'utf8').includes('UNPUBLISHED'))
     }
+    assert(!existsSync(join(dir,'demo.json')))
+    assert(!JSON.parse(readFileSync(join(dir,'data-engineering/2026.12/index.json'))).tracking)
     assert(!existsSync(join(dir,'examples.json')))
     assert(!existsSync(join(dir,'examples')))
     assert(!existsSync(join(dir,'data-engineering/2026.12/internal.md')))

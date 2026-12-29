@@ -27,9 +27,15 @@ export function tracking(index,units){
   for(const unit of index.units){
     const id=unit.id
     const parts=units[id]
-    // This preview uses the P01 slot for an extra exercise, not the delivery project.
-    const key=compatible&&id==='P01'&&parts.some(b=>b.type==='threshold')?'extra-reconciliation':id
+    const key=id==='X01'?'extra-reconciliation':id
     unit.progressKey=key
+    if(unit.workshop){
+      const checks=parts[0].checks
+      const required=checks.length?checks:['reflection']
+      const steps=['step-1','step-2','step-3','step-4']
+      rules[key]={checks:required,required,steps,drafts:Object.fromEntries(steps.map(k=>[k,'code'])),optional:unit.optional}
+      continue
+    }
     const checks=parts.filter(b=>b.assessed||['choice','number','order','sql','python','compare'].includes(b.type)).map(b=>b.id)
     const required=compatible&&equivalents[id]&&equivalents[id].every(x=>checks.includes(x))?equivalents[id]:checks
     const drafts={}

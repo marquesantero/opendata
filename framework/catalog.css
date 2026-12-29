@@ -121,3 +121,13 @@
  .wrap header .destinations{display:grid;grid-template-columns:1fr auto;justify-items:start;gap:0 12px}
  .wrap header .tools .lookup{font-size:0;gap:0;padding:9px}
 }
+.areaList{border-top:1px solid var(--line)}
+.areaList summary{display:flex;align-items:center;gap:16px;cursor:pointer;padding:20px 8px}
+.areaList summary::-webkit-details-marker{display:none}
+.areaList summary:before{content:"+";font:600 23px Space,sans-serif;color:var(--strong)}
+.areaList[open] summary:before{content:"−"}
+.areaList summary strong{font:700 21px/1.25 Space,sans-serif;letter-spacing:-.035em}
+.areaList summary span{font-size:14px;color:var(--sub);margin-left:auto;white-space:nowrap}
+.areaList .listing{padding-inline:38px}
+.areaList .kind{width:60px}
+@media(max-width:600px){.areaList summary{gap:8px}.areaList summary strong{font-size:18px}.areaList .listing{padding-inline:12px}.areaList summary span{white-space:normal}}

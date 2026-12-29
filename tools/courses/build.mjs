@@ -1,10 +1,12 @@
 import {describe,discover,resources} from './discovery.mjs'
-import {readFileSync,writeFileSync,mkdirSync,readdirSync,cpSync} from 'node:fs'
+import {rmSync,readFileSync,writeFileSync,mkdirSync,readdirSync,cpSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import {tracking} from './tracking.mjs'
-import {resolveLab,reference,lightKit} from './labs.mjs'
+import {areas,expand,curriculum,reference} from './syllabus.mjs'
+import {packageWorkshops} from './workshops.mjs'
+import {resolveLab,lightKit} from './labs.mjs'
 import {registry} from '../../framework/registry.mjs'
 
 import {readJSON as json,validateEdition,loadBlocks} from './edition.mjs'
@@ -126,6 +128,7 @@ export function lesson(markdown,blocks,lang){
 export function compileCourse(source,m,{release=false}={}){
   try{
     fields(m,'schema id edition status title goal prerequisites minutes units authors license resources')
+    m=expand(m)
     validateEdition(m)
     if(release){
       expect(m.status==='published','Edição sem aprovação')
@@ -134,15 +137,29 @@ export function compileCourse(source,m,{release=false}={}){
     }
   }catch(e){throw Error(join(source,'course.json')+' · '+e.message)}
   const result={}
-  const raw=new Map(m.units.map(({id})=>[id,loadBlocks(source,id,m,release)]))
+  const raw=new Map(m.units.filter(u=>!u.workshop).map(({id})=>[id,loadBlocks(source,id,m,release)]))
   for(const lang of languages){
     const index={...m,title:local(m.title,lang),goal:local(m.goal,lang),prerequisites:local(m.prerequisites,lang),
       units:m.units.map(u=>({...u,title:local(u.title,lang),criteria:local(u.criteria,lang)}))}
-    if(!release&&m.id==='data-engineering'&&m.edition==='2026.12'){
-      for(const unit of index.units)if(unit.guided)unit.reference=reference(unit.id,lang)
+    if(index.units.some(u=>u.workshop)){
+      index.areas=areas.map(a=>({key:a.key,title:a[lang],number:a.number}))
+      for(const u of index.units){
+        const source=curriculum.get(u.id)
+        if(!source)continue
+        u.area=source.area
+        u.optional=source.optional
+        if(source.recommended)u.recommended=source.recommended
+        u.range=[source.min,source.max]
+        if(!u.workshop)u.reference=reference(u.id,lang)
+      }
     }
     const units={}
-    for(const {id,guided} of m.units){
+    for(const {id,guided,workshop} of m.units){
+      if(workshop){
+        const {area,checks}=curriculum.get(id)
+        units[id]=[{type:'workshop',area,checks,...reference(id,lang)}]
+        continue
+      }
       try{
         units[id]=lesson(read(join(source,id,lang+'.md')),raw.get(id),lang)
         if(guided){
@@ -164,7 +181,7 @@ export function compileCourse(source,m,{release=false}={}){
   return result
 }
 
-export function build(destination,source=join(root,'courses'),{release=false}={}){
+export function build(destination,source=join(root,'courses'),{release=false,rehearsal=false}={}){
   const bundle=new Map()
   for(const course of readdirSync(source).sort()){
     for(const version of readdirSync(join(source,course)).sort()){
@@ -186,18 +203,19 @@ export function build(destination,source=join(root,'courses'),{release=false}={}
     const samples=new Map()
     for(const [key,entry] of bundle){
       const {index,units,raw}=entry[lang]
-      if(!release)for(const u of index.units.filter(u=>u.reference)){
+      for(const u of index.units.filter(u=>u.area)){
         u.notebooks=library.notebooks.flatMap(book=>book.modules.filter(m=>m.unit===u.id)
           .map(m=>({id:book.id,title:book.title,code:m.code})))
       }
       catalog.push(describe(index))
       search.push(discover(index,units,(path,block)=>save('content/'+lang+'/'+path+'.json',block)))
+      if(rehearsal||release)delete index.tracking
       save('content/'+lang+'/'+key+'/index.json',index)
       for(const [unit,parts] of Object.entries(units)){
         save('content/'+lang+'/'+key+'/'+unit+'.json',parts)
         const {title,guided}=index.units.find(u=>u.id===unit)
         if(parts.some(b=>b.preset==='incident'))save('content/'+lang+'/light.json',lightKit(lang))
-        if(release)continue
+        if(release||rehearsal||parts[0].type==='workshop')continue
         let step=0
         for(const part of parts){
           if(guided&&part.type==='heading')step++
@@ -213,10 +231,13 @@ export function build(destination,source=join(root,'courses'),{release=false}={}
     save('content/'+lang+'/library.json',library)
     save('content/'+lang+'/catalog.json',catalog)
     save('content/'+lang+'/search.json',search)
-    if(!release)save('content/'+lang+'/examples.json',[...samples.values()])
+    save('content/'+lang+'/labs.json',search.map(g=>({...g,items:g.items.filter(i=>i.type==='lab')})))
+    if(!release&&!rehearsal)save('content/'+lang+'/examples.json',[...samples.values()])
   }
   const docs=join(root,'docs')
+  if([...bundle.values()].some(e=>e.pt.index.areas))packageWorkshops(destination,docs)
   cpSync(join(root,'framework'),join(destination,'framework'),{recursive:true})
+  if(rehearsal||release)for(const file of ['gallery','draft'])rmSync(join(destination,'framework',file+'.mjs'))
   writeFileSync(join(destination,'framework/zip.mjs'),read(join(docs,'assets/zip.js'))+'\nexport {kitZip}\n')
   const art=['porto','observatorio','arquivo'].map(file=>read(join(docs,'assets/'+file+'.js')))
   writeFileSync(join(destination,'framework/art.mjs'),art.join('\n')+'\nexport {portArt,observatoryArt,sqlArt}\n')
@@ -225,18 +246,18 @@ export function build(destination,source=join(root,'courses'),{release=false}={}
     const bytes=readFileSync(join(docs,language,'runtime.js'))
     hashes[language]=createHash('sha256').update(bytes).digest('hex')
   }
-  writeFileSync(join(destination,'hashes.js'),'const runtimeHashes='+JSON.stringify(hashes)+', authorPreview='+!release)
+  writeFileSync(join(destination,'hashes.js'),'const runtimeHashes='+JSON.stringify(hashes)+', authorPreview='+!(release||rehearsal))
   for(const file of ['portal.css','temas.css','appearance.js','assets/icon.svg','assets/farol.js','assets/basket.js','assets/dm-sans.woff2','assets/space-grotesk.woff2','runtime-cache.js','python/editor.js','sql/editor.js','python/runner.js','sql/runner.js','python/runtime.js','sql/runtime.js'])
     cpSync(join(docs,file),join(destination,file))
   const csp=read(join(docs,'navegacao.html')).match(/<meta http-equiv="Content-Security-Policy"[^>]+>/)[0]
-  writeFileSync(join(destination,'index.html'),read(join(here,'index.html')).replace('<!--CSP-->',csp.replace(/connect-src [^;]+;/,"connect-src 'self' blob:;")))
+  writeFileSync(join(destination,'index.html'),read(join(here,'index.html')).replace('<!--CSP-->',csp.replace(/connect-src [^;]+;/,"connect-src 'self' blob: https://servicodados.ibge.gov.br https://api.worldbank.org;")))
   return bundle
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const release=process.argv.includes('--public')
-  const destination=process.argv.slice(2).find(x=>x!=='--public')
+  const destination=process.argv.slice(2).find(x=>!x.startsWith('--'))
   try{
-    const bundle=build(destination,undefined,{release})
+    const bundle=build(destination,undefined,{release,rehearsal:process.argv.includes('--rehearsal')})
     console.log((release?'Pacote público validado · ':'Prévia validada · ')+[...bundle.keys()].join(', ')+' · PT/EN')
   }catch(e){
     console.error(e.message)

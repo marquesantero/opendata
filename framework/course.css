@@ -82,3 +82,13 @@ main:focus{outline:none}
  .rail .lessons{margin:0}
 }
 @media(max-width:960px){.rail select{grid-row:1}.rail .lessons{order:initial}}
+.workshopTop,.workshopFoot{display:flex;gap:12px 24px;align-items:center;flex-wrap:wrap;color:var(--sub);font-size:15px}
+.workshopTop{margin-bottom:24px}
+.workshopTop .returnLink,.workshopTop .studySignal{margin:0}
+.workshopProgress{margin-left:auto;font-weight:700;color:var(--strong)}
+.workshopFoot{justify-content:space-between;border-top:1px solid var(--line);margin:28px 0 55px}
+.workshopNotes p,.reflection p{margin:14px 0;color:var(--body)}
+.reflection{padding:20px;margin-block:16px;background:var(--wash);border-radius:14px}
+@media(max-width:650px){.workshopTop{gap:6px 12px;font-size:14px}.workshopTop .returnLink{width:100%}}
+.lesson .study.projectPractice{display:block;margin:0}
+.lesson .projectPractice article{min-width:0}

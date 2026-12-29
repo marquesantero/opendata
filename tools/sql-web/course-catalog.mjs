@@ -28,7 +28,7 @@ async function measure(path,scale){
   const page=await tab()
   const requests=[]
   page.on('request',r=>requests.push(new URL(r.url()).pathname))
-  if(scale>1)await page.route('**/content/*/{catalog,search}.json',async route=>{
+  if(scale>1)await page.route('**/content/*/{catalog,search,labs}.json',async route=>{
     const original=await route.fetch()
     const data=await original.json()
     const more=Array.from({length:scale-1},(_,n)=>({...data[0],id:'test-'+n}))

@@ -8,7 +8,7 @@ export function readJSON(path){
 export function requireField(condition,name){
   if(!condition)throw Error('Confira o campo '+name)
 }
-export const validId=s=>typeof s==='string'&&/^(?:\d{2}\.\d{2}|P\d{2})$/.test(s)
+export const validId=s=>typeof s==='string'&&/^(?:\d{2}\.\d{2}|P\d{2}|X01)$/.test(s)
 const positive=n=>Number.isSafeInteger(n)&&n>0
 const nonempty=s=>typeof s==='string'&&s.trim().length>0
 function bilingual(value,path){
@@ -29,7 +29,7 @@ export function validateEdition(m){
   const ids=new Set()
   for(const [i,u] of m.units.entries()){
     const key='units['+i+']'
-    requireField(u?.constructor===Object&&Object.keys(u).sort().join(' ')===(u.guided===true?'criteria guided id minutes requires status title':'criteria id minutes requires status title'),key)
+    requireField(u?.constructor===Object&&Object.keys(u).sort().join(' ')===(u.workshop===true?'criteria id minutes requires status title workshop':u.guided===true?'criteria guided id minutes requires status title':'criteria id minutes requires status title'),key)
     requireField(validId(u.id)&&!ids.has(u.id),key+'.id')
     requireField(['draft','review','published'].includes(u.status),key+'.status')
     requireField(Array.isArray(u.requires)&&u.requires.every(id=>ids.has(id)),key+'.requires')

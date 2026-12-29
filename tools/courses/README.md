@@ -6,9 +6,15 @@ Use Node 22 e Python 3 na raiz do repositório. O compilador usa apenas a biblio
 - `node tools/courses/check.mjs` testa o compilador sem navegador. `make course-check` inclui Chromium, Playwright e axe. Para um ambiente novo, use a preparação de navegador descrita em [Operação](../../OPERACAO.md).
 - O servidor local expõe a prévia compilada e o portal estático de referência em `/portal/`. Os arquivos em courses e framework ficam fora do site publicado. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
 
+## Conferir a edição de Engenharia de Dados
+
+Abra a [grade de 12 áreas](http://127.0.0.1:19487/#/pt/courses/data-engineering/2026.12). Comece pela [aula 01.02](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/01.02), altere o limite de tentativas em [07.03](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/07.03) ou baixe o kit da [entrega final](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/P12).
+
+Uma entrada marcada com `"workshop": true` referencia uma oficina de Engenharia de Dados já existente. Para editar essas 82 unidades, localize a área no [empacotador](workshops.mjs) e ajuste sua fonte em `docs/`. Confira a [equivalência e a reversão](../../MOTOR.md#como-conferir-a-conversão) antes de remover qualquer origem. Para uma unidade nova, siga o fluxo de autoria em Markdown e JSON descrito abaixo.
+
 ## Testar o catálogo
 
-Abra [Cursos](http://127.0.0.1:19487/?etapa=13#/pt/courses) ou [Courses](http://127.0.0.1:19487/?etapa=13#/en/courses). O parâmetro `etapa=13` inclui duas amostras fictícias para ensaiar o uso de cursos e edições diferentes. A [prévia padrão](http://127.0.0.1:19487/#/pt/courses) usa só o catálogo compilado. Nenhuma dessas páginas ativa contas reais.
+Abra [Cursos](http://127.0.0.1:19487/?etapa=14#/pt/courses) ou [Courses](http://127.0.0.1:19487/?etapa=14#/en/courses). O parâmetro `etapa=14` inclui duas amostras fictícias para ensaiar o uso de cursos e edições diferentes. A [prévia padrão](http://127.0.0.1:19487/#/pt/courses) usa só o catálogo compilado. Nenhuma dessas páginas ativa contas reais.
 
 1. Clique em **Visitante** e escolha **Lia**. Abra uma ficha, escolha a edição e responda a uma questão. Repita em outro curso.
 2. Use o logotipo para ver a última prática e **Meu aprendizado** para retomar a menos recente. Troque para **Rui** e confira o histórico separado.
@@ -26,7 +32,7 @@ Escolha um código livre, extraia a pasta da unidade dentro da edição e transf
 **Pelo terminal.** O criador local faz a inclusão na edição e soma cinco minutos provisórios ao total. Troque o código e o tipo de bloco conforme necessário. Ele só usa exemplos presentes na edição e recusa IDs já existentes, caminhos inválidos e edições publicadas.
 
 ```sh
-node tools/courses/new.mjs courses/data-engineering/2026.12 04.01 compare
+node tools/courses/new.mjs courses/data-engineering/2026.12 13.01 compare
 ```
 
 A nova unidade nasce no estado `draft`. O comando confere o curso antes de substituir o manifesto e conserva as referências às bases compartilhadas. Revise os títulos, a duração, os pré-requisitos e a atividade. O [guia de revisão](REVIEW.md) indica o que conferir.
@@ -64,7 +70,7 @@ Uma loja entregou **dois pedidos**. O primeiro tinha três itens e o segundo tin
 - [Dados](../../framework/components/data.mjs) · receipt recebe pedidos com valores inteiros na moeda da aula e itens nomeados. A exibição por item repete de propósito o preço da compra. dataset oferece busca e ordenação sobre linhas sintéticas. O filtro de visualização não altera a tabela SQL.
 - [Código](../../framework/components/code.mjs) · python compara a saída sem espaços nas extremidades. sql usa o id de um dataset da aula, com nomes simples de colunas, e compara linhas e ordem. Não compara nomes de colunas ou o código-fonte. As correções são formativas. Veja [Python](../../courses/data-engineering/2026.12/02.01/blocks.json) e [SQL](../../courses/data-engineering/2026.12/03.01/blocks.json).
 
-- [Fechamento de caixa](../../courses/data-engineering/2026.12/P01/blocks.json) · chart cruza dois valores inteiros por código, agrupa por loja e permite filtrar a tabela pelo gráfico ou pelo número do pedido. compare aponta para esse bloco por `ledger` e valida a seleção de chaves divergentes. threshold usa as mesmas linhas, permite corrigir e desfazer ajustes na simulação e bloqueia apenas quando a taxa ultrapassa a tolerância. No exemplo, dois erros em oito pedidos dão 25%. A regra bloqueia com 24% e libera com 25%.
+- [Fechamento de caixa](../../courses/data-engineering/2026.12/X01/blocks.json) · chart cruza dois valores inteiros por código, agrupa por loja e permite filtrar a tabela pelo gráfico ou pelo número do pedido. compare aponta para esse bloco por `ledger` e valida a seleção de chaves divergentes. threshold usa as mesmas linhas, permite corrigir e desfazer ajustes na simulação e bloqueia apenas quando a taxa ultrapassa a tolerância. No exemplo, dois erros em oito pedidos dão 25%. A regra bloqueia com 24% e libera com 25%.
 - **Casos alternativos.** Python testa a saída do exemplo e chama a função indicada em `function` com as listas numéricas de `cases`. SQL recria a tabela para cada caso e compara as linhas em ordem. Cada entrada tem um rótulo e uma dica em PT e EN. A execução para no primeiro erro. Os testes são públicos e formativos. No editor com realce, use Ctrl+Enter ou Cmd+Enter para executar. Para sair do editor pelo teclado, pressione Escape e depois Tab. A opção de editor simples usa um campo de texto.
 
 ## Aulas com várias etapas

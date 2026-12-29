@@ -6,7 +6,7 @@ let profile='',refresh=()=>{}
 const active=()=>Array.from(books.values())
 export const owner=()=>profile
 export const sandbox=authorPreview&&['127.0.0.1','localhost'].includes(location.hostname)
-export const examples=sandbox&&['12','13'].includes(new URLSearchParams(location.search).get('etapa'))
+export const examples=sandbox&&['12','13','14'].includes(new URLSearchParams(location.search).get('etapa'))
 window.addEventListener('pagehide',()=>active().forEach(book=>book.flush()))
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)active().forEach(book=>book.flush())

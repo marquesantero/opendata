@@ -14,8 +14,10 @@ for(const lang of ['pt','en']){
     ['analytics','2026.12',lang==='pt'?'Análise de Dados':'Data Analytics']]){
     if(list.some(item=>item.id===id&&item.edition===edition))continue
     const index=read(source+'index')
+    delete index.areas
+    index.units=index.units.filter(u=>['01.01','02.01'].includes(u.id))
     const units=Object.fromEntries(index.units.slice(0,2).map(u=>[u.id,read(source+u.id)]))
-    index.units=index.units.slice(0,2).map(({reference,...u})=>u)
+    index.units=index.units.slice(0,2).map(({reference,area,notebooks,...u})=>({...u,requires:u.id==='01.01'?[]:['01.01']}))
     const minutes=index.units.reduce((n,u)=>n+u.minutes,0)
     const entry={id,edition,minutes,title:title+(lang==='pt'?' · teste':' · test')}
     Object.assign(index,entry)
@@ -31,4 +33,5 @@ for(const lang of ['pt','en']){
   }
   save('demo',list)
   save('demo-search',search)
+  save('demo-labs',search.map(g=>({...g,items:g.items.filter(i=>i.type==='lab')})))
 }

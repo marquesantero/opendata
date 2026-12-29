@@ -38,11 +38,12 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   const page=el('section','directory')
   const courses=latest(catalog)
   const searchIndex=()=>load(examples?'demo-search':'search',true)
+  const labIndex=()=>load(examples?'demo-labs':'labs',true)
   const library=()=>load('library',true)
   const detail=c=>root+'courses/'+key(c)
   const label={practice:t('Prática extra','Extra practice'),lesson:t('Aula','Lesson'),project:t('Projeto','Project'),lab:t('Laboratório','Lab'),notebook:'Notebook',course:t('Curso','Course')}
   const duration=c=>[c.lessons+' '+t(c.lessons===1?'aula':'aulas',c.lessons===1?'lesson':'lessons'),
-    c.projects?c.projects+' '+t(c.projects===1?'projeto':'projetos',c.projects===1?'project':'projects'):'',c.extras?c.extras+t(c.extras===1?' prática extra':' práticas extras',c.extras===1?' extra exercise':' extra exercises'):'',c.minutes+' min'].filter(Boolean).join(' · ')
+    c.projects?c.projects+' '+t(c.projects===1?'projeto':'projetos',c.projects===1?'project':'projects'):'',c.optional?c.optional+t(' aulas opcionais',' optional lessons'):'',c.extras?c.extras+t(c.extras===1?' prática extra':' práticas extras',c.extras===1?' extra exercise':' extra exercises'):'',c.hours?c.hours.join('–')+' h':c.minutes>=600?Math.ceil(c.minutes/60)+' h':c.minutes+' min'].filter(Boolean).join(' · ')
   const back=(text,path)=>link('← '+text,root+path,'returnLink')
   const entry=unit?catalog.find(c=>c.id===edition&&c.edition===unit):courses.find(c=>c.id===edition)
   const exact=(c,item)=>root+key(c)+'/'+item.unit+(item.activity?'/at-'+item.activity:'')
@@ -60,7 +61,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   }
   const openLab=async()=>{
     const [id]=extra
-    const group=(await searchIndex()).find(g=>key(g)===key(entry))
+    const group=(await labIndex()).find(g=>key(g)===key(entry))
     const item=group?.items.find(i=>i.type==='lab'&&i.unit+'-'+i.activity===id)
     if(!item)throw Error('Unknown activity')
     const b=await load(key(entry)+'/labs/'+id)
@@ -99,13 +100,28 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     }
     page.append(tabs,el('p','requirements',el('strong','',t('Antes de começar  ','Before you start  ')),index.prerequisites))
     page.append(el('div','subheading',el('h2','',t('Conteúdo do curso','Course outline')),el('span','',duration(entry))))
+    const sections=new Map()
+    if(index.areas){
+      const areas=[...index.areas,{number:0,title:t('Prática extra','Extra practice')}]
+      for(const area of areas){
+        const units=index.units.filter(u=>(u.area??0)===area.number)
+        if(!units.length)continue
+        const complete=units.filter(u=>study?.units[u.progressKey]?.level===3).length
+        const name=(area.number?String(area.number).padStart(2,'0')+' · ':'')+area.title
+        const total=study?complete+' / '+units.length:units.length+t(units.length===1?' atividade':' atividades',units.length===1?' activity':' activities')
+        const section=el('details','areaList',el('summary','',el('strong','',name),el('span','',total)))
+        section.open=units.includes(last??index.units[0])
+        sections.set(area.number,section)
+        page.append(section)
+      }
+    }
     for(const u of index.units){
       const progress=study?.units[u.progressKey]
       const state=progress?.level===3?t('Feito','Complete'):progress?.level===2?t('Em andamento','In progress'):''
       const target=root+key(entry)+'/'+(last===u?'resume':u.id)
-      const row=line(u.title,[u.progressKey&&u.progressKey!==u.id?label.practice:'',u.minutes+' min',state,u.criteria].filter(Boolean).join(' · '),target,u.id)
+      const row=line(u.title,[u.progressKey&&u.progressKey!==u.id?label.practice:'',u.optional?t('Opcional','Optional'):'',u.range?u.range.join('–')+' min':u.minutes+' min',state,u.criteria].filter(Boolean).join(' · '),target,u.id)
       if(last===u)row.classList.add('recentUnit')
-      page.append(row)
+      ;(sections.get(u.area??0)??page).append(row)
     }
     if(key(entry)==='data-engineering/2026.12')page.append(el('div','bridgeLinks',
       link(t('Grade completa e plano semanal →','Full curriculum and weekly plan →'),portal+'grade/plan'),
@@ -140,7 +156,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   }
   if(route==='search'||route==='lab'){
     const labs=route==='lab'
-    const groups=await searchIndex()
+    const groups=await (labs?labIndex():searchIndex())
     page.append(labs?panel(t('Laboratório','Lab'),t('Escolha um exercício e teste sua solução no navegador. Aqui você pode errar e recomeçar sem alterar o progresso do curso.','Pick an exercise and try your solution in the browser. You can start over without changing your course progress.'),observatoryArt):el('h1','',t('Buscar','Search')))
     const rows=[]
     const byCourse=new Map(groups.map(group=>[key(group),group.items]))
@@ -209,7 +225,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   }
   if(learning){
     page.append(el('h1','',t('Meu aprendizado','My learning')))
-    if(saved.length&&sandbox)page.append(el('p','guideNote',t('As barras mostram as atividades disponíveis nesta prévia. Seu progresso fica salvo neste navegador.','The bars count activities in this preview. Your progress is saved in this browser.')))
+    if(saved.length&&sandbox)page.append(el('p','guideNote',t('As barras contam aulas e projetos essenciais. As atividades opcionais ficam na ficha de cada curso.','The bars count core lessons and projects. See each course outline for optional activities.')))
   }
   if(saved.length&&(learning||route==='home')){
     const groups=await searchIndex()
@@ -220,16 +236,17 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
       const c=row.entry
       const units=groups.find(g=>key(g)===key(c))?.items.filter(i=>i.type!=='lab')??[]
       const current=units.find(i=>i.progressKey===row.last?.unit)
-      const done=units.filter(i=>row.completed?.includes(i.progressKey)).length
+      const counted=units.filter(i=>!i.optional&&i.type!=='practice')
+      const done=counted.filter(i=>row.completed?.includes(i.progressKey)).length
       const note=current?current.unit+' · '+current.title:t('Ver atividades disponíveis','View available activities')
       const a=line(c.title+' · '+c.edition,note,current?root+key(c)+'/resume':detail(c))
       const info=a.querySelector('.subject')
       if(row.completed){
         const meter=el('progress')
-        meter.max=units.length||1
+        meter.max=counted.length||1
         meter.value=done
         meter.setAttribute('aria-label',t('Atividades concluídas','Completed activities'))
-        info.append(el('small','courseMeter',meter,t(done+' de '+units.length+' atividades concluídas',done+' of '+units.length+' activities completed')))
+        info.append(el('small','courseMeter',meter,t(done+' de '+counted.length+' atividades essenciais concluídas',done+' of '+counted.length+' core activities completed')))
       }
       a.lastChild.textContent=current?t('Continuar →','Resume →'):t('Ver curso →','View course →')
       const block=el('div','bookmark',scene(artwork(c)),a)

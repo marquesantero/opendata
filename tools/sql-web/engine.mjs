@@ -47,7 +47,7 @@ try{
   assert.match(await p.innerText('.paging span'),/2 of 6/)
   await p.evaluate(readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8'))
   const violations=[]
-  for(const unit of ['01.01','02.01','03.01','P01']){
+  for(const unit of ['01.01','02.01','03.01','X01']){
     await go('en',unit)
     if(unit==='02.01'||unit==='03.01')await p.waitForSelector('.cm-editor')
     for(const theme of ['light','dark','pink']){
@@ -107,7 +107,7 @@ try{
   await click('.moves + .btn')
   await check('[data-activity=sequence] .right')
   for(const lang of ['en','pt']){
-    await go(lang,'P01')
+    await go(lang,'X01')
     await p.press('.pair:nth-child(2)','Enter')
     assert.equal(await p.locator('.ledger tbody tr').count(),2)
     assert.match(await p.innerText('.ledger .response'),/40/)
@@ -183,7 +183,10 @@ try{
   assert.equal(await p.locator('.editor .right').count(),1)
   await p.setViewportSize({width:320,height:800})
   await click('.expand')
-  await click('.lessons a')
+  await click('.lessons a[href$="03.02"]')
+  await check('.sqlCourse')
+  await click('.workshopTop .returnLink')
+  await click('.areaList[open] .listing[href$="01.01"]')
   await check('.desk')
   await p.route('**/02.01.json',r=>r.fulfill({status:503,body:'offline'}),{times:1})
   await p.goto(base+'#/en/data-engineering/2026.12/02.01')

@@ -8,14 +8,14 @@
     "en": "Data Engineering"
   },
   "goal": {
-    "pt": "Use Python e SQL para conferir as vendas da Farol. Depois, recupere uma carga que parou pela metade sem duplicar pedidos.",
-    "en": "Check Farol’s sales with Python and SQL. Then restart a failed load without counting orders twice."
+    "pt": "Comece com dois pedidos da loja Farol. Use Python e SQL para conferir as vendas, recupere cargas com falha e entregue um produto de dados que outra equipe consiga operar.",
+    "en": "Start with two orders from the Farol store. Check sales with Python and SQL, recover failed loads and deliver a data product another team can run."
   },
   "prerequisites": {
-    "pt": "Nenhum. Use um navegador atualizado.",
+    "pt": "Você pode começar do zero. Para as aulas e os exercícios, basta um navegador atualizado.",
     "en": "No prior experience needed. Use a modern browser."
   },
-  "minutes": 185,
+  "minutes": 6625,
   "units": [
     {
       "id": "01.01",
@@ -32,6 +32,12 @@
       },
       "guided": true
     },
+    {"id": "01.02", "workshop": true, "status": "review"},
+    {"id": "01.03", "workshop": true, "status": "review"},
+    {"id": "01.04", "workshop": true, "status": "review"},
+    {"id": "01.05", "workshop": true, "status": "review"},
+    {"id": "01.06", "workshop": true, "status": "review"},
+    {"id": "P01", "workshop": true, "status": "review"},
     {
       "id": "02.01",
       "title": {
@@ -39,7 +45,7 @@
         "en": "A calculation in Python"
       },
       "requires": [
-        "01.01"
+        "P01"
       ],
       "status": "review",
       "minutes": 50,
@@ -49,6 +55,12 @@
       },
       "guided": true
     },
+    {"id": "02.02", "workshop": true, "status": "review"},
+    {"id": "02.03", "workshop": true, "status": "review"},
+    {"id": "02.04", "workshop": true, "status": "review"},
+    {"id": "02.05", "workshop": true, "status": "review"},
+    {"id": "02.06", "workshop": true, "status": "review"},
+    {"id": "P02", "workshop": true, "status": "review"},
     {
       "id": "03.01",
       "title": {
@@ -56,7 +68,7 @@
         "en": "Checking sales with SQL"
       },
       "requires": [
-        "01.01"
+        "P01"
       ],
       "status": "review",
       "minutes": 45,
@@ -66,8 +78,95 @@
       },
       "guided": true
     },
+    {"id": "03.02", "workshop": true, "status": "review"},
+    {"id": "03.03", "workshop": true, "status": "review"},
+    {"id": "03.04", "workshop": true, "status": "review"},
+    {"id": "03.05", "workshop": true, "status": "review"},
+    {"id": "03.06", "workshop": true, "status": "review"},
+    {"id": "03.07", "workshop": true, "status": "review"},
+    {"id": "03.08", "workshop": true, "status": "review"},
+    {"id": "P03", "workshop": true, "status": "review"},
+    {"id": "04.01", "workshop": true, "status": "review"},
+    {"id": "04.02", "workshop": true, "status": "review"},
+    {"id": "04.03", "workshop": true, "status": "review"},
+    {"id": "04.04", "workshop": true, "status": "review"},
+    {"id": "04.05", "workshop": true, "status": "review"},
+    {"id": "04.06", "workshop": true, "status": "review"},
+    {"id": "P04", "workshop": true, "status": "review"},
+    {"id": "05.01", "workshop": true, "status": "review"},
+    {"id": "05.02", "workshop": true, "status": "review"},
+    {"id": "05.03", "workshop": true, "status": "review"},
+    {"id": "05.04", "workshop": true, "status": "review"},
+    {"id": "05.05", "workshop": true, "status": "review"},
+    {"id": "05.06", "workshop": true, "status": "review"},
     {
-      "id": "P01",
+      "id": "P05",
+      "title": {
+        "pt": "O lote que chegou duas vezes",
+        "en": "The batch that arrived twice"
+      },
+      "status": "review",
+      "requires": [
+        "05.06"
+      ],
+      "guided": true,
+      "minutes": 60,
+      "criteria": {
+        "pt": "Retomar após uma queda e auditar o saldo, as tentativas e o conflito antes de liberar o lote.",
+        "en": "Recover from a crash and audit the balance, attempts and conflict before releasing the batch."
+      }
+    },
+    {"id": "06.01", "workshop": true, "status": "review"},
+    {"id": "06.02", "workshop": true, "status": "review"},
+    {"id": "06.03", "workshop": true, "status": "review"},
+    {"id": "06.04", "workshop": true, "status": "review"},
+    {"id": "06.05", "workshop": true, "status": "review"},
+    {"id": "06.06", "workshop": true, "status": "review"},
+    {"id": "P06", "workshop": true, "status": "review"},
+    {"id": "07.01", "workshop": true, "status": "review"},
+    {"id": "07.02", "workshop": true, "status": "review"},
+    {"id": "07.03", "workshop": true, "status": "review"},
+    {"id": "07.04", "workshop": true, "status": "review"},
+    {"id": "07.05", "workshop": true, "status": "review"},
+    {"id": "07.06", "workshop": true, "status": "review"},
+    {"id": "P07", "workshop": true, "status": "review"},
+    {"id": "08.01", "workshop": true, "status": "review"},
+    {"id": "08.02", "workshop": true, "status": "review"},
+    {"id": "08.03", "workshop": true, "status": "review"},
+    {"id": "08.04", "workshop": true, "status": "review"},
+    {"id": "08.05", "workshop": true, "status": "review"},
+    {"id": "08.06", "workshop": true, "status": "review"},
+    {"id": "P08", "workshop": true, "status": "review"},
+    {"id": "09.01", "workshop": true, "status": "review"},
+    {"id": "09.02", "workshop": true, "status": "review"},
+    {"id": "09.03", "workshop": true, "status": "review"},
+    {"id": "09.04", "workshop": true, "status": "review"},
+    {"id": "09.05", "workshop": true, "status": "review"},
+    {"id": "09.06", "workshop": true, "status": "review"},
+    {"id": "P09", "workshop": true, "status": "review"},
+    {"id": "10.01", "workshop": true, "status": "review"},
+    {"id": "10.02", "workshop": true, "status": "review"},
+    {"id": "10.03", "workshop": true, "status": "review"},
+    {"id": "10.04", "workshop": true, "status": "review"},
+    {"id": "10.05", "workshop": true, "status": "review"},
+    {"id": "10.06", "workshop": true, "status": "review"},
+    {"id": "P10", "workshop": true, "status": "review"},
+    {"id": "11.01", "workshop": true, "status": "review"},
+    {"id": "11.02", "workshop": true, "status": "review"},
+    {"id": "11.03", "workshop": true, "status": "review"},
+    {"id": "11.04", "workshop": true, "status": "review"},
+    {"id": "11.05", "workshop": true, "status": "review"},
+    {"id": "11.06", "workshop": true, "status": "review"},
+    {"id": "P11", "workshop": true, "status": "review"},
+    {"id": "12.01", "workshop": true, "status": "review"},
+    {"id": "12.02", "workshop": true, "status": "review"},
+    {"id": "12.03", "workshop": true, "status": "review"},
+    {"id": "12.04", "workshop": true, "status": "review"},
+    {"id": "12.05", "workshop": true, "status": "review"},
+    {"id": "12.06", "workshop": true, "status": "review"},
+    {"id": "P12", "workshop": true, "status": "review"},
+    {
+      "id": "X01",
       "title": {
         "pt": "O caixa fecha. E os pedidos?",
         "en": "The totals match. Do the orders?"
@@ -80,24 +179,6 @@
       "criteria": {
         "pt": "Localizar as divergências e justificar quando bloquear o lote.",
         "en": "Find the discrepancies and explain when to hold the batch."
-      }
-    },
-    {
-      "id": "P05",
-      "title": {
-        "pt": "O lote que chegou duas vezes",
-        "en": "The batch that arrived twice"
-      },
-      "status": "review",
-      "requires": [
-        "02.01",
-        "03.01"
-      ],
-      "guided": true,
-      "minutes": 60,
-      "criteria": {
-        "pt": "Retomar após uma queda e auditar o saldo, as tentativas e o conflito antes de liberar o lote.",
-        "en": "Recover from a crash and audit the balance, attempts and conflict before releasing the batch."
       }
     }
   ],

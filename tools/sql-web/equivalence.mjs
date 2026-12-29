@@ -26,7 +26,7 @@ try{
         assert.equal(choices.length,4)
         assert.deepEqual(parts.filter(b=>b.type==='choice').slice(0,4).map(b=>b.options.length),[2,2,3,2])
         assert.equal(choices[0],parts.find(b=>b.id==='checkout').title)
-        assert.ok(await current.locator('a[href$="/grade/01.02"]').count())
+        assert.ok(await current.locator('.reveal a[href$="/data-engineering/2026.12/01.02"]').count())
         assert.ok(await previous.locator('a[href$="/grade/01.02"]').count())
       }else{
         const source=await previous.evaluate(({lang,id})=>{

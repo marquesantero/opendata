@@ -48,7 +48,9 @@ function sidebar(index,unit,base,t,lang){
   const rail=el('aside','rail',art,link(index.title,'#/'+lang+'/courses/'+index.id+'/'+index.edition,'courseName'))
   const nav=el('nav','lessons')
   nav.setAttribute('aria-label',t('Práticas','Practice'))
-  for(const u of index.units){
+  const active=index.units.find(u=>u.id===unit)
+  const list=active.area?index.units.filter(u=>u.area===active.area||active.area===1&&u.id==='X01'):active.id==='X01'?index.units.filter(u=>u.area===1||u.id==='X01'):index.units
+  for(const u of list){
     const a=link(u.title,base+u.id)
     a.prepend(el('span','',u.id))
     if(u.id===unit)a.setAttribute('aria-current','page')
@@ -94,6 +96,7 @@ async function render(reuse){
     if(cache)indexes.set(key,value)
     return value
   }
+  let fallback
   try{
     if(course==='@blocks'&&authorPreview){
       const {gallery}=await import('./gallery.mjs')
@@ -142,25 +145,40 @@ async function render(reuse){
     const pos=unit?index.units.findIndex(u=>u.id===unit):0
     if(pos<0)throw Error('Unit unavailable')
     const current=index.units[pos]
+    if(current.area)fallback=portalRoot+'#/'+lang+'/grade/'+current.id
     const base='#/'+lang+'/'+prefix
     const parts=Array.isArray(reuse)?reuse:await load(prefix+current.id)
     if(signal.aborted)return
-    const rail=sidebar(index,current.id,base,t,lang)
+    const rail=current.workshop?null:sidebar(index,current.id,base,t,lang)
     const article=el('article','lesson',el('h1','',current.title))
     const book=await getBook(index)
     if(signal.aborted)return
     const unitKey=current.progressKey
     const previous=book?.snapshot().units[unitKey]
     const session=JSON.stringify([owner(),entry.id,entry.edition,unitKey??current.id])
+    let live
     if(sandbox&&index.tracking){
       const controls=account({book,index,unit:current,base,lang,t,signal,catalog,
         reset(){sessions.clear();render()},
         resume(){location.hash=base+'resume'}})
       header.querySelector('.tools').append(controls.trigger)
-      if(book){
+      live=controls.live
+      if(book&&rail){
         rail.querySelector('.notice').textContent=t('Perfil de teste · '+owner()+'. Progresso local por curso e edição.','Test profile · '+owner()+'. Progress is local to this course and edition.')
         article.append(controls.live)
       }
+    }
+    if(current.workshop){
+      const {mountWorkshop}=await import('./workshop.mjs')
+      if(signal.aborted)return
+      const scope=JSON.stringify([owner(),entry.id,entry.edition,'workshops',lang])
+      if(!sessions.has(scope))sessions.set(scope,new Map())
+      const node=await mountWorkshop({index,unit:current,part:parts[0],signal,lang,t,book,profile:owner(),
+        memory:sessions.get(scope),base,portalRoot,extra,live})
+      if(signal.aborted)return
+      main.replaceChildren(node)
+      document.title=current.title+' · '+index.title+' · Open Data'
+      return
     }
     if(!sessions.has(session))sessions.set(session,new Map())
     const records=sessions.get(session)
@@ -237,14 +255,15 @@ async function render(reuse){
     })
     update()
     const bottom=el('div','paging',count)
-    const next=index.units[pos+1]
+    const next=current.id==='X01'?null:index.units[pos+1]
     if(step)bottom.prepend(button(t('← Voltar','← Back'),()=>openStep(step-1),'backStep'))
     if(step+1<steps.length)bottom.append(button(t('Continuar →','Continue →'),()=>openStep(step+1),'btn'))
     else if(next)bottom.append(link(next.title+' →',base+next.id,'btn'))
-    else bottom.append(link(t('Voltar ao início','Back to the start'),base+index.units[0].id,'btn'))
+    else bottom.append(link(t('Ver o curso','Course outline'),'#/'+lang+'/courses/'+prefix.slice(0,-1),'btn'))
     const ref=current.reference
     if(ref){
       const related=(label,id)=>{
+        if(index.units.some(u=>u.id===id))return link(label,base+id,'portalLink')
         const a=link(label+' ↗',portalRoot+'#/'+lang+'/grade/'+id,'portalLink')
         a.target='_blank'
         a.rel='noopener noreferrer'
@@ -268,13 +287,22 @@ async function render(reuse){
       select.onchange=()=>{location.hash='#/'+lang+'/'+select.value}
       rail.prepend(select)
     }
+    if(current.id==='P05'&&current.area===5){
+      const {projectPractice}=await import('./workshop.mjs')
+      if(signal.aborted)return
+      const support=await projectPractice({index,lang,t,signal,base,memory:records})
+      if(signal.aborted)return
+      article.append(support)
+    }
     main.replaceChildren(el('div','layout',rail,article))
     document.title=current.title+' · '+index.title+' · Open Data'
   }catch(error){
     if(signal.aborted)return
+    if(sandbox)console.warn(error.message)
     document.title=t('Prática indisponível','Practice unavailable')+' · Open Data'
     main.replaceChildren(el('h1','',t('Não conseguimos abrir a prática.','We couldn’t load the activity.')),
       button(t('Tentar novamente','Retry'),render,'btn'),link(t('Voltar ao início','Back to the start'),'#/'+lang))
+    if(fallback)main.append(link(t('Abrir a aula de referência','Open the reference lesson'),fallback,'portalLink'))
   }finally{
     if(!signal.aborted){
       main.removeAttribute('aria-busy')

@@ -74,18 +74,6 @@ export function resolveLab(key,lang){
   return JSON.parse(JSON.stringify(spec))
 }
 
-// The reference course is a separate, optional path during the transition.
-export function reference(id,lang){
-  const files=['01-data','02-code','03-storage','05-ingestion']
-  const courses=runInNewContext(files.map(name=>read('grade/'+name+'.js')).join('\n;')+'\n;Object.values(syllabus)',{syllabus:{}})
-  const area=courses.find(c=>c.units.some(u=>u.id===id))
-  if(!area)return
-  const pos=area.units.findIndex(u=>u.id===id)
-  const current=area.units[pos],next=area.units[pos+1]
-  return {previous:current.requires,goal:current[lang][1],practice:current[lang][2],challenge:current[lang][3],criteria:current[lang][4],
-    next:next?{id:next.id,title:next[lang][0]}:null}
-}
-
 export function lightKit(lang){
   const files=Object.fromEntries(['trips.csv','bank.csv','light/mismatch.csv','porto/corrections.csv','practice.py','warehouse.py','LICENSE']
     .map(name=>[name,read('field/'+name)]))
