@@ -1,0 +1,18 @@
+{
+  "incident": {
+    "type": "lab",
+    "preset": "incident"
+  },
+  "replay": {
+    "type": "lab",
+    "preset": "replay"
+  },
+  "audit": {
+    "type": "lab",
+    "preset": "audit"
+  },
+  "handoff": {
+    "type": "lab",
+    "preset": "handoff"
+  }
+}

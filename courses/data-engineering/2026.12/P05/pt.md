@@ -1,0 +1,25 @@
+## A queda às 10h17
+
+O parceiro reenviou dois lotes de pagamentos. Cada linha de events.jsonl traz uma mudança. **UPSERT** registra um valor e **DELETE** cancela a chave. Guarde a versão do cancelamento para impedir que um evento antigo desfaça a exclusão.
+
+Aceite versões maiores. Se a versão se repetir, compare operação, valor e hora do evento. Uma cópia idêntica é um reenvio. Isole versões iguais com conteúdo diferente para investigação.
+
+:::incident
+
+## Corrija o processamento em Python
+
+O simulador já permite investigar o incidente em um computador simples. Para praticar com código, rode o programa ou baixe os dois arquivos e use Python 3.10 ou mais recente na mesma pasta.
+
+:::replay
+
+## Confira o destino com SQL
+
+Compare o resultado com o relatório da simulação. Depois de conferir as posições, experimente `SELECT * FROM rejected` e procure o valor que ficou de fora.
+
+:::audit
+
+## Passe o plantão
+
+Quem assume a operação precisa conseguir reproduzir sua decisão. Leve o histórico junto com as suas instruções.
+
+:::handoff

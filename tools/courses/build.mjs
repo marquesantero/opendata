@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync,mkdirSync,readdirSync,cpSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
+import {resolveLab,reference,lightKit} from './labs.mjs'
 import {registry} from '../../framework/registry.mjs'
 
 import {readJSON as json,validateEdition,loadBlocks} from './edition.mjs'
@@ -27,6 +28,7 @@ function local(v,lang){
 }
 const cell=v=>text(v)||Number.isFinite(v)
 const shape={
+  lab:'preset',
   chart:'title groups rows',compare:'title ledger feedback hint',threshold:'title ledger initial',
   note:'body',reveal:'title body',choice:'title options correct',number:'title expected hint feedback',
   order:'title items hint feedback',receipt:'store orders',dataset:'title columns rows',
@@ -38,6 +40,7 @@ function activity(id,source,lang){
   const cases=['python','sql'].includes(type)&&Object.hasOwn(source,'cases')
   fields(source,'type '+shape[type]+(cases?(type==='python'?' function cases':' cases'):''))
   const b={...source,id}
+  if(type==='lab')return {...b,...resolveLab(b.preset,lang)}
   for(const key of ['title','body','hint','feedback','store'])if(key in b){
     try{b[key]=local(b[key],lang)}catch(e){throw Error(key+' · '+e.message)}
   }
@@ -133,10 +136,22 @@ export function compileCourse(source,m,{release=false}={}){
   for(const lang of languages){
     const index={...m,title:local(m.title,lang),goal:local(m.goal,lang),prerequisites:local(m.prerequisites,lang),
       units:m.units.map(u=>({...u,title:local(u.title,lang),criteria:local(u.criteria,lang)}))}
+    if(!release&&m.id==='data-engineering'&&m.edition==='2026.12'){
+      for(const unit of index.units)if(unit.guided)unit.reference=reference(unit.id,lang)
+    }
     const units={}
-    for(const {id} of m.units){
+    for(const {id,guided} of m.units){
       try{
         units[id]=lesson(read(join(source,id,lang+'.md')),raw.get(id),lang)
+        if(guided){
+          const parts=units[id]
+          expect(parts[0].type==='heading'&&parts.every((p,i)=>p.type!=='heading'||(p.body.trim()&&parts[i+1]&&parts[i+1].type!=='heading')),'Etapa sem título ou conteúdo')
+          let editors=0
+          for(const part of parts){
+            if(part.type==='heading')editors=0
+            if(part.kind||['python','sql'].includes(part.type))expect(++editors===1,'Use um editor por etapa')
+          }
+        }
         const keys=parts=>parts.map(b=>[b.type,b.id])
         if(lang==='en')expect(JSON.stringify(keys(units[id]))===JSON.stringify(keys(result.pt.units[id])),'Estrutura PT/EN diferente')
       }catch(error){throw Error(m.id+'/'+m.edition+'/'+id+'/'+lang+': '+error.message)}
@@ -173,15 +188,18 @@ export function build(destination,source=join(root,'courses'),{release=false}={}
       save('content/'+lang+'/'+key+'/index.json',index)
       for(const [unit,parts] of Object.entries(units)){
         save('content/'+lang+'/'+key+'/'+unit+'.json',parts)
-        const title=index.units.find(u=>u.id===unit).title
+        const {title,guided}=index.units.find(u=>u.id===unit)
         search.push({id,edition,unit,title})
+        if(parts.some(b=>b.preset==='incident'))save('content/'+lang+'/light.json',lightKit(lang))
         if(release)continue
+        let step=0
         for(const part of parts){
+          if(guided&&part.type==='heading')step++
           if(samples.has(part.type))continue
           const deps=[part.ledger,part.dataset,part.id].filter(Boolean)
           const source=Object.fromEntries(deps.map(k=>[k,raw.get(unit)[k]]))
           const markdown=part.id?deps.map(k=>':::'+k).join('\n\n'):(part.type==='heading'?'## ':'')+part.body
-          samples.set(part.type,{type:part.type,unit,key,title})
+          samples.set(part.type,{type:part.type,unit,key,title,step})
           save('content/'+lang+'/examples/'+part.type+'.json',{part,source,markdown})
         }
       }
@@ -192,14 +210,14 @@ export function build(destination,source=join(root,'courses'),{release=false}={}
   }
   const docs=join(root,'docs')
   cpSync(join(root,'framework'),join(destination,'framework'),{recursive:true})
-  if(!release)writeFileSync(join(destination,'framework/zip.mjs'),read(join(docs,'assets/zip.js'))+'\nexport {kitZip}\n')
+  writeFileSync(join(destination,'framework/zip.mjs'),read(join(docs,'assets/zip.js'))+'\nexport {kitZip}\n')
   const hashes={}
   for(const language of ['python','sql']){
     const bytes=readFileSync(join(docs,language,'runtime.js'))
     hashes[language]=createHash('sha256').update(bytes).digest('hex')
   }
   writeFileSync(join(destination,'hashes.js'),'const runtimeHashes='+JSON.stringify(hashes)+', authorPreview='+!release)
-  for(const file of ['portal.css','temas.css','appearance.js','assets/icon.svg','assets/farol.js','assets/dm-sans.woff2','assets/space-grotesk.woff2','runtime-cache.js','python/editor.js','sql/editor.js','python/runner.js','sql/runner.js','python/runtime.js','sql/runtime.js'])
+  for(const file of ['portal.css','temas.css','appearance.js','assets/icon.svg','assets/farol.js','assets/basket.js','assets/dm-sans.woff2','assets/space-grotesk.woff2','runtime-cache.js','python/editor.js','sql/editor.js','python/runner.js','sql/runner.js','python/runtime.js','sql/runtime.js'])
     cpSync(join(docs,file),join(destination,file))
   const csp=read(join(docs,'navegacao.html')).match(/<meta http-equiv="Content-Security-Policy"[^>]+>/)[0]
   writeFileSync(join(destination,'index.html'),read(join(here,'index.html')).replace('<!--CSP-->',csp.replace(/connect-src [^;]+;/,"connect-src 'self' blob:;")))

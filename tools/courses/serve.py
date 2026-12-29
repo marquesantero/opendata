@@ -22,7 +22,18 @@ with TemporaryDirectory() as temp:
         if args.check:
             Thread(target=server.serve_forever, daemon=True).start()
             try:
-                subprocess.run(["node", "tools/sql-web/engine.mjs", url], cwd=ROOT, check=True, timeout=180)
+                old = partial(SimpleHTTPRequestHandler, directory=str(ROOT / "docs"))
+                with ThreadingHTTPServer(("127.0.0.1", 0), old) as portal:
+                    Thread(target=portal.serve_forever, daemon=True).start()
+                    original = f"http://127.0.0.1:{portal.server_port}/navegacao.html"
+                    try:
+                        subprocess.run(["node", "tools/sql-web/equivalence.mjs", url, original],
+                                       cwd=ROOT, check=True, timeout=90)
+                    finally:
+                        portal.shutdown()
+                for suite in ("engine", "migration"):
+                    subprocess.run(["node", f"tools/sql-web/{suite}.mjs", url],
+                                   cwd=ROOT, check=True, timeout=480)
             finally:
                 server.shutdown()
         else:

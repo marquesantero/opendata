@@ -85,9 +85,11 @@ O [plano do motor de cursos](MOTOR.md) detalha a arquitetura, as famílias de co
 
 ### 11 · Migração gradual das aulas
 
-- [ ] 11.1 · Migrar 01.01 completa e conferir explicações, CSVs, quatro verificações, retomada e links. Comparar as duas implementações antes de trocar a rota.
-- [ ] 11.2 · Migrar 02.01 e 03.01 mantendo aquecimento, desafios, feedback e resultados em ambos os idiomas. Conferir bases alternativas e rejeitar respostas fixas quando o objetivo for generalização.
-- [ ] 11.3 · Migrar um laboratório de ingestão com replay, interrupção e reconciliação. Manter alternativas para equipamentos modestos. Somente então definir a ordem dos demais lotes.
+- [x] 11.1 · A [01.01](courses/data-engineering/2026.12/01.01/pt.md) reúne os recibos, a leitura de linhas e colunas, as duas somas e a bilheteria. Quatro perguntas do percurso e duas da prática extra. O [teste de equivalência](tools/sql-web/equivalence.mjs) abre as duas versões locais. O [teste de migração](tools/sql-web/migration.mjs) confere os CSVs byte a byte, as respostas e a retomada na aba.
+- [x] 11.2 · [02.01](courses/data-engineering/2026.12/02.01/pt.md) e [03.01](courses/data-engineering/2026.12/03.01/pt.md) com dez aquecimentos, oito desafios e duas práticas extras. Execução real de Python e SQL nos dois idiomas, entradas alternativas, respostas fixas, erro de caminho, tipos e chaves. As tentativas dos editores das oficinas ficam separadas por idioma.
+- [x] 11.3 · [P05](courses/data-engineering/2026.12/P05/pt.md) com simulação sem interpretador, [kit leve](docs/field/light/PT.md), histórico por evento, conferência do relatório Python, auditoria SQL e registro de plantão. Nove pontos de interrupção. No caso de referência, 21 tentativas, saldo 140 e um conflito. A justificativa exige revisão humana.
+
+A etapa 11 cobre a prévia local. O portal continua atendendo pelas rotas atuais. A comparação automática cobre os códigos iniciais e comportamentos testados. A revisão com alunos e a promoção seguem nas etapas 8 e 14. O [plano de lotes](MOTOR.md#ordem-dos-próximos-lotes) mantém os pré-requisitos da grade completa.
 
 ### 12 · Progresso independente e contas
 

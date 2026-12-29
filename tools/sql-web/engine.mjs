@@ -29,6 +29,8 @@ try{
   await go('pt','01.01')
   assert.equal(requests.filter(x=>x.includes('/content/')).length,3)
   assert(!requests.some(x=>/runtime\.js|runner\.js|02\.01|03\.01|\/en\//.test(x)))
+  await p.selectOption('.stepBar select','4')
+  await check('[data-activity=predict]')
   assert.match(await p.innerText('tfoot'),/320/)
   await click('.switch button')
   assert.match(await p.innerText('tfoot'),/200/)
@@ -42,7 +44,7 @@ try{
   await click('.lang button:last-child')
   await check('html[lang=en] [data-activity=predict] .right')
   assert.match(await p.innerText('tfoot'),/\$200/)
-  assert.match(await p.innerText('.paging span'),/2 of 2/)
+  assert.match(await p.innerText('.paging span'),/2 of 6/)
   await p.evaluate(readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8'))
   const violations=[]
   for(const unit of ['01.01','02.01','03.01','P01']){
@@ -64,6 +66,8 @@ try{
   for(const lang of ['pt','en']){
     for(const [id,solution,expected] of [['02.01','def total(orders):\n    return sum(orders)\nprint(total([120,80]))','200'],['03.01','SELECT id, amount FROM orders WHERE canceled=0 ORDER BY id','1002']]){
       await go(lang,id)
+      await p.selectOption('.stepBar select',id==='02.01'?'10':'8')
+      await check(id==='02.01'?'[data-activity=total]':'[data-activity=paid]')
       if(id==='03.01'){
         if(lang==='pt')await click('th:nth-child(2) button')
         assert.equal(await p.innerText('tbody tr:first-child td:first-child'),'1003')
@@ -139,7 +143,7 @@ try{
   await click('header .galleryLink')
   await check('.sampleList')
   const types=await p.locator('.sampleList a').evaluateAll(list=>list.map(a=>a.dataset.type))
-  assert.equal(types.length,14)
+  assert.equal(types.length,15)
   await p.evaluate(()=>document.documentElement.style.zoom='200%')
   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
   await p.evaluate(()=>document.documentElement.style.zoom='')
@@ -186,6 +190,15 @@ try{
   await check('main > button')
   await click('main > button')
   await check('.editor')
+  await p.goto(base+'#/pt/@blocks/receipt')
+  await click('.gallery a.galleryLink')
+  await check('[data-activity=till]')
+  assert.equal(await p.inputValue('.stepBar select'),'4')
+  await click('.backStep')
+  await check('[data-activity=tickets]')
+  assert.ok(p.url().endsWith('/01.01/step-4'))
+  await p.goto(base+'#/pt/data-engineering/2026.12/01.01/step-6')
+  await check('main > button')
   await p.goto(base+'#/pt/unknown/2026.12/01.01')
   await check('main > button')
   assert(!requests.some(x=>x.includes('unknown')))
@@ -211,5 +224,5 @@ try{
   }
   assert.deepEqual(errors,[])
   assert.equal(violations.length,0)
-  console.log('Engine · four practices · 14 gallery samples per language · three test cases per runtime · PT/EN · SQL and Python workers · themes, 320–1180 px, keyboard, axe, on-demand loading, retry and no external requests OK')
+  console.log('Engine · five practices · 15 gallery samples per language · three test cases per runtime · PT/EN · SQL and Python workers · themes, 320–1180 px, keyboard, axe, on-demand loading, retry and no external requests OK')
 }finally{await browser.close()}

@@ -1,4 +1,44 @@
 {
+  "python-warm-1": {
+    "type": "lab",
+    "preset": "python-warm-1"
+  },
+  "python-warm-2": {
+    "type": "lab",
+    "preset": "python-warm-2"
+  },
+  "python-warm-3": {
+    "type": "lab",
+    "preset": "python-warm-3"
+  },
+  "python-warm-4": {
+    "type": "lab",
+    "preset": "python-warm-4"
+  },
+  "python-warm-5": {
+    "type": "lab",
+    "preset": "python-warm-5"
+  },
+  "python-warm-6": {
+    "type": "lab",
+    "preset": "python-warm-6"
+  },
+  "python-1": {
+    "type": "lab",
+    "preset": "python-1"
+  },
+  "python-2": {
+    "type": "lab",
+    "preset": "python-2"
+  },
+  "python-3": {
+    "type": "lab",
+    "preset": "python-3"
+  },
+  "python-4": {
+    "type": "lab",
+    "preset": "python-4"
+  },
   "total": {
     "type": "python",
     "function": "total",

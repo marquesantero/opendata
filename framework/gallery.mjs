@@ -3,6 +3,7 @@ import {registry} from './registry.mjs'
 import {el,link,button,status} from './dom.mjs'
 
 const names={
+  lab:['Oficina guiada','Guided workshop'],
   chart:['Gráfico e tabela','Chart and table'],compare:['Conciliação','Reconciliation'],threshold:['Simulador de threshold','Threshold simulator'],
   receipt:['Recibo interativo','Interactive receipt'],dataset:['Tabela de dados','Data table'],
   python:['Python com testes','Python with tests'],sql:['SQL com testes','SQL with tests'],
@@ -47,7 +48,7 @@ export async function gallery({type='chart',lang,t,signal,load}){
   const aside=el('aside','sampleRail',el('strong','courseName',t('Componentes','Components')),picker,filter,notice,nav)
   const title=label(type)
   const demo=module.mount(part,{lang,t,signal,state:{},report(){}})
-  const original=link(t('Abrir na prática','View in lesson')+' ↗','#/'+lang+'/'+info.key+'/'+info.unit,'galleryLink')
+  const original=link(t('Abrir na prática','View in lesson')+' ↗','#/'+lang+'/'+info.key+'/'+info.unit+(info.step?'/step-'+info.step:''),'galleryLink')
   const code=el('details','sourceView',el('summary','',t('Como usar na aula','Use in a lesson')))
   function snippet(filename,body){
     const copied=status()

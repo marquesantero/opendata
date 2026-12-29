@@ -4,6 +4,8 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {build,lesson,compileCourse} from './build.mjs'
 import {createUnit} from './new.mjs'
+import {simulate} from '../../framework/components/replay.mjs'
+import {resolveLab} from './labs.mjs'
 import {registry} from '../../framework/registry.mjs'
 
 const root=mkdtempSync(join(tmpdir(),'od-test-'))
@@ -16,6 +18,22 @@ try{
   }
   assert.deepEqual(types,new Set(registry.keys()))
   for(const loader of registry.values())assert.equal(typeof (await loader()).mount,'function')
+  assert.throws(()=>lesson(':::demo',{demo:{type:'lab',preset:'../untrusted'}},'pt'),/desconhecido/)
+  for(const lang of ['pt','en']){
+    const {events}=resolveLab('incident',lang)
+    const {reference}=resolveLab('replay',lang)
+    assert.deepEqual(simulate(events,[5,8,8]),reference)
+    assert.equal(simulate(events,[3]).balance,200)
+    assert.equal(simulate(events,[5,8,8],true).balance,145)
+    for(let n=0;n<=8;n++){
+      const report=simulate(events,[n,8,8])
+      assert.deepEqual(report.state,reference.state)
+      assert.equal(report.balance,140)
+      assert.equal(report.history.length,n+16)
+      assert.equal(report.quarantine.length,1)
+      assert.equal(report.quarantine[0].line_no,7)
+    }
+  }
   const path='courses/data-engineering/2026.12'
   const manifest=JSON.parse(readFileSync(path+'/course.json'))
   const second=join(root,'test-course','2026.12')

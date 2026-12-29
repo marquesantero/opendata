@@ -15,7 +15,7 @@
     "pt": "Nenhum. Use um navegador atualizado.",
     "en": "No prior experience needed. Use a modern browser."
   },
-  "minutes": 30,
+  "minutes": 185,
   "units": [
     {
       "id": "01.01",
@@ -25,11 +25,12 @@
       },
       "requires": [],
       "status": "review",
-      "minutes": 5,
+      "minutes": 20,
       "criteria": {
-        "pt": "Reconhecer o valor repetido e prever a soma por item.",
-        "en": "Identify the repeated amount and predict the item total."
-      }
+        "pt": "Distinguir pedido e item, explicar a diferença no caixa e aplicar a mesma lógica na bilheteria.",
+        "en": "Tell orders from items, explain the discrepancy and apply the same reasoning at the box office."
+      },
+      "guided": true
     },
     {
       "id": "02.01",
@@ -41,11 +42,12 @@
         "01.01"
       ],
       "status": "review",
-      "minutes": 7,
+      "minutes": 50,
       "criteria": {
-        "pt": "Somar os pedidos em três cenários e preservar preços iguais.",
-        "en": "Sum orders in three scenarios and keep equal prices."
-      }
+        "pt": "Calcular preços, localizar arquivos e escrever uma mensagem de erro útil.",
+        "en": "Calculate prices, locate files and write a useful error message."
+      },
+      "guided": true
     },
     {
       "id": "03.01",
@@ -57,11 +59,12 @@
         "01.01"
       ],
       "status": "review",
-      "minutes": 8,
+      "minutes": 45,
       "criteria": {
-        "pt": "Filtrar cancelamentos em três lotes e ordenar as cláusulas.",
-        "en": "Filter canceled orders in three batches and arrange the clauses."
-      }
+        "pt": "Consultar vendas, preservar os zeros do código da loja e corrigir duas violações de chave.",
+        "en": "Query sales, preserve leading zeros in store codes and fix two key violations."
+      },
+      "guided": true
     },
     {
       "id": "P01",
@@ -77,6 +80,24 @@
       "criteria": {
         "pt": "Localizar as divergências e justificar quando bloquear o lote.",
         "en": "Find the discrepancies and explain when to hold the batch."
+      }
+    },
+    {
+      "id": "P05",
+      "title": {
+        "pt": "O lote que chegou duas vezes",
+        "en": "The batch that arrived twice"
+      },
+      "status": "review",
+      "requires": [
+        "02.01",
+        "03.01"
+      ],
+      "guided": true,
+      "minutes": 60,
+      "criteria": {
+        "pt": "Retomar após uma queda e auditar o saldo, as tentativas e o conflito antes de liberar o lote.",
+        "en": "Recover from a crash and audit the balance, attempts and conflict before releasing the batch."
       }
     }
   ],

@@ -29,7 +29,8 @@ function checks(b){
     'assert _actual == '+c.expected+', "'+i+'|" + repr(_actual)'
   ].join('\n')).join('\n')
 }
-export function mount(b,{t,state,signal,report,lang}){
+export function mount(b,ctx){
+  const {t,state,signal,report,lang}=ctx
   const python=b.type==='python',title=python?'Python':'SQL'
   const field=el('textarea'),host=el('div','codeSurface')
   const out=el('pre','terminal'),message=status(),results=el('div','testCases')
@@ -63,6 +64,10 @@ export function mount(b,{t,state,signal,report,lang}){
     out.hidden=!out.textContent
     results.replaceChildren()
     message.replaceChildren()
+    if(b.kind){
+      if(state.comment)feedback(message,state.passed,state.comment,t)
+      return
+    }
     if(!state.cases)return
     const failed=state.cases.findIndex(c=>!c.pass)
     const help=state.error?advice(state.error,t):failed>0?b.cases[failed-1].hint:b.hint
@@ -83,13 +88,24 @@ export function mount(b,{t,state,signal,report,lang}){
   }
   function change(value){
     if(value===(state.source??b.starter))return
-    interrupt()
     state.source=value
+    invalidate()
+  }
+  function invalidate(){
+    interrupt()
+    if(b.preset==='replay'){
+      const audit=ctx.records.get('audit:'+lang)
+      if(audit){audit.passed=false;delete audit.comment;delete audit.output}
+    }
+    delete state.artifact
+    delete state.comment
     delete state.output
     delete state.cases
     report(false)
     draw()
   }
+  state.invalidate=invalidate
+  signal.addEventListener('abort',()=>{delete state.invalidate},{once:true})
   field.value=state.source??b.starter
   field.spellcheck=false
   field.rows=Math.max(5,b.starter.split('\n').length+1)
@@ -130,6 +146,16 @@ export function mount(b,{t,state,signal,report,lang}){
     try{
       await prepare(b.type+'/runner.js')
       if(!active())return
+      if(b.kind){
+        const {evaluate}=await import('./evaluate.mjs')
+        if(!active())return
+        const result=await evaluate(b,ctx,source,active,stop=>{cancel=stop})
+        if(!active())return
+        Object.assign(state,result)
+        report(result.passed)
+        draw()
+        return
+      }
       const cases=[]
       let output='',error=''
       if(python){
@@ -181,5 +207,5 @@ export function mount(b,{t,state,signal,report,lang}){
   }
   draw()
   enhance()
-  return el('section','editor',el('h2','',b.title),el('div','editorTools',el('strong','',title),mode),host,el('div','options',run,stop,reset),out,message,results,hint)
+  return el('section','editor',...(b.title?[el('h2','',b.title)]:[]),el('div','editorTools',el('strong','',title),mode),host,el('div','options',run,stop,reset),out,message,results,hint)
 }

@@ -1,4 +1,36 @@
 {
+  "sql-warm-1": {
+    "type": "lab",
+    "preset": "sql-warm-1"
+  },
+  "sql-warm-2": {
+    "type": "lab",
+    "preset": "sql-warm-2"
+  },
+  "sql-warm-3": {
+    "type": "lab",
+    "preset": "sql-warm-3"
+  },
+  "sql-warm-4": {
+    "type": "lab",
+    "preset": "sql-warm-4"
+  },
+  "sql-1": {
+    "type": "lab",
+    "preset": "sql-1"
+  },
+  "sql-2": {
+    "type": "lab",
+    "preset": "sql-2"
+  },
+  "sql-3": {
+    "type": "lab",
+    "preset": "sql-3"
+  },
+  "sql-4": {
+    "type": "lab",
+    "preset": "sql-4"
+  },
   "orders": {
     "resource": "orders@1"
   },

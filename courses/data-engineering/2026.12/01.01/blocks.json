@@ -1,25 +1,253 @@
 {
-  "till":{
-    "type":"receipt","store":{"pt":"Loja Farol","en":"Farol Store"},
-    "orders":[
-      {"code":"1001","amount":120,"items":[{"pt":"Livro","en":"Book"},{"pt":"Caderno","en":"Notebook"}]},
-      {"code":"1002","amount":80,"items":[{"pt":"Mochila","en":"Backpack"}]}
+  "basket": {
+    "type": "lab",
+    "preset": "basket"
+  },
+  "checkout": {
+    "type": "choice",
+    "title": {
+      "pt": "Quantas vezes a Ana passou pelo caixa?",
+      "en": "How many times did Ana check out?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Uma vez",
+          "en": "Once"
+        },
+        "feedback": {
+          "pt": "Os dois produtos estão no recibo 1001.",
+          "en": "Both products appear on receipt 1001."
+        }
+      },
+      {
+        "label": {
+          "pt": "Duas vezes",
+          "en": "Twice"
+        },
+        "feedback": {
+          "pt": "Você contou os produtos. Veja quantos recibos têm o nome da Ana.",
+          "en": "You counted products. How many receipts have Ana’s name on them?"
+        }
+      }
     ]
   },
-  "repeat":{
-    "type":"choice","title":{"pt":"De onde veio a diferença?","en":"Where did the difference come from?"},
-    "options":[
-      {"label":{"pt":"A loja recebeu dois pagamentos de R$ 120.","en":"The store received two $120 payments."},"feedback":{"pt":"Confira o recibo. Há um só pagamento pelo pedido 1001. O que mudou quando você abriu os itens?","en":"Check the receipt. There’s only one payment for order 1001. What changed when you showed the items?"}},
-      {"label":{"pt":"O relatório repetiu o total do pedido 1001.","en":"The report repeated the total for order 1001."},"feedback":{"pt":"Livro e caderno são do mesmo pedido. As duas linhas mostram quanto a pessoa pagou pela compra inteira.","en":"The book and notebook belong to the same order. Both rows show what the customer paid for the whole purchase."}}
-    ],"correct":1
+  "rows": {
+    "type": "lab",
+    "preset": "rows"
   },
-  "predict":{
-    "type":"number","title":{"pt":"Se o erro continuar, que total aparecerá no relatório por item?","en":"If the mistake continues, what total will the item report show?"},
-    "expected":440,"hint":{"pt":"Agora são três linhas de 120 e uma de 80. Digite só o número.","en":"There are now three rows of 120 and one of 80. Enter just the number."},
-    "feedback":{"pt":"O relatório mostra 3 × 120 + 80 = 440. O caixa ainda tem R$ 200.","en":"The report shows 3 × 120 + 80 = 440. The till still has $200."}
+  "downloads": {
+    "type": "lab",
+    "preset": "downloads"
   },
-  "grain":{
-    "type":"reveal","title":{"pt":"Como a equipe de dados chama isso?","en":"What does the data team call this?"},
-    "body":{"pt":"A granularidade descreve o que uma linha representa. Para somar o valor dos pedidos, use uma linha por pedido. Dois pedidos diferentes podem ter o mesmo preço.","en":"Grain describes what one row represents. To add up order totals, use one row per order. Two separate orders can have the same price."}
+  "amounts": {
+    "type": "lab",
+    "preset": "amounts"
+  },
+  "equal": {
+    "type": "choice",
+    "title": {
+      "pt": "Dois pedidos diferentes custam R$ 60 cada. Quanto entrou no caixa?",
+      "en": "Two separate orders cost $60 each. How much came in?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "R$ 60",
+          "en": "$60"
+        },
+        "feedback": {
+          "pt": "O preço se repete, mas os pedidos têm códigos diferentes.",
+          "en": "The prices match, but the order IDs are different."
+        }
+      },
+      {
+        "label": {
+          "pt": "R$ 120",
+          "en": "$120"
+        },
+        "feedback": {
+          "pt": "Conte cada pedido uma vez. Os dois clientes pagaram.",
+          "en": "Count each order once. Both customers paid."
+        }
+      }
+    ]
+  },
+  "tickets": {
+    "type": "lab",
+    "preset": "tickets"
+  },
+  "bookings": {
+    "type": "choice",
+    "title": {
+      "pt": "Quantas reservas foram feitas?",
+      "en": "How many bookings were made?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "Além de F8 e F9, procure o código da última linha.",
+          "en": "Besides F8 and F9, check the code on the last row."
+        }
+      },
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "feedback": {
+          "pt": "F8 inclui dois lugares. F9 e G2 têm um cada.",
+          "en": "F8 covers two seats. F9 and G2 cover one each."
+        }
+      },
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "feedback": {
+          "pt": "Você contou os ingressos. F8 aparece duas vezes.",
+          "en": "You counted tickets. F8 appears twice."
+        }
+      }
+    ]
+  },
+  "revenue": {
+    "type": "choice",
+    "title": {
+      "pt": "Que conta dá a receita da bilheteria?",
+      "en": "Which calculation gives ticket revenue?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "3 × R$ 30",
+          "en": "3 × $30"
+        },
+        "feedback": {
+          "pt": "Cada assento tem seu preço, mesmo quando a reserva é uma só.",
+          "en": "Each seat has a price even when two share a booking."
+        }
+      },
+      {
+        "label": {
+          "pt": "4 × R$ 30",
+          "en": "4 × $30"
+        },
+        "feedback": {
+          "pt": "São R$ 120. Como o preço é por ingresso, entram as quatro linhas.",
+          "en": "That’s $120. The price is per ticket, so all four rows count."
+        }
+      }
+    ]
+  },
+  "reflection": {
+    "type": "reveal",
+    "title": {
+      "pt": "E se a Ana levar dois livros iguais?",
+      "en": "What if Ana buys two identical books?"
+    },
+    "body": {
+      "pt": "Em pedidos, a compra ocupa uma linha. Em itens, a loja pode registrar duas linhas ou uma só com quantidade 2. Confira se o preço é por unidade ou já inclui as duas. É isso que você investiga ao perguntar qual é a granularidade da tabela.",
+      "en": "The purchase takes one row in orders. In items, the store could record two rows or one row with a quantity of 2. Check whether the price is per copy or covers both. That’s what you investigate when you ask about the grain of a table."
+    }
+  },
+  "till": {
+    "type": "receipt",
+    "store": {
+      "pt": "Loja Farol",
+      "en": "Farol Store"
+    },
+    "orders": [
+      {
+        "code": "1001",
+        "amount": 120,
+        "items": [
+          {
+            "pt": "Livro",
+            "en": "Book"
+          },
+          {
+            "pt": "Estojo",
+            "en": "Pencil case"
+          }
+        ]
+      },
+      {
+        "code": "1002",
+        "amount": 80,
+        "items": [
+          {
+            "pt": "Mochila",
+            "en": "Backpack"
+          }
+        ]
+      }
+    ]
+  },
+  "repeat": {
+    "type": "choice",
+    "title": {
+      "pt": "De onde veio a diferença?",
+      "en": "Where did the difference come from?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "A loja recebeu dois pagamentos de R$ 120.",
+          "en": "The store received two $120 payments."
+        },
+        "feedback": {
+          "pt": "Confira o recibo. Há um só pagamento pelo pedido 1001. O que mudou quando você abriu os itens?",
+          "en": "Check the receipt. There’s only one payment for order 1001. What changed when you showed the items?"
+        }
+      },
+      {
+        "label": {
+          "pt": "O relatório repetiu o total do pedido 1001.",
+          "en": "The report repeated the total for order 1001."
+        },
+        "feedback": {
+          "pt": "Livro e estojo são do mesmo pedido. As duas linhas mostram quanto a pessoa pagou pela compra inteira.",
+          "en": "The book and pencil case belong to the same order. Both rows show what the customer paid for the whole purchase."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "predict": {
+    "type": "number",
+    "title": {
+      "pt": "Se o erro continuar, que total aparecerá no relatório por item?",
+      "en": "If the mistake continues, what total will the item report show?"
+    },
+    "expected": 440,
+    "hint": {
+      "pt": "Agora são três linhas de 120 e uma de 80. Digite só o número.",
+      "en": "There are now three rows of 120 and one of 80. Enter just the number."
+    },
+    "feedback": {
+      "pt": "O relatório mostra 3 × 120 + 80 = 440. O caixa ainda tem R$ 200.",
+      "en": "The report shows 3 × 120 + 80 = 440. The till still has $200."
+    }
+  },
+  "grain": {
+    "type": "reveal",
+    "title": {
+      "pt": "Como a equipe de dados chama isso?",
+      "en": "What does the data team call this?"
+    },
+    "body": {
+      "pt": "A granularidade descreve o que uma linha representa. Para somar o valor dos pedidos, use uma linha por pedido. Dois pedidos diferentes podem ter o mesmo preço.",
+      "en": "Grain describes what one row represents. To add up order totals, use one row per order. Two separate orders can have the same price."
+    }
   }
 }

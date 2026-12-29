@@ -26,7 +26,7 @@ function navigation(lang,t){
   header.replaceChildren(brand,el('span','preview',t('Prévia do curso','Course preview')),el('div','tools',theme,languages))
   if(authorPreview)header.insertBefore(link(t('Componentes','Components'),'#/'+lang+'/@blocks/chart','galleryLink'),header.lastChild)
 }
-function sidebar(index,unit,base,t){
+function sidebar(index,unit,base,t,lang){
   const art=el('div','shore')
   // The lighthouse is a fixed, trusted illustration from the portal.
   art.append(new DOMParser().parseFromString(coast(),'image/svg+xml').documentElement)
@@ -50,10 +50,16 @@ function sidebar(index,unit,base,t){
   rail.append(toggle,nav,el('p','notice',t('Suas tentativas ficam nesta página até você recarregá-la.','Your attempts stay on this page until you reload it.')))
   const u=index.units.find(u=>u.id===unit)
   if(u.criteria)rail.append(el('details','goals',el('summary','',t('Objetivo','Goal')+' · '+u.minutes+' min'),el('p','',u.criteria)))
+  if(u.reference){
+    const a=link(t('Abrir a aula no portal ↗','Open in the portal ↗'),'https://marquesantero.github.io/opendata/rc/#/'+lang+'/grade/'+unit,'portalLink')
+    a.target='_blank'
+    a.rel='noopener noreferrer'
+    rail.append(a)
+  }
   return rail
 }
 
-async function render(){
+async function render(reuse){
   controller?.abort()
   controller=new AbortController()
   const {signal}=controller
@@ -82,33 +88,70 @@ async function render(){
     }
     const catalog=await load('catalog',true)
     const entry=course?catalog.find(c=>c.id===course&&c.edition===edition):catalog[0]
-    if(!entry||extra.length||(!course&&(edition||unit)))throw Error('Course unavailable')
+    if(!entry||extra.length>1||(!course&&(edition||unit)))throw Error('Course unavailable')
     const prefix=entry.id+'/'+entry.edition+'/'
     const index=await load(prefix+'index',true)
     const pos=unit?index.units.findIndex(u=>u.id===unit):0
     if(pos<0)throw Error('Unit unavailable')
     const current=index.units[pos]
     const base='#/'+lang+'/'+prefix
-    const parts=await load(prefix+current.id)
-    const modules=await Promise.all(parts.map(b=>registry.get(b.type)()))
+    const parts=Array.isArray(reuse)?reuse:await load(prefix+current.id)
     if(signal.aborted)return
-    const rail=sidebar(index,current.id,base,t)
+    const rail=sidebar(index,current.id,base,t,lang)
     const article=el('article','lesson',el('h1','',current.title))
     const session=JSON.stringify([entry.id,entry.edition,current.id])
     if(!sessions.has(session))sessions.set(session,new Map())
     const records=sessions.get(session)
-    const checks=parts.filter(b=>['choice','number','order','sql','python','compare'].includes(b.type))
+    const steps=[]
+    for(const block of parts){
+      if(!steps.length||current.guided&&block.type==='heading')steps.push([])
+      steps.at(-1).push(block)
+    }
+    if(extra.length){
+      const match=/^step-([1-9][0-9]*)$/.exec(extra[0])
+      const requested=match?Number(match[1])-1:-1
+      if(!current.guided||!steps[requested])throw Error('Step unavailable')
+      records.set('@step',requested)
+    }
+    const step=records.get('@step')??0
+    const shown=steps[step]
+    const modules=await Promise.all(shown.map(b=>registry.get(b.type)()))
+    if(signal.aborted)return
+    const checks=parts.filter(b=>b.assessed||['choice','number','order','sql','python','compare'].includes(b.type))
     const count=el('span','')
+    const recordKey=b=>b.kind?b.id+':'+lang:b.id
+    const passed=b=>records.get(recordKey(b))?.passed
+    const picker=el('select')
     function update(){
-      const n=checks.filter(b=>records.get(b.id)?.passed).length
+      const n=checks.filter(passed).length
       count.textContent=t(n+' de '+checks.length+' desafios resolvidos',n+' of '+checks.length+' challenges solved')
       if(checks.length===1)count.textContent=t(n?'Desafio resolvido':'1 desafio para resolver',n?'Challenge solved':'1 challenge to solve')
       count.hidden=!checks.length
+      if(current.guided)steps.forEach((blocks,i)=>{
+        const tasks=blocks.filter(b=>checks.includes(b))
+        const done=tasks.length&&tasks.every(passed)
+        picker.options[i].textContent=(done?'✓ ':'')+(i+1)+' · '+blocks[0].body
+      })
     }
-    parts.forEach((block,i)=>{
-      if(block.id&&!records.has(block.id))records.set(block.id,{})
-      const state=records.get(block.id)
-      const context={lang,t,signal,state,report(pass){if(!signal.aborted){state.passed=pass;update()}}}
+    function openStep(i){
+      if(extra.length)history.replaceState(null,'',base+current.id+'/step-'+(i+1))
+      records.set('@step',i)
+      render(parts)
+    }
+    if(current.guided){
+      picker.setAttribute('aria-label',t('Etapa da aula','Lesson step'))
+      steps.forEach((_,i)=>picker.add(new Option('',String(i))))
+      picker.value=String(step)
+      picker.onchange=()=>openStep(Number(picker.value))
+      const track=el('div','stepTrack')
+      for(let i=0;i<steps.length;i++)track.append(el('span',i===step?'here':i<step?'earlier':''))
+      article.append(el('div','stepBar',picker,el('span','',t('Etapa ','Step ')+(step+1)+' / '+steps.length),track))
+    }
+    shown.forEach((block,i)=>{
+      const key=recordKey(block)
+      if(block.id&&!records.has(key))records.set(key,{})
+      const state=records.get(key)
+      const context={lang,t,signal,state,records,report(pass){if(!signal.aborted){state.passed=pass;update()}}}
       const node=modules[i].mount(block,context)
       if(block.id)node.dataset.activity=block.id
       article.append(node)
@@ -116,8 +159,24 @@ async function render(){
     update()
     const bottom=el('div','paging',count)
     const next=index.units[pos+1]
-    if(next)bottom.append(link(next.title+' →',base+next.id,'btn'))
+    if(step)bottom.prepend(button(t('← Voltar','← Back'),()=>openStep(step-1),'backStep'))
+    if(step+1<steps.length)bottom.append(button(t('Continuar →','Continue →'),()=>openStep(step+1),'btn'))
+    else if(next)bottom.append(link(next.title+' →',base+next.id,'btn'))
     else bottom.append(link(t('Voltar ao início','Back to the start'),base+index.units[0].id,'btn'))
+    const ref=current.reference
+    if(ref){
+      const related=(label,id)=>{
+        const a=link(label+' ↗','https://marquesantero.github.io/opendata/rc/#/'+lang+'/grade/'+id,'portalLink')
+        a.target='_blank'
+        a.rel='noopener noreferrer'
+        return a
+      }
+      const details=el('details','reveal',el('summary','',t('Para praticar e revisar','Practice and review')))
+      for(const value of [ref.goal,ref.practice,ref.challenge,ref.criteria])details.append(el('p','',value))
+      for(const id of ref.previous)details.append(related(t('Antes desta aula · ','Before this lesson · ')+id,id))
+      if(ref.next)details.append(related(ref.next.id+' · '+ref.next.title,ref.next.id))
+      article.append(details)
+    }
     article.append(bottom)
     if(catalog.length>1){
       const select=el('select')

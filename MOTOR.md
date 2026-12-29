@@ -2,7 +2,7 @@
 
 Plano de reestruturação · 28/12/2026 · [Roadmap](ROADMAP.md) · [Pesquisa de produto](docs/oferta-de-cursos.md) · [Arquitetura de contas](ARQUITETURA.md)
 
-A [prévia de autoria](tools/courses/README.md) já contém quatro recortes, uma galeria de 14 componentes e geração de rascunhos em dois idiomas. As [evidências e pendências](ROADMAP.md#10--autoria-revisão-e-componentes-reutilizáveis) separam as entregas desta etapa das capacidades planejadas.
+A [prévia local](tools/courses/README.md) reúne três aulas guiadas, um projeto de ingestão, uma prática de conciliação e 15 tipos de bloco na galeria bilíngue. O [roadmap](ROADMAP.md#11--migração-gradual-das-aulas) registra as verificações e as condições para substituir as rotas atuais.
 
 ## O que muda para quem ensina e para quem estuda
 
@@ -56,3 +56,15 @@ Cada família deve ter uma amostra pequena, testes em PT e EN, temas claro, escu
 **14 · Conversão e publicação.** Migrar as áreas em lotes com evidência de equivalência. Repetir as verificações da candidata, orçamento e observações com participantes antes da promoção. Voltar à versão estática anterior ou restaurar o adaptador da unidade se falhar. Não reescrever históricos no rollback. Retirar código duplicado somente após conferir todos os consumidores.
 
 **15 · Nova oferta.** Exigir objetivo independente, dados, projeto, critérios e responsável editorial. Validar com uma segunda autoria sem editar o núcleo. Nenhuma oferta fictícia no catálogo público. Reavaliar filtros e formações quando houver demanda observada.
+
+## Ordem dos próximos lotes
+
+A amostra de revisão deixa o autor abrir cada unidade diretamente. Os pré-requisitos no manifesto organizam apenas essa amostra. Em cada aula, os links do portal apontam para a sequência integral. Para a conversão da etapa 14, siga os requisitos da grade publicada.
+
+1. **Fundamentos e P01.** Migrar 01.02 a 01.06 e o projeto de entregas. Reservar o ID P01 para esse projeto. Transferir a prática de conciliação usada na prévia para uma atividade complementar com identidade própria antes de vincular progresso real.
+2. **Programação e SQL.** Completar as áreas 02 e 03 com P02 e P03. Conferir execução local, arquivos, editor, reabertura e os casos alternativos.
+3. **Modelagem, ingestão e processamento.** Converter 04, 05 e 06 com seus projetos. Reintegrar P05 depois de 05.06. Conferir contratos, replay e paridade dos kits leves e distribuídos.
+4. **Operação e governança.** Converter 07, 08 e 09 com os respectivos projetos, depois 10. Preservar as dependências entre incidentes, qualidade, acesso e custos.
+5. **Arquitetura e entrega.** Converter 11 e 12, os projetos finais e as extensões. Conferir os 78 itens essenciais e as oito extensões separadamente.
+
+Em cada lote, comparar as atividades nas duas línguas, revisar as justificativas com uma pessoa, conferir a navegação e executar os kits. Manter o endereço atual como alternativa até a aprovação. O [adaptador de compilação](tools/courses/labs.mjs) lê fontes conhecidas do portal durante a transição. Antes de remover uma delas, transferir os dados para a edição e repetir os testes com a mesma referência.
