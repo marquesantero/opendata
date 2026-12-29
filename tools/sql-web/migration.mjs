@@ -98,6 +98,16 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
       for(const [i,answer] of solutions.entries()){
         await step(i,kind+'-warm-'+(i+1))
         await p.waitForSelector('.cm-editor')
+        // Check the computed value, including alternate inputs, without
+        // prescribing a variable for an intermediate result.
+        if(kind==='python'&&i===2){
+          await solve('total=50\nprint(0 if total==50 else 8)',false)
+          await solve('total=50\nprint(0 if total>=50 else 8)')
+        }
+        if(kind==='python'&&i===3){
+          await solve('sales=[12,18,7]\nprint(37)',false)
+          await solve('sales=[12,18,7]\nprint(sum(sales))')
+        }
         await solve(answer)
       }
       for(let n=1;n<=4;n++){

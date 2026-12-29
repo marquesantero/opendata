@@ -20,6 +20,9 @@ try{
    }else if(res.kind!=='result'||!SqlCourse.matches(expected,res.result,sql,item)){
     throw Error(sql+'\n'+JSON.stringify(res).slice(0,300)+'\n'+JSON.stringify(expected))
    }
+   if(res.kind==='result'&&new Set(res.result.columns).size!==res.result.columns.length){
+    throw Error('Ambiguous result headers: '+res.result.columns.join(', ')+'\n'+sql)
+   }
    count++
   }
   for(const language of [0,1]){

@@ -55,7 +55,7 @@ with TemporaryDirectory() as temp:
                     ("course-bikes", "course-progress"),
                     ("engine", "course-learning", "course-watch"),
                     ("course-catalog", "course-python", "migration"),
-                    ("course-workshops", "course-rehearsal"),
+                    ("course-workshops", "course-rehearsal", "course-questions"),
                     ("course-logic", "course-algorithm", "course-collections"),
                 )
                 for i, group_suites in enumerate(suites):
@@ -63,7 +63,7 @@ with TemporaryDirectory() as temp:
                         continue
                     for suite in group_suites:
                         subprocess.run(["node", f"tools/sql-web/{suite}.mjs", url],
-                                       cwd=ROOT, check=True, timeout=480)
+                                       cwd=ROOT, check=True, timeout=720 if suite == "course-python" else 480)
                 for i, group in enumerate(("F01", "F04", "F07", "F10"), start=1):
                     if args.shard not in (None, i):
                         continue

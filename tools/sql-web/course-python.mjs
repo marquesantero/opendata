@@ -93,7 +93,6 @@ try{
           const spec=[part.starter,part.expected,part.function,part.cases?.map(c=>[c.input,c.expected])]
           if(lang==='en'){
             assert.deepEqual(spec,tested.get(key),key)
-            if(!['01.01/edit','P03/export'].includes(key))continue
           }else tested.set(key,spec)
           await block.locator('.cm-editor').waitFor()
           await block.locator('.editorTools button').click()
@@ -103,6 +102,8 @@ try{
             assert.equal(await block.locator('.matched').count(),1)
           }
           await run(solution,true,key)
+          assert.equal(await block.locator('.response.right').textContent(),
+            (lang==='pt'?'Isso mesmo. ':'That’s right. ')+part.feedback,lang+' '+key)
           assert.equal(await block.locator('.matched').count(),1+(part.cases?.length??0))
         }else continue
         await block.locator('.right').waitFor()
