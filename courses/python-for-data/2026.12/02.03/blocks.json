@@ -1,0 +1,96 @@
+{
+  "visits": {
+    "resource": "visits@1"
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas visitas trouxeram pelo menos uma caixa?",
+      "en": "How many visits brought at least one box?"
+    },
+    "expected": 4,
+    "hint": {
+      "pt": "Desconte a visita com zero caixas.",
+      "en": "Exclude the visit with zero boxes."
+    },
+    "feedback": {
+      "pt": "Queremos contar visitas com carga. Somar as caixas responderia outra pergunta.",
+      "en": "We want visits with a load. Adding the boxes would answer a different question."
+    }
+  },
+  "trace": {
+    "type": "python",
+    "title": {
+      "pt": "Execute para acompanhar os cinco valores",
+      "en": "Run to trace all five values"
+    },
+    "starter": "boxes = [8, 0, 6, 3, 2]\nfor n in boxes:\n    print(n)",
+    "expected": "8\n0\n6\n3\n2",
+    "hint": {
+      "pt": "Verifique os dois-pontos e os quatro espaços antes de print.",
+      "en": "Check the colon and the four spaces before print."
+    },
+    "feedback": {
+      "pt": "Cada linha da saída corresponde a uma volta. O zero também passou pelo laço.",
+      "en": "Each line of output is one pass. The zero went through the loop too."
+    }
+  },
+  "count": {
+    "type": "python",
+    "title": {
+      "pt": "Conte as visitas com quantidade positiva",
+      "en": "Count visits with a positive quantity"
+    },
+    "starter": "boxes = [8, 0, 6, 3, 2]\ncount = 0\nfor n in boxes:\n    if n > 0:\n        count = count + n\nprint(count)",
+    "expected": "4",
+    "hint": {
+      "pt": "Adicionar n soma as caixas. Quanto vale uma visita?",
+      "en": "Adding n sums the boxes. How much is one visit worth?"
+    },
+    "feedback": {
+      "pt": "Ao longo do laço, o contador passou por 1, 1, 2, 3 e 4.",
+      "en": "The counter went through 1, 1, 2, 3 and 4."
+    }
+  },
+  "solve-count": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Use count = count + 1. Mantenha o último print fora do laço.",
+      "en": "Use count = count + 1. Keep the last print outside the loop."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual sequência você anotou?",
+      "en": "Which sequence did you get?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "0, 2, 2, 11",
+          "en": "0, 2, 2, 11"
+        },
+        "feedback": {
+          "pt": "Isso é a soma acumulada de caixas.",
+          "en": "That is the running total of boxes."
+        }
+      },
+      {
+        "label": {
+          "pt": "0, 1, 1, 2",
+          "en": "0, 1, 1, 2"
+        },
+        "feedback": {
+          "pt": "O contador sobe uma vez para 2 e outra para 9.",
+          "en": "The counter rises once for 2 and once for 9."
+        }
+      }
+    ]
+  }
+}

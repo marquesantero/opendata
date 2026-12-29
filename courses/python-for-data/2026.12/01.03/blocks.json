@@ -1,0 +1,139 @@
+{
+  "codes": {
+    "type": "dataset",
+    "title": {
+      "pt": "Dois pontos distintos",
+      "en": "Two different collection points"
+    },
+    "columns": [
+      "hub",
+      "boxes"
+    ],
+    "rows": [
+      [
+        "007",
+        "8"
+      ],
+      [
+        "7",
+        "6"
+      ]
+    ]
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual campo perderia informação se apagássemos os zeros à esquerda?",
+      "en": "Which field would lose information if we dropped leading zeros?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "hub",
+          "en": "hub"
+        },
+        "feedback": {
+          "pt": "007 e 7 identificam locais diferentes. Guarde os dois códigos como texto.",
+          "en": "007 and 7 identify different locations. Keep both codes as text."
+        }
+      },
+      {
+        "label": {
+          "pt": "boxes",
+          "en": "boxes"
+        },
+        "feedback": {
+          "pt": "A quantidade é usada em contas. O código distingue os locais.",
+          "en": "We use the quantity for arithmetic. The code distinguishes locations."
+        }
+      }
+    ]
+  },
+  "convert": {
+    "type": "python",
+    "title": {
+      "pt": "Some os dois textos como números",
+      "en": "Add the two strings as numbers"
+    },
+    "starter": "a = \"8\"\nb = \"6\"\nprint(a + b)",
+    "expected": "14",
+    "hint": {
+      "pt": "Converta cada parcela antes de somar. Converter 86 depois da junção já seria tarde.",
+      "en": "Convert each part before adding. Converting 86 after joining the text would be too late."
+    },
+    "feedback": {
+      "pt": "Os dois números agora entram na soma. Os códigos dos pontos ficaram intactos.",
+      "en": "Both numbers now enter the sum. The location codes remain intact."
+    }
+  },
+  "solve-convert": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "A última linha fica print(int(a) + int(b)).",
+      "en": "The last line is print(int(a) + int(b))."
+    }
+  },
+  "label": {
+    "type": "python",
+    "title": {
+      "pt": "Limpe o código e mantenha os zeros",
+      "en": "Clean the code and keep the zeros"
+    },
+    "starter": "hub = \" 007 \"\nprint(\"ID-\" + hub + \"!\")",
+    "expected": "ID-007!",
+    "hint": {
+      "pt": "Use .strip() no nome hub antes de juntar as partes.",
+      "en": "Use .strip() on hub before joining the parts."
+    },
+    "feedback": {
+      "pt": "O hífen e a exclamação ajudam a enxergar onde terminam os espaços.",
+      "en": "The hyphen and exclamation mark make stray spaces easy to spot."
+    }
+  },
+  "solve-label": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Use print(\"ID-\" + hub.strip() + \"!\").",
+      "en": "Use print(\"ID-\" + hub.strip() + \"!\")."
+    }
+  },
+  "blank": {
+    "type": "choice",
+    "title": {
+      "pt": "Na ficha, o campo de caixas está em branco. O que sabemos?",
+      "en": "The box count is blank. What do we know?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Não chegou nada.",
+          "en": "Nothing arrived."
+        },
+        "feedback": {
+          "pt": "Isso exigiria uma contagem confirmada de zero.",
+          "en": "That would require a confirmed count of zero."
+        }
+      },
+      {
+        "label": {
+          "pt": "Falta confirmar a quantidade.",
+          "en": "The count needs confirmation."
+        },
+        "feedback": {
+          "pt": "Um campo vazio e uma contagem de zero dizem coisas diferentes. Vamos tratar os dois mais adiante.",
+          "en": "A missing count and a zero count mean different things. We’ll handle both later."
+        }
+      }
+    ]
+  }
+}

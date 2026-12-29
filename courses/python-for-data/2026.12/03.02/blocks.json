@@ -1,0 +1,96 @@
+{
+  "batches": {
+    "resource": "batches@1"
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual campo deve juntar as entregas de um mesmo local?",
+      "en": "Which field groups deliveries at the same location?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "lot",
+          "en": "lot"
+        },
+        "feedback": {
+          "pt": "Cada lote tem seu próprio código. Os lotes A e C ficariam separados.",
+          "en": "Each batch has its own code. Batches A and C would stay separate."
+        }
+      },
+      {
+        "label": {
+          "pt": "hub",
+          "en": "hub"
+        },
+        "feedback": {
+          "pt": "A e C compartilham o ponto N.",
+          "en": "A and C share location N."
+        }
+      }
+    ]
+  },
+  "start": {
+    "type": "python",
+    "title": {
+      "pt": "Comece um ponto novo com saldo zero",
+      "en": "Start a new location at zero"
+    },
+    "starter": "totals = {\"N\": 8}\nprint(totals.get(\"S\", 8))",
+    "expected": "0",
+    "hint": {
+      "pt": "O segundo argumento de get é o valor padrão.",
+      "en": "The second argument to get is the default."
+    },
+    "feedback": {
+      "pt": "S ainda não tinha saldo. Ler com get não cria um registro em S.",
+      "en": "S had no balance yet. Reading with get does not create an entry for S."
+    }
+  },
+  "group": {
+    "type": "python",
+    "title": {
+      "pt": "Acumule as caixas de N e S, nessa ordem",
+      "en": "Accumulate the boxes for N and S in that order"
+    },
+    "starter": "rows = [\n    {\"lot\": \"A\", \"hub\": \"N\", \"boxes\": 8},\n    {\"lot\": \"B\", \"hub\": \"S\", \"boxes\": 6},\n    {\"lot\": \"C\", \"hub\": \"N\", \"boxes\": 4}\n]\ntotals = {}\nfor row in rows:\n    hub = row[\"hub\"]\n    totals[hub] = row[\"boxes\"]\nprint(totals[\"N\"], totals[\"S\"])",
+    "expected": "12 6",
+    "hint": {
+      "pt": "À direita do sinal de atribuição, some o saldo anterior às caixas da linha.",
+      "en": "On the right of the assignment, add the previous balance to this row’s boxes."
+    },
+    "feedback": {
+      "pt": "O print com dois argumentos mostra os saldos lado a lado, separados por espaço.",
+      "en": "With two arguments, print displays the balances side by side, separated by a space."
+    }
+  },
+  "solve-group": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Use totals[hub] = totals.get(hub, 0) + row[\"boxes\"].",
+      "en": "Use totals[hub] = totals.get(hub, 0) + row[\"boxes\"]."
+    }
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Qual total deve aparecer nos dois cálculos?",
+      "en": "What total should both calculations give?"
+    },
+    "expected": 18,
+    "hint": {
+      "pt": "8 + 6 + 4 deve coincidir com 12 + 6.",
+      "en": "8 + 6 + 4 should match 12 + 6."
+    },
+    "feedback": {
+      "pt": "As contas fecham em 18. Uma troca entre N e S ainda poderia passar despercebida. Confira também os pontos.",
+      "en": "Both sums give 18. A swap between N and S could still slip through. Check individual locations too."
+    }
+  }
+}

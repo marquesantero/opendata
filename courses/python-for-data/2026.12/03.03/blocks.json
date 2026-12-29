@@ -1,0 +1,122 @@
+{
+  "file": {
+    "type": "dataset",
+    "title": {
+      "pt": "Como o arquivo aparece num editor de texto",
+      "en": "What the file looks like in a text editor"
+    },
+    "columns": [
+      "line",
+      "csv"
+    ],
+    "rows": [
+      [
+        1,
+        "lot,hub,boxes"
+      ],
+      [
+        2,
+        "A,N,8"
+      ],
+      [
+        3,
+        "B,S,6"
+      ],
+      [
+        4,
+        "C,N,4"
+      ]
+    ]
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas entregas esse arquivo descreve?",
+      "en": "How many deliveries does this file describe?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "Deixe o cabeçalho de fora.",
+      "en": "Exclude the header."
+    },
+    "feedback": {
+      "pt": "Há quatro linhas de texto e três registros de dados.",
+      "en": "Four lines of text describe three data records."
+    }
+  },
+  "read": {
+    "type": "python",
+    "title": {
+      "pt": "Mostre os códigos dos lotes na ordem do arquivo",
+      "en": "Print batch codes in file order"
+    },
+    "starter": "import csv\nimport io\n\ntext = \"\"\"lot,hub,boxes\nA,N,8\nB,S,6\nC,N,4\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\nfor row in rows:\n    print(row[\"hub\"])",
+    "expected": "A\nB\nC",
+    "hint": {
+      "pt": "Troque a chave de leitura. O cabeçalho indica o nome exato da coluna.",
+      "en": "Change the lookup key. The header gives the exact column name."
+    },
+    "feedback": {
+      "pt": "A primeira linha virou nomes de campos. As demais produziram A, B e C.",
+      "en": "The first line became field names. The others produced A, B and C."
+    }
+  },
+  "csv-total": {
+    "type": "python",
+    "title": {
+      "pt": "Converta as quantidades e some o CSV",
+      "en": "Convert quantities and sum the CSV"
+    },
+    "starter": "import csv\nimport io\n\ntext = \"\"\"lot,hub,boxes\nA,N,8\nB,S,6\nC,N,4\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\ntotal = 0\nfor row in rows:\n    total = total + row[\"boxes\"]\nprint(total)",
+    "expected": "18",
+    "hint": {
+      "pt": "Passe só o campo boxes para int.",
+      "en": "Pass just the boxes field to int."
+    },
+    "feedback": {
+      "pt": "A leitura do arquivo reproduziu o total de 18 caixas da tabela.",
+      "en": "Reading the file reproduced the table total of 18 boxes."
+    }
+  },
+  "solve-csv-total": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Use total = total + int(row[\"boxes\"]).",
+      "en": "Use total = total + int(row[\"boxes\"])."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Quantos campos o leitor de CSV encontra nessa linha?",
+      "en": "How many fields does the CSV reader find in this row?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "feedback": {
+          "pt": "A vírgula entre aspas faz parte do código.",
+          "en": "The quoted comma belongs to the code."
+        }
+      },
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "feedback": {
+          "pt": "Separar em toda vírgula quebraria o código em dois. O leitor entende as aspas.",
+          "en": "Splitting at every comma would break the code in two. The reader understands quotes."
+        }
+      }
+    ]
+  }
+}

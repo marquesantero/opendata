@@ -1,0 +1,307 @@
+{
+  "inbox": {
+    "type": "dataset",
+    "title": {
+      "pt": "Mensagens recebidas · o traço representa um campo vazio",
+      "en": "Incoming messages · a dash represents a blank field"
+    },
+    "columns": [
+      "id",
+      "lot",
+      "hub",
+      "boxes"
+    ],
+    "rows": [
+      [
+        1,
+        "L1",
+        "N",
+        "8"
+      ],
+      [
+        2,
+        "L2",
+        "S",
+        "0"
+      ],
+      [
+        3,
+        "L1",
+        "N",
+        "8"
+      ],
+      [
+        4,
+        "L3",
+        "N",
+        "—"
+      ],
+      [
+        5,
+        "L3",
+        "N",
+        "4"
+      ],
+      [
+        6,
+        "L4",
+        "S",
+        "6"
+      ],
+      [
+        7,
+        "L5",
+        "S",
+        "-2"
+      ],
+      [
+        8,
+        "L6",
+        "W",
+        "5"
+      ],
+      [
+        9,
+        "L7",
+        "S",
+        "3"
+      ]
+    ]
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas linhas são inválidas, sem contar o reenvio?",
+      "en": "How many rows are invalid, excluding the resend?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "Confira o campo vazio, a quantidade negativa e o ponto desconhecido.",
+      "en": "Look for the blank field, negative quantity and unknown location."
+    },
+    "feedback": {
+      "pt": "Separe as linhas 4, 7 e 8. O reenvio da linha 3 é válido, mas já entrou na conta.",
+      "en": "Set aside rows 4, 7 and 8. The resend on row 3 is valid but already counted."
+    }
+  },
+  "audit": {
+    "type": "python",
+    "title": {
+      "pt": "Separe aceitos, inválidos e reenvios sem contar duas vezes",
+      "en": "Separate accepted, invalid and resent rows without double counting"
+    },
+    "starter": "import csv\nimport io\n\ntext = \"\"\"lot,hub,boxes\nL1,N,8\nL2,S,0\nL1,N,8\nL3,N,\nL3,N,4\nL4,S,6\nL5,S,-2\nL6,W,5\nL7,S,3\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\n\ndef quantity(text):\n    s = text.strip()\n    if s.isascii() and s.isdecimal():\n        return int(s)\n    return None\n\nseen = set()\naccepted = 0\nbad = 0\nrepeats = 0\ntotals = {\"N\": 0, \"S\": 0}\nfor row in rows:\n    code = row[\"lot\"]\n    hub = row[\"hub\"]\n    n = quantity(row[\"boxes\"])\n    if n is None or hub not in [\"N\", \"S\"]:\n        bad = bad + 1\n        continue\n    if code in seen:\n        repeats = repeats + 1\n        # ?\n    seen.add(code)\n    accepted = accepted + 1\n    totals[hub] = totals[hub] + n\nprint(accepted, bad, repeats)",
+    "expected": "5 3 1",
+    "hint": {
+      "pt": "Compare o fim dos dois blocos if. O que impede uma linha inválida de chegar à soma?",
+      "en": "Compare the ends of the two if blocks. What keeps an invalid row from reaching the sum?"
+    },
+    "feedback": {
+      "pt": "Cinco aceitos, três inválidos e um reenvio explicam as nove mensagens. A linha válida de quantidade zero está entre os cinco.",
+      "en": "Five accepted, three invalid and one resend account for all nine messages. The valid zero is one of the five."
+    }
+  },
+  "solve-audit": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Troque # ? por continue, alinhado com repeats. Se você registrar L3 antes de validar, perderá as quatro caixas da correção.",
+      "en": "Replace # ? with continue, aligned with repeats. Recording L3 before validation would lose the four boxes in its correction."
+    }
+  },
+  "export": {
+    "type": "python",
+    "title": {
+      "pt": "Calcule o saldo de cada ponto e emita o CSV",
+      "en": "Compute location totals and produce the CSV"
+    },
+    "starter": "import csv\nimport io\n\ntext = \"\"\"lot,hub,boxes\nL1,N,8\nL2,S,0\nL1,N,8\nL3,N,\nL3,N,4\nL4,S,6\nL5,S,-2\nL6,W,5\nL7,S,3\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\n\ndef quantity(text):\n    s = text.strip()\n    if s.isascii() and s.isdecimal():\n        return int(s)\n    return None\n\nseen = set()\naccepted = 0\nbad = 0\nrepeats = 0\ntotals = {\"N\": 0, \"S\": 0}\nfor row in rows:\n    code = row[\"lot\"]\n    hub = row[\"hub\"]\n    n = quantity(row[\"boxes\"])\n    if n is None or hub not in [\"N\", \"S\"]:\n        bad = bad + 1\n        continue\n    if code in seen:\n        repeats = repeats + 1\n        continue\n    seen.add(code)\n    accepted = accepted + 1\n    totals[hub] = 0  # ?\n\nassert accepted + bad + repeats == 9\nout = io.StringIO()\nwriter = csv.writer(out, lineterminator=\"\\n\")\nwriter.writerow([\"hub\", \"boxes\"])\nfor hub in sorted(totals):\n    writer.writerow([hub, totals[hub]])\nprint(out.getvalue())",
+    "expected": "hub,boxes\nN,12\nS,9",
+    "hint": {
+      "pt": "Use o saldo da chave hub e o inteiro n, que já passou pela validação.",
+      "en": "Use the balance at key hub and the integer n, which already passed validation."
+    },
+    "feedback": {
+      "pt": "O norte tem 8 + 4. O sul tem 0 + 6 + 3. A soma dos pontos é 21.",
+      "en": "North has 8 + 4. South has 0 + 6 + 3. The two locations total 21."
+    }
+  },
+  "solve-export": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Use totals[hub] = totals[hub] + n. Os saldos iniciais de N e S são zero.",
+      "en": "Use totals[hub] = totals[hub] + n. The initial balances for N and S are zero."
+    }
+  },
+  "shortage": {
+    "type": "python",
+    "title": {
+      "pt": "Calcule a falta para metas de 12 em N e 10 em S, sem transferências",
+      "en": "Find the shortage for targets of 12 at N and 10 at S, without transfers"
+    },
+    "starter": "def shortage(values):\n    north = values[0]\n    south = values[1]\n    missing = 0\n    # ?\n    return missing\n\nprint(shortage([12, 9]))",
+    "expected": "1",
+    "hint": {
+      "pt": "Para cada ponto abaixo da meta, some ao contador a meta menos o saldo. Preserve os quatro espaços do if e os oito do corpo.",
+      "en": "For each location below target, add target minus balance to the counter. Use four spaces before if and eight inside it."
+    },
+    "feedback": {
+      "pt": "Hoje falta uma caixa em S. A função também passou nos dias em que sobra em um ponto e falta no outro.",
+      "en": "Today S is one box short. Your function also handled days with a surplus at one location and a shortage at the other."
+    },
+    "function": "shortage",
+    "cases": [
+      {
+        "input": [
+          12,
+          10
+        ],
+        "expected": 0,
+        "label": {
+          "pt": "Metas exatas",
+          "en": "Exact targets"
+        },
+        "hint": {
+          "pt": "Com as duas metas atendidas, a falta é zero.",
+          "en": "Both targets are met so the shortage is zero."
+        }
+      },
+      {
+        "input": [
+          14,
+          8
+        ],
+        "expected": 2,
+        "label": {
+          "pt": "Sobra no norte",
+          "en": "Surplus in the north"
+        },
+        "hint": {
+          "pt": "A sobra do norte não pode cobrir as duas caixas que faltam no sul.",
+          "en": "The northern surplus cannot cover the two missing boxes in the south."
+        }
+      },
+      {
+        "input": [
+          9,
+          17
+        ],
+        "expected": 3,
+        "label": {
+          "pt": "Sobra no sul",
+          "en": "Surplus in the south"
+        },
+        "hint": {
+          "pt": "Teste a meta do norte separadamente.",
+          "en": "Check the northern target independently."
+        }
+      },
+      {
+        "input": [
+          0,
+          0
+        ],
+        "expected": 22,
+        "label": {
+          "pt": "Sem entregas",
+          "en": "No deliveries"
+        },
+        "hint": {
+          "pt": "Some as duas faltas antes de devolver o resultado.",
+          "en": "Add both shortages before returning."
+        }
+      },
+      {
+        "input": [
+          15,
+          12
+        ],
+        "expected": 0,
+        "label": {
+          "pt": "Acima das metas",
+          "en": "Both targets exceeded"
+        },
+        "hint": {
+          "pt": "Uma sobra não é uma falta negativa.",
+          "en": "A surplus is not a negative shortage."
+        }
+      }
+    ]
+  },
+  "solve-shortage": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Escreva if north < 12: e, na linha seguinte mais recuada, missing = missing + 12 - north. Faça o mesmo com south e 10. Deixe return depois dos dois testes.",
+      "en": "Write if north < 12: and indent missing = missing + 12 - north on the next line. Repeat with south and 10. Keep return after both checks."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual decisão os dados sustentam?",
+      "en": "Which decision do the data support?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Confirmar tudo usando o lote L6.",
+          "en": "Confirm everything using L6."
+        },
+        "feedback": {
+          "pt": "O destino W está fora do acordo. Confirmar o destino vem antes de contar as caixas.",
+          "en": "W is outside the agreement. Confirm the location before counting those boxes."
+        }
+      },
+      {
+        "label": {
+          "pt": "Confirmar 12 em N e 9 em S. Buscar mais uma em S.",
+          "en": "Confirm 12 at N and 9 at S. Find one more at S."
+        },
+        "feedback": {
+          "pt": "Há saldo para 21 caixas e uma pendência de atendimento.",
+          "en": "There are 21 boxes available and one outstanding need."
+        }
+      },
+      {
+        "label": {
+          "pt": "Cancelar os dois pedidos.",
+          "en": "Cancel both requests."
+        },
+        "feedback": {
+          "pt": "A equipe aceita entrega parcial. Os cinco lotes válidos já podem seguir.",
+          "en": "Partial delivery is allowed. The five accepted batches can go ahead."
+        }
+      }
+    ]
+  },
+  "why": {
+    "type": "reveal",
+    "title": {
+      "pt": "Compare com um recado de plantão",
+      "en": "Compare with a shift handover"
+    },
+    "body": {
+      "pt": "Confirmo 12 caixas em N e 9 em S. Das nove mensagens, aceitei cinco, separei três inválidas e ignorei um reenvio. Falta uma caixa em S, então pedi reposição e a conferência das linhas 4, 7 e 8.",
+      "en": "I can confirm 12 boxes at N and 9 at S. Of nine messages, I accepted five, flagged three invalid ones and ignored one resend. S needs one more box, so I requested a replacement and a review of rows 4, 7 and 8."
+    }
+  },
+  "tip": {
+    "type": "note",
+    "body": {
+      "pt": "Sua entrega está pronta quando outra pessoa consegue gerar o mesmo CSV, conferir as nove mensagens e entender o que ficou pendente. O navegador confere os exercícios. Peça a alguém que leia seu recado sem consultar o código.",
+      "en": "Your handover is ready when someone else can reproduce the CSV, account for all nine messages and understand what is still pending. The browser checks the exercises. Ask someone to read your note without seeing the code."
+    }
+  }
+}

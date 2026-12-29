@@ -1,0 +1,115 @@
+{
+  "raw": {
+    "type": "dataset",
+    "title": {
+      "pt": "Valores entre aspas para mostrar os espaços",
+      "en": "Quotes make the spaces visible"
+    },
+    "columns": [
+      "id",
+      "boxes"
+    ],
+    "rows": [
+      [
+        1,
+        "\" 8 \""
+      ],
+      [
+        2,
+        "\"0\""
+      ],
+      [
+        3,
+        "\"\""
+      ],
+      [
+        4,
+        "\"-2\""
+      ],
+      [
+        5,
+        "\"2.5\""
+      ]
+    ]
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas linhas podem seguir?",
+      "en": "How many rows can proceed?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "Depois de tirar os espaços, procure campos só com algarismos.",
+      "en": "After trimming spaces, look for fields made entirely of digits."
+    },
+    "feedback": {
+      "pt": "8 e 0 são válidos. Três registros aguardam revisão.",
+      "en": "8 and 0 are valid. Three records need review."
+    }
+  },
+  "parse": {
+    "type": "python",
+    "title": {
+      "pt": "Remova os espaços antes de validar",
+      "en": "Trim spaces before validation"
+    },
+    "starter": "def quantity(text):\n    s = text\n    if s.isascii() and s.isdecimal():\n        return int(s)\n    return None\n\nprint(quantity(\" 8 \"))\nprint(quantity(\"0\"))\nprint(quantity(\"\"))",
+    "expected": "8\n0\nNone",
+    "hint": {
+      "pt": "Use o método strip da aula 01.03.",
+      "en": "Use the strip method from lesson 01.03."
+    },
+    "feedback": {
+      "pt": "Oito e zero foram convertidos. A ausência de quantidade ficou visível.",
+      "en": "Eight and zero were converted. A missing count is still recognizable."
+    }
+  },
+  "reject": {
+    "type": "python",
+    "title": {
+      "pt": "Conte pendências e depois some as caixas válidas",
+      "en": "Count invalid entries and then sum valid boxes"
+    },
+    "starter": "def quantity(text):\n    s = text.strip()\n    if s.isascii() and s.isdecimal():\n        return int(s)\n    return None\n\nerrors = 0\ntotal = 0\nfor raw in [\"8\", \"\", \"0\", \"-2\", \"4\"]:\n    n = quantity(raw)\n    if n is None:\n        errors = errors + 0\n        continue\n    total = total + n\nprint(errors, total)",
+    "expected": "2 12",
+    "hint": {
+      "pt": "Some uma ocorrência por campo inválido antes de continuar.",
+      "en": "Add one for each invalid field before continuing."
+    },
+    "feedback": {
+      "pt": "Dois registros precisam de revisão. Os três restantes somam 12 caixas.",
+      "en": "Two records need review. The other three add up to 12 boxes."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual medida revela o descarte a mais?",
+      "en": "Which measure reveals the extra exclusion?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Soma das caixas",
+          "en": "Sum of boxes"
+        },
+        "feedback": {
+          "pt": "O zero não muda essa soma.",
+          "en": "Zero adds nothing to this sum."
+        }
+      },
+      {
+        "label": {
+          "pt": "Quantidade de registros aceitos",
+          "en": "Number of accepted records"
+        },
+        "feedback": {
+          "pt": "Os aceitos caíram de três para dois. Compare contagens e somas.",
+          "en": "Accepted records fell from three to two. Compare counts as well as totals."
+        }
+      }
+    ]
+  }
+}

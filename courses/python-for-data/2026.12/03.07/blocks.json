@@ -1,0 +1,114 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual seria uma boa regra de ordenação?",
+      "en": "Which sorting rule would be useful?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Ordem de chegada dos lotes",
+          "en": "Batch arrival order"
+        },
+        "feedback": {
+          "pt": "As entregas podem chegar em outra ordem amanhã.",
+          "en": "Deliveries may arrive in another order tomorrow."
+        }
+      },
+      {
+        "label": {
+          "pt": "Código do ponto, de A a Z",
+          "en": "Location code, A to Z"
+        },
+        "feedback": {
+          "pt": "Com os mesmos pontos, as linhas aparecem na mesma posição.",
+          "en": "With the same locations, rows appear in the same positions."
+        }
+      }
+    ]
+  },
+  "write": {
+    "type": "python",
+    "title": {
+      "pt": "Gere o CSV em ordem alfabética pelo ponto",
+      "en": "Generate a CSV sorted by location code"
+    },
+    "starter": "import csv\nimport io\n\ntotals = {\"S\": 6, \"N\": 12}\nout = io.StringIO()\nwriter = csv.writer(out, lineterminator=\"\\n\")\nwriter.writerow([\"hub\", \"boxes\"])\nfor hub in totals:\n    writer.writerow([hub, totals[hub]])\nprint(out.getvalue())",
+    "expected": "hub,boxes\nN,12\nS,6",
+    "hint": {
+      "pt": "Aplique sorted ao dicionário na linha do for.",
+      "en": "Apply sorted to the dictionary on the for line."
+    },
+    "feedback": {
+      "pt": "A ordem de entrada era S, N. O relatório ficou em ordem N, S.",
+      "en": "The input order was S, N. The report now lists N, S."
+    }
+  },
+  "solve-write": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Escreva for hub in sorted(totals):. O trecho lineterminator=\"\\n\" escolhe uma quebra de linha simples.",
+      "en": "Write for hub in sorted(totals):. The lineterminator=\"\\n\" option uses a single newline."
+    }
+  },
+  "test": {
+    "type": "python",
+    "title": {
+      "pt": "Corrija o saldo do sul e mantenha a conferência de 18 caixas",
+      "en": "Correct the southern balance and keep the 18-box check"
+    },
+    "starter": "totals = {\"N\": 12, \"S\": 5}\nassert totals[\"N\"] + totals[\"S\"] == 18\nprint(totals[\"S\"])",
+    "expected": "6",
+    "hint": {
+      "pt": "O recibo B tinha seis caixas.",
+      "en": "Receipt B listed six boxes."
+    },
+    "feedback": {
+      "pt": "O teste passou. O programa chegou à última linha.",
+      "en": "The check passed and the program reached its last line."
+    }
+  },
+  "tip": {
+    "type": "note",
+    "body": {
+      "pt": "Use assert para testar hipóteses durante o desenvolvimento. Para tratar dados inválidos, use condições explícitas. O Python pode desativar assert quando roda com otimizações.",
+      "en": "Use assert for development checks. Handle invalid data with explicit conditions. Python can disable assertions when optimizations are enabled."
+    }
+  },
+  "swap": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual teste adicional pegaria a troca?",
+      "en": "Which extra check would catch the swap?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "assert len(totals) == 2",
+          "en": "assert len(totals) == 2"
+        },
+        "feedback": {
+          "pt": "A troca preserva os dois pontos.",
+          "en": "The swap preserves both locations."
+        }
+      },
+      {
+        "label": {
+          "pt": "assert totals[\"N\"] == 12",
+          "en": "assert totals[\"N\"] == 12"
+        },
+        "feedback": {
+          "pt": "Agora também há uma expectativa para um ponto específico.",
+          "en": "Now you also have an expectation for a specific location."
+        }
+      }
+    ]
+  }
+}

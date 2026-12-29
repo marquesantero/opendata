@@ -1,0 +1,132 @@
+{
+  "retry": {
+    "type": "dataset",
+    "title": {
+      "pt": "Ordem de chegada dos recibos",
+      "en": "Receipts in arrival order"
+    },
+    "columns": [
+      "lot",
+      "hub",
+      "boxes"
+    ],
+    "rows": [
+      [
+        "A",
+        "N",
+        8
+      ],
+      [
+        "B",
+        "S",
+        8
+      ],
+      [
+        "A",
+        "N",
+        8
+      ]
+    ]
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas caixas chegaram de fato?",
+      "en": "How many boxes actually arrived?"
+    },
+    "expected": 16,
+    "hint": {
+      "pt": "A e B são lotes diferentes. A aparece duas vezes.",
+      "en": "A and B are different batches. A appears twice."
+    },
+    "feedback": {
+      "pt": "Contar pela quantidade também seria um erro. Dois lotes diferentes podem ter oito caixas cada.",
+      "en": "Using the quantity as a key would also be wrong. Two distinct batches can each contain eight boxes."
+    }
+  },
+  "unique": {
+    "type": "python",
+    "title": {
+      "pt": "Conte códigos distintos em vez de mensagens",
+      "en": "Count distinct codes instead of messages"
+    },
+    "starter": "codes = [\"A\", \"B\", \"A\"]\nseen = set()\nfor code in codes:\n    seen.add(code)\nprint(len(codes))",
+    "expected": "2",
+    "hint": {
+      "pt": "Conte os elementos do conjunto preenchido no laço.",
+      "en": "Count the elements in the set filled by the loop."
+    },
+    "feedback": {
+      "pt": "O segundo A não aumentou o tamanho do conjunto.",
+      "en": "The second A did not increase the size of the set."
+    }
+  },
+  "sequence": {
+    "type": "order",
+    "title": {
+      "pt": "Organize o tratamento de cada linha.",
+      "en": "Arrange the steps for each row."
+    },
+    "items": [
+      {
+        "pt": "Validar os campos e separar inválidos",
+        "en": "Validate fields and set invalid rows aside"
+      },
+      {
+        "pt": "Verificar se o lote válido já entrou",
+        "en": "Check whether the valid batch was already counted"
+      },
+      {
+        "pt": "Registrar o novo código no conjunto",
+        "en": "Record the new code in the set"
+      },
+      {
+        "pt": "Somar a quantidade do lote novo",
+        "en": "Add the new batch quantity"
+      }
+    ],
+    "hint": {
+      "pt": "Comece pela validade. Consulte o conjunto antes de incluir o código e registre-o antes da soma.",
+      "en": "Check validity first. Look in the set before inserting the code, then record it before adding boxes."
+    },
+    "feedback": {
+      "pt": "Uma tentativa inválida não impede uma correção válida.",
+      "en": "An invalid attempt does not block a valid correction."
+    }
+  },
+  "once": {
+    "type": "python",
+    "title": {
+      "pt": "Some cada lote válido uma única vez",
+      "en": "Count each valid batch once"
+    },
+    "starter": "import csv\nimport io\n\ntext = \"\"\"lot,hub,boxes\nA,N,8\nB,S,8\nA,N,8\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\nseen = set()\ntotal = 0\nfor row in rows:\n    code = row[\"lot\"]\n    if code in seen:\n        continue\n    total = total + int(row[\"boxes\"])\nprint(total)",
+    "expected": "16",
+    "hint": {
+      "pt": "Falta registrar os códigos aceitos. Inclua essa linha antes da soma, com o mesmo recuo dela.",
+      "en": "Accepted codes are never stored. Add that line before the sum, at the same indentation."
+    },
+    "feedback": {
+      "pt": "Agora os dois primeiros lotes somam 16. O terceiro registro não altera o total.",
+      "en": "The first two batches now add up to 16. The third record leaves the total unchanged."
+    }
+  },
+  "solve-once": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Adicione seen.add(code) com quatro espaços, imediatamente antes da linha que atualiza total.",
+      "en": "Add seen.add(code) with four spaces immediately before the line that updates total."
+    }
+  },
+  "tip": {
+    "type": "note",
+    "body": {
+      "pt": "Se o mesmo código chegar com outro valor válido, guarde a divergência para investigação. A regra da primeira ocorrência não decide qual versão está correta.",
+      "en": "If a code arrives with a different valid quantity, flag the discrepancy for investigation. Keeping the first occurrence cannot tell you which version is correct."
+    }
+  }
+}

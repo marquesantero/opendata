@@ -2,7 +2,7 @@
 
 Plano de reestruturação · 28/12/2026 · [Roadmap](ROADMAP.md) · [Pesquisa de produto](docs/oferta-de-cursos.md) · [Arquitetura de contas](ARQUITETURA.md)
 
-A [prévia local](tools/courses/README.md) reúne a grade de Engenharia de Dados em português e inglês. O [roadmap](ROADMAP.md#14--conversão-custos-e-publicação) separa a validação técnica da decisão de publicar.
+A [prévia local](tools/courses/README.md) reúne Engenharia de Dados e Python para dados em português e inglês. O [roadmap](ROADMAP.md#14--conversão-custos-e-publicação) separa a validação técnica da decisão de publicar.
 
 ## O que muda para quem ensina e para quem estuda
 
@@ -98,7 +98,7 @@ O [teste do portal](tools/sql-web/check-learning.mjs) cobre os três contadores 
 
 Na [prévia multicurso](http://127.0.0.1:19487/?etapa=13#/pt), a marca Open Data leva à última prática. **Cursos** mostra uma capa por curso. A ficha reúne objetivo, duração, pré-requisitos, sequência e seleção de edição. Abrir a ficha ou mudar de idioma preserva a posição. **Meu aprendizado** mostra separadamente cada edição em que houve atividade, com a última tentativa, as conclusões e as revisões. Escolher **Continuar** muda a ordem de retomada sem alterar a revisão do backup, as respostas ou a data de conclusão.
 
-As barras de Meu aprendizado contam as 78 unidades essenciais. A ficha apresenta as aulas opcionais junto à área correspondente e mantém a atividade extra em uma seção própria.
+Em Engenharia de Dados, as barras de Meu aprendizado contam as 78 unidades essenciais. Em Python para dados, contam as 15 aulas e os três projetos. A ficha apresenta as aulas opcionais junto à área correspondente e mantém a atividade extra em uma seção própria.
 
 O [compilador](tools/courses/discovery.mjs) prepara resumos em PT e EN. A entrada lê o catálogo e a biblioteca. A busca e o Laboratório consultam títulos, tipos, ferramentas e destinos. A lista de retomadas combina esse índice com marcadores locais do perfil, sem ler rascunhos de outros cursos. O Laboratório da edição 2026.12 oferece 23 atividades independentes. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
 
@@ -112,4 +112,18 @@ Em 28/12/2026, o [teste de navegação](tools/sql-web/course-catalog.mjs) abriu 
 - **Cursos no motor**. Com uma, duas e 16 ofertas, houve 25 requisições em cada abertura. Em português foram 189.925, 190.171 e 193.634 bytes. Em inglês foram 189.813, 190.035 e 193.162 bytes.
 - **Laboratório no motor**. Na mesma ordem, foram 25 requisições por abertura e 186.265, 189.538 e 235.398 bytes em português. Em inglês foram 186.177, 189.362 e 233.990 bytes.
 
-O teste multiplica os resumos de uma oferta, com IDs diferentes. Ele falha se aumentar o número de requisições, se cada cópia acrescentar 8.000 bytes ou mais em média ou se a navegação inicial pedir aula, editor ou runtime. Essa simulação mede o crescimento dos índices. A adequação dos títulos e a facilidade de encontrar um curso diferente ainda dependem do [ensaio com pessoas](PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso).
+Na etapa 13, o teste multiplicava os resumos de uma oferta. A partir da etapa 15, a referência com uma oferta isola Engenharia de Dados, a medição com duas usa o catálogo real da prévia e a de 16 completa a lista com cópias de teste de IDs diferentes. Ele falha se aumentar o número de requisições, se cada cópia acrescentar 8.000 bytes ou mais em média ou se a navegação inicial pedir aula, editor ou runtime. Essa simulação mede o crescimento dos índices. A adequação dos títulos e a facilidade de encontrar um curso diferente ainda dependem do [ensaio com pessoas](PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso).
+
+## Python para dados
+
+A [edição 2026.12](courses/python-for-data/2026.12/course.json) parte de uma rede fictícia de coleta de alimentos. Quem nunca programou começa executando uma linha pronta. Cada editor traz tudo de que precisa para rodar sozinho. A instrução anterior continua visível ao voltar à etapa durante a sessão. Os exemplos usam nomes curtos de campos em inglês, explicados na aula. Os códigos, as entradas e as saídas são iguais nos dois idiomas.
+
+1. **01.01 a P01** · Ler a saída, alterar uma quantidade, localizar um nome errado e preservar zeros em códigos. O projeto pede um plano de viagens para uma van de seis caixas e uma nova decisão quando a carga muda.
+2. **02.01 a P02** · Acompanhar índices, decisões, laços, funções e médias. Planejar viagens por endereço. O avaliador usa quatro listas adicionais. Somar as caixas antes de considerar os endereços dá uma resposta incorreta para duas cargas de uma caixa.
+3. **03.01 a P03** · Agrupar registros, ler um CSV em memória, conferir quantidades, identificar reenvios, respeitar datas de corte e escrever o relatório. O último projeto pede o arquivo, a decisão por ponto de coleta e uma justificativa em três frases. A função que calcula a falta recebe cinco pares adicionais de saldos.
+
+**Esforço de autoria.** A edição exigiu 36 páginas de conteúdo em Markdown, 18 arquivos de atividades, dois conjuntos de dados reutilizados e um manifesto. Os 57 arquivos usam nove tipos de bloco da biblioteca, sem mudanças no núcleo ou dependências adicionais. Há 36 programas, 18 perguntas de escolha, 16 respostas numéricas e três exercícios de ordenação por idioma. O total previsto de 620 minutos de estudo é uma estimativa. O tempo de produção de uma segunda pessoa ainda precisa ser medido.
+
+**Evidência e limites.** O [teste de navegador](tools/sql-web/course-python.mjs) aplica as [correções de referência](tools/courses/python-solutions.json) somente no ambiente isolado do portal. Verifica as duas traduções, a igualdade dos programas e a saída das soluções. Nos exercícios iniciais a correção compara a saída do exemplo. Nos projetos P02 e P03 há ainda chamadas com entradas diferentes, que rejeitam uma função que sempre devolva o mesmo número. O aluno guarda o arquivo final e o texto de passagem de turno. O navegador não avalia o recado nem confirma uma entrega real.
+
+**Revisão editorial.** A autoria está identificada como Open Data. A pessoa responsável pela revisão deve ser registrada quando aceitar a tarefa. A [rodada com participantes](PILOTO.md#python-para-dados) e a aprovação para publicar continuam abertas. Os perfis de teste usam somente armazenamento local. Este curso não cria matrícula remota.

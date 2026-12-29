@@ -1,0 +1,29 @@
+{
+  "type": "dataset",
+  "title": {
+    "pt": "Recibos da manhã",
+    "en": "Morning receipts"
+  },
+  "columns": [
+    "lot",
+    "hub",
+    "boxes"
+  ],
+  "rows": [
+    [
+      "A",
+      "N",
+      8
+    ],
+    [
+      "B",
+      "S",
+      6
+    ],
+    [
+      "C",
+      "N",
+      4
+    ]
+  ]
+}

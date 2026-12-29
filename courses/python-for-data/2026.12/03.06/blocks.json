@@ -1,0 +1,121 @@
+{
+  "days": {
+    "type": "dataset",
+    "title": {
+      "pt": "Datas das entregas",
+      "en": "Delivery dates"
+    },
+    "columns": [
+      "lot",
+      "day",
+      "boxes"
+    ],
+    "rows": [
+      [
+        "D",
+        "2026-03-31",
+        5
+      ],
+      [
+        "E",
+        "2026-04-01",
+        9
+      ],
+      [
+        "F",
+        "2026-03-30",
+        2
+      ]
+    ]
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas caixas pertencem a março?",
+      "en": "How many boxes belong to March?"
+    },
+    "expected": 7,
+    "hint": {
+      "pt": "Use os lotes D e F, mesmo que o arquivo tenha chegado em abril.",
+      "en": "Use batches D and F even though the file arrived in April."
+    },
+    "feedback": {
+      "pt": "Separar a data da entrega da data de recebimento do arquivo evita deslocar sete caixas para abril.",
+      "en": "Distinguishing delivery date from file arrival prevents moving seven boxes into April."
+    }
+  },
+  "elapsed": {
+    "type": "python",
+    "title": {
+      "pt": "Calcule dias decorridos entre entrega e arquivo",
+      "en": "Compute elapsed days from delivery to file arrival"
+    },
+    "starter": "from datetime import date\nstart = date.fromisoformat(\"2026-03-30\")\nend = date.fromisoformat(\"2026-04-01\")\nprint((start - end).days)",
+    "expected": "2",
+    "hint": {
+      "pt": "Subtraia a data anterior da posterior.",
+      "en": "Subtract the earlier date from the later one."
+    },
+    "feedback": {
+      "pt": "A diferença é de dois dias, mesmo atravessando o fim do mês.",
+      "en": "Two days elapsed across the month boundary."
+    }
+  },
+  "march": {
+    "type": "python",
+    "title": {
+      "pt": "Inclua todos os dias de março no total",
+      "en": "Include all of March in the total"
+    },
+    "starter": "from datetime import date\nimport csv\nimport io\n\ntext = \"\"\"lot,day,boxes\nD,2026-03-31,5\nE,2026-04-01,9\nF,2026-03-30,2\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\nstart = date.fromisoformat(\"2026-03-01\")\nend = date.fromisoformat(\"2026-03-31\")\ntotal = 0\nfor row in rows:\n    day = date.fromisoformat(row[\"day\"])\n    if start <= day < end:\n        total = total + int(row[\"boxes\"])\nprint(total)",
+    "expected": "7",
+    "hint": {
+      "pt": "O dia 31 está ficando de fora. Inclua a igualdade no segundo teste.",
+      "en": "March 31 is being skipped. Include equality in the second test."
+    },
+    "feedback": {
+      "pt": "Os lotes D e F entram em março. O lote E fica para abril.",
+      "en": "D and F are in March. E belongs in April."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual lote detecta essa mudança?",
+      "en": "Which batch detects this change?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "D",
+          "en": "D"
+        },
+        "feedback": {
+          "pt": "A entrega ocorreu no último dia do mês.",
+          "en": "It arrived on the final day of the month."
+        }
+      },
+      {
+        "label": {
+          "pt": "E",
+          "en": "E"
+        },
+        "feedback": {
+          "pt": "O dia 1º de abril está fora nos dois casos.",
+          "en": "April 1 is outside both ranges."
+        }
+      },
+      {
+        "label": {
+          "pt": "F",
+          "en": "F"
+        },
+        "feedback": {
+          "pt": "O dia 30 entra nas duas versões.",
+          "en": "March 30 falls within both versions."
+        }
+      }
+    ]
+  }
+}

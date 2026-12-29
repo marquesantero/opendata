@@ -6,6 +6,12 @@ Use Node 22 e Python 3 na raiz do repositório. O compilador usa apenas a biblio
 - `node tools/courses/check.mjs` testa o compilador sem navegador. `make course-check` inclui Chromium, Playwright e axe. Para um ambiente novo, use a preparação de navegador descrita em [Operação](../../OPERACAO.md).
 - O servidor local expõe a prévia compilada e o portal estático de referência em `/portal/`. Os arquivos em courses e framework ficam fora do site publicado. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
 
+## Conferir Python para dados
+
+A [edição em português](http://127.0.0.1:19487/#/pt/courses/python-for-data/2026.12) e a [edição em inglês](http://127.0.0.1:19487/#/en/courses/python-for-data/2026.12) usam o mesmo [manifesto](../../courses/python-for-data/2026.12/course.json). Para criar uma aula sem adaptar uma oficina antiga, veja [o primeiro programa](../../courses/python-for-data/2026.12/01.01/pt.md) e os [blocos correspondentes](../../courses/python-for-data/2026.12/01.01/blocks.json). No [projeto de rotas](../../courses/python-for-data/2026.12/P02/blocks.json), a função recebe entradas alternativas.
+
+Ao trocar um exemplo, confira também a [solução que o teste digita no editor](python-solutions.json). Cada chave identifica a unidade e a atividade. O primeiro texto é o trecho original e o segundo é a correção. Quando os dois são iguais, a tarefa ensina a executar e interpretar o exemplo sem alterar o código. Esses arquivos de teste ficam fora do pacote de visitante.
+
 ## Conferir a edição de Engenharia de Dados
 
 Abra a [grade de 12 áreas](http://127.0.0.1:19487/#/pt/courses/data-engineering/2026.12). Comece pela [aula 01.02](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/01.02), altere o limite de tentativas em [07.03](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/07.03) ou baixe o kit da [entrega final](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/P12).

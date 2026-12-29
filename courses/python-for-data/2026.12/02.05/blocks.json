@@ -1,0 +1,93 @@
+{
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas caixas por visita, em média?",
+      "en": "How many boxes per visit on average?"
+    },
+    "expected": 4,
+    "hint": {
+      "pt": "Divida 12 pelas três visitas.",
+      "en": "Divide 12 by all three visits."
+    },
+    "feedback": {
+      "pt": "Excluir a visita vazia daria 6. Essa seria a média só das visitas com carga.",
+      "en": "Excluding the empty visit would give 6. That would be the average for loaded visits only."
+    }
+  },
+  "divide": {
+    "type": "python",
+    "title": {
+      "pt": "Preserve a fração da média",
+      "en": "Keep the fractional part of the average"
+    },
+    "starter": "boxes = [5, 4]\nprint(sum(boxes) // len(boxes))",
+    "expected": "4.5",
+    "hint": {
+      "pt": "Use uma barra só.",
+      "en": "Use a single slash."
+    },
+    "feedback": {
+      "pt": "A média de 4,5 resume as duas visitas. Cada entrega continua tendo caixas inteiras.",
+      "en": "The 4.5 average describes both visits. Each delivery still has a whole number of boxes."
+    }
+  },
+  "empty": {
+    "type": "python",
+    "title": {
+      "pt": "Proteja a divisão quando a lista estiver vazia",
+      "en": "Guard the division when the list is empty"
+    },
+    "starter": "def average(values):\n    if len(values) == 1:\n        return None\n    return sum(values) / len(values)\n\nprint(average([]))\nprint(average([0]))",
+    "expected": "None\n0.0",
+    "hint": {
+      "pt": "Quantos elementos há em []? Teste esse número na primeira condição.",
+      "en": "How many entries does [] have? Test for that number in the first condition."
+    },
+    "feedback": {
+      "pt": "A primeira linha diz que falta uma média. A segunda registra uma visita real sem carga.",
+      "en": "The first line means an average is unavailable. The second records a real visit with no load."
+    }
+  },
+  "solve-empty": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "A condição é if len(values) == 0: e a linha seguinte devolve None.",
+      "en": "The condition is if len(values) == 0: and the following line returns None."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual legenda descreve essa conta?",
+      "en": "Which label describes the calculation?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Média por visita com carga",
+          "en": "Average per loaded visit"
+        },
+        "feedback": {
+          "pt": "Só as duas visitas positivas entraram no denominador, o número usado para dividir.",
+          "en": "Only the two positive visits went into the denominator, the number we divided by."
+        }
+      },
+      {
+        "label": {
+          "pt": "Média por visita",
+          "en": "Average per visit"
+        },
+        "feedback": {
+          "pt": "Essa legenda incluiria as três visitas e daria 4.",
+          "en": "That label would include all three visits and give 4."
+        }
+      }
+    ]
+  }
+}

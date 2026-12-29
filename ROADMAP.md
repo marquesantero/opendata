@@ -105,7 +105,7 @@ A etapa 12 encerra o ensaio local. A prévia ainda não sincroniza várias ofert
 - [x] 13.2 · [Abertura sob demanda](MOTOR.md#medição-da-etapa-13). A entrada do Laboratório no portal caiu de 115 para 55 requisições. No motor, Cursos e Laboratório mantiveram 25 com uma, duas e 16 ofertas simuladas. Os testes do portal cobriram as 86 unidades, o plano semanal, as seis trilhas e os retornos dos 61 módulos em PT e EN.
 - [ ] 13.3 · [Ensaio com participantes](PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso) preparado. A automação verificou busca por teclado, axe, larguras de 320 a 1.220 px, barras de progresso e os três temas. Faltam a observação com alunos, a leitura por tecnologia assistiva e o zoom nativo.
 
-A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os exemplos de teste separados do catálogo padrão. A oferta real continua sendo Engenharia de Dados. A publicação e a integração das contas reais com o motor seguem pendentes.
+A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os exemplos de teste separados do catálogo padrão. A etapa 15 acrescentou Python para dados ao catálogo local. A publicação e a integração das contas reais com o motor seguem pendentes.
 
 ### 14 · Conversão, custos e publicação
 
@@ -115,7 +115,9 @@ A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os ex
 
 ### 15 · Segunda oferta interativa
 
-- [ ] Aprovar objetivo, público, material e projeto próprios. Preparar um curso independente sem alterar o núcleo, medir esforço editorial e verificar que a primeira oferta continua funcionando. A área 02 permanece parte de Engenharia de Dados.
+- [x] 15.1 · [Python para dados](courses/python-for-data/2026.12/course.json) em português e inglês, do primeiro programa ao fechamento de uma rede de doações. São 15 aulas e três projetos, com dados sintéticos próprios, 73 etapas e pré-requisitos internos. A área 02 de Engenharia de Dados permanece no curso original.
+- [x] 15.2 · [Autoria e critérios](MOTOR.md#python-para-dados) com os componentes existentes. O [teste das duas ofertas](tools/sql-web/course-python.mjs) percorre as etapas nos dois idiomas, executa os 36 programas no navegador, verifica erros e casos alternativos e confere retomada e isolamento de perfil. Repetidas as verificações da grade de Engenharia de Dados e do catálogo.
+- [ ] 15.3 · [Revisão com iniciantes e segunda autoria](PILOTO.md#python-para-dados). Conferir o tempo real, a clareza das pistas, a transferência para outro arquivo e o recado final. Registrar a revisão editorial independente antes de aprovar a edição para publicação.
 
 ## Histórico e critérios · progresso individual, matrículas e continuidade entre dispositivos
 

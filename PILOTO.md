@@ -134,3 +134,15 @@ Faça esta rodada separadamente das avaliações de aprendizagem. Use o mesmo co
 Confira se a prática livre preservou a posição, se a retomada abriu a terceira etapa de 2026.12 e se o módulo permitiu voltar à aula. Peça que a pessoa indique qual curso será retomado no próximo acesso. Registre quando ela confundir edição, aula, prática avulsa ou projeto.
 
 Repita a navegação com teclado, zoom nativo de 200% e 400%, leitor de tela e temas claro, escuro e rosa. Anote se o leitor anuncia página, filtros, número de resultados, curso, edição e progresso. Verifique a volta da busca pelo histórico e se o foco permanece visível. Registre navegador e leitor utilizados. Não classifique uma combinação que não foi observada.
+
+## Python para dados
+
+Use os mesmos procedimentos de consentimento e retenção do piloto. Para a [prévia comum aos dois cursos](http://127.0.0.1:19487/#/pt/courses), dispense as edições fictícias. Convide pessoas que nunca programaram. Quem conduz deve evitar apontar os botões ou antecipar o significado das palavras em inglês.
+
+1. **Primeiro contato.** “Chegaram oito caixas de manhã e seis à tarde. Descubra onde fazer essa conta e me mostre o resultado.” Em inglês, “Eight boxes arrived this morning and six this afternoon. Find where to calculate the total and show me the result.” Observe se a pessoa identifica o editor, executa, lê a saída e entende como tentar de novo.
+2. **Depois do primeiro projeto.** “Uma van leva seis caixas. Amanhã teremos doze ou treze. O que você diria a quem dirige?” Em inglês, “A van holds six boxes. Tomorrow we’ll have twelve or thirteen. What would you tell the driver?” Observe como a pessoa distingue cargas cheias de viagens totais.
+3. **Transferência após P03.** “O lote L7 foi corrigido na origem para cinco caixas. Refaça o arquivo substituindo o valor antigo e diga se já pode confirmar os dois pedidos.” Em inglês, “The supplier corrected batch L7 to five boxes. Replace the old count, rerun the report and decide whether to confirm both requests.” O verificador automático continua usando o cenário original. Avalie a saída do novo caso separadamente.
+
+**Para quem revisa.** A van precisa de duas e três viagens. No fechamento original, cinco aceitos, três inválidos e um reenvio explicam nove mensagens. O arquivo final contém 12 caixas no norte e 9 no sul. Falta uma no sul. Após a substituição, o norte mantém 12 e o sul passa a 11. Aceite uma justificativa que confira as contagens, detalhe os dois saldos e explique a decisão sem compensar pontos entre si. Registre em quais etapas a pessoa precisou de ajuda.
+
+**Segunda autoria.** Em uma cópia local, peça a outra pessoa que mude o exemplo, ajuste a explicação nos dois idiomas e atualize os casos esperados. Anote o tempo gasto em conteúdo, testes e correções, bem como qualquer necessidade de alterar o motor. Registre no processo de revisão quem avaliou a edição e o que permanece pendente.

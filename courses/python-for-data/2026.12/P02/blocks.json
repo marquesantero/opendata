@@ -1,0 +1,206 @@
+{
+  "route": {
+    "type": "dataset",
+    "title": {
+      "pt": "Previsão para amanhã",
+      "en": "Tomorrow’s forecast"
+    },
+    "columns": [
+      "id",
+      "boxes"
+    ],
+    "rows": [
+      [
+        101,
+        7
+      ],
+      [
+        102,
+        5
+      ],
+      [
+        103,
+        0
+      ]
+    ]
+  },
+  "sequence": {
+    "type": "order",
+    "title": {
+      "pt": "Organize a conta.",
+      "en": "Put the calculation in order."
+    },
+    "items": [
+      {
+        "pt": "Iniciar o total em zero",
+        "en": "Start the total at zero"
+      },
+      {
+        "pt": "Percorrer os endereços",
+        "en": "Loop over the addresses"
+      },
+      {
+        "pt": "Somar as viagens de cada endereço ao total",
+        "en": "Add each address’s trips to the total"
+      },
+      {
+        "pt": "Devolver o total após o laço",
+        "en": "Return the total after the loop"
+      }
+    ],
+    "hint": {
+      "pt": "O total começa antes do laço e só é devolvido no fim.",
+      "en": "Initialize the total before the loop and return it at the end."
+    },
+    "feedback": {
+      "pt": "A função trips resolve um endereço. A nova função reúne todos.",
+      "en": "The trips function handles one address. The new function combines them all."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual lista mostra que juntar as cargas dá uma resposta errada?",
+      "en": "Which list shows that combining loads gives a wrong result?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "[6, 0]",
+          "en": "[6, 0]"
+        },
+        "feedback": {
+          "pt": "Nos dois métodos a resposta é uma viagem.",
+          "en": "Both methods give one trip."
+        }
+      },
+      {
+        "label": {
+          "pt": "[1, 1]",
+          "en": "[1, 1]"
+        },
+        "feedback": {
+          "pt": "São dois endereços. Juntar as caixas promete uma única viagem.",
+          "en": "These are two addresses. Combining boxes would promise just one trip."
+        }
+      }
+    ]
+  },
+  "route-total": {
+    "type": "python",
+    "title": {
+      "pt": "Some viagens por endereço com capacidade de seis",
+      "en": "Sum trips per address with a capacity of six"
+    },
+    "starter": "def trips(boxes):\n    total = boxes // 6\n    if boxes % 6 > 0:\n        total = total + 1\n    return total\n\ndef route(values):\n    total = 0\n    for n in values:\n        total = total + n\n    return total\n\nprint(route([7, 5, 0]))",
+    "expected": "3",
+    "hint": {
+      "pt": "Some ao total a resposta de trips(n).",
+      "en": "Add the result of trips(n) to the total."
+    },
+    "feedback": {
+      "pt": "A conta funciona com endereço vazio, van cheia e cargas que exigem mais de uma viagem.",
+      "en": "The calculation handles empty addresses, full vans and loads that need multiple trips."
+    },
+    "function": "route",
+    "cases": [
+      {
+        "input": [],
+        "expected": 0,
+        "label": {
+          "pt": "Sem endereços",
+          "en": "No addresses"
+        },
+        "hint": {
+          "pt": "Antes de entrar no laço, total já vale zero.",
+          "en": "The total starts at zero before the loop."
+        }
+      },
+      {
+        "input": [
+          1,
+          1
+        ],
+        "expected": 2,
+        "label": {
+          "pt": "Dois endereços",
+          "en": "Two addresses"
+        },
+        "hint": {
+          "pt": "Cada ponto precisa de uma viagem.",
+          "en": "Each address needs one trip."
+        }
+      },
+      {
+        "input": [
+          6,
+          12,
+          0
+        ],
+        "expected": 3,
+        "label": {
+          "pt": "Sem sobra",
+          "en": "No remainder"
+        },
+        "hint": {
+          "pt": "Um múltiplo de seis não exige viagem extra.",
+          "en": "Multiples of six need no extra trip."
+        }
+      },
+      {
+        "input": [
+          13,
+          7
+        ],
+        "expected": 5,
+        "label": {
+          "pt": "Duas sobras",
+          "en": "Two remainders"
+        },
+        "hint": {
+          "pt": "Conte as viagens extras separadamente.",
+          "en": "Count the extra trips separately."
+        }
+      }
+    ]
+  },
+  "solve-route-total": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "A linha recuada fica total = total + trips(n). O return fica fora do laço.",
+      "en": "The indented line is total = total + trips(n). Keep return outside the loop."
+    }
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas viagens ficam de fora?",
+      "en": "How many trips exceed the limit?"
+    },
+    "expected": 1,
+    "hint": {
+      "pt": "O primeiro ponto precisa de três e o segundo de duas. Desconte a capacidade do turno.",
+      "en": "The first address needs three and the second needs two. Subtract the shift capacity."
+    },
+    "feedback": {
+      "pt": "O plano exige cinco viagens. É preciso negociar mais uma ou transferir parte da carga.",
+      "en": "The plan requires five trips. Arrange one more or move some of the load to a later shift."
+    }
+  },
+  "why": {
+    "type": "reveal",
+    "title": {
+      "pt": "Como explicar a decisão",
+      "en": "How to explain the decision"
+    },
+    "body": {
+      "pt": "Peça ao responsável uma viagem adicional e cite os dois endereços. Confira se o texto deixa claro por que uma van com lugares livres não pode aproveitar a carga do outro ponto.",
+      "en": "Ask the dispatcher for one extra trip and name both addresses. Check that your message explains why spare capacity at one stop cannot be used at the other."
+    }
+  }
+}

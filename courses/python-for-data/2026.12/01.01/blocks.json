@@ -1,0 +1,121 @@
+{
+  "arrival": {
+    "type": "dataset",
+    "title": {
+      "pt": "Caixas recebidas hoje",
+      "en": "Boxes received today"
+    },
+    "columns": [
+      "id",
+      "boxes"
+    ],
+    "rows": [
+      [
+        1,
+        8
+      ],
+      [
+        2,
+        5
+      ]
+    ]
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas caixas chegaram?",
+      "en": "How many boxes arrived?"
+    },
+    "expected": 13,
+    "hint": {
+      "pt": "Some os valores de boxes, 8 e 5.",
+      "en": "Add the values in boxes, 8 and 5."
+    },
+    "feedback": {
+      "pt": "São duas entregas e 13 caixas. Uma pergunta sobre entregas teria outra resposta.",
+      "en": "Two deliveries brought 13 boxes. Counting deliveries would answer a different question."
+    }
+  },
+  "first": {
+    "type": "python",
+    "title": {
+      "pt": "Execute a soma das duas entregas",
+      "en": "Run the sum of both deliveries"
+    },
+    "starter": "print(8 + 5)",
+    "expected": "13",
+    "hint": {
+      "pt": "Deixe o sinal + entre os números. Se apagou algo, use Restaurar exemplo.",
+      "en": "Keep the + sign between the numbers. Use Reset example if you deleted something."
+    },
+    "feedback": {
+      "pt": "A linha que começa com print é a instrução. O 13 que apareceu abaixo é a saída.",
+      "en": "The line starting with print is the instruction. The 13 below it is the output."
+    }
+  },
+  "edit": {
+    "type": "python",
+    "title": {
+      "pt": "Corrija a segunda entrega para 6 caixas",
+      "en": "Correct the second delivery to 6 boxes"
+    },
+    "starter": "print(8 + 5)",
+    "expected": "14",
+    "hint": {
+      "pt": "Só a segunda quantidade mudou. Conserve o 8 e o sinal de soma.",
+      "en": "Only the second quantity changed. Keep the 8 and the plus sign."
+    },
+    "feedback": {
+      "pt": "A nova contagem deu 14. A saída mudou quando você mudou uma entrada.",
+      "en": "The new total is 14. Changing an input changed the output."
+    }
+  },
+  "solve-edit": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "A linha fica print(8 + 6).",
+      "en": "The line should read print(8 + 6)."
+    }
+  },
+  "tip": {
+    "type": "note",
+    "body": {
+      "pt": "Cada quadro começa com seu próprio exemplo. Se aparecer “revise”, compare “Esperado” com “Obtido”. A seta Continuar leva ao próximo passo.",
+      "en": "Each editor starts with its own example. If you see “check again”, compare Expected with Actual. Choose Continue to move to the next step."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O que aparece na tela?",
+      "en": "What appears on screen?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "14",
+          "en": "14"
+        },
+        "feedback": {
+          "pt": "Isso acontece quando a soma fica sem aspas.",
+          "en": "That happens when the expression has no quotes."
+        }
+      },
+      {
+        "label": {
+          "pt": "8 + 6",
+          "en": "8 + 6"
+        },
+        "feedback": {
+          "pt": "O Python mostra os caracteres entre as aspas, inclusive o sinal de soma.",
+          "en": "Python displays the characters inside the quotes, including the plus sign."
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Se a capacidade é 6, o que dá 6 > 6?",
+      "en": "If capacity is 6, what does 6 > 6 return?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "False",
+          "en": "False"
+        },
+        "feedback": {
+          "pt": "Seis é igual a seis. Para incluir a igualdade, use >=.",
+          "en": "Six equals six. To include equality, use >=."
+        }
+      },
+      {
+        "label": {
+          "pt": "True",
+          "en": "True"
+        },
+        "feedback": {
+          "pt": "O sinal > exige um valor estritamente maior.",
+          "en": "The > sign requires a strictly larger value."
+        }
+      }
+    ]
+  },
+  "limit": {
+    "type": "python",
+    "title": {
+      "pt": "Peça outra viagem apenas acima de 6 caixas",
+      "en": "Request another trip only above 6 boxes"
+    },
+    "starter": "boxes = 6\nif boxes >= 6:\n    print(1)\nelse:\n    print(0)",
+    "expected": "0",
+    "hint": {
+      "pt": "Retire a igualdade da comparação.",
+      "en": "Leave equality out of the comparison."
+    },
+    "feedback": {
+      "pt": "Com seis caixas a van está cheia. Experimente sete para ver o outro caminho.",
+      "en": "Six boxes fill the van. Try seven to see the other branch."
+    }
+  },
+  "trips": {
+    "type": "python",
+    "title": {
+      "pt": "Calcule as viagens para 19 caixas",
+      "en": "Calculate trips for 19 boxes"
+    },
+    "starter": "boxes = 19\ntrips = boxes // 6\nif boxes % 6 > 0:\n    trips = trips + 0\nprint(trips)",
+    "expected": "4",
+    "hint": {
+      "pt": "Acrescente uma viagem ao total dentro do if.",
+      "en": "Add one trip inside the if."
+    },
+    "feedback": {
+      "pt": "Para 18 caixas, a condição fica falsa e o total permanece em três.",
+      "en": "For 18 boxes, the condition is false and the total stays at three."
+    }
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Qual desses valores revela a diferença entre > 6 e >= 6?",
+      "en": "Which of those values exposes the difference between > 6 and >= 6?"
+    },
+    "expected": 6,
+    "hint": {
+      "pt": "Só um valor é igual ao limite.",
+      "en": "Only one value equals the boundary."
+    },
+    "feedback": {
+      "pt": "É no 6 que as decisões divergem. Guarde esse caso para o próximo projeto.",
+      "en": "The decisions diverge at 6. Keep that case for your next project."
+    }
+  }
+}

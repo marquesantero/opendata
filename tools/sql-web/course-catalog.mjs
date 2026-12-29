@@ -28,11 +28,11 @@ async function measure(path,scale){
   const page=await tab()
   const requests=[]
   page.on('request',r=>requests.push(new URL(r.url()).pathname))
-  if(scale>1)await page.route('**/content/*/{catalog,search,labs}.json',async route=>{
+  if(scale!==2)await page.route('**/content/*/{catalog,search,labs}.json',async route=>{
     const original=await route.fetch()
     const data=await original.json()
-    const more=Array.from({length:scale-1},(_,n)=>({...data[0],id:'test-'+n}))
-    await route.fulfill({json:[...data,...more]})
+    const more=Array.from({length:Math.max(0,scale-data.length)},(_,n)=>({...data[0],id:'test-'+n}))
+    await route.fulfill({json:[...data.slice(0,scale),...more]})
   })
   await page.goto(base+path,{waitUntil:'networkidle'})
   const metrics=await page.evaluate(()=>{
@@ -67,8 +67,8 @@ try{
     }
     await go('courses','.volume')
     await p.evaluate(axe)
-    assert.equal(await p.locator('.volume').count(),2)
-    assert.equal(await p.locator('.volume svg').count(),2)
+    assert.equal(await p.locator('.volume').count(),3)
+    assert.equal(await p.locator('.volume svg').count(),3)
     await p.keyboard.press('/')
     await p.waitForSelector('.finder input:focus')
     assert.equal(await p.locator('.finder select:last-of-type option').count(),7)
