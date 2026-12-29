@@ -132,7 +132,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     const book=await getBook(index)
     await book?.flush()
     const study=book?.snapshot()
-    const last=index.units.find(u=>u.progressKey===study?.last?.unit)
+    const last=study?.last?.unit&&index.units.find(u=>u.progressKey===study.last.unit)
     const editions=catalog.filter(c=>c.id===entry.id)
     const banner=panel(index.title,index.goal,artwork(entry))
     const action=link(last?t('Continuar','Resume')+' · '+last.id+' →':t('Começar o curso →','Start course →'),
@@ -259,7 +259,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     for(const row of learning?saved:recent.slice(0,3)){
       const c=row.entry
       const units=await load(key(c)+'/outline',true)
-      const current=units.find(i=>i.progressKey===row.last?.unit)
+      const current=row.last?.unit&&units.find(i=>i.progressKey===row.last.unit)
       const counted=units.filter(i=>!i.optional&&i.type!=='practice')
       const done=counted.filter(i=>row.completed?.includes(i.progressKey)).length
       const note=current?current.unit+' · '+current.title:t('Ver atividades disponíveis','View available activities')

@@ -189,11 +189,11 @@ async function render(reuse){
     if(!entry||extra.length>1||(!course&&(edition||unit)))throw Error('Course unavailable')
     const prefix=entry.id+'/'+entry.edition+'/'
     const index=await load(prefix+'index',true)
-    if(unit==='resume'&&sandbox&&owner()){
+    if(unit==='resume'){
       const saved=await getBook(index)
       if(signal.aborted)return
       const last=saved?.snapshot().last
-      const target=index.units.find(u=>u.progressKey===last?.unit)
+      const target=last?.unit&&index.units.find(u=>u.progressKey===last.unit)
       if(target){
         try{await markResumed(owner(),index,last)}catch{ /* The saved position remains usable. */ }
         if(signal.aborted)return
