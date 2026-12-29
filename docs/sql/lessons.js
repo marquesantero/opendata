@@ -83,7 +83,7 @@ LEFT JOIN lines l ON o.order_id = l.order_id
 WHERE o.canceled = 0
   AND (l.order_id IS NULL OR l.line_total <> o.amount)
 ORDER BY o.order_id;`
-const report=`SELECT store_id, COUNT(*) AS sales, SUM(amount) AS sales
+const report=`SELECT store_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount
 FROM orders
 WHERE canceled = 0
 GROUP BY store_id

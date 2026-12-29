@@ -5,16 +5,16 @@ function equalReport(a,b){
   return Object.keys(a).length===Object.keys(b).length&&Object.keys(b).every(k=>Object.hasOwn(a,k)&&equalReport(a[k],b[k]))
 }
 const variants={
-  'python-warm-2':['price',14,'42'],
-  'python-warm-3':['total',49,'8'],
-  'python-warm-4':['sales',[3,4,9,1],'17'],
-  'python-1':['book',71,'216']
+  'python-warm-1':[['price',30,'30']],
+  'python-warm-2':[['price',14,'42'],['quantity',2,'24']],
+  'python-warm-3':[['total',49,'8'],['total',51,'0']],
+  'python-warm-4':[['sales',[3,4,9,1],'17']],
+  'python-1':[['book',71,'216']]
 }
 function harness(b){
-  const change=variants[b.preset]
-  if(!change)return b.check
-  const [key,value,expected]=change
-  return b.check+`
+  const changes=variants[b.preset]
+  if(!changes)return b.check
+  return b.check+changes.map(([key,value,expected])=>`
 import ast, io, contextlib
 from pathlib import Path
 _tree = ast.parse(Path(__file__).read_text(encoding="utf-8"))
@@ -26,14 +26,14 @@ _buf = io.StringIO()
 with contextlib.redirect_stdout(_buf):
     exec(compile(ast.fix_missing_locations(_tree), __file__, "exec"), {"__name__":"__main__", "__file__":__file__})
 assert _buf.getvalue().strip() == "${expected}", "variant"
-`
+`).join('')
 }
 export async function evaluate(b,ctx,source,active,onCancel){
   const {lang,state,t}=ctx
   const python=b.kind==='python'
   const key=b.preset
   const result={output:'',passed:false,comment:b.hint}
-  const variant=t('O resultado mudou quando trocamos os dados. Use os valores de entrada no cálculo ou na consulta.','Your answer failed with different data. Use the input values in your calculation or query.')
+  const variant=t('A resposta confere com o exemplo, mas falhou com outros dados. Use os valores de entrada no cálculo ou na consulta.','Your answer failed with different data. Use the input values in your calculation or query.')
   if(python){
     const run=async index=>{
       const [cwd,arg]=b.choices?.[index]??['/farol','orders.csv']
