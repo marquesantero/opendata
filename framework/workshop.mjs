@@ -74,7 +74,7 @@ export async function mountWorkshop({index,unit,part,signal,lang,t,book,profile,
   const project=id.startsWith('P'),support=project||id==='09.05'
   const mode=extra[0]
   const match=/^(?:at-)?step-([1-4])$/.exec(mode)
-  const special=mode&&((area===3||area===4)&&['lab','ibge','world'].includes(mode)||id==='05.02'&&mode==='files'||id==='05.03'&&mode==='api'||project&&area>=5&&['labs','servers'].includes(mode))
+  const special=mode&&((area===3||area===4)&&['lab','ibge','world'].includes(mode)||area===5&&mode==='files'||id==='05.03'&&mode==='api'||project&&area>=5&&['labs','servers'].includes(mode))
   if(mode&&!match&&!special)throw Error('Unknown step')
   const standalone=special&&!['api','labs','servers'].includes(mode)
   const [core,module,desk,projects,kits]=await Promise.all([
