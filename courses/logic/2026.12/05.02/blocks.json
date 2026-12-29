@@ -1,0 +1,99 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas vezes a posição precisa aumentar até chegarmos à porta 3, partindo da 1?",
+      "en": "Starting at door 1, how many times must position increase to reach door 3?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "Conte os deslocamentos, começando em 1.",
+      "en": "Count the moves starting at 1."
+    },
+    "feedback": {
+      "pt": "Passamos de 1 para 2 e de 2 para 3.",
+      "en": "We move from 1 to 2 and from 2 to 3."
+    }
+  },
+  "lockers": {
+    "type": "algorithm",
+    "title": {
+      "pt": "A busca pela primeira vaga",
+      "en": "Find the first free locker"
+    },
+    "task": "first",
+    "row": "##..#",
+    "need": 1,
+    "program": [
+      [
+        "set",
+        "pos",
+        "one"
+      ],
+      [
+        "while",
+        "inside",
+        [
+          [
+            "if",
+            "free",
+            [
+              [
+                "return",
+                "pos"
+              ]
+            ],
+            []
+          ],
+          [
+            "set",
+            "pos",
+            "pos"
+          ]
+        ]
+      ],
+      [
+        "return",
+        "zero"
+      ]
+    ],
+    "hint": {
+      "pt": "Se a porta estiver ocupada, o que deve mudar antes da próxima pergunta?",
+      "en": "If the door is taken, what must change before the next check?"
+    },
+    "feedback": {
+      "pt": "Seu algoritmo acertou todas as fileiras de um a oito armários. Mude uma porta e tente prever cada passo.",
+      "en": "Your algorithm passed every row of one to eight lockers. Change a door and try predicting each step."
+    }
+  },
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "O que aconteceria se devolvêssemos 0 logo na primeira porta ocupada?",
+      "en": "What if we returned 0 at the first occupied door?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Perderíamos vagas mais adiante.",
+          "en": "We would miss openings farther along."
+        },
+        "feedback": {
+          "pt": "Basta uma porta ocupada antes de outra livre para revelar o erro.",
+          "en": "One taken locker followed by a free one reveals the error."
+        }
+      },
+      {
+        "label": {
+          "pt": "A busca continuaria na próxima porta.",
+          "en": "The search would continue at the next door."
+        },
+        "feedback": {
+          "pt": "Devolver encerra todo o programa, mesmo dentro de uma repetição.",
+          "en": "Return ends the entire program, even inside a loop."
+        }
+      }
+    ]
+  }
+}

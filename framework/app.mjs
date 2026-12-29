@@ -200,7 +200,7 @@ async function render(reuse){
     if(signal.aborted)return
     const checks=parts.filter(b=>b.assessed||['choice','number','order','sql','python','compare'].includes(b.type))
     const count=el('span','')
-    const recordKey=b=>b.kind||book&&['python','sql','logic'].includes(b.type)?b.id+':'+lang:b.id
+    const recordKey=b=>b.kind||book&&['python','sql','logic','algorithm'].includes(b.type)?b.id+':'+lang:b.id
     const earned=new Set(previous?.passed??[])
     const passed=b=>earned.has(b.id)||records.get(recordKey(b))?.passed
     const picker=el('select')

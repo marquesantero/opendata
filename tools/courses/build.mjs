@@ -7,6 +7,7 @@ import {tracking} from './tracking.mjs'
 import {areas,expand,curriculum,reference} from './syllabus.mjs'
 import {packageWorkshops} from './workshops.mjs'
 import {resolveLab,lightKit} from './labs.mjs'
+import {tasks,validRow,validProgram} from '../../framework/components/algorithm-model.mjs'
 import {policies,validRule,validCase,limit} from '../../framework/components/logic-model.mjs'
 import {registry} from '../../framework/registry.mjs'
 
@@ -33,6 +34,7 @@ function local(v,lang){
 }
 const cell=v=>text(v)||Number.isFinite(v)
 const shape={
+  algorithm:'title task row need program hint feedback',
   logic:'title policy mode sample rules cases hint feedback',
   lab:'preset',
   chart:'title groups rows',compare:'title ledger feedback hint',threshold:'title ledger initial',
@@ -49,6 +51,12 @@ function activity(id,source,lang){
   if(type==='lab')return {...b,...resolveLab(b.preset,lang)}
   for(const key of ['title','body','hint','feedback','store'])if(key in b){
     try{b[key]=local(b[key],lang)}catch(e){throw Error(key+' · '+e.message)}
+  }
+  if(type==='algorithm'){
+    expect(tasks.includes(b.task)&&validRow(b.row),'task / row')
+    expect(Number.isInteger(b.need)&&b.need>=1&&b.need<=(b.task==='group'?4:1),'need')
+    expect(validProgram(b.program),'program')
+    b.assessed=true
   }
   if(type==='logic'){
     expect(policies.includes(b.policy)&&['trace','edit'].includes(b.mode),'policy / mode')
@@ -181,7 +189,7 @@ export function compileCourse(source,m,{release=false}={}){
           let editors=0
           for(const part of parts){
             if(part.type==='heading')editors=0
-            if(part.kind||['python','sql'].includes(part.type))expect(++editors===1,'Use um editor por etapa')
+            if(part.kind||['python','sql','algorithm'].includes(part.type))expect(++editors===1,'Use um editor por etapa')
           }
         }
         const keys=parts=>parts.map(b=>[b.type,b.id])

@@ -8,14 +8,14 @@
     "en": "Programming Logic and Computational Thinking"
   },
   "goal": {
-    "pt": "Quem embarca na última travessia? Acompanhe as decisões no cais, encontre erros e crie regras que funcionem até quando a fila muda.",
-    "en": "Who boards the last ferry? Follow decisions at the dock, find mistakes and build rules that still work when the line changes."
+    "pt": "Descubra quem embarca na última travessia e como distribuir armários na biblioteca. Acompanhe cada decisão, corrija erros e monte seu próprio algoritmo.",
+    "en": "Work out who boards the last ferry and how to allocate library lockers. Trace decisions, fix mistakes and build your own algorithm."
   },
   "prerequisites": {
     "pt": "Comece aqui se nunca programou. Para os testes de mesa, tenha papel e lápis ou um editor de texto por perto.",
     "en": "Start here if you’ve never programmed. Keep a pencil and paper or a text editor handy for tracing."
   },
-  "minutes": 515,
+  "minutes": 710,
   "units": [
     {
       "id": "01.01",
@@ -285,6 +285,91 @@
       "criteria": {
         "pt": "Entregar instruções próprias, uma simulação, testes e uma justificativa para uma mudança de regra.",
         "en": "Deliver your own instructions, a simulation, tests and a rationale for a policy change."
+      }
+    },
+    {
+      "id": "05.01",
+      "title": {
+        "pt": "Qual porta vamos olhar?",
+        "en": "Which door should we check?"
+      },
+      "minutes": 25,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P04"
+      ],
+      "criteria": {
+        "pt": "Definir um valor inicial e seguir o caminho escolhido por uma condição.",
+        "en": "Set an initial value and follow the path taken by a condition."
+      }
+    },
+    {
+      "id": "05.02",
+      "title": {
+        "pt": "Por que voltamos à mesma porta?",
+        "en": "Why are we back at the same door?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.01"
+      ],
+      "criteria": {
+        "pt": "Controlar o avanço de uma repetição e reconhecer uma execução sem progresso.",
+        "en": "Control loop progress and recognize when execution gets stuck."
+      }
+    },
+    {
+      "id": "05.03",
+      "title": {
+        "pt": "Quantas chaves sobraram?",
+        "en": "How many keys are left?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.02"
+      ],
+      "criteria": {
+        "pt": "Manter posição e contagem separadas e distinguir um ciclo exato do limite de execução.",
+        "en": "Keep position and count separate and distinguish an exact cycle from a step limit."
+      }
+    },
+    {
+      "id": "05.04",
+      "title": {
+        "pt": "As vagas ficam juntas?",
+        "en": "Are the free lockers adjacent?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.03"
+      ],
+      "criteria": {
+        "pt": "Reiniciar uma contagem ao encontrar uma interrupção e calcular o início de um trecho.",
+        "en": "Reset a running count after a gap and calculate where a stretch begins."
+      }
+    },
+    {
+      "id": "P05",
+      "title": {
+        "pt": "Organize o guarda-volumes",
+        "en": "Run the locker desk"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "05.04"
+      ],
+      "criteria": {
+        "pt": "Construir um algoritmo completo, simular reservas consecutivas e explicar uma recusa.",
+        "en": "Build a complete algorithm, simulate consecutive bookings and explain a refusal."
       }
     }
   ],

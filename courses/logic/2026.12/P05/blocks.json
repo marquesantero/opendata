@@ -1,0 +1,75 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Qual número deve ser devolvido para o primeiro grupo?",
+      "en": "Which number should be returned for the first group?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "A porta 2 interrompe o trecho que começa em 1.",
+      "en": "Door 2 interrupts the stretch starting at 1."
+    },
+    "feedback": {
+      "pt": "As portas 3, 4 e 5 estão livres. A resposta é o número da primeira delas.",
+      "en": "Doors 3, 4 and 5 are free. The answer is the number of the first one."
+    }
+  },
+  "lockers": {
+    "type": "algorithm",
+    "title": {
+      "pt": "O balcão da biblioteca",
+      "en": "The library desk"
+    },
+    "task": "group",
+    "row": ".#...#..",
+    "need": 3,
+    "program": [],
+    "hint": {
+      "pt": "Teste uma fileira toda ocupada e outra com um único trecho no fim. Há uma resposta para cada caminho?",
+      "en": "Try a full row and a row with a single opening at the end. Does every path have an answer?"
+    },
+    "feedback": {
+      "pt": "Seu algoritmo acertou todas as fileiras de um a oito armários. Mude uma porta e tente prever cada passo.",
+      "en": "Your algorithm passed every row of one to eight lockers. Change a door and try predicting each step."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma pista para começar",
+      "en": "A hint to get started"
+    },
+    "body": {
+      "pt": "Separe as ações que acontecem uma vez das que se repetem. Antes da primeira leitura, defina posição e contagem. Dentro da repetição, decida como atualizar a contagem, confira se ela atende ao pedido e avance se ainda faltar espaço. O que resta devolver depois da última porta?",
+      "en": "Separate one-time actions from repeated ones. Before the first check, set position and count. Inside the loop, decide how to update count, check the request and move ahead if you still need space. What should you return after the final door?"
+    }
+  },
+  "again": {
+    "type": "number",
+    "title": {
+      "pt": "Quantos armários ainda estão livres depois das duas reservas?",
+      "en": "How many lockers are still free after the two bookings?"
+    },
+    "expected": 1,
+    "hint": {
+      "pt": "Havia seis vagas. Confira quantas foram reservadas em cada atendimento.",
+      "en": "There were six openings. Check how many were reserved each time."
+    },
+    "feedback": {
+      "pt": "A primeira reserva ocupou 3, 4 e 5. A segunda ocupou 7 e 8. Só a porta 1 ficou livre.",
+      "en": "The first booking took 3, 4 and 5. The second took 7 and 8. Only door 1 remains free."
+    }
+  },
+  "final": {
+    "type": "reveal",
+    "title": {
+      "pt": "Revise a entrega",
+      "en": "Review your work"
+    },
+    "body": {
+      "pt": "As respostas são 3, 7 e 0. Mesmo que a porta 8 estivesse livre, 1 e 8 não seriam vizinhas. Entregue suas instruções, os três resultados e uma fileira nova em que haja vagas suficientes, mas separadas. Outra pessoa consegue seguir seu raciocínio? A verificação automática cobre os resultados do programa. Peça a alguém que leia sua justificativa.",
+      "en": "The answers are 3, 7 and 0. Even if door 8 were free, doors 1 and 8 would not be neighbors. Submit your instructions, all three results and a new row with enough openings but gaps between them. Can someone follow your reasoning? The automated check covers program outputs. Ask someone to read your explanation."
+    }
+  }
+}

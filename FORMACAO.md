@@ -13,14 +13,14 @@ A [oficina Primeiros passos com Python](courses/python-for-data/2026.12/course.j
 ## Como escolher onde começar
 
 - **Nunca programei.** Comece na travessia. Você só precisa comparar números, somar e subtrair. O primeiro contato com símbolos vem acompanhado de uma leitura em voz alta.
-- **Já consigo formular regras.** Tente o projeto dos tablets sem abrir a solução. Se conseguir explicar os saldos e adaptar a regra de parada, experimente Fundamentos. Se o saldo se perder, retome 01.03 e 03.02. Se o problema for a ordem das decisões, retome 02.03 e 03.03.
+- **Já consigo formular regras.** Tente o projeto dos tablets sem abrir a solução. Se conseguir explicar os saldos e adaptar a regra de parada, tente criar o programa de P05. Quem consegue iniciar a busca, avançar e justificar a parada pode experimentar Fundamentos. Se o saldo se perder, retome 01.03 e 03.02. Se o problema for a ordem das decisões, retome 02.03 e 03.03.
 - **Já programo.** Para entrar em Python para dados, tente ler um arquivo sem carregar tudo na memória, separar linhas inválidas e testar a transformação em uma função isolada. As revisões indicadas são F05, F07, F08 e F11.
 
 As entradas são recomendações. O catálogo deve manter acesso direto às aulas e um histórico por curso, edição e perfil. Os tempos abaixo incluem prática e projetos e são estimativas de autoria. Validar com iniciantes antes de anunciar duração.
 
 ## 1 · Lógica de programação e pensamento computacional
 
-**Primeira sequência em prévia** · 12 aulas, quatro projetos, 48 etapas por idioma, 8 h 35 min estimadas. Aulas na ordem abaixo, com um projeto ao fim de cada módulo. A execução começa com exemplos resolvidos, passa por correções e chega à construção das próprias regras. Cada projeto pede um registro fora da bancada para separar a capacidade de explicar da habilidade de operar a interface.
+**Primeira sequência em prévia** · 16 aulas, cinco projetos, 63 etapas por idioma, 11 h 50 min estimadas. Aulas na ordem abaixo, com um projeto ao fim de cada módulo. A execução começa com exemplos resolvidos, passa por correções e chega à construção das próprias regras. Cada projeto pede um registro fora da bancada para separar a capacidade de explicar da habilidade de operar a interface.
 
 ### L01 · Como uma decisão muda a próxima · 1 h 50 min
 
@@ -58,11 +58,20 @@ Requer o percurso de uma lista de L03. A partir daqui, o aluno escolhe o que tes
 - **04.03** · Isolar uma condição de cada vez, combinar pedidos para revelar erros de saldo e identificar entradas que a simulação não representa.
 - **P04 · Kits da escola.** Entregar pseudocódigo próprio, saldos por turma, três casos inéditos e uma explicação da mudança de política. Conferir o primeiro cenário na bancada e resolver a mudança à mão. Reservar uma nova fila para a revisão por outra pessoa.
 
+### L05 · Do papel ao programa · 3 h 15 min
+
+Requer P04. A pergunta da estante em 04.02 volta na biblioteca da escola. Um grupo precisa guardar objetos em armários vizinhos. Os alunos passam a escrever inclusive as instruções que iniciam, repetem e encerram a busca. A [prévia](http://127.0.0.1:19487/#/pt/logic/2026.12/05.01) dispensa instalação.
+
+- **05.01 · Qual porta vamos olhar?** Ler uma atribuição e acompanhar o caminho escolhido por uma condição. Corrigir a tentativa de consultar a porta zero. Explicar por que zero ainda pode ser uma resposta válida.
+- **05.02 · Por que voltamos à mesma porta?** Comparar duas visitas à mesma linha com memória idêntica. Corrigir o avanço da posição e descobrir a primeira vaga. Testar a fileira cheia e justificar a posição da instrução que devolve zero.
+- **05.03 · Quantas chaves sobraram?** Investigar o caso em que a contagem aumenta, mas o programa continua examinando a mesma porta. Pausar em uma linha, comparar duas passagens, inserir uma atribuição e repetir a medição. Explicar por que foi necessário limitar o número de instruções.
+- **05.04 · As vagas ficam juntas?** Distinguir total de vagas de comprimento do trecho atual. Zerar a contagem quando o trecho é interrompido e recuperar a posição inicial a partir da última porta.
+- **P05 · Organize o guarda-volumes.** Montar o programa em branco. Reservar três armários, depois dois e receber um novo pedido de dois. Entregar o algoritmo, os resultados justificados e uma fileira inédita em que as vagas estejam separadas. Na revisão, trocar a fileira e o tamanho do grupo sem editar o programa.
+
+O corretor compara as respostas em todas as 510 fileiras de uma a oito portas. Para busca de vizinhos, combina cada fileira com quatro tamanhos de pedido. Aceita algoritmos equivalentes. A reserva é uma ação do aluno após uma resposta correta na fileira atual. A correção automática não atribui nota à justificativa nem exige que o aluno tenha feito as três reservas.
+
 ### Próxima expansão de lógica
 
-A prévia cobre decisões sobre filas. Para avaliar se o aluno consegue criar o próprio processo de repetição, precisamos de exercícios nos quais ele controle também a inicialização, o avanço e a parada.
-
-- **L05 · Algoritmos em uma tela vazia.** Após P04, construir instruções com atribuição, decisão e repetição em um editor visual. Mostrar memória antes e depois, permitir pausa e limitar execuções sem avanço. Exercício de busca da primeira vaga contígua e projeto de distribuição de armários.
 - **L06 · Coleções e estratégias.** Após L05, procurar um código ausente, identificar duplicatas, comparar duas estratégias pelo número de leituras e verificar quando ordenar mudaria o resultado. Projeto de conferência de uma devolução de livros com lista incompleta, duplicatas e duas ordens de chegada. Pedir uma solução inédita sem barco, modelo pronto ou nomes de operações sugeridos.
 
 ## 2 · Python — Fundamentos da linguagem
@@ -117,4 +126,4 @@ Cada curso terá manifesto e histórico próprios. Usar as chaves logic, python-
 
 O simulador de lógica interpreta uma lista limitada de regras. Os programas Python devem rodar em worker isolado, com interrupção e limites de saída. Começar cada laboratório com dados fictícios locais. Oferecer respostas de API gravadas ou sintéticas e banco local descartável. Para pacotes que não couberem no navegador, testar primeiro uma versão reduzida e distribuir um kit de terminal com dependências fixadas. Validar tamanho, licenças e compatibilidade antes de incluir uma biblioteca no portal. Não exigir conta, chave de API ou nuvem para os exercícios.
 
-A próxima entrega é L05. Em seguida, L06 e piloto de transferência. Para Fundamentos, construir F01 a F03 e validar o editor vazio antes de expandir. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).
+A próxima entrega é L06, seguida pelo piloto de transferência. Para Fundamentos, construir F01 a F03 e validar o editor vazio antes de expandir. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).

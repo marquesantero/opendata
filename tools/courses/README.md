@@ -15,6 +15,17 @@ Abra a [travessia em português](http://127.0.0.1:19487/#/pt/logic/2026.12/01.01
 - As políticas são `space` (capacidade, todos com bilhete), `tickets` (exigir bilhete e espaço) e `queue` (encerrar no primeiro grupo com bilhete que não couber). Consulte as [condições e ações](../../framework/components/logic-model.mjs). A interface só oferece as condições aplicáveis à política.
 - Rode `node tools/courses/check-logic.mjs` para conferir saldos, soluções alternativas e dados inválidos. O teste [course-logic](../sql-web/course-logic.mjs) usa a prévia temporária de `make course-check`. Para uma nova política, inclua uma segunda solução correta, um caso de fronteira e uma divergência observável.
 
+### Editor visual de algoritmos
+
+Abra a [aula de contagem](http://127.0.0.1:19487/#/pt/logic/2026.12/05.03/step-2), o [projeto vazio em inglês](http://127.0.0.1:19487/#/en/logic/2026.12/P05/step-2) ou a [galeria](http://127.0.0.1:19487/#/pt/@blocks/algorithm). O bloco `algorithm` recebe `title`, `hint` e `feedback` bilíngues, além dos campos abaixo.
+
+- `task` pode ser `inspect` (primeira porta livre vale 1, ocupada vale 0), `first` (primeira vaga), `count` (total livre) ou `group` (primeiro trecho contíguo). As buscas devolvem a posição inicial a partir de 1 ou zero quando não há solução.
+- `row` representa de uma a oito portas. Cada ponto indica uma porta livre e cada # indica uma ocupada. `need` é o pedido de um a quatro armários para `group`. Nas demais tarefas use 1.
+- `program` é uma lista. Use uma lista vazia para começar em branco. Veja a [busca com falha de avanço](../../courses/logic/2026.12/05.02/blocks.json) e o [exemplo com duas condições](../../courses/logic/2026.12/05.04/blocks.json). O editor recebe até 24 instruções e três níveis de estruturas aninhadas.
+- Uma atribuição tem o formato `["set","pos","one"]`. A variável é `pos` ou `run`. Uma resposta usa `["return","pos"]`. As duas operações aceitam as expressões `zero`, `one`, `pos`, `next`, `run`, `more` e `start`. Use `next` para posição mais um, `more` para contagem mais um e `start` para posição menos contagem mais um.
+- A decisão `["if","free",[],[]]` recebe os caminhos sim e não. A repetição `["while","inside",[]]` testa antes de cada passagem. As condições são `inside`, `free`, `taken` e `enough`. As duas condições sobre a porta exigem posição válida. A última compara contagem e pedido.
+- Rode `node tools/courses/check-algorithm.mjs` e `make course-check`. Toda solução de referência deve resolver o domínio completo. Verifique ao menos uma solução com os caminhos invertidos e um exemplo que falhe apenas fora da entrada inicial.
+
 ## Conferir Primeiros passos com Python
 
 A [edição em português](http://127.0.0.1:19487/#/pt/courses/python-for-data/2026.12) e a [edição em inglês](http://127.0.0.1:19487/#/en/courses/python-for-data/2026.12) usam o mesmo [manifesto](../../courses/python-for-data/2026.12/course.json). Para criar uma aula sem adaptar uma oficina antiga, veja [o primeiro programa](../../courses/python-for-data/2026.12/01.01/pt.md) e os [blocos correspondentes](../../courses/python-for-data/2026.12/01.01/blocks.json). No [projeto de rotas](../../courses/python-for-data/2026.12/P02/blocks.json), a função recebe entradas alternativas.
