@@ -50,8 +50,9 @@ jobs:
         with:
           node-version: '22.22.1'
       - run: make setup
-      - run: make course-check
+      - run: make course-content-check
         if: matrix.shard == 0
+      - run: python3 tools/courses/serve.py --check --shard ${{ matrix.shard }}
       - run: make reproduce
         if: matrix.shard == 0
       - name: Conferir o portal em /rc/

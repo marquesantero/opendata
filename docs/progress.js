@@ -24,7 +24,7 @@ const Progress=(()=>{
    <label>${t('Importar backup','Import backup')} <input type="file" accept=".json,application/json"></label><div role="status"></div>
    <div class="importReview" hidden><strong></strong><p></p><button data-accept></button><button data-cancel></button></div>`:
    `<p>${t('Como visitante, você pode fazer as atividades sem salvar o progresso. Os rascunhos são temporários. Baixe seus arquivos antes de fechar a aba.','Guest progress isn’t saved. Drafts are temporary, so download any files you want to keep before closing this tab.')}</p>`
-  footer.insertAdjacentHTML('beforeend',`<details class="transfer"><summary>${book?t('Backup e privacidade','Backup and privacy'):t('Privacidade','Privacy')}</summary>
+  footer.insertAdjacentHTML('beforeend',`<details class="transfer"><summary>${book?t('Backup e privacidade','Backup and privacy'):t('Dados no navegador','Browser storage')}</summary>
    ${controls}
    <p>${t('Quando você consulta o IBGE ou o Banco Mundial, o serviço recebe seu endereço IP e a consulta. Se preferir, use os arquivos da Farol para praticar sem acessar essas APIs.','Your browser contacts IBGE and the World Bank directly. These services receive your IP address and the public query. You can practice with Farol files without using these APIs.')}</p>
    <small>${t('Edição de 27/12/2026','December 27, 2026 edition')} · <a href="${portalRepo}/blob/main/ROADMAP.md">${t('Mudanças','Changes')}</a> · <a href="${portalRepo}/blob/main/LICENSE">${t('Licenças','Licenses')}</a></small></details>`)

@@ -105,10 +105,10 @@ pilot:
 pilot-check:
 	python3 tools/pilot/serve.py --check --staged
 
-.PHONY: course-preview course-check
+.PHONY: course-preview course-check course-content-check
 course-preview:
 	python3 tools/courses/serve.py
-course-check:
+course-content-check:
 	node tools/courses/check-foundations.mjs
 	python3 -B tools/courses/check-terminal.py
 	python3 -B tools/courses/check-loans.py
@@ -119,6 +119,7 @@ course-check:
 	node tools/courses/check-progress.mjs
 	node tools/courses/check-learning.mjs
 	node tools/courses/check.mjs
+course-check: course-content-check
 	python3 tools/courses/serve.py --check
 
 .PHONY: course-emulators

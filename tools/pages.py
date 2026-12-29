@@ -50,6 +50,10 @@ def export(folder, revision, *, reference=False):
         html = html.replace(b"<head>", b'<head><meta name="robots" content="noindex">', 1)
         html = html.replace(b"https://marquesantero.github.io/opendata/", b"https://marquesantero.github.io/opendata/rc/")
         (folder / "navegacao.html").write_bytes(html)
+    if revision != STABLE:
+        relative = "../" if reference else "./"
+        html = html.replace(b'<html lang="pt-BR">', f'<html lang="pt-BR" data-platform="{relative}">'.encode(), 1)
+        (folder / "navegacao.html").write_bytes(html)
     (folder / "index.html").write_bytes(html)
     for lang in ("python", "sql"):
         if not (folder / lang / "runtime.js").stat().st_size:

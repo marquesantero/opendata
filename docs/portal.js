@@ -213,6 +213,16 @@ function render(){
   document.querySelector('meta[name="description"]').content=description
  }
  $('.foot').innerHTML='<div>Open Data · '+t('Engenharia de dados','Data engineering')+'</div><div class="inline"><a href="'+portalRepo+'/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">'+t('Contribuir','Contribute')+' ↗</a><a href="'+portalRepo+'" target="_blank" rel="noopener">GitHub ↗</a></div>'
+ const platform=document.documentElement.dataset.platform
+ if(platform){
+  const group=$('.foot .inline')
+  for(const [page,label] of [['terms',t('Termos de uso','Terms of use')],['privacy',t('Privacidade','Privacy')],['licenses',t('Licenças','Licenses')]]){
+   const item=document.createElement('a')
+   item.textContent=label
+   item.href=platform+url(page)
+   group.append(item)
+  }
+ }
  Progress.mount($('.foot'))
  Learning.mount()
  if(id==='grade'&&path==='11.05')Outage.mount()

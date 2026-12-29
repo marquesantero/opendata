@@ -10,6 +10,22 @@ const portalRoot=sandbox?'portal/navegacao.html':document.documentElement.datase
 const sessions=new Map()
 const indexes=new Map()
 let controller
+const policies=['terms','privacy','licenses']
+function footer(lang,t,route){
+  const labels=[t('Termos de uso','Terms of use'),t('Privacidade','Privacy'),t('Licenças','Licenses')]
+  const links=el('div','policyLinks')
+  for(const [i,topic] of policies.entries()){
+    const a=link(labels[i],'#/'+lang+'/'+topic)
+    if(route===topic)a.setAttribute('aria-current','page')
+    links.append(a)
+  }
+  const repo=link('GitHub ↗','https://github.com/marquesantero/opendata')
+  repo.target='_blank'
+  repo.rel='noopener noreferrer'
+  repo.setAttribute('aria-label',t('GitHub do Open Data (nova aba)','Open Data on GitHub (new tab)'))
+  document.querySelector('.siteFooter').replaceChildren(
+    el('span','','© 2026 Open Data'),links,repo)
+}
 function navigation(lang,t){
   const logo=el('img')
   logo.src='assets/icon.svg'
@@ -31,6 +47,7 @@ function navigation(lang,t){
   const nav=el('nav','destinations')
   nav.setAttribute('aria-label',t('Principal','Main'))
   const route=location.hash.split('/')[2]
+  footer(lang,t,route)
   for(const [key,title] of [['courses',t('Cursos','Courses')],['learning',t('Meu aprendizado','My learning')],['lab',t('Laboratório','Lab')],['library',t('Biblioteca','Library')]]){
     const item=link(title,'#/'+lang+'/'+key)
     if(key===route||key==='courses'&&/^\d{4}\./.test(location.hash.split('/')[3]))item.setAttribute('aria-current','page')
@@ -118,6 +135,14 @@ async function render(reuse){
       const {gallery}=await import('./gallery.mjs')
       const demo=await gallery({type:edition,lang,t,signal,load})
       if(!signal.aborted)main.replaceChildren(demo)
+      return
+    }
+    if(policies.includes(course)){
+      const {legalPage}=await import('./legal.mjs')
+      if(signal.aborted)return
+      const page=legalPage(course,t,sandbox)
+      main.replaceChildren(page)
+      document.title=page.querySelector('h1').textContent+' · Open Data'
       return
     }
     const catalog=await load(examples?'demo':'catalog',true)

@@ -280,6 +280,18 @@ try{
         await audit(p)
       }
     }
+    for(const topic of ['terms','privacy','licenses']){
+      await p.click('footer a[href="'+prefix+topic+'"]')
+      await p.waitForSelector('.legalPage h1')
+      assert.equal(await p.textContent('.legalPage h1'),await p.textContent('footer [aria-current]'))
+      assert.equal(await p.locator('footer').count(),1)
+      for(const [theme,width] of [['light',320],['pink',640],['dark',1220]]){
+        await p.setViewportSize({width,height:900})
+        await chooseTheme(p,theme)
+        assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),topic+' '+width)
+        await audit(p)
+      }
+    }
     const plan=await tab()
     await plan.goto(base+'portal/navegacao.html'+prefix+'grade/plan')
     await plan.waitForSelector('.studyPlan[open] [data-week-list] a')
