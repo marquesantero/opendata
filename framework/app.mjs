@@ -261,7 +261,7 @@ async function render(reuse){
     const checks=parts.filter(b=>b.assessed||['choice','number','order','sql','python','compare'].includes(b.type))
     const count=el('span','')
     function recordKey(b){
-      const separate=b.kind||b.type==='sandbox'||b.scenarios||['collection','desk'].includes(b.type)||(book&&['python','sql','logic','algorithm'].includes(b.type))
+      const separate=b.kind||b.type==='sandbox'||b.scenarios||['collection','desk','python','sql','logic','algorithm'].includes(b.type)
       return separate?b.id+':'+lang:b.id
     }
     const earned=new Set(previous?.passed??[])
@@ -288,7 +288,7 @@ async function render(reuse){
       })
     }
     function openStep(i){
-      if(extra.length)history.replaceState(null,'',base+current.id+'/step-'+(i+1))
+      history.replaceState(null,'',base+current.id+'/step-'+(i+1))
       records.set('@step',i)
       render(parts)
     }
@@ -379,7 +379,11 @@ async function render(reuse){
       main.removeAttribute('aria-busy')
       document.querySelector('.routeName').textContent=document.title
       if(!document.querySelector('dialog[open]')&&!main.contains(document.activeElement))main.focus({preventScroll:true})
-      scrollTo(0,0)
+      const lab=['labs','servers'].includes(extra[0])&&main.querySelector('.labAccess')
+      if(lab){
+        lab.querySelector('[data-mode][aria-pressed=true]')?.focus({preventScroll:true})
+        lab.scrollIntoView({block:'start'})
+      }else scrollTo(0,0)
     }
   }
 }

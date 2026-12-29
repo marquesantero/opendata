@@ -99,11 +99,13 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     const b=await load(key(entry)+'/labs/'+id)
     const module=await registry.get(b.type)()
     if(signal.aborted)return
-    const context={lang,t,signal,solo:true,state:{},records:new Map(),report(){}}
+    // Standalone exercises need their verdict for feedback, but never update a course.
+    const state={}
+    const context={lang,t,signal,solo:true,state,records:new Map(),report(pass){state.passed=pass}}
     const content=module.mount({...b,title:''},context)
     content.dataset.activity=b.id
     page.append(back(t('Laboratório','Lab'),'lab'),el('article','lesson solo',
-      el('h1','',item.title),el('p','note',t('Prática livre. Para registrar seu progresso, faça o exercício dentro do curso.','Free practice. To save your progress, work through the exercise in the course.')),
+      el('h1','',item.title),el('p','note',t('Prática livre. Para ver a explicação e os exemplos, abra a aula deste exercício.','Free practice. Open the lesson for the explanation and examples.')),
       link(entry.title+' · '+entry.edition+' · '+item.unit+' →',exact(entry,item),'returnLink'),content))
   }
   if(route==='lab'&&entry&&extra.length===1){
@@ -187,7 +189,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   }
   if(route==='lab'){
     const groups=await labIndex()
-    page.append(panel(t('Laboratório','Lab'),t('Teste regras de embarque, escreva uma consulta ou rode um programa. Aqui você pode recomeçar sem alterar seu progresso no curso.','Try boarding rules, write a query or run a program. Start over whenever you like without changing your course progress.'),observatoryArt))
+    page.append(panel(t('Laboratório','Lab'),t('Teste regras de embarque, escreva uma consulta ou rode um programa. Você pode repetir os exercícios quantas vezes quiser.','Try boarding rules, write a query or run a program. Repeat each exercise as often as you like.'),observatoryArt))
     const rows=[]
     const byCourse=new Map(groups.map(group=>[key(group),group.items]))
     for(const c of catalog){
