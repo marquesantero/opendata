@@ -14,7 +14,8 @@ try{
    assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'),'noindex')
   }
   await page.click('.planIntro a[href="'+root+'library"]')
-  await page.click('main .bridge a[href="'+root+'grade"]')
+  await page.waitForSelector('main a[href="'+root+'courses"]')
+  await page.goBack()
   await page.waitForSelector('.planIntro')
   await page.evaluate(()=>loadWorkshops())
   const links=await page.evaluate(async root=>{
@@ -28,10 +29,12 @@ try{
    const index=new Map(),urls=[]
    for(const [name,{modules}] of Object.entries(modulesByCourse)){
     await show(name)
-    for(const [number] of modules){
-     const link=main.querySelector('#m'+number+' a')
-     expect(link?.hash===href(Study.companion(name,number)),name+' '+number)
-     index.set(root+name+'/m'+number,link.hash)
+    expect(main.querySelector('.topic a[href*="/blob/main/"]')?.href===git()+'/blob/main/'+modulesByCourse[name].source[lang],name+' notebook')
+    expect(main.querySelector('.topic a[href*="/tree/main/"]'),name+' folder')
+    for(const [number,title,en] of modules){
+     const row=main.querySelector('#m'+number)
+     expect(row?.textContent===number+' · '+(lang?en:title)&&!row.querySelector('a'),name+' '+number)
+     index.set(root+name+'/m'+number,href(Study.companion(name,number)))
     }
    }
    for(const [i,key] of lessons.entries()){
@@ -66,7 +69,7 @@ try{
   await page.locator('.lessonReferences summary').click()
   await page.click('.lessonReferences a[href="'+root+'ingest/m00"]')
   await page.waitForSelector('.modules[open] #m00.found')
-  await page.click('#m00 a')
+  await page.goBack()
   await page.waitForSelector('.lessonReferences')
   assert.equal(new URL(page.url()).hash,root+'grade/02.01')
   // A markup-like title in the imported index must stay plain text throughout.
@@ -80,7 +83,7 @@ try{
   await page.waitForSelector('#m00.found')
   assert.equal(await page.locator('#m00 b').textContent(),'00 · '+title)
   assert.equal(await page.locator('[data-sample]').count(),0)
-  await page.click('#m00 a')
+  await page.goto(base+root+'grade/02.01')
   await page.waitForSelector('.lessonReferences')
   assert.ok((await page.locator('.lessonReferences').textContent()).includes(title))
   assert.equal(await page.locator('[data-sample]').count(),0)

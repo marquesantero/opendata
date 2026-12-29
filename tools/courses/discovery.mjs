@@ -4,23 +4,12 @@ import {runInNewContext} from 'node:vm'
 
 // Fixed portal sources only. Course files never supply executable code or URLs.
 const read=name=>readFileSync(new URL('../../docs/'+name+'.js',import.meta.url),'utf8')
-const {tracks,Study,modulesByCourse}=runInNewContext(
-  ['curriculo','grade/edition','grade/study','modulos'].map(read).join('\n;')+'\n;({tracks,Study,modulesByCourse})')
-const titles={
-  sql:['SQL avançado no Databricks','Advanced Databricks SQL'],
-  ingest:['Ingestão de dados','Data ingestion'],
-  quality:['Qualidade de dados','Data quality'],
-  model:['Modelagem de dados e métricas','Data modeling and metrics']
-}
-export function resources(lang){
+const {tracks,Study}=runInNewContext(
+  ['curriculo','grade/edition','grade/study'].map(read).join('\n;')+'\n;({tracks,Study})')
+export function paths(lang){
   const n=Number(lang==='en')
-  return {
-    tracks:Object.entries(tracks).map(([id,row])=>({id,title:row[n],goal:row[2+n],units:Study.short[id].map(code=>({id:code,title:curriculum.get(code)[lang][0]}))})),
-    notebooks:Object.entries(modulesByCourse).map(([id,book])=>({
-      id,title:titles[id][n],source:book.source[n],
-      modules:book.modules.map(m=>({code:m[0],title:m[n+1],unit:Study.companion(id,m[0])}))
-    }))
-  }
+  return Object.entries(tracks).map(([id,row])=>({id,title:row[n],goal:row[2+n],
+    units:Study.short[id].map(code=>({id:code,title:curriculum.get(code)[lang][0]}))}))
 }
 
 export function describe(index){

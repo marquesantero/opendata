@@ -61,7 +61,7 @@ Abra [Cursos](http://127.0.0.1:19487/?etapa=14#/pt/courses) ou [Courses](http://
 1. Clique em **Visitante** e escolha **Lia**. Abra uma ficha, escolha a edição e responda a uma questão. Repita em outro curso.
 2. Use o logotipo para ver a última prática e **Meu aprendizado** para retomar a menos recente. Troque para **Rui** e confira o histórico separado.
 3. Pressione `/` para buscar. Filtre por curso e tipo. Teste SQL ou Python no **Laboratório** e confira que a atividade avulsa preservou o histórico.
-4. Na **Biblioteca**, escolha um módulo e abra a aula indicada. O plano semanal de Engenharia de Dados usa a grade completa do portal de referência.
+4. Na **Biblioteca**, filtre por formato e confira a pasta do curso e o arquivo no GitHub. Veja [como publicar materiais](../../library/README.md). O plano semanal de Engenharia de Dados usa a grade completa do portal de referência.
 
 O comando `make course-check` inclui as [medições de abertura](../../MOTOR.md#medição-da-etapa-13) com uma, duas e 16 ofertas. Consulte também o [roteiro do piloto](../../PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso).
 

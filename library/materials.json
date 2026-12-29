@@ -1,0 +1,16 @@
+[
+  {
+    "id": "join",
+    "format": "markdown",
+    "pt": {
+      "title": "Como conferir o total depois de um JOIN",
+      "summary": "Duas vendas somam R$ 200. Por que o relatório mostra R$ 320? Use três consultas para encontrar a duplicação.",
+      "file": "conferir-join.md"
+    },
+    "en": {
+      "title": "Checking totals after a JOIN",
+      "summary": "Two orders add up to $200. Why does the report show $320? Use three queries to find the duplicate.",
+      "file": "check-join.md"
+    }
+  }
+]

@@ -102,7 +102,7 @@ Em Engenharia de Dados, as barras de Meu aprendizado contam as 78 unidades essen
 
 O [compilador](tools/courses/discovery.mjs) prepara resumos em PT e EN. A entrada lê o catálogo e a biblioteca. A busca e o Laboratório consultam títulos, tipos, ferramentas e destinos. A lista de retomadas combina esse índice com marcadores locais do perfil, sem ler rascunhos de outros cursos. O Laboratório da edição 2026.12 reúne 23 atividades de Engenharia de Dados, 19 de Lógica e 36 de Primeiros passos com Python. Cada link carrega um único bloco e mantém a tentativa à parte. A entrega que depende de evidências anteriores permanece dentro do projeto.
 
-A Biblioteca conecta quatro notebooks, 61 módulos e seis trilhas aos exercícios. Os módulos apontam para as aulas da edição. O mapa do portal e o plano semanal continuam disponíveis em outra aba. Na prévia, esses destinos usam o portal estático local. A leitura do notebook no GitHub exige abrir o link externo. Uma compilação pública continua exigindo aprovação editorial de todo o conteúdo. Os exemplos de Análise de Dados e da edição 2027.01 existem apenas no ensaio local.
+**Cursos** reúne as aulas interativas, os projetos e as seis trilhas curtas. **Meu aprendizado** mostra o progresso dessas atividades. A [Biblioteca](library/README.md) tem catálogo e busca próprios para materiais de consulta. Os 61 módulos identificam seções dos quatro notebooks no GitHub. Cada ficha oferece a pasta do curso e o arquivo no idioma escolhido. Ler o índice ou baixar um material dispensa matrícula e não altera o progresso.
 
 ### Medição da etapa 13
 

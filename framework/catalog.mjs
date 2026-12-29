@@ -42,9 +42,8 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   const courses=latest(catalog)
   const searchIndex=()=>load(examples?'demo-search':'search',true)
   const labIndex=()=>load(examples?'demo-labs':'labs',true)
-  const library=()=>load('library',true)
   const detail=c=>root+'courses/'+key(c)
-  const label={practice:t('Prática extra','Extra practice'),lesson:t('Aula','Lesson'),project:t('Projeto','Project'),lab:t('Laboratório','Lab'),notebook:'Notebook',course:t('Curso','Course')}
+  const label={practice:t('Prática extra','Extra practice'),lesson:t('Aula','Lesson'),project:t('Projeto','Project'),lab:t('Laboratório','Lab'),course:t('Curso','Course')}
   const time=minutes=>[minutes>=60?Math.floor(minutes/60)+' h':'',minutes%60?minutes%60+' min':''].filter(Boolean).join(' ')
   const duration=c=>[c.lessons+' '+t(c.lessons===1?'aula':'aulas',c.lessons===1?'lesson':'lessons'),
     c.projects?c.projects+' '+t(c.projects===1?'projeto':'projetos',c.projects===1?'project':'projects'):'',c.optional?c.optional+t(' aulas opcionais',' optional lessons'):'',c.extras?c.extras+t(c.extras===1?' prática extra':' práticas extras',c.extras===1?' extra exercise':' extra exercises'):'',c.hours?c.hours.join('–')+' h':time(c.minutes)].filter(Boolean).join(' · ')
@@ -56,11 +55,11 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     return migrated?exact(idx,migrated):portal+'grade/'+code
   }
   const resources=async()=>{
-    const {tracks}=await library()
+    const tracks=await load('paths',true)
     page.append(el('div','subheading',el('h2','',t('Trilhas curtas','Short paths')),
       link(t('Planejar a semana →','Plan my week →'),portal+'grade/plan','returnLink')))
     const paths=el('div','pathsList')
-    for(const path of tracks)paths.append(line(path.title,path.goal,root+'library/path-'+path.id))
+    for(const path of tracks)paths.append(line(path.title,path.goal,root+'courses/path-'+path.id))
     page.append(paths)
   }
   const openLab=async()=>{
@@ -83,6 +82,20 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     return page
   }
   if(extra.length||unit&&route!=='courses'||edition&&!['courses','library'].includes(route))throw Error('Invalid route')
+  if(route==='library'){
+    const {renderLibrary}=await import('./library.mjs')
+    return renderLibrary({t,root,items:await load('library',true),id:edition})
+  }
+  if(route==='courses'&&edition?.startsWith('path-')&&!unit){
+    const path=(await load('paths',true)).find(p=>'path-'+p.id===edition)
+    if(!path)throw Error('Unknown path')
+    const idx=(await searchIndex()).find(g=>key(g)==='data-engineering/2026.12')
+    page.append(back(t('Cursos','Courses'),'courses'),panel(path.title,path.goal,coast()))
+    page.querySelector('.intro').append(link(t('Abrir trilha →','Open path →'),portal+path.id,'btn'))
+    page.append(el('h2','sectionTitle',t('Aulas para praticar','Practice lessons')))
+    for(const item of path.units)page.append(line(item.title,t('Engenharia de Dados','Data Engineering'),related(idx,item.id),item.id))
+    return page
+  }
   if(route==='courses'&&edition){
     if(!entry)throw Error('Unknown edition')
     const index=await load(key(entry)+'/index',true)
@@ -129,34 +142,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
       ;(sections.get(u.chapter??u.area??0)??page).append(row)
     }
     if(key(entry)==='data-engineering/2026.12')page.append(el('div','bridgeLinks',
-      link(t('Grade completa e plano semanal →','Full curriculum and weekly plan →'),portal+'grade/plan'),
-      link(t('Trilhas e notebooks →','Paths and notebooks →'),root+'library')))
-    return page
-  }
-  if(route==='library'){
-    const {notebooks,tracks}=await library()
-    const path=tracks.find(p=>'path-'+p.id===edition)
-    if(path){
-      const idx=(await searchIndex()).find(g=>key(g)==='data-engineering/2026.12')
-      page.append(back(t('Biblioteca','Library'),'library'),panel(path.title,path.goal,coast()))
-      page.querySelector('.intro').append(link(t('Abrir trilha →','Open path →'),portal+path.id,'btn'))
-      page.append(el('h2','sectionTitle',t('Aulas para praticar','Practice lessons')))
-      for(const item of path.units)page.append(line(item.title,t('Engenharia de Dados','Data Engineering'),related(idx,item.id),item.id))
-    }else if(edition){
-      const book=notebooks.find(b=>b.id===edition)
-      if(!book)throw Error('Unknown notebook')
-      const idx=(await searchIndex()).find(g=>key(g)==='data-engineering/2026.12')
-      page.append(back(t('Biblioteca','Library'),'library'),panel(book.title,
-        t('Abra o notebook no GitHub ou escolha um módulo para praticar o assunto aqui.','Open the notebook on GitHub or choose a module to practice here.'),sqlArt))
-      page.querySelector('.intro').append(link(t('Abrir notebook ↗','Open notebook ↗'),
-        'https://github.com/marquesantero/'+t('Cursos','DataCourses')+'/blob/main/'+book.source,'btn'))
-      for(const m of book.modules)page.append(line(m.title,t('Praticar na aula ','Practice in lesson ')+m.unit,related(idx,m.unit),m.code))
-    }else{
-      page.append(panel(t('Biblioteca','Library'),t('Os notebooks reúnem exemplos para rodar no Databricks. Cada módulo também leva a uma prática no portal.','These notebooks contain examples to run in Databricks. Each module also links to practice here.'),sqlArt),
-        el('h2','sectionTitle','Notebooks'))
-      for(const b of notebooks)page.append(line(b.title,b.modules.length+t(' módulos',' modules'),root+'library/'+b.id,'Databricks'))
-      await resources()
-    }
+      link(t('Grade completa e plano semanal →','Full curriculum and weekly plan →'),portal+'grade/plan')))
     return page
   }
   if(route==='search'||route==='lab'){
@@ -172,10 +158,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
         rows.push({...i,c,url:i.type==='lab'?root+'lab/'+key(c)+'/'+i.unit+'-'+i.activity:exact(c,i)})
       }
     }
-    if(!labs)for(const b of (await library()).notebooks){
-      rows.push({type:'notebook',title:b.title,body:'Databricks',url:root+'library/'+b.id})
-      for(const m of b.modules)rows.push({type:'notebook',title:m.title,body:b.title+' · '+m.code,url:portal+b.id+'/m'+m.code})
-    }
+    if(!labs)page.append(link(t('Buscar materiais na Biblioteca →','Search the library →'),root+'library','returnLink'))
     const q=el('input')
     q.type='search'
     q.placeholder=labs?t('Buscar um exercício','Find an exercise'):t('Ex. Python, pedidos, SQL…','Try Python, orders, SQL…')
@@ -286,7 +269,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   }
   const heading=page.querySelector('h1')?'h2':'h1'
   const title=el(heading,'',t('Cursos','Courses'))
-  const find=link(t('Buscar aulas, projetos e notebooks','Find lessons, projects and notebooks'),root+'search','findAll')
+  const find=link(t('Buscar aulas e projetos','Find lessons and projects'),root+'search','findAll')
   find.append(el('kbd','','/'))
   page.append(el('div','catalogTop',title,find))
   const grid=el('div','collection')

@@ -39,6 +39,13 @@ function navigation(lang,t){
     nav.append(item)
   }
   const search=link(t('Buscar','Search'),'#/'+lang+'/search','lookup')
+  if(route==='library'){
+    search.href='#/'+lang+'/library'
+    search.onclick=event=>{
+      const field=main.querySelector('.library input')
+      if(field){event.preventDefault();field.focus()}
+    }
+  }
   header.replaceChildren(brand,nav,el('div','tools',search,theme,languages))
   if(authorPreview)header.insertBefore(link(t('Componentes','Components'),'#/'+lang+'/@blocks/chart','galleryLink'),header.lastChild)
 }
@@ -86,9 +93,13 @@ async function render(reuse){
   const [,language,course,edition,unit,...extra]=location.hash.split('/')
   const lang=language==='en'?'en':'pt'
   const t=(pt,en)=>lang==='en'?en:pt
+  if(course==='library'&&edition?.startsWith('path-')&&!unit){
+    location.replace('#/'+lang+'/courses/'+edition)
+    return
+  }
   document.documentElement.lang=t('pt-BR','en')
   navigation(lang,t)
-  main.replaceChildren(el('p','',t('Abrindo a prática…','Loading practice…')))
+  main.replaceChildren(el('p','',t('Carregando…','Loading…')))
   main.setAttribute('aria-busy','true')
   async function load(path,cache=false){
     const key=lang+'/'+path
@@ -119,7 +130,7 @@ async function render(reuse){
       const page=await directory({lang,t,signal,catalog,load,portalRoot,route:course||'home',edition,unit,extra})
       if(signal.aborted)return
       for(const a of page.querySelectorAll('a[href]')){
-        if(a.getAttribute('href').startsWith('#'))continue
+        if(a.hasAttribute('download')||a.getAttribute('href').startsWith('#'))continue
         a.target='_blank'
         a.rel='noopener noreferrer'
         a.title=t('Abre em outra aba','Opens in a new tab')
@@ -289,9 +300,6 @@ async function render(reuse){
       for(const value of [ref.goal,ref.practice,ref.challenge,ref.criteria])details.append(el('p','',value))
       for(const id of ref.previous)details.append(related(t('Antes desta aula · ','Before this lesson · ')+id,id))
       if(ref.next)details.append(related(ref.next.id+' · '+ref.next.title,ref.next.id))
-      for(const book of current.notebooks??[]){
-        details.append(link(book.title+' · '+book.code,'#/'+lang+'/library/'+book.id,'portalLink'))
-      }
       article.append(details)
     }
     if(diagnosis)article.append(diagnosis)

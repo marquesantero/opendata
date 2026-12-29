@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {existsSync,cpSync,mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {materials} from './library.mjs'
 import {build,lesson,compileCourse} from './build.mjs'
 import {createUnit} from './new.mjs'
 import {simulate} from '../../framework/components/replay.mjs'
@@ -10,6 +11,27 @@ import {registry} from '../../framework/registry.mjs'
 
 const root=mkdtempSync(join(tmpdir(),'od-test-'))
 try{
+  const fixtures=mkdtempSync(join(root,'fixtures-'))
+  const sampleLibrary=join(fixtures,'materials.json')
+  const metadata={title:'Reference',summary:'Sample document'}
+  const sampleMaterial=(format,source)=>{
+    const entry={id:'sample',format,pt:{...metadata,...source}}
+    writeFileSync(sampleLibrary,JSON.stringify([entry]))
+    return materials(fixtures,fixtures,'pt').at(-1)
+  }
+  for(const [format,file] of [['pdf','notes.pdf'],['word','notes.docx'],['word','notes.doc'],['markdown','notes.md']]){
+    writeFileSync(join(fixtures,file),'Sample')
+    const record=sampleMaterial(format,{file})
+    assert.equal(readFileSync(join(fixtures,record.file),'utf8'),'Sample')
+  }
+  assert.equal(sampleMaterial('link',{url:'https://example.org/course'}).url,'https://example.org/course')
+  for(const url of ['javascript:void(0)','http://example.org','https://user@example.org/']){
+    assert.throws(()=>sampleMaterial('link',{url}),/Biblioteca/)
+  }
+  for(const file of ['../notes.md','notes.doc','notes.html','notes.md?1']){
+    assert.throws(()=>sampleMaterial('markdown',{file}),/Biblioteca/)
+  }
+  rmSync(fixtures,{recursive:true})
   const entries=build()
   const types=new Set()
   for(const {pt,en} of entries.values()){
@@ -108,6 +130,13 @@ try{
     for(const name of ['catalog.json','search.json','data-engineering/2026.12/index.json']){
       assert(!readFileSync(join(dir,name),'utf8').includes('UNPUBLISHED'))
     }
+    const books=JSON.parse(readFileSync(join(dir,'library.json')))
+    assert.equal(books.filter(b=>b.format==='notebook').length,4)
+    const modules=books.flatMap(b=>b.modules??[])
+    assert.equal(modules.length,61)
+    assert(modules.every(m=>!Object.hasOwn(m,'unit')))
+    assert.equal(JSON.parse(readFileSync(join(dir,'paths.json'))).length,6)
+    assert(!readFileSync(join(dir,'data-engineering/2026.12/index.json'),'utf8').includes('"notebooks"'))
     assert(!existsSync(join(dir,'demo.json')))
     assert(!JSON.parse(readFileSync(join(dir,'data-engineering/2026.12/index.json'))).tracking)
     assert(!existsSync(join(dir,'examples.json')))

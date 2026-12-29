@@ -129,7 +129,7 @@ Faça esta rodada separadamente das avaliações de aprendizagem. Use o mesmo co
 
 1. “Você tem alguns minutos para praticar SQL. Encontre uma consulta e rode um exemplo sem alterar seu curso.” Em inglês, “You have a few minutes to practice SQL. Find a query and run it without changing your course progress.”
 2. “Volte à atividade de Engenharia de Dados que você começou primeiro. Como sabe que voltou ao lugar certo?” Em inglês, “Go back to the Data Engineering activity you started first. How can you tell you’re in the right place?”
-3. “Encontre um módulo de notebook sobre SQL, abra a aula relacionada e volte.” Em inglês, “Find a SQL notebook module, open its related lesson and return.”
+3. “Encontre um módulo de SQL na Biblioteca. Mostre onde abriria o notebook e onde procuraria os arquivos de apoio.” Em inglês, “Find a SQL module in the library. Show where you would open the notebook and where you would look for supporting files.”
 
 Confira se a prática livre preservou a posição, se a retomada abriu a terceira etapa de 2026.12 e se o módulo permitiu voltar à aula. Peça que a pessoa indique qual curso será retomado no próximo acesso. Registre quando ela confundir edição, aula, prática avulsa ou projeto.
 

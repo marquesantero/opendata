@@ -156,7 +156,6 @@ export async function mountWorkshop({index,unit,part,signal,lang,t,book,profile,
     for(const text of [part.goal,part.practice,part.challenge,part.criteria])details.append(el('p','',text))
     for(const code of part.previous)details.append(link(t('Pré-requisito · ','Prerequisite · ')+code,base+code,'portalLink'))
     for(const code of unit.recommended??[])details.append(link(t('Revisão opcional · ','Optional refresher · ')+code,base+code,'portalLink'))
-    for(const module of unit.notebooks??[])details.append(link(module.title+' · '+module.code,root+'library/'+module.id,'portalLink'))
     travel.after(details)
   }
   function render(){
