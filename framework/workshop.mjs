@@ -1,6 +1,6 @@
 // Bridge for the fixed Farol components. Course JSON cannot name scripts, set
 // HTML or provide a renderer. A fresh instance owns its listeners and state.
-import {el,button,link} from './dom.mjs'
+import {el,button,link,styleSheet} from './dom.mjs'
 import {prepare} from './components/scripts.mjs'
 import {checkpoint} from './progress.mjs'
 
@@ -9,15 +9,7 @@ const labels=['stage','pyStep','sqlStep','igStep']
 function css(area,signal){
   const names=['grade/grade.css','aulas/aulas.css']
   if(area>=2)for(const n of new Set([...(area>=4?[3]:[]),...(area>=6?[5]:[]),area]))names.push(styles[n-1]+'/course.css')
-  return Promise.all(names.map(href=>new Promise((resolve,reject)=>{
-    const sheet=el('link')
-    sheet.rel='stylesheet'
-    sheet.href=href
-    sheet.onload=resolve
-    sheet.onerror=reject
-    signal.addEventListener('abort',()=>{sheet.remove();resolve()},{once:true})
-    document.head.append(sheet)
-  })))
+  return Promise.all(names.map(href=>styleSheet(href,signal)))
 }
 
 function storage(area,id,lang,memory,step,previous,change){

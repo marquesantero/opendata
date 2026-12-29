@@ -7,6 +7,24 @@
     "pt": "Python para dados",
     "en": "Python for Data"
   },
+  "listing": {
+    "order": 40,
+    "level": "python",
+    "topics": [
+      "python",
+      "analysis",
+      "sql",
+      "files"
+    ],
+    "situation": {
+      "pt": "Já escrevo funções em Python. Quero trabalhar com arquivos, APIs e tabelas.",
+      "en": "I can write Python functions. I want to work with files, APIs and tables."
+    },
+    "keywords": {
+      "pt": "API pandas NumPy Polars CSV Parquet fuso horário análise de dados sensores bicicletas",
+      "en": "API pandas NumPy Polars CSV Parquet time zones data analysis sensors bikes"
+    }
+  },
   "goal": {
     "pt": "Quando faltaram bicicletas? Investigue leituras, viagens e falhas de comunicação. Escreva Python e SQL no navegador e entregue um relatório diário em Parquet com o kit local.",
     "en": "When did the stations run out of bikes? Investigate readings, trips and outages. Write Python and SQL in your browser and deliver a daily Parquet report with the local kit."

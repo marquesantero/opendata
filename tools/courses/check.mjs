@@ -147,6 +147,14 @@ try{
     assert.throws(()=>build(target,releaseRoot,{release:true}),/sem aprovação/)
     assert(!existsSync(target))
   }
+  for(const override of [{order:0},{level:'advanced'},{topics:['unknown']},{topics:['sql','sql']},{topics:[]},
+    {situation:{pt:'Teste'}},{keywords:{pt:'Teste',en:''}},{unexpected:true}]){
+    const bad={...ready,listing:{...ready.listing,...override}}
+    assert.throws(()=>compileCourse(candidate,bad),/course.json.*listing/)
+  }
+  const unlisted=structuredClone(ready)
+  delete unlisted.listing
+  assert.equal(compileCourse(candidate,unlisted).pt.listing,undefined)
   const wrong=structuredClone(ready)
   wrong.units[0].criteria.en=''
   assert.throws(()=>compileCourse(candidate,wrong),/course.json.*units\[0\].criteria.en/)
@@ -168,6 +176,12 @@ try{
   for(const lang of ['pt','en']){
     const dir=join(target,'content',lang)
     assert(!existsSync(join(dir,'search.json')))
+    const listing=JSON.parse(readFileSync(join(dir,'browse.json')))['data-engineering/2026.12']
+    assert.equal(listing.situation,ready.listing.situation[lang])
+    assert.equal(listing.keywords,ready.listing.keywords[lang])
+    assert.equal(listing.prerequisites,ready.prerequisites[lang])
+    assert.deepEqual(listing.topics.map(([id])=>id),ready.listing.topics)
+    assert(!Object.hasOwn(JSON.parse(readFileSync(join(dir,'data-engineering/2026.12/index.json'))),'listing'))
     for(const name of ['catalog.json','find/pages.json','data-engineering/2026.12/index.json']){
       assert(!readFileSync(join(dir,name),'utf8').includes('UNPUBLISHED'))
     }

@@ -34,9 +34,14 @@ async function measure(path,scale){
   const page=await tab()
   const requests=[]
   page.on('request',r=>requests.push(new URL(r.url()).pathname))
-  if(scale!==labs.length)await page.route('**/content/*/{catalog,labs}.json',async route=>{
+  if(scale!==labs.length)await page.route('**/content/*/{catalog,labs,browse}.json',async route=>{
     const original=await route.fetch()
     const data=await original.json()
+    if(!Array.isArray(data)){
+      const rows=Object.entries(data)
+      const extra=Array.from({length:Math.max(0,scale-rows.length)},(_,i)=>['test-'+i+'/2026.12',rows[0][1]])
+      return route.fulfill({json:Object.fromEntries([...rows.slice(0,scale),...extra])})
+    }
     const more=Array.from({length:Math.max(0,scale-data.length)},(_,n)=>({...data[0],id:'test-'+n}))
     await route.fulfill({json:[...data.slice(0,scale),...more]})
   })
@@ -51,15 +56,144 @@ async function measure(path,scale){
     assert.equal(await page.locator('.sqFurther').count(),path.endsWith('/lab')?9:0)
   }else{
     assert(!requests.some(s=>s.endsWith('/index.json')||s.includes('/components/')))
-    if(path.endsWith('/courses'))assert.equal(await page.locator('.volume').count(),scale)
+    if(path.endsWith('/courses'))assert.equal(await page.locator('.volume').count(),Math.min(scale,6))
     else assert.equal(await page.locator('.listing').count(),labCount(scale))
   }
   console.log(path,scale,metrics)
   await page.close()
   return metrics
 }
+// Include the complete directory metadata in the scale test, not just cloned titles.
+async function largeDirectory(lang){
+  const p=await tab()
+  const requests=[]
+  p.on('request',r=>requests.push(new URL(r.url()).pathname))
+  const path=base+'content/'+lang+'/'
+  const catalog=await (await p.request.get(path+'catalog.json')).json()
+  const info=await (await p.request.get(path+'browse.json')).json()
+  const rows=Array.from({length:1000},(_,i)=>{
+    const source=catalog[i%catalog.length]
+    const id='example-'+String(i+1).padStart(4,'0')
+    const meta=info[source.id+'/'+source.edition]
+    info[id+'/'+source.edition]={...meta,order:i+1}
+    return {...source,id,title:id+' '+source.title}
+  })
+  await p.route(path+'catalog.json',r=>r.fulfill({json:rows}))
+  await p.route(path+'browse.json',r=>r.fulfill({json:info}))
+  await p.goto(base+'#/'+lang+'/courses',{waitUntil:'networkidle'})
+  const cards=p.locator('.courseEntry')
+  assert.equal(await cards.count(),6)
+  assert.match(await p.innerText('.courseCount'),/1–6 .*1000/)
+  await p.click('.chooseCourse')
+  await p.click('.courseDialog .coursePages button:last-child')
+  await p.click('.courseSituations button:first-child')
+  assert.match(await p.getAttribute('.recommendation a','href'),/example-0007/)
+  await p.keyboard.press('Escape')
+  const initial=requests.length
+  await cards.first().locator('input').check()
+  await p.click('.coursePages button:last-child')
+  assert.match(await cards.first().innerText(),/example-0007/)
+  await cards.first().locator('input').check()
+  assert.equal(await p.locator('.compareChoice input:disabled').count(),5)
+  await p.click('.compareTray .btn')
+  assert.deepEqual((await p.locator('.courseCompare h3').allTextContents()).map(x=>x.slice(0,12)),['example-0001','example-0007'])
+  await p.keyboard.press('Escape')
+  await p.click('.coursePages button:first-child')
+  assert(await cards.first().locator('input').isChecked())
+  await p.fill('.courseTerm input','example-1000')
+  assert.equal(await cards.count(),1)
+  assert.match(await cards.first().innerText(),/example-1000/)
+  await p.click('.resetCourses')
+  assert.equal(await cards.count(),6)
+  assert.equal(requests.length,initial)
+  assert(!requests.some(r=>/\/index\.json|\/find\/|\/labs\/|\/(runtime|runner|editor)\.js/.test(r)))
+  await p.goto(base+'#/'+lang+'/courses?page=9999')
+  await p.waitForSelector('.coursePages button:last-child:disabled')
+  assert.equal(await cards.count(),4)
+  await p.close()
+  console.log(lang,'1,000 courses · 6 rendered · filters, page bounds and comparison across pages OK')
+}
+
+async function browseCourses(lang){
+  const p=await tab()
+  const prefix='#/'+lang+'/courses'
+  const courses=p.locator('.courseEntry')
+  const checkWidth=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await p.goto(base+prefix,{waitUntil:'networkidle'})
+  await p.evaluate(axe)
+  assert.equal(await courses.count(),5)
+  assert.equal(await courses.first().locator('a').getAttribute('href'),prefix+'/logic/2026.12')
+  await p.click('.chooseCourse')
+  assert.equal(await p.locator('.courseSituations button').count(),5)
+  await audit(p)
+  await p.click('.courseSituations button:nth-child(2)')
+  assert.equal(await p.getAttribute('.recommendation a','href'),prefix+'/python-for-data/2026.12')
+  await p.click('.guideActions button')
+  await p.click('.courseSituations button:nth-child(4)')
+  assert.equal(await p.getAttribute('.recommendation a','href'),prefix+'/applied-python-data/2026.12')
+  await p.keyboard.press('Escape')
+  assert(await p.locator('.chooseCourse:focus').count())
+  const q=p.locator('.courseTerm input')
+  const [subject,prior,time]=await p.locator('.courseFilters select').all()
+  await q.fill(lang==='pt'?'funcoes':'functions')
+  assert.equal(await courses.count(),1)
+  assert.match(await courses.first().locator('a').getAttribute('href'),/python-foundations/)
+  await q.fill('not-a-term')
+  assert(await p.isVisible('.emptyShelf'))
+  await p.click('.resetCourses')
+  await subject.selectOption('python')
+  assert.equal(await courses.count(),4)
+  await prior.selectOption('logic')
+  assert.equal(await courses.count(),2)
+  await time.selectOption('short')
+  assert.equal(await courses.count(),1)
+  await time.selectOption('')
+  await p.selectOption('.courseOrder select','duration')
+  await p.click('button[data-view=list]')
+  await courses.first().locator('input').check()
+  await courses.last().locator('input').check()
+  await p.click('.compareTray .btn')
+  assert.equal(await p.locator('.courseCompare section').count(),2)
+  for(const width of [320,390,720,1210]){
+    await p.setViewportSize({width,height:790})
+    await checkWidth()
+    assert(await p.locator('.courseDialog').evaluate(d=>d.scrollWidth<=d.clientWidth))
+  }
+  await audit(p)
+  await p.keyboard.press('Escape')
+  const url=p.url()
+  await courses.first().locator('.volume').click()
+  await p.waitForSelector('.editions')
+  await p.click('.returnLink')
+  await p.waitForSelector('.courseShelf[data-view=list]')
+  assert.equal(p.url(),url)
+  assert.equal(await courses.count(),2)
+  await p.reload()
+  await p.waitForSelector('.courseShelf[data-view=list]')
+  assert.equal(await p.locator('.compareChoice input:checked').count(),2)
+  await p.click('.pickedCourses button:first-child')
+  await p.click('.pickedCourses button:first-child')
+  await p.click('.lang button[aria-pressed=false]')
+  await p.waitForSelector('html[lang="'+(lang==='pt'?'en':'pt-BR')+'"] .courseShelf[data-view=list]')
+  assert.equal(await courses.count(),2)
+  await p.click('.resetCourses')
+  await p.selectOption('.courseOrder select','title')
+  assert.equal(await courses.count(),5)
+  for(const width of [320,390,680,761,1001,1191,1360]){
+    await p.setViewportSize({width,height:800})
+    await checkWidth()
+    await p.click('button[data-view=grid]')
+    await checkWidth()
+    await p.click('button[data-view=list]')
+  }
+  await p.close()
+  console.log(lang,'Guide, comparison, search, combined filters, history, languages and both layouts OK')
+}
+
 try{
   for(const lang of ['pt','en']){
+    await largeDirectory(lang)
+    await browseCourses(lang)
     const prefix='#/'+lang+'/'
     const home=await tab()
     const requests=[]
@@ -326,7 +460,7 @@ try{
     }
     for(const topic of ['terms','privacy','licenses']){
       await p.click('footer a[href="'+prefix+topic+'"]')
-      await p.waitForSelector('.legalPage h1')
+      await p.waitForFunction(()=>document.querySelector('.legalPage h1')?.textContent===document.querySelector('footer [aria-current]')?.textContent)
       assert.equal(await p.textContent('.legalPage h1'),await p.textContent('footer [aria-current]'))
       assert.equal(await p.locator('footer').count(),1)
       for(const [theme,width] of [['light',320],['pink',640],['dark',1220]]){

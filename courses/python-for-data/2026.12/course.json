@@ -7,6 +7,22 @@
     "pt": "Primeiros passos com Python",
     "en": "First Steps with Python"
   },
+  "listing": {
+    "order": 20,
+    "level": "logic",
+    "topics": [
+      "python",
+      "files"
+    ],
+    "situation": {
+      "pt": "Já entendo decisões e repetições. Quero experimentar Python em uma oficina curta.",
+      "en": "I understand decisions and loops. I’d like a short introduction to Python."
+    },
+    "keywords": {
+      "pt": "oficina primeiros passos introdução arquivos CSV listas duplicatas caixas",
+      "en": "workshop first steps introduction files CSV lists duplicates boxes"
+    }
+  },
   "goal": {
     "pt": "Comece somando duas entregas. Aos poucos, escreva um programa que lê um arquivo CSV da Cesta do Bairro, separa lotes repetidos e calcula quantas caixas cada equipe pode distribuir.",
     "en": "Start with two deliveries. Build up to a program that reads a Neighborhood Pantry CSV file, identifies duplicate batches and tells each team how many boxes it can distribute."

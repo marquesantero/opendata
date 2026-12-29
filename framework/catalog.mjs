@@ -1,19 +1,20 @@
 import {waterfront} from './bikes.mjs'
 import {kinds,toolNames,normalize as norm} from './search-index.mjs'
 import {ticketOffice} from './ticket-office.mjs'
-import {el,link,button} from './dom.mjs'
+import {el,link,button,styleSheet} from './dom.mjs'
 import {sandbox,examples,owner,shelf,getBook} from './study.mjs'
 import {ferry} from './ferry.mjs'
 import {observatoryArt,portArt,sqlArt} from './art.mjs'
 import {registry} from './registry.mjs'
 
+let catalogReturn
 const key=c=>c.id+'/'+c.edition
 
-const scene=art=>{
+const scene=(art,align='xMidYMid')=>{
   const source=art.includes('xmlns=')?art:art.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')
   // Trusted portal illustrations only. Course content is rendered as text.
   const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement
-  svg.setAttribute('preserveAspectRatio','xMidYMid slice')
+  svg.setAttribute('preserveAspectRatio',align+' slice')
   return el('div','landscape',svg)
 }
 function latest(catalog){
@@ -117,7 +118,9 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     const action=link(last?t('Continuar','Resume')+' · '+last.id+' →':t('Começar o curso →','Start course →'),
       root+key(entry)+'/'+(last?'resume':index.units[0].id),'btn')
     banner.firstChild.append(action)
-    page.append(back(t('Cursos','Courses'),'courses'),banner)
+    const returnLink=back(t('Cursos','Courses'),'courses')
+    if(catalogReturn?.startsWith(root))returnLink.href=catalogReturn
+    page.append(returnLink,banner)
     if(key(entry)==='applied-python-data/2026.12'){
       const kit=link(t('Baixar kit da rede de bicicletas (.zip)','Download the bike network kit (.zip)'),
         'content/'+lang+'/'+key(entry)+'/bikes.zip','terminalKit')
@@ -223,7 +226,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
 
   const learning=route==='learning'
   let saved=[]
-  try{saved=await shelf(catalog)}catch{
+  try{if(learning||route==='home')saved=await shelf(catalog)}catch{
     page.append(el('p','note',t('Não foi possível consultar o progresso neste navegador.','Could not read progress in this browser.')))
   }
   if(learning){
@@ -287,16 +290,9 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     const {landing}=await import('./home.mjs')
     return landing({page,t,root,courses,recent,detail,scene,artwork,duration,signal,lang,catalog})
   }
-  page.append(el('h1','catalogTop',t('Cursos','Courses')))
-  const grid=el('div','collection')
-  for(const c of courses){
-    const editions=catalog.filter(i=>i.id===c.id)
-    const a=link('',detail(c),'volume')
-    a.append(scene(artwork(c)),el('div','bookTitle',el('h2','',c.title),el('span','direction','→')),
-      el('p','',c.goal),el('small','',duration(c)+(editions.length>1?' · '+editions.length+t(' edições',' editions'):'')))
-    grid.append(a)
-  }
-  page.append(grid)
+  const [{browse},meta]=await Promise.all([import('./browse.mjs'),load('browse',true),styleSheet('framework/browse.css',signal)])
+  if(signal.aborted)return page
+  browse({t,lang,root,page,catalog,courses,meta,scene,artwork,detail,duration,remember:hash=>{catalogReturn=hash}})
   const shortcut=link('',root+'lab','labDoor')
   shortcut.append(scene(coast()),el('div','',el('h2','',t('Só quer praticar?','Just here to practice?')),
     el('p','',t('Pratique lógica, Python e SQL direto no navegador.','Practice logic, Python and SQL in your browser.'))),

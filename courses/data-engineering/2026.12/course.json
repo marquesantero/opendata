@@ -7,6 +7,25 @@
     "pt": "Engenharia de Dados",
     "en": "Data Engineering"
   },
+  "listing": {
+    "order": 50,
+    "level": "start",
+    "topics": [
+      "engineering",
+      "pipelines",
+      "sql",
+      "python",
+      "modeling"
+    ],
+    "situation": {
+      "pt": "Quero entender como os dados saem de um sistema e chegam a um relatório.",
+      "en": "I want to understand how data gets from a system into a report."
+    },
+    "keywords": {
+      "pt": "SQL JOIN ingestão orquestração modelagem métricas qualidade governança segurança arquitetura Spark Kafka Airflow custos incidentes",
+      "en": "SQL JOIN ingestion orchestration modeling metrics quality governance security architecture Spark Kafka Airflow costs incidents"
+    }
+  },
   "goal": {
     "pt": "Comece com dois pedidos da loja Farol. Use Python e SQL para conferir as vendas, recupere cargas com falha e entregue um produto de dados que outra equipe consiga operar.",
     "en": "Start with two orders from the Farol store. Check sales with Python and SQL, recover failed loads and deliver a data product another team can run."

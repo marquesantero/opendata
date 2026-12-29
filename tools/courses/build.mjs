@@ -1,3 +1,4 @@
+import {listing} from './listings.mjs'
 import {learningShapes,compileLearning,resolveReadingLinks} from './learning.mjs'
 import {loanKit} from './loans.mjs'
 import {execFileSync} from 'node:child_process'
@@ -172,7 +173,8 @@ export function lesson(markdown,blocks,lang){
 
 export function compileCourse(source,m,{release=false}={}){
   try{
-    fields(m,'schema id edition status title goal prerequisites minutes units authors license resources'+(Object.hasOwn(m,'chapters')?' chapters':''))
+    fields(m,'schema id edition status title goal prerequisites minutes units authors license resources'+(Object.hasOwn(m,'chapters')?' chapters':'')+(Object.hasOwn(m,'listing')?' listing':''))
+    listing(m.listing,'pt')
     m=expand(m)
     validateEdition(m)
     if(Object.hasOwn(m,'chapters')){
@@ -199,6 +201,7 @@ export function compileCourse(source,m,{release=false}={}){
   for(const lang of languages){
     const index={...m,title:local(m.title,lang),goal:local(m.goal,lang),prerequisites:local(m.prerequisites,lang),
       units:m.units.map(u=>({...u,title:local(u.title,lang),criteria:local(u.criteria,lang)}))}
+    delete index.listing
     if(index.chapters){
       index.chapters=index.chapters.map(c=>({...c,title:c.title[lang]}))
       let current
@@ -245,7 +248,7 @@ export function compileCourse(source,m,{release=false}={}){
     }
     resolveReadingLinks(index,units)
     if(!release)index.tracking=tracking(index,units)
-    result[lang]={index,units,raw}
+    result[lang]={index,units,raw,listing:listing(m.listing,lang)}
   }
   return result
 }
@@ -268,10 +271,11 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
     writeFileSync(path,JSON.stringify(data)+'\n')
   }
   for(const lang of languages){
-    const catalog=[],search=[]
+    const catalog=[],search=[],browse={}
     const samples=new Map()
     for(const [key,entry] of bundle){
       const {index,units,raw}=entry[lang]
+      if(entry[lang].listing)browse[key]={...entry[lang].listing,prerequisites:index.prerequisites}
       search.push(discover(index,units,(path,block)=>save('content/'+lang+'/'+path+'.json',block)))
       catalog.push({...describe(index),labs:search.at(-1).items.filter(i=>i.type==='lab').length})
       if(rehearsal||release)delete index.tracking
@@ -296,6 +300,7 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
     }
     save('content/'+lang+'/paths.json',paths(lang))
     save('content/'+lang+'/library.json',materials(join(root,'library'),destination,lang))
+    save('content/'+lang+'/browse.json',browse)
     save('content/'+lang+'/catalog.json',catalog)
     publishSearch(lang,catalog,search,(file,data)=>save('content/'+lang+'/find/'+file+'.json',data))
     save('content/'+lang+'/labs.json',search.map(g=>({...g,items:g.items.filter(i=>i.type==='lab')})))
