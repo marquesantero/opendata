@@ -145,8 +145,8 @@
       "en": "len(\"Á\") is 1. Its UTF-8 representation has two bytes."
     },
     "feedback": {
-      "pt": "Zoë ocupa quatro bytes. Compare com Ada, que tem o mesmo número de letras.",
-      "en": "Zoë takes four bytes. Compare it with Ada, which has the same letter count."
+      "pt": "Zoë e Ada têm três letras cada. Em UTF-8, o ë usa dois bytes. É por isso que Zoë ocupa quatro bytes mesmo depois de voltar ao mesmo texto.",
+      "en": "Zoë and Ada each have three letters. In UTF-8, ë takes two bytes, which brings Zoë to four bytes. Decoding those bytes recovered the original name."
     },
     "preserve": true
   }

@@ -168,8 +168,8 @@
       "en": "How many are out right now?"
     },
     "hint": {
-      "pt": "A capacidade menos o saldo dá o máximo que pode voltar.",
-      "en": "Capacity minus balance gives the largest valid return."
+      "pt": "Compare o saldo atual com a quantidade que havia na estante cheia. Quantos exemplares estão com leitores e podem voltar?",
+      "en": "Compare the current count with the number on a full shelf. How many copies are out on loan and could come back?"
     },
     "analogy": {
       "pt": "Em uma estante de cinco com quatro livros, só cabe uma devolução.",

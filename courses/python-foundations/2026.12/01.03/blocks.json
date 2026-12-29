@@ -46,8 +46,8 @@
       "en": "What has happened by the time the program prints?"
     },
     "hint": {
-      "pt": "Confira qual venda vem depois de print.",
-      "en": "Check which sale comes after print."
+      "pt": "Pare na linha de print e confira o saldo nesse ponto. Qual das vendas o programa ainda não processou?",
+      "en": "Pause at print. Which sale has yet to affect the balance at that point?"
     },
     "analogy": {
       "pt": "Se você fotografar um relógio às 8, a foto continuará mostrando 8 às 9.",
@@ -129,8 +129,8 @@
       "en": "Which name was assigned a new value?"
     },
     "feedback": {
-      "pt": "Os dois nomes indicavam o mesmo inteiro. A última linha associou apenas livres ao valor 5.",
-      "en": "Both names referred to the same integer. Only free was reassigned to 5."
+      "pt": "Os dois nomes começaram com o mesmo valor. Ao descontar a venda, você atualizou apenas livres. Qual nome ainda permite consultar o saldo anterior?",
+      "en": "Both names started with the same value. The sale updated only free. Which name still tells you how many seats were available before the sale?"
     }
   }
 }

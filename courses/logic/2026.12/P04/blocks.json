@@ -158,8 +158,8 @@
       "en": "Check the balance before D. Which request was filled or skipped by mistake?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "B ficou sem o kit por falta de autorização. Já C tinha autorização, mas pediu mais tablets do que restavam. Explique por que D ainda pôde receber o kit.",
+      "en": "B lacked approval. C had approval but needed more tablets than were left. Explain why D could still collect a kit."
     }
   },
   "again": {

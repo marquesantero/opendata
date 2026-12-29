@@ -2,6 +2,8 @@
 
 Work out how many trips the crew needs for three bookings. Start with a new folder. Extract the ZIP and open a terminal in the folder containing this README. Use `dir` on Windows or `ls` on Linux and macOS. Look for A.csv, counter, wheels and requirements.txt.
 
+Open `A.csv` and `seats.txt`. How many people need a ride? How many can board at once? A group can split across boats in this exercise. Predict the number of trips in the report.
+
 ## Before installing
 
 You need Python 3.10 or later with venv and pip. Check your version with the first command in your section. If Python or venv is missing, stop until you have an installation that includes them. Keep the global environment unchanged.

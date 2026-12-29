@@ -66,8 +66,8 @@
       "en": "7 / 2 gives 3.5. By contrast, 7 // 2 gives 3."
     },
     "feedback": {
-      "pt": "Uma média pode ter parte fracionária mesmo quando cada passageiro é contado por inteiro.",
-      "en": "An average can have a fractional part even though every passenger is counted as a whole person."
+      "pt": "Uma pessoa sempre conta por inteiro. Já a média distribui o total pelas viagens e pode ficar entre dois números inteiros. Em qual caso você perderia informação com //?",
+      "en": "You count whole passengers, yet an average across trips can fall between two whole numbers. Which test would lose information with //?"
     },
     "scenarios": [
       {

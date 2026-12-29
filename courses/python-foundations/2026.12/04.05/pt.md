@@ -10,7 +10,7 @@ Em `["B", "A", "B", "B"]`, o primeiro B chegou antes de A. Se você ordenar a li
 
 Use `in` para consultar um conjunto. Para cada código que chega, decida primeiro se ele já chegou antes. Depois atualize o conjunto e a lista apropriada.
 
-Você pode usar uma **compreensão** como `[x for x in codigos if x != ""]` para filtrar vazios. Aqui os códigos já vêm preenchidos. Um laço explícito ajuda a acompanhar as duas listas.
+Aqui todos os códigos vêm preenchidos. Acompanhe um de cada vez no laço e anote em qual lista ele entra. No módulo F08 vamos comparar essa forma de percorrer uma lista com uma escrita mais curta, a **compreensão de lista**.
 
 :::catalog
 

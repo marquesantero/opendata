@@ -137,8 +137,8 @@
       "en": "Who will evaluate each pair?"
     },
     "hint": {
-      "pt": "Não filtre no leitor.",
-      "en": "Keep filtering out of the reader."
+      "pt": "Se a ação for desconhecida, a etapa seguinte ainda precisa saber em que registro ela apareceu. O que o leitor precisa entregar para preservar essa informação?",
+      "en": "An unfamiliar action still needs its place in the file so the next step can report it. What should the reader pass along to preserve that position?"
     },
     "analogy": {
       "pt": "Uma linha A,IN produz (\"A\", \"IN\").",

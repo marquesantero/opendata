@@ -10,7 +10,7 @@ In `["B", "A", "B", "B"]`, B got there first. Sorting would put the matching cod
 
 Use `in` to check a set. For each incoming code, first decide whether it has appeared. Then update the set and the appropriate list.
 
-A **comprehension** such as `[x for x in codes if x != ""]` can filter blanks. These codes are already filled in. An explicit loop makes the two lists easier to follow.
+Every code in this file is filled in. Follow one pass through the loop at a time and note which list receives each code. In F08 you’ll compare this approach with a shorter way to build a list, a **list comprehension**.
 
 :::catalog
 

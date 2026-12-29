@@ -62,8 +62,8 @@
       "en": "If the door is taken, what must change before the next check?"
     },
     "feedback": {
-      "pt": "Seu algoritmo acertou todas as fileiras de um a oito armários. Mude uma porta e tente prever cada passo.",
-      "en": "Your algorithm passed every row of one to eight lockers. Change a door and try predicting each step."
+      "pt": "A busca funcionou em todas as fileiras de um a oito armários. Compare agora a posição devolvida quando só o último está livre com o resultado de uma fileira lotada.",
+      "en": "The search passed every row of one to eight lockers. Compare the result when only the last locker is free with the result when all are taken."
     }
   },
   "decision": {

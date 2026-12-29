@@ -18,6 +18,6 @@ Use as setas no controle para ir de 75% a 76%. O que mudou nos dados? Volte a 75
 
 ## Quanto custa liberar dados incompletos?
 
-Com a primeira amostra, compare 100% e 75%. Depois reduza a zero com a estação silenciosa. Explique qual erro custa mais para quem planeja redistribuir bicicletas.
+Na primeira amostra, compare os thresholds de 100% e 75%. Depois selecione a estação sem sinal e teste um threshold de 0%. Qual é o risco de enviar a van com base nesse relatório? E se você segurar o relatório de uma estação que só perdeu uma leitura?
 
 :::review

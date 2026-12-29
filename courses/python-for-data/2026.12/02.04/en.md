@@ -2,7 +2,7 @@
 
 In the first project, you calculated how many trips a van needed. Now each shift sends a different quantity. Let’s give the rule a name so we can reuse it.
 
-The word `def` starts the definition. In `def trips(boxes):`, the function is named `trips`. The name `boxes` receives a value each time you call the function. The line `return total` sends the answer back to the caller.
+In `def trips(boxes):`, `def` introduces a function called `trips`. Each time you call it, `boxes` stands for the load you passed in. When the function reaches `return total`, it hands the trip count back to the caller.
 
 :::call
 

@@ -52,12 +52,12 @@
     ],
     "cases": [],
     "hint": {
-      "pt": "Observe o grupo em destaque e confira os lugares livres.",
-      "en": "Check the highlighted group and the available seats."
+      "pt": "Na vez de B, quantas vagas havia antes da decisão? Quantas sobraram para C?",
+      "en": "When B came up, how many seats were free? How many were left for C?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "A espera de B deixou espaço para C e D. Seu colega conseguiria repetir essa decisão só com as instruções que você escreveu?",
+      "en": "B’s wait left room for C and D. Could the next clerk make the same decision using only your instructions?"
     }
   },
   "decision": {

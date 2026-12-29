@@ -137,8 +137,8 @@
       "en": "Where does the second counter change?"
     },
     "hint": {
-      "pt": "Some um ao primeiro a cada volta e ao segundo só se houver texto.",
-      "en": "Increment the first on each iteration and the second only for text."
+      "pt": "Uma linha só com espaços conta como linha do arquivo. Depois de remover os espaços, ainda há um nome para contar? Confira em qual momento cada contador aumenta.",
+      "en": "A row of spaces is still a line in the file. Once you strip the spaces, is there a name left to count? Check when each counter advances."
     },
     "analogy": {
       "pt": "Uma folha com dois campos em branco tem dois campos e zero respostas.",

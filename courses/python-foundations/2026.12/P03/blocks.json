@@ -52,8 +52,8 @@
       "en": "At a pantry, initial stock minus final stock tells you how much was handed out. What similar relationship holds on the boat?"
     },
     "feedback": {
-      "pt": "Os oito casos conferem. Falta explicar a mudança de regra na próxima etapa.",
-      "en": "All eight cases match. Explain the policy change in the next step."
+      "pt": "Os oito casos conferem. Guarde a saída da fila em que um grupo grande ficou no cais. Na próxima etapa, você vai comparar quem viaja quando a equipe continua a chamada.",
+      "en": "All eight cases passed. Keep the result for a queue where a large group stayed behind. Next you’ll see who gets on when the crew keeps calling."
     },
     "scenarios": [
       {

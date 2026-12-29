@@ -60,8 +60,8 @@
       "en": "Which branch has digits to convert?"
     },
     "hint": {
-      "pt": "Coloque o cálculo logo após else, com o mesmo recuo de print.",
-      "en": "Put the calculation just after else, indented like print."
+      "pt": "Em que caminho você já sabe que recebeu uma quantidade? Coloque a conversão e o cálculo dentro desse caminho, antes de mostrar o total.",
+      "en": "Which branch guarantees you have a quantity? Put the conversion and calculation in that branch before displaying the total."
     },
     "analogy": {
       "pt": "Em um formulário, primeiro confira se a data foi preenchida. Só então leia o ano.",

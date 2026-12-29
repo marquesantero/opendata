@@ -169,8 +169,8 @@
       "en": "Who fits but should wait for another reason? Check the first rule."
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "A quantidade de vagas no fim era a mesma. Foi o código do grupo a bordo que permitiu descobrir se a equipe conferiu o bilhete.",
+      "en": "The final seat count was the same either way. The group ID tells you whether the crew actually checked tickets."
     }
   },
   "transfer": {

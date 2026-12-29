@@ -38,12 +38,12 @@
     "starter": "boxes = 6\nif boxes >= 6:\n    print(1)\nelse:\n    print(0)",
     "expected": "0",
     "hint": {
-      "pt": "Retire a igualdade da comparação.",
-      "en": "Leave equality out of the comparison."
+      "pt": "Com exatamente seis caixas, sobra alguma para outra viagem? Confira para qual print a condição manda esse caso.",
+      "en": "With exactly six boxes, is anything left for another trip? Trace which print the condition selects for that load."
     },
     "feedback": {
-      "pt": "Com seis caixas a van está cheia. Experimente sete para ver o outro caminho.",
-      "en": "Six boxes fill the van. Try seven to see the other branch."
+      "pt": "Com seis caixas, a van encheu e nenhuma ficou para trás. Experimente sete. A saída deve mudar para 1. Volte a seis antes de conferir o exercício de novo.",
+      "en": "Six boxes fill the van with none left over. Try seven and watch the output change to 1. Switch back to six before checking the exercise again."
     }
   },
   "trips": {
@@ -55,8 +55,8 @@
     "starter": "boxes = 19\ntrips = boxes // 6\nif boxes % 6 > 0:\n    trips = trips + 0\nprint(trips)",
     "expected": "4",
     "hint": {
-      "pt": "Acrescente uma viagem ao total dentro do if.",
-      "en": "Add one trip inside the if."
+      "pt": "Se houver sobra, o que precisa mudar no total de viagens? Confira se essa linha está recuada dentro do if.",
+      "en": "If any boxes are left over, how should the trip count change? Check that the line making that change is indented under if."
     },
     "feedback": {
       "pt": "Para 18 caixas, a condição fica falsa e o total permanece em três.",

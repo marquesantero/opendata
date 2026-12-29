@@ -132,8 +132,8 @@
       "en": "Where does the digit disappear?"
     },
     "hint": {
-      "pt": "Observe o valor imediatamente antes de int.",
-      "en": "Inspect the value just before int."
+      "pt": "Compare o texto antes de int nos dois casos. Se a linha terminar em um algarismo, o que o corte do último caractere vai remover?",
+      "en": "Compare the strings just before int. If the line ends in a digit, what will dropping the last character do to the count?"
     },
     "analogy": {
       "pt": "Com \" 007 \".strip() o resultado é \"007\".",

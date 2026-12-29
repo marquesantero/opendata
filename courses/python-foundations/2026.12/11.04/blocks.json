@@ -137,8 +137,8 @@
       "en": "When does the panel create the file?"
     },
     "hint": {
-      "pt": "None no cenário significa que o painel não escreve nada.",
-      "en": "None means the panel skips file creation."
+      "pt": "Quando a entrada do painel é None, o teste deixa de criar o arquivo. Compare com o caso em que ele cria um arquivo sem nenhum código. Como o plantão vai distinguir as duas situações?",
+      "en": "With None as input, the panel skips file creation. Compare that with a file containing no IDs. How will the next shift tell the two situations apart?"
     },
     "analogy": {
       "pt": "Uma caixa de correio vazia é diferente de um endereço inexistente.",

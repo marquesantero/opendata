@@ -159,8 +159,8 @@
       "en": "What are you overwriting?"
     },
     "hint": {
-      "pt": "Leia o total antigo antes de somar.",
-      "en": "Read the old total before adding."
+      "pt": "Quando A faz outro pedido, que valor o dicionário já guarda para A? Use esse saldo para que os novos lugares se somem aos anteriores.",
+      "en": "When A asks for more seats, what count is already stored under A? Use it so the new request adds to the earlier one."
     },
     "analogy": {
       "pt": "Para contar letras, use contagem[x] = contagem.get(x, 0) + 1.",

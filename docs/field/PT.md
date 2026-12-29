@@ -2,6 +2,8 @@
 
 Edição de 27/12/2026. Use Python 3.10+ em uma pasta nova. Não há dependências externas no desafio. O roteiro de Spark é opcional.
 
+**Comece com uma viagem.** Abra `trips.csv` e procure A7. Leia as versões na ordem do arquivo. Qual delas define a cobrança? Só depois abra `bank.csv` e confira a mesma viagem no extrato.
+
 ## Antes de começar
 
 Se quiser testar a lógica sem instalar nada, abra **Laboratório → No navegador** no Open Data. Para rodar um exemplo pronto em Python, escolha **Com Python → Baixar kit leve**. É um ZIP separado com duas práticas em memória. A atividade de programação do P12 continua neste kit.

@@ -46,8 +46,8 @@
       "en": "An average that changes with batch size"
     },
     "prompt": {
-      "pt": "Combinar lotes de tamanhos diferentes.",
-      "en": "Combine uneven batches."
+      "pt": "Calcule uma média que continue a mesma se a equipe repartir as leituras em outros lotes.",
+      "en": "Calculate an average that stays the same when the team changes how it splits the readings into batches."
     },
     "inputs": {
       "pt": [
@@ -141,8 +141,8 @@
       "en": "Which two numbers would you keep if you had to discard each batch immediately after reading it?"
     },
     "hint": {
-      "pt": "Atualize soma e quantidade dentro do laço interno.",
-      "en": "Update sum and count inside the inner loop."
+      "pt": "Considere um lote com três leituras e outro com uma só. Quantas leituras cada lote acrescenta ao divisor? E se uma delas for None?",
+      "en": "Consider one batch with three readings and another with just one. How much does each add to the divisor? What if one of the readings is None?"
     },
     "analogy": {
       "pt": "Um lote vazio acrescenta zero à soma e zero à contagem.",

@@ -101,7 +101,8 @@ function studio(b,ctx){
   }
   if(b.setup)box.append(el('details','reveal',el('summary','',t('Ver esquema','Show schema')),el('pre','tree',b.setup)))
   const content=editor({...b,title:'',type:b.kind},ctx)
-  box.append(content,paragraph(b.feedback))
+  box.append(content)
+  if(!key.includes('-warm-'))box.append(el('details','reveal',el('summary','',t('Entender o resultado','How to read the result')),paragraph(b.feedback)))
   if(b.solution)box.append(el('details','reveal',el('summary','',t('Uma solução possível','One possible solution')),el('pre','tree',b.solution)))
   const file=python?(key==='replay'?'ingest.py':t('programa.py','program.py')):t('consulta.sql','query.sql')
   box.append(el('div','options',download(file,()=>state.source??b.starter),...Object.entries(b.files??{}).map(pair=>download(...pair))))

@@ -66,8 +66,8 @@
       "en": "First check whether the code was expected. Then check whether it had already been confirmed on this shift."
     },
     "feedback": {
-      "pt": "Cada turno tem quatro confirmações, duas repetições e um código de fora. Falta 67. O primeiro aviso muda de 35 para 12.",
-      "en": "Each shift has four confirmations, two repeats and one outside code. Code 67 is missing. The first alert changes from 35 to 12."
+      "pt": "Em cada simulação, quatro exemplares esperados voltaram. Houve duas repetições e um código de fora. O 67 faltou nas duas. O primeiro aviso mudou do 35 para o 12. Que parte do seu registro explica a mudança?",
+      "en": "Each simulation recorded four expected returns, two repeats and one unexpected code. Neither included 67. The first alert changed from 35 to 12. Which part of your record explains why?"
     }
   },
   "transfer": {

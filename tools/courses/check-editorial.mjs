@@ -32,7 +32,7 @@ function repeatedFeedback(units){
   const locations=new Map()
   for(const [id,parts] of Object.entries(units)){
     for(const p of parts){
-      if(p.type!=='python'||!p.feedback)continue
+      if(typeof p.feedback!=='string'||!p.feedback.trim())continue
       const key=clean(p.feedback)
       if(!locations.has(key))locations.set(key,[])
       locations.get(key).push(id+'/'+p.id)
@@ -58,6 +58,7 @@ const sample={id:'p',type:'python',hint:'Check',question:'Q',feedback:'Yes',scen
 assert.equal(inspect([{type:'text',body:'Try again'},quiz,sample]).length,5)
 assert.deepEqual(inspect([quiz,{...sample,question:'Why?',feedback:'Done',scenarios:[{hint:'B'},{hint:'C'}]}]),[])
 assert.deepEqual(repeatedFeedback({a:[quiz,sample],b:[{...sample,feedback:' YES  '}],c:[{...sample,feedback:'Another result'}]}),[['a/p','b/p']])
+assert.deepEqual(repeatedFeedback({a:[{type:'logic',id:'boat',feedback:'Next'}],b:[{type:'lab',id:'warm',feedback:' next '}]}),[['a/boat','b/warm']])
 const binary=Array.from({length:14},(_,i)=>({...quiz,correct:i%2}))
 assert.equal(alternating(binary),14)
 assert.equal(alternating([...binary.slice(0,7),{options:[1,2,3],correct:1},...binary.slice(7)]),7)

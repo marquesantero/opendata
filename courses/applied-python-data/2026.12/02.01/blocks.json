@@ -46,8 +46,8 @@
       "en": "The zero that identifies the station"
     },
     "prompt": {
-      "pt": "Preservar códigos e localizar rejeições no CSV.",
-      "en": "Preserve codes and locate CSV rejects."
+      "pt": "Quais códigos você pode guardar como vieram? Que linhas precisa devolver para correção?",
+      "en": "Which station codes can you keep as written? Which rows should you send back for correction?"
     },
     "inputs": {
       "pt": [
@@ -136,8 +136,8 @@
       "en": "How can you tell a file format problem from a bad row?"
     },
     "hint": {
-      "pt": "Use next(rows, None) para o cabeçalho e enumerate(rows, 2) para os registros.",
-      "en": "Use next(rows, None) for the header and enumerate(rows, 2) for records."
+      "pt": "O que next deve devolver se o arquivo estiver vazio? Se você já leu o cabeçalho, que número do arquivo deve identificar o primeiro registro em enumerate?",
+      "en": "What should next return if the file is empty? Once you’ve read the header, which file line number should enumerate assign to the first data row?"
     },
     "analogy": {
       "pt": "O campo entre aspas em \"A,B\",2 é um único código.",

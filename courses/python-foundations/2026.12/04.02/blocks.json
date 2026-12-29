@@ -119,8 +119,8 @@
       "en": "Which line creates a new list?"
     },
     "hint": {
-      "pt": "Faça a cópia antes de chamar append.",
-      "en": "Copy before calling append."
+      "pt": "Quando o programa chega a append, os dois nomes ainda levam à mesma lista? Confira em que linha o teste deve ganhar uma fila própria.",
+      "en": "When the program reaches append, do the two names still point to one list? Find the line where the trial needs a queue of its own."
     },
     "analogy": {
       "pt": "Com b = a[:] você também copia a lista externa.",

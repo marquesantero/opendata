@@ -53,8 +53,8 @@
       ]
     ],
     "hint": {
-      "pt": "A condição atual seleciona o cancelamento. Troque o 1 por 0 e mantenha ORDER BY id.",
-      "en": "The current condition selects the cancellation. Change 1 to 0 and keep ORDER BY id."
+      "pt": "Confira o valor de canceled nos recibos 1001 e 1002. Que valor a condição depois de WHERE está pedindo?",
+      "en": "Check the canceled flag on orders 1001 and 1002. Which value does the condition after WHERE ask for?"
     },
     "feedback": {
       "pt": "Os pedidos 1001 e 1002 somam R$ 200. O cancelamento ficou de fora.",

@@ -22,8 +22,8 @@
           "en": "The 2nd."
         },
         "feedback": {
-          "pt": "O início entra no novo dia. O mesmo instante nunca pertence a dois dias.",
-          "en": "The start belongs to the new day. No instant belongs to two days."
+          "pt": "À meia-noite começa um novo dia na estação. Se você também incluísse esse instante no dia anterior, em quantos relatórios a viagem apareceria?",
+          "en": "Midnight starts a new day at the station. If you also included that instant in the previous day, how many reports would count the trip?"
         }
       }
     ],
@@ -36,8 +36,8 @@
       "en": "Which day owns the trip?"
     },
     "prompt": {
-      "pt": "Converter o instante antes de extrair a data.",
-      "en": "Convert the instant before extracting its date."
+      "pt": "Quais viagens entram no relatório do dia pelo relógio da estação?",
+      "en": "Which trips belong in the daily report if you use the station’s local time?"
     },
     "inputs": {
       "pt": [
@@ -125,8 +125,8 @@
       "en": "What information do you lose if you take the date before changing time zones?"
     },
     "hint": {
-      "pt": "Aplique .astimezone(zone) ao resultado de fromisoformat.",
-      "en": "Apply .astimezone(zone) to the result of fromisoformat."
+      "pt": "Compare a data que fromisoformat leu com a data do mesmo instante após astimezone(zone). Em qual dessas duas etapas já vale o relógio da estação?",
+      "en": "Compare the date read by fromisoformat with the date of the same instant after astimezone(zone). Which one uses the station’s clock?"
     },
     "analogy": {
       "pt": "00h30 em UTC+2 equivale a 22h30 UTC da véspera.",

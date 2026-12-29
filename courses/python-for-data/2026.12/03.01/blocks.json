@@ -10,8 +10,8 @@
     },
     "expected": 12,
     "hint": {
-      "pt": "Some os lotes A e C.",
-      "en": "Add batches A and C."
+      "pt": "Procure N na coluna hub. Quais quantidades aparecem nas linhas desse ponto?",
+      "en": "Find N in the hub column. Which counts appear on those rows?"
     },
     "feedback": {
       "pt": "As duas entregas do norte têm oito e quatro caixas.",
@@ -44,12 +44,12 @@
     "starter": "rows = [\n    {\"lot\": \"A\", \"hub\": \"N\", \"boxes\": 8},\n    {\"lot\": \"B\", \"hub\": \"S\", \"boxes\": 6},\n    {\"lot\": \"C\", \"hub\": \"N\", \"boxes\": 4}\n]\ntotal = 0\nfor row in rows:\n    if row[\"hub\"] == \"S\":\n        total = total + row[\"boxes\"]\nprint(total)",
     "expected": "12",
     "hint": {
-      "pt": "Troque o código na condição. Não altere os dados.",
-      "en": "Change the code in the condition. Leave the records intact."
+      "pt": "Siga a primeira linha de N até a condição. A letra usada na comparação deixa esse lote entrar na soma?",
+      "en": "Trace the first N row through the condition. Does the letter in the comparison let that batch into the total?"
     },
     "feedback": {
-      "pt": "A soma no programa confere com o filtro da tabela.",
-      "en": "The program’s total matches the filtered table."
+      "pt": "O filtro da tabela e a condição do programa selecionaram os mesmos lotes. As duas contas chegaram às 12 caixas do ponto N.",
+      "en": "The table filter and your code picked the same batches. Both give 12 boxes for N."
     }
   },
   "predict": {

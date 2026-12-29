@@ -46,8 +46,8 @@
       "en": "A thousand folders for a thousand trips?"
     },
     "prompt": {
-      "pt": "Comparar a cardinalidade de duas chaves de partição.",
-      "en": "Compare the cardinality of two partition keys."
+      "pt": "Quantos arquivos você criaria se separasse as viagens por mês? E se usasse o ID da viagem?",
+      "en": "How many files would you write if you grouped trips by month? What if you used the trip ID instead?"
     },
     "inputs": {
       "pt": [
@@ -145,8 +145,8 @@
       "en": "If a row arrives twice, how many new folders will it need?"
     },
     "hint": {
-      "pt": "Um conjunto por coluna resolve o problema.",
-      "en": "Use one set per column."
+      "pt": "Marque a primeira vez que cada mês aparece. Faça o mesmo para os IDs. Quando uma viagem se repete, qual das duas contagens deve aumentar?",
+      "en": "Mark the first appearance of each month, then do the same for trip IDs. If the same trip row appears again, which count should go up?"
     },
     "analogy": {
       "pt": "A, A e B precisam de duas pastas.",

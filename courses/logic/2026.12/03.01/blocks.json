@@ -62,12 +62,12 @@
     ],
     "cases": [],
     "hint": {
-      "pt": "Observe o grupo em destaque e confira os lugares livres.",
-      "en": "Check the highlighted group and the available seats."
+      "pt": "Quando o primeiro grupo espera, compare a posição na fila com as vagas. Qual dos dois números precisa mudar para chamar o próximo?",
+      "en": "When the first group waits, compare the position in line with the free seats. Which count has to change to reach the next group?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "A ficou no cais. A equipe seguiu para B e depois para C. Em qual dessas chamadas a posição na fila mudou sem que o número de vagas diminuísse?",
+      "en": "A stayed on the dock. The crew moved on to B and then C. When did the line advance without the number of free seats dropping?"
     }
   },
   "count": {

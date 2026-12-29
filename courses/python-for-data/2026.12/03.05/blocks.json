@@ -40,8 +40,8 @@
       "en": "A and B are different batches. A appears twice."
     },
     "feedback": {
-      "pt": "Contar pela quantidade também seria um erro. Dois lotes diferentes podem ter oito caixas cada.",
-      "en": "Using the quantity as a key would also be wrong. Two distinct batches can each contain eight boxes."
+      "pt": "Os lotes A e B podem trazer oito caixas cada um. O que revela o reenvio é o código do lote que se repetiu. Compare as duas linhas de A.",
+      "en": "Batches A and B can both contain eight boxes. Look for a repeated batch code to spot a resend. Compare the two rows for A."
     }
   },
   "unique": {
@@ -90,8 +90,8 @@
       "en": "Check validity first. Look in the set before inserting the code, then record it before adding boxes."
     },
     "feedback": {
-      "pt": "Uma tentativa inválida não impede uma correção válida.",
-      "en": "An invalid attempt does not block a valid correction."
+      "pt": "Agora a correção de C pode entrar. Como a mensagem incompleta ficou de fora de seen, a primeira quantidade válida ainda tem vez.",
+      "en": "The correction for C can now get through. Keeping the incomplete message out of seen leaves room for the first valid count."
     }
   },
   "once": {
@@ -103,8 +103,8 @@
     "starter": "import csv\nimport io\n\ntext = \"\"\"lot,hub,boxes\nA,N,8\nB,S,8\nA,N,8\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\nseen = set()\ntotal = 0\nfor row in rows:\n    code = row[\"lot\"]\n    if code in seen:\n        continue\n    total = total + int(row[\"boxes\"])\nprint(total)",
     "expected": "16",
     "hint": {
-      "pt": "Falta registrar os códigos aceitos. Inclua essa linha antes da soma, com o mesmo recuo dela.",
-      "en": "Accepted codes are never stored. Add that line before the sum, at the same indentation."
+      "pt": "Depois de aceitar A pela primeira vez, o que ficou em seen? Repita a conferência com a primeira linha de C, que ainda está incompleta.",
+      "en": "After accepting A for the first time, what’s in seen? Check again after the first row for C, where the quantity is still missing."
     },
     "feedback": {
       "pt": "Agora os dois primeiros lotes somam 16. O terceiro registro não altera o total.",

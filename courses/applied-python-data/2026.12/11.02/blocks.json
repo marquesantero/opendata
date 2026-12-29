@@ -46,8 +46,8 @@
       "en": "Written or committed?"
     },
     "prompt": {
-      "pt": "Recuperar a partir da última confirmação.",
-      "en": "Recover from the last commit."
+      "pt": "A coleta parou no meio de uma página. De onde você pode retomar sem somar o mesmo valor duas vezes?",
+      "en": "The run stopped before a page was committed. Where can you resume without adding the same value twice?"
     },
     "inputs": {
       "pt": [
@@ -140,8 +140,8 @@
       "en": "Which part of the total is already committed before you try to read the next page?"
     },
     "hint": {
-      "pt": "Pare antes do índice que falha. O prefixo pages[:cursor] contém o total visível.",
-      "en": "Stop before the failing index. The prefix pages[:cursor] holds the visible total."
+      "pt": "Desenhe uma linha antes da página que falhou. Quais valores já estavam confirmados à esquerda dessa linha? Em que página a próxima execução começa?",
+      "en": "Draw a line just before the page that failed. Which values to its left were already committed? Which page will the next run start with?"
     },
     "analogy": {
       "pt": "Com cursor 2, as páginas 0 e 1 já foram confirmadas.",

@@ -128,8 +128,8 @@
       "en": "Find a group that uses every free seat. “If they fit” includes equality."
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "A diferença aparece quando o grupo ocupa as últimas vagas. Com a igualdade na comparação, ninguém precisa esperar só porque o barco sairia cheio.",
+      "en": "An exact fit is where the two rules differ. Including equality lets the last group fill the boat."
     }
   },
   "books": {

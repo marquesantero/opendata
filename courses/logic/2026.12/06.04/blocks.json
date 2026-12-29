@@ -64,8 +64,8 @@
           "en": "Restore the records by arrival number and check again."
         },
         "feedback": {
-          "pt": "Com os números originais, conseguimos reconstruir o turno. Só com as quantidades, haveria várias sequências possíveis.",
-          "en": "The original numbers let us reconstruct the shift. Counts alone would allow several possible sequences."
+          "pt": "Com os números de chegada, você pode refazer a ordem das leituras e localizar o primeiro aviso. As contagens por código seriam iguais em várias ordens diferentes.",
+          "en": "The arrival numbers let you replay the scans and find the first alert. Several different sequences would give you the same counts per code."
         }
       }
     ]

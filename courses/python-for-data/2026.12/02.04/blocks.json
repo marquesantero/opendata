@@ -12,8 +12,8 @@
       "en": "Run the entire block, including the calls below the definition."
     },
     "feedback": {
-      "pt": "A mesma regra foi usada duas vezes. A primeira chamada recebeu 18 e a segunda, 19.",
-      "en": "The same rule ran twice. The first call received 18 and the second received 19."
+      "pt": "De 18 para 19 caixas, a carga cresceu só uma unidade. Por que a mesma função pediu uma viagem inteira a mais na segunda chamada?",
+      "en": "Going from 18 boxes to 19 adds just one box. Why did the same function schedule a whole extra trip on the second call?"
     }
   },
   "predict": {
@@ -86,8 +86,8 @@
       "en": "Add the boxes before calling trips."
     },
     "feedback": {
-      "pt": "Uma pequena mudança na operação muda a ordem das contas.",
-      "en": "A small operational change alters the order of calculations."
+      "pt": "Se as cargas puderem sair juntas, cabem em duas viagens. Quando cada galpão exige uma saída separada, as vagas que sobram no primeiro não servem para o segundo.",
+      "en": "With a shared pickup, two trips can carry everything. With separate departures, the second warehouse can’t use the spare room on a trip from the first."
     }
   }
 }

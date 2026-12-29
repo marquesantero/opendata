@@ -8,7 +8,7 @@ The list simulates consecutive responses for one cursor, the API’s reading pos
 
 ## Count the requests
 
-Print status and call count. Retry only TIMEOUT. Stop at OK on receiving ids, even if empty, or FIELD if missing. Use PARTIAL if you run out of attempts or replies.
+Print the final status and the number of calls. Retry only after a `TIMEOUT`. If the response includes `ids`, stop with `OK`, even for an empty list. If the field is missing, stop with `FIELD`. Use `PARTIAL` if you run out of attempts or responses before either outcome.
 
 **Pausing collection**
 

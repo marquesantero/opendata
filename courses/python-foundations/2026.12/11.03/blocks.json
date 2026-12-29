@@ -151,8 +151,8 @@
       "en": "For a repeatable test the date can always be May 15."
     },
     "feedback": {
-      "pt": "A mesma conta atravessou o dia bissexto e a virada do ano com uma consulta ao relógio.",
-      "en": "The same calculation crossed leap day and New Year with one clock call."
+      "pt": "O cálculo passou pelo dia extra de fevereiro e pela virada do ano. Em cada teste, uma única consulta ao relógio bastou para definir a data de partida.",
+      "en": "The tests covered leap day and the turn of the year. Each calculation read the clock just once to establish the starting date."
     },
     "preserve": true,
     "probe": "clock"

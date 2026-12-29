@@ -143,8 +143,8 @@
       "en": "Does the name end in s?"
     },
     "hint": {
-      "pt": "Releia a primeira linha.",
-      "en": "Reread the first line."
+      "pt": "Qual nome aparece logo depois de from? Compare a grafia com o módulo que fornece ceil. A função chegou a ser chamada?",
+      "en": "Which name follows from? Compare its spelling with the module that provides ceil. Did the program reach the function call?"
     },
     "analogy": {
       "pt": "ceil(1.1) devolve 2.",

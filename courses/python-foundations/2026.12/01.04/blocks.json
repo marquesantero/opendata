@@ -28,8 +28,8 @@
       "en": "Does every opening have a matching close?"
     },
     "hint": {
-      "pt": "Olhe o fim da segunda linha.",
-      "en": "Look at the end of line two."
+      "pt": "Compare as duas chamadas de print. Cada parêntese que abriu na segunda linha também foi fechado?",
+      "en": "Compare the two calls to print. Can you find a closing parenthesis for every opening one on the second line?"
     },
     "analogy": {
       "pt": "Em print(5), o último caractere encerra a chamada.",
@@ -194,8 +194,8 @@
       "en": "One possible note"
     },
     "body": {
-      "pt": "Nos dois casos, examinei a linha 2. O parêntese ausente impediu a leitura do arquivo. Já o nome errado interrompeu o programa quando ele chegou à segunda impressão.",
-      "en": "In both cases I checked line 2. The missing parenthesis prevented parsing. The wrong name interrupted the program when it reached the second print."
+      "pt": "Os dois problemas estavam na linha 2. Com o parêntese aberto, o Python nem começou a executar o arquivo. Já com o nome escrito de outra forma, o guichê apareceu antes do erro. Essa diferença ajuda a decidir o que investigar.",
+      "en": "Both problems were on line 2. The unmatched parenthesis kept the whole file from running. With the misspelled name, the counter number appeared before the error. That first line of output helps you tell the failures apart."
     }
   }
 }

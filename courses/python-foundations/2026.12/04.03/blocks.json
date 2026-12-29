@@ -132,8 +132,8 @@
       "en": "Which level receives the extra seat?"
     },
     "hint": {
-      "pt": "Copie a primeira lista interna antes de guardar b.",
-      "en": "Copy the first inner list before assigning b."
+      "pt": "Compare os números que o painel dá a cada lista da família A. Ao guardar b, você já está trabalhando com a cópia da ficha dessa família?",
+      "en": "Compare the list numbers for family A. By the time you assign b, does the trial have its own copy of that booking?"
     },
     "analogy": {
       "pt": "Para copiar cada linha de uma tabela, use [linha.copy() for linha in tabela].",

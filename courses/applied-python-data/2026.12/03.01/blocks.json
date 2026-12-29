@@ -36,8 +36,8 @@
       "en": "When should we stop retrying?"
     },
     "prompt": {
-      "pt": "Limitar tentativas sem esconder uma página inválida.",
-      "en": "Bound retries without hiding an invalid page."
+      "pt": "Quando vale tentar de novo? Conte todas as chamadas, inclusive a primeira.",
+      "en": "When is another attempt worth making? Count every call, including the first one."
     },
     "inputs": {
       "pt": [
@@ -144,8 +144,8 @@
       "en": "Which ends the request loop first, a valid response, a format error or the call limit?"
     },
     "hint": {
-      "pt": "Inicie o contador em zero. Percorra responses[:budget] e use break ao receber JSON.",
-      "en": "Start the counter at zero. Loop over responses[:budget] and break on JSON."
+      "pt": "Faça uma marca para cada chamada, inclusive a que terminou em TIMEOUT. Ao receber uma resposta sem ids, a regra ainda permite gastar outra tentativa?",
+      "en": "Make a mark for every call, including one that timed out. Once a response arrives without ids, does the rule allow another attempt?"
     },
     "analogy": {
       "pt": "Uma página vazia com cursor seguinte pode ser válida.",

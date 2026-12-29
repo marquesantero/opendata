@@ -157,8 +157,8 @@
       "en": "One module can serve a report and another program."
     },
     "feedback": {
-      "pt": "O cálculo funciona nos dois modos. O relatório aparece só na execução direta.",
-      "en": "The calculation works in both modes. Only a direct run prints the report."
+      "pt": "Agora uma colega pode importar a função para testar outra reserva sem imprimir o relatório do turno. Execute o arquivo diretamente para comparar as duas saídas.",
+      "en": "A teammate can now import the function to test another booking without printing a shift report. Run the file directly and compare the outputs."
     },
     "preserve": true,
     "probe": "entry"

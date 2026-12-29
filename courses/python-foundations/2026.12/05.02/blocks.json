@@ -114,8 +114,8 @@
       "en": "When does the local fee get a value?"
     },
     "hint": {
-      "pt": "Passe o valor no momento da chamada.",
-      "en": "Pass the value when calling."
+      "pt": "Quem conhece a taxa antes de calcular o preço? Compare os argumentos enviados na chamada com o que a função tenta ler.",
+      "en": "Where is the fee available before the calculation? Compare the arguments passed at the call site with the names the function tries to read."
     },
     "analogy": {
       "pt": "Uma função area(base, altura) recebe as duas medidas de quem chama.",

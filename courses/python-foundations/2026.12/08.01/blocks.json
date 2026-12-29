@@ -149,8 +149,8 @@
       "en": "Is zero a sale?"
     },
     "hint": {
-      "pt": "À esquerda do for fica o valor que entra na lista.",
-      "en": "The expression before for supplies the value to keep."
+      "pt": "Quando uma venda passa no filtro, qual valor deve ir para a lista? Compare o trecho antes do for com o teste depois do if.",
+      "en": "When a sale passes the filter, what should go into the list? Compare the expression before for with the condition after if."
     },
     "analogy": {
       "pt": "[n for n in [1, 2] if n > 1] produz [2].",

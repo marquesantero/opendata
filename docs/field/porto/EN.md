@@ -4,6 +4,8 @@ At 6 p.m., Finance needs to know how much to charge for bike rentals. A server w
 
 Open `trips.csv`. Cover the last three lines and write down what you would charge for A7. Read the rest. Which ride was canceled? Which event had you already seen? Save your prediction.
 
+**To follow the recovery**, record the last event read, what was saved and the batch Finance can still see. Fill in all three before and after the failure. When does the charge change for someone reading the report?
+
 ## Choose how to investigate
 
 - **Browser only.** In project P07, open **Giro · from Kafka to release**. Compare the examples, choose a stage to see the evidence and decide which batch to keep. The browser reads recorded runs. It does not start a cluster.

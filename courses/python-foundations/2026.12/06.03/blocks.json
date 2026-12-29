@@ -126,8 +126,8 @@
       "en": "What does the current handler hide?"
     },
     "hint": {
-      "pt": "Nomeie só o erro de conteúdo na cláusula except.",
-      "en": "Name only the content error in the except clause."
+      "pt": "Compare o tipo de erro de int(\"x\") com o de int(None). Qual deles sinaliza um problema no conteúdo de uma string?",
+      "en": "Compare the errors from int(\"x\") and int(None). Which one tells you that a string contains an unreadable number?"
     },
     "analogy": {
       "pt": "Um leitor de dicionário pode tratar KeyError sem esconder um erro de divisão.",

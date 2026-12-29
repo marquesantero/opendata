@@ -10,7 +10,7 @@ The **Till** column shows what customers paid. Select each order where the repor
 
 ## When does the alert go silent?
 
-The team holds the batch when the percentage of mismatched orders **exceeds** the threshold. Move the slider to the lowest whole percentage that lets this batch through.
+The team holds the batch when the percentage of mismatched orders **exceeds** the threshold. Find the lowest whole percentage that lets the batch through. Go back to the table. What changed in each store’s figures when you moved the slider?
 
 :::limit
 

@@ -8,7 +8,7 @@ O cabeçalho precisa ser exatamente id,bikes. Cada registro tem dois campos. O c
 
 ## Localize a linha que falhou
 
-Use csv.reader. Imprima FILE para cabeçalho ausente ou diferente. Caso contrário imprima duas listas na mesma linha, códigos válidos e números de linhas inválidas. O esqueleto já preserva campos entre aspas.
+Leia o arquivo com `csv.reader`. Se o cabeçalho faltar ou vier diferente de `id,bikes`, imprima apenas `FILE`. Se estiver correto, imprima duas listas na mesma linha. A primeira contém os códigos válidos e a segunda, os números das linhas rejeitadas. O leitor já trata os campos entre aspas.
 
 **Para inspecionar o CSV**
 
@@ -18,6 +18,6 @@ Em uma cópia, use `print(list(rows))` logo após criar o leitor. O resultado mo
 
 ## Teste uma coluna a mais
 
-Acrescente uma linha curta e uma com coluna extra. Explique por que a soma das duas listas mede o volume recebido só quando o cabeçalho passa.
+Acrescente uma linha com um campo a menos e outra com um campo a mais. Some a quantidade de códigos aceitos à quantidade de linhas rejeitadas. O total bate com o número de linhas de dados, sem contar o cabeçalho? O que você consegue conferir se o programa imprimir apenas `FILE`?
 
 :::review

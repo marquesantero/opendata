@@ -46,8 +46,8 @@
       "en": "Was the station empty?"
     },
     "prompt": {
-      "pt": "Contar observações e zeros separadamente.",
-      "en": "Count observations and zeros separately."
+      "pt": "Quantas leituras chegaram? Em quantas delas havia zero bicicletas?",
+      "en": "How many readings came in? How many of them showed zero bikes?"
     },
     "inputs": {
       "pt": [
@@ -131,8 +131,8 @@
       "en": "When the sensor sends a zero, which counters should change?"
     },
     "hint": {
-      "pt": "Teste a ausência com is None antes de contar as bicicletas.",
-      "en": "Check for missing data with is None before counting bikes."
+      "pt": "Compare 0 e None. Nos dois casos, o Python pula o bloco de if count. Qual deles indica que o sensor respondeu? Como testar especificamente a ausência?",
+      "en": "Compare 0 and None. Python skips the body of if count in both cases. Which one tells you the sensor responded? How can you check specifically for a missing reading?"
     },
     "analogy": {
       "pt": "Um termômetro desligado também não indica zero grau.",

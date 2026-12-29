@@ -69,8 +69,8 @@
     {
       "id": "P01",
       "title": {
-        "pt": "Passe o plantão no cais",
-        "en": "Hand over the dock"
+        "pt": "Explique o embarque a quem assume o turno",
+        "en": "Hand boarding duties over to the next shift"
       },
       "minutes": 35,
       "guided": true,

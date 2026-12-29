@@ -47,8 +47,8 @@
       "en": "Is the environment ready?"
     },
     "prompt": {
-      "pt": "Devolva True só se as duas condições forem satisfeitas.",
-      "en": "Return True only if both conditions hold."
+      "pt": "Devolva True quando o diagnóstico indicar um ambiente virtual e a versão do Python for pelo menos 3.10. Se faltar qualquer um dos dois, devolva False.",
+      "en": "Return True when the diagnostic shows a virtual environment running Python 3.10 or later. Return False if either check fails."
     },
     "inputs": {
       "pt": [

@@ -13,8 +13,8 @@
           "en": "The codes of the waiting groups."
         },
         "feedback": {
-          "pt": "A equipe pode chamar esses grupos pelo código.",
-          "en": "The crew can call those groups by code."
+          "pt": "Com os códigos em mãos, a atendente sabe exatamente quais grupos chamar para a próxima viagem.",
+          "en": "The codes tell the clerk exactly which groups to call back for the next sailing."
         }
       },
       {
@@ -23,8 +23,8 @@
           "en": "The passenger count."
         },
         "feedback": {
-          "pt": "Cinco passageiros podem ser um grupo de cinco ou dois grupos de dois e três.",
-          "en": "Five passengers could be one group of five or two groups of two and three."
+          "pt": "Se a atendente souber apenas que cinco pessoas esperam, como vai saber se deve chamar um grupo de cinco ou dois grupos de dois e três?",
+          "en": "Five people are waiting. Should the clerk call one group of five, or two groups of two and three? The count alone leaves that open."
         }
       }
     ]
@@ -92,8 +92,8 @@
           "en": "tag"
         },
         "feedback": {
-          "pt": "A cor não participa da regra. Escolher só os detalhes relevantes é uma forma de abstração.",
-          "en": "Color plays no part in the rule. Keeping just the relevant details is a form of abstraction."
+          "pt": "Se o grupo mudasse de cor, ainda precisaria do mesmo número de vagas. Deixar de lado esse detalhe para resolver o problema é um exemplo de abstração.",
+          "en": "Changing the group’s color wouldn’t change how many seats it needs. Setting that detail aside is an example of abstraction."
         }
       }
     ]

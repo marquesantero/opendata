@@ -126,8 +126,8 @@
       "en": "Did the zero come from the directory?"
     },
     "hint": {
-      "pt": "Evite usar or para substituir valores falsos.",
-      "en": "Avoid using or to replace falsy values."
+      "pt": "Compare uma rota cadastrada com saldo 0 e uma rota ausente. Se você usar or, o que acontecerá com o zero que veio do cadastro?",
+      "en": "Compare a known route with zero seats and an unknown route. What would or do to the genuine zero from the register?"
     },
     "analogy": {
       "pt": "Em {\"X\": 0}.get(\"X\"), o zero é preservado.",
@@ -146,8 +146,8 @@
       "en": "Check your reasoning"
     },
     "body": {
-      "pt": "B basta. O esperado é 0, mas or troca esse zero por None. A rota cheia passaria por desconhecida.",
-      "en": "B is enough. The expected answer is 0, but or replaces it with None. A full route would look unknown."
+      "pt": "A rota B já mostra o problema. Ela tem 0 vagas, mas a expressão com or devolve None. Quem consultar o painel pode achar que falta informação sobre uma rota que está lotada.",
+      "en": "Route B exposes the problem. It has 0 seats left, but the expression with or returns None. The dashboard would make a full route look like one with missing data."
     }
   }
 }

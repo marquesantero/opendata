@@ -70,8 +70,8 @@
       "en": "Receipt B listed six boxes."
     },
     "feedback": {
-      "pt": "O teste passou. O programa chegou à última linha.",
-      "en": "The check passed and the program reached its last line."
+      "pt": "O total voltou a coincidir com o manifesto e a última linha foi executada. Esse teste detectaria uma troca de saldos entre dois pontos?",
+      "en": "The total matches the manifest again and the last line ran. Would that check catch two locations trading balances?"
     }
   },
   "tip": {
@@ -105,8 +105,8 @@
           "en": "assert totals[\"N\"] == 12"
         },
         "feedback": {
-          "pt": "Agora também há uma expectativa para um ponto específico.",
-          "en": "Now you also have an expectation for a specific location."
+          "pt": "Ao conferir também o saldo de um ponto específico, você consegue detectar a troca mesmo que o total continue em 18.",
+          "en": "Checking a specific location’s balance catches the swap even when the total stays at 18."
         }
       }
     ]

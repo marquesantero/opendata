@@ -4,6 +4,8 @@
 
 O banco e a loja fecharam o período em R$ 630. Oito lançamentos aparecem nos dois lados. E01 e E02 foram contestados. Trabalhe em uma pasta extraída e preserve `payments.csv` como referência. Os dados são sintéticos. O arquivo `candidate.csv` é uma cópia alterada.
 
+Faça uma conferência à mão antes de rodar os testes. Para E01 e E02, anote o valor da loja menos o valor do banco. Conserve o sinal de cada diferença. O que os dois clientes veriam se você aprovasse o arquivo só pelo total?
+
 1. Abra os dois CSVs e preveja o que uma comparação de totais deixaria passar. O ID do evento é a chave. Um pedido pode ter mais de um lançamento.
 2. Rode `python3 suite.py candidate.csv` com Python 3.10 ou posterior. O programa informa duas diferenças de valor e encerra com código 1 porque bloqueou o arquivo. Rode `python3 suite.py payments.csv` como controle positivo. O código 0 indica aprovação.
 3. Crie outra cópia. Corrija E01 para 120 e E02 para 80. Confira os demais campos e repita a verificação. O programa lê um CSV UTF-8 com o cabeçalho original, ponto decimal e até duas casas decimais.
@@ -14,6 +16,8 @@ O banco e a loja fecharam o período em R$ 630. Oito lançamentos aparecem nos d
 # P08 · Two disputed payments
 
 The bank and store both closed at $630 across eight entries. Customers disputed E01 and E02. Extract the kit to its own folder. Keep `payments.csv` unchanged as the reference. All data is synthetic. The altered file is `candidate.csv`.
+
+Before running the tests, subtract the bank amount from the store amount for E01 and E02. Keep the sign of each difference. What would the two customers see if you approved the file based on the total alone?
 
 1. Inspect both CSVs. What would a check of totals miss? Use event ID as the key. One order can have several entries.
 2. Run `python3 suite.py candidate.csv` with Python 3.10 or later. Two mismatched amounts trigger exit code 1. Run `python3 suite.py payments.csv` as a positive control. Approval returns 0.

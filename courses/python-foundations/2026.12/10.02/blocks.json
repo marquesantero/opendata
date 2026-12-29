@@ -130,8 +130,8 @@
       "en": "What blocks reassignment?"
     },
     "hint": {
-      "pt": "Passe frozen=True ao decorador.",
-      "en": "Pass frozen=True to the decorator."
+      "pt": "Veja se é possível substituir o código depois de criar o registro. Qual opção de dataclass protege os campos contra essa reatribuição?",
+      "en": "Can you replace the ID after creating the record? Which dataclass option prevents a field from being reassigned?"
     },
     "analogy": {
       "pt": "Uma data registrada em um recibo também pode ser um campo congelado.",

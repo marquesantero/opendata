@@ -13,15 +13,15 @@ function restored(source,fallback,allowed){
 export function mount(b,{t,state,report}){
   const edit=b.assessed
   const names={
-    fits:t('Se couber','If they fit'),small:t('Se sobrar lugar depois','If seats would be left'),
-    large:t('Se faltar lugar','If too large'),valid:t('Se tiver bilhete','If ticketed'),
+    fits:t('Se couber','If they fit'),small:t('Se ainda sobrar lugar','If seats remain after boarding'),
+    large:t('Se faltar lugar','If they don’t fit'),valid:t('Se tiver bilhete','If ticketed'),
     missing:t('Se faltar bilhete','If no ticket'),both:t('Se couber E tiver bilhete','If they fit AND have a ticket'),
     either:t('Se couber OU tiver bilhete','If they fit OR have a ticket'),always:t('Sempre','Always'),
     board:t('Embarcar','Board'),wait:t('Deixar em espera','Wait'),close:t('Encerrar a fila','Close the line')
   }
   const mission={
     space:t('Embarque cada grupo que couber. Se faltar lugar, passe ao próximo.','Board every group that fits. If a group is too large, try the next one.'),
-    tickets:t('Só embarque quem tiver bilhete e couber. Tente o próximo grupo em seguida.','Only board groups with tickets that fit. Keep checking the line.'),
+    tickets:t('Só embarque quem tiver bilhete e couber. Tente o próximo grupo em seguida.','A group can board if it has tickets and everyone fits. Then check the next group.'),
     queue:t('Pule quem estiver sem bilhete. Quando o primeiro grupo com bilhete não couber, encerre a fila.','Skip groups without tickets. Close the line at the first ticketed group that cannot fit.')
   }
   const tickets=b.policy!=='space'
@@ -65,6 +65,8 @@ export function mount(b,{t,state,report}){
   const buttons=el('div','walk',prev,next,finish,first)
   root.append(el('div','voyage',sea,memory,queue,log,el('div','scrub',range,position),buttons),program)
   if(edit)root.append(el('p','ruleHelp',t('O teste usa as filas da aula. Para conferir uma fila que você criou, use Avançar ou Ir ao fim.','Tests use the lesson’s lines. For a custom line, use Step or Go to end.')),button(t('Testar minhas regras','Test my rules'),verify,'btn validateRules'),answer,checks)
+  const clue=el('details','reveal',el('summary','',t('Dica','Hint')),el('p','',b.hint))
+  if(!edit)root.append(clue)
   root.append(history,settings)
   let frames,mismatch,cursor=0
   function describe(f){
@@ -100,6 +102,7 @@ export function mount(b,{t,state,report}){
     if(!sample.groups.length)queue.append(t('Fila vazia','Empty line'))
     for(const [j,item] of [...listing.children].entries())item.classList.toggle('current',j===f.rule)
     log.textContent=describe(f)
+    if(!edit&&f.kind==='end'&&!clue.hidden)log.append(el('p','ruleHelp',b.feedback))
     if(cursor===mismatch?.at){
       const why=!sample.groups[f.i][1] ? t('Falta o bilhete.','The ticket is missing.')
         :mismatch.wanted==='board' ? t('O grupo cabe.','The group fits.')
@@ -115,6 +118,9 @@ export function mount(b,{t,state,report}){
     table.replaceChildren(...frames.slice(0,cursor+1).map((r,j)=>el('tr','',el('td','',String(j)),el('td','',sample.groups[r.i]?letter(r.i):'—'),el('td','',describe(r)),el('td','',String(r.free)))))
   }
   function update(i=0){
+    // The guided explanation refers to specific groups in the original line.
+    clue.hidden=sample.capacity!==b.sample.capacity||sample.groups.length!==b.sample.groups.length||
+      sample.groups.some(([n,valid],j)=>n!==b.sample.groups[j][0]||valid!==b.sample.groups[j][1])
     state.sample=sample
     frames=trace(sample,rules)
     mismatch=edit?diagnose(sample,rules,b.policy):null

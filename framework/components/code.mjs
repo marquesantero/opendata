@@ -68,7 +68,10 @@ export function mount(b,ctx){
       return
     }
     if(b.kind){
-      if(state.comment)feedback(message,state.passed,state.comment,t)
+      if(state.comment){
+        const warmup=state.passed&&b.preset?.includes('-warm-')
+        feedback(message,state.passed,warmup?b.feedback:state.comment,t)
+      }
       return
     }
     if(!state.cases)return

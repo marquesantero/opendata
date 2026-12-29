@@ -2,6 +2,8 @@
 
 Você vai conferir quantas viagens bastam para três reservas. Use uma pasta nova. Extraia o ZIP e abra o terminal na pasta que contém este README. Confira com `dir` no Windows ou `ls` no Linux e no macOS. Você deve ver A.csv, counter, wheels e requirements.txt.
 
+Abra `A.csv` e `seats.txt`. Quantas pessoas vão viajar? Quantas cabem por vez? Aqui um grupo pode se dividir entre barcos. Anote quantas viagens espera ver no relatório.
+
 ## Antes de instalar
 
 Você precisa de Python 3.10 ou superior com venv e pip. Use o primeiro comando da sua seção para conferir a versão. Se faltar Python ou venv, pare aqui até ter uma instalação com esses recursos. Não instale nada no ambiente global.

@@ -60,16 +60,16 @@
       "en": "Must the crew leave a seat unused?"
     },
     "hint": {
-      "pt": "Inclua a igualdade na comparação de tamanho.",
-      "en": "Include equality in the size comparison."
+      "pt": "Teste um grupo com bilhete e exatamente o número de pessoas que ainda cabe. Qual comparação o manda para o caminho errado?",
+      "en": "Try a ticketed group that would fill the last seats exactly. Which comparison sends it down the wrong branch?"
     },
     "analogy": {
       "pt": "Com duas caixas e duas vagas, 2 <= 2 dá True.",
       "en": "With two boxes and two slots, 2 <= 2 gives True."
     },
     "feedback": {
-      "pt": "Cada entrada segue apenas um dos três caminhos.",
-      "en": "Each input follows just one branch."
+      "pt": "Se falta bilhete, a equipe responde PULAR antes de olhar o tamanho. Com bilhete, um grupo que ocupa as últimas vagas recebe EMBARCAR. Quando a resposta passa a ser PARAR?",
+      "en": "A group without tickets gets SKIP before size comes into play. A ticketed group that fits exactly gets BOARD. What would trigger STOP?"
     },
     "scenarios": [
       {

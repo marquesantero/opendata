@@ -170,8 +170,8 @@
       "en": "dict([(\"Z\", 0)]) gives {\"Z\": 0}."
     },
     "feedback": {
-      "pt": "O relatório foi reaberto e os dois campos mantiveram o formato, inclusive no turno vazio.",
-      "en": "The report was reopened and both fields kept their shape, even on an empty shift."
+      "pt": "Ao reabrir o relatório, o painel encontrou o cadastro de empréstimos e a lista de recusas até no turno vazio. Essa conferência protege quem vai ler o arquivo amanhã.",
+      "en": "The panel reopened the report and found both the loan records and the rejection list, even for an empty shift. Tomorrow’s reader can rely on both fields being there."
     },
     "preserve": true,
     "probe": "publish"

@@ -24,8 +24,8 @@
     "starter": "boxes = [5, 4]\nprint(sum(boxes) // len(boxes))",
     "expected": "4.5",
     "hint": {
-      "pt": "Use uma barra só.",
-      "en": "Use a single slash."
+      "pt": "Se você dividir 9 caixas entre duas visitas, onde aparece a metade que sobra? Compare a saída das duas formas de divisão.",
+      "en": "If you divide 9 boxes across two visits, where does the extra half show up? Compare the results of the two division operators."
     },
     "feedback": {
       "pt": "A média de 4,5 resume as duas visitas. Cada entrega continua tendo caixas inteiras.",
@@ -45,8 +45,8 @@
       "en": "How many entries does [] have? Test for that number in the first condition."
     },
     "feedback": {
-      "pt": "A primeira linha diz que falta uma média. A segunda registra uma visita real sem carga.",
-      "en": "The first line means an average is unavailable. The second records a real visit with no load."
+      "pt": "Na primeira linha, None avisa que não houve visita para calcular a média. Na segunda, a visita aconteceu e o caminhão trouxe zero caixas.",
+      "en": "On the first line, None means there were no visits to average. On the second, a truck did visit and brought back zero boxes."
     }
   },
   "solve-empty": {
@@ -74,8 +74,8 @@
           "en": "Average per loaded visit"
         },
         "feedback": {
-          "pt": "Só as duas visitas positivas entraram no denominador, o número usado para dividir.",
-          "en": "Only the two positive visits went into the denominator, the number we divided by."
+          "pt": "A conta usou só as duas visitas com carga. Esse 2 é o denominador, o número pelo qual você dividiu o total. A legenda precisa dizer quais visitas entraram.",
+          "en": "The calculation used only the two visits that brought boxes. That 2 is the denominator, the number you divided by. The caption needs to say which visits counted."
         }
       },
       {

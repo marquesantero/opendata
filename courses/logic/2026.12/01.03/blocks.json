@@ -48,12 +48,12 @@
     ],
     "cases": [],
     "hint": {
-      "pt": "Observe o grupo em destaque e confira os lugares livres.",
-      "en": "Check the highlighted group and the available seats."
+      "pt": "Compare as vagas antes e depois do embarque de B. Onde você vê as pessoas que deixaram de estar na fila?",
+      "en": "Compare the seats left before and after B boards. Where do the people who left the line show up now?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "Ao embarcar um grupo, o número de passageiros aumenta tanto quanto o de vagas diminui. Confira se a capacidade do barco continuou a mesma.",
+      "en": "Every passenger who boards takes one free seat. Add the two counts to check that the boat’s capacity stayed the same."
     }
   },
   "decision": {

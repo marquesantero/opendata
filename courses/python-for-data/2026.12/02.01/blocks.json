@@ -27,8 +27,8 @@
     "starter": "boxes = [8, 0, 6, 3, 2]\nprint(boxes[0])",
     "expected": "6",
     "hint": {
-      "pt": "Use o índice 2.",
-      "en": "Use index 2."
+      "pt": "A primeira visita tem índice 0. Avance uma posição por vez até chegar à terceira e confira o número entre colchetes.",
+      "en": "The first visit has index 0. Step forward one position at a time until you reach the third visit, then check the index inside the brackets."
     },
     "feedback": {
       "pt": "O índice 2 leva ao valor 6. Tente o índice 5 para ver IndexError, o aviso de posição inexistente.",
@@ -44,8 +44,8 @@
     "starter": "boxes = [8, 0, 6, 3, 2]\nprint(len(boxes))\nprint(len(boxes))",
     "expected": "5\n19",
     "hint": {
-      "pt": "Troque o segundo len por sum.",
-      "en": "Replace the second len with sum."
+      "pt": "As duas linhas estão contando visitas. Qual delas deveria olhar para as quantidades e somá-las?",
+      "en": "Both lines count visits. Which one should add up the box counts instead?"
     },
     "feedback": {
       "pt": "O zero conta como visita mesmo sem aumentar a soma.",
@@ -76,8 +76,8 @@
           "en": "len"
         },
         "feedback": {
-          "pt": "Os comprimentos são 0 e 1. Informe também o número de visitas.",
-          "en": "The lengths are 0 and 1. Report the visit count too."
+          "pt": "Uma lista tem comprimento 0 e a outra, 1. Quem recebe o relatório precisa dessa contagem para distinguir um dia sem visita de uma coleta sem caixas.",
+          "en": "One list has length 0 and the other has length 1. Reporting the visit count lets the team distinguish a day without a visit from a pickup that brought no boxes."
         }
       }
     ]

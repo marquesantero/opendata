@@ -46,8 +46,8 @@
       "en": "One query per station"
     },
     "prompt": {
-      "pt": "Usar parâmetros para filtrar na origem.",
-      "en": "Use parameters to filter at the source."
+      "pt": "Consulte o total de saídas de uma estação. Como passar o código ao banco se ele contiver um apóstrofo?",
+      "en": "Count departures from one station. How would you pass its code to the database if it contained an apostrophe?"
     },
     "inputs": {
       "pt": [
@@ -133,8 +133,8 @@
       "en": "Which part of the query should stay fixed when the station ID changes?"
     },
     "hint": {
-      "pt": "fetchone() devolve uma tupla. Leia a posição 0.",
-      "en": "fetchone() returns a tuple. Read position 0."
+      "pt": "Exiba temporariamente o resultado de fetchone(). Onde está o número pedido? Que parte da tupla você precisa imprimir para que os parênteses desapareçam?",
+      "en": "Temporarily print the result of fetchone(). Where is the count? Which part of the tuple can you print to leave out the parentheses?"
     },
     "analogy": {
       "pt": "Em (7,), a vírgula cria uma tupla com um item.",

@@ -36,8 +36,8 @@
       "en": "The collector stopped after page two"
     },
     "prompt": {
-      "pt": "Retomar uma coleta sem duplicar viagens.",
-      "en": "Resume collection without duplicating trips."
+      "pt": "Onde a próxima coleta deve começar? Confira se uma viagem repetida em duas páginas entra uma só vez.",
+      "en": "Where should the next run start? Check that a trip listed on two pages counts only once."
     },
     "inputs": {
       "pt": [
@@ -208,8 +208,8 @@
       "en": "What do you need to save to resume without duplicating a trip?"
     },
     "hint": {
-      "pt": "Comece com set(saved). Atualize o conjunto antes de avançar a posição.",
-      "en": "Start with set(saved). Update the set before advancing the position."
+      "pt": "Ao retomar, o que você já sabe sobre as viagens das páginas anteriores? Compare os IDs guardados com os da primeira página relida antes de avançar o cursor.",
+      "en": "When you resume, what do you already know about trips on earlier pages? Compare the saved IDs with those on the first page you reread before advancing the cursor."
     },
     "analogy": {
       "pt": "Se a e b já existem, uma página com b e c acrescenta só c.",

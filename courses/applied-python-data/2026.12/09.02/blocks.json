@@ -46,8 +46,8 @@
       "en": "How much fits in memory?"
     },
     "prompt": {
-      "pt": "Estimar o lote dentro de um orçamento.",
-      "en": "Estimate batch size within a budget."
+      "pt": "Quantas linhas inteiras cabem na memória depois que o leitor reserva o espaço inicial?",
+      "en": "How many whole rows fit in memory after the reader makes its initial allocation?"
     },
     "inputs": {
       "pt": [
@@ -129,8 +129,8 @@
       "en": "If you add one more row, how much memory will the entire process need?"
     },
     "hint": {
-      "pt": "Use // e impeça resultados negativos.",
-      "en": "Use // and prevent negative results."
+      "pt": "Desconte a reserva inicial. Se sobrar menos que o tamanho de uma linha, quantas linhas inteiras cabem? Teste também uma reserva maior que o orçamento.",
+      "en": "Subtract the initial allocation. If there’s less than one row’s worth of space left, how many whole rows fit? Try an allocation larger than the budget too."
     },
     "analogy": {
       "pt": "Se sobram 399 bytes, só cabe uma linha de 200.",

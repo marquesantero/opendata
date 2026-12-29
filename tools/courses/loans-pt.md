@@ -2,6 +2,8 @@
 
 Use Python 3.10 ou superior. O projeto usa apenas a biblioteca padrão. Não precisa instalar pacotes. Crie uma pasta nova, extraia o ZIP e abra o terminal na pasta que contém este guia. Antes de executar código recebido de outra pessoa, leia os arquivos.
 
+Comece pelo arquivo `events.csv`. A primeira linha de dados é a posição 1. Siga o exemplar B. Quando aparece a primeira devolução, há algum empréstimo de B em aberto? Marque sua decisão e continue até a última linha.
+
 ## Comece em uma pasta vazia
 
 Os arquivos de partida incluem os dados, os testes e este guia. Escreva os quatro módulos abaixo. Se baixou seu projeto pelo editor, os quatro já estão na pasta. Confira se rules.py contém sua função e tudo de que ela depende.

@@ -1,3 +1,4 @@
+import {resolveLab} from '../courses/labs.mjs'
 import {chooseTheme} from './choose-theme.mjs'
 // Browser regression for discovery, isolation and transfer size. No cloud services.
 import {chromium} from 'playwright-core'
@@ -240,10 +241,13 @@ try{
     p.on('request',r=>{if(r.url().includes('/labs/'))blocks.push(r.url())})
     for(const [activity,code] of [['02.01-python-warm-1','price = 35\nprint(price)'],['03.01-sql-warm-1','SELECT amount FROM counter ORDER BY id']]){
       await go('lab/'+engineering+'/'+activity,'.solo .cm-editor')
+      const explanation=resolveLab(activity.slice(6),lang).feedback
+      assert(!(await p.innerText('.solo')).includes(explanation))
       await p.click('.editorTools button')
       await p.fill('.editor textarea',code)
       await p.click('.editor .btn')
       await p.waitForSelector('.editor .right',{timeout:55000})
+      assert((await p.innerText('.editor .right')).includes(explanation))
       assert.equal(await p.locator('.solo h1').count(),1)
     }
     assert.equal(blocks.length,2)

@@ -119,8 +119,8 @@
       "en": "Which part is still fixed?"
     },
     "hint": {
-      "pt": "Troque a comparação pela chamada do parâmetro.",
-      "en": "Replace the comparison with a call to the parameter."
+      "pt": "A equipe pode trocar a regra sem trocar o laço. Qual parâmetro você precisa chamar para decidir se o grupo da vez entra na resposta?",
+      "en": "The crew can change the rule without changing the loop. Which parameter can you call to decide whether to keep the current group?"
     },
     "analogy": {
       "pt": "Um filtro para nomes pode receber str.islower e chamar teste(nome).",

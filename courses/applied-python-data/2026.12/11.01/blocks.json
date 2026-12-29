@@ -46,8 +46,8 @@
       "en": "An old value returns"
     },
     "prompt": {
-      "pt": "Impedir que um replay restaure uma versão antiga.",
-      "en": "Prevent replay from restoring an older revision."
+      "pt": "A leitura original voltou depois da correção. Qual saldo deve aparecer no próximo turno?",
+      "en": "The original reading came in again after a correction. Which bike count should the next shift see?"
     },
     "inputs": {
       "pt": [
@@ -164,8 +164,8 @@
       "en": "Besides the count, what needs to survive until the next batch?"
     },
     "hint": {
-      "pt": "Use um dicionário de pares (revisão, saldo) por chave.",
-      "en": "Keep a dictionary of (revision, stock) pairs keyed by slot."
+      "pt": "Para decidir se aceita uma correção amanhã, o saldo de hoje basta? Que outra informação da leitura você precisa guardar junto com ele?",
+      "en": "Will today’s bike count be enough to decide whether to accept a correction tomorrow? Which other part of the reading should you keep with it?"
     },
     "analogy": {
       "pt": "Uma revisão mais alta pode reduzir o saldo.",

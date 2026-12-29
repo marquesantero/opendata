@@ -36,8 +36,8 @@
     "starter": "boxes = 19\ncapacity = 6\nprint(boxes // capacity)\nprint(boxes // capacity)",
     "expected": "3\n1",
     "hint": {
-      "pt": "Mude o operador apenas no segundo print.",
-      "en": "Change the operator only in the second print."
+      "pt": "O primeiro print já conta viagens cheias. Que operação pode mostrar o que ficou no galpão depois dessas viagens?",
+      "en": "The first print already counts full trips. Which operation tells you what’s left in the warehouse after those trips?"
     },
     "feedback": {
       "pt": "Três viagens cheias levam 18 caixas. Uma ainda espera no galpão.",
@@ -103,8 +103,8 @@
           "en": "No, the remainder is zero."
         },
         "feedback": {
-          "pt": "A viagem extra só entra quando sobra alguma caixa.",
-          "en": "Only add a trip when some boxes are left."
+          "pt": "Com 18 caixas, as três viagens saem cheias. Com 19, ainda fica uma caixa na base. É essa sobra que exige a quarta viagem.",
+          "en": "Three full loads take all 18 boxes. With 19, one box stays behind. That’s the reason for a fourth trip."
         }
       },
       {

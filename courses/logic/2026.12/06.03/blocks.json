@@ -11,8 +11,8 @@
       "en": "Stop as soon as you find it."
     },
     "feedback": {
-      "pt": "Uma leitura resolve essa pergunta. Preparar o índice completo exigiria seis leituras antes da consulta.",
-      "en": "One read answers this question. A full index would take six reads before the lookup."
+      "pt": "Você encontrou o código logo na primeira leitura. Se essa fosse a única consulta do turno, valeria a pena ler as seis etiquetas antes de responder?",
+      "en": "The very first scan found the code. If that were the shift’s only request, would you want to read all six labels before answering?"
     }
   },
   "shelf": {
@@ -52,8 +52,8 @@
     },
     "expected": 18,
     "hint": {
-      "pt": "Faça quatro buscas completas e desconte uma passagem pela lista.",
-      "en": "Count four full searches and subtract one pass through the list."
+      "pt": "O código 99 aparece na lista? Conte as etiquetas lidas em uma busca sem sucesso. Quantas vezes você repete esse trabalho em quatro buscas? E para criar o índice?",
+      "en": "Is code 99 on the list? Count the labels you read in one unsuccessful search. How many times do you do that work for four searches? What about building the index?"
     },
     "feedback": {
       "pt": "São 24 leituras contra seis. Ainda há quatro consultas ao índice. Se a lista mudar, precisamos também atualizar as fichas.",

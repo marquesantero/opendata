@@ -53,12 +53,12 @@
     "starter": "import csv\nimport io\n\ntext = \"\"\"lot,hub,boxes\nA,N,8\nB,S,6\nC,N,4\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\nfor row in rows:\n    print(row[\"hub\"])",
     "expected": "A\nB\nC",
     "hint": {
-      "pt": "Troque a chave de leitura. O cabeçalho indica o nome exato da coluna.",
-      "en": "Change the lookup key. The header gives the exact column name."
+      "pt": "Leia o cabeçalho do CSV e a chave entre colchetes no programa. As duas grafias coincidem, inclusive nas letras maiúsculas?",
+      "en": "Compare the CSV header with the key in brackets. Do the names match, including capitalization?"
     },
     "feedback": {
-      "pt": "A primeira linha virou nomes de campos. As demais produziram A, B e C.",
-      "en": "The first line became field names. The others produced A, B and C."
+      "pt": "Na primeira linha estão os nomes dos campos. O leitor usou esses nomes para montar um dicionário para cada lote, na ordem A, B e C.",
+      "en": "The first line supplied the field names. The reader used them to build a dictionary for each batch, in order from A to C."
     }
   },
   "csv-total": {
@@ -113,8 +113,8 @@
           "en": "4"
         },
         "feedback": {
-          "pt": "Separar em toda vírgula quebraria o código em dois. O leitor entende as aspas.",
-          "en": "Splitting at every comma would break the code in two. The reader understands quotes."
+          "pt": "Se você cortar a linha em toda vírgula, vai partir um único código em dois campos. O leitor de CSV mantém junto o que está entre aspas.",
+          "en": "Splitting at every comma would turn a single code into two fields. The CSV reader keeps the quoted value together."
         }
       }
     ]

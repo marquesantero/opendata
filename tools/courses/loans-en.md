@@ -2,6 +2,8 @@
 
 Use Python 3.10 or later. This project uses the standard library only. No packages are needed. Create a new directory, extract the ZIP and open a terminal in the folder containing this guide. Read code from another person before running it.
 
+Start with `events.csv`. Count the first data row as position 1. Follow copy B. When you reach its first return, is B on loan? Mark your decision and continue to the last row.
+
 ## Start in an empty folder
 
 The starter files include data, tests and this guide. Write the four modules below. If you downloaded your project from the editor, the four files are already there. Check that rules.py contains your function and all the definitions it needs.

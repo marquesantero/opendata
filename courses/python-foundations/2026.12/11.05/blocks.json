@@ -164,8 +164,8 @@
       "en": "Who writes the WARNING level?"
     },
     "hint": {
-      "pt": "O formatador já inclui o nível.",
-      "en": "The formatter adds the level."
+      "pt": "Se o nível aparecer duas vezes no aviso, compare a mensagem que você enviou com o que o formatador acrescenta. O que precisa aparecer depois do nível?",
+      "en": "If the warning level shows up twice, compare your message with what the formatter adds. What needs to follow the level?"
     },
     "analogy": {
       "pt": "Um aviso pode indicar a linha 8 sem identificar a pessoa.",

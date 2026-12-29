@@ -31,8 +31,8 @@
       "en": "Check the colon and the four spaces before print."
     },
     "feedback": {
-      "pt": "Cada linha da saída corresponde a uma volta. O zero também passou pelo laço.",
-      "en": "Each line of output is one pass. The zero went through the loop too."
+      "pt": "Apareceu uma linha para cada visita, inclusive a que voltou vazia. É por isso que ainda precisamos decidir quais visitas entram na contagem de viagens com carga.",
+      "en": "There’s a line for every visit, including the empty one. Now decide which of those visits belong in the count of loaded trips."
     }
   },
   "count": {
@@ -48,8 +48,8 @@
       "en": "Adding n sums the boxes. How much is one visit worth?"
     },
     "feedback": {
-      "pt": "Ao longo do laço, o contador passou por 1, 1, 2, 3 e 4.",
-      "en": "The counter went through 1, 1, 2, 3 and 4."
+      "pt": "O contador passou por 1, 1, 2, 3 e 4. O segundo 1 mostra que o caminhão voltou vazio naquela visita e a contagem ficou como estava.",
+      "en": "The count went through 1, 1, 2, 3 and 4. That second 1 tells you the empty trip left the count unchanged."
     }
   },
   "solve-count": {

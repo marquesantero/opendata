@@ -159,12 +159,12 @@
       }
     ],
     "hint": {
-      "pt": "Experimente “Se faltar bilhete → Deixar em espera” antes de conferir o espaço. Se nenhuma regra valer, o grupo espera.",
-      "en": "Try “If no ticket → Wait” before checking space. A group waits when no rule matches."
+      "pt": "Imagine que o primeiro grupo caiba no barco, mas esteja sem bilhete. Qual regra dá a primeira resposta nesse caso? Alguma outra regra ainda será consultada?",
+      "en": "Suppose the first group fits but has no tickets. Which rule gives the first answer? Will the crew check any other rule after that?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "A equipe já consegue recusar quem está sem bilhete antes de conferir as vagas. O que aconteceria se a primeira regra aceitasse todo grupo que coubesse?",
+      "en": "The crew can now turn away groups without tickets before checking seats. What would happen if the first rule admitted every group that fit?"
     }
   },
   "steps": {
@@ -192,8 +192,8 @@
       "en": "Check the invited student. The first true condition settles the decision."
     },
     "feedback": {
-      "pt": "O convite vence a disputa. O valor integral só vale quando as duas perguntas anteriores falham.",
-      "en": "The invitation takes priority. The full fee applies only if both earlier tests fail."
+      "pt": "O estudante com convite entra de graça porque a equipe já resolveu o caso na primeira pergunta. Só paga o valor integral quem não tem convite nem é estudante.",
+      "en": "An invitation settles the student’s case on the first question. Full price applies only to someone who has neither an invitation nor a student discount."
     }
   }
 }

@@ -74,12 +74,12 @@
     ],
     "cases": [],
     "hint": {
-      "pt": "Observe o grupo em destaque e confira os lugares livres.",
-      "en": "Check the highlighted group and the available seats."
+      "pt": "Compare os bilhetes de A e C. Quando falta espaço, qual desses grupos tem prioridade sobre quem vem depois?",
+      "en": "Compare the tickets for A and C. When seats run short, which group has priority over those behind it?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "C tem bilhete e precisa esperar. Como a equipe preserva a ordem das reservas, D nem chega a receber uma decisão nesta viagem.",
+      "en": "C has tickets and must wait. Keeping reservations in order means the crew never gets to decide about D on this sailing."
     }
   },
   "count": {
@@ -254,8 +254,8 @@
       "en": "If both earlier rules failed, the group has a ticket and cannot fit. What happens to the line?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "A instrução de encerrar a chamada impede que um grupo menor passe à frente de quem já tem reserva. Confira onde termina o registro das chamadas.",
+      "en": "Stopping the calls keeps a smaller group from moving ahead of a reservation. Check where the list of calls ends."
     }
   }
 }

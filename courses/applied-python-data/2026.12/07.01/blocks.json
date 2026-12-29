@@ -36,8 +36,8 @@
       "en": "June arrived as text"
     },
     "prompt": {
-      "pt": "Normalizar duas versões sem confundir nulos com erros.",
-      "en": "Normalize two versions without confusing nulls and errors."
+      "pt": "Leia as duas versões do arquivo. Separe os valores ausentes dos que você precisou rejeitar.",
+      "en": "Read both file versions. Distinguish missing values from values you had to reject."
     },
     "inputs": {
       "pt": [
@@ -121,8 +121,8 @@
       "en": "After conversion, how can you tell a source null from rejected text?"
     },
     "hint": {
-      "pt": "Teste o tipo antes de chamar isdigit. Converta apenas strings válidas.",
-      "en": "Check the type before calling isdigit. Convert only valid strings."
+      "pt": "Antes de chamar isdigit, confira o tipo do valor. O que acontece se chegar None, um inteiro ou um booleano em vez de texto?",
+      "en": "Check the type before calling isdigit. What happens if you get None, an integer or a Boolean instead of text?"
     },
     "analogy": {
       "pt": "\"0\" vira 0. Uma string vazia vai para rejeição.",

@@ -42,16 +42,16 @@
       "en": "Which index appears on consecutive passes?"
     },
     "hint": {
-      "pt": "Coloque i = i + 1 no mesmo nível da soma, logo depois dela.",
-      "en": "Place i = i + 1 just after the addition, at the same indentation."
+      "pt": "Depois de somar o primeiro grupo, confira o valor de i. O que precisa acontecer antes de testar a condição de novo para que o próximo grupo seja lido?",
+      "en": "After adding the first group, look at i. What needs to change before the next condition check so the loop reads a different group?"
     },
     "analogy": {
       "pt": "Um leitor de páginas só termina se virar a página a cada leitura.",
       "en": "A reader only reaches the end by turning a page after each read."
     },
     "feedback": {
-      "pt": "O índice agora deixa a lista exatamente após o último grupo.",
-      "en": "The index now moves past the list just after the final group."
+      "pt": "No fim, o índice chega ao tamanho da lista. A condição fica falsa antes de tentar acessar essa posição. Veja como a mesma condição protege a lista vazia.",
+      "en": "The index reaches the length of the list, so the condition fails before Python tries to read that position. See how the same check handles an empty list."
     },
     "scenarios": [
       {

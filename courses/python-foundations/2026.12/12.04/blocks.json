@@ -173,8 +173,8 @@
           "en": "Blank next row"
         },
         "hint": {
-          "pt": "String vazia não é fim de arquivo.",
-          "en": "An empty string differs from end of file."
+          "pt": "Compare uma linha que contém apenas a quebra de linha com uma leitura que chegou ao fim do arquivo. O painel remove a quebra só ao mostrar a resposta.",
+          "en": "Compare a line containing only a newline with a read at the end of the file. The panel strips the newline when displaying the result."
         },
         "expected": {
           "pt": "None\n[(1, 2)]\n''",
@@ -195,8 +195,8 @@
       "en": "An unreadable measurement can occupy position 4 with result None."
     },
     "feedback": {
-      "pt": "A conversão e a retomada passaram nos exemplos. Agora explique um caso novo e confira a entrega de P12.",
-      "en": "Conversion and resumption passed the examples. Now explain a new case and verify your P12 handoff."
+      "pt": "Os exemplos conferem a conversão e o ponto em que a leitura parou. Proponha agora outra entrada que mostraria se a próxima linha foi consumida cedo demais e retome a entrega do projeto P12.",
+      "en": "The examples checked conversion and where reading stopped. Now propose an input that would expose a premature read, then finish checking your P12 handoff."
     },
     "preserve": true,
     "probe": "handoff"

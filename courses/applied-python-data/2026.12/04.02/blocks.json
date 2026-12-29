@@ -36,8 +36,8 @@
       "en": "One trip with two charges"
     },
     "prompt": {
-      "pt": "Conferir a cardinalidade e testar rollback.",
-      "en": "Check cardinality and test rollback."
+      "pt": "Conte cada viagem uma vez, mesmo que tenha várias cobranças. Depois interrompa a carga e confira o que ficou gravado.",
+      "en": "Count each trip once, even if it has several fees. Then interrupt the load and check what the database kept."
     },
     "inputs": {
       "pt": [
@@ -160,8 +160,8 @@
       "en": "After the JOIN, does a row represent a trip or a charge?"
     },
     "hint": {
-      "pt": "Substitua fees no JOIN por uma subconsulta com SELECT id, SUM(c) AS c FROM fees GROUP BY id.",
-      "en": "Replace fees in the JOIN with a subquery using SELECT id, SUM(c) AS c FROM fees GROUP BY id."
+      "pt": "Procure a viagem com duas cobranças em fees. Antes de fazer o JOIN, como você pode representar as duas cobranças em uma linha sem perder nenhum centavo?",
+      "en": "Find the trip with two charges in fees. Before the JOIN, how could you represent both charges in one row without losing a cent?"
     },
     "analogy": {
       "pt": "Dois recibos de 80 e 20 cobram 100 centavos por uma única viagem.",

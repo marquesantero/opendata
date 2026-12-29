@@ -2,14 +2,14 @@
   "free": {
     "type": "python",
     "title": {
-      "pt": "Desconte as reservas em vez de somá-las",
-      "en": "Subtract reservations instead of adding them"
+      "pt": "Quantas caixas ainda podemos oferecer?",
+      "en": "How many boxes can we still offer?"
     },
     "starter": "received = 14\nreserved = 3\nprint(received + reserved)",
     "expected": "11",
     "hint": {
-      "pt": "Troque o operador na última linha. O sinal de menos é um hífen.",
-      "en": "Change the operator on the last line. Use a hyphen for minus."
+      "pt": "Se a reserva aumentar, devemos ter mais ou menos caixas livres? Compare essa previsão com o sinal usado na última linha.",
+      "en": "If the reservation grows, should more or fewer boxes be available? Check the sign on the last line against your prediction."
     },
     "feedback": {
       "pt": "As três reservas saem da quantidade que ainda podemos prometer.",
@@ -48,8 +48,8 @@
   "name": {
     "type": "python",
     "title": {
-      "pt": "Corrija a letra maiúscula",
-      "en": "Fix the capital letter"
+      "pt": "Por que o Python não encontrou o nome?",
+      "en": "Why can’t Python find this name?"
     },
     "starter": "free = 11\nprint(Free)",
     "expected": "11",
@@ -58,8 +58,8 @@
       "en": "Python treats F and f as different letters."
     },
     "feedback": {
-      "pt": "Agora as duas linhas usam o mesmo nome.",
-      "en": "Both lines now use the same name."
+      "pt": "Agora o nome que aparece entre parênteses é o mesmo que recebeu o valor. Uma única letra maiúscula já faria o Python procurar outra variável.",
+      "en": "The name in parentheses now matches the variable you assigned. Changing the case of even one letter would send Python looking for a different variable."
     }
   },
   "solve-name": {
@@ -85,8 +85,8 @@
       "en": "Evaluate the right side first using 11."
     },
     "feedback": {
-      "pt": "O nome free agora guarda 9. A primeira atribuição já cumpriu seu papel.",
-      "en": "The name free now holds 9. The first assignment provided the starting value."
+      "pt": "À direita do sinal de igual, free ainda vale 11. Depois que você desconta duas caixas, o mesmo nome passa a guardar 9.",
+      "en": "On the right of the equals sign, free still holds 11. Once you subtract two boxes, that same name holds 9."
     }
   }
 }

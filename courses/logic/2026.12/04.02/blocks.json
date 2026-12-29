@@ -23,8 +23,8 @@
           "en": "Notebook count and free slots"
         },
         "feedback": {
-          "pt": "Esses dois números permitem a comparação.",
-          "en": "These two numbers let us compare."
+          "pt": "Com a quantidade de cadernos e o espaço livre, já dá para decidir se a caixa inteira cabe. O nome da turma mudaria essa conta?",
+          "en": "The notebook count and the space available tell you whether the whole box fits. Would the class name change that calculation?"
         }
       }
     ]

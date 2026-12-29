@@ -157,8 +157,8 @@
       "en": "When do you hand off the first list?"
     },
     "hint": {
-      "pt": "Troque de lista ao retomar depois de yield.",
-      "en": "Switch to a new list when resuming after yield."
+      "pt": "Depois do primeiro yield, a impressora ainda tem uma referência ao lote entregue. O que acontece com ele se você esvaziar a mesma lista para preparar a próxima?",
+      "en": "After the first yield, the printer still has a reference to that batch. What happens to it if you empty the same list for the next batch?"
     },
     "analogy": {
       "pt": "Com limite 3, os itens 7 e 8 formam um só lote.",

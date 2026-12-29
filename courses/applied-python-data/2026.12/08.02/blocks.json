@@ -36,8 +36,8 @@
       "en": "Did both teams get the same result?"
     },
     "prompt": {
-      "pt": "Testar equivalência com nulos e tolerância absoluta.",
-      "en": "Test equivalence with nulls and absolute tolerance."
+      "pt": "Os dois relatórios concordam sobre cada estação? Como conferir se a ordem das linhas mudou?",
+      "en": "Do the two reports agree on each station, even when the rows appear in a different order?"
     },
     "inputs": {
       "pt": [
@@ -181,8 +181,8 @@
       "en": "What must match before you compare two measurements using a tolerance?"
     },
     "hint": {
-      "pt": "Construa dois dicionários e compare as chaves. Só subtraia dois números.",
-      "en": "Build two dictionaries and compare keys. Subtract only numbers."
+      "pt": "Escolha uma estação e procure o código dela nos dois relatórios. Se ele faltar em um dos lados, isso é igual a encontrar o código com leitura ausente?",
+      "en": "Pick a station and look for its code in both reports. Is a missing code the same as a code with a missing reading?"
     },
     "analogy": {
       "pt": "Com tolerância 0.01, 0.501 e 0.5 passam. None e 0 falham.",

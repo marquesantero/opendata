@@ -183,8 +183,8 @@
       "en": "Where does the next iteration begin after a rejection?"
     },
     "hint": {
-      "pt": "Deixe a captura ao redor da validação de uma única linha.",
-      "en": "Wrap the validation of just one row in the handler."
+      "pt": "Se a primeira linha falhar, em que ponto a execução deve voltar ao laço para ainda conferir a segunda? Olhe o recuo de try e except.",
+      "en": "If the first row fails, where should control return so the second row still gets checked? Look at the indentation of try and except."
     },
     "analogy": {
       "pt": "Em uma lista de preços, a linha 4 pode ter preço inválido mesmo se o erro ocorre na linha 12 do programa.",

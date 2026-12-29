@@ -148,8 +148,8 @@
       "en": "Where do you start?"
     },
     "hint": {
-      "pt": "Some a quantidade ao início.",
-      "en": "Add the count to the start."
+      "pt": "Se a chamada começar na posição 2 e pedir dois bilhetes, quais posições entram na lista? Qual é a primeira que fica de fora?",
+      "en": "If the call starts at index 2 and asks for two tickets, which positions should you include? What’s the first position to leave out?"
     },
     "analogy": {
       "pt": "Para três letras a partir de 2, use letras[2:5].",

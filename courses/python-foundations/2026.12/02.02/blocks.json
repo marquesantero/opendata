@@ -68,8 +68,8 @@
       "en": "\"4\" * 2 gives \"44\". int(\"4\") * 2 gives 8."
     },
     "feedback": {
-      "pt": "O código manteve os zeros e o total é um inteiro.",
-      "en": "The code kept its zeros and the total is an integer."
+      "pt": "O código conservou os zeros à esquerda. Só a quantidade entrou na multiplicação, por isso o recibo mostra um total em centavos em vez de repetir o texto.",
+      "en": "The ID kept its leading zeros. Multiplying the numeric quantity gave you a total in cents instead of a repeated string."
     },
     "scenarios": [
       {

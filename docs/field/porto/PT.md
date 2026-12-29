@@ -4,6 +4,8 @@
 
 Abra primeiro `trips.csv`. Cubra as últimas três linhas e anote quanto cobraria de A7. Agora leia o restante. Qual viagem deixou de valer? Qual linha já tinha chegado? Guarde sua hipótese antes de rodar o laboratório.
 
+**Para acompanhar a retomada**, anote o último evento lido, o que ficou gravado e o lote que o financeiro ainda vê. Preencha esses três campos antes e depois da falha. Em que momento a cobrança muda para quem consulta o relatório?
+
 ## Escolha como investigar
 
 - **Só pelo navegador.** No portal, abra o projeto P07, procure **Giro · do Kafka à publicação** e compare os exemplos. Selecione uma etapa para ver a evidência. Decida qual lote manter em cada cenário. São relatórios de execuções gravadas. O navegador não inicia um cluster.

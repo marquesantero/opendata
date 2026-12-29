@@ -2,6 +2,8 @@
 
 Às 9h você precisa entregar o relatório de um turno da rede. O arquivo tem uma estação silenciosa e uma correção que só chegou no dia seguinte. Primeiro, leia os sete registros de history.csv. Circule o zero que pode mudar. Guarde sua previsão até D12.
 
+**Como conferir uma correção.** Anote o código da estação, o horário e a revisão ao lado da sua previsão. Se o saldo mudar, você vai conseguir localizar a leitura substituída e explicar por que o relatório mudou.
+
 ## Preparação
 
 Extraia o ZIP numa pasta nova e abra o terminal nela. Use Python 3.14 de 64 bits. Conferimos o kit em Linux x86-64. Em outro sistema, se não houver uma distribuição compatível, continue no navegador e use collect.py e scale.py com a biblioteca padrão. A instalação baixa pacotes públicos. As práticas seguintes usam apenas arquivos locais.

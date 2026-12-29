@@ -2,7 +2,7 @@
 
 The team rebuilt a pandas report in Polars. The rows came back in a different order and one ratio has more decimal places. What would you compare before letting tomorrow’s shift switch to the new report?
 
-Rows pair a unique code with a ratio. Require identical keys. Null matches only null. For finite numbers the absolute difference may reach tol, inclusive.
+Each row pairs a station code with a ratio. Each code appears only once per report. Both reports must cover the same stations. A missing reading matches only another missing reading for that station. For two finite numbers, accept an absolute difference of at most `tol`.
 
 :::predict
 

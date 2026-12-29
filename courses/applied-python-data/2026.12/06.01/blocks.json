@@ -36,8 +36,8 @@
       "en": "The same hour occurs twice"
     },
     "prompt": {
-      "pt": "Calcular diferenças em ordem cronológica.",
-      "en": "Compute differences in chronological order."
+      "pt": "Quanto o saldo mudou entre uma leitura e a seguinte? Confira qual das duas leituras da 1h30 veio primeiro.",
+      "en": "How much did the bike count change between readings? Check which of the two 1:30 a.m. readings came first."
     },
     "inputs": {
       "pt": [
@@ -132,8 +132,8 @@
       "en": "Which reading comes first when the local clocks disagree about the order?"
     },
     "hint": {
-      "pt": "Use datetime.fromisoformat como parte da chave de ordenação.",
-      "en": "Use datetime.fromisoformat as part of the sort key."
+      "pt": "Compare os dois horários de 1h30 depois de ler os offsets com datetime.fromisoformat. Qual horário corresponde ao primeiro instante em UTC?",
+      "en": "Compare the two 1:30 a.m. times after reading the offsets with datetime.fromisoformat. Which instant comes first in UTC?"
     },
     "analogy": {
       "pt": "Saldos 4, 2 e 5 geram variações −2 e 3.",

@@ -8,7 +8,7 @@ A lista simula respostas consecutivas para o mesmo cursor, a posição de leitur
 
 ## Conte as tentativas de coleta
 
-Imprima estado e chamadas feitas. Só TIMEOUT permite repetir. Pare em OK ao obter ids, mesmo vazio, ou em FIELD se faltar o campo. Use PARTIAL se faltarem tentativas ou respostas.
+Imprima o estado final e o número de chamadas. Só tente de novo após um `TIMEOUT`. Se a resposta trouxer `ids`, pare com `OK`, mesmo que a lista esteja vazia. Se o campo faltar, pare com `FIELD`. Se as tentativas ou as respostas acabarem antes disso, use `PARTIAL`.
 
 **Uma pausa na coleta**
 

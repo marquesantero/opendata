@@ -55,11 +55,16 @@ try{
         const block=p.locator('[data-activity="'+b.id+'"]')
         await block.waitFor({state:'attached'})
         if(b.type==='logic'){
+          if(!b.assessed){
+            assert(!(await block.innerText()).includes(b.feedback))
+            assert.equal(await block.locator('.reveal p').textContent(),b.hint)
+          }
           await p.click('.walk .btn')
           await p.waitForSelector('.jetty [aria-current]')
           await p.click('.walk button:first-child')
           assert.equal(await p.inputValue('.scrub input'),'0')
           await p.click('.walk button:nth-child(3)')
+          if(!b.assessed)assert((await block.innerText()).includes(b.feedback))
           if(u.id==='01.01'){
             assert.deepEqual(await p.locator('.registers dd').allTextContents(),['6','5','1'])
             await p.click('.logbook summary')
@@ -68,9 +73,12 @@ try{
             for(let j=0;j<3;j++)await p.locator('.customLine div button').first().click()
             await p.click('.walk .btn')
             assert.equal(await p.innerText('.registers div:last-child dd'),'6')
+            assert(!(await block.innerText()).includes(b.feedback))
+            assert.equal(await block.locator('.reveal').isVisible(),false)
             await p.click('.customLine > button:last-child')
             await p.locator('.scrub input').press('End')
             assert.equal(await p.innerText('.registers div:last-child dd'),'1')
+            assert((await block.innerText()).includes(b.feedback))
             await fit(key)
           }
           if(!b.assessed)continue

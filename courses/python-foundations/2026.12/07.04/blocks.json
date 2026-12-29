@@ -162,8 +162,8 @@
       "en": "The row 009,Ana,1 becomes [\"009\", \"Ana\", 1]."
     },
     "feedback": {
-      "pt": "Até o nome com quebra de linha ficou em um único registro.",
-      "en": "Even the name with a newline stayed in one record."
+      "pt": "A quebra de linha no meio do nome ficou no mesmo campo. Isso explica como um registro de reserva pode ocupar duas linhas do arquivo e continuar sendo uma única reserva.",
+      "en": "The line break stayed inside the name field. One booking can span two lines of the file and still count as a single reservation."
     },
     "preserve": true,
     "probe": "csvrows"

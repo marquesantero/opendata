@@ -350,16 +350,16 @@
       "en": "How do you distinguish a missing ID from a zero count?"
     },
     "hint": {
-      "pt": "Use codigo in ativos. Para remover, use del ativos[codigo].",
-      "en": "Use code in active. To remove one, use del active[code]."
+      "pt": "Siga o exemplar B desde a primeira devolução. Ele já está em ativos quando a devolução chega? Qual operação posterior permite incluir o código?",
+      "en": "Trace copy B from the first return. Is it in active when the return arrives? Which later action lets you add the code?"
     },
     "analogy": {
       "pt": "Se C volta duas vezes após uma retirada, só a segunda devolução é recusada.",
       "en": "If C comes back twice after a checkout, refuse only the second return."
     },
     "feedback": {
-      "pt": "Os turnos fecharam com os saldos e as recusas esperados. Baixe seu projeto e confira a execução fora do editor.",
-      "en": "The balances and refusals match for every shift. Download your project and check the run outside the editor."
+      "pt": "As movimentações e as recusas conferem nos turnos de teste. Baixe o projeto para verificar a leitura do arquivo e a gravação do relatório no computador. O que muda quando você permite mais uma renovação?",
+      "en": "Loans and rejections match across the test shifts. Download the project to check file input and report output on your computer. What changes when you allow one more renewal?"
     },
     "preserve": true,
     "probe": "loans"

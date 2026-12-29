@@ -77,8 +77,8 @@
       "en": "If you advance only in Yes, the program will get stuck at the first occupied door."
     },
     "feedback": {
-      "pt": "Seu algoritmo acertou todas as fileiras de um a oito armários. Mude uma porta e tente prever cada passo.",
-      "en": "Your algorithm passed every row of one to eight lockers. Change a door and try predicting each step."
+      "pt": "A contagem conferiu em todas as fileiras de um a oito armários. Ocupe uma porta livre e veja onde a contagem começa a diferir, mesmo com a posição avançando como antes.",
+      "en": "The count matched for every row of one to eight lockers. Lock a free door and see where the counts diverge even though the position advances as before."
     }
   },
   "count": {

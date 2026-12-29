@@ -46,8 +46,8 @@
       "en": "How full is the dock?"
     },
     "prompt": {
-      "pt": "Distinguir ocupação zero de razão indefinida.",
-      "en": "Distinguish zero occupancy from undefined ratios."
+      "pt": "Quais estações estão vazias? Em quais faltam dados para calcular a ocupação?",
+      "en": "Which stations are empty? Where do you lack the information to calculate occupancy?"
     },
     "inputs": {
       "pt": [
@@ -142,8 +142,8 @@
       "en": "Which two pieces of information do you need to check at each position before dividing?"
     },
     "hint": {
-      "pt": "Percorra zip(bikes, capacity). Verifique os dois valores antes da divisão.",
-      "en": "Loop over zip(bikes, capacity). Check both values before dividing."
+      "pt": "Pare na estação com capacidade zero. Existe uma divisão válida para ela? Que valor deve ocupar essa posição para que as estações seguintes continuem alinhadas?",
+      "en": "Stop at the station with zero capacity. Can you calculate a ratio for it? What belongs in its place so the remaining stations stay aligned?"
     },
     "analogy": {
       "pt": "Três vagas ocupadas em quatro equivalem a 0.75.",

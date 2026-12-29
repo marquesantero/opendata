@@ -118,7 +118,7 @@ Definir quem entra na conta e qual é a data de corte.
 
 - **Prática guiada** — Calcule a fração entregue entre pedidos não cancelados.
 - **Desafio individual** — Compare a pontualidade entre entregues e entre todos os pedidos elegíveis. Conte o último dia do prazo.
-- **Conferência** — Você distingue 5/7 entregues, 4/5 entregues no prazo entre os entregues e 4/7 no prazo entre os elegíveis.
+- **Conferência** — Dos 7 pedidos válidos, 5 chegaram. Dos 5 entregues, 4 chegaram no prazo. Explique por que a pontualidade pode ser 4/5 ou 4/7, dependendo da pergunta.
 
 <a id="u-01-05"></a>
 
@@ -164,7 +164,7 @@ São 12 entregas no prazo em 15, ou 80%. Os 75% vêm da média de 90% e 60%, que
 
 - **Entrega** — Entregue uma ficha da métrica com corte, campos, exclusões e a classificação dos oito pedidos. Papel ou planilha bastam.
 - **Mudança de cenário** — Em uma cópia, registre a entrega de 1007 em 08/02. Refaça os dois indicadores de pontualidade e escreva uma mensagem à direção.
-- **Critérios de aceite** — Antes, 4/5 e 4/7. Depois, 4/6 e 4/7. A mensagem explica a mudança sem ocultar os pedidos em aberto.
+- **Critérios de aceite** — Entre as entregas, a pontualidade passa de 4/5 para 4/6. Entre todos os pedidos válidos, fica em 4/7. Explique o que aconteceu com o pedido 1007 e qual grupo inclui os pedidos em aberto.
 
 <a id="code"></a>
 
@@ -222,7 +222,7 @@ Transformar uma regra de negócio em passos verificáveis.
 
 Escolher listas, conjuntos ou dicionários conforme a pergunta.
 
-- **Prática guiada** — Procure cada item na lista de pedidos e conte as comparações.
+- **Prática guiada** — Para cada item, localize o pedido correspondente na lista de pedidos. Quantos códigos você precisou comparar até encontrar o pedido certo?
 - **Desafio individual** — Crie um índice por ID, repita os dados em escala e compare o número de consultas. Detecte chaves duplicadas antes de sobrescrever.
 - **Conferência** — Você diferencia a varredura repetida do custo de construir o índice e explica o consumo extra de memória.
 
@@ -300,7 +300,7 @@ Ler as primeiras vendas e entender por que o banco rejeita alguns itens.
 
 **Pré-requisitos** — [03.01 · Sua primeira consulta SQL](#u-03-01) · [Ver no portal](navegacao.html#/pt/grade/03.02)
 
-Traduzir seleção e projeção da álgebra relacional para SELECT e WHERE.
+Escolha quais linhas devem entrar no resultado e quais colunas quer mostrar. Relacione essas escolhas a WHERE e SELECT.
 
 - **Prática guiada** — Liste IDs e prazos dos pedidos sem entrega com IS NULL.
 - **Desafio individual** — Exclua cancelamentos e ordene por prazo e ID. Explique a diferença entre NULL e uma string vazia.
@@ -352,7 +352,7 @@ Proteger duas alterações que precisam acontecer juntas.
 
 - **Prática guiada** — Em tabelas de teste, grave uma entrada de saldo e seu lançamento na mesma transação. Force ROLLBACK.
 - **Desafio individual** — Em duas sessões, observe o que outra leitura enxerga antes e depois de COMMIT. Registre o isolamento usado.
-- **Conferência** — A falha não deixa meia operação. Você distingue leituras bloqueadas de leituras que enxergam uma versão anterior.
+- **Conferência** — Depois da falha, o saldo e os lançamentos continuam coerentes. Explique como distinguir uma consulta que ficou esperando de outra que mostrou o saldo anterior.
 
 <a id="u-03-07"></a>
 
@@ -458,7 +458,7 @@ Separar a data do negócio da data em que a informação ficou disponível.
 
 Escolher entre corrigir um atributo e preservar seu histórico com SCD tipos 1 e 2.
 
-- **Prática guiada** — A loja 007 muda de região em 01/02. Crie duas versões com início inclusivo e fim exclusivo.
+- **Prática guiada** — Em 1º de fevereiro, a loja 007 muda de região. Crie duas versões do cadastro. Cada uma vale desde a data inicial até a véspera da data final.
 - **Desafio individual** — Atribua cada pedido à região vigente na compra. Introduza uma sobreposição e uma lacuna.
 - **Conferência** — A mudança vale desde 01/02. Um teste sinaliza tanto zero quanto duas versões para um pedido.
 
@@ -576,7 +576,7 @@ Separar posição de leitura, identidade do evento e ordem da versão.
 
 - **Prática guiada** — Percorra A seguido de B. Compare cada mensagem com a maior versão aceita para o ID.
 - **Desafio individual** — Mantenha um marcador de exclusão e isole conteúdos diferentes para a mesma versão. Separe repetição, atraso e conflito.
-- **Conferência** — E01 fica excluído, E02 vale 90, E03 vale 50. A mensagem de 95 fica isolada. O replay integral preserva o estado.
+- **Conferência** — E01 continua excluído. E02 vale R$ 90 e E03 vale R$ 50. Explique por que a mensagem de R$ 95 ficou isolada e confira os três IDs depois de repetir a carga.
 
 <a id="u-05-06"></a>
 
@@ -646,7 +646,7 @@ Calcular a duração de uma etapa a partir das tarefas.
 
 - **Prática guiada** — Desenhe quatro tarefas independentes de 2, 2, 2 e 14 segundos iniciadas juntas.
 - **Desafio individual** — Simule dois executores de uma vaga cada, na ordem dada, e depois comece pela tarefa maior.
-- **Conferência** — Sem sobrecarga, são 14 segundos com quatro vagas e 16 ou 14 com duas. Você explica o efeito da ordem.
+- **Conferência** — Sem tempo extra de preparação, quatro vagas bastam para terminar em 14 segundos. Com duas vagas, a ordem original leva 16 segundos e começar pela tarefa mais longa leva 14. Mostre na linha do tempo de onde vêm os dois segundos.
 
 <a id="u-06-03"></a>
 
@@ -756,7 +756,7 @@ Separar intervalo lógico, horário real e ambiente de execução.
 
 - **Prática guiada** — Defina início inclusivo, fim exclusivo, fuso e identificador para cada execução.
 - **Desafio individual** — Rode o mesmo intervalo no dia seguinte e simule uma segunda instância concorrente.
-- **Conferência** — A seleção não depende de hoje. Um bloqueio ou controle de versão protege a mesma partição.
+- **Conferência** — Executar amanhã com os mesmos parâmetros seleciona o mesmo intervalo de origem. Mostre como impedir que duas execuções sobrescrevam as mudanças uma da outra na mesma partição.
 
 <a id="u-07-03"></a>
 
@@ -904,9 +904,9 @@ Escolher operador, denominador e regra para ausência de entrada.
 
 Medir tanto o custo de deixar passar erros quanto o de controlar demais.
 
-- **Prática guiada** — Compare dois controles mensais. A custa R$ 100 e perde 8 defeitos. B custa R$ 400 e perde 2. Considere R$ 80 por defeito perdido.
-- **Desafio individual** — Adicione a B dez falsos positivos de R$ 20 cada. Recalcule o ponto de equilíbrio por defeito perdido.
-- **Conferência** — Antes, A custa R$ 740 e B R$ 560. Depois B custa R$ 760. O equilíbrio passa de R$ 50 para cerca de R$ 83,33.
+- **Prática guiada** — Compare dois controles mensais. O controle A custa R$ 100 e deixa passar 8 erros. O B custa R$ 400 e deixa passar 2. Cada erro que chega ao cliente custa R$ 80.
+- **Desafio individual** — A equipe agora investiga 10 alertas falsos por mês no controle B. Cada investigação custa R$ 20. Quanto teria de custar cada erro que passa despercebido para os dois controles empatarem?
+- **Conferência** — A custa R$ 740 por mês. B passa de R$ 560 para R$ 760 com as investigações. Mostre por que o ponto de equilíbrio passa de R$ 50 para cerca de R$ 83,33 por erro que chega ao cliente.
 
 <a id="u-08-06"></a>
 
@@ -1048,7 +1048,7 @@ Teste a subtração e a regra de tamanho mínimo. Apresente uma saída permitida
 
 - **Entrega** — Entregue desenho de acesso, catálogo, relatório agregado, política de retenção e exemplos de auditoria. Use dados fictícios.
 - **Mudança de cenário** — Aplique a regra simulada de ocultar grupos com menos de cinco pedidos elegíveis. Verifique se o total permite inferir grupos ocultos.
-- **Critérios de aceite** — As duas lojas têm menos de cinco pedidos elegíveis. O relatório não revela os grupos e expõe a limitação da amostra sem alegar anonimato garantido.
+- **Critérios de aceite** — Cada loja tem menos de cinco pedidos elegíveis. Confira se o parceiro consegue deduzir o resultado de uma loja a partir do total da rede e dos relatórios anteriores. Explique os limites dessa proteção.
 
 ## Projetar e justificar soluções
 
@@ -1158,7 +1158,7 @@ Compare o tempo completo, incluindo inicialização, com o prazo. Separe o obser
 
 - **Entrega** — Entregue uma planilha ou script com custo por execução, custo unitário, duração e cumprimento de prazo. Use as tarifas fictícias do arquivo.
 - **Mudança de cenário** — Recomende uma opção para cada consumidor. Reavalie com inicialização de 25 segundos e descreva o próximo teste.
-- **Critérios de aceite** — Sem inicialização, A é a opção mais barata para 210 e só B cumpre 150 nas três medições. Com inicialização, nenhuma atende 150 em todas.
+- **Critérios de aceite** — Sem tempo de inicialização, A é a opção mais barata para o prazo de 210 segundos. Só B cumpre o de 150 segundos nas três medições. Ao incluir a inicialização, nenhuma cumpre o prazo menor nas três tentativas.
 
 <a id="arch"></a>
 
@@ -1191,7 +1191,7 @@ Transformar “quase em tempo real” em uma meta verificável.
 Converter demanda de negócio em volume, vazão e fila.
 
 - **Prática guiada** — Estime bytes por dia para 100 eventos por segundo de 1.000 bytes cada. Use unidades decimais.
-- **Desafio individual** — Modele dez minutos a 300 eventos por segundo com capacidade de 200. Depois retorne a 100.
+- **Desafio individual** — Durante dez minutos, chegam 300 eventos por segundo e o sistema processa até 200 por segundo. Depois, a chegada volta a 100 por segundo. Quando a fila fica vazia?
 - **Conferência** — A base é 8,64 GB por dia antes de cópias. O pico cria fila de 60 mil eventos que leva dez minutos para drenar.
 
 <a id="u-11-03"></a>
@@ -1242,7 +1242,7 @@ Confrontar perda tolerável (RPO) e tempo de recuperação (RTO) com um ensaio.
 
 - **Prática guiada** — A falha ocorre às 10h30. O último ponto recuperável é 10h10 e a validação termina às 11h05.
 - **Desafio individual** — Compare com RPO de 15 minutos e RTO de 45. Escreva um registro de decisão com alternativa, risco e data de revisão.
-- **Conferência** — A perda potencial de 20 minutos excede o RPO. A retomada em 35 atende ao RTO. A decisão trata o objetivo violado.
+- **Conferência** — Com até 20 minutos de dados perdidos, o ensaio ultrapassa o RPO. A volta em 35 minutos respeita o RTO. Que mudança reduziria a perda de dados? Como você a testaria?
 
 <a id="u-p11"></a>
 
@@ -1302,7 +1302,7 @@ Transformar promessas em condições que outra pessoa consiga verificar.
 
 - **Prática guiada** — Escreva um exemplo normal, um de fronteira e um de falha para cada entrega.
 - **Desafio individual** — Defina quem autoriza a publicação se o painel estiver atualizado, mas o extrato estiver ausente.
-- **Conferência** — Cada cenário registra entrada, comportamento esperado, evidência e decisão. Um fechamento sem referência não é aprovado.
+- **Conferência** — Para cada caso, registre a entrada, o resultado esperado, o que observou e a decisão. Se o extrato do banco faltar, o fechamento fica pendente.
 
 <a id="u-12-03"></a>
 

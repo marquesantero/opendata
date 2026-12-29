@@ -59,8 +59,8 @@
     "starter": "a = \"8\"\nb = \"6\"\nprint(a + b)",
     "expected": "14",
     "hint": {
-      "pt": "Converta cada parcela antes de somar. Converter 86 depois da junção já seria tarde.",
-      "en": "Convert each part before adding. Converting 86 after joining the text would be too late."
+      "pt": "Confira o que entra de cada lado do sinal de soma. Se você converter só depois de juntar os textos, o Python já terá formado 86.",
+      "en": "Check the value on each side of the plus sign. If you wait until after joining the strings, the value you convert will be 86."
     },
     "feedback": {
       "pt": "Os dois números agora entram na soma. Os códigos dos pontos ficaram intactos.",
@@ -87,12 +87,12 @@
     "starter": "hub = \" 007 \"\nprint(\"ID-\" + hub + \"!\")",
     "expected": "ID-007!",
     "hint": {
-      "pt": "Use .strip() no nome hub antes de juntar as partes.",
-      "en": "Use .strip() on hub before joining the parts."
+      "pt": "Olhe os caracteres nas duas pontas de hub. Que método tira os espaços sem mexer nos zeros do código?",
+      "en": "Look at both ends of hub. Which method removes the spaces and keeps the zeros in the code?"
     },
     "feedback": {
-      "pt": "O hífen e a exclamação ajudam a enxergar onde terminam os espaços.",
-      "en": "The hyphen and exclamation mark make stray spaces easy to spot."
+      "pt": "O código aparece entre o hífen e a exclamação. Procure um espaço ao lado desses sinais e confira se os dois zeros continuam lá.",
+      "en": "The hyphen and exclamation mark frame the code. Look for stray spaces at either end and make sure both zeros survived."
     }
   },
   "solve-label": {

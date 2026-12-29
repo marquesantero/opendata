@@ -66,8 +66,8 @@
       "en": "print(10 - 3) displays 7."
     },
     "feedback": {
-      "pt": "A mesma linha atende a viagens de tamanhos diferentes.",
-      "en": "The same line works for trips of different sizes."
+      "pt": "Nos dois casos você pediu ao Python que exibisse a diferença entre lugares e vendas. O que mudou de uma viagem para a outra foram os dados de entrada.",
+      "en": "The same line displayed the seats left on each sailing. The seat count and ticket sales came from the inputs, so you didn’t need to rewrite the calculation."
     },
     "scenarios": [
       {

@@ -158,8 +158,8 @@
       "en": "Before closing the line, confirm the group holds a ticket. Check exact fits too."
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "O barco saiu com lugares livres. Para explicar por quê, mostre a diferença entre a falta de bilhete de B e a falta de espaço para C.",
+      "en": "The ferry left with seats to spare. Explain why by comparing B’s missing tickets with the lack of room for C."
     }
   },
   "again": {

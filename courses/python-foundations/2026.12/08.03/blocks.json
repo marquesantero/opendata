@@ -149,8 +149,8 @@
       "en": "When should the function pause?"
     },
     "hint": {
-      "pt": "Coloque yield dentro da condição.",
-      "en": "Place yield inside the condition."
+      "pt": "Se a próxima linha for um cancelamento, o caixa deve receber algum valor? Confira se a linha com yield só é alcançada quando há uma venda.",
+      "en": "If the next entry is a cancellation, should the cashier receive anything? Check whether execution reaches yield only for a sale."
     },
     "analogy": {
       "pt": "Um gerador de pares pode usar if n % 2 == 0 antes de yield n.",

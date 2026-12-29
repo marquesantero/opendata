@@ -81,8 +81,8 @@
           "en": "[1, 1]"
         },
         "feedback": {
-          "pt": "São dois endereços. Juntar as caixas promete uma única viagem.",
-          "en": "These are two addresses. Combining boxes would promise just one trip."
+          "pt": "Cada endereço precisa de uma visita. Ao juntar as duas caixas antes da conta, o plano deixa de prever uma das saídas.",
+          "en": "Each address needs a visit. Pooling the two boxes before working out trips leaves one departure off the plan."
         }
       }
     ]
@@ -184,8 +184,8 @@
     },
     "expected": 1,
     "hint": {
-      "pt": "O primeiro ponto precisa de três e o segundo de duas. Desconte a capacidade do turno.",
-      "en": "The first address needs three and the second needs two. Subtract the shift capacity."
+      "pt": "Calcule quantas viagens saem de cada endereço. Compare a soma com as quatro viagens que cabem no turno.",
+      "en": "Work out the trips for each address separately. Compare their sum with the four trips the shift can cover."
     },
     "feedback": {
       "pt": "O plano exige cinco viagens. É preciso negociar mais uma ou transferir parte da carga.",

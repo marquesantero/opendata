@@ -36,8 +36,8 @@
     },
     "expected": 7,
     "hint": {
-      "pt": "Use os lotes D e F, mesmo que o arquivo tenha chegado em abril.",
-      "en": "Use batches D and F even though the file arrived in April."
+      "pt": "Para saber de qual mês são as caixas, procure o dia da entrega em cada linha. Que outra data poderia induzir você a separar o lote errado?",
+      "en": "Use each row’s delivery date to decide which month gets the boxes. Which other date could put a batch in the wrong month?"
     },
     "feedback": {
       "pt": "Separar a data da entrega da data de recebimento do arquivo evita deslocar sete caixas para abril.",
@@ -57,8 +57,8 @@
       "en": "Subtract the earlier date from the later one."
     },
     "feedback": {
-      "pt": "A diferença é de dois dias, mesmo atravessando o fim do mês.",
-      "en": "Two days elapsed across the month boundary."
+      "pt": "De 30 de março a 1º de abril passaram dois dias. A diferença entre as datas inclui a passagem pelo dia 31, mesmo com a mudança de mês.",
+      "en": "Two days passed from March 30 to April 1. Subtracting dates accounts for March 31 even as the month changes."
     }
   },
   "march": {
@@ -70,8 +70,8 @@
     "starter": "from datetime import date\nimport csv\nimport io\n\ntext = \"\"\"lot,day,boxes\nD,2026-03-31,5\nE,2026-04-01,9\nF,2026-03-30,2\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\nstart = date.fromisoformat(\"2026-03-01\")\nend = date.fromisoformat(\"2026-03-31\")\ntotal = 0\nfor row in rows:\n    day = date.fromisoformat(row[\"day\"])\n    if start <= day < end:\n        total = total + int(row[\"boxes\"])\nprint(total)",
     "expected": "7",
     "hint": {
-      "pt": "O dia 31 está ficando de fora. Inclua a igualdade no segundo teste.",
-      "en": "March 31 is being skipped. Include equality in the second test."
+      "pt": "A data de D é igual a end. Faça as duas comparações separadamente com essa data. Em qual delas o lote fica de fora?",
+      "en": "D was delivered on the date stored in end. Try each comparison separately with that date. Which one excludes the batch?"
     },
     "feedback": {
       "pt": "Os lotes D e F entram em março. O lote E fica para abril.",
@@ -92,8 +92,8 @@
           "en": "D"
         },
         "feedback": {
-          "pt": "A entrega ocorreu no último dia do mês.",
-          "en": "It arrived on the final day of the month."
+          "pt": "O lote D chegou em 31 de março. Trocar “até 31 de março” por “antes de 31 de março” exclui só esse lote.",
+          "en": "D was delivered on March 31. Of the three deliveries, only D would drop out if the end date became exclusive."
         }
       },
       {

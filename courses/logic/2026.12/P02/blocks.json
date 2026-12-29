@@ -172,8 +172,8 @@
       "en": "Try a ticketed group that fits exactly and an unticketed group that also fits. Only the first may board."
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "Sua regra distinguiu os grupos que cabiam, mas estavam sem bilhete, dos que tinham bilhete, mas precisavam de mais vagas. Qual teste revelaria se a equipe esquecesse de verificar o bilhete?",
+      "en": "Your rule handled both a group that fit but lacked tickets and a ticketed group that needed more space. Which test would catch a missing ticket check?"
     }
   },
   "transfer": {

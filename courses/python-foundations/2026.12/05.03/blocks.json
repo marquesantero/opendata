@@ -124,8 +124,8 @@
       "en": "Who created the third call’s list?"
     },
     "hint": {
-      "pt": "Se a fila for vazia, if not fila também seria verdadeiro. Teste especificamente None.",
-      "en": "An empty queue also makes if not queue true. Test for None specifically."
+      "pt": "Uma fila vazia pode ter vindo do próprio balcão. Tanto ela quanto None fazem if not fila entrar no mesmo caminho. Como distinguir os dois casos?",
+      "en": "The desk may have supplied an empty queue on purpose. Both that queue and None pass the if not queue check. How can you tell them apart?"
     },
     "analogy": {
       "pt": "Uma agenda opcional pode começar como None e receber {} dentro da função.",

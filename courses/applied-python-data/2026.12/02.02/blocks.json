@@ -46,8 +46,8 @@
       "en": "Should one line stop the batch?"
     },
     "prompt": {
-      "pt": "Conciliar as linhas por origem e motivo.",
-      "en": "Reconcile lines by source and reason."
+      "pt": "Quantas leituras você pode usar? Para cada falha, indique a origem, a linha e o motivo.",
+      "en": "How many readings can you use? For each failure, report the source, line number and reason."
     },
     "inputs": {
       "pt": [
@@ -128,8 +128,8 @@
       "en": "At what point can you tell a missing field from an invalid value?"
     },
     "hint": {
-      "pt": "Capture json.JSONDecodeError dentro do laço e verifique type(x) is int.",
-      "en": "Catch json.JSONDecodeError inside the loop and check type(x) is int."
+      "pt": "Se o JSON da linha 2 falhar, o programa chega à linha 3? Confira também o que acontece com True quando você testa se o valor é um inteiro.",
+      "en": "If parsing the JSON on line 2 fails, will the program reach line 3? Also check what happens to True when you test for an integer."
     },
     "analogy": {
       "pt": "Um campo presente com null falha em TYPE. Um objeto vazio falha em FIELD.",

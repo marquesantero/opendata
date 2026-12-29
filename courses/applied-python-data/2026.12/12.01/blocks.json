@@ -36,8 +36,8 @@
       "en": "Where does a gap end?"
     },
     "prompt": {
-      "pt": "Agrupar horários consecutivos sem cobertura.",
-      "en": "Group consecutive missing slots."
+      "pt": "Agrupe horários seguidos sem leitura. Onde termina o último intervalo se o sinal só voltar depois do turno?",
+      "en": "Group consecutive missing readings. Where does the last gap end if service resumes after the shift?"
     },
     "inputs": {
       "pt": [
@@ -146,8 +146,8 @@
       "en": "If no reading arrives after an outage, what marks the end of the gap?"
     },
     "hint": {
-      "pt": "Guarde o início até encontrar uma leitura. Feche qualquer intervalo aberto após o laço.",
-      "en": "Remember the start until you find a reading. Close any open interval after the loop."
+      "pt": "A última leitura do turno pode faltar. Nesse caso, qual posição marca o fim da lacuna se já não há outra leitura para fechá-la?",
+      "en": "The last reading of the shift may be missing. If there’s no later reading to close the gap, which position marks its end?"
     },
     "analogy": {
       "pt": "[None, 0, None] tem dois intervalos, (0, 1) e (2, 3).",

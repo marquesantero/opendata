@@ -6,6 +6,8 @@ Você precisa de Python 3.10 ou superior com SQLite 3.25 ou superior. Extraia o 
 
 Leia trips.csv. CLOSED cobra uma viagem e VOID cancela a cobrança. Para cada viagem, vale a maior versão. Um reenvio idêntico conta uma vez. Quanto você cobraria de A7, B8 e C9? Trabalhe em centavos.
 
+Anote uma linha por viagem com a versão escolhida, o estado e a cobrança. Guarde essa lista. Quando o programa mostrar o total, ela vai ajudar a descobrir se o valor de uma viagem encobriu um erro em outra.
+
 ## 2 · Giro
 
 No Windows, use o PowerShell.

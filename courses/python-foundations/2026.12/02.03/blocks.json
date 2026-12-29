@@ -66,16 +66,16 @@
       "en": "Should both questions always have the same answer?"
     },
     "hint": {
-      "pt": "Use is None para a primeira e uma comparação com aspas vazias para a segunda.",
-      "en": "Use is None for the first and compare with empty quotes for the second."
+      "pt": "Experimente pensar nas duas perguntas separadamente. None representa um campo que não chegou. Qual valor representa um texto que chegou sem nenhum caractere?",
+      "en": "Separate the two checks. None represents a missing field. What value represents a string that arrived with no characters in it?"
     },
     "analogy": {
       "pt": "Em x = \"0\", tanto x is None quanto x == \"\" dão False.",
       "en": "With x = \"0\", both x is None and x == \"\" give False."
     },
     "feedback": {
-      "pt": "Agora o sistema pode encaminhar cada problema para uma correção diferente.",
-      "en": "The system can now route each issue to a different fix."
+      "pt": "Compare as duas colunas para zero, texto vazio e None. Assim você consegue encaminhar o que ficou em branco sem pedir uma correção para um valor zero legítimo.",
+      "en": "Check both columns for zero, an empty string and None. You can now flag a blank entry for review without flagging a genuine zero refund."
     },
     "scenarios": [
       {

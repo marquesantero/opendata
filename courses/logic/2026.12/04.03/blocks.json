@@ -45,8 +45,8 @@
       "en": "Compare the quantities with three."
     },
     "feedback": {
-      "pt": "Apenas o ensaio 2 está exatamente na fronteira. Os ensaios 1 e 3 ficam em lados opostos.",
-      "en": "Only trial 2 is exactly at the boundary. Trials 1 and 3 fall on opposite sides."
+      "pt": "Só no teste 2 o pedido ocupa exatamente o estoque disponível. Nos testes 1 e 3, trocar a comparação para excluir a igualdade não mudaria a decisão.",
+      "en": "Only test 2 uses up the exact stock available. In tests 1 and 3, excluding equality would leave the decision unchanged."
     }
   },
   "decision": {

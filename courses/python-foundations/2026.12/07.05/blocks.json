@@ -154,8 +154,8 @@
       "en": "Where does the first with end?"
     },
     "hint": {
-      "pt": "Abra o segundo arquivo só depois de sair do bloco de escrita.",
-      "en": "Open for reading after leaving the writing block."
+      "pt": "Em que ponto o arquivo termina de receber a escrita? Confira o recuo do segundo with para que a leitura comece só depois de fechar a gravação.",
+      "en": "When is the file finished writing? Check the indentation of your second with block so reading starts after the first file closes."
     },
     "analogy": {
       "pt": "Uma origem sem linhas gera um arquivo com dois caracteres, [ e ].",

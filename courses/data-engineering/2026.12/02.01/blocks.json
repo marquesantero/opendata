@@ -49,8 +49,8 @@
     "starter": "def total(orders):\n    return orders[0]\n\nprint(total([120, 80]))",
     "expected": "200",
     "hint": {
-      "pt": "orders[0] pega só a primeira venda. Troque essa expressão por sum(orders) para somar a lista toda.",
-      "en": "orders[0] picks just the first sale. Replace it with sum(orders) to add the whole list."
+      "pt": "Rode a função com dois valores e depois troque só o segundo. O resultado mudou? Confira que parte da lista orders[0] lê.",
+      "en": "Run the function with two values, then change just the second one. Did the result change? Check which part of the list orders[0] reads."
     },
     "feedback": {
       "pt": "Sua função passou pelos três testes. Confira as entradas e os resultados abaixo.",

@@ -149,8 +149,8 @@
       "en": "Which name remembers the position?"
     },
     "hint": {
-      "pt": "Use sempre o mesmo it.",
-      "en": "Keep using the same it."
+      "pt": "Depois de chamar next, procure onde a posição ficou guardada. Se criar outro iterador a partir da lista, em qual posição ele começará?",
+      "en": "After calling next, which object remembers your place? Where would a fresh iterator over the list begin?"
     },
     "analogy": {
       "pt": "Após next(iter([5])), o iterador usado não tem mais itens.",

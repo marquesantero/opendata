@@ -2,6 +2,8 @@
 
 December 27, 2026 edition. Start in a new folder with Python 3.10+. The challenge uses the standard library. Spark is optional.
 
+**Start with one ride.** Find A7 in `trips.csv`. Read its versions in file order. Which version determines the charge? Then open `bank.csv` and check the same ride against the statement.
+
 ## Before you start
 
 To try the logic without installing anything, open **Lab → In the browser** in Open Data. For a runnable Python example, choose **With Python → Download lightweight kit**. That separate ZIP includes two in-memory exercises. The P12 programming assignment remains in this kit.

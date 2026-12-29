@@ -158,8 +158,8 @@
       "en": "How can you look up a missing key?"
     },
     "hint": {
-      "pt": "dict converte a lista de pares. get permite uma chave ausente.",
-      "en": "dict converts the list of pairs. get handles a missing key."
+      "pt": "Cada par liga um pacote à versão instalada. Que estrutura permite consultar o nome od-fares e também perceber quando o pacote está ausente?",
+      "en": "Each pair links a package to its installed version. Which structure lets you look up od-fares and tell when it’s missing?"
     },
     "analogy": {
       "pt": "dict([[\"X\", \"2\"]]).get(\"Y\") devolve None.",

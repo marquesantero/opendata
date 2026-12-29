@@ -46,8 +46,8 @@
       "en": "An extra bike at the square"
     },
     "prompt": {
-      "pt": "Conciliar saldos e distinguir falta de evidência.",
-      "en": "Reconcile balances and distinguish missing evidence."
+      "pt": "Em quais estações o saldo final difere da previsão? Como mostrar que uma leitura ainda não chegou?",
+      "en": "Which stations ended up with a different bike count than expected? How will you flag a missing final reading?"
     },
     "inputs": {
       "pt": [
@@ -156,8 +156,8 @@
       "en": "What would the closing count be if the recorded movements explained everything?"
     },
     "hint": {
-      "pt": "Some as variações em um dicionário com valor inicial zero.",
-      "en": "Accumulate changes in a dictionary with a default of zero."
+      "pt": "Comece por uma estação sem movimentos. Quanto você espera encontrar ao fim do turno? Agora aplique uma saída e confira o sinal da variação.",
+      "en": "Start with a station that had no trips. How many bikes would you expect at the end of the shift? Then add a departure and check the sign of the change."
     },
     "analogy": {
       "pt": "Uma estação que abre e fecha com 4, sem viagens, fecha a conta.",

@@ -57,12 +57,12 @@
     "starter": "def quantity(text):\n    s = text\n    if s.isascii() and s.isdecimal():\n        return int(s)\n    return None\n\nprint(quantity(\" 8 \"))\nprint(quantity(\"0\"))\nprint(quantity(\"\"))",
     "expected": "8\n0\nNone",
     "hint": {
-      "pt": "Use o método strip da aula 01.03.",
-      "en": "Use the strip method from lesson 01.03."
+      "pt": "Uma quantidade cercada de espaços passa no teste de dígitos? Lembre como você limpou o código do ponto na aula 01.03.",
+      "en": "Does a quantity with spaces on either side pass the digit check? Think back to how you cleaned up the location code in lesson 01.03."
     },
     "feedback": {
-      "pt": "Oito e zero foram convertidos. A ausência de quantidade ficou visível.",
-      "en": "Eight and zero were converted. A missing count is still recognizable."
+      "pt": "Tanto 8 quanto 0 viraram inteiros. Já o campo sem quantidade continuou marcado como ausente. Como você distinguiria esse caso de uma entrega vazia?",
+      "en": "Both 8 and 0 became integers. The missing count stayed marked as missing. How would you tell that case apart from a delivery of zero boxes?"
     }
   },
   "reject": {
@@ -96,8 +96,8 @@
           "en": "Sum of boxes"
         },
         "feedback": {
-          "pt": "O zero não muda essa soma.",
-          "en": "Zero adds nothing to this sum."
+          "pt": "Tirar o zero mantém a soma. O que acontece com a quantidade de registros que passaram na validação?",
+          "en": "Dropping zero leaves the sum unchanged. What happens to the number of records that passed validation?"
         }
       },
       {

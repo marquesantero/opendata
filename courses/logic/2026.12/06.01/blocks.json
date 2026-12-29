@@ -38,8 +38,8 @@
       "en": "Check whether you read the last label too. An unsuccessful search can still take work."
     },
     "feedback": {
-      "pt": "A posição é 0 porque o código não apareceu. Foram seis leituras para ter certeza disso.",
-      "en": "Position is 0 because the code was absent. It took six reads to be sure."
+      "pt": "O resultado 0 indica que o código não apareceu. Para ter certeza disso, foi preciso ler as seis etiquetas. Compare esse trabalho com o de achar o primeiro livro.",
+      "en": "A result of 0 means the code was missing. It took six scans to establish that. Compare that effort with finding the first book."
     }
   },
   "decision": {

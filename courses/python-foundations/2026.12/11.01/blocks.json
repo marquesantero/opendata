@@ -181,8 +181,8 @@
       "en": "Are you calling the supplied rule?"
     },
     "hint": {
-      "pt": "Compare a resposta com o terceiro campo.",
-      "en": "Compare the answer with the third field."
+      "pt": "Cada linha informa quantas renovações já ocorreram e qual é o limite. Em qual campo está a decisão que você precisa comparar com a resposta da função?",
+      "en": "Each row gives you the renewals used and the limit. Which field tells you what to compare the function’s answer against?"
     },
     "analogy": {
       "pt": "Se a linha 3 esperava True e recebeu False, guarde 3.",

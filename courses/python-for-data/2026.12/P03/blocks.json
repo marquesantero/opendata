@@ -229,8 +229,8 @@
           "en": "Both targets exceeded"
         },
         "hint": {
-          "pt": "Uma sobra não é uma falta negativa.",
-          "en": "A surplus is not a negative shortage."
+          "pt": "Se um ponto já atingiu a meta, quantas caixas a mais você ainda precisa enviar para lá? Confira se uma sobra reduziu a falta do outro ponto.",
+          "en": "Once a location has met its target, how many more boxes do you owe it? Check whether a surplus reduced the other location’s shortfall."
         }
       }
     ]
@@ -270,8 +270,8 @@
           "en": "Confirm 12 at N and 9 at S. Find one more at S."
         },
         "feedback": {
-          "pt": "Há saldo para 21 caixas e uma pendência de atendimento.",
-          "en": "There are 21 boxes available and one outstanding need."
+          "pt": "Há 21 caixas disponíveis. N já pode receber as 12 que pediu. S recebe nove agora e ainda precisa de uma.",
+          "en": "You have 21 boxes. N can take all 12 it requested. S can take nine now and still needs one more."
         }
       },
       {

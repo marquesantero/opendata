@@ -22,6 +22,6 @@ Compare o resultado com o relatório da simulação. Depois de conferir as posi�
 
 ## Passe o plantão
 
-Quem assume a operação precisa conseguir reproduzir sua decisão. Leve o histórico junto com as suas instruções.
+Anote a última mensagem confirmada antes da queda e a primeira que a equipe deve reler. Inclua o histórico de decisões. Que consulta a próxima pessoa pode executar para conferir se uma cobrança cancelada voltou ao saldo?
 
 :::handoff

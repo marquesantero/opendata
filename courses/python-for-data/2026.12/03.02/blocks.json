@@ -45,8 +45,8 @@
       "en": "The second argument to get is the default."
     },
     "feedback": {
-      "pt": "S ainda não tinha saldo. Ler com get não cria um registro em S.",
-      "en": "S had no balance yet. Reading with get does not create an entry for S."
+      "pt": "Como S ainda não tinha saldo, get devolveu o valor padrão. Veja que S continua fora do dicionário até você gravar o primeiro saldo.",
+      "en": "There was no entry for S yet, so get returned the default. S stays out of the dictionary until you assign its first balance."
     }
   },
   "group": {
@@ -62,8 +62,8 @@
       "en": "On the right of the assignment, add the previous balance to this row’s boxes."
     },
     "feedback": {
-      "pt": "O print com dois argumentos mostra os saldos lado a lado, separados por espaço.",
-      "en": "With two arguments, print displays the balances side by side, separated by a space."
+      "pt": "N recebeu dois lotes, por isso o primeiro valor reúne 8 e 4. O segundo valor é o único lote de S. O espaço na saída separa os dois argumentos de print.",
+      "en": "N received two batches, so the first number includes both 8 and 4. The second comes from the only batch for S. The space separates the two values passed to print."
     }
   },
   "solve-group": {

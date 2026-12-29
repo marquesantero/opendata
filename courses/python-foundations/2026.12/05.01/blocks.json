@@ -114,8 +114,8 @@
       "en": "Who already prints the result?"
     },
     "hint": {
-      "pt": "Use return nos dois caminhos.",
-      "en": "Return a value on both paths."
+      "pt": "Quem chama a função espera receber um saldo mesmo quando a reserva é recusada. Que valor sai da função em cada caminho?",
+      "en": "The caller needs a balance even when the booking is refused. What value comes back on each path?"
     },
     "analogy": {
       "pt": "Em def dobro(n), o corpo pode ser return n * 2.",

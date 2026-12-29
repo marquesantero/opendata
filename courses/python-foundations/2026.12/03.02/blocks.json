@@ -50,8 +50,8 @@
       "en": "Two boxes holding 4 and 6 items add 2 boxes and 10 items."
     },
     "feedback": {
-      "pt": "Os contadores registram coisas diferentes na mesma passagem.",
-      "en": "The counters measure different things in the same pass."
+      "pt": "Na fila com grupos de tamanhos diferentes, cada volta acrescenta um grupo. Já o número de pessoas aumenta de acordo com o tamanho do grupo da vez.",
+      "en": "Each pass adds one group. The passenger count, on the other hand, grows by the size of the group you’re looking at."
     },
     "scenarios": [
       {

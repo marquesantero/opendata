@@ -2,6 +2,8 @@
 
 Um painel de pedidos precisa estar disponível em até 15 minutos. O caixa só segue para aprovação quando o extrato independente e a edição proposta conferem por evento. As duas entregas têm responsáveis diferentes.
 
+**Antes da primeira execução**, faça duas colunas. Em uma, anote o que a equipe da doca pode consultar. Na outra, anote o que o financeiro pode aprovar. Se o extrato atrasar, qual decisão precisa esperar? Confira sua previsão quando o programa indicar `hold`.
+
 ## Reproduza a entrega
 
 Extraia o ZIP em uma pasta nova. Abra o terminal nessa pasta. Use Python 3.10 ou posterior, sem pacotes adicionais. No Windows, use `py -3` se esse for o comando instalado.
@@ -48,6 +50,8 @@ Avalie resultado, detecção de falha, reprodução e decisão como “falta evi
 # P12 · Farol capstone
 
 Orders must be visible within 15 minutes. Cash goes to Finance only after per-event checks against a separate bank statement. Each output has its own owner.
+
+**Before the first run**, make two columns. In one, record what the dispatch team can see. In the other, record what Finance can approve. If the bank statement is late, which decision has to wait? Check your prediction when the program reports `hold`.
 
 ## Run in a clean folder
 

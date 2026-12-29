@@ -125,16 +125,16 @@
       "en": "Which part ends before the name?"
     },
     "hint": {
-      "pt": "Use p.parent.as_posix() para exibir barras e p.suffix or \"-\" para a ausência.",
-      "en": "Use p.parent.as_posix() for slashes and p.suffix or \"-\" for a missing suffix."
+      "pt": "Confira o que p.parent mostra antes de chamar as_posix(). Se o arquivo não tiver extensão, o que p.suffix devolve? Compare com o sinal que o relatório pede.",
+      "en": "Check what p.parent gives you before calling as_posix(). What does p.suffix return for a file with no extension? Compare that with the symbol the report expects."
     },
     "analogy": {
       "pt": "Path(\"A\") / \"B\" representa A/B.",
       "en": "Path(\"A\") / \"B\" represents A/B."
     },
     "feedback": {
-      "pt": "O nome com dois pontos manteve .v2 no nome e .csv como extensão.",
-      "en": "The filename kept .v2 and the suffix is .csv."
+      "pt": "Em 01.v2.csv, o nome inteiro preservou a versão v2. A última extensão é só .csv. Qual parte do caminho você usaria para escolher o leitor de arquivos?",
+      "en": "In 01.v2.csv the full name keeps the v2 marker. Only .csv is the final suffix. Which part of the path would you use to choose a file reader?"
     },
     "preserve": true
   }

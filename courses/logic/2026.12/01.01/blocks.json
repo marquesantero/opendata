@@ -23,8 +23,8 @@
           "en": "B waits and the crew calls C."
         },
         "feedback": {
-          "pt": "Sobram quatro lugares. B precisa de cinco. Ainda vale conferir se C cabe.",
-          "en": "Four seats remain. B needs five. We can still check whether C fits."
+          "pt": "Depois que A embarca, sobram quatro lugares. O grupo B precisaria de mais um. Quem é o próximo da fila que pode aproveitar essas vagas?",
+          "en": "A leaves four seats free. B needs one more than that. Who gets the next chance to use those seats?"
         }
       },
       {
@@ -72,12 +72,12 @@
     ],
     "cases": [],
     "hint": {
-      "pt": "Observe o grupo em destaque e confira os lugares livres.",
-      "en": "Check the highlighted group and the available seats."
+      "pt": "Imagine que todos do grupo em destaque subam agora. Haveria um lugar para cada pessoa?",
+      "en": "Picture everyone in the highlighted group stepping aboard. Would each person have a seat?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "Quando B ficou no cais, as vagas continuaram disponíveis para C. Veja no quadro em que chamada o número de vagas voltou a diminuir.",
+      "en": "When B stayed on the dock, the seats were still available to C. Find the call where the seat count started dropping again."
     }
   },
   "count": {
@@ -108,8 +108,8 @@
       "en": "Three board, then two. The last group needs five seats."
     },
     "feedback": {
-      "pt": "A ordem mudou e o total ficou igual desta vez. Experimente 5, 2 e 3. O mesmo total pode esconder decisões diferentes.",
-      "en": "The order changed and this time the total stayed the same. Try 5, 2 and 3. Equal totals can hide different decisions."
+      "pt": "Agora embarcaram os mesmos grupos em outra ordem. Experimente chamar 5, 2 e 3. Se você soubesse só quantas pessoas viajaram, conseguiria dizer quem ficou no cais?",
+      "en": "The same groups boarded in a different order. Try calling 5, 2 and 3. Could you tell who stayed behind from the passenger count alone?"
     }
   },
   "review": {

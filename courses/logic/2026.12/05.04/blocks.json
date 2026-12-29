@@ -99,8 +99,8 @@
       "en": "When the door is taken, how many consecutive free lockers end there?"
     },
     "feedback": {
-      "pt": "Seu algoritmo acertou todas as fileiras de um a oito armários. Mude uma porta e tente prever cada passo.",
-      "en": "Your algorithm passed every row of one to eight lockers. Change a door and try predicting each step."
+      "pt": "A busca passou em todas as fileiras de um a oito armários. Se você ocupar a porta do meio de uma sequência livre, de onde recomeça a contagem de vagas seguidas?",
+      "en": "The search worked for every row of one to eight lockers. Lock the middle door of a free stretch. Where does the count of consecutive openings start again?"
     }
   },
   "count": {

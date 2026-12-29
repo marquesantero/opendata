@@ -52,8 +52,8 @@
     {
       "id": "01.03",
       "title": {
-        "pt": "Quando 8 e 6 viram 86",
-        "en": "When 8 and 6 make 86"
+        "pt": "Duas quantidades ou um código?",
+        "en": "Two quantities or one code?"
       },
       "minutes": 30,
       "criteria": {
@@ -188,8 +188,8 @@
     {
       "id": "03.01",
       "title": {
-        "pt": "Cada linha tem uma história",
-        "en": "Every row tells a story"
+        "pt": "Como encontrar um campo no recibo?",
+        "en": "How do you look up a field on a receipt?"
       },
       "minutes": 30,
       "criteria": {

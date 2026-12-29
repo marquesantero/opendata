@@ -225,8 +225,8 @@
       "en": "When does zero mean available?"
     },
     "hint": {
-      "pt": "Só None representa disponibilidade.",
-      "en": "Only None means available."
+      "pt": "Compare o exemplar na estante com aquele que acabou de ser retirado. Como distinguir None de um empréstimo com zero renovações?",
+      "en": "Compare a copy on the shelf with one that just went out. How will you distinguish None from a loan with zero renewals?"
     },
     "analogy": {
       "pt": "O estado (0, True) indica uma retirada aceita.",

@@ -120,16 +120,16 @@
       "en": "Did you receive a function or its answer?"
     },
     "hint": {
-      "pt": "Coloque os parênteses ao consultar a regra.",
-      "en": "Use parentheses to call the rule."
+      "pt": "A variável regra guarda uma função. Você está testando a própria função ou a resposta que ela dá para a quantidade de renovações já usadas?",
+      "en": "The rule parameter holds a function. Are you testing the function itself or the result of calling it with the number of renewals already used?"
     },
     "analogy": {
       "pt": "Uma regra pode devolver n < 3.",
       "en": "A rule might return n < 3."
     },
     "feedback": {
-      "pt": "A regra mudou sem afetar a repetição da primeira chamada.",
-      "en": "Changing the policy left the repeated first call intact."
+      "pt": "A política do segundo balcão mudou a decisão sem interferir no primeiro. Confira a primeira e a última chamada. Com a mesma regra e a mesma entrada, o resultado se repetiu.",
+      "en": "The second branch applied its own rule without affecting the first. Compare the first and last calls. The same input and policy gave the same answer both times."
     },
     "preserve": true,
     "probe": "renew"

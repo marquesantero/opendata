@@ -342,8 +342,8 @@
       "en": "Can two people board if only one seat remains?"
     },
     "hint": {
-      "pt": "Combine as duas comparações com and. Mantenha reservar como está.",
-      "en": "Combine both comparisons with and. Leave reserve unchanged."
+      "pt": "Um grupo de duas pessoas ainda pode ser recusado. Confira se a nova regra considera tanto o tamanho máximo quanto as vagas que sobraram. Mantenha reservar como está.",
+      "en": "A pair can still be turned away. Check both the group size limit and the seats left in your new rule. Leave reserve unchanged."
     },
     "analogy": {
       "pt": "Um pacote vai no armário quando cabe na porta e respeita o peso máximo.",

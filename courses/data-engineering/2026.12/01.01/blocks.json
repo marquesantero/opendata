@@ -231,8 +231,8 @@
     },
     "expected": 440,
     "hint": {
-      "pt": "Agora são três linhas de 120 e uma de 80. Digite só o número.",
-      "en": "There are now three rows of 120 and one of 80. Enter just the number."
+      "pt": "Siga o pedido 1001. Quantas vezes os R$ 120 aparecem agora? Inclua também o pedido 1002 e digite só o total.",
+      "en": "Follow order 1001. How many times does the $120 appear now? Include order 1002 as well and enter just the total."
     },
     "feedback": {
       "pt": "O relatório mostra 3 × 120 + 80 = 440. O caixa ainda tem R$ 200.",

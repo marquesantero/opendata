@@ -151,8 +151,8 @@
       "en": "With 6 copies and a request for 6, 0 remain."
     },
     "feedback": {
-      "pt": "As duas simulações partiram do mesmo saldo. Agora você pode comparar pedidos antes de aceitar um deles.",
-      "en": "Both quotes started from the same count. You can now compare requests before accepting one."
+      "pt": "As duas simulações partiram do mesmo estoque. Você pode comparar os pedidos das escolas antes de confirmar uma retirada, sem descontar livros duas vezes.",
+      "en": "Both estimates started with the same stock. You can compare the schools’ requests before approving a checkout without deducting any books twice."
     },
     "preserve": true,
     "probe": "preview"

@@ -120,8 +120,8 @@
       "en": "Did you require both approval and refusal?"
     },
     "hint": {
-      "pt": "Uma asserção por comportamento.",
-      "en": "Write one assertion per behavior."
+      "pt": "Um erro permite uma renovação a mais. Outro recusa uma renovação válida. Qual pedido revelaria cada erro? Confira as duas decisões com assert.",
+      "en": "One bug grants an extra renewal. Another refuses a valid one. Which request would expose each bug? Use assert to check both decisions."
     },
     "analogy": {
       "pt": "Para uma porta, confira tanto a chave certa como uma chave errada.",

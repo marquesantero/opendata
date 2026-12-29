@@ -13,8 +13,8 @@
           "en": "It would try to board the group."
         },
         "feedback": {
-          "pt": "Um sim basta para OU. O simulador interrompe qualquer tentativa de exceder a capacidade.",
-          "en": "One yes is enough for OR. The simulator stops any attempt to exceed capacity."
+          "pt": "O bilhete já basta para que OU responda sim. Na prática, o simulador também tem uma trava que impede exceder a lotação.",
+          "en": "The ticket alone makes OR true. A separate safeguard in the simulator prevents an overcrowded sailing."
         }
       },
       {
@@ -173,15 +173,15 @@
       "en": "Both requirements must hold at once. Check the two cases with just one positive answer."
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "A regra agora exige que o grupo tenha bilhete e caiba inteiro. Teste o que acontece se tirar o bilhete de um grupo que caberia.",
+      "en": "The group now needs tickets and enough seats. Take the tickets away from a group that would fit and watch the decision change."
     }
   },
   "count": {
     "type": "number",
     "title": {
-      "pt": "Em quantas linhas E e OU produzem respostas diferentes?",
-      "en": "On how many rows do AND and OR disagree?"
+      "pt": "Em quantas linhas a resposta muda quando você troca E por OU?",
+      "en": "In how many rows does the answer change when you switch from AND to OR?"
     },
     "expected": 2,
     "hint": {

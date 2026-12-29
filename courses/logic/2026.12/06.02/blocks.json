@@ -79,8 +79,8 @@
           "en": "At what position 35 was scanned a second time."
         },
         "feedback": {
-          "pt": "As sequências 35, 12, 35 e 35, 35, 12 geram as mesmas quantidades. A segunda leitura de 35 muda de posição.",
-          "en": "The sequences 35, 12, 35 and 35, 35, 12 produce the same counts. The second scan of 35 changes position."
+          "pt": "Compare [35, 12, 35] com [35, 35, 12]. As duas listas geram as mesmas contagens. Só a ordem de chegada revela em que posição o 35 se repetiu.",
+          "en": "Compare [35, 12, 35] with [35, 35, 12]. They give the same counts. Only the arrival order tells you when 35 appeared again."
         }
       }
     ]

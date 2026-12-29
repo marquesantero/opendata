@@ -30,8 +30,8 @@
       "en": "Try a full row and a row with a single opening at the end. Does every path have an answer?"
     },
     "feedback": {
-      "pt": "Seu algoritmo acertou todas as fileiras de um a oito armários. Mude uma porta e tente prever cada passo.",
-      "en": "Your algorithm passed every row of one to eight lockers. Change a door and try predicting each step."
+      "pt": "O algoritmo passou nos testes com fileiras de um a oito armários. Agora faça as reservas em sequência, mantendo ocupados os armários que já entregou a alguém.",
+      "en": "The algorithm passed the checks for rows of one to eight lockers. Now handle the bookings in order, keeping each locker occupied once you hand over its key."
     }
   },
   "review": {

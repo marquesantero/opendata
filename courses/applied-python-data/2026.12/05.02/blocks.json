@@ -37,8 +37,8 @@
       "en": "Adjust a column without changing the source"
     },
     "prompt": {
-      "pt": "Aplicar um ajuste por coluna e preservar a entrada.",
-      "en": "Apply one adjustment per column and preserve the input."
+      "pt": "Corrija os valores de cada estação em todos os horários. Guarde a matriz original para comparar.",
+      "en": "Apply each station’s adjustment at every time slot. Keep the original matrix so you can compare the two."
     },
     "inputs": {
       "pt": [
@@ -142,8 +142,8 @@
       "en": "When you move to the next row, where do you start in the adjustment vector?"
     },
     "hint": {
-      "pt": "Crie uma nova lista por linha com zip(row, adjust).",
-      "en": "Build a fresh list for each row with zip(row, adjust)."
+      "pt": "Siga uma coluna em dois horários diferentes. Ela recebe o mesmo ajuste nas duas linhas? Confira também se alterar a saída muda a matriz original.",
+      "en": "Follow one column across two time slots. Does it get the same adjustment in both rows? Check whether changing the output also changes the original matrix."
     },
     "analogy": {
       "pt": "Somar [1, 0] a [2, 4] resulta em [3, 4].",

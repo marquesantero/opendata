@@ -76,12 +76,12 @@
     ],
     "cases": [],
     "hint": {
-      "pt": "Observe o grupo em destaque e confira os lugares livres.",
-      "en": "Check the highlighted group and the available seats."
+      "pt": "Na vez de B, confira separadamente se o grupo foi chamado e se alguém embarcou.",
+      "en": "At B’s turn, check two things separately. Did the crew call the group? Did anyone board?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "O registro de B ajuda a explicar a diferença entre chamadas e embarques. A equipe chegou a chamar o grupo, mas ninguém de B subiu no barco.",
+      "en": "B’s entry explains why calls outnumber boardings. The crew called the group, but nobody from B stepped aboard."
     }
   },
   "count": {

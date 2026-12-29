@@ -27,9 +27,9 @@ function materials(lang){
       starter:code??sql,solution:solution||answer,check:check||checks,expected,choices,baseline,baselineText,assessed:true})
   }
   for(const [kind,list] of [['python',data.warmPy],['sql',data.warmSql]]){
-    list.forEach(([title,body,code,test,tip],i)=>{
+    list.forEach(([title,body,code,test,tip,why],i)=>{
       const key=kind+'-warm-'+(i+1)
-      populate(key,kind,{title,body,code,tip,why:t('Você pode mudar os valores e testar outra vez.','Try changing the values and running it again.')})
+      populate(key,kind,{title,body,code,tip,why})
       if(key==='python-warm-6')labs.get(key).title=t('Calcule o preço com desconto','Calculate the discounted price')
       if(key==='sql-warm-4')labs.get(key).title=t('Ordene as vendas válidas por valor','Sort valid sales by amount')
       if(kind==='python')labs.get(key).check='assert '+test

@@ -18,6 +18,6 @@ Use the arrow keys to move from 75% to 76%. What changed in the data? Return to 
 
 ## What does it cost to release incomplete data?
 
-On the first sample compare 100% and 75%. Then try zero on the silent station. Explain which error costs more for bike redistribution.
+Compare thresholds of 100% and 75% on the first sample. Then select the silent station and try a threshold of 0%. What could go wrong if you dispatched the van based on that report? What if you held back a report with just one missing reading?
 
 :::review

@@ -10,7 +10,7 @@ A loja recebeu o valor que aparece na coluna **Caixa**. Marque cada pedido em qu
 
 ## Quando o alerta deixa de tocar?
 
-O time bloqueia o lote quando a porcentagem de pedidos divergentes **ultrapassa** o threshold. Mova o controle até o primeiro valor inteiro que libera o lote.
+O time bloqueia o lote quando a porcentagem de pedidos divergentes **ultrapassa** o threshold. Encontre o menor percentual inteiro que libera o lote. Volte à tabela. O que mudou nos valores de cada loja quando você moveu o controle?
 
 :::limit
 

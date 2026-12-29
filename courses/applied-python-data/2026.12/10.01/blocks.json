@@ -36,8 +36,8 @@
       "en": "Should we wake the on-call team?"
     },
     "prompt": {
-      "pt": "Defender um threshold com evidências.",
-      "en": "Defend a threshold with evidence."
+      "pt": "Quantas leituras chegaram? A cobertura atingiu o threshold para publicar o relatório?",
+      "en": "How many readings came in? Did coverage meet the threshold for publishing the report?"
     },
     "inputs": {
       "pt": [
@@ -129,8 +129,8 @@
       "en": "If the threshold changes, which part of the result should stay the same?"
     },
     "hint": {
-      "pt": "Compare received * 100 com threshold * len(stock).",
-      "en": "Compare received * 100 against threshold * len(stock)."
+      "pt": "Com três respostas em quatro horários, compare o resultado para 75% e 76%. Quando cobertura e threshold são iguais, qual decisão a equipe combinou?",
+      "en": "With three readings in four slots, compare 75% and 76%. What did the team agree to do when coverage exactly meets the threshold?"
     },
     "analogy": {
       "pt": "Zero bicicletas conta como sinal recebido.",

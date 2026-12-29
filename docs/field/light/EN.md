@@ -6,6 +6,8 @@ You need Python 3.10 or later with SQLite 3.25 or later. Extract the whole ZIP i
 
 Read trips.csv. CLOSED charges a ride and VOID cancels the charge. The highest version wins for each ride. Count an exact replay only once. What would you charge for A7, B8 and C9? Work in cents.
 
+Write down the version, status and charge you chose for each ride. Save that list. When the program prints the total, use it to check whether one ride’s amount hid an error in another.
+
 ## 2 · Giro
 
 On Windows, use PowerShell.

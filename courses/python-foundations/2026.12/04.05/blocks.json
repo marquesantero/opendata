@@ -141,8 +141,8 @@
       "en": "When do you check what you have seen?"
     },
     "hint": {
-      "pt": "Teste antes de adicionar o código ao conjunto.",
-      "en": "Check before adding to the set."
+      "pt": "Se você registrar o código antes de perguntar se ele já apareceu, que resposta vai obter até na primeira chegada?",
+      "en": "If you record a code before asking whether you’ve seen it, what answer will you get even the first time?"
     },
     "analogy": {
       "pt": "No credenciamento, a primeira leitura libera a entrada. As seguintes ficam no histórico.",

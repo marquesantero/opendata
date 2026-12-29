@@ -66,8 +66,8 @@
       "en": "Compare the initial position with the number on the first door."
     },
     "feedback": {
-      "pt": "Seu algoritmo acertou todas as fileiras de um a oito armários. Mude uma porta e tente prever cada passo.",
-      "en": "Your algorithm passed every row of one to eight lockers. Change a door and try predicting each step."
+      "pt": "Seu algoritmo acertou todas as fileiras de um a oito armários. Mude apenas a última porta de uma fileira longa. Isso pode mudar a resposta sobre a primeira?",
+      "en": "Your algorithm passed every row of one to eight lockers. Change just the last door in a long row. Can it affect the answer about the first?"
     }
   },
   "count": {

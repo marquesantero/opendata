@@ -2,6 +2,8 @@
 
 Dispatch needs your shift report at 9 AM. One station went silent. A correction arrived the following day. Read the seven rows in history.csv and mark the zero you think might change. Keep your prediction until D12.
 
+**Checking a correction.** Write the station code, time slot and revision next to your prediction. If the bike count changes, you can trace it back to the reading that was replaced and explain why the report changed.
+
 ## Setup
 
 Extract the ZIP into a new directory and open a terminal there. Use 64-bit Python 3.14. We tested Linux x86-64. If wheels are unavailable for your system, continue in the browser and use collect.py and scale.py with the standard library. Installation downloads public packages. All exercises then run locally.

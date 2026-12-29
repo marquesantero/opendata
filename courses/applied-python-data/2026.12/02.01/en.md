@@ -8,7 +8,7 @@ The header must be exactly id,bikes. Each record has two fields. The code is non
 
 ## Find the rejected row
 
-Use csv.reader. Print FILE for a missing or different header. Otherwise print two lists on one line, valid codes and invalid line numbers. The starter already handles quoted fields.
+Read the file with `csv.reader`. If the header is missing or differs from `id,bikes`, print only `FILE`. Otherwise, print two lists on one line. Put valid station codes in the first list and the line numbers of rejected rows in the second. The reader handles quoted fields for you.
 
 **Inspect the CSV**
 
@@ -18,6 +18,6 @@ In a scratch copy, use `print(list(rows))` just after creating the reader. The o
 
 ## Try an extra column
 
-Add a short row and a row with an extra column. Explain why the two list lengths measure intake only after the header passes.
+Add one row with a missing field and another with an extra field. Add the number of accepted codes to the number of rejected rows. Does that match the number of data rows, excluding the header? What can you verify if the program prints only `FILE`?
 
 :::review

@@ -28,12 +28,12 @@
     },
     "expected": 13,
     "hint": {
-      "pt": "Some os valores de boxes, 8 e 5.",
-      "en": "Add the values in boxes, 8 and 5."
+      "pt": "Cada linha é uma entrega. Em qual coluna você encontra o que veio dentro do caminhão?",
+      "en": "One row stands for one delivery. Which column tells you how much the truck carried?"
     },
     "feedback": {
-      "pt": "São duas entregas e 13 caixas. Uma pergunta sobre entregas teria outra resposta.",
-      "en": "Two deliveries brought 13 boxes. Counting deliveries would answer a different question."
+      "pt": "Foram duas entregas. Ao somar 8 e 5, você contou as 13 caixas que chegaram nessas duas viagens.",
+      "en": "Two deliveries came in. Adding 8 and 5 gives you the 13 boxes those two deliveries brought."
     }
   },
   "first": {
@@ -77,8 +77,8 @@
       "en": "One way to solve it"
     },
     "body": {
-      "pt": "A linha fica print(8 + 6).",
-      "en": "The line should read print(8 + 6)."
+      "pt": "Com print(8 + 6), o Python soma as oito caixas da manhã às seis da tarde. Se ainda aparecer 13, confira se você executou a linha depois de editá-la.",
+      "en": "In print(8 + 6), Python adds the six afternoon boxes to the eight from the morning. Still seeing 13? Run the edited line again."
     }
   },
   "tip": {

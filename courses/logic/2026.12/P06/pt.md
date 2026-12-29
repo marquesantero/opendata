@@ -2,7 +2,7 @@
 
 A escola esperava cinco exemplares de volta. O aparelho registrou sete leituras e, depois de descontar duas repetições, a equipe deu o turno por encerrado.
 
-A conta fecha. Mas como você saberia se um dos cinco livros que chegaram pertencia a outra turma? Antes de assinar a conferência, decida quais códigos comparar.
+O total bate. Como você descobriria se um dos cinco livros recebidos era de outra turma? Antes de assinar a conferência, decida quais códigos comparar.
 
 :::decision
 

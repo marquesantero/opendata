@@ -66,8 +66,8 @@
       "en": "When reading a task list, skip finished tasks and stop at the closing notice."
     },
     "feedback": {
-      "pt": "A ordem dos testes impede que um grupo sem bilhete interrompa a fila.",
-      "en": "The order of checks keeps an unticketed group from stopping the line."
+      "pt": "A equipe pula um grupo sem bilhete antes mesmo de conferir o tamanho dele. Aqui o limite vale para cada grupo. No projeto, você terá de recalcular as vagas depois de cada embarque.",
+      "en": "Even an oversized group gets skipped if it has no tickets. Here the limit applies to each group. In the project you’ll also track how many seats remain after each boarding."
     },
     "scenarios": [
       {

@@ -60,12 +60,12 @@
     ],
     "cases": [],
     "hint": {
-      "pt": "Observe o grupo em destaque e confira os lugares livres.",
-      "en": "Check the highlighted group and the available seats."
+      "pt": "Confira primeiro quem tem bilhete. Em qual chamada a equipe precisa comparar o tamanho do grupo com os lugares que ainda restam?",
+      "en": "Check the tickets first. At which call does the crew need to compare the group size with the seats still available?"
     },
     "feedback": {
-      "pt": "As decisões conferem em todas as filas de teste. Experimente outra fila e tente explicar o resultado antes de avançar.",
-      "en": "Every test line matches. Try a different line and explain the result before stepping through it."
+      "pt": "Depois que A embarca, B fica de fora por falta de bilhete. C tem bilhete, mas não cabe. O que impede a equipe de chamar D para ocupar as vagas?",
+      "en": "A boards. B has no tickets. C has tickets, but there aren’t enough seats left. Which rule keeps the crew from calling D to fill those seats?"
     }
   },
   "stop": {

@@ -20,6 +20,6 @@ Compare the result with the simulation report. Once the positions match, try `SE
 
 ## Hand over to the next shift
 
-The next person on duty needs to be able to reproduce your decision. Include the history with your instructions.
+Record the last message confirmed before the crash and the first one the next shift should replay. Include the decision log. What query could a teammate run to check whether a canceled charge has reappeared in the balance?
 
 :::handoff

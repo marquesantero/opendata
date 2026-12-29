@@ -228,8 +228,8 @@
       "en": "To find the first letter in 1,A,B, stop as soon as you see A."
     },
     "feedback": {
-      "pt": "A amostra ficou pronta sem pedir uma leitura extra. Confira na régua o caso com duas vendas iguais.",
-      "en": "The sample was ready without an extra read. Replay the case with two equal sales."
+      "pt": "O painel confirmou que a amostra ficou pronta sem consumir o registro seguinte. Tente duas vendas de valor igual. O que se perderia se você usasse um conjunto para guardá-las?",
+      "en": "The panel confirmed that the next record stayed unread. Try two sales of equal value. What would a set lose from that sample?"
     },
     "preserve": true,
     "probe": "sample"

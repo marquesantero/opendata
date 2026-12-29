@@ -36,8 +36,8 @@
       "en": "Four messages and a silent station"
     },
     "prompt": {
-      "pt": "Separar atraso, duplicata, chave órfã e silêncio.",
-      "en": "Separate lateness, duplicates, orphans and silence."
+      "pt": "Separe as mensagens com código desconhecido, as repetidas e as atrasadas. Quantas estações cadastradas ficaram em silêncio?",
+      "en": "Count messages with unknown codes, duplicates and late arrivals separately. How many registered stations stayed silent?"
     },
     "inputs": {
       "pt": [
@@ -150,8 +150,8 @@
       "en": "Which message came first for each registered station, and how late was it?"
     },
     "hint": {
-      "pt": "Use um conjunto para códigos conhecidos já vistos. Conte o que falta no final.",
-      "en": "Keep a set of known codes already seen. Count missing ones at the end."
+      "pt": "Marque no cadastro a primeira resposta de cada estação conhecida. Uma repetição pode apagar o silêncio de outra estação? E uma mensagem de um código desconhecido?",
+      "en": "Mark the first reply from each registered station. Can a duplicate fill in for another station’s missing reply? Could a message from an unknown code do that?"
     },
     "analogy": {
       "pt": "Uma mensagem tardia ainda documenta contato. Meça a pontualidade à parte.",

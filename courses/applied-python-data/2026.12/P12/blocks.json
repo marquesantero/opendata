@@ -46,8 +46,8 @@
       "en": "Final project · The nine o’clock report"
     },
     "prompt": {
-      "pt": "Fechar o turno sem perder estações silenciosas nem ressuscitar saldos antigos.",
-      "en": "Close the shift without losing silent stations or reviving old stock."
+      "pt": "Prepare o relatório para a próxima equipe. Confira o que aparece para uma estação que enviou uma correção e para outra que ficou sem sinal.",
+      "en": "Prepare the handoff report. Check the entry for a station that sent a correction and the one for a station that went silent."
     },
     "inputs": {
       "pt": [
@@ -194,8 +194,8 @@
       "en": "After applying corrections, how would you explain the difference between readings received and slots with no bikes?"
     },
     "hint": {
-      "pt": "Crie uma entrada para cada estação antes de ver os eventos. Conte após resolver as revisões.",
-      "en": "Create an entry for each station before looking at events. Count after resolving revisions."
+      "pt": "Procure a estação que não respondeu. Se você montar o relatório só com os códigos dos eventos, de onde virá a linha dela? Em seguida confira qual revisão vale em cada horário.",
+      "en": "Find the station that never replied. If you build the report using only codes from the events, where will its row come from? Then check which revision counts for each slot."
     },
     "analogy": {
       "pt": "Uma leitura corrigida de zero para dois deixa de ser uma ocorrência de falta.",

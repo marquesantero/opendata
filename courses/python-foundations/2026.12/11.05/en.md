@@ -1,6 +1,6 @@
 ## What does the next shift need to know?
 
-The integration uses three codes. OUT checks out a copy, IN returns it and EXT renews it. For now just recognize the action. The next step decides if it makes sense for the copy.
+The library sends three action codes. `OUT` means a reader borrowed a copy, `IN` means they returned it, and `EXT` means they requested a renewal. First identify the action. In the next step you’ll check whether the copy is eligible for it.
 
 If the batch finishes after skipping a row, how will the next shift know? Python’s `logging` module lets you choose how serious a message is. Here a `WARNING` flags an unrecognized row while the batch continues.
 

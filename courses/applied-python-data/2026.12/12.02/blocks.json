@@ -36,8 +36,8 @@
       "en": "What needs rebuilding?"
     },
     "prompt": {
-      "pt": "Selecionar somente as partições afetadas.",
-      "en": "Select only affected partitions."
+      "pt": "Quais dias precisam de um novo relatório depois das correções? Liste cada dia uma vez.",
+      "en": "Which dates need a new report after the corrections? List each date once."
     },
     "inputs": {
       "pt": [
@@ -155,8 +155,8 @@
       "en": "How can you tell whether an incoming revision actually changes a published partition?"
     },
     "hint": {
-      "pt": "Use uma tupla de três campos como chave e um conjunto de dias.",
-      "en": "Use a three-field tuple as key and a set of dates."
+      "pt": "Siga duas correções da mesma estação e do mesmo horário em dias diferentes. Que campos distinguem as leituras? Quantas vezes cada dia deve aparecer na saída?",
+      "en": "Trace two corrections for the same station and time slot on different days. Which fields tell the readings apart? How often should each day appear in the output?"
     },
     "analogy": {
       "pt": "A estação B no mesmo horário é uma chave diferente de A.",
