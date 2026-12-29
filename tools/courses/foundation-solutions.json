@@ -1,0 +1,230 @@
+{
+  "01.02/display": {
+    "pt": "print(lugares - vendidos)",
+    "en": "print(seats - sold)"
+  },
+  "01.03/timing": {
+    "pt": "livres = livres - primeira\nlivres = livres - segunda\nprint(livres)",
+    "en": "free = free - first\nfree = free - second\nprint(free)"
+  },
+  "01.04/syntax": {
+    "pt": "print(guiche)\nprint(livres)",
+    "en": "print(counter)\nprint(free)"
+  },
+  "01.04/name": {
+    "pt": "print(guiche)\nprint(livres)",
+    "en": "print(counter)\nprint(free)"
+  },
+  "02.01/average": {
+    "pt": "media = pessoas / viagens\nprint(media)",
+    "en": "average = people / trips\nprint(average)"
+  },
+  "02.02/receipt": {
+    "pt": "total = int(quantidade) * preco\nprint(codigo, total)",
+    "en": "total = int(quantity) * price\nprint(code, total)"
+  },
+  "02.03/absence": {
+    "pt": "print(valor is None, valor == \"\")",
+    "en": "print(value is None, value == \"\")"
+  },
+  "02.04/sale": {
+    "pt": "if quantidade == \"\":\n    print(codigo, \"REVER\")\nelse:\n    total = int(quantidade) * preco\n    print(codigo, total)",
+    "en": "if quantity == \"\":\n    print(code, \"CHECK\")\nelse:\n    total = int(quantity) * price\n    print(code, total)"
+  },
+  "03.01/gate": {
+    "pt": "if not bilhete:\n    print(\"PULAR\")\nelif grupo <= livres:\n    print(\"EMBARCAR\")\nelse:\n    print(\"PARAR\")",
+    "en": "if not ticket:\n    print(\"SKIP\")\nelif group <= free:\n    print(\"BOARD\")\nelse:\n    print(\"STOP\")"
+  },
+  "03.02/count": {
+    "pt": "grupos = 0\npessoas = 0\nfor grupo in fila:\n    grupos = grupos + 1\n    pessoas = pessoas + grupo\nprint(grupos, pessoas)",
+    "en": "groups = 0\npeople = 0\nfor group in line:\n    groups = groups + 1\n    people = people + group\nprint(groups, people)"
+  },
+  "03.03/walk": {
+    "pt": "i = 0\ntotal = 0\nwhile i < len(fila):\n    total = total + fila[i]\n    i = i + 1\nprint(total)",
+    "en": "i = 0\ntotal = 0\nwhile i < len(line):\n    total = total + line[i]\n    i = i + 1\nprint(total)"
+  },
+  "03.04/gate": {
+    "pt": "total = 0\nfor tamanho, bilhete in fila:\n    if not bilhete:\n        continue\n    if tamanho > limite:\n        break\n    total = total + tamanho\nprint(total)",
+    "en": "total = 0\nfor size, ticket in line:\n    if not ticket:\n        continue\n    if size > limit:\n        break\n    total = total + size\nprint(total)"
+  },
+  "P03/boarding": {
+    "pt": "chamados = 0\nlivres = capacidade\nfor tamanho, bilhete in fila:\n    chamados = chamados + 1\n    if not bilhete:\n        continue\n    if tamanho > livres:\n        break\n    livres = livres - tamanho\nprint(chamados, capacidade - livres, livres)",
+    "en": "calls = 0\nfree = capacity\nfor size, ticket in line:\n    calls = calls + 1\n    if not ticket:\n        continue\n    if size > free:\n        break\n    free = free - size\nprint(calls, capacity - free, free)"
+  },
+  "P03/tomorrow": {
+    "pt": "chamados = 0\nlivres = capacidade\nfor tamanho, bilhete in fila:\n    chamados = chamados + 1\n    if bilhete and tamanho <= livres:\n        livres = livres - tamanho\nprint(chamados, capacidade - livres, livres)",
+    "en": "calls = 0\nfree = capacity\nfor size, ticket in line:\n    calls = calls + 1\n    if ticket and size <= free:\n        free = free - size\nprint(calls, capacity - free, free)"
+  },
+  "04.01/window": {
+    "pt": "print(fila[inicio:inicio + quantidade])",
+    "en": "print(queue[start:start + count])"
+  },
+  "04.02/alias": {
+    "pt": "teste = fila.copy()\nteste.append(novo)\nprint(fila, teste, fila is teste)",
+    "en": "trial = queue.copy()\ntrial.append(new)\nprint(queue, trial, queue is trial)"
+  },
+  "04.03/nested": {
+    "pt": "sim = grupos.copy()\nsim[0] = grupos[0].copy()\na = grupos[0]\nb = sim[0]\nb[1] += 1\nprint(a, b, a is b)",
+    "en": "trial = groups.copy()\ntrial[0] = groups[0].copy()\na = groups[0]\nb = trial[0]\nb[1] += 1\nprint(a, b, a is b)"
+  },
+  "04.04/stock": {
+    "pt": "totais = {}\nfor linha in linhas:\n    codigo, n = tuple(linha)\n    totais[codigo] = totais.get(codigo, 0) + n\nprint(len(totais), totais.get(busca, 0))",
+    "en": "totals = {}\nfor row in rows:\n    code, n = tuple(row)\n    totals[code] = totals.get(code, 0) + n\nprint(len(totals), totals.get(key, 0))"
+  },
+  "04.05/catalog": {
+    "pt": "vistos = set()\nunicos = []\nrepetidos = []\nfor codigo in codigos:\n    if codigo in vistos:\n        repetidos.append(codigo)\n    else:\n        vistos.add(codigo)\n        unicos.append(codigo)\nprint(unicos, repetidos)",
+    "en": "seen = set()\nunique = []\nrepeats = []\nfor code in codes:\n    if code in seen:\n        repeats.append(code)\n    else:\n        seen.add(code)\n        unique.append(code)\nprint(unique, repeats)"
+  },
+  "05.01/balance": {
+    "pt": "def saldo(livres, pedido):\n    if pedido > livres:\n        return livres\n    return livres - pedido",
+    "en": "def balance(free, request):\n    if request > free:\n        return free\n    return free - request"
+  },
+  "05.02/scope": {
+    "pt": "def calcular(n, taxa):\n    return taxa * n\n\ndef cotar(grupo):\n    return calcular(grupo, taxa)",
+    "en": "def calculate(n, fee):\n    return fee * n\n\ndef quote(group):\n    return calculate(group, fee)"
+  },
+  "05.03/register": {
+    "pt": "def registrar(codigo, fila=None):\n    if fila is None:\n        fila = []\n    fila.append(codigo)\n    return fila",
+    "en": "def register(code, queue=None):\n    if queue is None:\n        queue = []\n    queue.append(code)\n    return queue"
+  },
+  "05.04/policy": {
+    "pt": "def filtrar(grupos: list[int], regra) -> list[int]:\n    \"\"\"Devolve os tamanhos aceitos, em ordem.\"\"\"\n    return [n for n in grupos if regra(n)]",
+    "en": "def select_groups(groups: list[int], rule) -> list[int]:\n    \"\"\"Return accepted sizes in order.\"\"\"\n    return [n for n in groups if rule(n)]"
+  },
+  "P05/reserve": {
+    "pt": "def reservar(fila: list[int], livres: int, regra) -> tuple[list[int], int]:\n    \"\"\"Aplica a regra a cada grupo sem mudar a fila.\"\"\"\n    # Com dois lugares e regra normal, [3, 2] gera ([2], 0).\n    aceitos = []\n    for tamanho in fila:\n        if regra(tamanho, livres):\n            aceitos.append(tamanho)\n            livres -= tamanho\n    return aceitos, livres",
+    "en": "def reserve(queue: list[int], free: int, rule) -> tuple[list[int], int]:\n    \"\"\"Apply the rule to each group without changing the queue.\"\"\"\n    # With two seats and the regular rule, [3, 2] yields ([2], 0).\n    accepted = []\n    for size in queue:\n        if rule(size, free):\n            accepted.append(size)\n            free -= size\n    return accepted, free"
+  },
+  "06.01/diagnose": {
+    "pt": "def quantidade(valor):\n    limpo = valor.strip()\n    return int(limpo)\n\ndef total(texto, preco):\n    return quantidade(texto) * preco",
+    "en": "def quantity(value):\n    clean = value.strip()\n    return int(clean)\n\ndef total(text, price):\n    return quantity(text) * price"
+  },
+  "06.02/lookup": {
+    "pt": "def consultar(codigo):\n    vagas = {\"A\": 3, \"B\": 0}\n    return vagas.get(codigo)",
+    "en": "def lookup(code):\n    seats = {\"A\": 3, \"B\": 0}\n    return seats.get(code)"
+  },
+  "06.03/convert": {
+    "pt": "def ler(texto):\n    try:\n        return int(texto)\n    except ValueError:\n        return None",
+    "en": "def parse(text):\n    try:\n        return int(text)\n    except ValueError:\n        return None"
+  },
+  "06.04/report": {
+    "pt": "def validar(texto):\n    n = int(texto)\n    if n <= 0:\n        raise ValueError(\"quantidade inválida\")\n    return n\n\ndef conferir(linhas):\n    aceitos = []\n    erros = []\n    for i, (ref, texto) in enumerate(linhas, start=1):\n        try:\n            n = validar(texto)\n        except ValueError:\n            erros.append(f\"Linha {i} · quantidade inválida\")\n            continue\n        aceitos.append(n)\n    return aceitos, erros",
+    "en": "def validate(text):\n    n = int(text)\n    if n <= 0:\n        raise ValueError(\"invalid quantity\")\n    return n\n\ndef check(rows):\n    accepted = []\n    errors = []\n    for i, (ref, text) in enumerate(rows, start=1):\n        try:\n            n = validate(text)\n        except ValueError:\n            errors.append(f\"Line {i} · invalid quantity\")\n            continue\n        accepted.append(n)\n    return accepted, errors"
+  },
+  "P05/limited": {
+    "pt": "def reservar(fila: list[int], livres: int, regra) -> tuple[list[int], int]:\n    \"\"\"Aplica a regra a cada grupo sem mudar a fila.\"\"\"\n    # Com dois lugares e regra normal, [3, 2] gera ([2], 0).\n    aceitos = []\n    for tamanho in fila:\n        if regra(tamanho, livres):\n            aceitos.append(tamanho)\n            livres -= tamanho\n    return aceitos, livres\n\ndef dupla(n, vagas):\n    return n <= 2 and n <= vagas",
+    "en": "def reserve(queue: list[int], free: int, rule) -> tuple[list[int], int]:\n    \"\"\"Apply the rule to each group without changing the queue.\"\"\"\n    # With two seats and the regular rule, [3, 2] yields ([2], 0).\n    accepted = []\n    for size in queue:\n        if rule(size, free):\n            accepted.append(size)\n            free -= size\n    return accepted, free\n\ndef pair(n, seats):\n    return n <= 2 and n <= seats"
+  },
+  "07.01/paths": {
+    "pt": "from pathlib import Path\np = Path(pasta) / nome\nprint(p.parent.as_posix(), p.name, p.suffix or \"-\")",
+    "en": "from pathlib import Path\np = Path(folder) / name\nprint(p.parent.as_posix(), p.name, p.suffix or \"-\")"
+  },
+  "07.02/encoding": {
+    "pt": "dados = texto.encode(\"utf-8\")\nprint(len(texto), len(dados), dados.decode(\"utf-8\") == texto)",
+    "en": "data = text.encode(\"utf-8\")\nprint(len(text), len(data), data.decode(\"utf-8\") == text)"
+  },
+  "07.03/lines": {
+    "pt": "def contar(caminho):\n    linhas = nomes = 0\n    with caminho.open(\"r\", encoding=\"utf-8\") as arquivo:\n        for linha in arquivo:\n            linhas += 1\n            if linha.strip():\n                nomes += 1\n    return linhas, nomes",
+    "en": "def count(path):\n    lines = names = 0\n    with path.open(\"r\", encoding=\"utf-8\") as file:\n        for line in file:\n            lines += 1\n            if line.strip():\n                names += 1\n    return lines, names"
+  },
+  "07.04/csvrows": {
+    "pt": "import csv\n\ndef ler(caminho):\n    dados = []\n    with caminho.open(encoding=\"utf-8\", newline=\"\") as arquivo:\n        for r in csv.DictReader(arquivo):\n            dados.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return dados",
+    "en": "import csv\n\ndef read(path):\n    data = []\n    with path.open(encoding=\"utf-8\", newline=\"\") as file:\n        for r in csv.DictReader(file):\n            data.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return data"
+  },
+  "07.05/roundtrip": {
+    "pt": "import csv\n\ndef ler(caminho):\n    dados = []\n    with caminho.open(encoding=\"utf-8\", newline=\"\") as arquivo:\n        for r in csv.DictReader(arquivo):\n            dados.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return dados\n\ndef exportar(origem, destino):\n    dados = ler(origem)\n    import json\n    with destino.open(\"w\", encoding=\"utf-8\") as arquivo:\n        json.dump(dados, arquivo, ensure_ascii=False)\n    with destino.open(encoding=\"utf-8\") as arquivo:\n        volta = json.load(arquivo)\n    return len(dados), len(volta), dados == volta",
+    "en": "import csv\n\ndef read(path):\n    data = []\n    with path.open(encoding=\"utf-8\", newline=\"\") as file:\n        for r in csv.DictReader(file):\n            data.append([r[\"id\"], r[\"name\"], int(r[\"n\"])])\n    return data\n\ndef export(source, target):\n    data = read(source)\n    import json\n    with target.open(\"w\", encoding=\"utf-8\") as file:\n        json.dump(data, file, ensure_ascii=False)\n    with target.open(encoding=\"utf-8\") as file:\n        restored = json.load(file)\n    return len(data), len(restored), data == restored"
+  },
+  "08.01/positive": {
+    "pt": "print([v for v in valores if v > 0])",
+    "en": "print([v for v in values if v > 0])"
+  },
+  "08.02/cursor": {
+    "pt": "it = iter(valores)\nprint(next(it, None), list(it), list(it))",
+    "en": "it = iter(values)\nprint(next(it, None), list(it), list(it))"
+  },
+  "08.03/sales": {
+    "pt": "def vendas(origem):\n    for v in origem:\n        if v > 0:\n            yield v",
+    "en": "def sales(source):\n    for v in source:\n        if v > 0:\n            yield v"
+  },
+  "08.04/batches": {
+    "pt": "def lotes(origem, tamanho):\n    lote = []\n    for v in origem:\n        lote.append(v)\n        if len(lote) == tamanho:\n            yield lote\n            lote = []\n    if lote:\n        yield lote",
+    "en": "def batches(source, size):\n    batch = []\n    for v in source:\n        batch.append(v)\n        if len(batch) == size:\n            yield batch\n            batch = []\n    if batch:\n        yield batch"
+  },
+  "P08/sample": {
+    "pt": "def amostra(origem, limite):\n    vendas = []\n    if limite == 0:\n        return vendas\n    for valor in origem:\n        if valor > 0:\n            vendas.append(valor)\n            if len(vendas) == limite:\n                break\n    return vendas",
+    "en": "def sample(source, limit):\n    sales = []\n    if limit == 0:\n        return sales\n    for value in source:\n        if value > 0:\n            sales.append(value)\n            if len(sales) == limit:\n                break\n    return sales"
+  },
+  "09.01/imports": {
+    "pt": "from math import ceil\n\ndef viagens(pessoas, lugares):\n    return ceil(pessoas / lugares)",
+    "en": "from math import ceil\n\ndef trips(people, seats):\n    return ceil(people / seats)"
+  },
+  "09.02/entry": {
+    "pt": "from math import ceil\n\ndef viagens(pessoas, lugares):\n    return ceil(pessoas / lugares)\n\ndef main():\n    print(\"Viagens\", viagens(pessoas, lugares))\n\nif __name__ == \"__main__\":\n    main()",
+    "en": "from math import ceil\n\ndef trips(people, seats):\n    return ceil(people / seats)\n\ndef main():\n    print(\"Trips\", trips(people, seats))\n\nif __name__ == \"__main__\":\n    main()"
+  },
+  "09.03/environment": {
+    "pt": "def pronto(prefixo, base, maior, menor):\n    return prefixo != base and (maior, menor) >= (3, 10)",
+    "en": "def ready(prefix, base, major, minor):\n    return prefix != base and (major, minor) >= (3, 10)"
+  },
+  "09.04/versions": {
+    "pt": "def conferir(pacotes, alvo):\n    atual = dict(pacotes).get(\"od-fares\")\n    return \"OK\" if atual == alvo else atual",
+    "en": "def check(packages, target):\n    current = dict(packages).get(\"od-fares\")\n    return \"OK\" if current == target else current"
+  },
+  "10.01/preview": {
+    "pt": "def simular(saldo, pedido):\n    return saldo - pedido if 0 < pedido <= saldo else saldo",
+    "en": "def preview(stock, request):\n    return stock - request if 0 < request <= stock else stock"
+  },
+  "10.02/record": {
+    "pt": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Movimento:\n    codigo: str\n    acao: str",
+    "en": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Movement:\n    code: str\n    action: str"
+  },
+  "10.03/shelves": {
+    "pt": "class Estante:\n    def __init__(self, capacidade):\n        self.capacidade = capacidade\n        self._saldo = capacidade\n\n    def __repr__(self):\n        return f\"Estante({self._saldo}/{self.capacidade})\"\n\n    @property\n    def saldo(self):\n        return self._saldo\n\n    def retirar(self, n):\n        if not 0 < n <= self._saldo:\n            return False\n        self._saldo -= n\n        return True\n\n    def devolver(self, n):\n        if not 0 < n <= self.capacidade - self._saldo:\n            return False\n        self._saldo += n\n        return True",
+    "en": "class Shelf:\n    def __init__(self, capacity):\n        self.capacity = capacity\n        self._balance = capacity\n\n    def __repr__(self):\n        return f\"Shelf({self._balance}/{self.capacity})\"\n\n    @property\n    def balance(self):\n        return self._balance\n\n    def take(self, n):\n        if not 0 < n <= self._balance:\n            return False\n        self._balance -= n\n        return True\n\n    def give_back(self, n):\n        if not 0 < n <= self.capacity - self._balance:\n            return False\n        self._balance += n\n        return True"
+  },
+  "10.04/renew": {
+    "pt": "def renovar(usadas, regra):\n    return usadas + 1 if regra(usadas) else usadas",
+    "en": "def renew(used, rule):\n    return used + 1 if rule(used) else used"
+  },
+  "11.01/matrix": {
+    "pt": "def conferir(casos, regra):\n    erros = []\n    for i, (n, limite, esperado) in enumerate(casos, 1):\n        if regra(n, limite) != esperado:\n            erros.append(i)\n    return erros",
+    "en": "def check(cases, rule):\n    errors = []\n    for i, (n, limit, expected) in enumerate(cases, 1):\n        if rule(n, limit) != expected:\n            errors.append(i)\n    return errors"
+  },
+  "11.02/boundary": {
+    "pt": "def testar(regra):\n    assert regra(0)\n    assert not regra(1)",
+    "en": "def test(rule):\n    assert rule(0)\n    assert not rule(1)"
+  },
+  "11.03/clock": {
+    "pt": "from datetime import timedelta\n\ndef vencer(relogio, dias):\n    return relogio() + timedelta(days=dias)",
+    "en": "from datetime import timedelta\n\ndef due(clock, days):\n    return clock() + timedelta(days=days)"
+  },
+  "11.04/isolated": {
+    "pt": "def codigos(caminho):\n    try:\n        linhas = caminho.read_text(encoding=\"utf-8\").splitlines()\n    except FileNotFoundError:\n        return None\n    return [s.strip() for s in linhas if s.strip()]",
+    "en": "def codes(path):\n    try:\n        lines = path.read_text(encoding=\"utf-8\").splitlines()\n    except FileNotFoundError:\n        return None\n    return [s.strip() for s in lines if s.strip()]"
+  },
+  "11.05/auditlog": {
+    "pt": "def validar(linhas, log):\n    total = 0\n    for i, (_, acao) in enumerate(linhas, 1):\n        if acao in {\"OUT\", \"IN\", \"EXT\"}:\n            total += 1\n        else:\n            log.warning(\"Linha %s\", i)\n    return total",
+    "en": "def validate(rows, log):\n    total = 0\n    for i, (_, action) in enumerate(rows, 1):\n        if action in {\"OUT\", \"IN\", \"EXT\"}:\n            total += 1\n        else:\n            log.warning(\"Row %s\", i)\n    return total"
+  },
+  "12.01/movements": {
+    "pt": "import csv\n\ndef ler(arquivo):\n    for r in csv.DictReader(arquivo):\n        yield r[\"code\"].strip(), r[\"action\"].strip()",
+    "en": "import csv\n\ndef read(file):\n    for r in csv.DictReader(file):\n        yield r[\"code\"].strip(), r[\"action\"].strip()"
+  },
+  "12.02/transition": {
+    "pt": "def aplicar(estado, acao, permite):\n    if acao == \"OUT\" and estado is None:\n        return 0, True\n    if acao == \"IN\" and estado is not None:\n        return None, True\n    if acao == \"EXT\" and estado is not None and permite(estado):\n        return estado + 1, True\n    return estado, False",
+    "en": "def apply(state, action, allow):\n    if action == \"OUT\" and state is None:\n        return 0, True\n    if action == \"IN\" and state is not None:\n        return None, True\n    if action == \"EXT\" and state is not None and allow(state):\n        return state + 1, True\n    return state, False"
+  },
+  "12.03/publish": {
+    "pt": "import json\n\ndef gravar(pares, erros, destino):\n    with destino.open(\"w\", encoding=\"utf-8\") as f:\n        json.dump({\"active\": dict(pares), \"rejected\": erros}, f)",
+    "en": "import json\n\ndef write(pairs, errors, target):\n    with target.open(\"w\", encoding=\"utf-8\") as f:\n        json.dump({\"active\": dict(pairs), \"rejected\": errors}, f)"
+  },
+  "P12/loans": {
+    "pt": "def processar(movimentos, permite):\n    ativos = {}\n    erros = []\n    for i, (codigo, acao) in enumerate(movimentos, 1):\n        if not codigo:\n            erros.append(i)\n        elif acao == \"OUT\" and codigo not in ativos:\n            ativos[codigo] = 0\n        elif acao == \"IN\" and codigo in ativos:\n            del ativos[codigo]\n        elif acao == \"EXT\" and codigo in ativos and permite(ativos[codigo]):\n            ativos[codigo] += 1\n        else:\n            erros.append(i)\n    return ativos, erros",
+    "en": "def process(movements, allow):\n    active = {}\n    errors = []\n    for i, (code, action) in enumerate(movements, 1):\n        if not code:\n            errors.append(i)\n        elif action == \"OUT\" and code not in active:\n            active[code] = 0\n        elif action == \"IN\" and code in active:\n            del active[code]\n        elif action == \"EXT\" and code in active and allow(active[code]):\n            active[code] += 1\n        else:\n            errors.append(i)\n    return active, errors"
+  },
+  "12.04/handoff": {
+    "pt": "def converter(texto):\n    try:\n        n = int(texto)\n    except ValueError:\n        return None\n    return n if n > 0 else None\n\ndef auditar(arquivo):\n    for i, linha in enumerate(arquivo, 1):\n        yield i, converter(linha)",
+    "en": "def convert(text):\n    try:\n        n = int(text)\n    except ValueError:\n        return None\n    return n if n > 0 else None\n\ndef audit(file):\n    for i, line in enumerate(file, 1):\n        yield i, convert(line)"
+  }
+}

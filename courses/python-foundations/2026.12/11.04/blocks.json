@@ -1,0 +1,154 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Um arquivo de zero bytes chegou. Podemos afirmar que o envio falhou?",
+      "en": "A zero-byte file arrived. Can we conclude delivery failed?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, sempre significa falha.",
+          "en": "Yes, it always means failure."
+        },
+        "feedback": {
+          "pt": "A ausência do arquivo é um caso diferente.",
+          "en": "A missing file is a separate case."
+        }
+      },
+      {
+        "label": {
+          "pt": "Ainda precisamos conferir o contrato.",
+          "en": "Check the contract first."
+        },
+        "feedback": {
+          "pt": "Aqui uma lista vazia indica um turno sem movimentos.",
+          "en": "Here an empty list means a shift with no activity."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "O gerenciador fecha a pasta temporária e remove seu conteúdo ao sair do with. Feche os arquivos que abriu antes disso. Uma pasta por teste impede que a saída de ontem faça o caso de ausência passar por engano.",
+      "en": "The context manager removes the temporary directory and its contents on leaving the with block. Close your files first. A fresh folder prevents yesterday’s output from contaminating the missing-file case."
+    }
+  },
+  "isolated": {
+    "type": "python",
+    "title": {
+      "pt": "Confira o turno",
+      "en": "Check the shift"
+    },
+    "prompt": {
+      "pt": "Devolva None quando faltar o arquivo ou a lista de códigos quando ele existir.",
+      "en": "Return None for a missing file or the list of IDs when present."
+    },
+    "inputs": {
+      "pt": [
+        "texto"
+      ],
+      "en": [
+        "text"
+      ]
+    },
+    "starter": {
+      "pt": "def codigos(caminho):\n    return caminho.read_text().splitlines()",
+      "en": "def codes(path):\n    return path.read_text().splitlines()"
+    },
+    "scenarios": [
+      {
+        "values": [
+          null
+        ],
+        "label": {
+          "pt": "Ausente",
+          "en": "Missing"
+        },
+        "hint": {
+          "pt": "Capture FileNotFoundError.",
+          "en": "Catch FileNotFoundError."
+        },
+        "expected": {
+          "pt": "None",
+          "en": "None"
+        }
+      },
+      {
+        "values": [
+          ""
+        ],
+        "label": {
+          "pt": "Sem registros",
+          "en": "No records"
+        },
+        "hint": {
+          "pt": "O arquivo existe.",
+          "en": "The file exists."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      },
+      {
+        "values": [
+          " 007 \r\n\nB\n"
+        ],
+        "label": {
+          "pt": "Espaços e quebras",
+          "en": "Spaces and newlines"
+        },
+        "hint": {
+          "pt": "Use strip antes de guardar.",
+          "en": "Strip before saving."
+        },
+        "expected": {
+          "pt": "['007', 'B']",
+          "en": "['007', 'B']"
+        }
+      },
+      {
+        "values": [
+          "A\nA"
+        ],
+        "label": {
+          "pt": "Repetição",
+          "en": "Duplicate"
+        },
+        "hint": {
+          "pt": "Leia os dois códigos.",
+          "en": "Read both IDs."
+        },
+        "expected": {
+          "pt": "['A', 'A']",
+          "en": "['A', 'A']"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quando o painel cria o arquivo?",
+      "en": "When does the panel create the file?"
+    },
+    "hint": {
+      "pt": "Quando a entrada do painel é None, o teste deixa de criar o arquivo. Compare com o caso em que ele cria um arquivo sem nenhum código. Como o plantão vai distinguir as duas situações?",
+      "en": "With None as input, the panel skips file creation. Compare that with a file containing no IDs. How will the next shift tell the two situations apart?"
+    },
+    "analogy": {
+      "pt": "Uma caixa de correio vazia é diferente de um endereço inexistente.",
+      "en": "An empty mailbox differs from a missing address."
+    },
+    "feedback": {
+      "pt": "O leitor distinguiu uma entrega vazia de uma entrega ausente e preservou o código 007.",
+      "en": "The reader distinguished an empty delivery from a missing one and preserved ID 007."
+    },
+    "preserve": true,
+    "probe": "isolated"
+  }
+}

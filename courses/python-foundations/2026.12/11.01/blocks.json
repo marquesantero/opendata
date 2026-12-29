@@ -1,0 +1,198 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual caso diferencia n < 2 de n <= 2?",
+      "en": "Which case tells n < 2 apart from n <= 2?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "n igual a 2",
+          "en": "n equal to 2"
+        },
+        "feedback": {
+          "pt": "As respostas divergem exatamente no limite.",
+          "en": "The answers diverge at the boundary."
+        }
+      },
+      {
+        "label": {
+          "pt": "n igual a 1",
+          "en": "n equal to 1"
+        },
+        "feedback": {
+          "pt": "As duas expressões permitem renovar.",
+          "en": "Both expressions allow renewal."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Escreva a expectativa a partir da regra combinada com a equipe. Se o teste calcular a resposta copiando a função, o mesmo erro pode aparecer nos dois lados.",
+      "en": "Write the expectation from the agreement with the team. Copying the implementation into the test can reproduce the same error on both sides."
+    }
+  },
+  "matrix": {
+    "type": "python",
+    "title": {
+      "pt": "Localize as divergências",
+      "en": "Find the mismatches"
+    },
+    "prompt": {
+      "pt": "Devolva a lista de posições com resposta errada. Comece em 1 e teste todas as linhas.",
+      "en": "Return the list of positions with wrong answers. Start at 1 and test every row."
+    },
+    "inputs": {
+      "pt": [
+        "casos",
+        "falha"
+      ],
+      "en": [
+        "cases",
+        "fault"
+      ]
+    },
+    "starter": {
+      "pt": "def conferir(casos, regra):\n    return []",
+      "en": "def check(cases, rule):\n    return []"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            [
+              1,
+              2,
+              true
+            ],
+            [
+              2,
+              2,
+              false
+            ],
+            [
+              3,
+              2,
+              false
+            ]
+          ],
+          true
+        ],
+        "label": {
+          "pt": "Antes, no limite e depois",
+          "en": "Below, at and above"
+        },
+        "hint": {
+          "pt": "Confira a segunda linha.",
+          "en": "Check row two."
+        },
+        "expected": {
+          "pt": "[2]",
+          "en": "[2]"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              0,
+              0,
+              false
+            ],
+            [
+              1,
+              1,
+              false
+            ]
+          ],
+          true
+        ],
+        "label": {
+          "pt": "Duas falhas",
+          "en": "Two faults"
+        },
+        "hint": {
+          "pt": "Continue depois da primeira divergência.",
+          "en": "Continue after the first mismatch."
+        },
+        "expected": {
+          "pt": "[1, 2]",
+          "en": "[1, 2]"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              1,
+              1,
+              false
+            ],
+            [
+              0,
+              1,
+              true
+            ]
+          ],
+          false
+        ],
+        "label": {
+          "pt": "Regra correta",
+          "en": "Correct rule"
+        },
+        "hint": {
+          "pt": "A lista de falhas fica vazia.",
+          "en": "The failure list stays empty."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      },
+      {
+        "values": [
+          [],
+          true
+        ],
+        "label": {
+          "pt": "Sem evidência",
+          "en": "No evidence"
+        },
+        "hint": {
+          "pt": "Sem linhas, não há comparação.",
+          "en": "No rows means no comparisons."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Você está chamando a regra recebida?",
+      "en": "Are you calling the supplied rule?"
+    },
+    "hint": {
+      "pt": "Cada linha informa quantas renovações já ocorreram e qual é o limite. Em qual campo está a decisão que você precisa comparar com a resposta da função?",
+      "en": "Each row gives you the renewals used and the limit. Which field tells you what to compare the function’s answer against?"
+    },
+    "analogy": {
+      "pt": "Se a linha 3 esperava True e recebeu False, guarde 3.",
+      "en": "If row 3 expected True and got False, record 3."
+    },
+    "feedback": {
+      "pt": "O caso de igualdade expôs a renovação extra. O teste também aceitou a regra correta.",
+      "en": "The equality case caught the extra renewal. Your test also accepted the correct rule."
+    },
+    "preserve": true,
+    "probe": "matrix"
+  }
+}

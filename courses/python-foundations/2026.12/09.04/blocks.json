@@ -1,0 +1,175 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O relatório rodou uma vez. Como conferir se o roteiro basta?",
+      "en": "The report ran once. How do you check that the guide is enough?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Repita na mesma janela.",
+          "en": "Run it again in the same window."
+        },
+        "feedback": {
+          "pt": "Uma dependência que você esqueceu de mencionar ainda está instalada.",
+          "en": "A missing instruction could go unnoticed if a dependency is already installed."
+        }
+      },
+      {
+        "label": {
+          "pt": "Extraia o kit em outra pasta e crie outro ambiente.",
+          "en": "Extract the kit elsewhere and create a fresh environment."
+        },
+        "feedback": {
+          "pt": "Isso revela arquivos e pacotes que ficaram na primeira pasta.",
+          "en": "This exposes files and packages left in the first directory."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Com a base do kit, são 3 reservas, 11 pessoas e 3 viagens de 5 lugares. Ao mudar a capacidade para 6, saem 2 viagens. Registre os comandos, a versão do Python e a dependência. Evite enviar .venv ou caminhos com dados pessoais.",
+      "en": "The kit has 3 bookings, 11 people and 3 trips with 5 seats. With capacity 6 it takes 2 trips. Record the commands, Python version and dependency. Leave out .venv and paths containing personal information."
+    }
+  },
+  "versions": {
+    "type": "python",
+    "title": {
+      "pt": "Confira a dependência",
+      "en": "Check the dependency"
+    },
+    "prompt": {
+      "pt": "Devolva OK se od-fares tiver a versão pedida. Caso contrário, devolva a versão encontrada ou None se faltar.",
+      "en": "Return OK if od-fares has the requested version. Otherwise return the installed version or None if missing."
+    },
+    "inputs": {
+      "pt": [
+        "pacotes",
+        "alvo"
+      ],
+      "en": [
+        "packages",
+        "target"
+      ]
+    },
+    "starter": {
+      "pt": "def conferir(pacotes, alvo):\n    return \"OK\"",
+      "en": "def check(packages, target):\n    return \"OK\""
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            [
+              "od-fares",
+              "1.0.0"
+            ]
+          ],
+          "1.0.0"
+        ],
+        "label": {
+          "pt": "Versão exata",
+          "en": "Exact version"
+        },
+        "hint": {
+          "pt": "Confira nome e versão.",
+          "en": "Check name and version."
+        },
+        "expected": {
+          "pt": "OK",
+          "en": "OK"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "other",
+              "1.0.0"
+            ]
+          ],
+          "1.0.0"
+        ],
+        "label": {
+          "pt": "Outro pacote",
+          "en": "Another package"
+        },
+        "hint": {
+          "pt": "Procure pelo nome exato.",
+          "en": "Look for the exact name."
+        },
+        "expected": {
+          "pt": "None",
+          "en": "None"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "od-fares",
+              "1.0.1"
+            ]
+          ],
+          "1.0.0"
+        ],
+        "label": {
+          "pt": "Versão diferente",
+          "en": "Different version"
+        },
+        "hint": {
+          "pt": "Mostre o valor encontrado.",
+          "en": "Return the installed value."
+        },
+        "expected": {
+          "pt": "1.0.1",
+          "en": "1.0.1"
+        }
+      },
+      {
+        "values": [
+          [],
+          "1.0.0"
+        ],
+        "label": {
+          "pt": "Pasta limpa",
+          "en": "Clean folder"
+        },
+        "hint": {
+          "pt": "Não há entrada no dicionário.",
+          "en": "The dictionary has no entry."
+        },
+        "expected": {
+          "pt": "None",
+          "en": "None"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Como consultar uma chave ausente?",
+      "en": "How can you look up a missing key?"
+    },
+    "hint": {
+      "pt": "Cada par liga um pacote à versão instalada. Que estrutura permite consultar o nome od-fares e também perceber quando o pacote está ausente?",
+      "en": "Each pair links a package to its installed version. Which structure lets you look up od-fares and tell when it’s missing?"
+    },
+    "analogy": {
+      "pt": "dict([[\"X\", \"2\"]]).get(\"Y\") devolve None.",
+      "en": "dict([[\"X\", \"2\"]]).get(\"Y\") returns None."
+    },
+    "feedback": {
+      "pt": "Sua função reconheceu a versão esperada, a divergência e a ausência. Confira agora a instalação do kit.",
+      "en": "Your function recognized a match, a mismatch and a missing dependency. Now check the kit installation."
+    },
+    "preserve": true,
+    "probe": "versions"
+  }
+}

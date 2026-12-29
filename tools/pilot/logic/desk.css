@@ -1,0 +1,17 @@
+.page{max-width:830px}
+h1{font:normal clamp(2.2rem,6vw,3.5rem)/1.1 Georgia,serif;letter-spacing:-.04em;color:var(--ink)}
+h2{margin-top:22px}
+#badge{background:var(--signal);padding:4px 8px}
+#activity{margin-bottom:22px}
+#links{gap:14px 24px}
+#links a::after{content:" ↗"}
+.clock span{display:block;font:normal 2.15rem/1.25 monospace}
+.clock button:disabled{opacity:1;border-style:dashed;color:#d1e0d9}
+#saved{font-weight:bold;color:var(--ink)}
+#fields{gap:6px 24px}
+#fields label{min-width:0}
+#notice:not(:empty){padding:10px 0;border-block:1px solid currentColor}
+#rows{padding-left:22px}
+select,button,input{max-width:100%}
+input[type=file]{font-size:.92rem}
+@media(max-width:480px){.clocks{gap:12px}.clock span{font-size:1.65rem}.clocks div{font-size:.9rem}}

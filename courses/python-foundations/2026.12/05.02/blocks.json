@@ -1,0 +1,141 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O que precisa mudar para cada grupo?",
+      "en": "What changes with each group?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "O total da cotação",
+          "en": "The quoted total"
+        },
+        "feedback": {
+          "pt": "Cada chamada calcula seu próprio total.",
+          "en": "Each call computes its own total."
+        }
+      },
+      {
+        "label": {
+          "pt": "A taxa do terminal",
+          "en": "The terminal fee"
+        },
+        "feedback": {
+          "pt": "A taxa vale por pessoa em todos os grupos deste caso.",
+          "en": "The per-person fee is fixed for this case."
+        }
+      }
+    ]
+  },
+  "scope": {
+    "type": "python",
+    "title": {
+      "pt": "Acompanhe a pilha de chamadas",
+      "en": "Follow the call stack"
+    },
+    "prompt": {
+      "pt": "Mantenha cotar(grupo) como ponto de entrada. Calcule o total em calcular e preserve a taxa original.",
+      "en": "Keep quote(group) as the entry point. Calculate the total in calculate and preserve the original fee."
+    },
+    "inputs": {
+      "pt": [
+        "grupo",
+        "taxa"
+      ],
+      "en": [
+        "group",
+        "fee"
+      ]
+    },
+    "starter": {
+      "pt": "def calcular(n):\n    taxa = taxa * n\n    return taxa\n\ndef cotar(grupo):\n    return calcular(grupo)",
+      "en": "def calculate(n):\n    fee = fee * n\n    return fee\n\ndef quote(group):\n    return calculate(group)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          3,
+          2
+        ],
+        "label": {
+          "pt": "Três pessoas",
+          "en": "Three people"
+        },
+        "hint": {
+          "pt": "O total é 6 e a taxa segue em 2.",
+          "en": "Total 6, fee still 2."
+        },
+        "expected": {
+          "pt": "6 2",
+          "en": "6 2"
+        }
+      },
+      {
+        "values": [
+          0,
+          5
+        ],
+        "label": {
+          "pt": "Grupo vazio",
+          "en": "Empty group"
+        },
+        "hint": {
+          "pt": "O total é zero.",
+          "en": "The total is zero."
+        },
+        "expected": {
+          "pt": "0 5",
+          "en": "0 5"
+        }
+      },
+      {
+        "values": [
+          4,
+          0
+        ],
+        "label": {
+          "pt": "Isenção",
+          "en": "Waiver"
+        },
+        "hint": {
+          "pt": "Uma taxa zero é válida.",
+          "en": "Zero is a valid fee."
+        },
+        "expected": {
+          "pt": "0 0",
+          "en": "0 0"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quando a taxa local recebe um valor?",
+      "en": "When does the local fee get a value?"
+    },
+    "hint": {
+      "pt": "Quem conhece a taxa antes de calcular o preço? Compare os argumentos enviados na chamada com o que a função tenta ler.",
+      "en": "Where is the fee available before the calculation? Compare the arguments passed at the call site with the names the function tries to read."
+    },
+    "analogy": {
+      "pt": "Uma função area(base, altura) recebe as duas medidas de quem chama.",
+      "en": "An area(width, height) function gets both measurements from its caller."
+    },
+    "feedback": {
+      "pt": "A cotação muda com o tamanho do grupo. A taxa por pessoa continua disponível para a próxima consulta com o mesmo valor.",
+      "en": "The quote varies with group size. The next caller still gets the original fee per passenger."
+    },
+    "probe": "scope"
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "n pertence à chamada de calcular. O valor volta para cotar, que o devolve ao painel.",
+      "en": "n belongs to the calculate call. Its result goes back to quote, which returns it to the panel."
+    }
+  }
+}

@@ -1,0 +1,517 @@
+{
+  "calls": {
+    "type": "number",
+    "title": {
+      "pt": "Qual é o número da última chamada no exemplo?",
+      "en": "What is the number of the last call in the example?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "Ao chamar C, considere o saldo após A.",
+      "en": "When you call C, use the balance after A."
+    },
+    "feedback": {
+      "pt": "A embarcou. B não tinha bilhete. C não coube e encerrou a chamada.",
+      "en": "A boarded. B had no tickets. C didn’t fit and stopped the line."
+    }
+  },
+  "boarding": {
+    "type": "python",
+    "title": {
+      "pt": "A escala do cais",
+      "en": "The boarding log"
+    },
+    "prompt": {
+      "pt": "Cada par traz tamanho e bilhete. Conte toda chamada. Pule quem não tem bilhete. Pare no primeiro grupo com bilhete que não cabe. Embarque os demais grupos por inteiro. Imprima três inteiros em uma linha, separados por espaços, nesta ordem — grupos chamados, pessoas a bordo e lugares livres.",
+      "en": "Each pair gives size and ticket status. Count every call. Skip groups without tickets. Stop at the first ticketed group that cannot fit. Board all other groups in full. Print three space-separated integers on one line in this order — groups called, people aboard and seats left."
+    },
+    "inputs": {
+      "pt": [
+        "capacidade",
+        "fila"
+      ],
+      "en": [
+        "capacity",
+        "line"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "question": {
+      "pt": "Quais números você conhece antes de chamar alguém?",
+      "en": "Which numbers do you know before calling anyone?"
+    },
+    "hint": {
+      "pt": "Atualize a contagem de chamadas antes das duas possíveis recusas. Só retire vagas quando alguém embarcar.",
+      "en": "Update the call count before either possible refusal. Only use seats when people board."
+    },
+    "analogy": {
+      "pt": "Em uma despensa, o estoque inicial menos o estoque final informa quanto foi entregue. Que relação parecida existe no barco?",
+      "en": "At a pantry, initial stock minus final stock tells you how much was handed out. What similar relationship holds on the boat?"
+    },
+    "feedback": {
+      "pt": "Os oito casos conferem. Guarde a saída da fila em que um grupo grande ficou no cais. Na próxima etapa, você vai comparar quem viaja quando a equipe continua a chamada.",
+      "en": "All eight cases passed. Keep the result for a queue where a large group stayed behind. Next you’ll see who gets on when the crew keeps calling."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Última travessia",
+          "en": "Last crossing"
+        },
+        "values": [
+          6,
+          [
+            [
+              4,
+              true
+            ],
+            [
+              3,
+              false
+            ],
+            [
+              3,
+              true
+            ],
+            [
+              2,
+              true
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "3 4 2",
+          "en": "3 4 2"
+        },
+        "hint": {
+          "pt": "Conte o grupo que encerrou a fila.",
+          "en": "Count the group that stopped the line."
+        }
+      },
+      {
+        "label": {
+          "pt": "Fila vazia",
+          "en": "Empty line"
+        },
+        "values": [
+          5,
+          []
+        ],
+        "expected": {
+          "pt": "0 0 5",
+          "en": "0 0 5"
+        },
+        "hint": {
+          "pt": "A resposta precisa existir mesmo antes da primeira volta.",
+          "en": "The answer must exist even before the first pass."
+        }
+      },
+      {
+        "label": {
+          "pt": "Encaixe exato",
+          "en": "Exact fit"
+        },
+        "values": [
+          4,
+          [
+            [
+              4,
+              true
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "1 4 0",
+          "en": "1 4 0"
+        },
+        "hint": {
+          "pt": "Um grupo pode ocupar a última vaga.",
+          "en": "A group may take the last seat."
+        }
+      },
+      {
+        "label": {
+          "pt": "Primeiro grupo sem bilhete",
+          "en": "No tickets first"
+        },
+        "values": [
+          3,
+          [
+            [
+              7,
+              false
+            ],
+            [
+              1,
+              true
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "2 1 2",
+          "en": "2 1 2"
+        },
+        "hint": {
+          "pt": "A falta de bilhete vem antes da comparação de tamanho.",
+          "en": "Check tickets before comparing sizes."
+        }
+      },
+      {
+        "label": {
+          "pt": "Reserva interrompida",
+          "en": "Booking interrupted"
+        },
+        "values": [
+          5,
+          [
+            [
+              6,
+              true
+            ],
+            [
+              1,
+              true
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "1 0 5",
+          "en": "1 0 5"
+        },
+        "hint": {
+          "pt": "Um grupo menor não pode ultrapassar uma reserva válida.",
+          "en": "A smaller group cannot jump ahead of a valid booking."
+        }
+      },
+      {
+        "label": {
+          "pt": "Depois de lotar",
+          "en": "After filling up"
+        },
+        "values": [
+          2,
+          [
+            [
+              2,
+              true
+            ],
+            [
+              1,
+              false
+            ],
+            [
+              1,
+              true
+            ],
+            [
+              1,
+              true
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "3 2 0",
+          "en": "3 2 0"
+        },
+        "hint": {
+          "pt": "Encher o barco não encerra a chamada por si só.",
+          "en": "Filling the boat alone does not stop the calls."
+        }
+      },
+      {
+        "label": {
+          "pt": "Várias vendas",
+          "en": "Several sales"
+        },
+        "values": [
+          9,
+          [
+            [
+              2,
+              true
+            ],
+            [
+              4,
+              true
+            ],
+            [
+              2,
+              true
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "3 8 1",
+          "en": "3 8 1"
+        },
+        "hint": {
+          "pt": "Atualize o saldo a cada embarque.",
+          "en": "Update the balance each time people board."
+        }
+      },
+      {
+        "label": {
+          "pt": "Só sem bilhete",
+          "en": "No tickets at all"
+        },
+        "values": [
+          8,
+          [
+            [
+              1,
+              false
+            ],
+            [
+              2,
+              false
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "2 0 8",
+          "en": "2 0 8"
+        },
+        "hint": {
+          "pt": "Conte as chamadas mesmo sem embarques.",
+          "en": "Count calls even without boardings."
+        }
+      }
+    ]
+  },
+  "newpolicy": {
+    "type": "choice",
+    "title": {
+      "pt": "Que saída descreve a política nova na primeira fila?",
+      "en": "Which output describes the new policy for the first line?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "3 4 2",
+          "en": "3 4 2"
+        },
+        "feedback": {
+          "pt": "Essa era a saída quando a equipe parava em C.",
+          "en": "That was the result when the crew stopped at C."
+        }
+      },
+      {
+        "label": {
+          "pt": "4 6 0",
+          "en": "4 6 0"
+        },
+        "feedback": {
+          "pt": "D aproveita as duas vagas. As quatro chamadas ocorreram.",
+          "en": "D takes the two remaining seats. All four groups were called."
+        }
+      },
+      {
+        "label": {
+          "pt": "4 7 -1",
+          "en": "4 7 -1"
+        },
+        "feedback": {
+          "pt": "O grupo C ainda precisa caber por inteiro.",
+          "en": "Group C still needs to fit in full."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Como revisar a entrega",
+      "en": "Review your submission"
+    },
+    "body": {
+      "pt": "Guarde o programa, a fila que inventou e as duas previsões. Explique onde a contagem muda e por que a soma de passageiros e vagas deve ser igual à capacidade. Peça a alguém que siga suas instruções com outra fila. Os testes automáticos conferem as saídas, não a justificativa.",
+      "en": "Keep your program, the line you invented and both predictions. Explain where the count changes and why passengers plus free seats must equal capacity. Ask someone to follow your instructions on another line. Automated tests check the outputs. Your explanation needs a reader."
+    }
+  },
+  "tomorrow": {
+    "type": "python",
+    "title": {
+      "pt": "O segundo dia",
+      "en": "The second day"
+    },
+    "prompt": {
+      "pt": "Agora pule também os grupos que não couberem. Chame todos, mantenha a exigência do bilhete e nunca divida um grupo. Mostre grupos chamados, pessoas a bordo e lugares livres.",
+      "en": "Now skip groups that do not fit as well. Call every group, keep the ticket requirement and never split a group. Print groups called, people aboard and free seats."
+    },
+    "inputs": {
+      "pt": [
+        "capacidade",
+        "fila"
+      ],
+      "en": [
+        "capacity",
+        "line"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "question": {
+      "pt": "Depois de recusar C, quem ainda pode ser chamado?",
+      "en": "After turning C away, who can still be called?"
+    },
+    "hint": {
+      "pt": "A única regra que mudou é a de encerramento antecipado.",
+      "en": "The only change concerns stopping early."
+    },
+    "analogy": {
+      "pt": "Ao separar encomendas, deixe de lado a que não cabe e verifique a próxima.",
+      "en": "When sorting parcels, set aside an oversized one and check the next."
+    },
+    "feedback": {
+      "pt": "As duas políticas ficaram em editores separados. Compare os resultados da mesma fila.",
+      "en": "The two policies are in separate editors. Compare the results for the same line."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "A mesma travessia",
+          "en": "Same crossing"
+        },
+        "values": [
+          6,
+          [
+            [
+              4,
+              true
+            ],
+            [
+              3,
+              false
+            ],
+            [
+              3,
+              true
+            ],
+            [
+              2,
+              true
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "4 6 0",
+          "en": "4 6 0"
+        },
+        "hint": {
+          "pt": "D agora pode embarcar.",
+          "en": "D can now board."
+        }
+      },
+      {
+        "label": {
+          "pt": "Grupo maior primeiro",
+          "en": "Large group first"
+        },
+        "values": [
+          3,
+          [
+            [
+              4,
+              true
+            ],
+            [
+              3,
+              true
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "2 3 0",
+          "en": "2 3 0"
+        },
+        "hint": {
+          "pt": "Chame o grupo de três.",
+          "en": "Call the group of three."
+        }
+      },
+      {
+        "label": {
+          "pt": "Bilhete obrigatório",
+          "en": "Tickets required"
+        },
+        "values": [
+          6,
+          [
+            [
+              1,
+              false
+            ],
+            [
+              2,
+              true
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "2 2 4",
+          "en": "2 2 4"
+        },
+        "hint": {
+          "pt": "O primeiro grupo não tem bilhete.",
+          "en": "The first group has no tickets."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem fila",
+          "en": "Nobody waiting"
+        },
+        "values": [
+          7,
+          []
+        ],
+        "expected": {
+          "pt": "0 0 7",
+          "en": "0 0 7"
+        },
+        "hint": {
+          "pt": "O saldo inicial permanece.",
+          "en": "The starting balance is unchanged."
+        }
+      },
+      {
+        "label": {
+          "pt": "Barco cheio",
+          "en": "Boat full"
+        },
+        "values": [
+          1,
+          [
+            [
+              1,
+              true
+            ],
+            [
+              2,
+              true
+            ],
+            [
+              1,
+              false
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "3 1 0",
+          "en": "3 1 0"
+        },
+        "hint": {
+          "pt": "Todas as chamadas contam.",
+          "en": "Count all calls."
+        }
+      }
+    ],
+    "from": "boarding"
+  }
+}

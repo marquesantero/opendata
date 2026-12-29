@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Data · Observação de aprendizagem</title>
+<link rel="stylesheet" href="pilot.css">
+<script defer src="config.js"></script><script defer src="records.js"></script><script defer src="observer.js"></script>
+</head>
+<body><main class="page">
+<header><strong>Open Data</strong><span id="revision"></span></header>
+<section id="welcome">
+<h1>Observação de aprendizagem</h1>
+<p>Use esta tela em separado. Mostre à pessoa apenas a janela do portal. As respostas e a ficha ficam com quem conduz a sessão.</p>
+<div class="line"><label>Roteiro<select id="profile"></select></label>
+<label>Idioma da atividade<select id="language"><option value="pt">Português</option><option value="en">English</option></select></label>
+<label>Tipo de sessão<select id="mode"><option value="practice">Ensaio fictício</option><option value="observed">Com participante</option></select></label></div>
+<div class="actions"><button id="begin">Primeiro encontro →</button><button id="resume" class="secondary">Abrir ficha de retorno</button></div>
+<input id="load" type="file" accept=".json" hidden>
+<details><summary>Consolidar fichas</summary><p>Selecione a versão mais completa de cada ficha, de uma mesma rodada. Separe ensaios e observações. O resumo interno exige pelo menos três fichas distintas.</p>
+<label>Arquivos JSON<input id="files" type="file" multiple accept=".json"></label>
+<button id="report">Baixar resumo em Markdown</button></details>
+</section>
+<section id="session" hidden>
+<div class="mast"><strong id="context"></strong><button id="discard" class="secondary">Descartar e sair</button></div>
+<div id="consent">
+<h1>Antes de começar</h1>
+<p>Leia o convite. Se a pessoa recusar ou desistir, descarte a ficha e apague qualquer cópia anterior.</p>
+<blockquote id="invitation"></blockquote>
+<label id="delayRow" hidden>Intervalo até o retorno<select id="delay"><option value="">Escolha o intervalo</option><option value="three">Três dias depois</option><option value="other">Outro intervalo</option></select></label>
+<label class="tick"><input type="checkbox" id="accept"><span id="confirmation"></span></label>
+<button id="start">Preparar atividade →</button>
+</div>
+<section id="activity" hidden>
+<h1 id="heading" tabindex="-1"></h1>
+<p id="setup"></p><blockquote id="prompt"></blockquote>
+<a id="student" target="_blank" rel="noopener noreferrer">Abrir janela do aluno ↗</a>
+<details id="key"><summary>Conferência do observador</summary><p id="answer"></p><p id="follow"></p></details>
+<section class="clock" aria-label="Cronômetro">
+<div class="clocks"><div>Trabalho<output id="work" aria-live="off">00:00</output></div><div>Espera técnica<output id="wait" aria-live="off">00:00</output></div>
+<label>Tentativas<input type="number" id="attempts" min="0" max="999" value="0"></label></div>
+<div class="actions"><button id="play">Iniciar</button><button id="waiting">Marcar espera</button><button id="pause">Pausar</button></div>
+<div class="actions"><button id="correct">Primeiro acerto</button><button id="ended">Sem acerto</button><button id="technical">Falha técnica</button><button id="skip">Pular atividade</button></div>
+<p id="timing" role="status"></p>
+</section>
+<section id="observations" hidden>
+<h2>O que foi possível observar?</h2>
+<p id="after"></p>
+<div id="fields" class="line"></div>
+<button id="save">Continuar</button>
+</section>
+</section>
+<section id="done" hidden>
+<h1>Ficha pronta</h1>
+<p id="next"></p><button id="download">Baixar ficha local</button>
+<p>Depois de conferir o arquivo na pasta privada, descarte a cópia em memória. Não guarde duas versões da mesma ficha.</p>
+</section>
+</section>
+<p id="notice" role="alert"></p>
+<footer>Somente neste computador · Sem gravação automática</footer>
+</main></body></html>

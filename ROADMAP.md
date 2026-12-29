@@ -1,10 +1,247 @@
 # Roadmap do Open Data
 
-[Plano e critérios](PLANO.md) · [Arquitetura proposta](ARQUITETURA.md) · [Operação e testes de aceite](OPERACAO.md)
+[Plano e critérios](PLANO.md) · [Formação em programação](FORMACAO.md) · [Arquitetura proposta](ARQUITETURA.md) · [Operação e testes de aceite](OPERACAO.md)
 
 Atualize este arquivo no mesmo commit da entrega. Ao fechar um item, registre a evidência de teste e o que ficou de fora. Uma tarefa parcial permanece aberta.
 
-## Próximo ciclo · progresso individual, matrículas e continuidade entre dispositivos
+**Em andamento** · [Ciclo de qualidade e expansão, etapas 19 a 30](#ciclo-de-qualidade-e-expansão--etapas-19-a-30).
+
+## Ordem de desenvolvimento · 29/12/2026
+
+As etapas 1 a 18 registram a construção da plataforma e dos primeiros cursos. O ciclo atual começa na etapa 19. Os registros F–H detalham a evolução técnica. Aplicar as mudanças primeiro em português e inglês, com dados fictícios, emuladores e recursos locais, sem faturamento ou acesso ao projeto mobile. A versão para visitantes continua disponível sem cadastro e sem histórico permanente de estudo.
+
+### 1 · Contas, perfil e progresso entre aparelhos
+
+- [x] 1.1 · Na prévia local com provedores fictícios, retomar a última aula em andamento com as verificações já concluídas e as datas de revisão. Combinar avanços em dois navegadores, sem enviar respostas, código, arquivos ou dados do perfil no resumo. O [teste com emuladores](tools/architecture/sql-connect/auth-browser.mjs) recuperou duas aulas em andamento, preservou a última escolha e uma data de revisão e conferiu o documento enviado. Entrar em outro navegador não produziu gravação extra. A ampliação para contas reais continua em 1.4.
+- [x] 1.2 · Backup da conta com acertos e agenda. O [teste de aprendizagem](tools/sql-web/check-learning.mjs) verificou arquivo anterior, rejeição de campos indevidos, troca de origem, edição durante envio e o atalho para a próxima verificação pendente. Rascunhos continuam fora do arquivo.
+- [x] 1.3 · O [teste de salvamento automático](tools/architecture/sql-connect/check-autosave.mjs) integra `make check`. Rodamos `make auth-check` e `make enrollment-check` localmente, em redes isoladas e com usuários fictícios.
+- [ ] 1.3a · Antes de levar os emuladores ao CI, confirmar suporte a namespace de rede, binários de versão fixa e duração dos testes num executor gratuito. Falha na preparação deve interromper o teste sem usar serviços remotos.
+- [ ] 1.4 · Concluir H2–H4 antes da abertura. Validar consentimento, métodos de entrada e recuperação, conflitos em aparelhos físicos, encerramento de conta, privacidade, suporte e restauração. Conferir a continuidade do PostgreSQL antes do fim estimado do teste em 27/03/2027. Não habilitar cobrança automática.
+
+### 2 · Primeiros passos em Python e SQL
+
+- [x] O aluno pode começar do zero ou ir direto ao desafio de Python e SQL. O [teste de estudo](tools/sql-web/check-study.mjs) abre as duas opções e executa os dez exercícios em PT e EN. Não há bloqueio para avançar à aula.
+- [ ] Observar no piloto se um iniciante consegue concluir 02.01 no navegador e filtrar vendas antes de estudar tipos e chaves em 03.01.
+
+### 3 · Coerência entre grade, aulas e documentação
+
+- [x] Alinhar 02.01 e 03.01 ao navegador, com prática opcional no terminal. As grades foram regeneradas nos dois idiomas com `node tools/grade.cjs --write`. README, estrutura, arquitetura e operação distinguem a raiz anterior do GitHub, a candidata, a Intentus e as duas prévias de conta.
+- [ ] Conferir os objetivos das outras aulas e projetos contra as práticas, registrar divergências e automatizar as comparações possíveis. Revisar referências cruzadas a cada edição.
+
+### 4 · Planos de estudo
+
+- [x] A [grade](docs/grade/study.js) monta um plano para o primeiro relatório SQL, a formação essencial ou a completa. O aluno escolhe 2, 4, 6 ou 8 horas por semana, consulta os marcos de projeto e baixa uma lista de tarefas em Markdown. O [validador](tools/grade.cjs) conferiu dependências e duração das 12 combinações. Foram verificados os 24 downloads em PT e EN e o contraste do planejador nos três temas a 320 px. Os tempos são estimativas até a etapa 8.
+
+### 5 · Avaliação e transferência
+
+- [x] 5.1 · Os [12 projetos](docs/grade/cases.js) têm quatro situações por área, cada uma com três conjuntos de valores. São 144 amostras curtas em PT e EN, com tabela, CSV, decisão e justificativa. O [verificador](tools/check-review.cjs) reconstrói as respostas a partir dos CSVs e exige que cada alternativa seja correta em pelo menos um caso do projeto.
+- [x] 5.2 · O caso [Bibliotecas](docs/estrutura.md#bibliotecas--quatro-perguntas-sobre-o-mesmo-arquivo) usa um arquivo sintético com 261 eventos, 180 empréstimos e seis unidades. P03, P06, P09 e P12 reutilizam o arquivo para avaliar granularidade, versões, privacidade e publicação. O [teste no navegador](tools/sql-web/check-study.mjs) roda as quatro consultas de referência nos dois idiomas e confere os resultados, inclusive os grupos no threshold.
+- [x] 5.3 · As [revisões](docs/grade/review.js) distinguem erro de cálculo e de decisão. O [guia docente](docs/grade/teacher.js) propõe comparar casos com a mesma resposta numérica. O portal mostra exemplos parciais e demonstrados após o acerto. O [teste de conta local](tools/sql-web/check-learning.mjs) verifica a agenda de três dias e a ausência da justificativa no backup.
+- [x] 5.4 · A [aula 09.05](docs/grade/field.js) trata de exclusão por finalidade, cópia do parceiro, dados de testes, guarda restrita e restauração. O [teste](tools/sql-web/check-field.mjs) simula o fim da disputa em PT e EN e verifica se a decisão anterior deixa de ser aceita.
+
+**Limites da validação local.** Os testes cobrem as respostas objetivas e as interações. As justificativas exigem leitura humana. A dificuldade, o tempo e a transferência para situações novas ainda serão avaliados com participantes na etapa 8. Os exercícios usam o navegador e dados sintéticos, sem novos serviços.
+
+### 6 · Acesso aos laboratórios
+
+- [x] 6.1 · O [Laboratório](docs/navegacao.html#/pt/lab) e os projetos P05–P12 apresentam a simulação, os relatórios de execuções gravadas, o Python local e os serviços em Linux. Os kits informam tamanho, requisitos e alternativas. O [teste do navegador](tools/sql-web/check-light.mjs) cobre oito projetos, PT e EN, três temas, recuperação após falha de leitura e os dois ZIPs leves.
+- [x] 6.2 · O [kit leve](docs/field/light/PT.md) executa transações SQLite em memória e simula partições e ciclos do Porto. O [verificador](tools/check_light.py) confere rollback, replay, extratos com o mesmo total, intervalo vazio, correção atrasada e conflito. A prática funciona sem pacotes externos. A simulação no navegador lê quatro CSVs sem baixar os runtimes.
+- [x] 6.3 · O [ensaio dos serviços](OPERACAO.md#repetir-os-fluxos-distribuídos) passou com e sem a VM, em rede local isolada. O modo semanal evita repetir uma execução recente. No Porto, apenas `all`, `kube` e `identity` exigem KVM. A Giro funciona sem KVM. Nenhum serviço periódico foi instalado.
+- [ ] 6.4 · Repetir o [teste de compatibilidade](OPERACAO.md#laboratórios-leves-e-ensaio-local-dos-serviços) em Windows e macOS nativos. Os ZIPs em PT e EN passaram em Linux com PowerShell, zsh, LF, CRLF e caminhos com espaços e acentos. A execução Python isolada passou com 128 MiB de memória virtual. Falta testar os sistemas nativos.
+
+### 7 · Manutenção e automação
+
+- [x] 7.1 · [Lint incremental](tools/lint/run.py) com Ruff e ESLint. O CI verifica o conjunto completo. Passaram 73 arquivos Python e 164 JavaScript. Em uma cópia de teste, o lint detectou nome indefinido, chave duplicada e uso de HTML dinâmico em código protegido, sem acusar um erro antigo fora das alterações. Os editores e runtimes gerados passaram por `make reproduce`.
+- [x] 7.2 · Os [contratos da grade](tools/grade.cjs) cobrem seis trilhas e 61 módulos dos quatro cursos. A [navegação comum](docs/grade/navigation.js) segue as 12 áreas nos dois sentidos, inclusive nas transições P02–03.01, P04–05.01 e P06–07.01. A grade e a biblioteca têm links recíprocos. Cada aula relacionada permite voltar ao módulo exato.
+- [x] 7.3 · A busca, o índice de módulos, os links de retorno, o plano semanal e as respostas do teste inicial inserem texto com APIs do DOM. O [teste do catálogo](tools/sql-web/check-catalog.mjs) verifica o percurso em PT e EN e usa um título com marcação literal. Os modelos gerais de página continuam em HTML. As 22 suítes de navegador passaram em cinco grupos locais.
+- [x] 7.4 · A [preparação do Chromium](OPERACAO.md#preparação-do-navegador-no-ci) registra duração e resultado no resumo de cada job. A comparação local mediu 18,84 s na primeira instalação e 0,44 s com os arquivos presentes. A decisão sobre cache remoto fica para depois de medir a transferência e o custo no CI.
+- [x] 7.5 · O [teste da candidata](tools/sql-web/check-catalog.mjs) verificou 172 links, um único endereço HTTP e um único título antes de executar o JavaScript. O portal ajusta o título e a descrição ao abrir a aula. A candidata mantém `noindex` e os links existentes.
+- [ ] 7.6 · Medir no [piloto](PILOTO.md#como-a-pessoa-encontra-uma-aula) se os participantes conseguem reencontrar e compartilhar aulas. Decidir se a descoberta externa justifica páginas estáticas por idioma. Os testes de rota não medem essa demanda.
+
+### 8 · Aprendizagem com participantes
+
+- [x] 8.1 · [Protocolo de observação](PILOTO.md) com convite em PT e EN, consentimento em cada encontro, três perfis, critérios para dois avaliadores e roteiro em papel para as revisões dos 12 projetos. A versão em teste fica vinculada ao commit.
+- [x] 8.2 · [Ensaio local](tools/pilot/serve.py) com `make pilot`. O portal de visitantes e a ficha do observador usam portas separadas em loopback. A primeira tarefa usa 02.01, 03.01 ou a Giro em P07. As outras duas usam [casos novos](tools/pilot/task.js) em português e inglês. O aluno pode executar Python e SQL no navegador.
+- [x] 8.3 · [Ficha e resumo](tools/pilot/records.js) com tempo de trabalho e espera, ajuda, rubrica, navegação e pares do mesmo participante. O [teste de regras](tools/pilot/check.cjs) cobre fichas inválidas, duplicidade, mistura de ensaios e observações, retorno ausente ou tardio e falhas técnicas. O [ensaio no Chromium](tools/sql-web/pilot.mjs) passou com seis sessões fictícias e seus retornos simulados, sem requisições externas.
+- [ ] 8.4 · Observar participantes com consentimento. Conferir as primeiras tarefas em Python e SQL da etapa 2, a navegação assistida e os caminhos da etapa 7.6. Medir desempenho sem ajuda no mesmo dia e no retorno real após três dias.
+- [ ] 8.5 · Revisar duração e ordem das aulas com evidência agregada. Repetir as tarefas após os ajustes e decidir sobre a promoção da candidata. Manter as fichas fora do Git e excluir manualmente as cópias no prazo combinado.
+
+**Limite da preparação.** Nenhuma pessoa foi convidada ou observada. Dados de ensaio verificam o funcionamento dos instrumentos. Ainda faltam observações de compreensão, dificuldade e retenção. O piloto pedagógico funciona sem conta e não abre o piloto de autenticação.
+
+## Reestruturação para vários cursos interativos
+
+O [plano do motor de cursos](MOTOR.md) detalha a arquitetura, as famílias de componentes, a migração e o retorno à versão anterior. Essa frente avança em paralelo aos testes com participantes da etapa 8. A prévia funciona em loopback, com dados sintéticos, sem autenticação, serviços remotos ou faturamento. Cada etapa abaixo requer evidência antes de fechar.
+
+### 9 · Framework e prévia de autoria
+
+- [x] 9.1 · Comparar [dez plataformas](docs/oferta-de-cursos.md) e definir os limites entre curso, trilha, prática, biblioteca e progresso por conta. Preservar as 12 áreas de Engenharia de Dados.
+- [x] 9.2 · [Compilador](tools/courses/build.mjs) e [manifesto de amostra](courses/data-engineering/2026.12/course.json). O teste de contratos cobre tradução, ordem, pré-requisitos, dados inválidos e reutilização de 01.01 em dois cursos. A saída separa catálogo, índice e unidades por idioma.
+- [x] 9.3 · [Registro com 11 tipos de bloco](framework/registry.mjs) e [guia para autores](tools/courses/README.md). O comando `make course-preview` apresenta três recortes didáticos em PT e EN. A amostra fica fora do site publicado e não altera o histórico do aluno.
+- [x] 9.4 · `make course-check` passou no Chromium local. O [ensaio](tools/sql-web/engine.mjs) executou Python e SQL, testou recuperação após falha, navegação por teclado na ordenação, três temas, larguras 320, 768 e 1180 px e regras selecionadas de acessibilidade. A primeira prática requisitou catálogo, índice e apenas a sua unidade. Os interpretadores só foram baixados ao executar. A troca de idioma manteve a tentativa, enquanto a troca de curso ou edição isolou a resposta em memória. Sem tráfego externo no teste. O CI foi configurado para repetir o ensaio, ainda sem execução remota.
+
+### 10 · Autoria, revisão e componentes reutilizáveis
+
+- [x] 10.1 · A [galeria](framework/gallery.mjs) reúne 14 tipos de bloco com amostras funcionais e fontes. O [criador pelo navegador](framework/draft.mjs) exporta Markdown PT e EN, atividades e entrada de manifesto. O [criador pelo terminal](tools/courses/new.mjs) inclui uma unidade em rascunho na edição local. O teste recompilou ZIPs de SQL e conciliação, criou os 14 modelos em pasta temporária e rejeitou sobrescrita. O compilador aponta arquivo, atividade e campo ou linha. Ver [autoria](tools/courses/README.md) e [revisão](tools/courses/REVIEW.md).
+- [x] 10.2 · O [manifesto v2](courses/data-engineering/2026.12/course.json) define autoria, licença, requisitos, minutos, critérios e referências versionadas a bases compartilhadas. O [teste do pacote](tools/courses/check.mjs) bloqueia unidade ou recurso em rascunho antes da escrita e confere catálogo, índice, busca e ausência da galeria em uma edição fictícia aprovada. A amostra permanece em prévia. O empacotador público é local e não está conectado à publicação do site.
+- [x] 10.3 · [Conciliação da Farol](courses/data-engineering/2026.12/X01/pt.md) com oito pedidos, quatro lojas, gráfico ligado à tabela, comparação por código, threshold e correções reversíveis. Os [editores de Python e SQL](framework/components/code.mjs) têm realce, modo simples, interrupção, casos alternativos e comparação de saída com dica por falha. O [ensaio no Chromium](tools/sql-web/engine.mjs) percorreu os exemplos nos dois idiomas, rejeitou respostas fixas, testou mudança de rota durante execução, teclado, três temas e larguras de 320 a 1180 px. A amostra usa o ID P01 apenas na prévia. Não substitui o projeto da grade.
+- [ ] 10.3a · Completar a revisão manual com leitor de tela e zoom nativo. Houve inspeção visual, conferência da árvore de acessibilidade do simulador, saída do editor por Escape e Tab, simulação de zoom por CSS e regras selecionadas de axe. Não houve sessão de usuário com leitor de tela ou observação pedagógica nesta etapa.
+
+### 11 · Migração gradual das aulas
+
+- [x] 11.1 · A [01.01](courses/data-engineering/2026.12/01.01/pt.md) reúne os recibos, a leitura de linhas e colunas, as duas somas e a bilheteria. Quatro perguntas do percurso e duas da prática extra. O [teste de equivalência](tools/sql-web/equivalence.mjs) abre as duas versões locais. O [teste de migração](tools/sql-web/migration.mjs) confere os CSVs byte a byte, as respostas e a retomada na aba.
+- [x] 11.2 · [02.01](courses/data-engineering/2026.12/02.01/pt.md) e [03.01](courses/data-engineering/2026.12/03.01/pt.md) com dez aquecimentos, oito desafios e duas práticas extras. Execução real de Python e SQL nos dois idiomas, entradas alternativas, respostas fixas, erro de caminho, tipos e chaves. As tentativas dos editores das oficinas ficam separadas por idioma.
+- [x] 11.3 · [P05](courses/data-engineering/2026.12/P05/pt.md) com simulação sem interpretador, [kit leve](docs/field/light/PT.md), histórico por evento, conferência do relatório Python, auditoria SQL e registro de plantão. Nove pontos de interrupção. No caso de referência, 21 tentativas, saldo 140 e um conflito. A justificativa exige revisão humana.
+
+A etapa 11 cobre a prévia local. O portal continua atendendo pelas rotas atuais. A comparação automática cobre os códigos iniciais e comportamentos testados. A revisão com alunos e a promoção seguem nas etapas 8 e 14. O [plano de lotes](MOTOR.md#conversão-das-12-áreas) mantém os pré-requisitos da grade completa.
+
+### 12 · Progresso independente e contas
+
+- [x] 12.1 · [Caderno por perfil, curso e edição](framework/progress.mjs) com posição por atividade, acertos cumulativos, revisão, rascunhos PT/EN e backup por edição. O [adaptador](tools/courses/tracking.mjs) aceita o backup antigo só em Engenharia de Dados 2026.12 e mantém o P01 do portal separado da prática de conciliação. O [perfil do portal](docs/profile.js) separa 66 aulas e 12 projetos essenciais das oito opcionais.
+- [x] 12.2 · [Contratos](tools/courses/check-progress.mjs) e [teste no Chromium](tools/sql-web/course-progress.mjs). Duas abas, dois perfis fictícios, duas edições, outro curso com a mesma aula, edição simultânea, falha de gravação com nova tentativa, restauração integral e exclusão isolada. Para visitantes, apenas estado efêmero. A [prévia local](http://127.0.0.1:19487/?etapa=12#/pt/data-engineering/2026.12/01.01) usa dados de teste.
+- [x] 12.3 · [Ensaio local](tools/architecture/sql-connect/course_emulators.py) com Auth, PostgreSQL, SQL Connect e Firestore. A [medição](MOTOR.md#ensaio-local-de-progresso) cobre três destinos, recusa de acesso cruzado e de versão incorreta, cancelamento com retenção e exclusão seletiva. O documento de teste é um resumo da 01.01. Os rascunhos ficam no navegador.
+
+A etapa 12 encerra o ensaio local. A prévia ainda não sincroniza várias ofertas entre aparelhos reais. **A abertura do piloto continua condicionada a 1.4.** Nenhum provedor, conector ou regra remota foi alterado.
+
+### 13 · Catálogo e navegação
+
+- [x] 13.1 · [Cursos, ficha e Meu aprendizado](framework/catalog.mjs) no motor local em PT e EN. O [teste no Chromium](tools/sql-web/course-catalog.mjs) verificou duas contas fictícias, dois cursos, duas edições de Engenharia, retomada da atividade menos recente, revisões, busca por tipo e curso e histórico preservado ao praticar SQL e Python fora do curso.
+- [x] 13.2 · [Abertura sob demanda](MOTOR.md#medição-da-etapa-13). A entrada do Laboratório no portal caiu de 115 para 55 requisições. No motor, Cursos e Laboratório mantiveram 25 com uma, duas e 16 ofertas simuladas. Os testes do portal cobriram as 86 unidades, o plano semanal, as seis trilhas e o índice dos 61 módulos em PT e EN.
+- [x] 13.2a · [Biblioteca de materiais](library/README.md) separada de Cursos na prévia local. Busca por título e assunto, filtro por formato, links apenas para as pastas dos quatro cursos em notebooks no GitHub em PT e EN e guia em Markdown. A Biblioteca não exibe índices de aulas. As seis trilhas ficam em Cursos. O [teste de navegação](tools/sql-web/course-catalog.mjs) confere os links, o download e a separação do progresso.
+- [x] 13.2b · [Busca sob demanda](framework/search.mjs) na prévia local em PT e EN. O campo inicial abre sobre a página atual. A busca consulta o índice em partes e exibe até oito resultados por vez. O seletor ilustrado dos três temas voltou ao cabeçalho. [Testes de navegador](tools/sql-web/course-catalog.mjs) cobrem o carregamento, os filtros, a paginação, a volta à busca e a recuperação após falha de rede.
+- [ ] 13.3 · [Ensaio com participantes](PILOTO.md#descoberta-e-retomada-em-mais-de-um-curso) preparado. A automação verificou busca por teclado, axe, larguras de 320 a 1.220 px, barras de progresso e os três temas. Faltam a observação com alunos, a leitura por tecnologia assistiva e o zoom nativo.
+
+A [prévia multicurso](tools/courses/README.md#testar-o-catálogo) mantém os exemplos de teste separados do catálogo padrão. O catálogo local reúne Engenharia de Dados, Lógica de programação e pensamento computacional, Primeiros passos com Python, Python — Fundamentos da linguagem e Python para dados. A publicação e a integração das contas reais com o motor seguem pendentes.
+
+### 14 · Conversão, custos e publicação
+
+- [x] 14.1 · [Conversão local das 12 áreas](MOTOR.md#conversão-das-12-áreas). A edição reúne 66 aulas essenciais, oito opcionais e 12 projetos. As quatro unidades guiadas mantêm os blocos próprios. A [comparação com o portal](tools/sql-web/course-workshops.mjs) cobre as 82 oficinas restantes em PT e EN, com 656 etapas, textos, códigos iniciais, controles e links de download. P01 é o projeto de entregas e X01 guarda a conciliação em separado.
+- [x] 14.2 · [Ensaio local do pacote estático e da reversão](tools/sql-web/course-rehearsal.mjs). Verificar carga por área, execução de Python e SQL, isolamento e exclusão de checkpoints, kits, retomada e falha de carregamento. O ensaio de visitante exclui a galeria, rascunhos de autoria e ofertas fictícias. Sem serviço externo ou alteração de infraestrutura.
+- [ ] 14.3 · Decidir a publicação após 8.5 e 13.3. Revisar com participantes a sequência, os critérios abertos e a navegação assistiva. Repetir as medições no destino escolhido e verificar os consumidores das rotas e arquivos de referência antes de retirar qualquer implementação.
+
+### 15 · Segunda oferta interativa
+
+- [x] 15.1 · [Primeiros passos com Python](courses/python-for-data/2026.12/course.json) em português e inglês, do primeiro programa ao fechamento de uma rede de doações. São 15 aulas e três projetos, com dados sintéticos próprios, 73 etapas e pré-requisitos internos. A área 02 de Engenharia de Dados permanece no curso original.
+- [x] 15.2 · [Autoria e critérios](MOTOR.md#primeiros-passos-com-python) com os componentes existentes. O [teste da oficina de Python](tools/sql-web/course-python.mjs) percorre as etapas nos dois idiomas, executa os 36 programas no navegador, verifica erros e casos alternativos e confere retomada e isolamento de perfil. Repetidas as verificações da grade de Engenharia de Dados e do catálogo.
+- [ ] 15.3 · [Revisão com iniciantes e segunda autoria](PILOTO.md#primeiros-passos-com-python). Conferir o tempo real, a clareza das pistas, a transferência para outro arquivo e o recado final. Registrar a revisão editorial independente antes de aprovar a edição para publicação.
+
+### 16 · Lógica de programação e pensamento computacional
+
+- [x] 16.1 · [Planejamento dos três cursos](FORMACAO.md) com entradas, exercícios, projetos, rubrica, sequência de autoria e limites do ambiente local. A oferta da etapa 15 passou a ser uma oficina opcional. O identificador e os registros da edição permanecem os mesmos.
+- [x] 16.2 · [Bancada de decisões](framework/components/logic.mjs) e [modelo](framework/components/logic-model.mjs) com memória, avanço e retorno, teste de mesa, edição de regras e primeira divergência. O [teste local](tools/courses/check-logic.mjs) verifica 15.600 execuções, soluções alternativas, saldo e entradas de autoria inválidas. O percurso da fila é definido pelo simulador.
+- [x] 16.3 · [Prévia L01 a L04](courses/logic/2026.12/course.json) com 12 aulas, quatro projetos e oito laboratórios editáveis no catálogo. O [teste no Chromium](tools/sql-web/course-logic.mjs) percorreu 96 etapas em PT e EN, verificou as respostas, a recuperação de rascunhos e o isolamento entre perfis. A inspeção automática de acessibilidade cobriu a bancada de P02 em três temas a 320 e 1150 px. O texto livre dos projetos exige avaliação humana.
+- [x] 16.4 · [L05 e projeto de armários](FORMACAO.md#l05--do-papel-ao-programa--3-h-15-min) em PT e EN. O [editor](framework/components/algorithm.mjs) permite atribuir, decidir, repetir e devolver uma resposta. O [teste do motor](tools/courses/check-algorithm.mjs) cobriu 5.610 casos, ciclos, limite de 120 instruções e uma solução alternativa. O [teste no Chromium](tools/sql-web/course-algorithm.mjs) montou P05 do zero, verificou reservas sucessivas, retomada por perfil, teclado, telas pequenas e três temas. A [comparação de passagens](tools/sql-web/course-watch.mjs) confirmou pausa automática, mudança da posição após corrigir o laço e download do pseudocódigo nos dois idiomas. A prévia usa perfis locais. A explicação do projeto e o uso por iniciantes aguardam revisão em 16.6.
+- [x] 16.5 · [L06 e projeto de devoluções](FORMACAO.md#l06--coleções-e-estratégias-de-resolução-de-problemas--3-h-20-min) em PT e EN. A [estante](framework/components/collection.mjs) compara buscas, distingue consultas ao índice e preserva a ordem original. O [balcão](framework/components/return-desk.mjs) reúne dois turnos e uma tarefa de transferência com texto livre, prática adicional e exportação. O [teste do modelo](tools/courses/check-collections.mjs) percorreu 9.841 sequências. O [teste no Chromium](tools/sql-web/course-collections.mjs) verificou respostas, retomada, isolamento, downloads e acessibilidade automática em três temas. As explicações e a transferência sem ajuda aguardam avaliação humana.
+- [ ] 16.6 · [Piloto de Lógica](PILOTO.md#lógica-de-programação-e-pensamento-computacional), revisão independente das duas línguas e estimativas de tempo. Observar a leitura do estado, a montagem de P05 sem instruções prontas, a conferência de P06 e a transferência para um cenário inédito antes de decidir sobre publicação.
+  - [x] 16.6a · Preparação editorial em PT e EN. Revisadas as instruções sobre estado, fila, prateleira, repetição, reservas e índice. O [recálculo](tools/pilot/check-logic.mjs) conferiu números e ordem dos blocos nas 26 unidades, os seis projetos e duas variantes de transferência. As previsões de 110, 130, 130, 145, 195 e 200 minutos somam 15 h 10 min.
+  - [x] 16.6b · [Ensaio local](PILOTO.md#preparar-a-sessão-de-lógica) com `make logic-pilot`. O [teste no Chromium](tools/sql-web/logic-pilot.mjs) percorreu 156 etapas e 32 cartões em PT e EN a 320 px, com axe. Verificou consentimento, retomada, isolamento do guia, rubrica e consolidação de fichas fictícias. O ensaio por teclado cobre o saldo disponível no controle de passos, a restauração das regras e o foco ao editar a fila. `make course-check` passou com a edição em prévia.
+  - [ ] 16.6c · Um segundo autor resolve P01–P06, revisa as 26 unidades nos dois idiomas e confere as correções. Registrar a revisão por edição, sem respostas no repositório.
+  - [ ] 16.6d · Observar iniciantes, inclusive com teclado e leitor de tela. Conferir a transferência inédita, medir tempos de módulos completos e decidir se a edição está pronta para publicação.
+
+### 17 · Python — Fundamentos da linguagem
+
+- [x] 17.1 · [Python — Fundamentos da linguagem](courses/python-foundations/2026.12/course.json) em prévia local com diagnóstico, 12 aulas e um projeto de embarque. O [teste no Chromium](tools/sql-web/course-foundations.mjs) percorreu 78 etapas em PT e EN, com 14 programas por idioma e [104 saídas recalculadas](tools/courses/check-foundations.mjs). Conferiu erros, interrupção, editor vazio, duas políticas em rascunhos separados, download e perfis locais. As 9 h são estimativas. A revisão humana das explicações e a publicação continuam pendentes.
+- [x] 17.2 · [Coleções, funções e diagnóstico](FORMACAO.md#2--python--fundamentos-da-linguagem) em prévia local, PT e EN. F04 a F06 acrescentam 13 aulas, o [projeto de reservas](courses/python-foundations/2026.12/P05/pt.md) e 15 programas. A previsão de estudo chega a 21 h de F01 a F06. O [painel](framework/components/program.mjs) permite comparar referências, alternar escopos e localizar erros pelo traceback. A [conferência independente](tools/courses/check-foundations.mjs) cobre 218 resultados nos dois idiomas. O [teste de navegador](tools/sql-web/course-foundations.mjs) inclui preservação da entrada, chamadas independentes, troca de política e tratamento de erros. Faltam [revisão humana e observação com iniciantes](PILOTO.md#python--fundamentos-da-linguagem--f04-a-f06).
+- [x] 17.3 · [Arquivos, iteração e ambiente](FORMACAO.md#2--python--fundamentos-da-linguagem) em prévia local, PT e EN. F07 a F09 acrescentam 13 aulas, o [projeto de leitura incremental](courses/python-foundations/2026.12/P08/pt.md) e 14 programas. Os painéis mostram a codificação, as quebras e os registros efetivamente lidos. A [conferência](tools/courses/check-foundations.mjs) cobre 338 resultados em F01 a F09. O [kit de terminal](tools/courses/terminal.py) passou em duas pastas novas por idioma no Linux, sem rede. Pendem execução nativa no Windows e macOS e [observação com alunos](PILOTO.md#python--fundamentos-da-linguagem--f07-a-f09).
+- [ ] 17.4 · [Modelagem, testes e projeto de empréstimos](FORMACAO.md#2--python--fundamentos-da-linguagem) em prévia local.
+  - [x] 17.4a · F10 e F11 em PT e EN. Comparar funções e objetos, separar dois estoques e testar limites, falhas, datas, arquivos e mensagens de log.
+  - [x] 17.4b · [Projeto P12](courses/python-foundations/2026.12/P12/pt.md) com simulação de empréstimos, download dos arquivos de partida e do projeto do editor. [Reprodução automatizada](tools/courses/check-loans.py) da solução de referência em pasta limpa, com troca de política e falha proposital.
+  - [x] 17.4c · [Diagnóstico de saída](courses/python-foundations/2026.12/12.04/pt.md) em domínio novo com revisão orientada pelo erro. A prévia soma 51 aulas, quatro projetos e 57 programas em 12 módulos, com 46 h estimadas. Conferência de 466 resultados em PT e EN.
+  - [ ] 17.4d · [Revisão independente](PILOTO.md#python--fundamentos-da-linguagem--f10-a-f12). Executar a entrega de outra pessoa, observar a mudança de regra e a resolução do diagnóstico sem ajuda, revisar a linguagem com leitores dos dois idiomas e aferir a duração.
+
+### 18 · Python para dados
+
+**29/12/2026 · [Prévia local](http://127.0.0.1:19487/#/pt/courses/applied-python-data/2026.12)**. [Grade e projetos](FORMACAO.md#3--python-para-dados) · [Reproduzir os testes](tools/courses/README.md#conferir-python-para-dados). A estimativa de 54 h inclui prática no computador e entregas independentes.
+
+- [x] 18.1 · D01 a D04 em PT e EN. Contrato, arquivos, respostas locais, [retomada da coleta](courses/applied-python-data/2026.12/P03/pt.md), SQLite com parâmetros, rollback e conciliação de tarifas.
+- [x] 18.2 · D05 a D08. Definição do ambiente após teste no navegador. Exemplos reduzidos no editor e [kit local](tools/courses/bikes/pt.md) com NumPy, pandas, PyArrow, Parquet e Polars. Conferidos tipos, nulos, hora repetida, cardinalidade, compressão e paridade após ordenação.
+- [x] 18.3 · D09 a D11. Escala configurável, média por lotes desiguais, orçamento, threshold e revisão por chave. Simular perda antes da confirmação e comparar recuperação com reconstrução completa.
+- [ ] 18.4 · D12 e validação com leitores.
+  - [x] 18.4a · [Rede de bicicletas](courses/applied-python-data/2026.12/P12/pt.md). Histórico, cadastro SQLite, eventos paginados, lacunas, saída diária em Parquet, correção tardia, rejeição de órfão e replay. Conferência automática dos dois kits em pastas limpas, inclusive com recursos limitados no Linux.
+  - [x] 18.4b · 22 aulas e três projetos em dois idiomas. 160 saídas previstas verificadas no navegador. Testes de teclado, 320 px, três temas e acessibilidade dos painéis.
+  - [ ] 18.4c · [Piloto independente](PILOTO.md#python-para-dados--rede-de-bicicletas). Revisão humana PT/EN, nova entrega por outro autor, teste em computador modesto de um aluno e aferição das horas antes de publicar.
+
+As etapas 16 a 18 usam dados sintéticos, navegador e kits locais. Não provisionar serviços, acessar contas reais ou alterar projetos de nuvem para produzir ou conferir essas aulas.
+
+## Ciclo de qualidade e expansão · etapas 19 a 30
+
+O ponto de partida é a prévia com cinco ofertas, 211 unidades e 28 projetos. Este ciclo começa pela experiência de quem estuda. As etapas 19 a 21 estabelecem critérios e recursos para as revisões de 22 a 24. O trabalho local de continuidade da etapa 30 corre em paralelo. As pendências de 1 a 18 continuam abertas até terem evidência própria.
+
+**Escopo local.** Trabalhar com dados sintéticos, perfis fictícios, arquivos, bancos descartáveis e emuladores isolados. Manter o custo em R$ 0 e o Finco fora do escopo. Publicação, contas reais, mudanças remotas e faturamento exigem decisões separadas. As referências a testes com pessoas descrevem trabalho futuro.
+
+### 19 · Identidade pedagógica, linguagem e padrões de qualidade editorial
+
+- [x] 19.1 · O [guia editorial](docs/guia-editorial.md#como-uma-aula-do-open-data-deve-soar) acompanha um exemplo desde a previsão até uma mudança de contexto. O [roteiro de revisão](tools/courses/REVIEW.md) cobre decisões, pistas, diferenças entre ambientes e leitura independente em PT e EN.
+- [x] 19.2 · [Verificação editorial](tools/courses/check-editorial.mjs) incluída em `make check`. Nas cinco ofertas, por idioma, são 211 unidades, 138 escolhas e 313 casos com pista. A inspeção dos blocos nativos cobre 129 unidades. As 82 oficinas adaptadas são identificadas e precisam de revisão interna na etapa 29. A contagem não mede compreensão.
+- [x] 19.3 · Em relação a `e8b009d`, as 25 previsões de Python para dados deixaram de repetir parágrafos nas respostas incorretas. Doze ganharam uma terceira alternativa. As 80 pistas de cada idioma agora tratam dos casos específicos. A maior sequência binária alternada caiu de 25 para 2 em Python para dados e de 42 para 5 em Fundamentos. O projeto de reservas P05 recebeu cinco pistas distintas na última atividade.
+- [x] 19.4 · Aulas de referência na prévia local sobre [ausência de sinal](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/01.01), [máscaras](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/05.01), [plano de leitura](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/08.01), [relatório das nove](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/P12) e [objetos independentes](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/10.03). Os títulos das 25 unidades de Python para dados agora identificam a tarefa de cada passo.
+  - O [teste de navegador](tools/sql-web/course-bikes.mjs) percorreu todas as alternativas e conferiu 160 pistas e 160 saídas em PT e EN, com testes de 320 px, três temas e axe nos painéis. Os dois kits passaram em `python -B tools/courses/bikes.py --extended`. Em Fundamentos, o Chromium percorreu F04 a F12 e a conferência independente cobriu as 466 saídas. Passaram também `make lint-all check` e a inspeção local dos títulos em 320 px. A revisão integral do conteúdo segue em 22 e 23.
+  - Revisão transversal dos cinco cursos em português e inglês. Foram revistos trechos de explicação, enunciado ou orientação nas 129 unidades nativas e em cada uma das 82 oficinas de Engenharia de Dados. Em Fundamentos, 14 atividades ganharam mensagens de acerto específicas. O [guia editorial](docs/guia-editorial.md#quando-explicar-e-quando-esperar) e o [roteiro de revisão](tools/courses/REVIEW.md) tratam de como preservar a previsão do aluno. O motor aceita parágrafos de tamanhos e quantidades diferentes sem mudar a ordem das atividades. O verificador sinaliza mensagens de acerto repetidas entre editores Python.
+  - Conferência local em PT e EN no Chromium. Foram comparados os textos exibidos em 842 etapas nativas a 320 px com os textos compilados. As 656 etapas das oficinas foram comparadas com o portal, incluindo controles e links dos kits. A conferência de compreensão continua em 19.5.
+  - [Segunda rodada editorial, aula por aula](tools/courses/REVISAO-2026-12.md) · 29/12/2026. Cada uma das 211 unidades recebeu uma alteração de texto em PT e EN. A revisão incluiu 12 guias de prática, os dez aquecimentos de Python e SQL e as respostas das simulações. A explicação da fila original só aparece no fim e fica oculta quando o aluno modifica os grupos. O Chromium abriu os 422 links do índice e conferiu o destino de cada um. A comparação com `94e5b89` preservou as entradas, os programas iniciais e os resultados esperados dos blocos.
+- [ ] 19.5 · Revisão por outra pessoa nas duas línguas. Observar se o leitor explica a decisão e resolve uma mudança de regra sem ajuda. Cruzar as evidências com 8.4, 15.3, 16.6, 17.4d e 18.4c.
+
+### 20 · Expansão do framework de componentes didáticos
+
+- [x] 20.1 · A [galeria local](http://127.0.0.1:19487/#/pt/@blocks/table) passou de 19 para 29 componentes. Listas, trechos de código, comparações, tabelas com cabeçalhos e links internos usam o [formato de autoria](tools/courses/README.md#componentes-de-leitura-e-experimentação). O compilador confere os dois idiomas, a edição e a etapa de destino. O leitor usa elementos do DOM e aceita navegação por teclado.
+- [x] 20.2 · [Filtros e projeção](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/08.01/step-1), [JOIN](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/04.02/step-1), [referências na memória](http://127.0.0.1:19487/#/pt/python-foundations/2026.12/04.02/step-1) e [falha entre gravações](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/11.02/step-3). Cada painel tem entradas ajustáveis, restauração e resultado textual. No ensaio com as páginas 3, 5 e 1, repetir a primeira gravação produziu 12. Salvar o total e o cursor juntos preservou o resultado 9.
+- [x] 20.3 · Comparador livre com [Python](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/09.01/step-3) e [SQL no DuckDB](http://127.0.0.1:19487/#/pt/applied-python-data/2026.12/04.02/step-3). As versões rodam separadamente sob demanda. A primeira diferença ganha destaque visual e indicação textual. A exploração é temporária e não concede crédito.
+  - [Verificação dos modelos](tools/courses/check-learning.mjs) para entradas inválidas, referências, ausência de crédito e queda em todas as transições da amostra. O [teste de navegador](tools/sql-web/course-learning.mjs) conferiu os dez componentes em PT e EN com teclado, 320 px, três temas, axe, interrupção e restauração. O teste geral do motor abriu os 29 exemplos de cada idioma. Passaram também `make lint-all check`, progresso local, 160 casos de Python para dados e 114 casos de F04 a F06 no Chromium. A validação com leitores de tela reais e alunos segue pendente em 19.5 e 27.3.
+
+### 21 · Avaliações, competências, entregas e rubricas
+
+- [ ] 21.1 · Mapear os 28 projetos. Identificar quais pedem artefato, justificativa, reprodução ou revisão. Separar prática concluída, entrega pendente, entregue, autoavaliada e revisada. Preservar o progresso existente sem inventar entregas.
+- [ ] 21.2 · Criar blocos declarativos de resposta aberta, entrega e rubrica. Conferir evidências locais com consentimento, sem enviar arquivos pessoais. O tamanho do texto ou um clique em baixar, isoladamente, não comprovam domínio.
+- [ ] 21.3 · Distinguir prática assistida de resolução independente. Criar pistas graduais e novas tentativas com variações, testes de transferência e critérios por competência. Reproduzir os dois casos de P12 em que a prática sozinha encerra o projeto.
+
+### 22 · Reestruturação de Python para dados
+
+- [ ] 22.1 · Aprofundar D01–D04 com contratos escritos, leitura de arquivos imperfeitos, respostas parciais, simulação de API e consultas construídas pelo aluno. Conferir o projeto de retomada com uma página inédita.
+- [ ] 22.2 · Desdobrar D05–D08 em práticas progressivas com NumPy, pandas, PyArrow e Polars. Trabalhar índices, tipos, nulos, joins, janelas, fusos e planos. Avaliar cada biblioteca no navegador sob demanda. Manter o kit local testado e identificar onde o aluno precisa executar a biblioteca de fato.
+- [ ] 22.3 · Integrar D09–D12 com dois volumes, falhas, correção tardia e publicação diária. Confrontar saída esperada, evidência entregue e reconstrução independente nos três projetos. Reestimar a duração por atividade.
+
+### 23 · Revisão dos outros quatro cursos
+
+- [ ] 23.1 · Em Lógica, conferir a explicação das escolhas e a sequência de reservas. Na oficina introdutória, retirar gradualmente o código pronto até o aluno conseguir escrever o programa e o recado de entrega.
+- [ ] 23.2 · Em Fundamentos, preparar a passagem de uma função no navegador para arquivos, módulos, classes e testes no terminal. Pedir que o aluno reproduza e corrija um defeito em código de outra pessoa.
+- [ ] 23.3 · Em Engenharia de Dados, revisar os objetivos da etapa 3, as quatro aulas de autoconferência e a autonomia nas 12 áreas. Ampliar os exercícios de Git, SQL, infraestrutura e processamento distribuído. Distinguir simulação e laboratório executado.
+
+### 24 · Integração curricular e aproveitamento de conhecimentos
+
+- [ ] 24.1 · Explicar caminhos para quem nunca programou, para quem já usa Python e para quem chega pela Engenharia de Dados. Conectar diagnósticos, revisões opcionais e equivalências por competência.
+- [ ] 24.2 · Retomar um conceito em outro contexto com maior exigência. Testar caminhos com e sem a oficina opcional. Validar o aproveitamento com uma tarefa inédita e manter o histórico por edição.
+
+### 25 · Integração multicurso com contas e progresso
+
+- [ ] 25.1 · Ampliar o ensaio de 12.3 nos emuladores isolados para os cinco cursos. Validar matrícula e progresso por conta, curso e edição contra um catálogo autorizado no servidor. Preservar a decisão de manter PostgreSQL.
+- [ ] 25.2 · Exercitar conflitos, sincronização, restauração, exclusão seletiva e perda de confirmação. Verificar que visitante não persiste histórico e que conteúdo privado dos exercícios não entra no resumo. Projetar o consumo antes de qualquer piloto real.
+
+### 26 · Experiência do aluno e Meu aprendizado
+
+- [ ] 26.1 · Facilitar retomada, consulta às entregas, revisão espaçada e escolha do próximo exercício. Mostrar o que foi praticado, o que falta demonstrar e quais evidências sustentam a indicação.
+- [ ] 26.2 · Avaliar favoritos, anotações, histórico de laboratórios e modo de leitura. Conferir privacidade, teclado, celular e troca de idioma sem perder o ponto de estudo. Manter a Biblioteca exclusivamente para materiais.
+
+### 27 · Segurança, desempenho, acessibilidade e automação
+
+- [ ] 27.1 · Paginar o Laboratório e limitar a renderização. Medir requisições, bytes, elementos visíveis e tempo em catálogos de 1 a 200 ofertas. Garantir retorno aos filtros e à posição.
+- [ ] 27.2 · Ampliar proteção contra HTML dinâmico, lint e revisão de dependências, preservando os hashes dos kits. Preparar o ensaio de CI de 1.3a com isolamento e limite de tempo. Confirmar gratuidade antes de ativar.
+- [ ] 27.3 · Repetir testes de teclado, zoom nativo, tecnologias assistivas e compatibilidade dos kits. Registrar separadamente simulação local, teste nativo e observação com participantes.
+
+### 28 · Ferramentas de autoria e contribuição
+
+- [ ] 28.1 · Reduzir a preparação para autores. Declarar ilustrações, links, kits e testes versionados com validação no build. Evitar alterações no núcleo para cada novo curso.
+- [ ] 28.2 · Criar prévia de edição, galeria pesquisável, revisão de traduções e relatório de cobertura. Testar a criação e revisão de uma unidade por outro autor, sem instalar o ambiente de infraestrutura.
+
+### 29 · Unificação dos motores
+
+- [ ] 29.1 · Inventariar as 82 oficinas adaptadas. Migrar por família de interação, comparando conteúdo, controles, código, evidências, atalhos, links antigos e tamanho do carregamento nos dois idiomas.
+- [ ] 29.2 · Ensaiar migração de histórico, cópia de segurança e reversão. Conferir compatibilidade de rotas e consumidores antes de remover código. A promoção depende de 14.3.
+
+### 30 · Continuidade do PostgreSQL e preparação para produção
+
+- [ ] 30.1 · Em paralelo ao ciclo editorial, ensaiar exportação e restauração local com matrículas fictícias. Conferir chaves, permissões, contagens e isolamento em um PostgreSQL descartável. Registrar alternativas de continuidade sem faturamento.
+- [ ] 30.2 · Antes do fim estimado do teste em **27/03/2027**, revisar [o prazo do piloto](tools/architecture/sql-connect/README.md#prazo-do-piloto), a custódia das cópias e o destino das matrículas. Se não houver opção aprovada de custo zero, manter o piloto fechado e o acesso de visitantes.
+- [ ] 30.3 · Preparar a decisão de publicação com origem dedicada para contas, recuperação, suporte, privacidade e limites documentados. Manter os critérios H1–H4 e testar a reversão antes da abertura.
+
+## Histórico e critérios · progresso individual, matrículas e continuidade entre dispositivos
 
 **28/12/2026 · em desenvolvimento.** Aulas e laboratórios são abertos. Para personalizar o perfil e salvar progresso, é preciso entrar na conta. A prévia local usa contas fictícias. O [PostgreSQL do SQL Connect](tools/architecture/sql-connect/README.md) foi provisionado no teste Spark sem faturamento. O portal público continua sem acesso ao banco. O projeto mobile permanece fora do escopo.
 
@@ -14,7 +251,7 @@ Atualize este arquivo no mesmo commit da entrega. Ao fechar um item, registre a 
 
 - [x] F0 · Documentar arquitetura, isolamento, orçamento, migração, contingência e critérios de abertura.
 - [x] F1 · [Manifesto de 86 IDs](docs/grade/edition.js) comum a PT e EN. O [validador](tools/grade.cjs) verifica 66 aulas essenciais e 12 projetos até P12. Oito extensões têm acesso pelo percurso e seis ligações passaram de obrigatórias para recomendadas. Duração editorial com projetos de 3.450 a 6.400 minutos no essencial e 3.670 a 6.800 no completo. Ambos os documentos curriculares foram regenerados.
-- [x] F2 · [Resumo por perfil](docs/grade/notebook.js) no IndexedDB, quatro estágios, gravação atômica da pendência e alternativa em memória. Nenhuma abertura de página marca conclusão. O [teste no navegador](tools/sql-web/check-learning.mjs) cobre aula com código, projeto, 86 unidades em dois idiomas, duas instâncias do mesmo perfil, limite de espaço e falta de IndexedDB. Os rascunhos antigos continuam no armazenamento do visitante.
+- [x] F2 · [Resumo por perfil](docs/grade/notebook.js) no IndexedDB, quatro estágios, gravação atômica da pendência e alternativa em memória. Nenhuma abertura de página marca conclusão. O [teste no navegador](tools/sql-web/check-learning.mjs) cobre aula com código, projeto, 86 unidades em dois idiomas, duas instâncias do mesmo perfil, limite de espaço e falta de IndexedDB. Na candidata atual, os rascunhos do visitante ficam na aba.
 - [x] F3 · [Backup da conta](docs/progress.js) com prévia das marcações, confirmação, validação de edição e combinação pelo maior estágio. O visitante não tem histórico para importar ou exportar.
 - [x] F4 · [Meu aprendizado](docs/grade/learning.js) em PT e EN, com retomada, revisões, totais distintos de aulas, extensões e projetos, três temas e testes de 320 a 1.440 px. A suíte com Chromium verifica acessibilidade automatizada e ausência de contatos externos nesses fluxos.
 
@@ -103,6 +340,8 @@ Base inicial `dca5e92`.
 - [x] E2 · Validação local integrada em cinco grupos de navegador, incluindo a investigação das 8h17. Exercícios do IBGE e do Banco Mundial verificados com dados públicos e cópias locais.
 
 ## Publicação
+
+- [x] A versão para visitantes anterior a este ciclo foi publicada no [domínio da Intentus](https://opendata.intentus.dev/) a partir da mesma árvore de arquivos do PR 13. O certificado foi validado e as páginas de entrada e de aprendizagem abriram em PT e EN. As melhorias deste ciclo permanecem locais até nova publicação.
 
 - [x] Preparar a [candidata para visitantes](https://marquesantero.github.io/opendata/rc/#/pt/home) separada da raiz estável. Conferir os arquivos do Git, a política de conexão, os caminhos relativos, a troca de origem e os kits em PT e EN.
 - [x] Exercitar a [continuidade sem SQL](tools/architecture/sql-connect/README.md#ensaio-sem-postgresql) nos emuladores. Testar duas sessões, bloqueio de conta sem convite e falha de rede. Conferir a janela privada também depois da renovação do token.

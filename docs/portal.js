@@ -35,7 +35,7 @@ function catalog(){
  const p={}
  const add=(k,parent,title,summary,keys='',related=[],ex='')=>p[k]={parent,title,summary,keys,related,ex}
  add('lab',null,t('Laboratório','Lab'),t('Descubra por que uma venda foi contada duas vezes ou faça consultas com dados públicos.','Find out why a sale was counted twice or query public datasets.'),'',['join','money','replay'])
- add('courses',null,t('Cursos','Courses'),t('Abra os notebooks no Databricks para executar exemplos, resolver exercícios e conferir as soluções.','Open the notebooks in Databricks to run examples, try exercises and check your answers.'),'',['model','quality','ingest','sql'])
+ add('courses',null,'Notebooks',t('Abra os notebooks no Databricks para executar exemplos, resolver exercícios e conferir as soluções.','Open the notebooks in Databricks to run examples, try exercises and check your answers.'),'',['model','quality','ingest','sql'])
  add('grain','base',t('O que uma linha representa?','What does one row represent?'),t('Uma linha pode ser um pedido inteiro ou só um item dele. Essa diferença define a granularidade.','A row can stand for an entire order or one of its items. This is the grain of the data.'),'grain granularidade chave cardinalidade',['join','model'],t('Imagine um pedido de R$ 120 com dois itens. Na tabela de pedidos, o código 1001 aparece uma vez. Na tabela de itens, aparece duas. Para somar a receita, você precisa contar o total de cada pedido uma única vez.','Imagine a $120 order with two items. Order 1001 appears once in the orders table and twice in the items table. For revenue, count each order total exactly once.'))
  add('check','base',t('Conciliação por chave','Reconciliation by key'),t('Como verificar se o dinheiro foi registrado no pedido certo?','How can you tell whether each payment was credited to the right order?'),'qualidade reconciliation conciliacao',['money','quality'],t('Compare primeiro quais pedidos aparecem em cada fonte. Depois, confira o valor por pedido. Se um recebeu R$ 10 a mais e outro R$ 10 a menos, a soma geral esconde as duas divergências.','First compare the set of order IDs in each source. Then compare amounts per order. An extra $10 on one and a missing $10 on another cancel out in the total.'))
  add('repeat','base',t('Idempotência','Idempotency'),t('O que deve acontecer quando o mesmo lote chega duas vezes?','What should happen if the same batch arrives twice?'),'reprocessar reprocessamento duplicado replay backfill',['replay','ingest'],t('Uma operação idempotente produz o mesmo estado de negócio quando repetida com a mesma entrada. Um pagamento reenviado deve contar só uma vez. Para isso, precisamos distinguir uma repetição de um novo pagamento legítimo.','Repeating an idempotent operation with the same input leaves the business state unchanged. A retried payment should count once. You need to distinguish a retry from a new payment.'))
@@ -59,9 +59,9 @@ function catalog(){
  p.base.related.unshift('grade','learning','map')
  return p
 }
-function rows(keys,step=false,compact=false){
+function rows(keys,step=false){
  const p=catalog()
- return keys.map((k,i)=>`<a class="row" href="${url(k)}${step?"/"+id:""}">${step?'<span class="routebadge" aria-hidden="true">'+(i+1)+'</span>':''}<div>${step?'<small>'+t('Passo ','Step ')+(i+1)+'</small>':compact?'<small>'+(p[p[k].parent]?.title||'Open Data')+'</small>':''}<h3>${p[k].title}</h3>${compact?'':'<p>'+p[k].summary+'</p>'}</div>${arrow}</a>`).join('')
+ return keys.map((k,i)=>`<a class="row" href="${url(k)}${step?"/"+id:""}">${step?'<span class="routebadge" aria-hidden="true">'+(i+1)+'</span>':''}<div>${step?'<small>'+t('Passo ','Step ')+(i+1)+'</small>':''}<h3>${p[k].title}</h3><p>${p[k].summary}</p></div>${arrow}</a>`).join('')
 }
 const cta=(k,title)=>`<a class="btn" href="${url(k)}">${title}${arrow}</a>`
 const title=s=>'<div class="titles"><h2>'+s+'</h2></div>'
@@ -70,34 +70,8 @@ function hero(){
  return `<section class="hero"><div class="copy"><span class="live">${id==='home'?t('Experimento em destaque','Featured experiment'):t('Simulação de um JOIN','JOIN simulation')}</span><h1>${d.title}</h1><p>${d.summary}</p>${id==='home'?cta('join',t('Investigar o caso','Investigate the case')):cta('grain',t('O que é granularidade?','What is data grain?'))}</div>
  <div class="scene" aria-live="polite">${diagram()}<div class="switch" aria-label="JOIN"><button data-join="0" aria-pressed="${!joined}">${t('Antes do JOIN','Before the JOIN')}</button><button data-join="1" aria-pressed="${joined}">${t('Depois do JOIN','After the JOIN')}</button></div></div></section>`
 }
-function themeControl(){
- const label=t('Escolher tema','Choose theme')
- const choices=[
-  ['light',t('Claro','Light'),'#ade0e6','#479fa9','#17505b',
-   '<circle cx="15" cy="13" r="8" fill="#fff6da"/><circle cx="15" cy="13" r="6" fill="#ffb02b"/><path d="M29 12q3-2 5 1 0-3 4-4m1-3q2-1 3 1 0-2 2-2" fill="none" stroke="#204452" stroke-width="1.5"/>'],
-  ['dark',t('Escuro','Dark'),'#35313b','#665651','#231e20',
-   '<path fill="#ffebbc" d="M40 5a9 9 0 1 0 6 12q-11 1-6-12ZM12 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1Zm10 5 1 2 2 1-2 .5-1 2-1-2-2-.5 2-1Z"/>'],
-  ['pink',t('Rosa','Pink'),'#ffc3d5','#de7797','#90335e',
-   '<circle cx="27" cy="17" r="10" fill="#fff0c6"/><path d="M7 13h14m13 2h14M16 9h8" stroke="#fff7ee" stroke-width="1.6" stroke-linecap="round"/>']
- ]
- const options=choices.map(([key,name,sky,sea,coast,detail])=>`<button type="button" data-choice-theme="${key}">
-  <svg viewBox="0 0 54 30" aria-hidden="true">
-   <rect x="1" y="1" width="52" height="28" rx="14" fill="${sky}" stroke="var(--control)" stroke-width="1.2"/>
-   ${detail}
-   <path fill="${sea}" d="M3 19q10-6 18-1t15 0q7-5 15 0Q48 28 39 28H15Q6 28 3 19Z"/>
-   <path fill="${coast}" d="M6 22q8-4 15 0t15 0q8-4 13-1Q45 28 39 28H15Q9 28 6 22Z"/>
-  </svg>${name}</button>`).join('')
- return `<details class="themeSwitch"><summary data-label="${label}"><svg aria-hidden="true"></svg></summary>
-  <div class="themeChoices" role="group" aria-label="${label}">${options}</div></details>`
-}
-function closeThemes(restoreFocus=false){
- const menu=document.querySelector('.themeSwitch[open]')
- if(!menu)return
- menu.open=false
- if(restoreFocus)menu.querySelector('summary').focus({preventScroll:true})
-}
 function home(p){
- const subtitles=[t('Escolha uma trilha ou siga a grade completa.','Choose a learning path or follow the full curriculum.'),t('Execute código e teste soluções no navegador.','Run code and test your ideas in the browser.'),t('Consulte conceitos e encontre cursos e notebooks.','Look up concepts, courses and notebooks.'),t('Veja exemplos em Python, PostgreSQL, Spark e Databricks.','See examples in Python, PostgreSQL, Spark and Databricks.')]
+ const subtitles=[t('Escolha uma trilha ou siga a grade completa.','Choose a learning path or follow the full curriculum.'),t('Execute código e teste soluções no navegador.','Run code and test your ideas in the browser.'),t('Consulte conceitos e notebooks.','Browse concepts and notebooks.'),t('Veja exemplos em Python, PostgreSQL, Spark e Databricks.','See examples in Python, PostgreSQL, Spark and Databricks.')]
  return hero()+ '<div class="entryLesson"><div class="coastPanel">'+coast()+'</div><span>'+t('É sua primeira aula?','First lesson?')+'</span><a href="'+courseLink('01.01')+'">'+t('Comece com duas compras na loja Farol','Start with two purchases at Farol')+' →</a></div>' +'<div class="shelf">'+topKeys.map((k,i)=>`<a class="tile" href="${url(k)}">${icon(i)}${arrow}<h3>${p[k].title}</h3><p>${subtitles[i]}</p></a>`).join('')+'</div>'+title(t('Por onde começar?','Where should I start?'))+rows(['start','grade','map'])
 }
 function quiz(k){
@@ -132,9 +106,16 @@ function trackGuide(p){
  const list=tracks[activeTrack][6],i=list.indexOf(id),k=list[i+1]
  return '<div class="guide"><a href="'+url(activeTrack)+'">'+p[activeTrack].title+' · '+t('Etapa ','Step ')+(i+1)+' / '+list.length+'</a><div class="steps">'+list.map((x,j)=>'<a href="'+url(x)+'/'+activeTrack+'" '+(i===j?'aria-current="step"':'')+'>'+p[x].title+'</a>').join('')+'</div>'+(k?'<a class="btn" href="'+url(k)+'/'+activeTrack+'">'+t('Continuar','Continue')+arrow+'</a>':'<b>'+t('Para concluir, responda com suas palavras','To finish, explain in your own words')+'</b><p>'+tracks[activeTrack][7+lang]+'</p>'+cta('base',t('Ver outras trilhas','View other paths')))+'</div>'
 }
-function courseIndex(k){
- const x=modulesByCourse[k]
- return '<details class="modules" '+(location.hash.split('/')[3]?.startsWith('m')?'open':'')+'><summary>'+t('Ver os ','Browse all ')+x.modules.length+t(' módulos',' modules')+'</summary><p>'+t('Use o número do módulo para encontrá-lo no notebook. Os links abrem aulas relacionadas aqui no portal.','Find each module by number in the notebook. The links open related lessons here.')+'</p>'+x.modules.map(m=>'<div id="m'+m[0]+'"><b>'+m[0]+' · '+m[lang+1]+'</b><a href="'+courseLink(Study.companion(k,m[0]))+'">'+t('Rever ','Review ')+Study.companion(k,m[0])+' ↗</a></div>').join('')+'</details>'
+// An old lesson or search bookmark may cite one section of the file.
+function showNotebookReference(k,anchor){
+ const section=modulesByCourse[k].modules.find(m=>'m'+m[0]===anchor)
+ if(!section)return
+ const label=document.createElement('b')
+ label.id=anchor
+ label.textContent=section[0]+' · '+section[lang+1]
+ const citation=document.createElement('p')
+ citation.append(t('No notebook · ','In the notebook · '),label)
+ main.querySelector('.topic').prepend(citation)
 }
 function sample(k){
  const a=toolsByTopic[k]
@@ -146,10 +127,12 @@ function inside(p){
  const crumb=crumbs(p)
  const labels={sql:t('Avançado','Advanced'),quality:t('Intermediário a avançado','Intermediate to advanced'),model:t('SQL intermediário','Intermediate SQL'),ingest:'SQL · PySpark'}
  const index=topKeys.indexOf(sectionOf(id,p))
- const head=(course?'<div class="pill">Databricks · '+t('Curso complementar','Optional course')+' · '+labels[id]+'</div>':'')+'<h1>'+d.title+'</h1><p class="lead">'+d.summary+'</p>'
- const panel=d.ex?`<section class="topic"><h2>${course?t('Por onde começar','Getting started'):toolsByTopic[id]?t('No seu ambiente','In your environment'):t('Um exemplo','An example')}</h2><p>${d.ex}</p>${sample(id)}${course?`<a class="btn" href="${git()}/tree/main/${course[lang]}/" target="_blank" rel="noopener">${t('Abrir curso no GitHub','Open course on GitHub')} ↗</a>`:''}</section>`:''
+ const head=(course?'<div class="pill">Databricks · Notebook · '+labels[id]+'</div>':'')+'<h1>'+d.title+'</h1><p class="lead">'+d.summary+'</p>'
+ const panel=d.ex?`<section class="topic"><h2>${course?t('Arquivos e instruções','Files and instructions'):toolsByTopic[id]?t('No seu ambiente','In your environment'):t('Um exemplo','An example')}</h2><p>${d.ex}</p>${sample(id)}${course?`<a class="btn" href="${git()}/tree/main/${course[lang]}/" target="_blank" rel="noopener noreferrer">${t('Pasta do curso no GitHub','Course folder on GitHub')} ↗</a>`:''}</section>`:''
  const db=id==='db'?'<div class="topic"><h2>'+t('Primeira execução','First run')+'</h2><p>'+t('Leia o guia do curso antes de importar o notebook. Use um schema separado para os exercícios que criam tabelas. Se o desafio é reprocessar arquivos, comece por Ingestão.','Read the course guide before importing the notebook. Use a separate schema for exercises that create tables. Start with Ingestion if you need to replay files.')+'</p></div>':''
- return crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+panel+db+(id==='lab'?SqlCourse.hub()+IngestCourse.hub()+ProcessUI.hub()+OpsUI.hub()+QualityUI.hub()+SecurityUI.hub()+CloudUI.hub()+ArchUI.hub()+ProductUI.hub():'')+(id==='map'?fieldMap(p):'')+(course?courseIndex(id):'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
+ const sheet=crumb+(id==='join'?hero():'')+'<section class="sheet" style="--tone:'+tones[index]+'">'+(id==='join'?'':'<div class="sectioncover"><div>'+head+'</div>'+icon(index)+'</div>')+panel
+ if(course)return sheet+'</section>'
+ return sheet+db+(id==='lab'?labDirectory():'')+(id==='map'?fieldMap(p):'')+(d.parent==='lab'?quiz(id):'')+trackGuide(p)+(d.related.length&&d.parent&&!tracks[id]&&!['concepts','courses'].includes(id)?title(t('Sobre o mesmo assunto','Related topics')):'')+rows(d.related,!!tracks[id])+'</section>'
 }
 let loaded=false
 const scripts=new Map(),readyAreas=new Set()
@@ -158,7 +141,8 @@ const workshopIllustrations=['','oficina','arquivo','arquivo','porto','central',
 function workshopFiles(area){
  const names=[...$('#workshops').content.querySelectorAll('script')].map(s=>s.getAttribute('src'))
  if(!area)return names
- const include=new Set(['assets/'+workshopIllustrations[area-1]+'.js'])
+ if(area==='lab')return names.filter(src=>['assets/zip.js','grade/directory.js','field/light/lab.js'].includes(src))
+ const include=new Set(['grade/cases.js','grade/field.js','grade/basics.js','assets/'+workshopIllustrations[area-1]+'.js'])
  const dirs=new Set([workshopDirs[area-1]])
  if(area>=2){include.add('runtime-cache.js');include.add('aulas/dados.js')}
  if(area<=4)include.add('assets/basket.js')
@@ -166,8 +150,9 @@ function workshopFiles(area){
  if(area===4)dirs.add('sql')
  if(area>=5){
   // All later workshops use the ingestion desk and the shared SQL table renderer.
-  for(const file of ['assets/zip','field/cluster/report','field/porto/report','python/runner','sql/files','sql/runner','sql/ui','ingest/data','ingest/engine','ingest/lessons','ingest/ui'])include.add(file+'.js')
+  for(const file of ['assets/zip','field/light/lab','field/cluster/report','field/porto/report','python/runner','sql/files','sql/runner','sql/ui','ingest/data','ingest/engine','ingest/lessons','ingest/ui'])include.add(file+'.js')
  }
+ if(area===8)include.add('grade/incident.js')
  if(area===7)include.add('processing/engine.js')
  if(area===12)for(const file of ['trust/data','trust/engine','arch/engine'])include.add(file+'.js')
  return names.filter(src=>include.has(src)||dirs.has(src.split('/')[0]))
@@ -196,35 +181,56 @@ function render(){
  document.documentElement.lang=t('pt-BR','en-US')
  document.querySelector('meta[name="description"]').content=t('Aprenda engenharia de dados com 12 projetos, aulas em português e inglês e laboratórios de Python e SQL no navegador.','Learn data engineering with 12 projects, lessons in English and Portuguese, and hands-on Python and SQL labs in your browser.')
  document.title=(p[id]?.title||t('Engenharia de dados','Data engineering'))+' · Open Data'
- $('header').innerHTML=`<a class="logo" href="${url('home')}">${logo}Open Data</a><nav>${topKeys.map(i=>`<a href="${url(i)}" class="${sectionOf(id,p)===i?'current':''}">${p[i].title}</a>`).join('')}</nav><div class="tools"><a class="journalLink" href="${url('learning')}" aria-label="${p.learning.title}" title="${p.learning.title}" ${id==='learning'?'aria-current="page"':''}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18M11 3v9l3-2 3 2V3"/></svg><span>${p.learning.title}</span></a><button class="search" aria-label="${t('Buscar','Search')}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.3" cy="8.3" r="6.5"/><path d="m13.2 13.2 5 5"/></svg><span>${t('Buscar','Search')}</span><kbd>/</kbd></button>${themeControl()}<div class="lang"><button data-lang="pt" aria-label="Português" aria-pressed="${!lang}">PT</button><button data-lang="en" aria-label="English" aria-pressed="${!!lang}">EN</button></div><div class="profile"></div></div>`
+ $('header').innerHTML=`<a class="logo" href="${url('home')}">${logo}Open Data</a><nav>${topKeys.map(i=>`<a href="${url(i)}" class="${sectionOf(id,p)===i?'current':''}">${p[i].title}</a>`).join('')}</nav><div class="tools"><a class="journalLink" href="${url('learning')}" aria-label="${p.learning.title}" title="${p.learning.title}" ${id==='learning'?'aria-current="page"':''}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18M11 3v9l3-2 3 2V3"/></svg><span>${p.learning.title}</span></a><button class="search" aria-label="${t('Buscar','Search')}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.3" cy="8.3" r="6.5"/><path d="m13.2 13.2 5 5"/></svg><span>${t('Buscar','Search')}</span><kbd>/</kbd></button>${appearance.control(t)}<div class="lang"><button data-lang="pt" aria-label="Português" aria-pressed="${!lang}">PT</button><button data-lang="en" aria-label="English" aria-pressed="${!!lang}">EN</button></div><div class="profile"></div></div>`
  Profile.mount()
  appearance.apply()
  $('.skip').textContent=t('Pular para o conteúdo','Skip to content')
  modal.setAttribute('aria-label',t('Buscar no portal','Search the portal'))
- const area=id==='grade'?outline.findIndex(a=>a.units.includes(findUnit(path)))+1:0
- if(!loaded&&(id==='lab'||(area&&!readyAreas.has(area)))){
+ const area=id==='grade'&&areaFor(path)?areaFor(path).index+1:0
+ const workshop=id==='lab'?'lab':area
+ if(!loaded&&workshop&&!readyAreas.has(workshop)){
   const route=location.hash
   main.textContent=t('Abrindo a atividade…','Opening activity…')
-  return loadWorkshops(area).then(()=>{if(location.hash===route){render();position();announce()}},()=>{if(location.hash===route)loadError()})
+  return loadWorkshops(workshop).then(()=>{if(location.hash===route){render();position();announce()}},()=>{if(location.hash===route)loadError()})
  }
  main.innerHTML=id==='home'?home(p):id==='grade'?gradePage(p):id==='learning'?Learning.page():inside(p)
+ if(Object.hasOwn(paths,id)&&path)showNotebookReference(id,path)
+ if(id==='grade'&&area&&!location.hash.split('/')[4])Study.mountReferences(path,p)
  if(loaded||readyAreas.size){
   if(typeof PythonCourse!=='undefined')PythonCourse.mount()
   if(typeof SqlCourse!=='undefined')SqlCourse.mount()
   if(typeof IngestCourse!=='undefined')IngestCourse.mount()
-  if(id==="grade")Basics.mount(path)
-  if(id==="grade")Review.mount(path)
-  if(id==="grade")Field.mount(path)
+  if(area)Basics.mount(path)
+  if(area)Review.mount(path)
+  if(id==="lab")LabAccess.mount(main.querySelector(".sheet"))
+  if(area)Field.mount(path)
   if(id==="grade"&&path==="08.06")Incident.mount()
  }
- if(id==='grade'&&findUnit(path))document.title=unitText(findUnit(path))[0]+' · Open Data'
+ if(id==='grade'&&!findUnit(path))Study.mountPlan()
+ if(area){
+  const [title,description]=unitText(findUnit(path))
+  document.title=title+' · Open Data'
+  document.querySelector('meta[name="description"]').content=description
+ }
  $('.foot').innerHTML='<div>Open Data · '+t('Engenharia de dados','Data engineering')+'</div><div class="inline"><a href="'+portalRepo+'/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">'+t('Contribuir','Contribute')+' ↗</a><a href="'+portalRepo+'" target="_blank" rel="noopener">GitHub ↗</a></div>'
+ const platform=document.documentElement.dataset.platform
+ if(platform){
+  const group=$('.foot .inline')
+  for(const [page,label] of [['terms',t('Termos de uso','Terms of use')],['privacy',t('Privacidade','Privacy')],['licenses',t('Licenças','Licenses')]]){
+   const item=document.createElement('a')
+   item.textContent=label
+   item.href=platform+url(page)
+   group.append(item)
+  }
+ }
  Progress.mount($('.foot'))
  Learning.mount()
  if(id==='grade'&&path==='11.05')Outage.mount()
  input.placeholder=t('Buscar aulas, temas ou comandos','Search lessons, topics or commands');input.setAttribute('aria-label',input.placeholder);$('.bar button').setAttribute('aria-label',t('Fechar','Close'))
 }
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+// Only the fixed SVG is parsed here. Result text is plain text, even for imported titles.
+const searchArrow=new DOMParser().parseFromString(arrow,'text/html').body.firstElementChild
 function results(){
  const query=norm(input.value.trim())
  if(!query){
@@ -235,13 +241,34 @@ function results(){
  const p=catalog()
  const words=query.split(/\s+/).filter(w=>!['a','o','de','do','da','the','my','minha'].includes(w))
  if(!words.length)words.push(query)
- const planned=words[0]?fields.filter(a=>words.every(w=>norm(a.slice(1,7).join(' ')).includes(w))).map(a=>'<a class="row" href="'+url('map')+'/area-'+a[0]+'"><div><small>'+t('Mapa da formação','Curriculum map')+'</small><h3>'+a[lang+1]+'</h3></div>'+arrow+'</a>').join(''):''
- const matches=words[0]?Object.entries(modulesByCourse).flatMap(([key,d])=>d.modules.filter(m=>words.every(w=>norm(m[1]+' '+m[2]).includes(w))).map(m=>'<a class="row" href="'+url(key)+'/m'+m[0]+'"><div><small>'+p[key].title+'</small><h3>'+m[0]+' · '+m[1+lang]+'</h3></div>'+arrow+'</a>')).join(''):''
  const keys=Object.keys(p).filter(k=>words.every(w=>norm([p[k].title,p[k].summary,p[k].keys,p[k].ex,p[k].parent==='courses'?'curso course':'',p[k].parent==='base'?'trilha path':''].join(' ')).includes(w)))
  const score=k=>{const name=norm(p[k].title);return name===query?3:name.startsWith(query)?2:name.includes(query)?1:0}
  if(query)keys.sort((a,b)=>score(b)-score(a))
- $('.results').innerHTML=rows(keys,false,true)+matches+searchGrade(words)+planned||t('Nenhum resultado. Tente outro termo ou o número da aula.','No results. Try a different keyword or a lesson number.')
- const count=$('.results').querySelectorAll('a').length
+ const rows=document.createDocumentFragment()
+ function result(href,label,name){
+  const row=document.createElement('a'),body=document.createElement('div')
+  const context=document.createElement('small'),heading=document.createElement('h3')
+  row.className='row'
+  row.href=href
+  context.textContent=label
+  heading.textContent=name
+  body.append(context,heading)
+  row.append(body,searchArrow.cloneNode(true))
+  rows.append(row)
+ }
+ for(const key of keys)result(url(key),p[p[key].parent]?.title||'Open Data',p[key].title)
+ for(const [key,d] of Object.entries(modulesByCourse))for(const m of d.modules){
+  if(words.every(w=>norm(m[1]+' '+m[2]).includes(w)))result(url(key)+'/m'+m[0],p[key].title,m[0]+' · '+m[1+lang])
+ }
+ for(const u of searchGrade(words)){
+  const kind=u.id.startsWith('P')?t('Projeto interativo','Interactive project'):t('Aula interativa','Interactive lesson')
+  result(courseLink(u.id),kind+' · '+u.id,unitText(u)[0])
+ }
+ for(const a of fields){
+  if(words.every(w=>norm(a.slice(1,7).join(' ')).includes(w)))result(url('map')+'/area-'+a[0],p.map.title,a[lang+1])
+ }
+ const count=rows.childElementCount
+ $('.results').replaceChildren(count?rows:t('Nenhum resultado. Tente outro termo ou o número da aula.','No results. Try a different keyword or a lesson number.'))
  $('.count').textContent=t(count===1?'1 resultado':count+' resultados',count===1?'1 result':count+' results')
 }
 document.addEventListener('toggle',e=>{
@@ -252,22 +279,18 @@ document.addEventListener('toggle',e=>{
 },true)
 function search(){input.value='';results();modal.showModal();input.focus()
 }
-document.addEventListener('focusin',e=>{if(!e.target.closest('.themeSwitch'))closeThemes()})
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return
  if(modal.open){e.preventDefault();modal.close()}
- else closeThemes(true)
 })
 input.oninput=results
 $('.bar').onsubmit=e=>{if(document.activeElement===input){e.preventDefault();$('.results a')?.click()}}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
- if(!e.target.closest('.themeSwitch'))closeThemes()
  if(e.target.closest('dialog a')){modal.close();if(e.target.closest('a').hash===location.hash)position()}
  if(!b)return
  if(b.dataset.ready)Study.answer(b)
  if(b.hasAttribute("data-print"))Teacher.print()
- if(b.dataset.choiceTheme){appearance.choose(b.dataset.choiceTheme);closeThemes(true)}
  if(b.classList.contains('search'))search()
  if(b.dataset.lang)location.hash='/'+b.dataset.lang+'/'+id+(location.hash.split('/').slice(3).map(x=>'/'+x).join(''))
  if(b.dataset.join){joined=!!Number(b.dataset.join);$('.scene>svg').outerHTML=diagram();document.querySelectorAll('[data-join]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}
@@ -276,13 +299,21 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='/'&&!e.target.closest('input,select,textarea,[contenteditable]')&&!modal.open&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search()}})
 function position(){
  const anchor=location.hash.split('/')[3]
+ if(id==='grade'&&anchor==='plan'){
+  const plan=main.querySelector('.studyPlan')
+  if(plan){plan.open=true;plan.scrollIntoView({block:'start'});return}
+ }
  if(id==='learning'&&anchor==='account'&&Profile.focusAccount())return
+ if(id==='grade'&&['labs','servers'].includes(location.hash.split('/')[4])){
+  const panel=main.querySelector('.labAccess')
+  if(panel){panel.scrollIntoView({block:'start'});return}
+ }
  if(id==='map'&&/^area-[a-z]+$/.test(anchor)){
   const part=document.getElementById(anchor)
   if(part){part.open=true;part.scrollIntoView({block:'center'});return}
  }
  const row=paths[id]&&/^m[0-9]+$/.test(anchor)?document.getElementById(anchor):null
- if(row){row.parentElement.open=true;row.classList.add('found');row.scrollIntoView({block:'center'})}
+ if(row){row.classList.add('found');row.scrollIntoView({block:'center'})}
  else window.scrollTo(0,0)
 }
 $('.skip').onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()}

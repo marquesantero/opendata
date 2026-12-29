@@ -1,0 +1,162 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Quantas listas existem depois da atribuição?",
+      "en": "How many lists exist after the assignment?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Uma",
+          "en": "One"
+        },
+        "feedback": {
+          "pt": "Quando C entrar, procure no painel o número que aparece ao lado dos dois nomes.",
+          "en": "When C arrives, look for the list number beside each name in the diagram."
+        }
+      },
+      {
+        "label": {
+          "pt": "Duas",
+          "en": "Two"
+        },
+        "feedback": {
+          "pt": "Você contou os nomes. Agora confira quantos números de lista aparecem antes de fazer uma cópia.",
+          "en": "You counted the names. How many distinct list numbers can you find before you make a copy?"
+        }
+      }
+    ]
+  },
+  "alias": {
+    "type": "python",
+    "title": {
+      "pt": "Veja para onde os nomes apontam",
+      "en": "Follow the names"
+    },
+    "prompt": {
+      "pt": "Inclua o novo código só no teste. Imprima a fila original, o teste e o resultado de comparar a identidade com is.",
+      "en": "Add the new code only to the trial. Print the original queue, the trial and their identity comparison using is."
+    },
+    "inputs": {
+      "pt": [
+        "fila",
+        "novo"
+      ],
+      "en": [
+        "queue",
+        "new"
+      ]
+    },
+    "starter": {
+      "pt": "teste = fila\nteste.append(novo)\nprint(fila, teste, fila is teste)",
+      "en": "trial = queue\ntrial.append(new)\nprint(queue, trial, queue is trial)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            "A",
+            "B"
+          ],
+          "C"
+        ],
+        "label": {
+          "pt": "Encaixe",
+          "en": "Extra booking"
+        },
+        "hint": {
+          "pt": "C só pode aparecer no teste.",
+          "en": "C belongs only in the trial."
+        },
+        "expected": {
+          "pt": "['A', 'B'] ['A', 'B', 'C'] False",
+          "en": "['A', 'B'] ['A', 'B', 'C'] False"
+        }
+      },
+      {
+        "values": [
+          [],
+          "007"
+        ],
+        "label": {
+          "pt": "Primeiro código",
+          "en": "First code"
+        },
+        "hint": {
+          "pt": "O original deve continuar vazio.",
+          "en": "The original must stay empty."
+        },
+        "expected": {
+          "pt": "[] ['007'] False",
+          "en": "[] ['007'] False"
+        }
+      },
+      {
+        "values": [
+          [
+            "A"
+          ],
+          "A"
+        ],
+        "label": {
+          "pt": "Mesmo valor",
+          "en": "Same value"
+        },
+        "hint": {
+          "pt": "O código pode ocorrer duas vezes no teste.",
+          "en": "A code can occur twice in the trial."
+        },
+        "expected": {
+          "pt": "['A'] ['A', 'A'] False",
+          "en": "['A'] ['A', 'A'] False"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual linha cria uma lista nova?",
+      "en": "Which line creates a new list?"
+    },
+    "hint": {
+      "pt": "Quando o programa chega a append, os dois nomes ainda levam à mesma lista? Confira em que linha o teste deve ganhar uma fila própria.",
+      "en": "When the program reaches append, do the two names still point to one list? Find the line where the trial needs a queue of its own."
+    },
+    "analogy": {
+      "pt": "Com b = a[:] você também copia a lista externa.",
+      "en": "With b = a[:] you also copy the outer list."
+    },
+    "feedback": {
+      "pt": "O bilhete novo aparece só no teste. O False no fim da linha confirma que os dois nomes levam a listas diferentes.",
+      "en": "Only the trial got the new ticket. The final False confirms the two names now refer to separate lists."
+    },
+    "preserve": true
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Sim. Uma cópia tem o mesmo conteúdo inicial e identidade própria. O número do painel só faz sentido dentro daquela execução.",
+      "en": "Yes. A copy starts with equal contents and has its own identity. The panel number only makes sense within that run."
+    }
+  },
+  "reference-map": {
+    "type": "memory",
+    "title": {
+      "pt": "Um bilhete, duas filas?",
+      "en": "One ticket, two queues?"
+    },
+    "values": [
+      "A",
+      "B"
+    ],
+    "additions": [
+      "C",
+      "D",
+      "E"
+    ]
+  }
+}

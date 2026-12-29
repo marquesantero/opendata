@@ -1,0 +1,29 @@
+{
+  "type": "dataset",
+  "title": {
+    "pt": "Pedidos da Farol",
+    "en": "Farol orders"
+  },
+  "columns": [
+    "id",
+    "amount",
+    "canceled"
+  ],
+  "rows": [
+    [
+      1001,
+      120,
+      0
+    ],
+    [
+      1002,
+      80,
+      0
+    ],
+    [
+      1003,
+      50,
+      1
+    ]
+  ]
+}

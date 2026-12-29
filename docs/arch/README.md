@@ -2,6 +2,8 @@
 
 Extraia esta pasta e abra o terminal nela. Os dados são fictícios. Os scripts usam Python 3.9 ou posterior e a biblioteca padrão, incluindo SQLite. Nenhum serviço externo é criado. Mantenha as verificações do Python habilitadas.
 
+Desenhe uma fila com duas setas. Uma indica quantos eventos chegam por segundo e a outra, quantos saem. Durante uma interrupção, qual delas muda? Faça uma previsão para quatro minutos sem conexão e depois para oito.
+
 ## 1. Descubra se a fila cabe no prazo
 
 ```sh
@@ -47,6 +49,8 @@ As consultas rodam separadamente no DuckDB a partir desta pasta. `rates.sql` rev
 # P11 · Architecture under review
 
 Unzip this folder and open a terminal there. The examples use synthetic data, Python 3.9+ and the standard library including SQLite. No cloud resources are created. Run with assertions enabled.
+
+Sketch a queue with two arrows. Label one with the number of events arriving per second and the other with the number leaving. Which arrow changes during an outage? Predict what happens after four minutes offline, then after eight.
 
 ## 1. Check the latency budget
 

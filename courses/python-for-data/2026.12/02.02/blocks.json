@@ -1,0 +1,82 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Se a capacidade é 6, o que dá 6 > 6?",
+      "en": "If capacity is 6, what does 6 > 6 return?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "False",
+          "en": "False"
+        },
+        "feedback": {
+          "pt": "Seis é igual a seis. Para incluir a igualdade, use >=.",
+          "en": "Six equals six. To include equality, use >=."
+        }
+      },
+      {
+        "label": {
+          "pt": "True",
+          "en": "True"
+        },
+        "feedback": {
+          "pt": "O sinal > exige um valor estritamente maior.",
+          "en": "The > sign requires a strictly larger value."
+        }
+      }
+    ]
+  },
+  "limit": {
+    "type": "python",
+    "title": {
+      "pt": "Peça outra viagem apenas acima de 6 caixas",
+      "en": "Request another trip only above 6 boxes"
+    },
+    "starter": "boxes = 6\nif boxes >= 6:\n    print(1)\nelse:\n    print(0)",
+    "expected": "0",
+    "hint": {
+      "pt": "Com exatamente seis caixas, sobra alguma para outra viagem? Confira para qual print a condição manda esse caso.",
+      "en": "With exactly six boxes, is anything left for another trip? Trace which print the condition selects for that load."
+    },
+    "feedback": {
+      "pt": "Com seis caixas, a van encheu e nenhuma ficou para trás. Experimente sete. A saída deve mudar para 1. Volte a seis antes de conferir o exercício de novo.",
+      "en": "Six boxes fill the van with none left over. Try seven and watch the output change to 1. Switch back to six before checking the exercise again."
+    }
+  },
+  "trips": {
+    "type": "python",
+    "title": {
+      "pt": "Calcule as viagens para 19 caixas",
+      "en": "Calculate trips for 19 boxes"
+    },
+    "starter": "boxes = 19\ntrips = boxes // 6\nif boxes % 6 > 0:\n    trips = trips + 0\nprint(trips)",
+    "expected": "4",
+    "hint": {
+      "pt": "Se houver sobra, o que precisa mudar no total de viagens? Confira se essa linha está recuada dentro do if.",
+      "en": "If any boxes are left over, how should the trip count change? Check that the line making that change is indented under if."
+    },
+    "feedback": {
+      "pt": "Para 18 caixas, a condição fica falsa e o total permanece em três.",
+      "en": "For 18 boxes, the condition is false and the total stays at three."
+    }
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Qual desses valores revela a diferença entre > 6 e >= 6?",
+      "en": "Which of those values exposes the difference between > 6 and >= 6?"
+    },
+    "expected": 6,
+    "hint": {
+      "pt": "Só um valor é igual ao limite.",
+      "en": "Only one value equals the boundary."
+    },
+    "feedback": {
+      "pt": "É no 6 que as decisões divergem. Guarde esse caso para o próximo projeto.",
+      "en": "The decisions diverge at 6. Keep that case for your next project."
+    }
+  }
+}

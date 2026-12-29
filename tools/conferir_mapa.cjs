@@ -26,7 +26,12 @@ for(const lang of [0,1]){
  for(const k of keys){
   const item=items[k]
   assert(item.title&&item.summary,k)
-  if(item.parent)exists(item.parent)
+  const chain=new Set([k])
+  for(let parent=item.parent;parent;parent=items[parent].parent){
+   exists(parent)
+   assert(!chain.has(parent),'Ciclo no catálogo em '+k+' → '+parent)
+   chain.add(parent)
+  }
   item.related.forEach(exists)
  }
  for(const a of areas)a[8].forEach(exists)

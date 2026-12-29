@@ -1,0 +1,146 @@
+{
+  "index": {
+    "type": "number",
+    "title": {
+      "pt": "Em uma fila com cinco grupos, qual é o último índice?",
+      "en": "What is the last index in a line of five groups?"
+    },
+    "expected": 4,
+    "hint": {
+      "pt": "Comece em zero e escreva os cinco índices.",
+      "en": "Start at zero and write all five indices."
+    },
+    "feedback": {
+      "pt": "Os índices vão de 0 até 4. O tamanho é 5.",
+      "en": "Indices run from 0 to 4. The length is 5."
+    }
+  },
+  "walk": {
+    "type": "python",
+    "title": {
+      "pt": "A fila parada",
+      "en": "A stalled line"
+    },
+    "prompt": {
+      "pt": "Some os tamanhos com while e imprima o total. Faça o índice avançar depois de cada leitura.",
+      "en": "Sum the sizes using while and print the total. Advance the index after each read."
+    },
+    "inputs": {
+      "pt": [
+        "fila"
+      ],
+      "en": [
+        "line"
+      ]
+    },
+    "starter": {
+      "pt": "i = 0\ntotal = 0\nwhile i < len(fila):\n    total = total + fila[i]\nprint(total)",
+      "en": "i = 0\ntotal = 0\nwhile i < len(line):\n    total = total + line[i]\nprint(total)"
+    },
+    "question": {
+      "pt": "Qual índice aparece em duas voltas seguidas?",
+      "en": "Which index appears on consecutive passes?"
+    },
+    "hint": {
+      "pt": "Depois de somar o primeiro grupo, confira o valor de i. O que precisa acontecer antes de testar a condição de novo para que o próximo grupo seja lido?",
+      "en": "After adding the first group, look at i. What needs to change before the next condition check so the loop reads a different group?"
+    },
+    "analogy": {
+      "pt": "Um leitor de páginas só termina se virar a página a cada leitura.",
+      "en": "A reader only reaches the end by turning a page after each read."
+    },
+    "feedback": {
+      "pt": "No fim, o índice chega ao tamanho da lista. A condição fica falsa antes de tentar acessar essa posição. Veja como a mesma condição protege a lista vazia.",
+      "en": "The index reaches the length of the list, so the condition fails before Python tries to read that position. See how the same check handles an empty list."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Três tamanhos",
+          "en": "Three sizes"
+        },
+        "values": [
+          [
+            4,
+            2,
+            1
+          ]
+        ],
+        "expected": {
+          "pt": "7",
+          "en": "7"
+        },
+        "hint": {
+          "pt": "Avance uma posição por vez.",
+          "en": "Advance one position per pass."
+        }
+      },
+      {
+        "label": {
+          "pt": "Ninguém",
+          "en": "Nobody"
+        },
+        "values": [
+          []
+        ],
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        },
+        "hint": {
+          "pt": "O laço pode terminar sem ler nenhum grupo.",
+          "en": "The loop can finish without reading any group."
+        }
+      },
+      {
+        "label": {
+          "pt": "Apenas um",
+          "en": "Just one"
+        },
+        "values": [
+          [
+            5
+          ]
+        ],
+        "expected": {
+          "pt": "5",
+          "en": "5"
+        },
+        "hint": {
+          "pt": "O índice 1 já está fora da lista.",
+          "en": "Index 1 is already out of range."
+        }
+      }
+    ]
+  },
+  "boundary": {
+    "type": "choice",
+    "title": {
+      "pt": "Em qual caso o erro de limite aparece logo na primeira leitura?",
+      "en": "Which case exposes the boundary error on the very first read?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "[]",
+          "en": "[]"
+        },
+        "feedback": {
+          "pt": "O tamanho já é zero. A comparação 0 <= 0 deixa passar uma leitura impossível.",
+          "en": "The length is already zero. The comparison 0 <= 0 allows an impossible read."
+        }
+      },
+      {
+        "label": {
+          "pt": "[4, 2, 1]",
+          "en": "[4, 2, 1]"
+        },
+        "feedback": {
+          "pt": "Os três primeiros índices existem. A falha aparece depois deles.",
+          "en": "The first three indices exist. The failure comes later."
+        }
+      }
+    ]
+  }
+}

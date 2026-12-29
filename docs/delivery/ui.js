@@ -7,7 +7,7 @@ const OpsUI=(()=>{
  const pick=(s,key,names)=>group(names.map((name,i)=>b(key+'-'+i,name,false,i===s[key])).join(''))
  const note=text=>`<div class="opsNotice" role="status">${text}</div>`
  const file=name=>`<details class="fileRead"><summary>${name}</summary><pre>${esc(jobFiles[name])}</pre></details>`
- const kit=()=>`<a class="opsKit" download href="delivery/${lang?'en/':''}P07.zip">${t('Baixar projeto Python','Download Python project')} · P07.zip ↓</a>`
+ const kit=()=>`${LabAccess.kitInfo('3.11')}<a class="opsKit" download href="delivery/${lang?'en/':''}P07.zip">${t('Baixar projeto Python','Download Python project')} · P07.zip ↓</a>`
  function data(key,get){
   const n=units.findIndex(u=>u.id===key),list=OpsLessons.make(lang)[n],i=[0,1,2,3][+get(key)]??0,item=list[i],id=key+'-'+i
   if(!states.has(id))states.set(id,{live:{rows:[]},mode:i,fail:i===2?1:0,tick:0,task:'receive',
@@ -18,10 +18,7 @@ const OpsUI=(()=>{
  }
  function page(d,crumbs,desk,saved){
   const {key,n,i,list,item}=d
-  const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
-  const tabs=list.map((x,j)=>`<button data-ig-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
-  const prev=i?`<button data-ig-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:'P05')}">← ${n?t('Anterior','Previous'):'P05'}</a>`
-  const next=i<3?`<button class="action" data-ig-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<6?courseLink(units[n+1].id):courseLink('08.01')}">${n<6?unitText(units[n+1])[0]:unitText(syllabus.trust.units[0])[0]} →</a>`
+  const {nav,tabs,prev,next}=LessonNav.controls(key,units,list,i)
   return crumbs+`<div class="study farol ingestCourse opsCourse" data-ingest="${key}" style="--tone:var(--tone1)">
    <aside>${stationArt}<div class="sideTitle">${t('Orquestração na Farol','Orchestration at Farol')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-delivery">${t('Ver no mapa','Show on map')} ↗</a></aside>
    <article><div class="kicker"><span>${n===6?t('Projeto','Project'):t('Aula','Lesson')} ${key}</span><a class="igBenchLink" href="${courseLink(n===6?'07.03':'P07')}">${n===6?t('Rever falhas','Review failures'):t('Ir ao plantão','Go on call')} ↗</a></div>
@@ -215,8 +212,5 @@ const OpsUI=(()=>{
    refresh();connect(host,s);host.querySelector(`[data-ops="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('O job das 7h','The 7 am job')}</h2><p>${t('A gravação aconteceu ou só a resposta se perdeu? Confira o recibo antes de repetir a carga.','Did the write fail or was the reply lost? Inspect the receipt before retrying.')}</p><div class="sqLabs">${['07.01','07.03','07.04','P07'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Montar o DAG','Plan the DAG'),t('Testar retries','Test retries'),t('Refazer um lote','Rebuild a batch'),t('Assumir o plantão','Take the shift')][i]} →</a>`).join('')}</div></section>`
- }
- return {page,data,panel,mount,hub,files:()=>Ops.files(lang)}
+ return {page,data,panel,mount,files:()=>Ops.files(lang)}
 })()

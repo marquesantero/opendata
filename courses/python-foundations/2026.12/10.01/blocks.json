@@ -1,0 +1,160 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Um pedido de quatro livros chega quando há três disponíveis. Qual saldo fica na estante se a retirada for recusada?",
+      "en": "A request for four books arrives when three are available. How many remain after a refusal?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "feedback": {
+          "pt": "Recusar preserva o saldo.",
+          "en": "A refusal leaves the count unchanged."
+        }
+      },
+      {
+        "label": {
+          "pt": "0",
+          "en": "0"
+        },
+        "feedback": {
+          "pt": "Isso entregaria parte do pedido sem combinar com a pessoa.",
+          "en": "That would fill part of the request without asking."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Uma função basta para responder “e se?”. Um dicionário guarda os saldos das filiais. Quando várias operações precisam preservar as mesmas regras, uma classe pode reuni-las perto do saldo.",
+      "en": "A function can answer a what-if question. A dictionary holds branch counts. When several operations must enforce the same rules, a class can keep those rules close to the count."
+    }
+  },
+  "preview": {
+    "type": "python",
+    "title": {
+      "pt": "Simule sem retirar",
+      "en": "Preview a checkout"
+    },
+    "prompt": {
+      "pt": "Devolva o saldo após a tentativa. O painel também testa retirar tudo.",
+      "en": "Return the projected count. The panel also tries taking every copy."
+    },
+    "inputs": {
+      "pt": [
+        "saldo",
+        "pedido"
+      ],
+      "en": [
+        "stock",
+        "request"
+      ]
+    },
+    "starter": {
+      "pt": "def simular(saldo, pedido):\n    return saldo - pedido",
+      "en": "def preview(stock, request):\n    return stock - request"
+    },
+    "scenarios": [
+      {
+        "values": [
+          5,
+          2
+        ],
+        "label": {
+          "pt": "Duas consultas",
+          "en": "Two quotes"
+        },
+        "hint": {
+          "pt": "Use o saldo recebido em cada chamada.",
+          "en": "Use the supplied count each time."
+        },
+        "expected": {
+          "pt": "3 0",
+          "en": "3 0"
+        }
+      },
+      {
+        "values": [
+          3,
+          4
+        ],
+        "label": {
+          "pt": "Pedido grande",
+          "en": "Large request"
+        },
+        "hint": {
+          "pt": "A recusa mantém os três livros.",
+          "en": "A refusal leaves three copies."
+        },
+        "expected": {
+          "pt": "3 0",
+          "en": "3 0"
+        }
+      },
+      {
+        "values": [
+          2,
+          -1
+        ],
+        "label": {
+          "pt": "Pedido negativo",
+          "en": "Negative request"
+        },
+        "hint": {
+          "pt": "Uma retirada não pode aumentar o saldo.",
+          "en": "A checkout cannot increase the count."
+        },
+        "expected": {
+          "pt": "2 0",
+          "en": "2 0"
+        }
+      },
+      {
+        "values": [
+          0,
+          0
+        ],
+        "label": {
+          "pt": "Sem estoque",
+          "en": "Empty shelf"
+        },
+        "hint": {
+          "pt": "Zero permanece zero.",
+          "en": "Zero stays zero."
+        },
+        "expected": {
+          "pt": "0 0",
+          "en": "0 0"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quando uma subtração aumentaria o saldo?",
+      "en": "When could subtraction increase the count?"
+    },
+    "hint": {
+      "pt": "Confira os dois limites antes de subtrair.",
+      "en": "Check both bounds before subtracting."
+    },
+    "analogy": {
+      "pt": "Com 6 exemplares e um pedido de 6, sobram 0.",
+      "en": "With 6 copies and a request for 6, 0 remain."
+    },
+    "feedback": {
+      "pt": "As duas simulações partiram do mesmo estoque. Você pode comparar os pedidos das escolas antes de confirmar uma retirada, sem descontar livros duas vezes.",
+      "en": "Both estimates started with the same stock. You can compare the schools’ requests before approving a checkout without deducting any books twice."
+    },
+    "preserve": true,
+    "probe": "preview"
+  }
+}

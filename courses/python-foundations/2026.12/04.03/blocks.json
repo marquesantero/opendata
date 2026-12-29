@@ -1,0 +1,159 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Depois de copiar só a lista externa, quem vê a mudança na primeira família?",
+      "en": "After copying just the outer list, who sees an edit to the first family?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Os dois balcões",
+          "en": "Both desks"
+        },
+        "feedback": {
+          "pt": "Ambos ainda consultam a mesma lista interna.",
+          "en": "Both still read the same inner list."
+        }
+      },
+      {
+        "label": {
+          "pt": "Só o balcão do teste",
+          "en": "Only the trial desk"
+        },
+        "feedback": {
+          "pt": "Veja o número do objeto que representa a primeira família.",
+          "en": "Look at the object number for the first family."
+        }
+      }
+    ]
+  },
+  "nested": {
+    "type": "python",
+    "title": {
+      "pt": "Copie o que vai mudar",
+      "en": "Copy what will change"
+    },
+    "prompt": {
+      "pt": "Aumente em um o tamanho do primeiro grupo só na simulação. Mostre os dois grupos e se são o mesmo objeto.",
+      "en": "Add one seat to the first group in the simulation only. Show both groups and whether they are the same object."
+    },
+    "inputs": {
+      "pt": [
+        "grupos"
+      ],
+      "en": [
+        "groups"
+      ]
+    },
+    "starter": {
+      "pt": "sim = grupos.copy()\na = grupos[0]\nb = sim[0]\nb[1] += 1\nprint(a, b, a is b)",
+      "en": "trial = groups.copy()\na = groups[0]\nb = trial[0]\nb[1] += 1\nprint(a, b, a is b)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            [
+              "A",
+              2
+            ],
+            [
+              "B",
+              3
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Duas famílias",
+          "en": "Two families"
+        },
+        "hint": {
+          "pt": "O tamanho de A na origem ainda é 2.",
+          "en": "A still has size 2 in the original."
+        },
+        "expected": {
+          "pt": "['A', 2] ['A', 3] False",
+          "en": "['A', 2] ['A', 3] False"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "007",
+              1
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Uma família",
+          "en": "One family"
+        },
+        "hint": {
+          "pt": "Mantenha o código como texto.",
+          "en": "Keep the code as text."
+        },
+        "expected": {
+          "pt": "['007', 1] ['007', 2] False",
+          "en": "['007', 1] ['007', 2] False"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "D",
+              4
+            ],
+            [
+              "D",
+              2
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Códigos iguais",
+          "en": "Matching codes"
+        },
+        "hint": {
+          "pt": "A mudança depende da posição.",
+          "en": "The change depends on position."
+        },
+        "expected": {
+          "pt": "['D', 4] ['D', 5] False",
+          "en": "['D', 4] ['D', 5] False"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual dos dois níveis recebe o acréscimo?",
+      "en": "Which level receives the extra seat?"
+    },
+    "hint": {
+      "pt": "Compare os números que o painel dá a cada lista da família A. Ao guardar b, você já está trabalhando com a cópia da ficha dessa família?",
+      "en": "Compare the list numbers for family A. By the time you assign b, does the trial have its own copy of that booking?"
+    },
+    "analogy": {
+      "pt": "Para copiar cada linha de uma tabela, use [linha.copy() for linha in tabela].",
+      "en": "To copy each row of a table, use [row.copy() for row in table]."
+    },
+    "feedback": {
+      "pt": "A família ganhou um lugar só na simulação. Compare os dois registros impressos para localizar a quantidade que mudou.",
+      "en": "Only the trial booking gained a seat. Compare the two printed records to see which count changed."
+    },
+    "preserve": true
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Acrescente uma cópia de cada grupo. Acrescentar o próprio grupo mantém a referência compartilhada. Se houver outra lista dentro do grupo, reavalie também esse nível.",
+      "en": "Append a copy of each group. Appending the group itself keeps the shared reference. If a group holds another list, consider that level too."
+    }
+  }
+}

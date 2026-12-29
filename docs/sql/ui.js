@@ -58,7 +58,7 @@ const SqlCourse=(()=>{
   }
  }
  function labLinks(d){
-  return `<div class="sqLabs">${d.hub?`<a href="${courseLink(d.key)}">${t('Primeira aula','First lesson')} →</a>`:''}${(lang?['lab','world','ibge']:modes).map(k=>`<a href="${courseLink(d.key)}/${k}" ${k===d.mode?'aria-current="page"':''}>${labels()[k]}</a>`).join('')}</div>`
+  return `<div class="sqLabs">${(lang?['lab','world','ibge']:modes).map(k=>`<a href="${courseLink(d.key)}/${k}" ${k===d.mode?'aria-current="page"':''}>${labels()[k]}</a>`).join('')}</div>`
  }
  function inputs(d){
   const s=d.item
@@ -101,11 +101,8 @@ const SqlCourse=(()=>{
  }
  const csvFiles=()=>['orders.csv','items.csv','payments.csv'].map(k=>file(k)).join('')
  function page(key,crumbs){
-  const d=lesson(key),{n,i,list,item,mode,units,modeling}=d,prior=modeling?"P03":"P01"
-  const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n&&!mode?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
-  const trail=list.map((x,j)=>`<button data-sql-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
-  const prev=i?`<button data-sql-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:prior)}">← ${n?t('Anterior','Previous'):prior}</a>`
-  const next=i<3?`<button class="action" data-sql-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<units.length-1?courseLink(units[n+1].id):modeling?courseLink('05.01'):courseLink('04.01')}">${n<units.length-1?unitText(units[n+1])[0]:modeling?t('Ingestão e integração','Ingestion and integration'):t('Modelagem e métricas','Modeling and metrics')} →</a>`
+  const d=lesson(key),{n,i,list,item,mode,units,modeling}=d
+  const {nav,tabs:trail,prev,next}=LessonNav.controls(key,units,list,i,{step:'sql-step',standalone:mode})
   const back=`<a href="${courseLink(key)}">← ${t('Voltar à aula','Back to lesson')} ${key}</a>`
   return crumbs+`<div class="study farol sqlCourse" data-unit="${key}" style="--tone:var(--tone1)">
   <aside>${modeling?ModelUI.art:sqlArt}<div class="sideTitle">${modeling?t('Métricas da Farol','Farol metrics'):t('SQL na loja Farol','SQL at Farol')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-${modeling?'modeling':'storage'}">${t('Ver no mapa','Show on map')} ↗</a></aside>
@@ -431,8 +428,5 @@ ORDER BY table_name, ordinal_position;`)
   }
   if(['more','answer','inspect','tables','restore'].includes(k)||k.startsWith('history-'))$('.workbench').scrollIntoView({block:'nearest'})
  })
- function hub(){
-  return `<section class="sqFurther"><h2>${t('SQL no navegador','SQL in your browser')}</h2><p>${t('Comece com os pedidos da Farol, traga um arquivo ou investigue uma base pública.','Start with Farol’s orders, bring a file or investigate a public dataset.')}</p>${labLinks({key:'03.01',hub:true})}</section>`
- }
- return {page,mount,matches,hub,table}
+ return {page,mount,matches,table}
 })()

@@ -1,0 +1,112 @@
+{
+  "data": {
+    "type": "dataset",
+    "title": {
+      "pt": "Um pedido por ensaio",
+      "en": "One request per trial"
+    },
+    "columns": [
+      "id",
+      "n",
+      "ok"
+    ],
+    "rows": [
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        2,
+        3,
+        1
+      ],
+      [
+        3,
+        4,
+        1
+      ],
+      [
+        4,
+        2,
+        0
+      ]
+    ]
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Qual é o número do ensaio que detecta a troca de ≤ por <?",
+      "en": "Which trial catches a change from ≤ to <?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "Compare as quantidades com três.",
+      "en": "Compare the quantities with three."
+    },
+    "feedback": {
+      "pt": "Só no teste 2 o pedido ocupa exatamente o estoque disponível. Nos testes 1 e 3, trocar a comparação para excluir a igualdade não mudaria a decisão.",
+      "en": "Only test 2 uses up the exact stock available. In tests 1 and 3, excluding equality would leave the decision unchanged."
+    }
+  },
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual fila autorizada mostra o defeito com três tablets?",
+      "en": "Which approved line exposes the bug with three tablets?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "1 e 2",
+          "en": "1 and 2"
+        },
+        "feedback": {
+          "pt": "Ambos os kits cabem mesmo com a atualização correta.",
+          "en": "Both kits fit even with the correct update."
+        }
+      },
+      {
+        "label": {
+          "pt": "2 e 2",
+          "en": "2 and 2"
+        },
+        "feedback": {
+          "pt": "Após o primeiro kit, resta um tablet. A segunda turma deve aguardar.",
+          "en": "One tablet remains after the first kit. The second class must wait."
+        }
+      }
+    ]
+  },
+  "transfer": {
+    "type": "choice",
+    "title": {
+      "pt": "Que decisão precisa ser tomada antes de escrever o teste?",
+      "en": "What must be decided before writing the test?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Definir o destino de um pedido sem quantidade.",
+          "en": "Define what happens to a request with no quantity."
+        },
+        "feedback": {
+          "pt": "Com a política definida, fica possível escrever o resultado esperado.",
+          "en": "Once the policy is clear we can write the expected result."
+        }
+      },
+      {
+        "label": {
+          "pt": "Trocar o campo vazio por um tablet.",
+          "en": "Replace the empty field with one tablet."
+        },
+        "feedback": {
+          "pt": "Isso inventa uma quantidade que a escola não informou.",
+          "en": "That invents a quantity the school never provided."
+        }
+      }
+    ]
+  }
+}

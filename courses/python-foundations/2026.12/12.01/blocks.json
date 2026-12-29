@@ -1,0 +1,154 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O leitor encontra a ação desconhecida X. O que deve fazer?",
+      "en": "The reader finds an unknown action X. What should it do?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Entregar o registro à regra.",
+          "en": "Pass the record to the rule."
+        },
+        "feedback": {
+          "pt": "A posição do erro precisa aparecer no relatório.",
+          "en": "The position of the error belongs in the report."
+        }
+      },
+      {
+        "label": {
+          "pt": "Pular a linha.",
+          "en": "Skip it."
+        },
+        "feedback": {
+          "pt": "Isso deslocaria todas as posições seguintes.",
+          "en": "That shifts all subsequent positions."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Conte registros de dados a partir de 1, depois do cabeçalho. O leitor entrega os campos na ordem combinada. A validação de uma ação depende do histórico e da política do balcão.",
+      "en": "Number data records from 1 after the header. The reader yields fields in the agreed order. Validating an action requires history and the desk policy."
+    }
+  },
+  "movements": {
+    "type": "python",
+    "title": {
+      "pt": "Um par por vez",
+      "en": "One pair at a time"
+    },
+    "prompt": {
+      "pt": "Gere pares (código, ação). O painel confere se o resultado é um iterador.",
+      "en": "Yield (code, action) pairs. The panel checks that the result is an iterator."
+    },
+    "inputs": {
+      "pt": [
+        "texto"
+      ],
+      "en": [
+        "text"
+      ]
+    },
+    "starter": {
+      "pt": "import csv\n\ndef ler(arquivo):\n    return list(csv.reader(arquivo))",
+      "en": "import csv\n\ndef read(file):\n    return list(csv.reader(file))"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "code,action\n007,OUT\n7,IN\n"
+        ],
+        "label": {
+          "pt": "Códigos distintos",
+          "en": "Distinct IDs"
+        },
+        "hint": {
+          "pt": "Leia o código como texto.",
+          "en": "Read the ID as text."
+        },
+        "expected": {
+          "pt": "True [('007', 'OUT'), ('7', 'IN')]",
+          "en": "True [('007', 'OUT'), ('7', 'IN')]"
+        }
+      },
+      {
+        "values": [
+          "code,action\r\n A , EXT \r\n,X"
+        ],
+        "label": {
+          "pt": "Campos incompletos",
+          "en": "Incomplete fields"
+        },
+        "hint": {
+          "pt": "Mesmo o código vazio ocupa uma posição.",
+          "en": "Even an empty ID occupies a position."
+        },
+        "expected": {
+          "pt": "True [('A', 'EXT'), ('', 'X')]",
+          "en": "True [('A', 'EXT'), ('', 'X')]"
+        }
+      },
+      {
+        "values": [
+          "code,action\n"
+        ],
+        "label": {
+          "pt": "Só cabeçalho",
+          "en": "Header only"
+        },
+        "hint": {
+          "pt": "Não há pares.",
+          "en": "There are no pairs."
+        },
+        "expected": {
+          "pt": "True []",
+          "en": "True []"
+        }
+      },
+      {
+        "values": [
+          "code,action\nB,OUT\nB,OUT"
+        ],
+        "label": {
+          "pt": "Pedido repetido",
+          "en": "Repeated request"
+        },
+        "hint": {
+          "pt": "Não remova a repetição.",
+          "en": "Keep the duplicate."
+        },
+        "expected": {
+          "pt": "True [('B', 'OUT'), ('B', 'OUT')]",
+          "en": "True [('B', 'OUT'), ('B', 'OUT')]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quem vai avaliar cada par?",
+      "en": "Who will evaluate each pair?"
+    },
+    "hint": {
+      "pt": "Se a ação for desconhecida, a etapa seguinte ainda precisa saber em que registro ela apareceu. O que o leitor precisa entregar para preservar essa informação?",
+      "en": "An unfamiliar action still needs its place in the file so the next step can report it. What should the reader pass along to preserve that position?"
+    },
+    "analogy": {
+      "pt": "Uma linha A,IN produz (\"A\", \"IN\").",
+      "en": "The row A,IN yields (\"A\", \"IN\")."
+    },
+    "feedback": {
+      "pt": "O leitor entregou inclusive os registros que a regra vai recusar.",
+      "en": "The reader passed on even the records the rule will reject."
+    },
+    "preserve": true,
+    "probe": "movements"
+  }
+}

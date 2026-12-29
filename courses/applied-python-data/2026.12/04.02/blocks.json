@@ -1,0 +1,243 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Uma viagem gratuita sem cobrança deve aparecer?",
+      "en": "Should a free trip with no charge appear?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Só se houver tarifa.",
+          "en": "Only if a charge exists."
+        },
+        "feedback": {
+          "pt": "A equipe quer contar todas as viagens. Onde aparece uma viagem que não gerou linha na tabela de cobranças?",
+          "en": "The team wants a count of all trips. Where would a trip appear if it generated no fee record?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, com zero centavos.",
+          "en": "Yes, with zero cents."
+        },
+        "feedback": {
+          "pt": "O LEFT JOIN preserva a viagem e COALESCE troca uma soma ausente por zero.",
+          "en": "LEFT JOIN keeps the trip and COALESCE turns a missing sum into zero."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-join": {
+    "type": "python",
+    "title": {
+      "pt": "Uma viagem com duas tarifas",
+      "en": "One trip with two charges"
+    },
+    "prompt": {
+      "pt": "Conte cada viagem uma vez, mesmo que tenha várias cobranças. Depois interrompa a carga e confira o que ficou gravado.",
+      "en": "Count each trip once, even if it has several fees. Then interrupt the load and check what the database kept."
+    },
+    "inputs": {
+      "pt": [
+        "trips",
+        "fees",
+        "stop"
+      ],
+      "en": [
+        "trips",
+        "fees",
+        "stop"
+      ]
+    },
+    "starter": {
+      "pt": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE trips(id PRIMARY KEY, station)\")\ndb.execute(\"CREATE TABLE fees(id, c)\")\ndb.execute(\"BEGIN\")\ndb.executemany(\"INSERT INTO trips VALUES (?,?)\", trips)\nif stop:\n    db.rollback()\nelse:\n    db.executemany(\"INSERT INTO fees VALUES (?,?)\", fees)\n    db.commit()\nsql = \"\"\"SELECT station, count(*), coalesce(sum(c),0)\nFROM trips LEFT JOIN fees USING(id)\nGROUP BY station ORDER BY station\"\"\"\nprint(db.execute(sql).fetchall())\ndb.close()",
+      "en": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE trips(id PRIMARY KEY, station)\")\ndb.execute(\"CREATE TABLE fees(id, c)\")\ndb.execute(\"BEGIN\")\ndb.executemany(\"INSERT INTO trips VALUES (?,?)\", trips)\nif stop:\n    db.rollback()\nelse:\n    db.executemany(\"INSERT INTO fees VALUES (?,?)\", fees)\n    db.commit()\nsql = \"\"\"SELECT station, count(*), coalesce(sum(c),0)\nFROM trips LEFT JOIN fees USING(id)\nGROUP BY station ORDER BY station\"\"\"\nprint(db.execute(sql).fetchall())\ndb.close()"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Duas tarifas",
+          "en": "Two charges"
+        },
+        "values": [
+          [
+            [
+              1,
+              "A"
+            ],
+            [
+              2,
+              "A"
+            ],
+            [
+              3,
+              "B"
+            ]
+          ],
+          [
+            [
+              1,
+              80
+            ],
+            [
+              1,
+              20
+            ],
+            [
+              2,
+              50
+            ]
+          ],
+          false
+        ],
+        "expected": {
+          "pt": "[('A', 2, 150), ('B', 1, 0)]",
+          "en": "[('A', 2, 150), ('B', 1, 0)]"
+        },
+        "hint": {
+          "pt": "A viagem 1 tem duas cobranças. Confira quantas linhas ela gera antes de agrupar por estação.",
+          "en": "Trip 1 has two fees. How many rows does it produce before you group by station?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Interrupção",
+          "en": "Interrupted"
+        },
+        "values": [
+          [
+            [
+              1,
+              "A"
+            ]
+          ],
+          [
+            [
+              1,
+              50
+            ]
+          ],
+          true
+        ],
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        },
+        "hint": {
+          "pt": "A interrupção vem depois da inserção das viagens. Confira se essa escrita está dentro da transação desfeita.",
+          "en": "The interruption comes after inserting trips. Check that this write belongs to the transaction you rolled back."
+        }
+      },
+      {
+        "label": {
+          "pt": "Gratuita",
+          "en": "Free"
+        },
+        "values": [
+          [
+            [
+              7,
+              "Z"
+            ]
+          ],
+          [],
+          false
+        ],
+        "expected": {
+          "pt": "[('Z', 1, 0)]",
+          "en": "[('Z', 1, 0)]"
+        },
+        "hint": {
+          "pt": "Procure Z logo após o JOIN. Se ela ainda aparece, verifique a soma quando não há tarifa.",
+          "en": "Look for Z right after the JOIN. If it is still there, check the sum when there is no fee."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Depois do JOIN, uma linha representa uma viagem ou uma cobrança?",
+      "en": "After the JOIN, does a row represent a trip or a charge?"
+    },
+    "hint": {
+      "pt": "Procure a viagem com duas cobranças em fees. Antes de fazer o JOIN, como você pode representar as duas cobranças em uma linha sem perder nenhum centavo?",
+      "en": "Find the trip with two charges in fees. Before the JOIN, how could you represent both charges in one row without losing a cent?"
+    },
+    "analogy": {
+      "pt": "Dois recibos de 80 e 20 cobram 100 centavos por uma única viagem.",
+      "en": "Two receipts for 80 and 20 charge 100 cents for one trip."
+    },
+    "feedback": {
+      "pt": "O relatório preserva a quantidade de viagens e a soma das tarifas. Uma interrupção deixa a carga inteira de fora.",
+      "en": "The report preserves trip counts and total fees. An interrupted load leaves the whole batch out."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "No primeiro caso o JOIN direto conta três viagens em A em vez de duas, embora os 150 centavos continuem certos. Após rollback as duas tabelas devem estar vazias.",
+      "en": "The first raw JOIN counts three trips at A instead of two, even though 150 cents is correct. After rollback both tables should be empty."
+    }
+  },
+  "fares": {
+    "type": "join",
+    "title": {
+      "pt": "Três viagens, quantas linhas?",
+      "en": "Three trips, how many rows?"
+    },
+    "keys": [
+      "1",
+      "2",
+      "3"
+    ],
+    "charges": [
+      [
+        "1",
+        80
+      ],
+      [
+        "1",
+        20
+      ],
+      [
+        "2",
+        50
+      ]
+    ]
+  },
+  "two-joins": {
+    "type": "sandbox",
+    "title": {
+      "pt": "A mesma receita pode esconder uma viagem a mais",
+      "en": "The same revenue can hide an extra trip"
+    },
+    "language": "sql",
+    "prompt": {
+      "pt": "Execute as duas consultas no DuckDB. Procure a viagem que aparece duas vezes em A. Depois troque LEFT JOIN por INNER JOIN nas duas versões. Qual viagem some? O SQLite da etapa anterior usa as mesmas linhas no primeiro caso.",
+      "en": "Run both queries in DuckDB. Find the trip counted twice in A. Then replace LEFT JOIN with INNER JOIN in both versions. Which trip disappears? The previous SQLite exercise uses the same rows in its first case."
+    },
+    "versions": [
+      {
+        "pt": "WITH trips(id) AS (\n  VALUES (1), (2), (3)\n), fees(id, cents) AS (\n  VALUES (1, 80), (1, 20), (2, 50)\n)\nSELECT count(*) AS trips,\n       sum(cents) AS cents\nFROM trips\nLEFT JOIN fees USING (id)",
+        "en": "WITH trips(id) AS (\n  VALUES (1), (2), (3)\n), fees(id, cents) AS (\n  VALUES (1, 80), (1, 20), (2, 50)\n)\nSELECT count(*) AS trips,\n       sum(cents) AS cents\nFROM trips\nLEFT JOIN fees USING (id)"
+      },
+      {
+        "pt": "WITH trips(id) AS (\n  VALUES (1), (2), (3)\n), fees(id, cents) AS (\n  VALUES (1, 80), (1, 20), (2, 50)\n)\nSELECT count(*) AS trips,\n       sum(cents) AS cents\nFROM trips\nLEFT JOIN (\n  SELECT id, sum(cents) AS cents\n  FROM fees\n  GROUP BY id\n) AS totals USING (id)",
+        "en": "WITH trips(id) AS (\n  VALUES (1), (2), (3)\n), fees(id, cents) AS (\n  VALUES (1, 80), (1, 20), (2, 50)\n)\nSELECT count(*) AS trips,\n       sum(cents) AS cents\nFROM trips\nLEFT JOIN (\n  SELECT id, sum(cents) AS cents\n  FROM fees\n  GROUP BY id\n) AS totals USING (id)"
+      }
+    ]
+  },
+  "revisit": {
+    "type": "related",
+    "title": {
+      "pt": "Rever os parâmetros da consulta por estação",
+      "en": "Review station query parameters"
+    },
+    "unit": "04.01",
+    "step": 2
+  }
+}

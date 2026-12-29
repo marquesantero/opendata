@@ -1,0 +1,181 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Um evento tem uma ação desconhecida e uma referência privada. O que ajuda o suporte?",
+      "en": "An event has an unknown action and a private reference. What helps support?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Posição e tipo de erro",
+          "en": "Position and error type"
+        },
+        "feedback": {
+          "pt": "O plantão pode consultar a origem autorizada.",
+          "en": "Staff can check the authorized source."
+        }
+      },
+      {
+        "label": {
+          "pt": "Todo o registro",
+          "en": "The full record"
+        },
+        "feedback": {
+          "pt": "Isso copiaria a referência privada para o log.",
+          "en": "That copies the private reference into the log."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Uma função pode reconhecer ações e outra decidir como registrar o aviso. Se o texto do aviso mudar, a regra de aceitação continua igual. Não inclua o registro recebido em mensagens de erro.",
+      "en": "One function can recognize actions and another can format the warning. Changing the wording leaves acceptance unchanged. Keep incoming records out of error messages."
+    }
+  },
+  "auditlog": {
+    "type": "python",
+    "title": {
+      "pt": "Um aviso por erro",
+      "en": "One warning per error"
+    },
+    "prompt": {
+      "pt": "Devolva o total aceito e use o formato Linha 2 no aviso. Numere a partir de 1.",
+      "en": "Return the accepted count and use Row 2 as the warning format. Count from 1."
+    },
+    "inputs": {
+      "pt": [
+        "linhas"
+      ],
+      "en": [
+        "rows"
+      ]
+    },
+    "starter": {
+      "pt": "def validar(linhas, log):\n    return len(linhas)",
+      "en": "def validate(rows, log):\n    return len(rows)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            [
+              "R7",
+              "OUT"
+            ],
+            [
+              "R2",
+              "?"
+            ],
+            [
+              "R5",
+              "IN"
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Erro no meio",
+          "en": "Middle error"
+        },
+        "hint": {
+          "pt": "O aviso indica a segunda posição.",
+          "en": "Warn about the second position."
+        },
+        "expected": {
+          "pt": "2 ['WARNING Linha 2']",
+          "en": "2 ['WARNING Row 2']"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "R3",
+              ""
+            ],
+            [
+              "R9",
+              "out"
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Duas recusas",
+          "en": "Two refusals"
+        },
+        "hint": {
+          "pt": "Diferencie letras maiúsculas e minúsculas.",
+          "en": "Check case exactly."
+        },
+        "expected": {
+          "pt": "0 ['WARNING Linha 1', 'WARNING Linha 2']",
+          "en": "0 ['WARNING Row 1', 'WARNING Row 2']"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "R1",
+              "EXT"
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Renovação",
+          "en": "Renewal"
+        },
+        "hint": {
+          "pt": "A ação consta do contrato.",
+          "en": "This action is recognized."
+        },
+        "expected": {
+          "pt": "1 []",
+          "en": "1 []"
+        }
+      },
+      {
+        "values": [
+          []
+        ],
+        "label": {
+          "pt": "Turno vazio",
+          "en": "Quiet shift"
+        },
+        "hint": {
+          "pt": "Nenhum aviso.",
+          "en": "No warning."
+        },
+        "expected": {
+          "pt": "0 []",
+          "en": "0 []"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quem escreve o nível WARNING?",
+      "en": "Who writes the WARNING level?"
+    },
+    "hint": {
+      "pt": "Se o nível aparecer duas vezes no aviso, compare a mensagem que você enviou com o que o formatador acrescenta. O que precisa aparecer depois do nível?",
+      "en": "If the warning level shows up twice, compare your message with what the formatter adds. What needs to follow the level?"
+    },
+    "analogy": {
+      "pt": "Um aviso pode indicar a linha 8 sem identificar a pessoa.",
+      "en": "A warning can point to row 8 without identifying anyone."
+    },
+    "feedback": {
+      "pt": "O plantão consegue localizar os erros sem copiar os dados do registro.",
+      "en": "The next shift can find the errors without copying record details."
+    },
+    "preserve": true,
+    "probe": "auditlog"
+  }
+}

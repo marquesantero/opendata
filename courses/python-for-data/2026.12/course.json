@@ -1,0 +1,347 @@
+{
+  "schema": 2,
+  "id": "python-for-data",
+  "edition": "2026.12",
+  "status": "published",
+  "title": {
+    "pt": "Primeiros passos com Python",
+    "en": "First Steps with Python"
+  },
+  "goal": {
+    "pt": "Comece somando duas entregas. Aos poucos, escreva um programa que lê um arquivo CSV da Cesta do Bairro, separa lotes repetidos e calcula quantas caixas cada equipe pode distribuir.",
+    "en": "Start with two deliveries. Build up to a program that reads a Neighborhood Pantry CSV file, identifies duplicate batches and tells each team how many boxes it can distribute."
+  },
+  "prerequisites": {
+    "pt": "Oficina introdutória. Se decisões e repetições ainda são novidade, comece por Lógica de programação e pensamento computacional.",
+    "en": "Introductory workshop. If decisions and loops are new to you, start with Programming Logic and Computational Thinking."
+  },
+  "minutes": 620,
+  "units": [
+    {
+      "id": "01.01",
+      "title": {
+        "pt": "Seu primeiro programa",
+        "en": "Your first program"
+      },
+      "minutes": 20,
+      "criteria": {
+        "pt": "Executar uma conta, editar uma linha e ler a saída.",
+        "en": "Run a calculation, edit a line and read the output."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": []
+    },
+    {
+      "id": "01.02",
+      "title": {
+        "pt": "Dê nome aos números",
+        "en": "Give numbers names"
+      },
+      "minutes": 25,
+      "criteria": {
+        "pt": "Guardar valores em variáveis e localizar um nome escrito errado.",
+        "en": "Store values in variables and find a misspelled name."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.01"
+      ]
+    },
+    {
+      "id": "01.03",
+      "title": {
+        "pt": "Duas quantidades ou um código?",
+        "en": "Two quantities or one code?"
+      },
+      "minutes": 30,
+      "criteria": {
+        "pt": "Converter quantidades em números e preservar códigos com zeros à esquerda.",
+        "en": "Convert quantities to numbers while preserving leading zeros in codes."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.02"
+      ]
+    },
+    {
+      "id": "P01",
+      "title": {
+        "pt": "Quantas viagens cabem no turno?",
+        "en": "How many trips will it take?"
+      },
+      "minutes": 35,
+      "criteria": {
+        "pt": "Converter duas entradas, calcular viagens completas e decidir se é preciso voltar.",
+        "en": "Convert two inputs, count full trips and decide whether to come back."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.03"
+      ]
+    },
+    {
+      "id": "02.01",
+      "title": {
+        "pt": "Uma lista de entregas",
+        "en": "A list of deliveries"
+      },
+      "minutes": 25,
+      "criteria": {
+        "pt": "Ler posições de uma lista e distinguir quantidade de registros de soma.",
+        "en": "Read list positions and distinguish a row count from a sum."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P01"
+      ]
+    },
+    {
+      "id": "02.02",
+      "title": {
+        "pt": "Decisões com if e else",
+        "en": "Decisions with if and else"
+      },
+      "minutes": 30,
+      "criteria": {
+        "pt": "Comparar valores, testar limites e escolher um caminho.",
+        "en": "Compare values, test boundaries and choose a branch."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.01"
+      ]
+    },
+    {
+      "id": "02.03",
+      "title": {
+        "pt": "Uma visita de cada vez",
+        "en": "One visit at a time"
+      },
+      "minutes": 35,
+      "criteria": {
+        "pt": "Usar for e acompanhar um contador ao longo de uma lista.",
+        "en": "Use a for loop and trace a counter through a list."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.02"
+      ]
+    },
+    {
+      "id": "02.04",
+      "title": {
+        "pt": "Escreva sua primeira função",
+        "en": "Write your first function"
+      },
+      "minutes": 35,
+      "criteria": {
+        "pt": "Definir uma função, passar um argumento e usar o valor devolvido.",
+        "en": "Define a function, pass an argument and use the returned value."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.03"
+      ]
+    },
+    {
+      "id": "02.05",
+      "title": {
+        "pt": "Uma média que faz sentido",
+        "en": "A meaningful average"
+      },
+      "minutes": 35,
+      "criteria": {
+        "pt": "Escolher o denominador e evitar dividir por zero.",
+        "en": "Choose a denominator and avoid division by zero."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.04"
+      ]
+    },
+    {
+      "id": "P02",
+      "title": {
+        "pt": "Planeje a rota de amanhã",
+        "en": "Plan tomorrow’s route"
+      },
+      "minutes": 45,
+      "criteria": {
+        "pt": "Escrever e testar uma função que some viagens independentes, inclusive sem carga.",
+        "en": "Write and test a function that sums trips for independent loads, including empty ones."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.05"
+      ]
+    },
+    {
+      "id": "03.01",
+      "title": {
+        "pt": "Como encontrar um campo no recibo?",
+        "en": "How do you look up a field on a receipt?"
+      },
+      "minutes": 30,
+      "criteria": {
+        "pt": "Ler campos pelo nome e percorrer uma lista de registros.",
+        "en": "Read fields by name and iterate over a list of records."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P02"
+      ]
+    },
+    {
+      "id": "03.02",
+      "title": {
+        "pt": "Totais por ponto de coleta",
+        "en": "Totals by collection point"
+      },
+      "minutes": 35,
+      "criteria": {
+        "pt": "Acumular valores por chave e reconciliar o resultado com o total geral.",
+        "en": "Accumulate values by key and reconcile the result against the overall total."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.01"
+      ]
+    },
+    {
+      "id": "03.03",
+      "title": {
+        "pt": "Abra um CSV no navegador",
+        "en": "Read a CSV in the browser"
+      },
+      "minutes": 40,
+      "criteria": {
+        "pt": "Usar csv.DictReader e converter os campos necessários antes de somar.",
+        "en": "Use csv.DictReader and convert fields before summing."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.02"
+      ]
+    },
+    {
+      "id": "03.04",
+      "title": {
+        "pt": "Zero, vazio ou inválido?",
+        "en": "Zero, missing or invalid?"
+      },
+      "minutes": 35,
+      "criteria": {
+        "pt": "Validar inteiros não negativos sem interromper a leitura do lote.",
+        "en": "Validate nonnegative integers without stopping the batch."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.03"
+      ]
+    },
+    {
+      "id": "03.05",
+      "title": {
+        "pt": "Esse lote já chegou?",
+        "en": "Have we seen this batch?"
+      },
+      "minutes": 35,
+      "criteria": {
+        "pt": "Usar um conjunto para contar só a primeira ocorrência válida de um lote.",
+        "en": "Use a set to count only the first valid occurrence of a batch."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.04"
+      ]
+    },
+    {
+      "id": "03.06",
+      "title": {
+        "pt": "A data de corte",
+        "en": "The cutoff date"
+      },
+      "minutes": 30,
+      "criteria": {
+        "pt": "Ler datas no formato ISO e aplicar um corte inclusivo.",
+        "en": "Parse ISO dates and apply an inclusive cutoff."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.05"
+      ]
+    },
+    {
+      "id": "03.07",
+      "title": {
+        "pt": "Como entregar o resultado",
+        "en": "Sharing the result"
+      },
+      "minutes": 30,
+      "criteria": {
+        "pt": "Gerar um CSV em ordem estável e conferir seu conteúdo com assert.",
+        "en": "Generate a CSV in a stable order and check its contents with assert."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.06"
+      ]
+    },
+    {
+      "id": "P03",
+      "title": {
+        "pt": "Fechamento da Cesta do Bairro",
+        "en": "Neighborhood Pantry closing report"
+      },
+      "minutes": 70,
+      "criteria": {
+        "pt": "Auditar um CSV, reconciliar as quantidades por ponto e justificar uma decisão de distribuição.",
+        "en": "Audit a CSV, reconcile location totals and justify a distribution decision."
+      },
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.07"
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "ref": "visits@1",
+      "status": "published",
+      "authors": [
+        "Open Data"
+      ],
+      "license": "CC-BY-NC-SA-4.0"
+    },
+    {
+      "ref": "batches@1",
+      "status": "published",
+      "authors": [
+        "Open Data"
+      ],
+      "license": "CC-BY-NC-SA-4.0"
+    }
+  ],
+  "authors": [
+    "Open Data"
+  ],
+  "license": "CC-BY-NC-SA-4.0"
+}

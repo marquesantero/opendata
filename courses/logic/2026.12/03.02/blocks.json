@@ -1,0 +1,130 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "O segundo grupo fica em espera. Qual registro aumenta?",
+      "en": "The second group must wait. Which figure increases?"
+    },
+    "correct": 2,
+    "options": [
+      {
+        "label": {
+          "pt": "Pessoas a bordo",
+          "en": "People aboard"
+        },
+        "feedback": {
+          "pt": "Ninguém entrou nessa passagem.",
+          "en": "Nobody boarded this time."
+        }
+      },
+      {
+        "label": {
+          "pt": "Grupos a bordo",
+          "en": "Groups aboard"
+        },
+        "feedback": {
+          "pt": "O segundo grupo continua no cais.",
+          "en": "The second group is still on the dock."
+        }
+      },
+      {
+        "label": {
+          "pt": "Chamadas",
+          "en": "Calls"
+        },
+        "feedback": {
+          "pt": "A equipe chamou o grupo antes de decidir.",
+          "en": "The crew called the group before deciding."
+        }
+      }
+    ]
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Um barco de oito lugares",
+      "en": "An eight-seat boat"
+    },
+    "mode": "trace",
+    "policy": "space",
+    "sample": {
+      "capacity": 8,
+      "groups": [
+        [
+          2,
+          true
+        ],
+        [
+          7,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          5,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "fits",
+        "board"
+      ]
+    ],
+    "cases": [],
+    "hint": {
+      "pt": "Na vez de B, confira separadamente se o grupo foi chamado e se alguém embarcou.",
+      "en": "At B’s turn, check two things separately. Did the crew call the group? Did anyone board?"
+    },
+    "feedback": {
+      "pt": "O registro de B ajuda a explicar a diferença entre chamadas e embarques. A equipe chegou a chamar o grupo, mas ninguém de B subiu no barco.",
+      "en": "B’s entry explains why calls outnumber boardings. The crew called the group, but nobody from B stepped aboard."
+    }
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Quantos grupos embarcaram?",
+      "en": "How many groups boarded?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "Conte os grupos marcados como embarcados. Cada um conta uma vez.",
+      "en": "Count groups marked as on board. Each counts once."
+    },
+    "feedback": {
+      "pt": "A, C e D embarcaram. Foram quatro chamadas e três embarques.",
+      "en": "A, C and D boarded. Four groups were called and three boarded."
+    }
+  },
+  "again": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas pessoas viajaram?",
+      "en": "How many people traveled?"
+    },
+    "expected": 8,
+    "hint": {
+      "pt": "Some 2, 1 e 5.",
+      "en": "Add 2, 1 and 5."
+    },
+    "feedback": {
+      "pt": "São oito pessoas em três grupos. Se cada grupo tivesse uma pessoa, um erro de contagem ficaria escondido.",
+      "en": "Eight people in three groups. If all groups had one person, a counting bug would be hidden."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Confira linha a linha",
+      "en": "Check row by row"
+    },
+    "body": {
+      "pt": "Na ordem chamadas, grupos e pessoas, os registros são A (1, 1, 2), B (2, 1, 2), C (3, 2, 3) e D (4, 3, 8).",
+      "en": "In calls, groups and people order, the records are A (1, 1, 2), B (2, 1, 2), C (3, 2, 3) and D (4, 3, 8)."
+    }
+  }
+}

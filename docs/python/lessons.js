@@ -180,7 +180,7 @@ print("OK")`
  return [
  [
  step('Caixa|Register','O caixa fechou em R$ 200?|Did the register total $200?',
- 'A Ana levou um livro e um estojo. O Pedro comprou uma mochila. Execute o programa para conferir o total. Depois, troque o preço da mochila de <b>80 para 95</b> e rode de novo.|Ana bought a book and a pencil case. Pedro bought a backpack. Run the program to check the total. Then change the backpack price <b>from 80 to 95</b> and run it again.',
+ 'A Ana comprou um livro e um estojo, e o Pedro levou uma mochila. O caixa fechou em R$ 200. Execute o programa para conferir. Se a mochila passasse <b>de R$ 80 para R$ 95</b>, quanto você esperaria ver? Mude o preço e rode de novo.|Ana bought a book and a pencil case. Pedro took home a backpack. Run the program to check the $200 till total. What would you expect if the backpack price went <b>from $80 to $95</b>? Change the price and run it again.',
  first,'assert backpack == 95 and total == 215 and _out.strip()=="215", "95 → 215"',
  'Na linha 3, substitua 80 por 95. O Python lê de cima para baixo e recalcula o total quando você executa.|Replace 80 with 95 on line 3. Python reads from top to bottom and recalculates the total when you run it.',
  {explain:L('O sinal <code>=</code> guarda um valor sob um nome. Chamamos esse nome de <b>variável</b>. Aqui, <code>book</code> é livro, <code>pencil_case</code> é estojo e <code>backpack</code> é mochila. A função <code>print</code> mostra o resultado.|The <code>=</code> sign assigns a value to a name. We call the name a <b>variable</b>. The <code>print</code> function shows the result.'),solution:first.replace('= 80','= 95'),visual:'basket',baseline:'200',baselineText:L('R$ 200, como no caixa. Agora faça a segunda parte. Quanto vai dar com a mochila a R$ 95?|$200, just like the register. Now try the second part. What happens if the backpack costs $95?')}),
@@ -211,8 +211,8 @@ print(file.is_file())`,
 
  [
  step('Seleção|Stage','O que vale guardar no histórico?|What belongs in the history?',
- 'Uma colega precisa reproduzir a leitura dos pedidos. Guarde o programa e as regras que dizem o que deixar de fora. Não inclua credenciais, saídas ou a pasta do ambiente virtual.|A teammate wants to reproduce the order import. Keep the program and the rules for what to leave out. Keep credentials, results and virtual environments out of the history.',
- null,null,'Escolha programa.py e .gitignore. Um arquivo que já entrou no histórico continua lá mesmo depois de ser ignorado.|Choose program.py and .gitignore. Ignoring an already tracked file does not erase its history.',
+ 'Uma colega vai ler os mesmos pedidos em outro computador. Que arquivos ela precisa encontrar no histórico para repetir seu trabalho? Inclua o programa e as regras de exclusão. Deixe de fora as credenciais, os resultados da execução e a pasta do ambiente virtual.|A colleague wants to read the same orders on another computer. What will she need from the repository? Include the program and the rules for ignoring files. Leave credentials, generated output and the virtual environment folder out of version control.',
+ null,null,'O que sua colega precisa receber para rodar o programa? Confira se a regra de exclusão vai junto. Ignorar um arquivo já rastreado mantém as versões anteriores no histórico.|What does your teammate need to run the program? Check that the ignore rules travel with it. Ignoring a file Git already tracks leaves earlier versions in the history.',
  {explain:L('O Git guarda versões de um projeto. Primeiro você escolhe as alterações com <code>git add</code>. Essa seleção é o <b>stage</b>. As regras em <code>.gitignore</code> ajudam a evitar inclusões acidentais.|Git records versions of a project. Choose changes with <code>git add</code>. That selection is the <b>staging area</b>. Rules in <code>.gitignore</code> help prevent accidental additions.')}),
  step('Versão|Commit','Como voltar a uma versão que funcionava?|How can you return to working code?',
  'Um <b>commit</b> dá um identificador à versão que você preparou. Faça um commit e depois edite o arquivo. Compare o conteúdo salvo com o que está aberto.|A <b>commit</b> gives the staged version an ID. Commit the selection, then edit the file. Compare the saved content with the working copy.',
@@ -229,7 +229,7 @@ print(file.is_file())`,
  ],
  [
  step('Regra|Rule','O pacote chegou no último dia|The package arrived on its due date',
- 'O prazo do pedido 1001 era 2 de fevereiro. A entrega foi naquele dia. Rode a comparação e ajuste a regra para incluir o último dia.|Order 1001 was due February 2 and arrived that day. Run the comparison, then include the due date in the rule.',
+ 'O cliente recebeu o pedido 1001 em 2 de fevereiro, exatamente no último dia do prazo. Qual mensagem ele vai ver se a regra só aceitar entregas anteriores a essa data? Execute o exemplo e ajuste a comparação para incluir o dia combinado.|Order 1001 arrived on February 2, the day it was due. Would a rule that accepts only earlier deliveries mark this order as on time? Run the example and adjust the comparison to include the due date.',
  `due = "2026-02-02"
 delivered = "2026-02-02"
 
@@ -266,7 +266,7 @@ ${reader}
 for row in orders:
     print(row["order_id"], status(row["canceled"],
           row["due_on"], row["delivered_on"]))`,
- classifyCheck,'Substitua pass por decisões com return. Comece pelos casos em que não há entrega a comparar.|Replace pass with decisions using return. Handle orders without a delivery to compare first.',
+ classifyCheck,'Siga um pedido cancelado e outro em aberto. Os dois estão sem data de entrega. Qual campo a função precisa consultar para distingui-los antes de comparar as datas?|Trace one canceled order and one open order. Neither has a delivery date. Which field tells them apart before the function compares dates?',
  {solution:classify+`
 
 ${reader}
@@ -276,7 +276,7 @@ for row in orders:
  ],
  [
  step('Coleções|Collections','Três produtos, quantos pedidos?|Three products, how many orders?',
- 'Os dois primeiros produtos pertencem à mesma compra. Compare as três formas de guardar os dados. Depois acrescente o código 1003 à lista.|The first two products belong to one purchase. Compare three ways of storing the data. Then add 1003 to the list.',
+ 'O livro e o estojo passaram juntos pelo caixa. Ao comparar as três formas de guardar os dados, procure onde o código dessa compra se repete. Quando chegar mais um pedido, como a lista vai mudar? Acrescente o código 1003 para conferir.|The book and pencil case were bought together. Compare the three ways to store the data and find where that order ID appears twice. What changes when another order comes in? Add 1003 to the list to check.',
  `ids = [1001, 1001, 1002]
 unique = set(ids)
 stores = {1001: "007", 1002: "7"}
@@ -302,7 +302,7 @@ index = {key: key for key in ids}
 print(scan(ids, ids))
 print(len(index), sum(key in index for key in ids))`,
  'assert n == 1000 and len(index)==1000 and "500500" in _out, "n = 1000"',
- 'Use n = 1000. Somar de 1 a 1000 dá 500500. O índice guarda 1000 entradas e responde a 1000 buscas.|Try n = 1000. Adding 1 to 1000 gives 500500. The index stores 1000 entries for 1000 lookups.',
+ 'Com três pedidos em sequência, a primeira busca examina uma posição, a segunda examina duas e a terceira, três. Repita a conta com <code>n = 1000</code>. Quanto trabalho você faz uma vez só ao montar o índice?|With three orders in sequence, the first lookup checks one position, the second checks two and the third checks three. Try <code>n = 1000</code>. Which part of the work happens just once when you build the index?',
  {explain:L('<code>range(n)</code> produz os números de 0 até n − 1. O dicionário ocupa memória e leva tempo para montar. Uma consulta por chave custa, em média, tempo constante. Contamos operações de alto nível. O tempo em segundos depende da máquina.|<code>range(n)</code> gives numbers from 0 to n − 1. The dictionary takes time and memory to build. A key lookup takes constant time on average. We count high-level operations. Wall time depends on the machine.')}),
  step('Conflito|Conflict','Duas lojas com o mesmo pedido?|Two stores claim the same order?',
  'Em um dicionário, atribuir outro valor à mesma chave apaga o anterior. Faça <code>index_by_id</code> recusar o segundo registro com <code>raise ValueError(key)</code>. O teste já envia um conflito.|Assigning a second value to a dictionary key replaces the first. Make <code>index_by_id</code> reject a duplicate with <code>raise ValueError(key)</code>. The check supplies a conflict.',
@@ -321,7 +321,7 @@ else:
 
  [
  step('Leitura|Read','Por que 007 ainda precisa de aspas?|Why does 007 still need quotes?',
- 'O CSV da Farol usa a primeira linha para dar nome às colunas. Rode o leitor. Depois mostre também <code>amount</code> na mesma linha do pedido e da loja.|The first row of Farol’s CSV names the columns. Run the reader, then print <code>amount</code> beside each order and store ID.',
+ 'O relatório precisa mostrar quanto cada loja vendeu sem confundir 007 com 7. Rode o leitor e compare o resultado com os nomes das colunas na primeira linha do CSV. Acrescente <code>amount</code> à linha que já mostra o pedido e a loja.|The sales report needs to keep 007 and 7 separate. Run the reader and match its output to the column names on the first line of the CSV. Add <code>amount</code> alongside the order ID and store code.',
  `import csv
 
 with open("orders.csv", encoding="utf-8", newline="") as f:
@@ -330,7 +330,7 @@ with open("orders.csv", encoding="utf-8", newline="") as f:
     for row in rows:
         print(row["order_id"], row["store_id"])`,
  `assert "1001 007 120.00" in _out and "1002 7 80.00" in _out, "1001 007 120.00"`,
- 'Adicione uma vírgula e row["amount"] dentro do último print.|Add a comma followed by row["amount"] inside the last print.',
+ 'No último <code>print</code>, confira qual campo fornece o código da loja. Que outro campo da mesma linha guarda o valor da venda?|In the last <code>print</code>, find the field that supplies the store code. Which other field in the same row holds the sale amount?',
  {explain:L('<code>with</code> fecha o arquivo ao fim do bloco. A codificação UTF-8 cuida dos acentos. <code>newline=""</code> deixa o leitor de CSV tratar as quebras de linha. <code>DictReader</code> entrega um dicionário por vez e preserva os valores como texto.|<code>with</code> closes the file after its block. UTF-8 handles accented text. <code>newline=""</code> lets the CSV reader handle line endings. <code>DictReader</code> yields one dictionary at a time and keeps values as strings.')}),
  step('Dinheiro|Money','Para onde foi o último centavo?|Where did the last cent go?',
  'Um real tem 100 centavos. Veja o que acontece com 0,29 ao converter para um número binário com <code>float</code>. Compare com a conta feita a partir do texto original.|One dollar is 100 cents. Convert 0.29 to a binary floating-point number using <code>float</code>. Compare it with a calculation starting from the original text.',
@@ -370,7 +370,7 @@ assert len(json.loads(Path("${ordersFile}").read_text()))==6, "6"`,
  ],
  [
  step('Falha|Failure','Como descobrir que a loja mudou de código?|How do you catch a changed store code?',
- 'Alguém converteu o código para número e depois para texto. Rode o teste e leia a linha indicada. Corrija a função sem mudar os testes.|Someone converted the code to a number and back to text. Run the test and read the reported line. Fix the function without changing the tests.',
+ 'O código da loja passou de texto para número e depois voltou a ser texto. Será que voltou com todos os dígitos? Rode o teste e compare o código recebido com o esperado na linha indicada. Corrija a função e mantenha os testes.|A store code went from text to a number and back to text. Did all its digits survive? Run the test and compare the actual code with the expected one on the indicated line. Fix the function and keep the tests intact.',
  storeTest.replace('return raw','return str(int(raw))'),
  'assert store_code("007")=="007" and store_code("0008")=="0008", "007"',
  'Devolva o texto original. Converter para inteiro apaga os zeros à esquerda.|Return the original string. Integer conversion drops leading zeros.',
@@ -386,7 +386,7 @@ print("OK")`,
 import ast
 tree=ast.parse(open('${script}').read())
 assert any(isinstance(x,ast.Assert) and any(isinstance(v,ast.Call) and len(v.args)==3 and all(isinstance(y,ast.Constant) for y in v.args) and v.args[1].value==v.args[2].value and v.args[2].value for v in ast.walk(x)) for x in ast.walk(tree)), "assert status(…)"`,
- 'Escreva assert status("0","2026-02-02","2026-02-02") == "pontual" em uma linha antes do print.|Write assert status("0","2026-02-02","2026-02-02") == "on_time" before print.',
+ 'Use a mesma data para o prazo e para a entrega. Pela regra da loja, esse pedido chegou a tempo? Escreva sua previsão em um <code>assert</code> antes do <code>print</code>.|Use the same date for the deadline and delivery. Under the store’s policy, is that on time? Put your prediction in an <code>assert</code> before the <code>print</code>.',
  {explain:L('Se o teste continuar verde mesmo com a comparação errada, investigue o caso que ficou de fora. A atividade procura um assert que chame status com três valores literais, incluindo as duas datas iguais.|If a broken comparison still passes, look for a missing case. This exercise looks for an assert calling status with three literal arguments, including two identical dates.')}),
  step('Integração|Together','O leitor conserva o código até o fim?|Does the reader preserve the code all the way through?',
  'Agora a verificação passa pelo arquivo, pela leitura e pela saída. Rode duas vezes e veja por que a pasta temporária ajuda a repetir um teste.|Now the check covers file creation, reading and output. Run twice to see how a temporary folder keeps tests repeatable.',
@@ -431,7 +431,7 @@ assert "${late}" in open("${script}").read().split("class DeliveryTest")[-1], "$
  ],
  [
  step('Lote|Batch','Posso carregar os dez pedidos?|Can I load all ten orders?',
- 'Uma filial reenviou um pedido e mandou outro com preço inválido. Antes de alterar qualquer coisa, examine <code>lote.csv</code>. O que você recusaria? Registre o número da linha e o motivo, sem copiar os dados da pessoa.|A branch resent an order and sent another with a bad amount. Inspect <code>batch.csv</code> before changing anything. What would you reject? Record the line number and reason without copying personal data.',
+ 'Uma filial reenviou um pedido e informou um preço inválido em outro. Quem atende a filial precisa saber o que corrigir em <code>lote.csv</code>. Examine o arquivo antes de editá-lo. Quais linhas você recusaria? Anote os números e os motivos sem copiar dados pessoais.|A branch resent one order and supplied an invalid price for another. Before editing <code>batch.csv</code>, work out what the branch needs to fix. Which rows would you reject? Record each line number and reason without copying personal data.',
  `import csv
 
 with open("${batch}", encoding="utf-8", newline="") as f:
@@ -442,7 +442,7 @@ with open("${batch}", encoding="utf-8", newline="") as f:
  step('Validador|Validator','Separe pedidos válidos e erros|Separate valid orders from errors',
  'Complete o bloco marcado em <code>validate</code>. Use um conjunto para guardar os IDs aceitos. Se o ID já apareceu, faça <code>raise ValueError("duplicate")</code>. Grave o ID no conjunto apenas depois de validar os campos.|Complete the marked block in <code>validate</code>. Track accepted IDs in a set. For a repeat, use <code>raise ValueError("duplicate")</code>. Add an ID only after its fields pass validation.',
  validate.replace('                if item["id"] in seen:\n                    raise ValueError("duplicate")\n                seen.add(item["id"])','                # TODO: duplicate'),
- checkLot+checkFiles,'Dentro do try, após parse, faça o teste de presença em seen. Antes de accepted.append, use seen.add(item["id"]).|Inside try, check membership in seen after parse. Before accepted.append, use seen.add(item["id"]).',
+ checkLot+checkFiles,'Siga o ID repetido. Em que momento a primeira ocorrência entra em <code>seen</code>? Quando a segunda chegar, ela já deve estar em <code>accepted</code> ou ainda dá tempo de separá-la?|Follow the duplicate ID. When does its first occurrence enter <code>seen</code>? By the time you spot the second one, has it already reached <code>accepted</code>?',
  {solution:validate,choices:[['/farol',batch],['/farol',invalid]],file:batch,shared:true,explain:L('O programa recebe o caminho do arquivo pelo terminal. O bloco <code>if __name__ == &quot;__main__&quot;</code> chama main quando você executa o script. Ao importar validate nos testes, ele fica de fora. O leitor verifica o cabeçalho antes de começar. A saída de erros tem apenas a linha e a regra violada. A conferência também testa uma linha inválida seguida por duas válidas com o mesmo ID.|The program takes a file path. The <code>if __name__ == &quot;__main__&quot;</code> block calls main when you run the file and stays out of the way when tests import validate. The reader checks the header first. Errors contain only the line and failed rule. The checker also tries a bad row followed by two valid rows sharing its ID.')}),
  step('Reenvio|Replay','O que muda se rodar duas vezes?|What changes if you run twice?',
  'O editor trouxe o seu validador da etapa anterior. Desta vez, a conferência chama <code>main</code> duas vezes na mesma pasta e compara os arquivos. Faça o teste com o lote original e depois com a correção.|The editor carries over your previous validator. This check calls <code>main</code> twice in the same directory and compares the files. Try the original batch and then the correction.',

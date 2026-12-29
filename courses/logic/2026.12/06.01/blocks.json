@@ -1,0 +1,75 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Qual é a primeira posição do código 17?",
+      "en": "What is the first position of code 17?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "A leitura de 42 ocupa a posição 1.",
+      "en": "The scan of 42 takes position 1."
+    },
+    "feedback": {
+      "pt": "A segunda leitura já responde à pergunta. A quarta mostra que o código foi lido de novo.",
+      "en": "The second scan answers the question. The fourth shows that the code was scanned again."
+    }
+  },
+  "shelf": {
+    "type": "collection",
+    "mode": "find",
+    "title": {
+      "pt": "A procura pelo exemplar 99",
+      "en": "Looking for copy 99"
+    },
+    "codes": [
+      42,
+      17,
+      35,
+      17,
+      58,
+      26
+    ],
+    "queries": [
+      99
+    ],
+    "hint": {
+      "pt": "Verifique se a última etiqueta também foi consultada. Uma busca sem resultado ainda pode dar trabalho.",
+      "en": "Check whether you read the last label too. An unsuccessful search can still take work."
+    },
+    "feedback": {
+      "pt": "O resultado 0 indica que o código não apareceu. Para ter certeza disso, foi preciso ler as seis etiquetas. Compare esse trabalho com o de achar o primeiro livro.",
+      "en": "A result of 0 means the code was missing. It took six scans to establish that. Compare that effort with finding the first book."
+    }
+  },
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Por que uma das buscas termina sem ler nenhuma etiqueta?",
+      "en": "Why does one search end without reading a single label?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "O código é maior que todos os outros.",
+          "en": "The code is larger than all the others."
+        },
+        "feedback": {
+          "pt": "Em ordem de chegada, só conhecemos os valores depois de conferir as etiquetas.",
+          "en": "In arrival order we only know the values after checking the labels."
+        }
+      },
+      {
+        "label": {
+          "pt": "A lista vazia não tem uma primeira posição para consultar.",
+          "en": "The empty list has no first position to check."
+        },
+        "feedback": {
+          "pt": "A busca testa se há algo a ler antes de consultar a posição. É a mesma proteção que usamos nos armários.",
+          "en": "The search checks whether there is anything to read before looking at a position. We used the same safeguard with the lockers."
+        }
+      }
+    ]
+  }
+}

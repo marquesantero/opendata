@@ -1,0 +1,127 @@
+{
+  "python-warm-1": {
+    "type": "lab",
+    "preset": "python-warm-1"
+  },
+  "python-warm-2": {
+    "type": "lab",
+    "preset": "python-warm-2"
+  },
+  "python-warm-3": {
+    "type": "lab",
+    "preset": "python-warm-3"
+  },
+  "python-warm-4": {
+    "type": "lab",
+    "preset": "python-warm-4"
+  },
+  "python-warm-5": {
+    "type": "lab",
+    "preset": "python-warm-5"
+  },
+  "python-warm-6": {
+    "type": "lab",
+    "preset": "python-warm-6"
+  },
+  "python-1": {
+    "type": "lab",
+    "preset": "python-1"
+  },
+  "python-2": {
+    "type": "lab",
+    "preset": "python-2"
+  },
+  "python-3": {
+    "type": "lab",
+    "preset": "python-3"
+  },
+  "python-4": {
+    "type": "lab",
+    "preset": "python-4"
+  },
+  "total": {
+    "type": "python",
+    "function": "total",
+    "title": {
+      "pt": "Some os pedidos, inclusive os de mesmo preço.",
+      "en": "Add all orders, even when prices match."
+    },
+    "starter": "def total(orders):\n    return orders[0]\n\nprint(total([120, 80]))",
+    "expected": "200",
+    "hint": {
+      "pt": "Rode a função com dois valores e depois troque só o segundo. O resultado mudou? Confira que parte da lista orders[0] lê.",
+      "en": "Run the function with two values, then change just the second one. Did the result change? Check which part of the list orders[0] reads."
+    },
+    "feedback": {
+      "pt": "Sua função passou pelos três testes. Confira as entradas e os resultados abaixo.",
+      "en": "Your function passed all three tests. Check the inputs and results below."
+    },
+    "cases": [
+      {
+        "label": {
+          "pt": "Dois preços iguais",
+          "en": "Two equal prices"
+        },
+        "input": [
+          30,
+          30,
+          15
+        ],
+        "expected": 75,
+        "hint": {
+          "pt": "Não fixe a resposta em 200. Os dois pedidos de 30 contam.",
+          "en": "Avoid returning a fixed 200. Both orders of 30 count."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem pedidos",
+          "en": "No orders"
+        },
+        "input": [],
+        "expected": 0,
+        "hint": {
+          "pt": "Uma lista vazia também é uma entrada válida. sum([]) devolve zero.",
+          "en": "An empty list is valid too. sum([]) returns zero."
+        }
+      }
+    ]
+  },
+  "different": {
+    "type": "choice",
+    "title": {
+      "pt": "Os pedidos 1003 e 1004 custaram R$ 100 cada. Qual lista conserva as duas vendas?",
+      "en": "Orders 1003 and 1004 cost $100 each. Which list keeps both sales?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "[100]",
+          "en": "[100]"
+        },
+        "feedback": {
+          "pt": "Os preços coincidem, mas os pedidos são diferentes. Confira os códigos.",
+          "en": "The prices match, but the orders are different. Check their IDs."
+        }
+      },
+      {
+        "label": {
+          "pt": "[100, 100]",
+          "en": "[100, 100]"
+        },
+        "feedback": {
+          "pt": "Use o código do pedido para decidir se duas linhas representam a mesma compra.",
+          "en": "Use the order ID to decide whether two rows represent the same purchase."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "tip": {
+    "type": "note",
+    "body": {
+      "pt": "Os testes usam valores diferentes. No caixa da loja, confirme primeiro se a lista tem uma entrada por pedido.",
+      "en": "The tests use different amounts. At the till, first check that each order appears once."
+    }
+  }
+}

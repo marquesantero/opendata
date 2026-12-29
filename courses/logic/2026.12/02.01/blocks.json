@@ -1,0 +1,175 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Com quatro lugares livres, qual tamanho separa as duas regras?",
+      "en": "With four free seats, which size distinguishes the rules?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "feedback": {
+          "pt": "As duas deixam entrar três pessoas.",
+          "en": "Both allow three people."
+        }
+      },
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "feedback": {
+          "pt": "Quatro ocupam todos os lugares. Só a regra que aceita igualdade permite embarcar.",
+          "en": "Four fill all the seats. Only the inclusive rule allows them to board."
+        }
+      },
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "As duas recusam um grupo de cinco.",
+          "en": "Both turn away a group of five."
+        }
+      }
+    ]
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Corrija a reserva de um lugar",
+      "en": "Fix the spare-seat bug"
+    },
+    "mode": "edit",
+    "policy": "space",
+    "sample": {
+      "capacity": 6,
+      "groups": [
+        [
+          2,
+          true
+        ],
+        [
+          4,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "small",
+        "board"
+      ]
+    ],
+    "cases": [
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 5,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            5,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 2,
+        "groups": []
+      }
+    ],
+    "hint": {
+      "pt": "Procure a fila em que o grupo ocupa exatamente os lugares livres. A regra “Se couber” inclui a igualdade.",
+      "en": "Find a group that uses every free seat. “If they fit” includes equality."
+    },
+    "feedback": {
+      "pt": "A diferença aparece quando o grupo ocupa as últimas vagas. Com a igualdade na comparação, ninguém precisa esperar só porque o barco sairia cheio.",
+      "en": "An exact fit is where the two rules differ. Including equality lets the last group fill the boat."
+    }
+  },
+  "books": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual comparação deve autorizar o empréstimo?",
+      "en": "Which comparison should approve the loan?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "1 + 2 ≤ 3",
+          "en": "1 + 2 ≤ 3"
+        },
+        "feedback": {
+          "pt": "“Até três” inclui três. O total precisa considerar também o livro anterior.",
+          "en": "“Up to three” includes three. The total must include the current loan."
+        }
+      },
+      {
+        "label": {
+          "pt": "1 + 2 < 3",
+          "en": "1 + 2 < 3"
+        },
+        "feedback": {
+          "pt": "Essa comparação impediria o terceiro empréstimo.",
+          "en": "This comparison would block the third loan."
+        }
+      },
+      {
+        "label": {
+          "pt": "2 ≤ 3, sem consultar o histórico",
+          "en": "2 ≤ 3, ignoring current loans"
+        },
+        "feedback": {
+          "pt": "Isso aprovaria dois novos livros mesmo se Joana já tivesse três.",
+          "en": "That would approve two new books even if Jo already had three."
+        }
+      }
+    ]
+  }
+}

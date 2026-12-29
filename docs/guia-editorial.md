@@ -1,10 +1,12 @@
-# Como escrever para quem está aprendendo engenharia de dados
+# Como escrever para quem está aprendendo no Open Data
 
 [Voltar à proposta de estrutura](estrutura.md)
 
 Imagine uma conversa entre colegas diante do mesmo resultado. O leitor pode conhecer SQL e estar vendo streaming pela primeira vez. Diga exatamente o que ele precisa saber para acompanhar aquela aula.
 
 ## A unidade mínima de aprendizagem
+
+Use as etapas abaixo para planejar o percurso. Elas podem ocupar uma demonstração curta ou várias aulas. Se o aluno já conhece a regra, vale começar direto pelo caso que põe a regra em dúvida.
 
 1. **Comece por uma situação.** “Dois pedidos somam R$ 200. Depois de juntar pedidos e itens, a consulta mostra R$ 320. O que entrou duas vezes?”
 2. **Mostre o dado que falta para raciocinar.** “O pedido 1001 custa R$ 120 e tem dois itens. O pedido 1002 custa R$ 80 e tem um.”
@@ -15,6 +17,48 @@ Imagine uma conversa entre colegas diante do mesmo resultado. O leitor pode conh
 
 O conceito termina com uma pergunta que o aluno consegue testar. Na consulta rápida, ofereça a definição e o exemplo de imediato. Na trilha, preserve o caminho para a próxima etapa.
 
+## Como uma aula do Open Data deve soar
+
+Imagine que a pessoa ao seu lado acabou de executar o exemplo e apontou para a tela. O que ela precisa enxergar para entender o resultado? Comece por aí. Se o texto servir para qualquer aula depois de trocar o nome da ferramenta, procure o dado ou a decisão que está faltando.
+
+### Um exemplo do começo ao fim
+
+**A situação.** “Às 08h15, Lia encontrou a estação vazia. Às 08h30, o painel mostrou um ponto de interrogação. Você avisaria a um colega que ainda não há bicicletas?”
+
+**A leitura do dado.** Mostre os quatro horários de uma estação e a lista `[2, 0, None, 1]`. Pergunte quantas leituras chegaram e em quantas havia zero bicicletas. Deixe o aluno selecionar os horários antes de mostrar a conta.
+
+**A explicação.** A saída `3 1` tem dois números porque fazemos duas perguntas. Às 08h15 o zero entra nas duas contagens. Às 08h30 a ausência de sinal fica fora das duas. Esse é o momento de mostrar as duas condições no programa.
+
+**A experiência.** Convide a trocar `count == 0` por `not count`. Peça uma previsão para o caso sem sinal, deixe a pessoa executar e indique como recuperar a comparação original. Valorize também quem encontra outra solução válida.
+
+**Outra decisão.** “Um colega registrou meia hora sem bicicletas. Quais medições sustentam essa duração?” Um bom fechamento explica o que os dados permitem afirmar e onde termina a evidência.
+
+A conversa muda conforme a experiência do aluno. Em uma aula avançada, a leitura inicial pode ser uma divergência entre dois relatórios. Dê autonomia para escolher a investigação e mantenha as fontes disponíveis para conferência.
+
+### Quando explicar e quando esperar
+
+Na [aula sobre a fila de reservas](../courses/python-foundations/2026.12/04.02/pt.md), a atendente escreve `teste = fila` e acrescenta um bilhete a `teste`. Se o título disser “Por que a fila original mudou?”, a pergunta seguinte sobre o destino do bilhete perde o sentido. Antes da previsão, mostre o que a atendente fez e pergunte em quais telas o bilhete vai aparecer.
+
+Depois da escolha, dê tempo para comparar os números das listas. Agora dá para explicar o termo. “Os dois nomes levam à lista de mesmo número. Ao incluir C pelo nome `teste`, você alterou a lista que o balcão consulta pelo nome `fila`. Essa alteração na própria lista se chama mutação.”
+
+Na revisão, leia a aula até a primeira escolha, incluindo o título, a legenda e o texto alternativo. A pessoa tem os dados para decidir? Alguma dessas partes já revelou a resposta? Repita a leitura depois de escolher uma alternativa errada. O aluno sabe o que conferir na próxima tentativa?
+
+### O que dizer em cada momento da prática
+
+- **Antes de executar**, proponha uma decisão com os dados necessários à vista. Se houver uma escolha, escreva uma alternativa para cada raciocínio plausível. Duas bastam quando há duas decisões defensáveis. Leia as opções em voz alta e procure pistas involuntárias, como a única frase detalhada ser sempre a certa.
+- **Ao responder**, explique a consequência da escolha. Para quem contou duas faltas, pergunte “Você incluiu o horário em que a estação ficou sem sinal?”. Para quem contou três, pergunte “Dessas três leituras, quantas mostram pelo menos uma bicicleta?”. Evite repetir o enunciado.
+- **No editor**, dê uma pergunta que ajude a elaborar o algoritmo. Reserve a pista geral para a regra e a pista do caso para um dado que merece inspeção. Um caso pode falhar por vários motivos. Use “Confira se…” quando a execução só permite ver uma diferença na saída.
+- **Depois do acerto**, ajude a interpretar a saída e indique o próximo uso da ideia. Se houver uma entrega fora do editor, deixe claro o que falta produzir. O programa passar nos casos disponíveis é uma evidência limitada.
+- **Na conferência**, dê ao aluno uma maneira de refazer a conta e verificar uma mudança de regra. Se uma resposta exigir julgamento, apresente os critérios e uma justificativa possível.
+
+### Do navegador para o computador
+
+Dê a cada etapa um título que permita reencontrar a tarefa. “Confira o plano de leitura no Polars” ajuda a retomar uma atividade dias depois. Identifique a pasta, a preparação, o comando, o dado que mudou e a parte da saída que interessa. Explique o que o navegador executa e o que depende do kit.
+
+Na aula sobre projeção, A e B têm saldo zero na amostra do navegador. No arquivo do kit, A ficou sem leitura. Um aluno que encontrou só B no Polars precisa conseguir descobrir por que os resultados diferem. Para comparar o desempenho de duas ferramentas, use o mesmo arquivo e registre as condições da medição.
+
+Ao revisar as duas línguas, refaça o caminho em cada uma delas. “Sem sinal” e “Offline” identificam o mesmo caso. Um aluno que busca o controle pela palavra do texto deve encontrá-lo na tela. Preserve os identificadores do programa que a pessoa realmente executa.
+
 ## Português técnico, sem perder o leitor
 
 - Prefira “Compare os valores por pedido” a “Proceda à validação da consistência dos montantes”.
@@ -23,7 +67,7 @@ O conceito termina com uma pergunta que o aluno consegue testar. Na consulta rá
 - Preserve termos como JOIN, schema, threshold, backfill, drift, watermark, shuffle e skew quando ajudarem a conversar com a equipe ou localizar a documentação. Cadastre sinônimos em português na busca.
 - Desenvolva siglas no primeiro uso de uma página que possa ser lida sozinha. “Change Data Capture (CDC) registra mudanças na origem para atualizar o destino.”
 - Diga o que a pessoa vai fazer. Troque “É fácil” por uma orientação concreta. Troque “Incorreto” por “Essa conta exclui os três pedidos ainda em aberto. Quais pedidos deveriam entrar no total?”
-- Dê nomes de ação aos botões, como “Comparar as versões”, “Abrir o notebook” e “Rever a regra”. Sinalize quando o aluno vai sair do portal.
+- Dê nomes de ação aos botões, como “Comparar as versões”, “Pasta do curso no GitHub” e “Rever a regra”. Sinalize quando o aluno vai sair do portal.
 - Use “simulação” para uma representação e “executar” quando o código realmente roda. Informe o ambiente e possíveis custos antes do primeiro passo que cria recursos.
 
 ## Textos da interface
@@ -38,6 +82,8 @@ O conceito termina com uma pergunta que o aluno consegue testar. Na consulta rá
 ## Uma aula, duas línguas
 
 O caso, as chaves, a ordem dos eventos e o critério de sucesso precisam coincidir. Escreva cada idioma com naturalidade. Na Farol, os preços são fictícios. Use R$ 200 (BRL) em português e $200 (USD) em inglês. Os números do exercício são os mesmos nas duas edições, sem conversão de câmbio. Confira também os gráficos, contratos, testes e arquivos para download. Em dados de fontes reais, preserve a moeda e a unidade de origem.
+
+Compare as versões pelos passos que o aluno consegue dar. Um parágrafo em inglês pode virar dois em português, e vice-versa. Preserve a posição de cada atividade e o ponto em que a explicação fica disponível. Leia uma versão inteira sem olhar a outra antes de comparar os exemplos. Contar frases ou medir seu tamanho ajuda a escolher trechos para reler, mas não diz se a explicação funciona.
 
 Ao traduzir uma aula, execute também o exemplo. Se a função em inglês devolve `on_time`, a explicação, o teste e o gabarito precisam usar essa mesma grafia. Confira o terminal, as mensagens de erro, os nomes dos arquivos baixados e os comandos do README. Preserve nomes próprios e chaves de APIs externas. Explique em inglês o significado das chaves quando necessário.
 

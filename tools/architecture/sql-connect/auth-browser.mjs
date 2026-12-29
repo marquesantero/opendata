@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
 const base='http://127.0.0.1:19379'
-const errors=[], activity=[]
+const errors=[], activity=[], summaries=[]
 async function openPage(){
   const page=await browser.newPage({reducedMotion:'reduce'})
   page.setDefaultTimeout(6000)
@@ -16,6 +16,10 @@ async function openPage(){
       return route.abort()
     }
     if(url.pathname.includes('/v1/projects/'))activity.push(url.pathname)
+    if(url.pathname.endsWith(':commit')){
+      const doc=route.request().postDataJSON().writes[0].update
+      if(doc.name.includes('/documents/progress/'))summaries.push(doc.fields)
+    }
     return route.continue()
   })
   return page
@@ -92,11 +96,23 @@ try{
   await step(0);await select('q10',0)
   await page.waitForFunction(()=>Learning.book.snapshot().units['01.01']===3)
   assert.equal(await page.locator('[data-lesson-sync]:visible').count(),0)
+  const review=Date.now()+3*86400000
+  await page.evaluate(async due=>{
+    await Learning.book.mark('01.04',1)
+    await Learning.book.assess('03.01',0,true,Notebook.criteria('03.01'))
+    await Learning.book.schedule('P03',due)
+  },review)
   assert.equal(activity.filter(key=>key.endsWith(':commit')).length,0)
   await page.context().setOffline(false)
   await page.evaluate(()=>window.dispatchEvent(new Event('online')))
   await page.waitForFunction(()=>!Learning.book.pending())
   assert.equal(activity.filter(key=>key.endsWith(':commit')).length,1)
+  assert.equal(summaries.length,1)
+  assert.deepEqual(Object.keys(summaries[0]).sort(),['areas','catalogVersion','continuation','generation','revision','schemaVersion'])
+  const extra=summaries[0].continuation.mapValue.fields
+  assert.deepEqual(Object.keys(extra).sort(),['bookmark','due','flags'])
+  assert.match(extra.flags.stringValue,/^[01]{430}$/)
+  assert.deepEqual(Object.keys(extra.due.mapValue.fields).sort(),['P03','P06','P09','P12'])
   await page.goto(base+'/navegacao.html#/pt/learning')
   await wait('enrolled')
   if(process.env.ODA_SNAPSHOT)await page.locator('.logHead').screenshot({path:process.env.ODA_SNAPSHOT+'/resume.png'})
@@ -110,6 +126,7 @@ try{
   await page.locator('.sync-status').filter({hasText:/Progresso salvo/}).waitFor()
   await page.keyboard.press('Escape')
   await leave()
+  const beforeLogin=activity.filter(key=>key.endsWith(':commit')).length
   // Another browser context cannot reuse the first device's IndexedDB.
   const fresh=await openPage()
   await fresh.goto(base+'/navegacao.html#/en/learning')
@@ -119,12 +136,16 @@ try{
   assert.equal(await fresh.evaluate(()=>Learning.book.appearance().nickname),'Brisa')
   assert.equal(await fresh.evaluate(()=>Learning.book.appearance().avatar),2)
   await fresh.locator('.sync-status').filter({hasText:/Progress saved/}).waitFor()
-  assert.deepEqual(await fresh.evaluate(()=>Learning.book.snapshot().units),{'01.01':3})
+  assert.deepEqual(await fresh.evaluate(()=>Learning.book.snapshot().units),{'01.01':3,'01.04':1,'03.01':2})
+  assert.equal(await fresh.evaluate(()=>Learning.book.due('P03')),review)
+  assert.equal(await fresh.evaluate(()=>Learning.book.passed('03.01')[0]),true)
+  assert.match(await fresh.locator('.resumeTitle').innerText(),/03\.01/)
+  assert.equal(activity.filter(key=>key.endsWith(':commit')).length,beforeLogin)
   // The first commit uses the version read on sign-in. A second edit must
   // survive the cooldown, even across multiple changes and visibility events.
   await fresh.evaluate(async()=>{
-    await Learning.book.mark('01.02',1)
-    await Learning.book.mark('01.02',2)
+    await Learning.book.assess('03.01',1,true,Notebook.criteria('03.01'))
+    if(!Learning.book.pending())throw Error('same-stage progress was lost')
   })
   await fresh.waitForFunction(()=>!Learning.book.pending(),null,{timeout:15000})
   const sent=activity.filter(key=>key.endsWith(':commit')).length
@@ -144,9 +165,21 @@ try{
   await fresh.waitForFunction(()=>!Learning.book.pending())
   assert.equal(activity.filter(key=>key.endsWith(':commit')).length,sent+1)
   await fresh.close()
+  const restored=await openPage()
+  await restored.goto(base+'/navegacao.html#/pt/learning')
+  await restored.click('[data-action=login]')
+  await restored.click('[data-access=google]')
+  await restored.locator('.sync-status').filter({hasText:/Progresso salvo/}).waitFor()
+  assert.deepEqual(await restored.evaluate(()=>Learning.book.passed('03.01')),{0:true,1:true})
+  assert.equal(await restored.evaluate(()=>Learning.book.snapshot().last),'01.03')
+  assert.equal(await restored.evaluate(()=>Learning.book.due('P03')),review)
+  assert.equal(summaries.length,3)
+  await restored.close()
   await login('github');await wait('available')
   assert.notEqual(await page.evaluate(()=>Learning.book.appearance()?.nickname),'Brisa')
   assert.deepEqual(await page.evaluate(()=>Learning.book.snapshot().units),{})
+  assert.deepEqual(await page.evaluate(()=>Learning.book.passed('03.01')),{})
+  assert.equal(await page.evaluate(()=>Learning.book.due('P03')),0)
   await leave()
   const before=activity.length
   await login('email');await click('signin')

@@ -1,0 +1,190 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "A revisão 3 informa zero. A revisão 2 chega depois com cinco. Qual fica?",
+      "en": "Revision 3 says zero. Revision 2 arrives later with five. Which stays?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "Cinco foi o último saldo recebido. Compare os números das revisões antes de substituir o que já estava salvo.",
+          "en": "Five was the last count to arrive. Compare revision numbers before replacing the saved reading."
+        }
+      },
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "feedback": {
+          "pt": "Três identifica a versão da leitura. Qual valor de estoque essa versão registrou?",
+          "en": "Three identifies the reading’s version. What bike count did that version record?"
+        }
+      },
+      {
+        "label": {
+          "pt": "0",
+          "en": "0"
+        },
+        "feedback": {
+          "pt": "A revisão determina precedência. A chegada serve para controlar a coleta.",
+          "en": "Revision determines precedence. Arrival order tracks collection."
+        }
+      }
+    ],
+    "correct": 2
+  },
+  "bike-revision": {
+    "type": "python",
+    "title": {
+      "pt": "O passado voltou na fila",
+      "en": "An old value returns"
+    },
+    "prompt": {
+      "pt": "A leitura original voltou depois da correção. Qual saldo deve aparecer no próximo turno?",
+      "en": "The original reading came in again after a correction. Which bike count should the next shift see?"
+    },
+    "inputs": {
+      "pt": [
+        "saved",
+        "incoming"
+      ],
+      "en": [
+        "saved",
+        "incoming"
+      ]
+    },
+    "starter": {
+      "pt": "current = {}\nprint(sorted(current.items()))",
+      "en": "current = {}\nprint(sorted(current.items()))"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Antiga",
+          "en": "Older"
+        },
+        "values": [
+          [
+            [
+              "A",
+              3,
+              0
+            ]
+          ],
+          [
+            [
+              "A",
+              2,
+              5
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('A', 0)]",
+          "en": "[('A', 0)]"
+        },
+        "hint": {
+          "pt": "A revisão salva é maior que a recebida. Confira se o zero armazenado passou por um teste de valor lógico.",
+          "en": "The saved revision is newer. Check whether you tested the stored zero for truthiness."
+        }
+      },
+      {
+        "label": {
+          "pt": "Correção",
+          "en": "Correction"
+        },
+        "values": [
+          [
+            [
+              "B",
+              1,
+              2
+            ]
+          ],
+          [
+            [
+              "B",
+              2,
+              1
+            ],
+            [
+              "A",
+              1,
+              0
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('A', 0), ('B', 1)]",
+          "en": "[('A', 0), ('B', 1)]"
+        },
+        "hint": {
+          "pt": "Apareceu uma estação nova e B ganhou uma correção. Confira as duas entradas antes de ordenar.",
+          "en": "A new station appeared and B got a correction. Check both entries before sorting."
+        }
+      },
+      {
+        "label": {
+          "pt": "Replay",
+          "en": "Replay"
+        },
+        "values": [
+          [],
+          [
+            [
+              "A",
+              1,
+              2
+            ],
+            [
+              "A",
+              1,
+              2
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('A', 2)]",
+          "en": "[('A', 2)]"
+        },
+        "hint": {
+          "pt": "O mesmo evento apareceu duas vezes. Compare quantas chaves distintas há antes e depois da segunda cópia.",
+          "en": "The same event appeared twice. Compare the number of distinct keys before and after the second copy."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Além do saldo, qual informação precisa sobreviver até a próxima remessa?",
+      "en": "Besides the count, what needs to survive until the next batch?"
+    },
+    "hint": {
+      "pt": "Para decidir se aceita uma correção amanhã, o saldo de hoje basta? Que outra informação da leitura você precisa guardar junto com ele?",
+      "en": "Will today’s bike count be enough to decide whether to accept a correction tomorrow? Which other part of the reading should you keep with it?"
+    },
+    "analogy": {
+      "pt": "Uma revisão mais alta pode reduzir o saldo.",
+      "en": "A higher revision can reduce stock."
+    },
+    "feedback": {
+      "pt": "A estação conserva a leitura mais recente pela revisão, inclusive quando o saldo corrigido é zero.",
+      "en": "Each station keeps the latest reading by revision, even when the corrected count is zero."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Valores incompatíveis para a mesma revisão pedem investigação. Escolher o maior esconde faltas e altera a métrica sem autorização.",
+      "en": "Conflicting values at one revision need investigation. Choosing the largest hides shortages and silently changes the metric."
+    }
+  }
+}

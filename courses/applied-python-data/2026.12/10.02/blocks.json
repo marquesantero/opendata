@@ -1,0 +1,176 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Um código fora do cadastro cobre uma estação ausente?",
+      "en": "Can an unknown code cover a missing station?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, se o total bater.",
+          "en": "Yes, if the total matches."
+        },
+        "feedback": {
+          "pt": "Se o código X chegar no lugar de C, quem pode afirmar que o sensor de C respondeu?",
+          "en": "If ID X arrives instead of C, what evidence do you have that C reported in?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, ainda falta uma estação cadastrada.",
+          "en": "No, a registered station is still missing."
+        },
+        "feedback": {
+          "pt": "Só o cadastro informa quem deveria responder.",
+          "en": "Only the directory tells us who should reply."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-lag": {
+    "type": "python",
+    "title": {
+      "pt": "Quatro mensagens e uma estação silenciosa",
+      "en": "Four messages and a silent station"
+    },
+    "prompt": {
+      "pt": "Separe as mensagens com código desconhecido, as repetidas e as atrasadas. Quantas estações cadastradas ficaram em silêncio?",
+      "en": "Count messages with unknown codes, duplicates and late arrivals separately. How many registered stations stayed silent?"
+    },
+    "inputs": {
+      "pt": [
+        "stations",
+        "events",
+        "limit"
+      ],
+      "en": [
+        "stations",
+        "events",
+        "limit"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Mistura",
+          "en": "Mixed"
+        },
+        "values": [
+          [
+            "A",
+            "B",
+            "C"
+          ],
+          [
+            [
+              "A",
+              0
+            ],
+            [
+              "A",
+              4
+            ],
+            [
+              "X",
+              0
+            ],
+            [
+              "B",
+              8
+            ]
+          ],
+          5
+        ],
+        "expected": {
+          "pt": "1 1 1 1",
+          "en": "1 1 1 1"
+        },
+        "hint": {
+          "pt": "Marque X como desconhecida e circule só a primeira mensagem de A. Qual estação do cadastro ainda falta?",
+          "en": "Mark X as unknown and circle only the first message from A. Which registered station is still missing?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Pontual",
+          "en": "On time"
+        },
+        "values": [
+          [
+            "A"
+          ],
+          [
+            [
+              "A",
+              5
+            ]
+          ],
+          5
+        ],
+        "expected": {
+          "pt": "0 0 0 0",
+          "en": "0 0 0 0"
+        },
+        "hint": {
+          "pt": "A mensagem chegou no último minuto permitido. Releia a regra para o instante exato do limite.",
+          "en": "The message arrived at the last permitted minute. Check what the rule says about the exact cutoff."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem contato",
+          "en": "No contact"
+        },
+        "values": [
+          [
+            "A",
+            "B"
+          ],
+          [],
+          2
+        ],
+        "expected": {
+          "pt": "0 0 0 2",
+          "en": "0 0 0 2"
+        },
+        "hint": {
+          "pt": "Mesmo sem mensagens, o cadastro indica de quem a equipe esperava resposta. Comece por essa lista.",
+          "en": "Even with no messages, the directory tells you who should have reported. Start with that list."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual é a primeira mensagem de cada estação conhecida e quanto tempo ela levou para chegar?",
+      "en": "Which message came first for each registered station, and how late was it?"
+    },
+    "hint": {
+      "pt": "Marque no cadastro a primeira resposta de cada estação conhecida. Uma repetição pode apagar o silêncio de outra estação? E uma mensagem de um código desconhecido?",
+      "en": "Mark the first reply from each registered station. Can a duplicate fill in for another station’s missing reply? Could a message from an unknown code do that?"
+    },
+    "analogy": {
+      "pt": "Uma mensagem tardia ainda documenta contato. Meça a pontualidade à parte.",
+      "en": "A late message still documents contact. Measure timeliness separately."
+    },
+    "feedback": {
+      "pt": "Agora a equipe pode investigar separadamente uma falha de cadastro, uma repetição, um atraso e uma estação sem resposta.",
+      "en": "The team can now investigate an unknown ID, a duplicate, a delay and a silent station separately."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "No primeiro caso falta C. A segunda mensagem de A e o código X não cobrem essa lacuna. Peça o reenvio de C e verifique o atraso de B antes de publicar.",
+      "en": "In the first case C is missing. A’s second message and code X cannot close that gap. Request C again and check B’s delay before release."
+    }
+  }
+}

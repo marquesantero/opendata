@@ -1,0 +1,153 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Quantos bytes ocupa café em UTF-8?",
+      "en": "How many bytes does café take in UTF-8?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "feedback": {
+          "pt": "Você contou os pontos de código do texto.",
+          "en": "That counts the code points in the string."
+        }
+      },
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "O é deste exemplo ocupa dois bytes.",
+          "en": "The é in this example uses two bytes."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Em UTF-8, A ocupa um byte e Á ocupa dois. Um arquivo pode crescer sem ganhar letras. Para conferir a volta, compare o texto decodificado com o original.",
+      "en": "In UTF-8, A uses one byte and Á uses two. A file can grow without gaining letters. Compare decoded text with the original to check the round trip."
+    }
+  },
+  "encoding": {
+    "type": "python",
+    "title": {
+      "pt": "Meça o nome",
+      "en": "Measure the name"
+    },
+    "prompt": {
+      "pt": "Imprima o comprimento da string, o número de bytes UTF-8 e se a volta preservou o texto.",
+      "en": "Print the string length, the UTF-8 byte count and whether decoding restored the text."
+    },
+    "inputs": {
+      "pt": [
+        "texto"
+      ],
+      "en": [
+        "text"
+      ]
+    },
+    "starter": {
+      "pt": "print(len(texto))",
+      "en": "print(len(text))"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "Zoë"
+        ],
+        "label": {
+          "pt": "Nome curto",
+          "en": "Short name"
+        },
+        "hint": {
+          "pt": "O ë ocupa dois bytes.",
+          "en": "ë uses two bytes."
+        },
+        "expected": {
+          "pt": "3 4 True",
+          "en": "3 4 True"
+        }
+      },
+      {
+        "values": [
+          "Ada"
+        ],
+        "label": {
+          "pt": "Sem acento",
+          "en": "No accent"
+        },
+        "hint": {
+          "pt": "Os tamanhos coincidem.",
+          "en": "The lengths match."
+        },
+        "expected": {
+          "pt": "3 3 True",
+          "en": "3 3 True"
+        }
+      },
+      {
+        "values": [
+          ""
+        ],
+        "label": {
+          "pt": "Vazio",
+          "en": "Empty"
+        },
+        "hint": {
+          "pt": "O texto vazio também volta igual.",
+          "en": "Empty text also survives."
+        },
+        "expected": {
+          "pt": "0 0 True",
+          "en": "0 0 True"
+        }
+      },
+      {
+        "values": [
+          "🌊"
+        ],
+        "label": {
+          "pt": "Símbolo",
+          "en": "Symbol"
+        },
+        "hint": {
+          "pt": "A onda ocupa quatro bytes.",
+          "en": "The wave uses four bytes."
+        },
+        "expected": {
+          "pt": "1 4 True",
+          "en": "1 4 True"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Em qual objeto você chamou encode?",
+      "en": "Which object did you encode?"
+    },
+    "hint": {
+      "pt": "Guarde os bytes em outro nome e compare a volta com ==.",
+      "en": "Keep the bytes under another name and compare with ==."
+    },
+    "analogy": {
+      "pt": "len(\"Á\") vale 1. Seu UTF-8 tem dois bytes.",
+      "en": "len(\"Á\") is 1. Its UTF-8 representation has two bytes."
+    },
+    "feedback": {
+      "pt": "Zoë e Ada têm três letras cada. Em UTF-8, o ë usa dois bytes. É por isso que Zoë ocupa quatro bytes mesmo depois de voltar ao mesmo texto.",
+      "en": "Zoë and Ada each have three letters. In UTF-8, ë takes two bytes, which brings Zoë to four bytes. Decoding those bytes recovered the original name."
+    },
+    "preserve": true
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Para informar quem ficou no cais, qual saída basta?",
+      "en": "Which output tells the crew who stayed on the dock?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Os códigos dos grupos que esperam.",
+          "en": "The codes of the waiting groups."
+        },
+        "feedback": {
+          "pt": "Com os códigos em mãos, a atendente sabe exatamente quais grupos chamar para a próxima viagem.",
+          "en": "The codes tell the clerk exactly which groups to call back for the next sailing."
+        }
+      },
+      {
+        "label": {
+          "pt": "O total de passageiros.",
+          "en": "The passenger count."
+        },
+        "feedback": {
+          "pt": "Se a atendente souber apenas que cinco pessoas esperam, como vai saber se deve chamar um grupo de cinco ou dois grupos de dois e três?",
+          "en": "Five people are waiting. Should the clerk call one group of five, or two groups of two and three? The count alone leaves that open."
+        }
+      }
+    ]
+  },
+  "data": {
+    "type": "dataset",
+    "title": {
+      "pt": "Ficha do cais",
+      "en": "Dock log"
+    },
+    "columns": [
+      "id",
+      "n",
+      "tag"
+    ],
+    "rows": [
+      [
+        1,
+        3,
+        "X"
+      ],
+      [
+        2,
+        2,
+        "Y"
+      ],
+      [
+        3,
+        1,
+        "X"
+      ]
+    ]
+  },
+  "field": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual coluna podemos esconder sem mudar a decisão?",
+      "en": "Which column can we hide without changing the decision?"
+    },
+    "correct": 2,
+    "options": [
+      {
+        "label": {
+          "pt": "id",
+          "en": "id"
+        },
+        "feedback": {
+          "pt": "A posição nos permite recuperar a ordem original depois de ordenar a tabela.",
+          "en": "Position lets us restore arrival order after sorting."
+        }
+      },
+      {
+        "label": {
+          "pt": "n",
+          "en": "n"
+        },
+        "feedback": {
+          "pt": "Precisamos comparar o tamanho de cada grupo com as vagas.",
+          "en": "We need the group size to compare it with free seats."
+        }
+      },
+      {
+        "label": {
+          "pt": "tag",
+          "en": "tag"
+        },
+        "feedback": {
+          "pt": "Se o grupo mudasse de cor, ainda precisaria do mesmo número de vagas. Deixar de lado esse detalhe para resolver o problema é um exemplo de abstração.",
+          "en": "Changing the group’s color wouldn’t change how many seats it needs. Setting that detail aside is an example of abstraction."
+        }
+      }
+    ]
+  },
+  "steps": {
+    "type": "order",
+    "title": {
+      "pt": "Coloque as ações em uma ordem que respeite as dependências.",
+      "en": "Order the actions so each step has what it needs."
+    },
+    "items": [
+      {
+        "pt": "Ler quantas pessoas chegaram",
+        "en": "Read the group size"
+      },
+      {
+        "pt": "Comparar o tamanho com as vagas",
+        "en": "Compare the size with free seats"
+      },
+      {
+        "pt": "Embarcar o grupo autorizado",
+        "en": "Board the approved group"
+      },
+      {
+        "pt": "Anunciar quantas vagas restaram",
+        "en": "Announce the remaining seats"
+      }
+    ],
+    "hint": {
+      "pt": "Você só pode anunciar o novo saldo depois de embarcar o grupo.",
+      "en": "Announce the new balance only after boarding the group."
+    },
+    "feedback": {
+      "pt": "Cada passo usa uma informação do anterior. Agora dá para testar cada parte separadamente.",
+      "en": "Each step uses information from the preceding one. Now you can test each part separately."
+    }
+  }
+}

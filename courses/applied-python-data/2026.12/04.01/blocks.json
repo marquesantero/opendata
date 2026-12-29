@@ -1,0 +1,159 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "A estação não tem viagens. Quanto devolve COUNT(*) sem GROUP BY?",
+      "en": "A station has no trips. What does COUNT(*) return without GROUP BY?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Nenhuma linha.",
+          "en": "No row."
+        },
+        "feedback": {
+          "pt": "O filtro deixou a entrada vazia. Agora imagine o resultado de contar as linhas restantes em uma única célula.",
+          "en": "The filter left no input rows. What would you put in a single cell showing the count of remaining rows?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma linha com NULL.",
+          "en": "One row containing NULL."
+        },
+        "feedback": {
+          "pt": "Compare o que faria SUM sem valores com a pergunta de COUNT sobre quantas linhas sobraram.",
+          "en": "Compare SUM over no values with COUNT asking how many rows remain."
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma linha com zero.",
+          "en": "One row containing zero."
+        },
+        "feedback": {
+          "pt": "A agregação global produz um resultado mesmo quando o filtro elimina tudo.",
+          "en": "A global aggregate produces a result even if the filter removes every row."
+        }
+      }
+    ],
+    "correct": 2
+  },
+  "bike-sql": {
+    "type": "python",
+    "title": {
+      "pt": "Uma consulta por estação",
+      "en": "One query per station"
+    },
+    "prompt": {
+      "pt": "Consulte o total de saídas de uma estação. Como passar o código ao banco se ele contiver um apóstrofo?",
+      "en": "Count departures from one station. How would you pass its code to the database if it contained an apostrophe?"
+    },
+    "inputs": {
+      "pt": [
+        "rows",
+        "target"
+      ],
+      "en": [
+        "rows",
+        "target"
+      ]
+    },
+    "starter": {
+      "pt": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE trips(station TEXT)\")\ndb.executemany(\"INSERT INTO trips VALUES (?)\", [(s,) for s in rows])\nprint(db.execute(\"SELECT count(*) FROM trips\").fetchone()[0])\ndb.close()",
+      "en": "import sqlite3\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE trips(station TEXT)\")\ndb.executemany(\"INSERT INTO trips VALUES (?)\", [(s,) for s in rows])\nprint(db.execute(\"SELECT count(*) FROM trips\").fetchone()[0])\ndb.close()"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Zeros",
+          "en": "Zeros"
+        },
+        "values": [
+          [
+            "007",
+            "7",
+            "007"
+          ],
+          "007"
+        ],
+        "expected": {
+          "pt": "2",
+          "en": "2"
+        },
+        "hint": {
+          "pt": "Se a coluna virar um número, como distinguir as duas grafias do código?",
+          "en": "If the column becomes numeric, how will you distinguish the two spellings of the ID?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Apóstrofo",
+          "en": "Apostrophe"
+        },
+        "values": [
+          [
+            "D'O",
+            "D"
+          ],
+          "D'O"
+        ],
+        "expected": {
+          "pt": "1",
+          "en": "1"
+        },
+        "hint": {
+          "pt": "O apóstrofo pertence ao código. Passe o valor separadamente ao executar a consulta.",
+          "en": "The apostrophe belongs to the ID. Pass the value separately when you execute the query."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem viagens",
+          "en": "No trips"
+        },
+        "values": [
+          [
+            "007"
+          ],
+          "A"
+        ],
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        },
+        "hint": {
+          "pt": "Veja o que fetchone() devolve para uma contagem sem correspondências. Qual posição guarda o total?",
+          "en": "Inspect what fetchone() returns for a count with no matches. Which position holds the total?"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual parte da consulta deve ficar fixa quando muda o código da estação?",
+      "en": "Which part of the query should stay fixed when the station ID changes?"
+    },
+    "hint": {
+      "pt": "Exiba temporariamente o resultado de fetchone(). Onde está o número pedido? Que parte da tupla você precisa imprimir para que os parênteses desapareçam?",
+      "en": "Temporarily print the result of fetchone(). Where is the count? Which part of the tuple can you print to leave out the parentheses?"
+    },
+    "analogy": {
+      "pt": "Em (7,), a vírgula cria uma tupla com um item.",
+      "en": "In (7,), the comma creates a one-item tuple."
+    },
+    "feedback": {
+      "pt": "A mesma consulta funciona com zeros à esquerda, apóstrofo e estação sem viagens.",
+      "en": "The same query handles leading zeros, an apostrophe and a station with no trips."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "COUNT(*) sem grupos transfere uma linha. A consulta de detalhe transfere todas. Para manter uma estação silenciosa, comece no cadastro e faça LEFT JOIN contando chaves de viagens existentes.",
+      "en": "COUNT(*) without groups transfers one row. The detail query transfers all rows. To retain a silent station, start from the directory and use a LEFT JOIN counting matched trip keys."
+    }
+  }
+}

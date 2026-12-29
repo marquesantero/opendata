@@ -4,8 +4,10 @@
 
 Use Python 3.11 ou posterior na pasta extraída, com uma instância por vez. O programa usa só a biblioteca padrão e os dois módulos deste pacote. Para recomeçar, extraia outra cópia em uma pasta vazia. A entrada representa 3 de fevereiro de 2026, no fuso UTC−03. O turno começa às 7h do dia seguinte.
 
+**Anote antes de repetir o job.** O código de saída vai ser o mesmo nas duas falhas. Depois de cada uma, procure em `out/dev/state.json` qual edição está ativa. Quando uma resposta se perde, que evidência permite decidir se é seguro gravar de novo?
+
 1. Rode `python3 -m unittest -v`. Os testes usam uma pasta temporária.
-2. Execute os comandos abaixo **um por vez**. Os dois primeiros encerram com código 75 de propósito. Consulte o estado antes de prosseguir. Após `before`, não há edição. Após `after`, já existe v1.
+2. Execute os comandos abaixo **um por vez**. Os dois primeiros encerram com código 75 de propósito. Consulte o estado antes de prosseguir. O comando `before` para antes de gravar. O comando `after` simula a perda da resposta quando a edição v1 já está ativa.
 3. Em `out/dev/state.json`, compare os campos `attempts` e `editions`. A retomada confirma o recibo. O backfill cria v2 sem alterar o bruto nem v1. O rollback troca a edição ativa. O histórico continua disponível.
 
 ```sh
@@ -29,7 +31,13 @@ Opcionalmente, use `terraform init -backend=false`, `terraform validate` e `terr
 
 Use Python 3.11 or later in the extracted directory. Only the standard library and the bundled modules are required. Use a fresh directory to start over. The source date is February 3, 2026, UTC−03. The on-call shift starts at 7 am the next day.
 
-Run `python3 -m unittest -v` first. Tests use temporary storage. Run the six commands below one at a time. The first two deliberately exit with code 75. Check `out/dev/state.json` after each. There is no edition after `before`. The lost reply in `after` leaves v1 active. Resume verifies its receipt. Backfill creates v2 while preserving v1 and the source. Rollback switches the active edition and retains the history. Stop if input, parameters or the receipt differ. The local file replacement assumes a single writer. Concurrent writers need transactional version checks at the destination. Independent DAG tasks run sequentially here.
+**Check before retrying.** Both failures return the same exit code. After each one, look in `out/dev/state.json` to see which edition, if any, is live. When a reply gets lost, what evidence tells you whether it is safe to write again?
+
+1. Run `python3 -m unittest -v`. The tests use a temporary folder.
+2. Run the six commands below **one at a time**. The first two deliberately exit with code 75. The `before` command stops before any edition is written. The `after` command simulates a lost reply with v1 already live.
+3. Compare `attempts` with `editions`. The `resume` command checks the receipt. The backfill creates v2 and keeps the source and v1 intact. The rollback switches the active edition and preserves its history.
+
+Stop if the input, parameters or receipt differ from what you expected. This example has one writer on one machine. Concurrent writers need transactional version checks at the destination. The job follows the DAG, running independent tasks one at a time.
 
 ```sh
 python3 job.py before

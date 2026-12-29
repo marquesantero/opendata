@@ -43,7 +43,6 @@ const Profile=(()=>{
   pop.ariaLabel=t('Meu perfil','My profile')
   trigger.onclick=()=>{
    if(!pop.hidden)return close()
-   closeThemes()
    const a=account()
    if(a?.loginDialog)return a.login()
    pop.hidden=false;trigger.ariaExpanded='true';refresh();pop.scrollTop=0
@@ -144,7 +143,7 @@ const Profile=(()=>{
   if(avatar===-1)trigger.firstElementChild.textContent=Array.from(nickname||clean(a.name)||a.hint||'•')[0].toUpperCase()
   if(pop.hidden||pop.querySelector('form')&&canEdit)return
   const active=pop.contains(document.activeElement)?document.activeElement.dataset.profile:null
-  const {done,total,resume,units}=Learning.summary()
+  const {done,total,resume,units,lessons,projects,optional}=Learning.summary()
   const ongoing=Object.values(units).filter(stage=>stage===1||stage===2).length
   const link=(key,title,href)=>`<a data-profile="${key}" href="${href}">${icon(key)}${title}</a>`
   const action=(key,title)=>`<button type="button" data-profile="${key}">${icon(key)}${title}</button>`
@@ -153,8 +152,9 @@ const Profile=(()=>{
    t('O progresso não fica salvo.','Progress is not saved.')
   pop.innerHTML=`<div class="profileWho"><div><h2 dir="auto"></h2><p></p></div>${canEdit&&!['saving','loading'].includes(a.preferences.status)?`<button type="button" data-profile="edit" aria-label="${t('Editar perfil','Edit profile')}">${icon('edit')}</button>`:''}</div>
    ${local?'':`<div class="profileStudy">
-    <div><strong>${t('Etapas concluídas','Steps completed')}</strong><span>${done} / ${total}</span></div>
-    <progress aria-label="${t('Etapas concluídas','Steps completed')}" value="${done}" max="${total}"></progress>
+    <div><strong>${t('Etapas essenciais','Core steps')}</strong><span>${done} / ${total}</span></div>
+    <progress aria-label="${t('Etapas essenciais','Core steps')}" value="${done}" max="${total}"></progress>
+    <p class="profileBreakdown">${t('Aulas','Lessons')} ${lessons.done}/${lessons.total} · ${t('Projetos','Projects')} ${projects.done}/${projects.total} · ${t('Opcionais','Optional')} ${optional.done}/${optional.total}</p>
     ${ongoing?`<p class="profileOngoing">${ongoing}${ongoing===1?t(' etapa em andamento',' step in progress'):t(' etapas em andamento',' steps in progress')}</p>`:''}
     ${resume?`<a data-profile="resume" href="${courseLink(resume.id)}"><span><b>${units[resume.id]?t('Continuar','Resume'):t('Começar','Start')} · ${resume.id}</b><span>${unitText(resume)[0]}</span></span>${icon('next')}</a>`:''}
    </div>`}

@@ -1,0 +1,182 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "A abriu com 3, perdeu 2 e fechou com 2. Qual o resíduo?",
+      "en": "A opened with 3, lost 2 and closed with 2. What is the residual?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "−1",
+          "en": "−1"
+        },
+        "feedback": {
+          "pt": "Depois das duas saídas, você esperava encontrar uma bicicleta. O fechamento mostrou mais ou menos que isso?",
+          "en": "After two departures, you expected one bike. Did the closing reading show more or fewer?"
+        }
+      },
+      {
+        "label": {
+          "pt": "0",
+          "en": "0"
+        },
+        "feedback": {
+          "pt": "Com resíduo zero, a quantidade prevista teria de coincidir com a observada. Refaça a conta começando com três.",
+          "en": "A zero residual would mean the expected and observed counts matched. Start again with three bikes."
+        }
+      },
+      {
+        "label": {
+          "pt": "+1",
+          "en": "+1"
+        },
+        "feedback": {
+          "pt": "O esperado era 1. A observação ficou uma unidade acima.",
+          "en": "Expected stock was 1. The observation was one higher."
+        }
+      }
+    ],
+    "correct": 2
+  },
+  "bike-balance": {
+    "type": "python",
+    "title": {
+      "pt": "Uma bicicleta a mais na praça",
+      "en": "An extra bike at the square"
+    },
+    "prompt": {
+      "pt": "Em quais estações o saldo final difere da previsão? Como mostrar que uma leitura ainda não chegou?",
+      "en": "Which stations ended up with a different bike count than expected? How will you flag a missing final reading?"
+    },
+    "inputs": {
+      "pt": [
+        "stations",
+        "changes"
+      ],
+      "en": [
+        "stations",
+        "changes"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Van",
+          "en": "Van"
+        },
+        "values": [
+          [
+            [
+              "B",
+              1,
+              1
+            ],
+            [
+              "A",
+              3,
+              2
+            ]
+          ],
+          [
+            [
+              "A",
+              -1
+            ],
+            [
+              "A",
+              -1
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[('A', 1)]",
+          "en": "[('A', 1)]"
+        },
+        "hint": {
+          "pt": "Reúna as duas saídas de A antes de comparar com o fechamento. O que sobra para B explicar?",
+          "en": "Combine both departures from A before comparing with the closing count. Is there anything left to explain at B?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem leitura",
+          "en": "No reading"
+        },
+        "values": [
+          [
+            [
+              "X",
+              2,
+              null
+            ]
+          ],
+          []
+        ],
+        "expected": {
+          "pt": "[('X', None)]",
+          "en": "[('X', None)]"
+        },
+        "hint": {
+          "pt": "Sem saldo final, dá para afirmar que a diferença é zero? Verifique como representar a incerteza.",
+          "en": "Without a closing reading, can you claim the difference is zero? Check how to represent that uncertainty."
+        }
+      },
+      {
+        "label": {
+          "pt": "Conferido",
+          "en": "Balanced"
+        },
+        "values": [
+          [
+            [
+              "007",
+              4,
+              4
+            ]
+          ],
+          []
+        ],
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        },
+        "hint": {
+          "pt": "A estação 007 fechou como abriu e não houve movimento. A lista deve conter quais pendências?",
+          "en": "Station 007 closed as it opened and had no movements. What needs investigating here?"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual seria o saldo de fechamento se os movimentos registrados explicassem tudo?",
+      "en": "What would the closing count be if the recorded movements explained everything?"
+    },
+    "hint": {
+      "pt": "Comece por uma estação sem movimentos. Quanto você espera encontrar ao fim do turno? Agora aplique uma saída e confira o sinal da variação.",
+      "en": "Start with a station that had no trips. How many bikes would you expect at the end of the shift? Then add a departure and check the sign of the change."
+    },
+    "analogy": {
+      "pt": "Uma estação que abre e fecha com 4, sem viagens, fecha a conta.",
+      "en": "A station that opens and closes at 4 with no trips balances."
+    },
+    "feedback": {
+      "pt": "A lista destaca saldos que pedem investigação e preserva os casos em que ainda falta uma leitura.",
+      "en": "The list flags balances worth investigating and keeps cases that still need a reading."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Uma duplicata no cadastro pode multiplicar o saldo. Verifique unicidade antes da junção. Para uma diferença positiva, confira entregas da van. Para None, procure falha no sensor.",
+      "en": "A duplicate directory key can multiply stock. Verify uniqueness before joining. Check van deliveries for positive residuals. Check the sensor for None."
+    }
+  }
+}

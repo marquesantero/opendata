@@ -1,0 +1,43 @@
+:root{font:17px/1.5 system-ui,sans-serif;color:#1e292c;background:#f5f6f3;--ink:#183f37;--rule:#bccac2;--signal:#eff08c}
+*{box-sizing:border-box}
+body,h1,h2,p,blockquote{margin:0}
+.page{max-width:940px;margin:auto;padding:clamp(18px,5vw,58px) clamp(16px,4vw,40px)}
+.exercise{max-width:770px}
+header,.mast,.actions,.tick{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+header,.mast{justify-content:space-between}
+header{border-bottom:3px solid var(--ink);padding-bottom:12px;color:var(--ink)}
+header strong{font-size:1.35rem;letter-spacing:-.04em}
+header strong:before{content:"";display:inline-block;width:19px;height:15px;margin-right:10px;transform:skewY(-23deg);background:repeating-linear-gradient(var(--ink) 0 3px,transparent 3px 6px)}
+header span,footer{font-size:.84rem;color:#4b5956}
+h1,h2{line-height:1.1;letter-spacing:-.035em;text-wrap:balance;margin:30px 0 16px}
+h1{font-size:clamp(2rem,5vw,3.4rem)}
+h2{font-size:1.5rem}
+p{max-width:70ch;margin:12px 0}
+blockquote{font:1.32rem/1.45 Georgia,serif;border-left:5px solid #b2bc28;padding:5px 20px;margin:24px 0;max-width:62ch}
+.line{display:grid;gap:14px 22px;grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));margin:24px 0}
+label{display:block;font-weight:650;font-size:.92rem}
+select,input,textarea,button{font:inherit;color:inherit;max-width:100%;border-radius:5px;padding:10px 12px;border:1px solid #647870;background:white}
+select,input,textarea{display:block;width:100%;margin:6px 0 12px;font-weight:400;min-width:0}
+button{cursor:pointer;background:var(--ink);color:white;font-weight:630;border-color:var(--ink)}
+.secondary{background:transparent;color:var(--ink)}
+button:disabled{opacity:.5;cursor:default}
+button:enabled:hover{box-shadow:inset 0 0 0 2px currentColor}
+:focus-visible{outline:3px solid #ba420a;outline-offset:4px}
+summary,a{font-weight:700;color:var(--ink);cursor:pointer;text-underline-offset:4px}
+details,footer{border-top:1px solid var(--rule);padding-top:16px;margin-top:30px}
+.tick{display:flex;flex-wrap:nowrap;margin:20px 0}
+.tick input{width:22px;height:22px;flex:none;margin:0;accent-color:var(--ink)}
+.mast,.actions{margin-top:15px}
+.clock{background:var(--ink);color:white;margin-top:20px;padding:clamp(14px,3vw,26px);border-radius:6px}
+.clocks{display:flex;gap:12px 38px;flex-wrap:wrap;align-items:center}
+output{display:block;font:600 clamp(1.5rem,5vw,2.5rem) monospace}
+.clock input{width:86px;background:transparent;border-color:#abc7b9;margin-bottom:0}
+.clock button{border-color:#abc7b9;font-size:.92rem}
+.clock #play,.clock #correct{color:var(--ink);background:var(--signal)}
+#timing{font-size:.91rem;margin-bottom:0}
+#notice{color:#962606;font-weight:650}
+textarea,pre{font:1rem/1.6 monospace;tab-size:4;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{background:#e4ece4;padding:16px;margin:24px 0}
+pre:empty{display:none}
+[hidden]{display:none!important}
+@media print{button,footer{display:none}body{background:white}}

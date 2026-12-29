@@ -1,0 +1,100 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "A primeira porta está ocupada. Como ficamos depois de passar por ela?",
+      "en": "The first door is taken. What changes after we move past it?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Posição 2, contagem 1",
+          "en": "Position 2, count 1"
+        },
+        "feedback": {
+          "pt": "Ainda não vimos uma porta livre.",
+          "en": "We have yet to see a free door."
+        }
+      },
+      {
+        "label": {
+          "pt": "Posição 2, contagem 0",
+          "en": "Position 2, count 0"
+        },
+        "feedback": {
+          "pt": "Andamos uma posição sem encontrar uma vaga.",
+          "en": "We moved forward once without finding an opening."
+        }
+      }
+    ]
+  },
+  "lockers": {
+    "type": "algorithm",
+    "title": {
+      "pt": "Uma porta, uma leitura",
+      "en": "One check per door"
+    },
+    "task": "count",
+    "row": ".#..##.",
+    "need": 1,
+    "program": [
+      [
+        "set",
+        "pos",
+        "one"
+      ],
+      [
+        "set",
+        "run",
+        "zero"
+      ],
+      [
+        "while",
+        "inside",
+        [
+          [
+            "if",
+            "free",
+            [
+              [
+                "set",
+                "run",
+                "more"
+              ]
+            ],
+            []
+          ]
+        ]
+      ],
+      [
+        "return",
+        "run"
+      ]
+    ],
+    "hint": {
+      "pt": "Se o avanço estiver só dentro do Sim, o programa ficará preso na primeira porta ocupada.",
+      "en": "If you advance only in Yes, the program will get stuck at the first occupied door."
+    },
+    "feedback": {
+      "pt": "A contagem conferiu em todas as fileiras de um a oito armários. Ocupe uma porta livre e veja onde a contagem começa a diferir, mesmo com a posição avançando como antes.",
+      "en": "The count matched for every row of one to eight lockers. Lock a free door and see where the counts diverge even though the position advances as before."
+    }
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Qual será o valor da posição quando o Enquanto terminar, se começarmos na porta 1 e avançarmos sempre uma casa?",
+      "en": "What will position be when While ends if we start at door 1 and always move one step?"
+    },
+    "expected": 6,
+    "hint": {
+      "pt": "Depois de consultar a quinta porta, ainda avançamos uma vez.",
+      "en": "After checking door five we still advance once."
+    },
+    "feedback": {
+      "pt": "A posição 6 faz a repetição terminar. A resposta é a contagem, que ficou em zero.",
+      "en": "Position 6 ends the loop. The answer is the count, which stayed at zero."
+    }
+  }
+}

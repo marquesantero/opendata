@@ -1,0 +1,137 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Uma função de teste sem verificações terminou sem erro. O que isso comprova?",
+      "en": "A test with no checks finished without errors. What does that prove?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Que todos os limites estão protegidos.",
+          "en": "That all boundaries are safe."
+        },
+        "feedback": {
+          "pt": "Nenhuma resposta foi comparada.",
+          "en": "No answers were compared."
+        }
+      },
+      {
+        "label": {
+          "pt": "Só que a execução chegou ao fim.",
+          "en": "Only that the run finished."
+        },
+        "feedback": {
+          "pt": "Uma regra defeituosa também passaria.",
+          "en": "A faulty rule would also pass."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Uma operação que sempre recusa passa por testes que só esperam recusas. Inclua um caso que deve passar. Trocar uma pequena parte da implementação para medir se o teste percebe é uma forma de teste de mutação.",
+      "en": "A rule that always refuses passes tests that expect only refusals. Include a case that must succeed. Changing a small part of an implementation to see if a test notices is a form of mutation testing."
+    }
+  },
+  "boundary": {
+    "type": "python",
+    "title": {
+      "pt": "Escreva as asserções",
+      "en": "Write the assertions"
+    },
+    "prompt": {
+      "pt": "Teste a função recebida. Não imprima nada. O painel captura AssertionError.",
+      "en": "Test the supplied function. Print nothing. The panel catches AssertionError."
+    },
+    "inputs": {
+      "pt": [
+        "versao"
+      ],
+      "en": [
+        "version"
+      ]
+    },
+    "starter": {
+      "pt": "def testar(regra):\n    assert regra(0)",
+      "en": "def test(rule):\n    assert rule(0)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          0
+        ],
+        "label": {
+          "pt": "Versão correta",
+          "en": "Correct version"
+        },
+        "hint": {
+          "pt": "Não levante uma exceção aqui.",
+          "en": "Do not raise an exception here."
+        },
+        "expected": {
+          "pt": "False",
+          "en": "False"
+        }
+      },
+      {
+        "values": [
+          1
+        ],
+        "label": {
+          "pt": "Permite duas",
+          "en": "Allows two"
+        },
+        "hint": {
+          "pt": "Teste a tentativa após uma renovação.",
+          "en": "Test the attempt after one renewal."
+        },
+        "expected": {
+          "pt": "True",
+          "en": "True"
+        }
+      },
+      {
+        "values": [
+          2
+        ],
+        "label": {
+          "pt": "Recusa tudo",
+          "en": "Refuses all"
+        },
+        "hint": {
+          "pt": "O primeiro pedido precisa passar.",
+          "en": "The first request should succeed."
+        },
+        "expected": {
+          "pt": "True",
+          "en": "True"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Você exigiu aprovação e recusa?",
+      "en": "Did you require both approval and refusal?"
+    },
+    "hint": {
+      "pt": "Um erro permite uma renovação a mais. Outro recusa uma renovação válida. Qual pedido revelaria cada erro? Confira as duas decisões com assert.",
+      "en": "One bug grants an extra renewal. Another refuses a valid one. Which request would expose each bug? Use assert to check both decisions."
+    },
+    "analogy": {
+      "pt": "Para uma porta, confira tanto a chave certa como uma chave errada.",
+      "en": "For a lock, check both the right key and a wrong one."
+    },
+    "feedback": {
+      "pt": "O teste aceitou a política correta e detectou tanto a renovação extra quanto a recusa indevida.",
+      "en": "The test accepted the correct policy and caught both an extra renewal and a wrongful refusal."
+    },
+    "preserve": true,
+    "probe": "boundary"
+  }
+}

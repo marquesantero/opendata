@@ -1,6 +1,8 @@
 const outline=fields.map(([key],index)=>({key,index,...syllabus[key]}))
 const sequence=outline.flatMap(a=>a.units)
-const findUnit=key=>sequence.find(u=>u.id===key)
+const unitAreas=new Map(outline.flatMap(area=>area.units.map(u=>[u.id,area])))
+const areaFor=key=>unitAreas.get(key)
+const findUnit=key=>areaFor(key)?.units.find(u=>u.id===key)
 const unitText=u=>lang?u.en:u.pt
 const courseLink=key=>url('grade')+'/'+key
 function relatedUnit(key){
@@ -15,7 +17,7 @@ function materials(files){
 }
 function gradePage(p){
  const key=location.hash.split('/')[3]
- const area=outline.find(a=>a.units.some(u=>u.id===key))
+ const area=areaFor(key)
  const crumbs=crumbsForGrade(area)
  if(!area){
   const num=sequence.length-outline.length
@@ -51,11 +53,11 @@ function crumbsForGrade(area){
  return '<div class="crumb"><a href="'+url('home')+'">'+t('Início','Home')+'</a> / <a href="'+url('base')+'">'+t('Trilhas','Paths')+'</a> / <a href="'+url('grade')+'">'+t('Grade curricular','Curriculum')+'</a>'+(area?' / '+fields[area.index][1+lang]:'')+'</div>'
 }
 function searchGrade(words){
- if(!words[0])return ''
+ if(!words[0])return []
  return outline.flatMap((area,i)=>area.units.filter((u,j)=>{
   const terms=norm([u.id,...u.pt.slice(0,2),...u.en.slice(0,2),workshopTopics[i][j]||''].join(' '))
   return words.every(w=>terms.includes(w))
- })).map(u=>'<a class="row" href="'+courseLink(u.id)+'"><div><small>'+(u.id.startsWith('P')?t('Projeto interativo','Interactive project'):t('Aula interativa','Interactive lesson'))+' · '+u.id+'</small><h3>'+unitText(u)[0]+'</h3></div>'+arrow+'</a>').join('')
+ }))
 }
 
 function independentCase(index){

@@ -1,0 +1,192 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Quantos lugares devem ficar livres?",
+      "en": "How many seats should stay free?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "B não bloqueia a fila. Verifique C antes de considerar D.",
+      "en": "B does not block the line. Check C before considering D."
+    },
+    "feedback": {
+      "pt": "A ocupa quatro lugares. C interrompe a chamada e dois lugares ficam vagos.",
+      "en": "A takes four seats. C stops the calls and two seats remain."
+    }
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Partida com reservas",
+      "en": "Reserved sailing"
+    },
+    "mode": "edit",
+    "policy": "queue",
+    "sample": {
+      "capacity": 6,
+      "groups": [
+        [
+          4,
+          true
+        ],
+        [
+          3,
+          false
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          2,
+          true
+        ]
+      ]
+    },
+    "rules": [],
+    "cases": [
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 5,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            5,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 2,
+        "groups": []
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            1,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            5,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 6,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      }
+    ],
+    "hint": {
+      "pt": "Antes de encerrar a fila, confirme que o grupo tem bilhete. Verifique também o que acontece se ele couber exatamente.",
+      "en": "Before closing the line, confirm the group holds a ticket. Check exact fits too."
+    },
+    "feedback": {
+      "pt": "O barco saiu com lugares livres. Para explicar por quê, mostre a diferença entre a falta de bilhete de B e a falta de espaço para C.",
+      "en": "The ferry left with seats to spare. Explain why by comparing B’s missing tickets with the lack of room for C."
+    }
+  },
+  "again": {
+    "type": "number",
+    "title": {
+      "pt": "Com a mudança, quantas pessoas embarcam?",
+      "en": "After the change, how many people board?"
+    },
+    "expected": 6,
+    "hint": {
+      "pt": "Agora D pode ser chamado.",
+      "en": "Now D can be called."
+    },
+    "feedback": {
+      "pt": "D ocupa as duas vagas. C continua aguardando.",
+      "en": "D takes both seats. C is still waiting."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Revise o relatório",
+      "en": "Review your report"
+    },
+    "body": {
+      "pt": "Antes, três chamadas, quatro pessoas e duas vagas. Depois, quatro chamadas, seis pessoas e zero vagas. Em ambas as versões, a soma de pessoas a bordo e lugares livres é seis.",
+      "en": "Before, three calls, four people and two seats left. After, four calls, six people and no seats left. Both versions have six passengers plus free seats in total."
+    }
+  }
+}

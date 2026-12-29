@@ -1,0 +1,93 @@
+{
+  "call": {
+    "type": "python",
+    "title": {
+      "pt": "Execute a regra para 18 e 19 caixas",
+      "en": "Run the rule for 18 and 19 boxes"
+    },
+    "starter": "def trips(boxes):\n    total = boxes // 6\n    if boxes % 6 > 0:\n        total = total + 1\n    return total\n\nprint(trips(18))\nprint(trips(19))",
+    "expected": "3\n4",
+    "hint": {
+      "pt": "Execute o bloco inteiro, incluindo as chamadas depois da definição.",
+      "en": "Run the entire block, including the calls below the definition."
+    },
+    "feedback": {
+      "pt": "De 18 para 19 caixas, a carga cresceu só uma unidade. Por que a mesma função pediu uma viagem inteira a mais na segunda chamada?",
+      "en": "Going from 18 boxes to 19 adds just one box. Why did the same function schedule a whole extra trip on the second call?"
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Queremos guardar a resposta em morning = trips(18). O que a função precisa fazer?",
+      "en": "We want to store the result in morning = trips(18). What must the function do?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "print(total)",
+          "en": "print(total)"
+        },
+        "feedback": {
+          "pt": "O número apareceria na tela, mas morning guardaria None.",
+          "en": "The number would appear on screen, but morning would hold None."
+        }
+      },
+      {
+        "label": {
+          "pt": "return total",
+          "en": "return total"
+        },
+        "feedback": {
+          "pt": "Agora morning recebe 3 e pode entrar numa soma.",
+          "en": "Now morning receives 3 and can be used in a sum."
+        }
+      }
+    ]
+  },
+  "separate": {
+    "type": "python",
+    "title": {
+      "pt": "Calcule viagens separadas para 7 e 5 caixas",
+      "en": "Calculate separate trips for 7 and 5 boxes"
+    },
+    "starter": "def trips(boxes):\n    total = boxes // 6\n    if boxes % 6 > 0:\n        total = total + 1\n    return total\n\nprint(trips(7 + 5))",
+    "expected": "3",
+    "hint": {
+      "pt": "Chame trips duas vezes na última linha.",
+      "en": "Call trips twice on the last line."
+    },
+    "feedback": {
+      "pt": "O primeiro galpão precisa de duas viagens. O segundo precisa de uma.",
+      "en": "The first warehouse needs two trips. The second needs one."
+    }
+  },
+  "solve-separate": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Use print(trips(7) + trips(5)).",
+      "en": "Use print(trips(7) + trips(5))."
+    }
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas viagens bastariam com as cargas juntas?",
+      "en": "How many trips would suffice with combined loads?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "Some as caixas antes de chamar trips.",
+      "en": "Add the boxes before calling trips."
+    },
+    "feedback": {
+      "pt": "Se as cargas puderem sair juntas, cabem em duas viagens. Quando cada galpão exige uma saída separada, as vagas que sobram no primeiro não servem para o segundo.",
+      "en": "With a shared pickup, two trips can carry everything. With separate departures, the second warehouse can’t use the spare room on a trip from the first."
+    }
+  }
+}

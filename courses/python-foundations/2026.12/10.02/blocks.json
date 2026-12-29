@@ -1,0 +1,147 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O código 007 identifica o exemplar. Qual tipo preserva esse código?",
+      "en": "Copy ID 007 must survive the trip. Which type keeps it intact?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "str",
+          "en": "str"
+        },
+        "feedback": {
+          "pt": "Zeros à esquerda fazem parte da identificação.",
+          "en": "The leading zeros belong to the ID."
+        }
+      },
+      {
+        "label": {
+          "pt": "int",
+          "en": "int"
+        },
+        "feedback": {
+          "pt": "Converter para inteiro perderia dois zeros.",
+          "en": "Converting to an integer loses two zeros."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "frozen bloqueia a reatribuição normal dos campos. Se um campo contiver uma lista, ainda será possível alterar os itens dela. Use tipos imutáveis quando precisar manter o histórico intacto.",
+      "en": "Frozen instances block normal field reassignment. A list stored in a field can still have its contents changed. Use immutable values for an unchanging history."
+    }
+  },
+  "record": {
+    "type": "python",
+    "title": {
+      "pt": "Preserve a anotação",
+      "en": "Keep the record intact"
+    },
+    "prompt": {
+      "pt": "Defina a dataclass congelada. Confira os campos, a igualdade e o bloqueio da alteração.",
+      "en": "Define a frozen dataclass. Check the fields, equality and blocked assignment."
+    },
+    "inputs": {
+      "pt": [
+        "codigo",
+        "acao",
+        "outra"
+      ],
+      "en": [
+        "code",
+        "action",
+        "other"
+      ]
+    },
+    "starter": {
+      "pt": "from dataclasses import dataclass\n\n@dataclass\nclass Movimento:\n    codigo: str\n    acao: str",
+      "en": "from dataclasses import dataclass\n\n@dataclass\nclass Movement:\n    code: str\n    action: str"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "007",
+          "OUT",
+          "OUT"
+        ],
+        "label": {
+          "pt": "Dados iguais",
+          "en": "Equal data"
+        },
+        "hint": {
+          "pt": "Duas instâncias podem ser iguais.",
+          "en": "Two instances can compare equal."
+        },
+        "expected": {
+          "pt": "007 OUT True\nTrue",
+          "en": "007 OUT True\nTrue"
+        }
+      },
+      {
+        "values": [
+          "A",
+          "IN",
+          "EXT"
+        ],
+        "label": {
+          "pt": "Ações diferentes",
+          "en": "Different actions"
+        },
+        "hint": {
+          "pt": "A ação participa da comparação.",
+          "en": "Compare the action as well."
+        },
+        "expected": {
+          "pt": "A IN False\nTrue",
+          "en": "A IN False\nTrue"
+        }
+      },
+      {
+        "values": [
+          "B",
+          "EXT",
+          "EXT"
+        ],
+        "label": {
+          "pt": "Renovação",
+          "en": "Renewal"
+        },
+        "hint": {
+          "pt": "A tentativa de edição deve falhar.",
+          "en": "The edit should fail."
+        },
+        "expected": {
+          "pt": "B EXT True\nTrue",
+          "en": "B EXT True\nTrue"
+        }
+      }
+    ],
+    "question": {
+      "pt": "O que impede a reatribuição?",
+      "en": "What blocks reassignment?"
+    },
+    "hint": {
+      "pt": "Veja se é possível substituir o código depois de criar o registro. Qual opção de dataclass protege os campos contra essa reatribuição?",
+      "en": "Can you replace the ID after creating the record? Which dataclass option prevents a field from being reassigned?"
+    },
+    "analogy": {
+      "pt": "Uma data registrada em um recibo também pode ser um campo congelado.",
+      "en": "A date on a receipt can also be a frozen field."
+    },
+    "feedback": {
+      "pt": "Os registros comparam os dois campos e a tentativa de trocar o código foi bloqueada.",
+      "en": "Both fields participate in comparisons and the attempted ID change was blocked."
+    },
+    "preserve": true,
+    "probe": "record"
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "days": {
+    "type": "dataset",
+    "title": {
+      "pt": "Datas das entregas",
+      "en": "Delivery dates"
+    },
+    "columns": [
+      "lot",
+      "day",
+      "boxes"
+    ],
+    "rows": [
+      [
+        "D",
+        "2026-03-31",
+        5
+      ],
+      [
+        "E",
+        "2026-04-01",
+        9
+      ],
+      [
+        "F",
+        "2026-03-30",
+        2
+      ]
+    ]
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas caixas pertencem a março?",
+      "en": "How many boxes belong to March?"
+    },
+    "expected": 7,
+    "hint": {
+      "pt": "Para saber de qual mês são as caixas, procure o dia da entrega em cada linha. Que outra data poderia induzir você a separar o lote errado?",
+      "en": "Use each row’s delivery date to decide which month gets the boxes. Which other date could put a batch in the wrong month?"
+    },
+    "feedback": {
+      "pt": "Separar a data da entrega da data de recebimento do arquivo evita deslocar sete caixas para abril.",
+      "en": "Distinguishing delivery date from file arrival prevents moving seven boxes into April."
+    }
+  },
+  "elapsed": {
+    "type": "python",
+    "title": {
+      "pt": "Calcule dias decorridos entre entrega e arquivo",
+      "en": "Compute elapsed days from delivery to file arrival"
+    },
+    "starter": "from datetime import date\nstart = date.fromisoformat(\"2026-03-30\")\nend = date.fromisoformat(\"2026-04-01\")\nprint((start - end).days)",
+    "expected": "2",
+    "hint": {
+      "pt": "Subtraia a data anterior da posterior.",
+      "en": "Subtract the earlier date from the later one."
+    },
+    "feedback": {
+      "pt": "De 30 de março a 1º de abril passaram dois dias. A diferença entre as datas inclui a passagem pelo dia 31, mesmo com a mudança de mês.",
+      "en": "Two days passed from March 30 to April 1. Subtracting dates accounts for March 31 even as the month changes."
+    }
+  },
+  "march": {
+    "type": "python",
+    "title": {
+      "pt": "Inclua todos os dias de março no total",
+      "en": "Include all of March in the total"
+    },
+    "starter": "from datetime import date\nimport csv\nimport io\n\ntext = \"\"\"lot,day,boxes\nD,2026-03-31,5\nE,2026-04-01,9\nF,2026-03-30,2\"\"\"\n\nrows = csv.DictReader(io.StringIO(text))\nstart = date.fromisoformat(\"2026-03-01\")\nend = date.fromisoformat(\"2026-03-31\")\ntotal = 0\nfor row in rows:\n    day = date.fromisoformat(row[\"day\"])\n    if start <= day < end:\n        total = total + int(row[\"boxes\"])\nprint(total)",
+    "expected": "7",
+    "hint": {
+      "pt": "A data de D é igual a end. Faça as duas comparações separadamente com essa data. Em qual delas o lote fica de fora?",
+      "en": "D was delivered on the date stored in end. Try each comparison separately with that date. Which one excludes the batch?"
+    },
+    "feedback": {
+      "pt": "Os lotes D e F entram em março. O lote E fica para abril.",
+      "en": "D and F are in March. E belongs in April."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual lote detecta essa mudança?",
+      "en": "Which batch detects this change?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "D",
+          "en": "D"
+        },
+        "feedback": {
+          "pt": "O lote D chegou em 31 de março. Trocar “até 31 de março” por “antes de 31 de março” exclui só esse lote.",
+          "en": "D was delivered on March 31. Of the three deliveries, only D would drop out if the end date became exclusive."
+        }
+      },
+      {
+        "label": {
+          "pt": "E",
+          "en": "E"
+        },
+        "feedback": {
+          "pt": "O dia 1º de abril está fora nos dois casos.",
+          "en": "April 1 is outside both ranges."
+        }
+      },
+      {
+        "label": {
+          "pt": "F",
+          "en": "F"
+        },
+        "feedback": {
+          "pt": "O dia 30 entra nas duas versões.",
+          "en": "March 30 falls within both versions."
+        }
+      }
+    ]
+  }
+}

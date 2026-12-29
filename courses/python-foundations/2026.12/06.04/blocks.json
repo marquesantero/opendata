@@ -1,0 +1,211 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual mensagem ajuda a corrigir o pedido sem expor sua referência?",
+      "en": "Which message helps fix a request without exposing its reference?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Linha 2 · quantidade inválida",
+          "en": "Line 2 · invalid quantity"
+        },
+        "feedback": {
+          "pt": "Informa a posição e o campo.",
+          "en": "It gives the position and the field."
+        }
+      },
+      {
+        "label": {
+          "pt": "Registro rejeitado",
+          "en": "Record rejected"
+        },
+        "feedback": {
+          "pt": "O suporte ainda teria que procurar a linha e a coluna.",
+          "en": "Support would still need to find the row and field."
+        }
+      }
+    ]
+  },
+  "report": {
+    "type": "python",
+    "title": {
+      "pt": "Continue depois da rejeição",
+      "en": "Continue after a rejection"
+    },
+    "prompt": {
+      "pt": "Devolva (aceitos, erros). Preserve a ordem e use o formato Linha 2 · quantidade inválida. Deixe TypeError chegar ao chamador.",
+      "en": "Return (accepted, errors). Preserve order and use the format Line 2 · invalid quantity. Let TypeError reach the caller."
+    },
+    "inputs": {
+      "pt": [
+        "linhas"
+      ],
+      "en": [
+        "rows"
+      ]
+    },
+    "starter": {
+      "pt": "def conferir(linhas):\n    aceitos = []\n    erros = []\n    for i, (ref, texto) in enumerate(linhas, start=1):\n        aceitos.append(int(texto))\n    return aceitos, erros",
+      "en": "def check(rows):\n    accepted = []\n    errors = []\n    for i, (ref, text) in enumerate(rows, start=1):\n        accepted.append(int(text))\n    return accepted, errors"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            [
+              "R7",
+              "2"
+            ],
+            [
+              "R2",
+              "x"
+            ],
+            [
+              "R9",
+              "3"
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Erro no meio",
+          "en": "Error in the middle"
+        },
+        "hint": {
+          "pt": "A linha 3 ainda precisa entrar.",
+          "en": "Row 3 still needs processing."
+        },
+        "expected": {
+          "pt": "([2, 3], ['Linha 2 · quantidade inválida'])",
+          "en": "([2, 3], ['Line 2 · invalid quantity'])"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "R5",
+              "0"
+            ],
+            [
+              "R4",
+              "-2"
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Conversões válidas",
+          "en": "Valid conversions"
+        },
+        "hint": {
+          "pt": "O número precisa ser positivo.",
+          "en": "The number must be positive."
+        },
+        "expected": {
+          "pt": "([], ['Linha 1 · quantidade inválida', 'Linha 2 · quantidade inválida'])",
+          "en": "([], ['Line 1 · invalid quantity', 'Line 2 · invalid quantity'])"
+        }
+      },
+      {
+        "values": [
+          []
+        ],
+        "label": {
+          "pt": "Sem registros",
+          "en": "No rows"
+        },
+        "hint": {
+          "pt": "Devolva duas listas vazias dentro da tupla.",
+          "en": "Return two empty lists in the tuple."
+        },
+        "expected": {
+          "pt": "([], [])",
+          "en": "([], [])"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "R9",
+              ""
+            ],
+            [
+              "R3",
+              "04"
+            ],
+            [
+              "R8",
+              "bad-91"
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Duas rejeições",
+          "en": "Two rejections"
+        },
+        "hint": {
+          "pt": "Use apenas número e motivo. Não copie os valores.",
+          "en": "Keep only row number and reason. Do not copy values."
+        },
+        "expected": {
+          "pt": "([4], ['Linha 1 · quantidade inválida', 'Linha 3 · quantidade inválida'])",
+          "en": "([4], ['Line 1 · invalid quantity', 'Line 3 · invalid quantity'])"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "R0",
+              null
+            ]
+          ]
+        ],
+        "label": {
+          "pt": "Falha de integração",
+          "en": "Integration failure"
+        },
+        "hint": {
+          "pt": "None deve interromper o lote com TypeError.",
+          "en": "None should stop the batch with TypeError."
+        },
+        "expected": {
+          "pt": "TypeError",
+          "en": "TypeError"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Onde a próxima volta começa após uma rejeição?",
+      "en": "Where does the next iteration begin after a rejection?"
+    },
+    "hint": {
+      "pt": "Se a primeira linha falhar, em que ponto a execução deve voltar ao laço para ainda conferir a segunda? Olhe o recuo de try e except.",
+      "en": "If the first row fails, where should control return so the second row still gets checked? Look at the indentation of try and except."
+    },
+    "analogy": {
+      "pt": "Em uma lista de preços, a linha 4 pode ter preço inválido mesmo se o erro ocorre na linha 12 do programa.",
+      "en": "In a price list, row 4 may have an invalid price even if the error occurs on program line 12."
+    },
+    "feedback": {
+      "pt": "O suporte consegue localizar cada recusa pelo número da linha. Confira como os registros válidos mantêm a ordem de chegada.",
+      "en": "Support can locate each rejection by row number. Notice how the accepted records stay in arrival order."
+    },
+    "probe": "report",
+    "preserve": true
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Foram aceitas as quantidades 2 e 3. Corrija a quantidade da linha 2 e reenvie só essa linha, se o sistema permitir. Se o campo vier com o tipo inesperado, interrompa a carga e confira o contrato com a origem antes de repetir.",
+      "en": "Quantities 2 and 3 were accepted. Correct the quantity on row 2 and retry only that row if supported. An unexpected type should halt the load. Check the source contract before retrying."
+    }
+  }
+}

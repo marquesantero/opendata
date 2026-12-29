@@ -2,6 +2,8 @@
 
 **Uso interno do laboratório.** Há pedidos individuais e registros de auditoria aqui. Para simular o envio ao parceiro, use apenas o CSV externo gerado no projeto. Todos os dados são fictícios. Não use dados de clientes nem credenciais.
 
+**Antes de abrir os exemplos**, anote o que a transportadora já sabe. Imagine que ela tenha o resultado de uma das duas lojas. Que conta poderia fazer se recebesse também o total da rede?
+
 ## Reproduza a revisão
 
 Extraia o ZIP. Abra o terminal nessa pasta e use Python 3.9 ou posterior. O script usa a biblioteca padrão.
@@ -31,6 +33,8 @@ Execute os arquivos SQL a partir desta pasta. Cada um prepara seus próprios dad
 # P09 · What can the carrier see?
 
 **Internal lab use only.** This kit includes individual orders and access logs. Only the project's external CSV is intended for the simulated handoff. Use fictional data throughout. Keep credentials and customer information out of the lab.
+
+**Before opening the examples**, write down what the carrier already knows. Suppose it has figures for one of the two stores. What could it work out if you also sent the network total?
 
 ## Reproduce the review
 

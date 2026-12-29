@@ -99,10 +99,7 @@ cd ${src}
  }
  function page(key,crumbs){
  const d=data(key),{n,i,list,item}=d
- const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
- const trail=list.map((x,j)=>`<button data-py-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
- const prev=i?`<button data-py-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:'P01')}">← ${n?t('Anterior','Previous'):'P01'}</a>`
- const next=i<3?`<button class="action" data-py-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<6?courseLink(units[n+1].id):url('grade')}">${n<6?unitText(units[n+1])[0]:t('Voltar à grade','Back to curriculum')} →</a>`
+ const {nav,tabs:trail,prev,next}=LessonNav.controls(key,units,list,i,{step:'py-step'})
  return crumbs+`<div class="study farol pythonCourse" data-py="${key}" style="--tone:var(--tone1)">
  <aside>${workshopArt}<div class="sideTitle">${t('Python na loja Farol','Python at Farol')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-code">${t('Ver no mapa','Show on map')} ↗</a></aside>
  <article><div class="kicker">${n===6?t('Projeto','Project'):t('Aula','Lesson')} ${key}</div><h1 tabindex="-1">${unitText(units[n])[0]}</h1>

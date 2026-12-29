@@ -33,10 +33,7 @@ const ProcessUI=(()=>{
  }
  function page(d,crumbs,desk,saved){
   const {key,n,i,item,list}=d
-  const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
-  const tabs=list.map((x,j)=>`<button data-ig-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
-  const previous=i?`<button data-ig-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:'P05')}">← ${n?t('Anterior','Previous'):'P05'}</a>`
-  const next=i<3?`<button class="action" data-ig-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<6?courseLink(units[n+1].id):courseLink('07.01')}">${n<6?unitText(units[n+1])[0]:unitText(syllabus.delivery.units[0])[0]} →</a>`
+  const {nav,tabs,prev:previous,next}=LessonNav.controls(key,units,list,i)
   return crumbs+`<div class="study farol ingestCourse processingCourse" data-ingest="${key}" style="--tone:var(--tone1)">
    <aside>${processArt}<div class="sideTitle">${t('Processamento na Farol','Processing at Farol')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-processing">${t('Ver no mapa','Show on map')} ↗</a></aside>
    <article><div class="kicker"><span>${n===6?t('Projeto','Project'):t('Aula','Lesson')} ${key}</span><a class="igBenchLink" href="${courseLink(n===6?'06.06':'P06')}">${n===6?t('Rever janelas','Review windows'):t('Ir ao projeto','Go to project')} ↗</a></div>
@@ -228,8 +225,5 @@ const ProcessUI=(()=>{
    redraw(act)
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('A fila de processamento','The processing queue')}</h2><p>${t('Distribua tarefas entre as vagas disponíveis e decida quando corrigir um painel que já foi publicado.','Assign tasks to available slots and decide when to correct a published dashboard.')}</p><div class="sqLabs">${['06.01','06.02','06.06','P06'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Medir tempos','Measure times'),t('Organizar a fila','Schedule tasks'),t('Testar atrasos','Test late arrivals'),t('Revisar o painel','Revise the dashboard')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,files,mount,hub,ready}
+ return {data,page,panel,files,mount,ready}
 })()

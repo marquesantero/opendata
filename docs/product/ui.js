@@ -17,10 +17,7 @@ const ProductUI=(()=>{
  }
  function page(d,crumbs,desk,saved){
   const {key,n,i,list,item}=d
-  const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
-  const tabs=list.map((x,j)=>`<button data-ig-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
-  const prev=i?`<button data-ig-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:'P11')}">← ${n?t('Anterior','Previous'):'P11'}</a>`
-  const next=i<3?`<button class="action" data-ig-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<6?courseLink(units[n+1].id):url('grade')}">${n<6?unitText(units[n+1])[0]:t('Voltar à grade','Back to curriculum')} →</a>`
+  const {nav,tabs,prev,next}=LessonNav.controls(key,units,list,i)
   return crumbs+`<div class="study farol ingestCourse clCourse arCourse pdCourse" data-ingest="${key}" style="--tone:var(--tone1)">
    <aside>${ferryArt}<div class="sideTitle">${t('Produto da Farol','Farol data product')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-product">${t('Ver no mapa','Show on map')} ↗</a></aside>
    <article><div class="kicker"><span>${n===6?t('Projeto','Project'):t('Aula','Lesson')} ${key}</span><a class="igBenchLink" href="${courseLink(n===6?'12.06':'P12')}">${n===6?t('Preparar a defesa','Prepare your defense'):t('Ir ao projeto','Go to project')} ↗</a></div>
@@ -31,7 +28,7 @@ const ProductUI=(()=>{
     <p>${t('Extraia o kit em uma pasta nova. Com Python 3.10 ou posterior, rode os comandos abaixo nessa pasta. É uma simulação com dados sintéticos. Nada é enviado a terceiros.','Unzip the kit into a fresh folder. Run the commands below there using Python 3.10 or later. This is a synthetic simulation. Nothing is sent to third parties.')}</p>
     <pre>python3 release.py
 python3 verify.py</pre>
-    <a class="clKit" download href="product/${lang?'en/':''}P12.zip">${t('Baixar o kit de referência','Download the reference kit')} · P12.zip ↓</a>
+    ${LabAccess.kitInfo('3.10')}<a class="clKit" download href="product/${lang?'en/':''}P12.zip">${t('Baixar o kit de referência','Download the reference kit')} · P12.zip ↓</a>
    </details><div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }
  function guide(d){
@@ -265,8 +262,5 @@ python3 verify.py</pre>`
    host.querySelector(`[data-product="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('O fechamento das 18h','The 18:00 close')}</h2><p>${t('Duas cobranças contestadas. Um saldo que confere. Decida o que pode seguir e passe o plantão para a próxima pessoa.','Two disputed charges and a matching total. Decide what to release and hand over to the next operator.')}</p><div class="sqLabs">${['12.01','12.02','12.04','12.05','P12'].map((id,i)=>`<a href="${courseLink(id)}">${[t('Ouvir as equipes','Interview teams'),t('Testar o aceite','Test acceptance'),t('Reproduzir','Reproduce'),t('Comunicar','Communicate'),t('Projeto final','Capstone')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,mount,files:E.files,hub}
+ return {data,page,panel,mount,files:E.files}
 })()

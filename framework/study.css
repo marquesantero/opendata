@@ -1,0 +1,32 @@
+.studyTrigger{border:1px solid var(--control);padding:7px 11px;border-radius:20px;font-size:14px;font-weight:700;color:var(--strong)}
+.studyTrigger.unsaved:after{content:" !"}
+.studySignal{margin-top:-12px;font-size:14px;color:var(--sub)}
+.studySignal button,.studyControls>button:not(.btn),.studyWarning button{text-decoration:underline;text-underline-offset:3px;color:var(--strong);font-weight:700}
+.studyDialog{overflow-wrap:anywhere;margin:auto;border:1px solid var(--control);border-radius:20px;background:var(--panel);color:var(--ink);padding:clamp(16px,4vw,28px);width:min(465px,94vw);max-height:90dvh}
+.studyDialog::backdrop{background:#13151288}
+.studyDialog[open],.studyControls,.studyPending:not(:empty){display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.studyDialog .studyHead{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.studyDialog h2{font:700 26px/1.15 Space,sans-serif;letter-spacing:-.04em}
+.studyClose{font-size:26px;min-width:36px;min-height:36px}
+.studyDialog p,.studyDialog span,.studyDialog .response{font-size:15px;color:var(--body)}
+.studyScope{border-top:1px solid var(--line);padding-top:16px}
+.studyDialog .options button:not(.btn){padding:9px 12px;font-size:15px}
+.studyDialog .options button[aria-pressed=true]{background:var(--pick);color:var(--strong)}
+.studyCounts{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;background:var(--wash);border-radius:12px;padding:14px}
+.studyCounts div{display:grid;gap:4px}
+.studyCounts strong{font:700 19px Space,sans-serif}
+.studyControls>button{justify-self:start;text-align:left}
+.studyWarning{display:grid;gap:10px;background:var(--warn);color:var(--warn-text);padding:14px;border-radius:9px}
+.studyWarning button{color:inherit;text-align:left}
+.studyPending:empty{display:none}
+@media(max-width:650px){.wrap header{flex-wrap:wrap}.studyTrigger{font-size:13px;padding:6px 8px}.wrap .tools{flex-wrap:wrap}}
+
+.rail>select{width:100%;margin-bottom:12px}
+.studyDialog .studyControls .reveal{padding:9px 0}
+@media(max-width:650px){.rail>select{margin-bottom:0}.wrap header .tools:has(.studyTrigger){gap:5px}.wrap header:has(.studyTrigger){padding-block:12px}}
+@media(max-width:530px){
+ .wrap header:has(.studyTrigger){display:grid;grid-template-columns:1fr auto;gap:10px}
+ .wrap header:has(.studyTrigger) .galleryLink{grid-area:1/2;justify-self:end;width:auto}
+ .wrap header:has(.studyTrigger) .tools{grid-area:2/1/3/3;width:100%;margin:0;justify-content:flex-start}
+ .wrap header .studyTrigger{margin-left:auto;min-height:38px;padding:6px 14px}
+}

@@ -1,0 +1,192 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Com limite 2 e dois timeouts, podemos consumir a terceira resposta?",
+      "en": "With a limit of 2 and two timeouts, may we consume a third response?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Tente até conseguir.",
+          "en": "Keep trying until it works."
+        },
+        "feedback": {
+          "pt": "A terceira chamada também consome uma tentativa. Quantas ainda restam depois do segundo timeout?",
+          "en": "The third call costs an attempt too. How many are left after the second timeout?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Pare e registre PARTIAL.",
+          "en": "Stop and record PARTIAL."
+        },
+        "feedback": {
+          "pt": "Uma coleta parcial precisa manter o cursor para uma nova tentativa.",
+          "en": "A partial collection must retain its cursor for a later retry."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-api": {
+    "type": "python",
+    "title": {
+      "pt": "Até quando tentar?",
+      "en": "When should we stop retrying?"
+    },
+    "prompt": {
+      "pt": "Quando vale tentar de novo? Conte todas as chamadas, inclusive a primeira.",
+      "en": "When is another attempt worth making? Count every call, including the first one."
+    },
+    "inputs": {
+      "pt": [
+        "responses",
+        "budget"
+      ],
+      "en": [
+        "responses",
+        "budget"
+      ]
+    },
+    "starter": {
+      "pt": "import json\nstatus, calls = \"PARTIAL\", 0\nfor reply in responses:\n    calls += 1\nprint(status, calls)",
+      "en": "import json\nstatus, calls = \"PARTIAL\", 0\nfor reply in responses:\n    calls += 1\nprint(status, calls)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Recuperou",
+          "en": "Recovered"
+        },
+        "values": [
+          [
+            "TIMEOUT",
+            "{\"ids\":[]}"
+          ],
+          2
+        ],
+        "expected": {
+          "pt": "OK 2",
+          "en": "OK 2"
+        },
+        "hint": {
+          "pt": "Uma lista vazia ainda é uma resposta com o campo ids. Verifique se você testou a presença da chave.",
+          "en": "An empty list is still a response with an ids field. Check whether you tested for the key."
+        }
+      },
+      {
+        "label": {
+          "pt": "Esgotou",
+          "en": "Exhausted"
+        },
+        "values": [
+          [
+            "TIMEOUT",
+            "TIMEOUT",
+            "{\"ids\":[2]}"
+          ],
+          2
+        ],
+        "expected": {
+          "pt": "PARTIAL 2",
+          "en": "PARTIAL 2"
+        },
+        "hint": {
+          "pt": "A resposta útil ficou fora da cota. Examine quais posições o laço realmente visitou.",
+          "en": "The useful response is outside your allowance. Check which positions the loop actually visited."
+        }
+      },
+      {
+        "label": {
+          "pt": "Campo ausente",
+          "en": "Missing field"
+        },
+        "values": [
+          [
+            "{}",
+            "{\"ids\":[]}"
+          ],
+          3
+        ],
+        "expected": {
+          "pt": "FIELD 1",
+          "en": "FIELD 1"
+        },
+        "hint": {
+          "pt": "O servidor respondeu, mas mudou o formato. Confira se o código repetiu uma chamada reservada a timeouts.",
+          "en": "The server replied in a different format. Did your code retry a request that should only be retried on timeout?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem orçamento",
+          "en": "No budget"
+        },
+        "values": [
+          [
+            "{}"
+          ],
+          0
+        ],
+        "expected": {
+          "pt": "PARTIAL 0",
+          "en": "PARTIAL 0"
+        },
+        "hint": {
+          "pt": "Confira o limite antes de ler a primeira resposta. Até uma tentativa malsucedida teria custo.",
+          "en": "Check the limit before reading the first response. Even a failed attempt would cost a call."
+        }
+      }
+    ],
+    "question": {
+      "pt": "O que encerra a coleta primeiro, uma resposta válida, um erro de formato ou o limite de chamadas?",
+      "en": "Which ends the request loop first, a valid response, a format error or the call limit?"
+    },
+    "hint": {
+      "pt": "Faça uma marca para cada chamada, inclusive a que terminou em TIMEOUT. Ao receber uma resposta sem ids, a regra ainda permite gastar outra tentativa?",
+      "en": "Make a mark for every call, including one that timed out. Once a response arrives without ids, does the rule allow another attempt?"
+    },
+    "analogy": {
+      "pt": "Uma página vazia com cursor seguinte pode ser válida.",
+      "en": "An empty page with a next cursor can be valid."
+    },
+    "feedback": {
+      "pt": "O total de chamadas explica quanto da cota foi usado, inclusive nas tentativas sem resposta.",
+      "en": "Your call count accounts for the quota spent, including requests that timed out."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Informe o cursor, o número de tentativas e a classe da falha. Um timeout pede espera e nova tentativa limitada. Um contrato quebrado exige conferir a origem.",
+      "en": "Include the cursor, attempts and failure class. A timeout calls for a delay and a bounded retry. A broken contract calls for checking the source."
+    }
+  },
+  "response": {
+    "type": "list",
+    "title": {
+      "pt": "Uma tentativa por vez",
+      "en": "One request at a time"
+    },
+    "ordered": true,
+    "items": [
+      {
+        "pt": "Confira se ainda há tentativas disponíveis. A primeira chamada também entra na conta.",
+        "en": "Check how many attempts remain. The first request counts too."
+      },
+      {
+        "pt": "Em caso de timeout, mantenha o cursor na mesma página.",
+        "en": "After a timeout, keep the cursor on the same page."
+      },
+      {
+        "pt": "Se chegou um documento, procure a chave ids. A lista pode estar vazia.",
+        "en": "If a document arrived, look for the ids key. The list may be empty."
+      }
+    ]
+  }
+}

@@ -118,7 +118,7 @@ Define who counts and when to stop observing.
 
 - **Guided practice** — Compute the delivered share of noncanceled orders.
 - **Independent problem** — Compare on-time rates among delivered orders and among all eligible orders. Include the due date.
-- **Check** — Distinguish 5/7 delivered, 4/5 on time among deliveries and 4/7 on time among eligible orders.
+- **Check** — Of the 7 eligible orders, 5 arrived. Of those 5 deliveries, 4 were on time. Explain why the on-time rate can be 4/5 or 4/7 depending on the question.
 
 <a id="u-01-05"></a>
 
@@ -164,7 +164,7 @@ New week, new orders. Store 007 delivered 9 of 10 orders on time. Store 7 delive
 
 - **Deliverable** — Submit a metric definition with the cutoff, fields, exclusions and classification of all eight orders. Paper or a spreadsheet is enough.
 - **Change of scenario** — In a copy, mark 1007 delivered on February 8. Recalculate both on-time rates and write to management.
-- **Acceptance criteria** — Before, 4/5 and 4/7. After, 4/6 and 4/7. Explain the change and disclose the open orders.
+- **Acceptance criteria** — Among deliveries, the on-time rate changes from 4/5 to 4/6. Across all eligible orders it stays at 4/7. Explain what happened to order 1007 and which group includes open orders.
 
 <a id="code"></a>
 
@@ -182,11 +182,11 @@ In-browser Python and a Git simulation. For local practice, use Python 3.10 or l
 
 **Prerequisites** — [P01 · Deliveries at Farol](#u-p01) · [View on portal](navegacao.html#/en/grade/02.01)
 
-Isolate code and keep source files intact.
+Run a program in the browser and find out where it looks for a file.
 
-- **Guided practice** — Create three folders named input, src and output. Locate Python 3 in the shell and create a virtual environment.
-- **Independent problem** — Run a script that accepts the path to orders.csv from two different directories.
-- **Check** — The script opens the supplied path, reports which file it used and handles missing files clearly.
+- **Guided practice** — Check the total for two purchases and switch from orders.csv to items.csv. Look at the path the program prints.
+- **Independent problem** — Try an incorrect filename. Include the missing path in the message. You can also repeat the exercise in a terminal on your computer.
+- **Check** — The program reads the orders when it finds the file and tells you which path to check when it cannot find it.
 
 <a id="u-02-02"></a>
 
@@ -222,7 +222,7 @@ Turn a business rule into testable steps.
 
 Choose lists, sets or dictionaries for a specific question.
 
-- **Guided practice** — Look up each item in a list of orders and count comparisons.
+- **Guided practice** — For each item, find the matching order in the order list. How many IDs did you have to compare before you found a match?
 - **Independent problem** — Build an ID index and compare lookups on a larger sample. Detect duplicate keys before overwriting them.
 - **Check** — Distinguish repeated scans from index construction and explain the memory trade-off.
 
@@ -288,11 +288,11 @@ DuckDB in your browser with two sessions, query plans and CSV, JSON and Parquet 
 
 **Prerequisites** — [P01 · Deliveries at Farol](#u-p01) · [View on portal](navegacao.html#/en/grade/03.01)
 
-Create a local SQL database and translate row meaning into types and keys.
+Read the first sales and find out why the database rejects some items.
 
-- **Guided practice** — Import orders and items. Use text for stores and decimals or integer cents for money.
-- **Independent problem** — Define primary and foreign keys. Try inserting an orphan item in a test database.
-- **Check** — The database rejects orphan and duplicate items. Both stores remain distinct.
+- **Guided practice** — Use SELECT, ORDER BY and LIMIT to see the first orders. If you’re new to SQL, practice WHERE on three sales before moving on.
+- **Independent problem** — Compare store codes 007 and 7. Try reusing an item position and linking an item to an order that does not exist.
+- **Check** — The two stores stay distinct. You can explain why a duplicate position and a missing order cause different errors.
 
 <a id="u-03-02"></a>
 
@@ -300,7 +300,7 @@ Create a local SQL database and translate row meaning into types and keys.
 
 **Prerequisites** — [03.01 · Your first SQL query](#u-03-01) · [View on portal](navegacao.html#/en/grade/03.02)
 
-Express relational selection and projection with SELECT and WHERE.
+Decide which rows to keep and which columns to show. Match those decisions to WHERE and SELECT.
 
 - **Guided practice** — Use IS NULL to list IDs and due dates for orders with no delivery date.
 - **Independent problem** — Exclude cancellations and sort by due date and ID. Distinguish NULL from an empty string.
@@ -352,7 +352,7 @@ Protect two changes that must happen together.
 
 - **Guided practice** — In test tables, update a balance and its ledger entry in one transaction. Force a rollback.
 - **Independent problem** — Use two sessions to observe reads before and after commit. Record the isolation level.
-- **Check** — A failure leaves no partial update. Distinguish blocked reads from reads of an earlier version.
+- **Check** — After the failure, the balance still agrees with the ledger. Explain how to tell a query that had to wait from one that returned the previous balance.
 
 <a id="u-03-07"></a>
 
@@ -458,7 +458,7 @@ Separate business dates from the time data became available.
 
 Choose between overwriting an attribute and preserving history with SCD types 1 and 2.
 
-- **Guided practice** — Store 007 changes regions on February 1. Create versions with inclusive starts and exclusive ends.
+- **Guided practice** — Store 007 changes regions on February 1. Create two versions of its record. Include the start date and exclude the end date of each version.
 - **Independent problem** — Assign each order to its region at purchase. Introduce an overlap and a gap.
 - **Check** — The change applies on February 1. A check flags both zero and two matches for an order.
 
@@ -576,7 +576,7 @@ Separate read position, event identity and version order.
 
 - **Guided practice** — Process A followed by B. Compare each message with the highest accepted version for its ID.
 - **Independent problem** — Keep a deletion marker and isolate different payloads for one version. Separate retries, stale updates and conflicts.
-- **Check** — E01 stays deleted, E02 is 90 and E03 is 50. Isolate the 95 message. A full replay preserves state.
+- **Check** — E01 stays deleted. E02 is $90 and E03 is $50. Explain why the $95 message was set aside and check all three IDs after replaying the load.
 
 <a id="u-05-06"></a>
 
@@ -646,7 +646,7 @@ Derive stage duration from task times.
 
 - **Guided practice** — Draw four independent tasks of 2, 2, 2 and 14 seconds starting together.
 - **Independent problem** — Simulate two single-slot workers in the listed order, then schedule the longest task first.
-- **Check** — Ignoring overhead, four slots finish in 14 seconds. Two take 16 or 14 depending on order.
+- **Check** — With no setup time, four slots finish the work in 14 seconds. With two slots, the original order takes 16 seconds and starting the longest task first takes 14. Use the timeline to explain the two-second difference.
 
 <a id="u-06-03"></a>
 
@@ -756,7 +756,7 @@ Separate logical interval, actual run time and environment.
 
 - **Guided practice** — Set an inclusive start, exclusive end, time zone and run ID.
 - **Independent problem** — Rerun the interval a day later and simulate a concurrent attempt.
-- **Check** — Selection is independent of today’s date. A lock or version check protects the same partition.
+- **Check** — Running tomorrow with the same parameters selects the same source interval. Show how to prevent two runs from overwriting each other’s changes to the same partition.
 
 <a id="u-07-03"></a>
 
@@ -904,9 +904,9 @@ Choose an operator, denominator and policy for missing input.
 
 Measure the costs of both missed defects and excessive controls.
 
-- **Guided practice** — Compare monthly controls. A costs $100 and misses 8 defects. B costs $400 and misses 2. Each miss costs $80.
-- **Independent problem** — Add ten false alarms at $20 each to B. Recompute the break-even loss per miss.
-- **Check** — Initially A costs $740 and B $560. B rises to $760. Break-even moves from $50 to roughly $83.33.
+- **Guided practice** — Compare two monthly checks. Check A costs $100 and misses 8 errors. Check B costs $400 and misses 2. Each error that reaches a customer costs $80.
+- **Independent problem** — The team now investigates 10 false alarms a month under check B at $20 each. How much would each missed error have to cost for the two checks to break even?
+- **Check** — A costs $740 a month. Investigations raise the cost of B from $560 to $760. Show why the break-even cost per missed error rises from $50 to about $83.33.
 
 <a id="u-08-06"></a>
 
@@ -1048,7 +1048,7 @@ Test subtraction and the minimum group size. Provide a permitted result or expla
 
 - **Deliverable** — Deliver an access design, catalog, aggregate report, retention policy and sample audit records. Use synthetic data.
 - **Change of scenario** — Apply a fictional rule suppressing groups with fewer than five eligible orders. Check whether totals reveal hidden groups.
-- **Acceptance criteria** — Both stores fall below five eligible orders. Withhold the groups, explain the sample limitation and avoid promising anonymity.
+- **Acceptance criteria** — Each store has fewer than five eligible orders. Check whether the carrier could infer a store’s figures from the network total and earlier reports. Explain the limits of this safeguard.
 
 ## Design and defend solutions
 
@@ -1158,7 +1158,7 @@ Compare end-to-end time including startup with the deadline. Distinguish three o
 
 - **Deliverable** — Deliver a sheet or script with run cost, unit cost, duration and deadline compliance. Use the fictional rates in the file.
 - **Change of scenario** — Recommend a setup for each consumer. Reassess with 25 seconds of startup and specify the next test.
-- **Acceptance criteria** — Without startup A is cheapest for 210 and only B meets 150 every time. With startup neither always meets 150.
+- **Acceptance criteria** — With no startup time, A is the cheapest option for the 210-second deadline. Only B meets the 150-second deadline on all three runs. Once startup is included, neither meets the shorter deadline every time.
 
 <a id="arch"></a>
 
@@ -1191,7 +1191,7 @@ Turn “near real time” into a measurable target.
 Translate demand into volume, throughput and backlog.
 
 - **Guided practice** — Estimate daily bytes for 100 events per second at 1,000 bytes each. Use decimal units.
-- **Independent problem** — Model ten minutes at 300 events per second against capacity of 200. Then revert to 100.
+- **Independent problem** — For ten minutes, 300 events arrive each second and the system can process 200 per second. Arrivals then drop to 100 per second. When does the queue empty?
 - **Check** — Baseline is 8.64 GB per day before copies. The peak creates a 60,000-event queue that takes ten minutes to drain.
 
 <a id="u-11-03"></a>
@@ -1242,7 +1242,7 @@ Compare recovery point and recovery time objectives (RPO and RTO) with a drill.
 
 - **Guided practice** — Failure occurs at 10:30. The last recoverable point is 10:10 and verification ends at 11:05.
 - **Independent problem** — Compare with a 15-minute RPO and 45-minute RTO. Record an alternative, risk and review date.
-- **Check** — Potential loss of 20 minutes misses the RPO. Recovery in 35 meets the RTO. Address the missed objective.
+- **Check** — Losing up to 20 minutes of data exceeds the RPO. Restoring service in 35 minutes meets the RTO. What change could reduce data loss? How would you test it?
 
 <a id="u-p11"></a>
 
@@ -1302,7 +1302,7 @@ Turn promises into checks someone else can reproduce.
 
 - **Guided practice** — Write normal, boundary and failure cases for each delivery.
 - **Independent problem** — Specify release authority when the dashboard is current but the statement is missing.
-- **Check** — Each case records input, expected behavior, evidence and decision. A close without its reference is not approved.
+- **Check** — For each case, record the input, expected result, what you observed and your decision. If the bank statement is missing, closing stays on hold.
 
 <a id="u-12-03"></a>
 

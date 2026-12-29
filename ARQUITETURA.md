@@ -276,7 +276,13 @@ Mensagens sugeridas para a versão PT. Implementar equivalentes em EN e anunciar
 
 Uma conta pode exportar as marcações de estudo em um arquivo privado no formato `open-data-study`. O portal valida o formato, o tamanho, a edição, as etapas e os estágios, mostra a quantidade de marcações e pede confirmação antes de combinar os dados. Em cada etapa, preserva o estágio mais avançado. A importação não cria matrícula nem altera apelido, avatar ou arquivos do laboratório.
 
-Não existe migração de histórico de visitante. O aluno pode baixar os arquivos dos exercícios individualmente, com ou sem conta.
+O backup também aceita os arquivos anteriores, sem o campo opcional `details`. Quando presente, esse campo contém os acertos das aulas em andamento e quatro datas de revisão. Combinar acertos preserva as verificações concluídas. Para cada revisão, fica a data mais recente. O arquivo não transporta respostas, projetos, apelido ou avatar. O visitante pode baixar os arquivos dos exercícios individualmente.
+
+### Retomada entre aparelhos em teste local
+
+A prévia com provedores fictícios na porta 19379 usa o formato 3 no mesmo documento de progresso do emulador. `continuation.bookmark` é a posição da última aula em andamento na ordem de Edition.slots, contando a partir de 1. Zero indica que não há preferência. `flags` tem cinco posições binárias por unidade, conforme Notebook.criteria. As posições sem verificação ficam zeradas. `due` guarda datas em milissegundos desde a época Unix para P03, P06, P09 e P12. Zero indica revisão ainda não agendada. Alterações da ordem dos critérios exigem rever a edição e os testes.
+
+Uma leitura sem nova atividade mantém o marcador remoto. Se dois aparelhos mudarem o marcador, prevalece o último envio aceito. A união dos acertos e o maior estágio de cada unidade são independentes do marcador. Durante um envio, novas alterações ficam pendentes para a próxima janela. O teste usa a mesma reserva de operações e o mesmo controle de revisão do piloto. O resumo maior aumenta os bytes transferidos. Reavaliar volume, regras, portabilidade e restauração antes de propor qualquer uso fora dos emuladores. Os demais ambientes mantêm o contrato anterior.
 
 ## 9. Segurança, privacidade e ciclo de vida
 

@@ -15,21 +15,18 @@ const CloudUI=(()=>{
  }
  function page(d,crumbs,desk,saved){
   const {key,n,i,list,item}=d
-  const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
-  const tabs=list.map((x,j)=>`<button data-ig-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
-  const prev=i?`<button data-ig-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:'P09')}">← ${n?t('Anterior','Previous'):'P09'}</a>`
-  const next=i<3?`<button class="action" data-ig-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<6?courseLink(units[n+1].id):courseLink('11.01')}">${n<6?unitText(units[n+1])[0]:unitText(syllabus.arch.units[0])[0]} →</a>`
+  const {nav,tabs,prev,next}=LessonNav.controls(key,units,list,i)
   return crumbs+`<div class="study farol ingestCourse clCourse" data-ingest="${key}" style="--tone:var(--tone1)">
    <aside>${craneArt}<div class="sideTitle">${t('Custos na Farol','Costs at Farol')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-infra">${t('Ver no mapa','Show on map')} ↗</a></aside>
    <article><div class="kicker"><span>${n===6?t('Projeto','Project'):t('Aula','Lesson')} ${key}</span><a class="igBenchLink" href="${courseLink(n===6?'10.05':'P10')}">${n===6?t('Rever os prazos','Review deadlines'):t('Ir ao projeto','Go to project')} ↗</a></div>
    <h1 tabindex="-1">${unitText(units[n])[0]}</h1><div class="pathway" role="group" aria-label="${t('Partes da aula','Lesson steps')}">${tabs}</div>
    ${guide(d)}<section class="activity"><h2>${item.title}</h2><p>${item.body}</p>${desk(d)}</section>
    ${key==='10.04'?`<details class="deeper"><summary>${t('Quer medir arquivos reais no seu computador?','Want to measure real files on your computer?')}</summary><p>${t('Extraia o kit e rode os dois comandos na pasta extraída com Python 3.9 ou posterior. Veja quantos arquivos o programa abre para um dia e para doze. As três organizações contêm as mesmas 14.400 linhas.','Unzip the kit and run both commands in that folder with Python 3.9 or later. Compare the number of files opened for one day and twelve days. Each layout holds the same 14,400 rows.')}</p><pre>python3 files_lab.py --days 1
-python3 files_lab.py --days 12</pre><p>${t('A coluna application_bytes mostra os bytes recebidos pelo programa. O sistema operacional pode servi-los do cache. Os tempos dependem da sua máquina.','The application_bytes column counts bytes received by the program. Your operating system may serve them from cache. Times depend on your machine.')}</p><a class="clKit" download href="infra/${lang?'en/':''}P10.zip">P10.zip ↓</a></details>`:''}
+python3 files_lab.py --days 12</pre><p>${t('A coluna application_bytes mostra os bytes recebidos pelo programa. O sistema operacional pode servi-los do cache. Os tempos dependem da sua máquina.','The application_bytes column counts bytes received by the program. Your operating system may serve them from cache. Times depend on your machine.')}</p>${LabAccess.kitInfo('3.9')}<a class="clKit" download href="infra/${lang?'en/':''}P10.zip">P10.zip ↓</a></details>`:''}
    <div class="travel">${prev+next}</div>
    <details class="deeper"><summary>${t('Como executar no computador','How to run this lab on your computer')}</summary>
     <p>${t('As medições e tarifas são fictícias. O navegador executa o código localmente. A rede, a cobrança e o cache são simulações. Nenhum recurso é criado na nuvem.','Measurements and prices are fictional. The browser runs code locally. Network, billing and cache behavior are simulated. No cloud resources are created.')}</p>
-    <a class="clKit" download href="infra/${lang?'en/':''}P10.zip">${t('Baixar dados, consultas e verificador','Download data, queries and validation script')} · P10.zip ↓</a>
+    ${LabAccess.kitInfo('3.9')}<a class="clKit" download href="infra/${lang?'en/':''}P10.zip">${t('Baixar dados, consultas e verificador','Download data, queries and validation script')} · P10.zip ↓</a>
     <p>${t('Para aprofundar','Further reading')} · <a href="https://www.finops.org/framework/capabilities/allocation/">FinOps · Allocation</a> · <a href="https://www.finops.org/framework/capabilities/unit-economics/">Unit economics</a> · <a href="https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-access-aws-services.html">AWS · PrivateLink</a></p>
    </details><div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }
@@ -211,8 +208,5 @@ python3 files_lab.py --days 12</pre><p>${t('A coluna application_bytes mostra os
    host.querySelector(`[data-cloud="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('Quanto vale um minuto?','What is a minute worth?')}</h2><p>${t('Investigue uma leitura que falhou e descubra quando vale pagar por mais capacidade.','Diagnose a failed read and decide when extra capacity is worth paying for.')}</p><div class="sqLabs">${['10.01','10.03','10.04','10.05','P10'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Rede privada','Private network'),'Benchmark','Cache',t('Prazos','Deadlines'),t('Recomendar capacidade','Recommend capacity')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,mount,files:C.files,hub}
+ return {data,page,panel,mount,files:C.files}
 })()

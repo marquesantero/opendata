@@ -1,0 +1,466 @@
+{
+  "schema": 2,
+  "id": "logic",
+  "edition": "2026.12",
+  "status": "published",
+  "title": {
+    "pt": "Lógica de programação e pensamento computacional",
+    "en": "Programming Logic and Computational Thinking"
+  },
+  "goal": {
+    "pt": "Descubra quem embarca na última travessia, distribua armários e investigue devoluções na biblioteca. Crie seu próprio algoritmo e compare maneiras de resolver o mesmo problema.",
+    "en": "Work out who boards the last ferry, allocate lockers and investigate library returns. Build your own algorithm and compare ways to solve the same problem."
+  },
+  "prerequisites": {
+    "pt": "Comece aqui se nunca programou. Para os testes de mesa, tenha papel e lápis ou um editor de texto por perto.",
+    "en": "Start here if you’ve never programmed. Keep a pencil and paper or a text editor handy for tracing."
+  },
+  "minutes": 910,
+  "units": [
+    {
+      "id": "01.01",
+      "title": {
+        "pt": "Quem consegue embarcar?",
+        "en": "Who gets on the boat?"
+      },
+      "minutes": 20,
+      "guided": true,
+      "status": "published",
+      "requires": [],
+      "criteria": {
+        "pt": "Prever uma decisão e explicá-la com o número de lugares livres.",
+        "en": "Predict a decision and explain it using the number of free seats."
+      }
+    },
+    {
+      "id": "01.02",
+      "title": {
+        "pt": "O que precisamos saber?",
+        "en": "What do we need to know?"
+      },
+      "minutes": 25,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.01"
+      ],
+      "criteria": {
+        "pt": "Separar entradas, regras e saídas de detalhes irrelevantes.",
+        "en": "Separate inputs, rules and outputs from irrelevant details."
+      }
+    },
+    {
+      "id": "01.03",
+      "title": {
+        "pt": "Onde ficam os valores?",
+        "en": "Where do values go?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.02"
+      ],
+      "criteria": {
+        "pt": "Distinguir um valor inicial do estado atual e refazer uma atualização.",
+        "en": "Distinguish the starting value from the current state and replay an update."
+      }
+    },
+    {
+      "id": "P01",
+      "title": {
+        "pt": "Explique o embarque a quem assume o turno",
+        "en": "Hand boarding duties over to the next shift"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.03"
+      ],
+      "criteria": {
+        "pt": "Escrever instruções reproduzíveis e verificar uma execução no papel.",
+        "en": "Write reproducible instructions and trace a run on paper."
+      }
+    },
+    {
+      "id": "02.01",
+      "title": {
+        "pt": "Quando dá exatamente?",
+        "en": "What if it fits exactly?"
+      },
+      "minutes": 25,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P01"
+      ],
+      "criteria": {
+        "pt": "Distinguir menor que de menor ou igual e produzir um contraexemplo.",
+        "en": "Distinguish less than from less than or equal to and supply a counterexample."
+      }
+    },
+    {
+      "id": "02.02",
+      "title": {
+        "pt": "Duas perguntas para decidir",
+        "en": "Two questions, one decision"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.01"
+      ],
+      "criteria": {
+        "pt": "Combinar condições com E, OU e NÃO e conferir as quatro possibilidades.",
+        "en": "Combine conditions with AND, OR and NOT and check all four combinations."
+      }
+    },
+    {
+      "id": "02.03",
+      "title": {
+        "pt": "Qual regra vem primeiro?",
+        "en": "Which rule goes first?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.02"
+      ],
+      "criteria": {
+        "pt": "Entender prioridade, caminhos alternativos e regras que nunca são alcançadas.",
+        "en": "Explain priority, alternative paths and unreachable rules."
+      }
+    },
+    {
+      "id": "P02",
+      "title": {
+        "pt": "Reabra a bilheteria",
+        "en": "Reopen the ticket desk"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.03"
+      ],
+      "criteria": {
+        "pt": "Partir de uma lista vazia e construir uma política com duas condições.",
+        "en": "Start with an empty rule list and build a two-condition policy."
+      }
+    },
+    {
+      "id": "03.01",
+      "title": {
+        "pt": "Quando parar de repetir?",
+        "en": "When do we stop repeating?"
+      },
+      "minutes": 25,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P02"
+      ],
+      "criteria": {
+        "pt": "Identificar o passo que faz uma repetição avançar e tratar a fila vazia.",
+        "en": "Find what moves a loop forward and handle an empty line."
+      }
+    },
+    {
+      "id": "03.02",
+      "title": {
+        "pt": "Quantos grupos, quantas pessoas?",
+        "en": "How many groups, how many people?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.01"
+      ],
+      "criteria": {
+        "pt": "Distinguir contador, acumulador e saldo ao percorrer uma lista.",
+        "en": "Distinguish a counter, a running total and a balance in a loop."
+      }
+    },
+    {
+      "id": "03.03",
+      "title": {
+        "pt": "Pular ou encerrar?",
+        "en": "Skip or stop?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.02"
+      ],
+      "criteria": {
+        "pt": "Distinguir ignorar uma entrada de interromper a repetição.",
+        "en": "Distinguish skipping an entry from ending a loop."
+      }
+    },
+    {
+      "id": "P03",
+      "title": {
+        "pt": "Organize a última partida",
+        "en": "Organize the last departure"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.03"
+      ],
+      "criteria": {
+        "pt": "Criar uma repetição com prioridade, parada antecipada e conferência dos totais.",
+        "en": "Build a loop with priority, early exit and a check of totals."
+      }
+    },
+    {
+      "id": "04.01",
+      "title": {
+        "pt": "Qual foi a primeira decisão errada?",
+        "en": "Where did the first decision go wrong?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P03"
+      ],
+      "criteria": {
+        "pt": "Reduzir uma falha a um caso pequeno que permita reproduzi-la.",
+        "en": "Reduce a failure to a small reproducible case."
+      }
+    },
+    {
+      "id": "04.02",
+      "title": {
+        "pt": "A mesma pergunta em outro lugar",
+        "en": "The same question somewhere else"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "04.01"
+      ],
+      "criteria": {
+        "pt": "Definir uma operação por entradas e saída e reutilizá-la sem alterar o saldo.",
+        "en": "Define an operation by its inputs and output and reuse it without changing the balance."
+      }
+    },
+    {
+      "id": "04.03",
+      "title": {
+        "pt": "Como escolher bons testes?",
+        "en": "How do we choose good tests?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "04.02"
+      ],
+      "criteria": {
+        "pt": "Criar testes de fronteira, distinguir falhas e declarar limites do modelo.",
+        "en": "Design boundary tests, distinguish failures and state model limits."
+      }
+    },
+    {
+      "id": "P04",
+      "title": {
+        "pt": "Distribua os kits da escola",
+        "en": "Allocate the school kits"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "04.03"
+      ],
+      "criteria": {
+        "pt": "Entregar instruções próprias, uma simulação, testes e uma justificativa para uma mudança de regra.",
+        "en": "Deliver your own instructions, a simulation, tests and a rationale for a policy change."
+      }
+    },
+    {
+      "id": "05.01",
+      "title": {
+        "pt": "Qual porta vamos olhar?",
+        "en": "Which door should we check?"
+      },
+      "minutes": 25,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P04"
+      ],
+      "criteria": {
+        "pt": "Definir um valor inicial e seguir o caminho escolhido por uma condição.",
+        "en": "Set an initial value and follow the path taken by a condition."
+      }
+    },
+    {
+      "id": "05.02",
+      "title": {
+        "pt": "Por que voltamos à mesma porta?",
+        "en": "Why are we back at the same door?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "05.01"
+      ],
+      "criteria": {
+        "pt": "Controlar o avanço de uma repetição e reconhecer uma execução sem progresso.",
+        "en": "Control loop progress and recognize when execution gets stuck."
+      }
+    },
+    {
+      "id": "05.03",
+      "title": {
+        "pt": "Quantas chaves sobraram?",
+        "en": "How many keys are left?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "05.02"
+      ],
+      "criteria": {
+        "pt": "Manter posição e contagem separadas e distinguir um ciclo exato do limite de execução.",
+        "en": "Keep position and count separate and distinguish an exact cycle from a step limit."
+      }
+    },
+    {
+      "id": "05.04",
+      "title": {
+        "pt": "As vagas ficam juntas?",
+        "en": "Are the free lockers adjacent?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "05.03"
+      ],
+      "criteria": {
+        "pt": "Reiniciar uma contagem ao encontrar uma interrupção e calcular o início de um trecho.",
+        "en": "Reset a running count after a gap and calculate where a stretch begins."
+      }
+    },
+    {
+      "id": "P05",
+      "title": {
+        "pt": "Organize o guarda-volumes",
+        "en": "Run the locker desk"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "05.04"
+      ],
+      "criteria": {
+        "pt": "Construir um algoritmo completo, simular reservas consecutivas e explicar uma recusa.",
+        "en": "Build a complete algorithm, simulate consecutive bookings and explain a refusal."
+      }
+    },
+    {
+      "id": "06.01",
+      "title": {
+        "pt": "O livro voltou?",
+        "en": "Did the book come back?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P05"
+      ],
+      "criteria": {
+        "pt": "Distinguir posição de código e justificar quantas leituras uma busca exige.",
+        "en": "Distinguish position from code and explain how many reads a search takes."
+      }
+    },
+    {
+      "id": "06.02",
+      "title": {
+        "pt": "Sete leituras, quantos exemplares?",
+        "en": "Seven scans, how many copies?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "06.01"
+      ],
+      "criteria": {
+        "pt": "Distinguir registros, códigos distintos e repetições sem descartar evidência.",
+        "en": "Distinguish records, distinct codes and repeats without losing evidence."
+      }
+    },
+    {
+      "id": "06.03",
+      "title": {
+        "pt": "Vale a pena preparar um índice?",
+        "en": "Is building an index worth it?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "06.02"
+      ],
+      "criteria": {
+        "pt": "Medir leituras e consultas separadamente e escolher uma estratégia conforme o uso.",
+        "en": "Measure reads and lookups separately and choose a strategy for the workload."
+      }
+    },
+    {
+      "id": "06.04",
+      "title": {
+        "pt": "O que muda quando ordenamos?",
+        "en": "What changes when we sort?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "06.03"
+      ],
+      "criteria": {
+        "pt": "Distinguir ordem de chegada de ordem de exibição e proteger a informação original.",
+        "en": "Distinguish arrival order from display order and preserve the original evidence."
+      }
+    },
+    {
+      "id": "P06",
+      "title": {
+        "pt": "Feche o turno da biblioteca",
+        "en": "Close the library shift"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "06.04"
+      ],
+      "criteria": {
+        "pt": "Conferir devoluções com divergências, explicar o efeito da ordem e propor uma solução em outro contexto.",
+        "en": "Reconcile returns with discrepancies, explain the effect of order and design a solution in another setting."
+      }
+    }
+  ],
+  "authors": [
+    "Open Data"
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "resources": []
+}

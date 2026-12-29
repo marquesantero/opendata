@@ -1,0 +1,158 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Podemos descartar a segunda leitura só porque a hora local se repete?",
+      "en": "Can we drop the second reading just because the local time repeats?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, o relógio basta.",
+          "en": "Yes, the clock is enough."
+        },
+        "feedback": {
+          "pt": "A hora impressa é igual, mas um registro traz −04:00 e o outro −05:00. Converta os dois para UTC e compare.",
+          "en": "The clocks match, but one record says −04:00 and the other −05:00. Convert both to UTC and compare."
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, compare os instantes.",
+          "en": "No, compare instants."
+        },
+        "feedback": {
+          "pt": "01h30 com offset −04 vem antes de 01h30 com −05.",
+          "en": "01:30 at −04 comes before 01:30 at −05."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-window": {
+    "type": "python",
+    "title": {
+      "pt": "A mesma hora aparece duas vezes",
+      "en": "The same hour occurs twice"
+    },
+    "prompt": {
+      "pt": "Quanto o saldo mudou entre uma leitura e a seguinte? Confira qual das duas leituras da 1h30 veio primeiro.",
+      "en": "How much did the bike count change between readings? Check which of the two 1:30 a.m. readings came first."
+    },
+    "inputs": {
+      "pt": [
+        "events"
+      ],
+      "en": [
+        "events"
+      ]
+    },
+    "starter": {
+      "pt": "from datetime import datetime\nprint(events)",
+      "en": "from datetime import datetime\nprint(events)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Hora repetida",
+          "en": "Repeated hour"
+        },
+        "values": [
+          [
+            [
+              "2026-11-01T01:30-05:00",
+              1
+            ],
+            [
+              "2026-11-01T01:30-04:00",
+              4
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[-3]",
+          "en": "[-3]"
+        },
+        "hint": {
+          "pt": "01h30 com −04:00 corresponde a 05h30 UTC. Qual é a hora em UTC do outro registro?",
+          "en": "1:30 AM at −04:00 is 5:30 AM UTC. What is the other timestamp in UTC?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma medição",
+          "en": "One reading"
+        },
+        "values": [
+          [
+            [
+              "2026-03-01T01:00+00:00",
+              2
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        },
+        "hint": {
+          "pt": "Uma variação precisa de duas leituras consecutivas. Quantos pares você consegue formar aqui?",
+          "en": "A change needs two consecutive readings. How many pairs can you form here?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Fora de ordem",
+          "en": "Unordered"
+        },
+        "values": [
+          [
+            [
+              "2026-05-01T02:00+00:00",
+              6
+            ],
+            [
+              "2026-05-01T01:00+00:00",
+              4
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "[2]",
+          "en": "[2]"
+        },
+        "hint": {
+          "pt": "Às 01h havia quatro bicicletas. Confira o sinal da mudança até as 02h.",
+          "en": "At 1 AM there were four bikes. Check the sign of the change by 2 AM."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual medição vem primeiro quando os relógios locais discordam sobre a ordem?",
+      "en": "Which reading comes first when the local clocks disagree about the order?"
+    },
+    "hint": {
+      "pt": "Compare os dois horários de 1h30 depois de ler os offsets com datetime.fromisoformat. Qual horário corresponde ao primeiro instante em UTC?",
+      "en": "Compare the two 1:30 a.m. times after reading the offsets with datetime.fromisoformat. Which instant comes first in UTC?"
+    },
+    "analogy": {
+      "pt": "Saldos 4, 2 e 5 geram variações −2 e 3.",
+      "en": "Balances 4, 2 and 5 give changes of −2 and 3."
+    },
+    "feedback": {
+      "pt": "As variações agora seguem a passagem do tempo, mesmo quando os registros chegam fora de ordem.",
+      "en": "The changes now follow elapsed time even when readings arrive out of order."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "A janela por contagem pode incluir um valor antigo. A janela de tempo respeita o intervalo e pode ficar com uma única leitura. Registre o mínimo de observações exigido.",
+      "en": "A row window may include an old value. A time window respects elapsed time and may contain only one reading. Record the minimum observations required."
+    }
+  }
+}

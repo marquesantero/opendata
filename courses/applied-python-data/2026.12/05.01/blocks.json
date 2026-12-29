@@ -1,0 +1,168 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Uma estação sem bicicletas, com quatro vagas, entra no cálculo?",
+      "en": "Does an empty four-space dock count?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, com ocupação 0.0.",
+          "en": "Yes, at 0.0 occupancy."
+        },
+        "feedback": {
+          "pt": "Zero no numerador é válido. Zero no denominador torna a razão indefinida.",
+          "en": "A zero numerator is valid. A zero denominator leaves the ratio undefined."
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, descarte todo zero.",
+          "en": "No, drop all zeros."
+        },
+        "feedback": {
+          "pt": "Experimente dividir zero por quatro. Agora inverta a conta. Em qual delas falta um resultado definido?",
+          "en": "Try dividing zero by four. Now reverse the calculation. Which one has no defined result?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, com ocupação 1.0.",
+          "en": "Yes, with occupancy 1.0."
+        },
+        "feedback": {
+          "pt": "Quatro vagas livres significam que a estação está cheia ou vazia? Verifique se você calculou a fração livre ou a ocupada.",
+          "en": "Four spaces are free. Is the station full or empty? Check whether you calculated the free or occupied fraction."
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-mask": {
+    "type": "python",
+    "title": {
+      "pt": "Qual é a ocupação?",
+      "en": "How full is the dock?"
+    },
+    "prompt": {
+      "pt": "Quais estações estão vazias? Em quais faltam dados para calcular a ocupação?",
+      "en": "Which stations are empty? Where do you lack the information to calculate occupancy?"
+    },
+    "inputs": {
+      "pt": [
+        "bikes",
+        "capacity"
+      ],
+      "en": [
+        "bikes",
+        "capacity"
+      ]
+    },
+    "starter": {
+      "pt": "print([n / c for n,c in zip(bikes, capacity)])",
+      "en": "print([n / c for n,c in zip(bikes, capacity)])"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Lacunas",
+          "en": "Gaps"
+        },
+        "values": [
+          [
+            2,
+            null,
+            0
+          ],
+          [
+            4,
+            5,
+            4
+          ]
+        ],
+        "expected": {
+          "pt": "[0.5, None, 0.0]",
+          "en": "[0.5, None, 0.0]"
+        },
+        "hint": {
+          "pt": "Compare a segunda e a terceira posição. Qual delas recebeu uma leitura do sensor?",
+          "en": "Compare the second and third positions. Which one got a reading from the sensor?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem vagas",
+          "en": "No capacity"
+        },
+        "values": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "expected": {
+          "pt": "[None, 0.25]",
+          "en": "[None, 0.25]"
+        },
+        "hint": {
+          "pt": "Há uma leitura no primeiro horário, mas a capacidade cadastrada é zero. Confira quando a divisão acontece.",
+          "en": "The first slot has a reading but the recorded capacity is zero. Check when the division takes place."
+        }
+      },
+      {
+        "label": {
+          "pt": "Cheia",
+          "en": "Full"
+        },
+        "values": [
+          [
+            5
+          ],
+          [
+            5
+          ]
+        ],
+        "expected": {
+          "pt": "[1.0]",
+          "en": "[1.0]"
+        },
+        "hint": {
+          "pt": "A estação está cheia. A saída pede uma fração. O que você obteria se multiplicasse por cem?",
+          "en": "The station is full. The output asks for a fraction. What would multiplying by a hundred give you?"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quais duas informações você precisa conferir em cada posição antes de dividir?",
+      "en": "Which two pieces of information do you need to check at each position before dividing?"
+    },
+    "hint": {
+      "pt": "Pare na estação com capacidade zero. Existe uma divisão válida para ela? Que valor deve ocupar essa posição para que as estações seguintes continuem alinhadas?",
+      "en": "Stop at the station with zero capacity. Can you calculate a ratio for it? What belongs in its place so the remaining stations stay aligned?"
+    },
+    "analogy": {
+      "pt": "Três vagas ocupadas em quatro equivalem a 0.75.",
+      "en": "Three occupied spaces out of four give 0.75."
+    },
+    "feedback": {
+      "pt": "A lista preserva a posição de cada estação. Quem lê o resultado consegue distinguir uma estação vazia de um cálculo impossível.",
+      "en": "Every station keeps its place in the list. Readers can tell an empty station from an undefined ratio."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "A máscara inicial é [True, False, True, False]. O vetor out começa preenchido com NaN e recebe 0.5 e 0.0 nas posições válidas. Com quatro vagas na última posição, a fração passa a ser 0.25. O laço do navegador usa None onde o vetor usa NaN.",
+      "en": "The initial mask is [True, False, True, False]. The output array starts filled with NaN and receives 0.5 and 0.0 at the valid positions. With four spaces in the last position, the fraction there becomes 0.25. The browser loop uses None where the array uses NaN."
+    }
+  }
+}

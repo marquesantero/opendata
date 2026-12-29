@@ -1,0 +1,85 @@
+{
+  "visits": {
+    "resource": "visits@1"
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Qual é o índice da terceira visita?",
+      "en": "What is the index of the third visit?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "Comece a contar em 0.",
+      "en": "Start counting at 0."
+    },
+    "feedback": {
+      "pt": "A terceira visita está na posição 2 e trouxe seis caixas.",
+      "en": "The third visit is at index 2 and brought six boxes."
+    }
+  },
+  "position": {
+    "type": "python",
+    "title": {
+      "pt": "Mostre as caixas da terceira visita",
+      "en": "Show the boxes from the third visit"
+    },
+    "starter": "boxes = [8, 0, 6, 3, 2]\nprint(boxes[0])",
+    "expected": "6",
+    "hint": {
+      "pt": "A primeira visita tem índice 0. Avance uma posição por vez até chegar à terceira e confira o número entre colchetes.",
+      "en": "The first visit has index 0. Step forward one position at a time until you reach the third visit, then check the index inside the brackets."
+    },
+    "feedback": {
+      "pt": "O índice 2 leva ao valor 6. Tente o índice 5 para ver IndexError, o aviso de posição inexistente.",
+      "en": "Index 2 gives the value 6. Try index 5 to see IndexError, the warning for a missing position."
+    }
+  },
+  "totals": {
+    "type": "python",
+    "title": {
+      "pt": "Mostre visitas e depois caixas",
+      "en": "Display visits, then boxes"
+    },
+    "starter": "boxes = [8, 0, 6, 3, 2]\nprint(len(boxes))\nprint(len(boxes))",
+    "expected": "5\n19",
+    "hint": {
+      "pt": "As duas linhas estão contando visitas. Qual delas deveria olhar para as quantidades e somá-las?",
+      "en": "Both lines count visits. Which one should add up the box counts instead?"
+    },
+    "feedback": {
+      "pt": "O zero conta como visita mesmo sem aumentar a soma.",
+      "en": "Zero counts as a visit even though it adds nothing to the sum."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual operação distingue os dois dias?",
+      "en": "Which operation tells the days apart?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "sum",
+          "en": "sum"
+        },
+        "feedback": {
+          "pt": "As duas somas são iguais.",
+          "en": "Both totals are the same."
+        }
+      },
+      {
+        "label": {
+          "pt": "len",
+          "en": "len"
+        },
+        "feedback": {
+          "pt": "Uma lista tem comprimento 0 e a outra, 1. Quem recebe o relatório precisa dessa contagem para distinguir um dia sem visita de uma coleta sem caixas.",
+          "en": "One list has length 0 and the other has length 1. Reporting the visit count lets the team distinguish a day without a visit from a pickup that brought no boxes."
+        }
+      }
+    ]
+  }
+}

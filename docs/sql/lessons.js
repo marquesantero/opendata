@@ -154,7 +154,7 @@ FROM sample GROUP BY store_id ORDER BY store_id;`
  return [
  [
  step('Consulta|Query','Quanto custaram as duas primeiras compras?|How much did the first two orders cost?',
- 'A Farol guardou as vendas em uma tabela chamada <code>orders</code>. Execute a consulta. Depois troque <b>LIMIT 2</b> por <b>LIMIT 3</b>. Qual pedido apareceu e quanto custou?|Farol recorded sales in a table called <code>orders</code>. Run the query. Then change <b>LIMIT 2</b> to <b>LIMIT 3</b>. Which order appeared and how much was it?',
+ 'A Farol guarda as compras na tabela <code>orders</code>. Execute a consulta e confira os valores dos dois primeiros pedidos. Se trocar <b>LIMIT 2</b> por <b>LIMIT 3</b>, qual compra entra na lista? Faça a troca e veja quanto ela custou.|Farol records purchases in <code>orders</code>. Run the query and check the first two amounts. Which purchase will join them if you change <b>LIMIT 2</b> to <b>LIMIT 3</b>? Try it and read off the new order’s price.',
  original,[...firstRows,[1003,'007',50]],'Mude o 2 na última linha. Mantenha ORDER BY para que “primeiros” tenha um significado preciso.|Change the 2 on the last line. Keep ORDER BY to define what “first” means.',
  '<code>SELECT</code> escolhe as colunas. <code>FROM</code> indica onde procurar. <code>ORDER BY</code> ordena as linhas e <code>LIMIT</code> limita quantas aparecem. O pedido 1003 existe mesmo tendo sido cancelado.|<code>SELECT</code> picks columns. <code>FROM</code> names the source. <code>ORDER BY</code> sorts the rows and <code>LIMIT</code> caps how many appear. Order 1003 still exists even though it was canceled.',
  {answer:original.replace('LIMIT 2','LIMIT 3'),baseline:firstRows,visual:'labels'}),
@@ -192,7 +192,7 @@ WHERE order_id = 1002 ORDER BY line_id;`})
  ],
  [
  step('Colunas|Columns','O que a equipe de entregas precisa ver?|What does the delivery team need?',
- 'A consulta exibe todas as colunas. Substitua o asterisco pelos campos <code>order_id</code> e <code>due_on</code>, nessa ordem. Mantenha os dois primeiros pedidos.|The query displays every column. Replace the star with <code>order_id</code> and <code>due_on</code>, in that order. Keep the first two orders.',
+ 'Para conferir os prazos, a equipe só precisa do código do pedido e da data prometida. O asterisco trouxe todas as colunas. Troque-o por <code>order_id</code> e <code>due_on</code>, nessa ordem, e confira se continuam aparecendo os mesmos dois pedidos.|The delivery team needs an order ID and a due date. The star brought back every column. Replace it with <code>order_id</code> and <code>due_on</code>, in that order, and check that you still see the same first two orders.',
  'SELECT * FROM orders\nORDER BY order_id LIMIT 2;',[[1001,'2026-02-02'],[1002,'2026-02-03']],
  'Separe os dois nomes com uma vírgula depois de SELECT.|Separate both names with a comma after SELECT.',
  'Escolher as colunas é uma <b>projeção</b>. A tabela original continua com todas as informações. Na consulta acima, o primeiro pedido tem prazo em 2 de fevereiro de 2026.|Choosing columns is called <b>projection</b>. The source table keeps all its fields. The first order is due February 2, 2026.',
@@ -219,18 +219,18 @@ WHERE delivered_on IS NULL ORDER BY order_id;`,moreSQL:"SELECT NULL IS NULL AS m
  step('Fila|Queue','Quem ainda está esperando?|Who is still waiting?',
  'A loja quer uma fila de pedidos em aberto no fim de 08/02/2026. Mostre só pedido e prazo, com o vencimento mais próximo primeiro. Desempate pelo número do pedido.|Build the open-order queue at the end of February 8, 2026. Return only order ID and due date, earliest first. Break ties by order ID.',
  'SELECT order_id, due_on\nFROM orders;',[[1007,'2026-02-06'],[1008,'2026-02-07']],
- 'Combine ausência de entrega com canceled = 0. Use ORDER BY due_on, order_id.|Combine a missing delivery with canceled = 0. Use ORDER BY due_on, order_id.',
+ 'Procure o pedido 1003 entre os que estão sem data de entrega. Ele deve entrar na fila? Confira também qual coluna decide a ordem quando dois prazos coincidem.|Look for order 1003 among those with no delivery date. Does it belong in the queue? Check which column breaks a tie when two orders share a due date.',
  'Este arquivo é uma fotografia da loja na data de corte. Se ele passasse a incluir entregas posteriores, seria necessário verificar a data de cada evento e o momento do cancelamento.|This file is a snapshot at the cutoff. If it grew to include later deliveries, you would need event dates and the time of cancellation.',{answer:pending})
  ],
 
 
  [
  step('Contar|Count','Sete pedidos ou cinco entregas?|Seven orders or five deliveries?',
- 'Ignore o cancelado. A primeira coluna conta linhas. A segunda conta datas preenchidas. Execute e acrescente uma terceira coluna que mostre quantos pedidos ainda não chegaram.|Exclude the cancellation. The first column counts rows, the second counts recorded dates. Run it, then add a third column for orders still open.',
+ 'A equipe quer saber quantos pedidos ainda estão a caminho. Deixe o cancelado de fora e execute a consulta. A primeira coluna conta linhas e a segunda, datas de entrega preenchidas. Como usar esses dois números para acrescentar a resposta na terceira coluna?|How many orders are still on their way? Exclude the cancellation and run the query. The first column counts rows and the second counts recorded delivery dates. Use those counts to add a third column with the answer.',
  `SELECT COUNT(*) AS eligible,
        COUNT(delivered_on) AS delivered
 FROM orders WHERE canceled = 0;`,[[7,5,2]],
- 'Subtraia COUNT(delivered_on) de COUNT(*). Dê o nome open_orders à diferença usando AS.|Subtract COUNT(delivered_on) from COUNT(*). Name the difference open_orders using AS.',
+ 'Um pedido em aberto entra em qual das duas contagens? Use a diferença para criar a coluna <code>open_orders</code>.|Which count includes an open order? Use the difference between the counts to build the <code>open_orders</code> column.',
  'Uma <b>agregação</b> resume várias linhas. COUNT(*) inclui todas as linhas que passaram pelo filtro. COUNT(coluna) deixa de fora os valores NULL. AS dá um nome à coluna do resultado.|An <b>aggregate</b> summarizes rows. COUNT(*) includes every row that passed the filter. COUNT(column) leaves out NULL values. AS gives the result column a name.',
  {baseline:[[7,5]],answer:`SELECT COUNT(*) AS eligible,
        COUNT(delivered_on) AS delivered,
@@ -258,13 +258,13 @@ GROUP BY store_id ORDER BY store_id;`,moreLabel:L('Conferir as contagens por loj
  ],
  [
  step('Pares|Pairs','Como dois pedidos viraram três linhas?|How did two orders become three rows?',
- 'O pedido 1001 tem um livro e um estojo. O 1002 tem uma mochila. Antes de executar, selecione um pedido para ver seus pares. Depois procure os dois R$ 120 na tabela.|Order 1001 has a book and pencil case. Order 1002 has a backpack. Before running, pick an order to see its matches. Then look for the two $120 values.',
+ 'O pedido 1001 tem um livro e um estojo. Já o 1002 tem só uma mochila. Selecione um pedido antes de executar para ver com quais itens ele combina. Agora rode a consulta. Que produto aparece ao lado de cada um dos dois valores de R$ 120?|Order 1001 includes a book and a pencil case. Order 1002 has just a backpack. Select an order to preview the matches, then run the query. Which item appears beside each of the two $120 amounts?',
  checkJoin,[[1001,'A',120],[1001,'B',120],[1002,'C',80]],'O pedido 1001 encontra A e B. O 1002 encontra C.|1001 matches A and B. 1002 matches C.',
  'Os apelidos <code>o</code> e <code>i</code> indicam a tabela de cada coluna. JOIN combina as linhas em que a condição ON é verdadeira. A quantidade de correspondências é a <b>cardinalidade</b> da relação. Aqui um pedido pode ter vários itens.|Aliases <code>o</code> and <code>i</code> identify the source of each column. JOIN matches rows where ON is true. <b>Cardinality</b> describes how many rows can match. One order can have many items.',{visual:'join'}),
  step('Soma|Sum','De onde vieram os R$ 120 a mais?|Where did the extra $120 come from?',
  'Some a coluna que veio de orders. Depois, troque <code>o.amount</code> por <code>i.amount</code>. Por que a soma mudou se o JOIN é o mesmo?|Sum the column from orders. Now replace <code>o.amount</code> with <code>i.amount</code>. Why did the sum change with the same join?',
  `SELECT SUM(o.amount) AS total
-${joined};`,[[200]],'A conta por item é 70 + 50 + 80. A outra é 120 + 120 + 80.|Line amounts give 70 + 50 + 80. The other calculation is 120 + 120 + 80.',
+${joined};`,[[200]],'Compare as parcelas. Os itens somam 70 + 50 + 80. Nos totais dos pedidos, aparecem 120 + 120 + 80. A quais produtos correspondem os dois valores de 120?|Compare the amounts. The items add up to 70 + 50 + 80. The order totals show 120 + 120 + 80. Which products sit beside the two 120s?',
  'A coluna de pedidos guarda o total da compra. O primeiro total se repetiu ao lado de cada produto. Se faltasse um item, a soma dos itens também perderia dinheiro. Precisamos conferir as duas fontes.|The first order total was repeated alongside its products. A missing item would also make the sum of line amounts unreliable. We need to reconcile both sources.',
  {baseline:[[320]],answer:`SELECT SUM(i.amount) AS total
 ${joined};`}),
@@ -289,7 +289,7 @@ WHERE o.canceled = 0 ORDER BY o.order_id;`}),
  ],
  [
  step('Etapas|Steps','Qual lançamento reduziu o caixa?|Which entry reduced the balance?',
- 'O caixa registra pagamentos positivos e estornos negativos. Dê um nome ao conjunto de estornos com WITH. Rode e localize o pedido, a data e o valor da devolução.|Payments are positive and refunds negative. Use WITH to name the refunds. Find the order, date and refunded amount.',
+ 'Um cliente quer saber quando recebeu o dinheiro de volta. No caixa, pagamentos entram com sinal positivo e estornos com sinal negativo. Use <code>WITH</code> para dar nome ao conjunto de estornos. Que pedido, data e valor você informaria ao cliente?|A customer asks when the refund came through. Payments are positive in the cash ledger and refunds are negative. Use <code>WITH</code> to name the set of refunds. Which order ID, date and amount would you give the customer?',
  `WITH refunds AS (
   SELECT * FROM payments WHERE amount < 0
 )
@@ -303,7 +303,7 @@ FROM refunds ORDER BY posted_on, event_id;`,[[1001,'2026-02-06',-20]],'Procure o
  step('Desempate|Ties','E se o arquivo vier ao contrário?|What if the file arrives backwards?',
  'Carregamos os pagamentos em ordem inversa. Agora a janela só usa o dia. Acrescente <code>event_id</code> depois de <code>posted_on</code> dentro de OVER para garantir a mesma sequência.|We loaded payments in reverse order. The window uses only the date. Add <code>event_id</code> after <code>posted_on</code> inside OVER to guarantee the same sequence.',
  totals.replace('ORDER BY posted_on, event_id','ORDER BY posted_on'),balances,
- 'Mesmo que os números coincidam por acaso, datas repetidas deixam a ordem entre elas em aberto.|Even if the numbers happen to match, tied dates leave their relative order unspecified.',
+ 'Se dois lançamentos têm a mesma data, qual deles vem primeiro? Mesmo que duas execuções coincidam, procure uma segunda coluna que defina a ordem dentro daquele dia.|When two entries share a date, which one comes first? Even if two runs agree, look for a second column that fixes the order within that day.',
  'Para esta atividade, a regra é ordenar eventos do mesmo dia pelo código. Um código único produz uma ordem estável, mas só representa a ordem real se a origem der essa garantia.|Our exercise orders same-day events by ID. A unique ID gives stable ordering. It reflects actual chronology only when the source guarantees it.',
  {extra:'CREATE TEMP TABLE reversed AS SELECT * FROM payments ORDER BY event_id DESC; DELETE FROM payments; INSERT INTO payments SELECT * FROM reversed;',answer:totals,tie:true}),
  step('Variação|Change','O que mudou de uma linha para a próxima?|What changed from one row to the next?',
@@ -315,8 +315,8 @@ FROM refunds ORDER BY posted_on, event_id;`,[[1001,'2026-02-06',-20]],'Procure o
 
  [
  step('Desfazer|Undo','O caixa mudou, mas o lançamento falhou|The balance changed but the entry failed',
- 'A conta de teste tem R$ 630. Vamos simular um depósito de R$ 40 e uma desistência antes da confirmação. O que deve sobrar depois de ROLLBACK?|The test account holds $630. Simulate a $40 deposit and a cancellation before confirmation. What should remain after ROLLBACK?',
- deposit+'\nROLLBACK;\n'+inspect,[[630,0]],'Confira o saldo e a quantidade de lançamentos. Ambos devem voltar ao ponto de partida.|Check the balance and the entry count. Both should return to their starting values.',
+ 'A conta de teste começa com R$ 630. Alguém inicia um depósito de R$ 40, mas desiste antes de confirmar. Anote o saldo que espera ver depois do <code>ROLLBACK</code> e acompanhe a simulação. Em qual momento o valor muda?|The test account starts at $630. A customer starts a $40 deposit, then cancels before confirming. Predict the balance after <code>ROLLBACK</code> and follow it through the simulation. When does it change?',
+ deposit+'\nROLLBACK;\n'+inspect,[[630,0]],'Anote o saldo e conte os lançamentos antes e depois do <code>ROLLBACK</code>. Se só o saldo voltasse ao valor inicial, que vestígio do depósito sobraria?|Record the balance and count the ledger entries before and after <code>ROLLBACK</code>. If only the balance returned to its original value, what trace of the deposit would remain?',
  'Uma <b>transação</b> agrupa mudanças que precisam acontecer juntas. BEGIN abre o grupo. ROLLBACK desfaz tudo desde o início da transação. Aqui testamos a desistência de propósito.|A <b>transaction</b> groups changes that must happen together. BEGIN starts the group. ROLLBACK undoes the whole group. Here we explicitly chose to cancel.',
  {extra:bank}),
  step('Confirmar|Commit','O que precisa mudar junto?|What must change together?',
@@ -338,13 +338,13 @@ FROM refunds ORDER BY posted_on, event_id;`,[[1001,'2026-02-06',-20]],'Procure o
  ],
  [
  step('Volume|Volume','Um código entre cem mil|One ID out of a hundred thousand',
- 'Em tickets criamos 100 mil registros, com IDs de 0 a 99999. Execute a busca por 72459. Agora use a opção de contagem para descobrir quantas linhas passam pelo filtro mais amplo.|Tickets contains 100,000 rows, with IDs from 0 to 99999. Run the lookup for 72459. Use the count option to see how many rows pass a broader filter.',
+ 'Quem está no atendimento procura um único código, 72459. A tabela <code>tickets</code> tem 100 mil registros numerados de 0 a 99999. Execute a busca. Depois use a opção de contagem para conferir quantas linhas passam pelo filtro mais amplo.|Support needs one ticket, 72459, out of 100,000 in <code>tickets</code>. The IDs run from 0 to 99999. Run that lookup, then use the count option to see how many rows match the wider filter.',
  single,[['ref-72459']],'A busca por igualdade retorna uma referência. O filtro id < 99000 inclui o zero.|Equality returns one reference. The filter id < 99000 includes zero.',
  'Chamamos um filtro de <b>seletivo</b> quando ele conserva uma parte pequena da tabela. Procurar um ID e ler 99% dos dados pedem estratégias diferentes.|A <b>selective</b> filter keeps a small share of the table. Looking up one key and reading 99% of rows can favor different strategies.',
  {extra:scale,moreSQL:broad,moreLabel:L('Contar o filtro amplo|Count the broad filter'),moreExpected:[[99000]],visual:'scale'}),
  step('Plano|Plan','Onde o banco procurou a linha?|Where did the database look?',
  'Leia o plano de baixo para cima. Procure SCAN e o nome da tabela. Compare a estimativa de EXPLAIN com a execução real em EXPLAIN ANALYZE.|Read the plan from the bottom up. Find SCAN and the table name. Compare the EXPLAIN estimate with an actual EXPLAIN ANALYZE run.',
- 'EXPLAIN '+single,'plan','Observe o filtro e quantas linhas o operador devolve.|Look at the filter and the rows returned by each operator.',
+ 'EXPLAIN '+single,'plan','Quantas linhas saíram do operador de leitura? Procure a condição do filtro no plano. Uma única linha no resultado basta para saber quantas o banco examinou?|How many rows came out of the scan? Locate the filter in the plan. If the result has just one row, can you tell how many the database examined?',
  'O otimizador usa estatísticas para escolher um plano. ANALYZE tickets atualiza estatísticas. Já EXPLAIN ANALYZE executa a instrução e coleta medidas. Use-o com cuidado em operações de escrita.|The optimizer uses statistics to pick a plan. ANALYZE tickets refreshes statistics. EXPLAIN ANALYZE actually executes the statement and collects measurements. Use care with writes.',
  {extra:scale,moreSQL:'EXPLAIN ANALYZE '+single,moreLabel:L('Medir a consulta|Measure query'),moreExpected:'plan'}),
  step('Índice|Index','Criar o índice mudou o plano?|Did an index change the plan?',
@@ -360,8 +360,8 @@ FROM refunds ORDER BY posted_on, event_id;`,[[1001,'2026-02-06',-20]],'Procure o
  ],
  [
  step('Documento|Document','Como uma loja consultaria só o pedido 1001?|How could a store look up just order 1001?',
- 'A tela de atendimento sempre pede uma compra pelo código. Crie um documento JSON com o código, a loja e o valor. Depois consulte a compra 1002 e compare as lojas.|Support looks up one purchase by ID. Build a JSON document with ID, store and amount. Then retrieve 1002 and compare the stores.',
- doc,'json','Confira as aspas no código 007. Elas preservam o tipo texto.|Check the quotes around 007. They preserve its string type.',
+ 'Durante uma ligação, o atendente consulta uma compra por vez. Monte um documento JSON para o pedido 1001 com o código, a loja e o valor. Agora consulte o pedido 1002. Qual campo você usou para conferir se os dois vieram da mesma loja?|A support agent looks up one purchase at a time. Build a JSON document with the order ID, store and amount for order 1001. Now look up 1002. Which field tells you whether both orders came from the same store?',
+ doc,'json','Procure <code>007</code> no JSON. As aspas indicam que o código é texto. Como ele apareceria se tivesse sido convertido em número antes de montar o documento?|Find <code>007</code> in the JSON. The quotes tell you it is text. What would the code look like if the program had converted it to a number first?',
  'Em um banco de documentos, o pedido poderia ser a chave de acesso. Aqui o SQL apenas monta o JSON. Para obter vendas mensais, consultas individuais por chave podem exigir muitas leituras. O padrão de acesso orienta o desenho.|A document store might use order ID as the lookup key. Here SQL only builds the JSON. Monthly sales could require many individual reads in a key-based system. Access patterns guide design.',
  {moreSQL:doc.replace('1001','1002'),moreLabel:L('Consultar 1002|Look up 1002'),moreExpected:'json2'}),
  step('CSV|CSV','Quanto foi vendido em cada mês?|How much sold each month?',
@@ -384,7 +384,7 @@ FROM orders GROUP BY prefix ORDER BY prefix;`,[['orders/year=2026/month=01/',3],
  ],
  [
  step('Vendas|Sales','Quanto cada loja vendeu?|How much did each store sell?',
- 'A gerência pediu um relatório com três colunas, nesta ordem. Código da loja, quantidade de vendas e valor vendido. Exclua cancelados, ordene por loja e conserve os zeros à esquerda. Escreva a consulta a partir da tabela orders.|Management needs three columns in order. Return store code, sales count and sales amount. Exclude cancellations, sort by store and preserve leading zeros. Start from orders.',
+ 'A gerência quer comparar as lojas. Escreva uma consulta sobre <code>orders</code> que mostre, nesta ordem, o código da loja, a quantidade de vendas e o valor vendido. Exclua os pedidos cancelados e ordene por loja. Na conferência, veja se os zeros à esquerda continuam no código.|Management wants to compare stores. Query <code>orders</code> for the store code, sales count and sales amount, in that order. Leave out canceled orders and sort by store. Check the result for store codes with leading zeros.',
  'SELECT *\nFROM orders;',storeTotals,'Use COUNT(*), SUM(amount) e GROUP BY store_id. A fonte contém uma linha por pedido.|Use COUNT(*), SUM(amount) and GROUP BY store_id. There is one source row per order.',
  'A conferência deve fechar em sete vendas e R$ 650. Guarde a consulta. Na terceira etapa ela será testada sem um item e com duas compras de mesmo valor.|Reconcile to seven sales and $650. Keep your query. Step three tests it against a missing item and two equal-price sales.',{answer:report,shared:true}),
  step('Auditoria|Audit','O painel de uma loja perdeu R$ 40|A store dashboard is $40 short',
@@ -394,7 +394,7 @@ FROM orders GROUP BY prefix ORDER BY prefix;`,[['orders/year=2026/month=01/',3],
  'O 1006 é uma explicação possível neste teste. Uma diferença de R$ 40, sozinha, não prova a causa em outro sistema. Pergunte pela loja, pelo período e pelas regras de cancelamento.|1006 explains this exercise. A $40 discrepancy alone does not establish the cause in another system. Ask about store, period and cancellation policy.',{answer:diagnostic,scenario:'audit'}),
  step('Pressão|Stress test','O relatório sobrevive a duas vendas iguais?|Can the report handle two equal-price sales?',
  'Trouxemos sua consulta da primeira etapa. Execute nos três cenários. A falta de um item não deve reduzir vendas. Duas compras novas de R$ 60 devem acrescentar R$ 120 ao total.|Your report from step one is back. Run it in all three scenarios. A missing line must not lower sales. Two new $60 sales should add $120.',
- 'SELECT *\nFROM orders;',storeTotals,'Não use SUM(DISTINCT amount). O identificador distingue compras com preços iguais.|Avoid SUM(DISTINCT amount). IDs distinguish purchases with the same price.',
+ 'SELECT *\nFROM orders;',storeTotals,'Imagine dois pedidos de mesmo valor. Se você usar <code>DISTINCT</code> apenas no preço, quantos deles vão entrar na soma?|Imagine two orders for the same amount. If you apply <code>DISTINCT</code> to the amount alone, how many will count toward the total?',
  'Uma fonte com uma linha por pedido simplifica a soma. Compare com agregar itens e reconciliar por pedido. A segunda leitura ajuda a localizar falhas. Explique em que situação usaria cada caminho.|One row per order simplifies the total. Compare this with aggregating lines and reconciling each order. The second approach helps locate issues. Explain when you would use each.',
  {answer:report,shared:true,scenario:'report',memo:'strategies'}),
  step('Entrega|Handoff','Como explicar R$ 650 em vendas e R$ 630 em caixa?|Why $650 in sales and $630 in cash?',

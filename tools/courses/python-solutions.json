@@ -1,0 +1,146 @@
+{
+  "01.01/first": [
+    "8",
+    "8"
+  ],
+  "01.01/edit": [
+    "5",
+    "6"
+  ],
+  "01.02/free": [
+    "+",
+    "-"
+  ],
+  "01.02/name": [
+    "Free",
+    "free"
+  ],
+  "01.03/convert": [
+    "a + b",
+    "int(a) + int(b)"
+  ],
+  "01.03/label": [
+    "+ hub +",
+    "+ hub.strip() +"
+  ],
+  "P01/load": [
+    "a + b",
+    "int(a) + int(b)"
+  ],
+  "P01/space": [
+    "\nprint(boxes // capacity)\nprint(boxes // capacity)",
+    "\nprint(boxes // capacity)\nprint(boxes % capacity)"
+  ],
+  "02.01/position": [
+    "[0]",
+    "[2]"
+  ],
+  "02.01/totals": [
+    "len(boxes))\nprint(len",
+    "len(boxes))\nprint(sum"
+  ],
+  "02.02/limit": [
+    ">=",
+    ">"
+  ],
+  "02.02/trips": [
+    "trips + 0",
+    "trips + 1"
+  ],
+  "02.03/trace": [
+    "print(n)",
+    "print(n)"
+  ],
+  "02.03/count": [
+    "count + n",
+    "count + 1"
+  ],
+  "02.04/call": [
+    "return total",
+    "return total"
+  ],
+  "02.04/separate": [
+    "trips(7 + 5)",
+    "trips(7) + trips(5)"
+  ],
+  "02.05/divide": [
+    "//",
+    "/"
+  ],
+  "02.05/empty": [
+    "== 1",
+    "== 0"
+  ],
+  "P02/route-total": [
+    "total + n",
+    "total + trips(n)"
+  ],
+  "03.01/lookup": [
+    "row[\"lot\"]",
+    "row[\"hub\"]"
+  ],
+  "03.01/north": [
+    "== \"S\"",
+    "== \"N\""
+  ],
+  "03.02/start": [
+    "\"S\", 8",
+    "\"S\", 0"
+  ],
+  "03.02/group": [
+    "= row[\"boxes\"]",
+    "= totals.get(hub, 0) + row[\"boxes\"]"
+  ],
+  "03.03/read": [
+    "row[\"hub\"]",
+    "row[\"lot\"]"
+  ],
+  "03.03/csv-total": [
+    "+ row[\"boxes\"]",
+    "+ int(row[\"boxes\"])"
+  ],
+  "03.04/parse": [
+    "s = text",
+    "s = text.strip()"
+  ],
+  "03.04/reject": [
+    "errors + 0",
+    "errors + 1"
+  ],
+  "03.05/unique": [
+    "len(codes)",
+    "len(seen)"
+  ],
+  "03.05/once": [
+    "    total = total +",
+    "    seen.add(code)\n    total = total +"
+  ],
+  "03.06/elapsed": [
+    "start - end",
+    "end - start"
+  ],
+  "03.06/march": [
+    "day < end",
+    "day <= end"
+  ],
+  "03.07/write": [
+    "in totals:",
+    "in sorted(totals):"
+  ],
+  "03.07/test": [
+    "\"S\": 5",
+    "\"S\": 6"
+  ],
+  "P03/audit": [
+    "        # ?",
+    "        continue"
+  ],
+  "P03/export": [
+    "0  # ?",
+    "totals[hub] + n"
+  ],
+  "P03/shortage": [
+    "    # ?",
+    "    if north < 12:\n        missing = missing + 12 - north\n    if south < 10:\n        missing = missing + 10 - south"
+  ]
+}

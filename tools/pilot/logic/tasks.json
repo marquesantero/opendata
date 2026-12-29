@@ -1,0 +1,68 @@
+[
+  {
+    "id":"state","title":"Antes de B","unit":"01.01","step":1,
+    "pt":"O grupo de cinco vai viajar? Faça uma previsão. Depois, mostre no painel o momento que explica sua resposta.",
+    "en":"Will the group of five get on the boat? Make a prediction, then show the moment on the board that explains your answer.",
+    "key":"Depois de A restam 4 lugares. B precisa de 5 e espera. C embarca. Peça que volte à decisão sobre B. O saldo final de 1, sozinho, não explica a espera."
+  },
+  {
+    "id":"ticket","title":"A bilheteria","unit":"P02","step":1,
+    "pt":"Crie as regras de embarque e uma fila que mostre por que o bilhete faz diferença. Como você conferiria suas regras?",
+    "en":"Build the boarding rules and a line that shows why a ticket matters. How would you check your rules?",
+    "change":{"pt":"O que mudaria se todos tivessem bilhete?","en":"What would change if everyone had a ticket?"},
+    "key":"A bancada começa vazia. Um grupo sem bilhete que caberia separa as duas regras. Observe se distingue os próprios testes dos testes do avaliador. Com bilhetes, a lotação ainda importa."
+  },
+  {
+    "id":"stock","title":"As lanternas · após P04",
+    "pt":"Há cinco lanternas. Os pedidos aprovados são de 2, 4 e 3 lanternas, nessa ordem. Atenda cada pedido por inteiro. Se não houver lanternas suficientes, passe ao próximo. Quem recebe e quantas sobram?",
+    "en":"You have five flashlights. Approved requests ask for 2, 4 and 3, in that order. Fill each request in full. Skip a request if there are too few left. Who gets flashlights and how many are left?",
+    "change":{"pt":"Agora pare no primeiro pedido que não puder atender. O que muda? Invente outro exemplo em que o último pedido use exatamente o que sobrou.","en":"Now stop at the first request you cannot fill. What changes? Make up another example where the last request uses exactly what remains."},
+    "key":"Ao pular o segundo pedido, o primeiro e o último levam tudo. Ao parar, só o primeiro recebe e sobram 3. Um novo teste possível pede 1 e depois 4."
+  },
+  {
+    "id":"trace","title":"Uma porta por vez","unit":"05.03","step":2,
+    "pt":"Mostre duas passagens pela linha que aumenta a contagem. Como você sabe se uma porta foi contada duas vezes? Corrija o programa e confira outra vez.",
+    "en":"Show two visits to the line that increases the count. How can you tell whether a locker was counted twice? Fix the program and check again.",
+    "key":"Na linha 5, a posição se repete em 1. Depois de avançar em ambos os caminhos, as duas primeiras portas livres são 1 e 3. A contagem sozinha não identifica a porta."
+  },
+  {
+    "id":"lockers","title":"Os armários","unit":"P05","step":1,
+    "pt":"Escreva a solução com suas palavras. Monte o programa do zero e experimente os três pedidos da biblioteca. Explique cada resposta. Na primeira tentativa, deixe a pista fechada.",
+    "en":"Describe your solution in your own words. Build the program from scratch and try the library’s three requests. Explain each answer. Leave the hint closed on your first attempt.",
+    "change":{"pt":"Comece com oito armários livres. Uma turma quer três juntos. Onde começa o primeiro trecho? E se o armário 2 já estiver ocupado? Preveja cada resposta antes de testar em fileiras separadas.","en":"Start with eight free lockers. A group needs three together. Where does the first stretch start? What if locker 2 is already taken? Predict each answer before testing on separate rows."},
+    "key":"Na fileira da biblioteca, 3, 7 e 0. Sobra apenas a porta 1. Na variação, 1 e depois 3, sem editar o programa. Peça também uma recusa com vagas suficientes, mas separadas."
+  },
+  {
+    "id":"cost","title":"A busca","unit":"06.03","step":2,
+    "pt":"Mantenha a lista da aula. E se a única pergunta fosse onde está o primeiro livro, o 42? Compare o trabalho das duas estratégias.",
+    "en":"Keep the list from the lesson. What if your only question was where to find the first book, number 42? Compare the work the two strategies do.",
+    "change":{"pt":"Agora procure o 99 quatro vezes. O que foi preciso preparar? Por que manter a ordem original?","en":"Now look for 99 four times. What did you have to prepare? Why keep the original order?"},
+    "key":"Uma leitura direta para 42. Para quatro buscas de 99, são 24 leituras diretas. O índice custa 6 leituras mais 1 ou 4 consultas, conforme o caso. A ordem preserva a posição da primeira chegada."
+  },
+  {
+    "id":"desk","title":"Os dois turnos","unit":"P06","step":1,
+    "pt":"Confira o relatório da biblioteca nos dois turnos. O que mudou? O que você diria a quem afirma que todos os livros voltaram? Depois, escreva instruções que outra pessoa consiga seguir na oficina.",
+    "en":"Check the library report for both shifts. What changed? What would you tell someone who says all the books came back? Then write instructions someone else could follow at the repair shop.",
+    "key":"Em cada turno, 4 confirmações, 2 repetições, 90 de fora e 67 ausente. Primeiro repetido 35 no A e 12 no B. Peça a outra pessoa que aplique as instruções da oficina sem a simulação. Se faltar essa evidência, deixe a avaliação incompleta."
+  },
+  {
+    "id":"studio","title":"O estúdio · após P06",
+    "pt":"O estúdio tem três microfones para os convidados 83, 46, 12, 61 e 29. Chegaram pedidos de 91, 46, 46, 83, 61 e 12. A equipe atende por ordem de chegada, um microfone por convidado. Escreva como organizar a entrega e diga quem fica aguardando.",
+    "en":"The studio has three microphones for guests 83, 46, 12, 61 and 29. Requests came from 91, 46, 46, 83, 61 and 12. Serve guests in arrival order, one microphone per guest. Write instructions for handing them out and identify who waits.",
+    "change":{"pt":"Comece de novo. Os pedidos agora são de 12, 46, 46, 83, 61 e 91. Aplique as mesmas instruções e explique o que mudou.","en":"Start over. The requests now come from 12, 46, 46, 83, 61 and 91. Use the same instructions and explain what changed."},
+    "key":"Recebem 46, 83 e 61. Espera 12. Depois recebem 12, 46 e 83. Espera 61. O 91 não é convidado, 46 pede duas vezes e 29 nunca pede."
+  },
+  {
+    "id":"garden","title":"A horta · alternativa após P06",
+    "pt":"A horta tem três regadores para os canteiros 18, 52, 74, 36 e 25. Chegaram pedidos dos canteiros 74, 63, 52, 74, 25 e 18. A equipe atende na ordem de chegada e entrega no máximo um regador por canteiro autorizado. Escreva instruções para a equipe e diga quem espera.",
+    "en":"A garden has three watering cans for plots 18, 52, 74, 36 and 25. Requests came from plots 74, 63, 52, 74, 25 and 18. Serve requests in arrival order, with at most one can per authorized plot. Write instructions for the team and identify who waits.",
+    "change":{"pt":"Recomece com os pedidos de 18, 63, 52, 74, 25 e 74. Siga suas instruções. O que mudou e por quê?","en":"Start again with requests from 18, 63, 52, 74, 25 and 74. Follow your instructions. What changed and why?"},
+    "key":"Recebem 74, 52 e 25. Espera 18. Depois recebem 18, 52 e 74. Espera 25. O 63 está fora da lista, 36 não pede e o segundo pedido de 74 nunca entra na espera."
+  },
+  {
+    "id":"access","title":"Teclado e leitura do painel","unit":"02.01","step":2,
+    "pt":"Use o teclado para conferir uma decisão e encontrar o número de lugares livres. Mostre como você voltaria ao ponto que quer revisar. Depois, altere uma regra e teste de novo.",
+    "en":"Use the keyboard to check a decision and find the number of free seats. Show how you would return to the point you want to review. Then change a rule and test it again.",
+    "key":"Com os recursos de acessibilidade habituais, observe foco, leitura do saldo e retorno ao erro. Peça que explique a diferença entre um grupo esperar e o fim da fila. Registre a barreira, sem dados sobre a pessoa."
+  }
+]

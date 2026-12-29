@@ -1,0 +1,147 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Que valor é aceito só pela segunda regra?",
+      "en": "Which value passes only the second rule?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "feedback": {
+          "pt": "Quatro passa nas duas regras.",
+          "en": "Four passes both rules."
+        }
+      },
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "Cinco é ímpar e chega ao mínimo de quatro.",
+          "en": "Five is odd and meets the minimum of four."
+        }
+      }
+    ]
+  },
+  "policy": {
+    "type": "python",
+    "title": {
+      "pt": "Deixe a decisão com quem chama",
+      "en": "Let the caller decide"
+    },
+    "prompt": {
+      "pt": "Devolva uma nova lista na ordem original. A terceira lista exibida é a entrada, que deve permanecer intacta.",
+      "en": "Return a fresh list in the original order. The third displayed list is the input, which must stay intact."
+    },
+    "inputs": {
+      "pt": [
+        "grupos"
+      ],
+      "en": [
+        "groups"
+      ]
+    },
+    "starter": {
+      "pt": "def filtrar(grupos: list[int], regra) -> list[int]:\n    \"\"\"Devolve os tamanhos aceitos, em ordem.\"\"\"\n    return [n for n in grupos if n >= 4]",
+      "en": "def select_groups(groups: list[int], rule) -> list[int]:\n    \"\"\"Return accepted sizes in order.\"\"\"\n    return [n for n in groups if n >= 4]"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            2,
+            5,
+            4,
+            3
+          ]
+        ],
+        "label": {
+          "pt": "Regras distintas",
+          "en": "Different rules"
+        },
+        "hint": {
+          "pt": "2 só passa pela primeira regra.",
+          "en": "Only the first rule accepts 2."
+        },
+        "expected": {
+          "pt": "[2, 4] [5, 4] [2, 5, 4, 3]",
+          "en": "[2, 4] [5, 4] [2, 5, 4, 3]"
+        }
+      },
+      {
+        "values": [
+          []
+        ],
+        "label": {
+          "pt": "Nenhum grupo",
+          "en": "No groups"
+        },
+        "hint": {
+          "pt": "Devolva uma lista vazia.",
+          "en": "Return an empty list."
+        },
+        "expected": {
+          "pt": "[] [] []",
+          "en": "[] [] []"
+        }
+      },
+      {
+        "values": [
+          [
+            5,
+            2,
+            2,
+            8
+          ]
+        ],
+        "label": {
+          "pt": "Valores repetidos",
+          "en": "Repeated values"
+        },
+        "hint": {
+          "pt": "Mantenha os dois grupos de 2.",
+          "en": "Keep both groups of 2."
+        },
+        "expected": {
+          "pt": "[2, 2, 8] [5, 8] [5, 2, 2, 8]",
+          "en": "[2, 2, 8] [5, 8] [5, 2, 2, 8]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual parte ainda está fixa?",
+      "en": "Which part is still fixed?"
+    },
+    "hint": {
+      "pt": "A equipe pode trocar a regra sem trocar o laço. Qual parâmetro você precisa chamar para decidir se o grupo da vez entra na resposta?",
+      "en": "The crew can change the rule without changing the loop. Which parameter can you call to decide whether to keep the current group?"
+    },
+    "analogy": {
+      "pt": "Um filtro para nomes pode receber str.islower e chamar teste(nome).",
+      "en": "A name filter could receive str.islower and call test(name)."
+    },
+    "feedback": {
+      "pt": "A terceira lista mostra a entrada original. Você pode usá-la de novo para consultar outra regra sem perder nenhum grupo.",
+      "en": "The third list still holds the original input. You can try another rule on it without losing any groups."
+    },
+    "probe": "policy",
+    "preserve": true
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Para [2, 5], espere [] e depois confira se a entrada segue [2, 5]. Um filtro que apaga itens pode impedir a próxima consulta de encontrar o 5.",
+      "en": "For [2, 5], expect [] and then check the input is still [2, 5]. A filter that deletes items may hide 5 from the next query."
+    }
+  }
+}

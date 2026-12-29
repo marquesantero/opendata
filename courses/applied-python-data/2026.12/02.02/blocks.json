@@ -1,0 +1,166 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O JSON true passa em isinstance(valor, int) no Python. Ele vale uma bicicleta?",
+      "en": "JSON true passes isinstance(value, int) in Python. Does it count as one bike?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Recuse o tipo.",
+          "en": "Reject that type."
+        },
+        "feedback": {
+          "pt": "bool é uma subclasse de int. O contrato exige o tipo int exato.",
+          "en": "bool subclasses int. The contract requires the exact int type."
+        }
+      },
+      {
+        "label": {
+          "pt": "Some uma unidade.",
+          "en": "Add one."
+        },
+        "feedback": {
+          "pt": "O Python permite somar True a um número. Que tipo o fornecedor prometeu enviar no campo bikes?",
+          "en": "Python lets you add True to a number. What type did the supplier promise for bikes?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Troque por zero.",
+          "en": "Replace it with zero."
+        },
+        "feedback": {
+          "pt": "Um zero entraria no relatório como estação vazia. Quem mediu esse saldo?",
+          "en": "A zero would count as an empty station in the report. Who measured it?"
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-json": {
+    "type": "python",
+    "title": {
+      "pt": "Uma linha interrompe o lote?",
+      "en": "Should one line stop the batch?"
+    },
+    "prompt": {
+      "pt": "Quantas leituras você pode usar? Para cada falha, indique a origem, a linha e o motivo.",
+      "en": "How many readings can you use? For each failure, report the source, line number and reason."
+    },
+    "inputs": {
+      "pt": [
+        "lines"
+      ],
+      "en": [
+        "lines"
+      ]
+    },
+    "starter": {
+      "pt": "import json\nbad = []\nfor i, line in enumerate(lines, 1):\n    row = json.loads(line)\nprint(len(lines)-len(bad), bad)",
+      "en": "import json\nbad = []\nfor i, line in enumerate(lines, 1):\n    row = json.loads(line)\nprint(len(lines)-len(bad), bad)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Quebra",
+          "en": "Broken"
+        },
+        "values": [
+          [
+            "{\"bikes\":0}",
+            "{",
+            "{}",
+            "{\"bikes\":2}"
+          ]
+        ],
+        "expected": {
+          "pt": "2 ['A:2:JSON', 'A:3:FIELD']",
+          "en": "2 ['A:2:JSON', 'A:3:FIELD']"
+        },
+        "hint": {
+          "pt": "A segunda linha falha ao abrir o JSON. A terceira abre normalmente. Compare os motivos de rejeição.",
+          "en": "The second line fails to parse. The third parses successfully. Compare their rejection reasons."
+        }
+      },
+      {
+        "label": {
+          "pt": "Tipos",
+          "en": "Types"
+        },
+        "values": [
+          [
+            "{\"bikes\":true}",
+            "{\"bikes\":null}",
+            "[]"
+          ]
+        ],
+        "expected": {
+          "pt": "0 ['A:1:TYPE', 'A:2:TYPE', 'A:3:FIELD']",
+          "en": "0 ['A:1:TYPE', 'A:2:TYPE', 'A:3:FIELD']"
+        },
+        "hint": {
+          "pt": "Em duas linhas a chave existe. A última traz uma lista. Confira o tipo do registro antes de procurar a chave.",
+          "en": "Two records have the key. The last is a list. Check the record type before looking for the key."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem linhas",
+          "en": "No lines"
+        },
+        "values": [
+          []
+        ],
+        "expected": {
+          "pt": "0 []",
+          "en": "0 []"
+        },
+        "hint": {
+          "pt": "Sem linhas para analisar, ainda há dois resultados a imprimir. Confira o total e a lista de rejeições.",
+          "en": "With no lines to parse, you still have two outputs. Check the count and the rejection list."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Em que ponto você já consegue distinguir um campo ausente de um campo com valor inválido?",
+      "en": "At what point can you tell a missing field from an invalid value?"
+    },
+    "hint": {
+      "pt": "Se o JSON da linha 2 falhar, o programa chega à linha 3? Confira também o que acontece com True quando você testa se o valor é um inteiro.",
+      "en": "If parsing the JSON on line 2 fails, will the program reach line 3? Also check what happens to True when you test for an integer."
+    },
+    "analogy": {
+      "pt": "Um campo presente com null falha em TYPE. Um objeto vazio falha em FIELD.",
+      "en": "A present null field fails TYPE. An empty object fails FIELD."
+    },
+    "feedback": {
+      "pt": "Agora quem enviou os dados consegue localizar cada problema sem perder as leituras válidas.",
+      "en": "The sender can now locate each problem while keeping the valid readings."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Inclua origem e versão do arquivo. Linha 2 sozinha pode apontar para outro registro amanhã. Guarde o motivo sem copiar dados pessoais para o log.",
+      "en": "Include source and file version. Line 2 alone may point to a different record tomorrow. Log the reason without copying personal details."
+    }
+  },
+  "records": {
+    "type": "snippet",
+    "title": {
+      "pt": "Quatro linhas do primeiro arquivo",
+      "en": "Four lines from the first file"
+    },
+    "language": "text",
+    "code": {
+      "pt": "{\"bikes\":0}\n{\n{}\n{\"bikes\":2}",
+      "en": "{\"bikes\":0}\n{\n{}\n{\"bikes\":2}"
+    }
+  }
+}

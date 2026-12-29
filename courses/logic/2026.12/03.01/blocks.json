@@ -1,0 +1,122 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Se a lista veio vazia, quantas vezes conferimos o tamanho de um grupo?",
+      "en": "If the list is empty, how many times do we check a group’s size?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Nenhuma",
+          "en": "Zero"
+        },
+        "feedback": {
+          "pt": "Conferimos se há um próximo grupo. Não há tamanho para ler.",
+          "en": "We check for a next group. There is no size to read."
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma",
+          "en": "Once"
+        },
+        "feedback": {
+          "pt": "Antes de ler o tamanho, precisamos ter um grupo.",
+          "en": "We need a group before we can read its size."
+        }
+      }
+    ]
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Veja a letra mudar mesmo sem embarque",
+      "en": "Watch the letter change even when nobody boards"
+    },
+    "mode": "trace",
+    "policy": "space",
+    "sample": {
+      "capacity": 2,
+      "groups": [
+        [
+          5,
+          true
+        ],
+        [
+          1,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "fits",
+        "board"
+      ]
+    ],
+    "cases": [],
+    "hint": {
+      "pt": "Quando o primeiro grupo espera, compare a posição na fila com as vagas. Qual dos dois números precisa mudar para chamar o próximo?",
+      "en": "When the first group waits, compare the position in line with the free seats. Which count has to change to reach the next group?"
+    },
+    "feedback": {
+      "pt": "A ficou no cais. A equipe seguiu para B e depois para C. Em qual dessas chamadas a posição na fila mudou sem que o número de vagas diminuísse?",
+      "en": "A stayed on the dock. The crew moved on to B and then C. When did the line advance without the number of free seats dropping?"
+    }
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Quantos grupos foram chamados ao todo?",
+      "en": "How many groups were called in all?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "No teste de mesa, conte apenas as linhas que apresentam um novo grupo.",
+      "en": "In the trace table, count only the rows that introduce a new group."
+    },
+    "feedback": {
+      "pt": "A espera. B e C embarcam. A posição avança mesmo quando o número de lugares livres não muda.",
+      "en": "A waits. B and C board. The position advances even when the free seat count stays the same."
+    }
+  },
+  "steps": {
+    "type": "order",
+    "title": {
+      "pt": "Organize uma passagem pelo atendimento, com a fila ainda fechada a novas chegadas.",
+      "en": "Put one pass in order, with no new arrivals."
+    },
+    "items": [
+      {
+        "pt": "Retirar o próximo nome da lista de chamadas",
+        "en": "Take the next name off the call list"
+      },
+      {
+        "pt": "Ler o tamanho desse grupo",
+        "en": "Read that group’s size"
+      },
+      {
+        "pt": "Comparar o tamanho com as vagas livres",
+        "en": "Compare the size with the free seats"
+      },
+      {
+        "pt": "Registrar a decisão com base na comparação",
+        "en": "Record the decision based on the comparison"
+      }
+    ],
+    "hint": {
+      "pt": "Qual informação precisa estar disponível antes de comparar?",
+      "en": "What do you need before comparing?"
+    },
+    "feedback": {
+      "pt": "Cada passagem retira um nome, mesmo se o grupo tiver de esperar a próxima viagem. Com uma lista finita, a repetição termina.",
+      "en": "Each pass removes one name even if the group must wait for the next trip. A finite list guarantees termination here."
+    }
+  }
+}

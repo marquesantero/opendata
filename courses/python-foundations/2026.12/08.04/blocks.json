@@ -1,0 +1,174 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Sete itens, lotes de três. Quantos lotes vão sair?",
+      "en": "Seven items, three per batch. How many batches?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "feedback": {
+          "pt": "Dois lotes cheios e um de um item.",
+          "en": "Two full batches and one single item."
+        }
+      },
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "O sétimo item ainda precisa sair.",
+          "en": "The seventh item still needs to go."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "clear altera a lista que você já entregou. Uma atribuição como lote = [] cria outra lista para os próximos valores. A saída de teste guarda todos os lotes para tornar essa diferença visível.",
+      "en": "clear changes the list you handed over. Assigning batch = [] creates a new list for incoming values. The check keeps all batches to make this distinction visible."
+    }
+  },
+  "batches": {
+    "type": "python",
+    "title": {
+      "pt": "Entregue todos os lotes",
+      "en": "Deliver every batch"
+    },
+    "prompt": {
+      "pt": "Gere listas independentes com até o tamanho informado, sem lote vazio.",
+      "en": "Yield independent lists up to the requested size, with no empty batch."
+    },
+    "inputs": {
+      "pt": [
+        "itens",
+        "tamanho"
+      ],
+      "en": [
+        "items",
+        "size"
+      ]
+    },
+    "starter": {
+      "pt": "def lotes(origem, tamanho):\n    yield list(origem)",
+      "en": "def batches(source, size):\n    yield list(source)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          2
+        ],
+        "label": {
+          "pt": "Sobra de um",
+          "en": "One left"
+        },
+        "hint": {
+          "pt": "Confira o lote após o laço.",
+          "en": "Check the batch after the loop."
+        },
+        "expected": {
+          "pt": "[[1, 2], [3, 4], [5]]",
+          "en": "[[1, 2], [3, 4], [5]]"
+        }
+      },
+      {
+        "values": [
+          [
+            1,
+            2,
+            3,
+            4
+          ],
+          2
+        ],
+        "label": {
+          "pt": "Dois completos",
+          "en": "Two full batches"
+        },
+        "hint": {
+          "pt": "Não entregue uma lista vazia no fim.",
+          "en": "Do not yield an empty list at the end."
+        },
+        "expected": {
+          "pt": "[[1, 2], [3, 4]]",
+          "en": "[[1, 2], [3, 4]]"
+        }
+      },
+      {
+        "values": [
+          [],
+          3
+        ],
+        "label": {
+          "pt": "Sem bilhetes",
+          "en": "No tickets"
+        },
+        "hint": {
+          "pt": "O resultado é uma lista vazia.",
+          "en": "The result is an empty list."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      },
+      {
+        "values": [
+          [
+            4,
+            5
+          ],
+          1
+        ],
+        "label": {
+          "pt": "Um por vez",
+          "en": "One at a time"
+        },
+        "hint": {
+          "pt": "Cada lista deve ser independente.",
+          "en": "Each list should be independent."
+        },
+        "expected": {
+          "pt": "[[4], [5]]",
+          "en": "[[4], [5]]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Em que momento a primeira lista deixa de ser sua?",
+      "en": "When do you hand off the first list?"
+    },
+    "hint": {
+      "pt": "Depois do primeiro yield, a impressora ainda tem uma referência ao lote entregue. O que acontece com ele se você esvaziar a mesma lista para preparar a próxima?",
+      "en": "After the first yield, the printer still has a reference to that batch. What happens to it if you empty the same list for the next batch?"
+    },
+    "analogy": {
+      "pt": "Com limite 3, os itens 7 e 8 formam um só lote.",
+      "en": "With size 3, items 7 and 8 form a single batch."
+    },
+    "feedback": {
+      "pt": "O último lote saiu mesmo quando ficou incompleto. Nenhum lote vazio foi acrescentado.",
+      "en": "The final partial batch was delivered and no empty batch was added."
+    },
+    "preserve": true,
+    "probe": "batches"
+  }
+}

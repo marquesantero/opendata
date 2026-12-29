@@ -11,7 +11,30 @@ const Study=(()=>{
   ingest:'02.01 11.03 09.02 05.01 05.02 05.05 05.06 05.05 05.04 08.03 07.02 07.01 07.03 07.06 06.05 06.06 05.03 08.06 09.03 07.06 P05',
   quality:'08.01 08.01 08.02 05.05 08.04 08.03 08.06 08.05 02.06 08.01 08.04 08.03 08.06 09.04 P08'
  }
- const companion=(course,n)=>modules[course].split(' ')[Number(n)]
+ const companions=Object.fromEntries(Object.entries(modules).map(([key,codes])=>[key,codes.split(' ')]))
+ const companion=(course,n)=>companions[course][Number(n)]
+ function mountReferences(key,catalog){
+  const travel=main.querySelector('.travel')
+  if(!travel)return
+  const details=document.createElement('details'),summary=document.createElement('summary')
+  details.className='material bridge lessonReferences'
+  summary.textContent=t('Na biblioteca · Notebooks do Databricks','In the library · Databricks notebooks')
+  details.append(summary)
+  for(const [course,{modules}] of Object.entries(modulesByCourse)){
+   const related=modules.filter(m=>companion(course,m[0])===key)
+   if(!related.length)continue
+   const heading=document.createElement('p')
+   heading.textContent=catalog[course].title
+   details.append(heading)
+   for(const m of related){
+    const link=document.createElement('a')
+    link.href=url(course)+'/m'+m[0]
+    link.textContent=t('Módulo ','Module ')+m[0]+' · '+m[lang+1]
+    details.append(link)
+   }
+  }
+  if(details.childElementCount>1)travel.after(details)
+ }
  const quick=k=>short[k]?'<p class="bridge">'+t('Aulas para praticar','Practice lessons')+' '+short[k].map(code=>'<a href="'+courseLink(code)+'">'+code+'</a>').join(' · ')+'</p>':''
  const questions=[
  ['Dois pedidos têm três itens. Quantas linhas há na tabela de itens?','Two orders contain three items. How many rows are in the items table?','2','3',1,'01.01','Cada linha representa um item.','Each row represents one item.'],
@@ -43,9 +66,119 @@ const Study=(()=>{
   <p>${q[lang]}</p><div class="odChoices">${options}</div><div role="status"></div></details>
   <a href="${courseLink(project)}">${t('Abrir projeto','Open project')} ${project} ↗</a></div>`
  }
+ // Only the curriculum determines workload and prerequisite order. No learner data.
+ function plan(track,hours){
+  const short=new Set()
+  function include(id){
+   if(short.has(id))return
+   short.add(id)
+   findUnit(id).requires.forEach(include)
+  }
+  if(track==='sql')include('P03')
+  if(!['sql','core','all'].includes(track)||![2,4,6,8].includes(hours))throw Error('plan')
+  const weeks=[],budget=hours*60
+  let min=0,max=0
+  for(const area of outline)for(const unit of area.units){
+   if(track==='sql'?!short.has(unit.id):track==='core'&&extension.has(unit.id))continue
+   const [lo,hi]=time(area.index,unit.id.startsWith('P'))
+   min+=lo;max+=hi
+   let left=hi
+   while(left){
+    let week=weeks.at(-1)
+    if(!week||left>budget-week.used){
+     week={used:0,items:[]}
+     weeks.push(week)
+    }
+    const minutes=Math.min(left,budget)
+    week.items.push({id:unit.id,minutes,part:Math.ceil((hi-left)/budget)+1,parts:Math.ceil(hi/budget)})
+    week.used+=minutes
+    left-=minutes
+   }
+  }
+  return {weeks,min,max}
+ }
+ const duration=m=>[m>=60?Math.floor(m/60)+' h':'',m%60?m%60+' min':''].filter(Boolean).join(' ')
+ function planner(){
+  return `<details class="studyPlan"><summary>${t('Montar meu plano semanal','Plan my week')}</summary>
+   <div class="planFields"><label>${t('O que você quer estudar?','What would you like to study?')}
+    <select data-track><option value="sql">${t('Primeiro relatório SQL','First SQL report')}</option>
+     <option value="core" selected>${t('Formação essencial','Core curriculum')}</option>
+     <option value="all">${t('Formação completa','Full curriculum')}</option></select></label>
+   <label>${t('Horas por semana','Hours per week')}<select data-hours>${[2,4,6,8].map(n=>'<option '+(n===4?'selected':'')+' value="'+n+'">'+n+' h</option>').join('')}</select></label></div>
+   <p data-total role="status"></p>
+   <p>${t('O plano usa o maior tempo estimado de cada atividade. Se um projeto durar mais de uma semana, guarde os arquivos para continuar.','We use the longer estimate for each activity to give you some breathing room. If a project takes more than a week, keep working with the same files.')}</p>
+   <div data-milestones class="milestones"></div>
+   <div class="planFields"><label>${t('Ver semana','View week')}<select data-week></select></label>
+   <button data-download-plan type="button">${t('Baixar plano completo (.md)','Download full plan (.md)')}</button></div>
+   <ol data-week-list></ol></details>`
+ }
+ function mountPlan(){
+  const el=main.querySelector('.studyPlan')
+  if(!el)return
+  const select=k=>el.querySelector('[data-'+k+']')
+  const track=select('track'),hours=select('hours'),week=select('week')
+  const label=i=>t('Semana ','Week ')+(i+1)
+  const title=item=>item.id+' · '+unitText(findUnit(item.id))[0]+(item.parts>1?t(' · parte ',' · part ')+item.part+'/'+item.parts:'')
+  let weeks
+  function draw(){
+   select('week-list').replaceChildren(...weeks[Number(week.value)].items.map(item=>{
+    const li=document.createElement('li'),link=document.createElement('a'),small=document.createElement('small')
+    link.href=courseLink(item.id)
+    link.textContent=title(item)
+    small.textContent=duration(item.minutes)
+    li.append(link,small)
+    return li
+   }))
+  }
+  function update(){
+   const result=plan(track.value,Number(hours.value))
+   weeks=result.weeks
+   select('total').textContent=weeks.length+t(' semanas · ',' weeks · ')+duration(result.min)+' – '+duration(result.max)+t(' de estudo',' of study')
+   week.replaceChildren(...weeks.map((w,i)=>new Option(label(i)+' · '+duration(w.used),String(i))))
+   const milestones=select('milestones')
+   milestones.replaceChildren()
+   weeks.forEach((w,i)=>{
+    for(const item of w.items){
+     if(!['P03','P06','P09','P12'].includes(item.id)||item.part!==item.parts)continue
+     const button=document.createElement('button'),project=document.createElement('strong')
+     button.type='button'
+     button.dataset.index=i
+     project.textContent=item.id
+     button.append(project,' · '+label(i))
+     milestones.append(button)
+    }
+   })
+   milestones.onclick=e=>{
+    const b=e.target.closest('button')
+    if(!b)return
+    week.value=b.dataset.index
+    draw()
+    week.focus()
+   }
+   draw()
+  }
+  track.onchange=hours.onchange=update
+  week.onchange=draw
+  select('download-plan').onclick=()=>{
+   const root=location.protocol==='file:'?'https://opendata.intentus.dev/':new URL(location.pathname,location.href).href
+   const lines=['# Open Data · '+track.selectedOptions[0].textContent,'',select('total').textContent,
+    t('Estimativa de estudo. Reserve tempo extra para revisões e laboratórios externos.','Estimated study time. Allow extra time for reviews and external labs.')]
+   weeks.forEach((w,i)=>{
+    lines.push('','## '+label(i)+' · '+duration(w.used),'')
+    for(const item of w.items)lines.push('- [ ] ['+title(item)+']('+root+courseLink(item.id)+') · '+duration(item.minutes))
+   })
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([lines.join('\n')+'\n'],{type:'text/markdown;charset=utf-8'}))
+   a.download='Open-Data-'+track.value+'-'+hours.value+'h-'+(lang?'EN':'PT')+'.md'
+   a.click()
+   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+  }
+  el.addEventListener('toggle',()=>{if(el.open&&!weeks)update()})
+ }
  function intro(){
-  return `<p>${t('Já conhece parte do conteúdo? Confira os pré-requisitos da área que quer estudar ou faça o teste antes de começar. Os notebooks do Databricks são opcionais.','Already familiar with some topics? Check the prerequisites for the area you want to study or try the quick quiz first. The Databricks notebooks are optional.')}</p>
-  <p>${t('As estimativas incluem o projeto guiado e ainda não foram testadas com turmas. Reserve tempo extra para revisões e laboratórios externos.','Time estimates include the guided project. We haven’t tested them with a class yet. Allow extra time for review and external labs.')}</p>`
+  return `<p>${t('Já conhece parte do conteúdo? Confira os pré-requisitos da área que quer estudar ou faça o teste antes de começar.','Already familiar with some topics? Check the prerequisites for the area you want to study or try the quick quiz first.')}</p>
+  <p class="bridge"><a href="${url('library')}">${t('Abrir a biblioteca','Open the library')}</a> · ${t('Consulte os conceitos e os notebooks opcionais do Databricks.','Look up a concept or browse the optional Databricks notebooks.')}</p>
+  <p>${t('As estimativas incluem o projeto guiado e ainda não foram testadas com turmas. Reserve tempo extra para revisões e laboratórios externos.','Time estimates include the guided project. We haven’t tested them with a class yet. Allow extra time for review and external labs.')}</p>${planner()}`
  }
  function unit(a,u){
   const label=u.id.startsWith('P')?t('Projeto','Project'):extension.has(u.id)?t('Opcional','Optional'):t('Essencial','Core')
@@ -53,7 +186,12 @@ const Study=(()=>{
  }
  function answer(b){
   const n=Number(b.dataset.ready),q=questions[n],ok=Number(b.dataset.index)===q[4]
-  b.parentElement.nextElementSibling.innerHTML='<p>'+q[6+lang]+' '+(ok?t('Quer tentar sem o roteiro? ','Ready to try without guidance? ')+relatedUnit(outline[n].units.at(-1).id):t('Vale rever ','Review ')+relatedUnit(q[5]))+'</p>'
+  const key=ok?outline[n].units.at(-1).id:q[5]
+  const p=document.createElement('p'),link=document.createElement('a')
+  link.href=courseLink(key)
+  link.textContent=key+' · '+unitText(findUnit(key))[0]
+  p.append(q[6+lang]+' ',ok?t('Quer tentar sem o roteiro? ','Ready to try without guidance? '):t('Vale rever ','Review '),link)
+  b.parentElement.nextElementSibling.replaceChildren(p)
  }
- return {area,unit,intro,quick,companion,answer,estimate,time}
+ return {area,unit,intro,plan,mountPlan,quick,short,companions,companion,mountReferences,answer,estimate,time}
 })()

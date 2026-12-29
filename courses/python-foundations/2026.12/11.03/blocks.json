@@ -1,0 +1,160 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Hoje é 28 de fevereiro de 2024. Qual é o prazo de um dia corrido?",
+      "en": "It is February 28, 2024. What is one calendar day later?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "1º de março",
+          "en": "March 1"
+        },
+        "feedback": {
+          "pt": "Em 2024 fevereiro teve 29 dias.",
+          "en": "February had 29 days in 2024."
+        }
+      },
+      {
+        "label": {
+          "pt": "29 de fevereiro",
+          "en": "February 29"
+        },
+        "feedback": {
+          "pt": "É um ano bissexto.",
+          "en": "It is a leap year."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Leia o relógio uma vez por operação. Perto da meia-noite duas leituras podem discordar. Em uso real, também combine qual fuso define a data da biblioteca.",
+      "en": "Read the clock once per operation. Two reads near midnight can disagree. In real use, also agree on the time zone that defines the library day."
+    }
+  },
+  "clock": {
+    "type": "python",
+    "title": {
+      "pt": "Calcule o vencimento",
+      "en": "Calculate the due date"
+    },
+    "prompt": {
+      "pt": "Some os dias corridos à data recebida pelo relógio.",
+      "en": "Add calendar days to the date from the supplied clock."
+    },
+    "inputs": {
+      "pt": [
+        "data",
+        "dias"
+      ],
+      "en": [
+        "day",
+        "days"
+      ]
+    },
+    "starter": {
+      "pt": "def vencer(relogio, dias):\n    return relogio()",
+      "en": "def due(clock, days):\n    return clock()"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "2024-02-28",
+          1
+        ],
+        "label": {
+          "pt": "Ano bissexto",
+          "en": "Leap year"
+        },
+        "hint": {
+          "pt": "Conte o dia 29.",
+          "en": "Include the 29th."
+        },
+        "expected": {
+          "pt": "2024-02-29 1",
+          "en": "2024-02-29 1"
+        }
+      },
+      {
+        "values": [
+          "2025-02-28",
+          1
+        ],
+        "label": {
+          "pt": "Ano comum",
+          "en": "Common year"
+        },
+        "hint": {
+          "pt": "O prazo cai em março.",
+          "en": "The due date is in March."
+        },
+        "expected": {
+          "pt": "2025-03-01 1",
+          "en": "2025-03-01 1"
+        }
+      },
+      {
+        "values": [
+          "2026-12-31",
+          2
+        ],
+        "label": {
+          "pt": "Virada do ano",
+          "en": "New Year"
+        },
+        "hint": {
+          "pt": "Deixe datetime mudar o ano.",
+          "en": "Let datetime handle the year."
+        },
+        "expected": {
+          "pt": "2027-01-02 1",
+          "en": "2027-01-02 1"
+        }
+      },
+      {
+        "values": [
+          "2026-04-01",
+          0
+        ],
+        "label": {
+          "pt": "Mesmo dia",
+          "en": "Same day"
+        },
+        "hint": {
+          "pt": "Preserve a data inicial.",
+          "en": "Keep the starting date."
+        },
+        "expected": {
+          "pt": "2026-04-01 1",
+          "en": "2026-04-01 1"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Você chamou a função ou usou o nome dela?",
+      "en": "Did you call the function or use its name?"
+    },
+    "hint": {
+      "pt": "relógio é uma função e seu resultado é uma data.",
+      "en": "The clock is a function and its result is a date."
+    },
+    "analogy": {
+      "pt": "Para um teste repetível, o dia pode ser sempre 15 de maio.",
+      "en": "For a repeatable test the date can always be May 15."
+    },
+    "feedback": {
+      "pt": "O cálculo passou pelo dia extra de fevereiro e pela virada do ano. Em cada teste, uma única consulta ao relógio bastou para definir a data de partida.",
+      "en": "The tests covered leap day and the turn of the year. Each calculation read the clock just once to establish the starting date."
+    },
+    "preserve": true,
+    "probe": "clock"
+  }
+}

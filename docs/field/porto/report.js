@@ -291,7 +291,7 @@ const Porto=(()=>{
     '</button><button data-porto-demo="recovery">'+t('Retomar após a falha','Recover after failure')+
     '</button><button data-porto-demo="identity">'+t('Acesso ao extrato','Statement access')+
     '</button></div><p role="status"></p><div class="portoSheet"></div><p>'+
-    t('Os exemplos vêm de execuções locais. Para repetir o teste, baixe o kit e siga o README em Linux x86-64. A etapa de Kubernetes exige KVM.','These examples come from local runs. To repeat the test, download the kit and follow the README on Linux x86-64. The Kubernetes step requires KVM.')+
+    t('Os relatórios gravados abrem no navegador. O kit Porto (cerca de 300 KiB) contém os scripts para Linux x86-64. O preparo completo requer outros 1,3 GB mais os pacotes Python. Use setup-data e data sem KVM. Veja “Com servidores” antes de instalar.','Recorded runs open in the browser. The Porto kit (about 300 KiB) contains scripts for x86-64 Linux. Full setup needs another 1.3 GB plus Python packages. Use setup-data and data without KVM. See “With servers” before installing.')+
     '</p><div class="odChoices"><button data-porto-download>'+t('Baixar kit Porto','Download Porto kit')+'</button><button data-porto-open>'+t('Abrir relatório JSON','Open JSON report')+'</button></div><input hidden type="file" accept=".json,application/json"><small>'+
     t('O arquivo é lido neste navegador e fica no seu aparelho.','Your browser reads the file on this device. Nothing is uploaded.')+'</small><div role="status"></div>'
   article.append(box)

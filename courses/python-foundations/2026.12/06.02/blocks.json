@@ -1,0 +1,153 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual par distingue lotação de cadastro ausente?",
+      "en": "Which pair distinguishes a full route from a missing one?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "A e B",
+          "en": "A and B"
+        },
+        "feedback": {
+          "pt": "As duas rotas estão cadastradas.",
+          "en": "Both routes are registered."
+        }
+      },
+      {
+        "label": {
+          "pt": "B e C",
+          "en": "B and C"
+        },
+        "feedback": {
+          "pt": "B existe com zero lugares. C não existe.",
+          "en": "B exists with zero seats. C is missing."
+        }
+      }
+    ]
+  },
+  "lookup": {
+    "type": "python",
+    "title": {
+      "pt": "Preserve o zero",
+      "en": "Keep zero intact"
+    },
+    "prompt": {
+      "pt": "Devolva o saldo cadastrado ou None para uma rota ausente. Os códigos distinguem maiúsculas de minúsculas.",
+      "en": "Return the recorded balance or None for a missing route. Codes are case sensitive."
+    },
+    "inputs": {
+      "pt": [
+        "codigo"
+      ],
+      "en": [
+        "code"
+      ]
+    },
+    "starter": {
+      "pt": "def consultar(codigo):\n    vagas = {\"A\": 3, \"B\": 0}\n    return vagas[codigo]",
+      "en": "def lookup(code):\n    seats = {\"A\": 3, \"B\": 0}\n    return seats[code]"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "C"
+        ],
+        "label": {
+          "pt": "Fora da tabela",
+          "en": "Not listed"
+        },
+        "hint": {
+          "pt": "A ausência tem uma resposta prevista.",
+          "en": "A missing key has an expected result."
+        },
+        "expected": {
+          "pt": "None 3",
+          "en": "None 3"
+        }
+      },
+      {
+        "values": [
+          "B"
+        ],
+        "label": {
+          "pt": "Barco cheio",
+          "en": "Full boat"
+        },
+        "hint": {
+          "pt": "Zero é um saldo conhecido.",
+          "en": "Zero is a known balance."
+        },
+        "expected": {
+          "pt": "0 3",
+          "en": "0 3"
+        }
+      },
+      {
+        "values": [
+          "A"
+        ],
+        "label": {
+          "pt": "Controle",
+          "en": "Control"
+        },
+        "hint": {
+          "pt": "As chamadas devem concordar.",
+          "en": "The calls should agree."
+        },
+        "expected": {
+          "pt": "3 3",
+          "en": "3 3"
+        }
+      },
+      {
+        "values": [
+          "a"
+        ],
+        "label": {
+          "pt": "Caixa diferente",
+          "en": "Different case"
+        },
+        "hint": {
+          "pt": "a e A são chaves distintas.",
+          "en": "a and A are distinct keys."
+        },
+        "expected": {
+          "pt": "None 3",
+          "en": "None 3"
+        }
+      }
+    ],
+    "question": {
+      "pt": "O zero veio do cadastro?",
+      "en": "Did the zero come from the directory?"
+    },
+    "hint": {
+      "pt": "Compare uma rota cadastrada com saldo 0 e uma rota ausente. Se você usar or, o que acontecerá com o zero que veio do cadastro?",
+      "en": "Compare a known route with zero seats and an unknown route. What would or do to the genuine zero from the register?"
+    },
+    "analogy": {
+      "pt": "Em {\"X\": 0}.get(\"X\"), o zero é preservado.",
+      "en": "In {\"X\": 0}.get(\"X\"), zero survives."
+    },
+    "feedback": {
+      "pt": "A consulta agora distingue uma rota sem vagas, com saldo zero, de uma rota que o cadastro desconhece, indicada por None.",
+      "en": "The lookup now distinguishes a sold-out route with zero seats from an unknown route, marked by None."
+    },
+    "probe": "lookup"
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "A rota B já mostra o problema. Ela tem 0 vagas, mas a expressão com or devolve None. Quem consultar o painel pode achar que falta informação sobre uma rota que está lotada.",
+      "en": "Route B exposes the problem. It has 0 seats left, but the expression with or returns None. The dashboard would make a full route look like one with missing data."
+    }
+  }
+}

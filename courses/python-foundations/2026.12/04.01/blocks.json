@@ -1,0 +1,174 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Na fila acima, o que a fatia [1:3] devolve?",
+      "en": "In that queue, what does [1:3] return?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "B e C",
+          "en": "B and C"
+        },
+        "feedback": {
+          "pt": "As posições 1 e 2 entram no recorte.",
+          "en": "Positions 1 and 2 are included."
+        }
+      },
+      {
+        "label": {
+          "pt": "Só B",
+          "en": "Only B"
+        },
+        "feedback": {
+          "pt": "A última posição incluída é 2. Veja quem está nela.",
+          "en": "Position 2 is still included. Who is there?"
+        }
+      }
+    ]
+  },
+  "window": {
+    "type": "python",
+    "title": {
+      "pt": "O limite muda com a chamada",
+      "en": "A moving boundary"
+    },
+    "prompt": {
+      "pt": "Imprima uma lista com até a quantidade pedida, começando no índice indicado.",
+      "en": "Print a list of up to the requested number of tickets, starting at the given index."
+    },
+    "inputs": {
+      "pt": [
+        "fila",
+        "inicio",
+        "quantidade"
+      ],
+      "en": [
+        "queue",
+        "start",
+        "count"
+      ]
+    },
+    "starter": {
+      "pt": "print(fila[inicio:quantidade])",
+      "en": "print(queue[start:count])"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          1,
+          2
+        ],
+        "label": {
+          "pt": "Depois de A",
+          "en": "After A"
+        },
+        "hint": {
+          "pt": "O trecho termina antes da posição 3.",
+          "en": "Stop before position 3."
+        },
+        "expected": {
+          "pt": "['B', 'C']",
+          "en": "['B', 'C']"
+        }
+      },
+      {
+        "values": [
+          [
+            "007"
+          ],
+          0,
+          4
+        ],
+        "label": {
+          "pt": "Só um bilhete",
+          "en": "One ticket"
+        },
+        "hint": {
+          "pt": "Mantenha os zeros e a lista.",
+          "en": "Keep the zeros and the list."
+        },
+        "expected": {
+          "pt": "['007']",
+          "en": "['007']"
+        }
+      },
+      {
+        "values": [
+          [],
+          0,
+          1
+        ],
+        "label": {
+          "pt": "Fila vazia",
+          "en": "Empty queue"
+        },
+        "hint": {
+          "pt": "Uma fatia vazia ainda é uma lista.",
+          "en": "An empty slice is still a list."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      },
+      {
+        "values": [
+          [
+            "A",
+            "B"
+          ],
+          1,
+          0
+        ],
+        "label": {
+          "pt": "Nenhum pedido",
+          "en": "Zero requested"
+        },
+        "hint": {
+          "pt": "Início e fim coincidem.",
+          "en": "Start and stop coincide."
+        },
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "De qual posição você parte?",
+      "en": "Where do you start?"
+    },
+    "hint": {
+      "pt": "Se a chamada começar na posição 2 e pedir dois bilhetes, quais posições entram na lista? Qual é a primeira que fica de fora?",
+      "en": "If the call starts at index 2 and asks for two tickets, which positions should you include? What’s the first position to leave out?"
+    },
+    "analogy": {
+      "pt": "Para três letras a partir de 2, use letras[2:5].",
+      "en": "For three letters from 2, use letters[2:5]."
+    },
+    "feedback": {
+      "pt": "Confira a chamada perto do fim da fila. A fatia entrega os bilhetes disponíveis mesmo quando a equipe pede mais.",
+      "en": "Check the call near the end of the queue. The slice returns the tickets still available even if the crew asks for more."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "O índice fornece o item ou levanta IndexError. A fatia fornece uma lista com um item ou uma lista vazia.",
+      "en": "The index gives an item or raises IndexError. The slice gives a one-item list or an empty list."
+    }
+  }
+}

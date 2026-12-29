@@ -25,14 +25,14 @@ const IngestCourse=(()=>{
  const read=(k,def)=>{try{return JSON.parse(get(k))??def}catch{return def}}
  const proof=()=>get('ok-py')==='1'&&get('draft-P05-1')===get('verified-source')?read('proof-v2',null):null
  const emptyLive=()=>({rows:[],next:1})
+ // Resolve only the active workshop. Other scripts may not have loaded yet.
+ const workshops={
+  processing:()=>ProcessUI,delivery:()=>OpsUI,trust:()=>QualityUI,security:()=>SecurityUI,
+  infra:()=>CloudUI,arch:()=>ArchUI,product:()=>ProductUI
+ }
  function data(key){
-  if(syllabus.product.units.some(u=>u.id===key))return ProductUI.data(key,get)
-  if(syllabus.arch.units.some(u=>u.id===key))return ArchUI.data(key,get)
-  if(syllabus.infra.units.some(u=>u.id===key))return CloudUI.data(key,get)
-  if(syllabus.security.units.some(u=>u.id===key))return SecurityUI.data(key,get)
-  if(syllabus.trust.units.some(u=>u.id===key))return QualityUI.data(key,get)
-  if(syllabus.delivery.units.some(u=>u.id===key))return OpsUI.data(key,get)
-  if(syllabus.processing.units.some(u=>u.id===key))return ProcessUI.data(key,get)
+  const workshop=workshops[areaFor(key)?.key]
+  if(workshop)return workshop().data(key,get)
   const bench=location.hash.split('/')[4]==='files'
   const n=units.findIndex(u=>u.id===key),list=IngestLessons.make(lang)[n],i=key==='05.03'&&location.hash.split('/')[4]==='api'?3:Math.min(3,Math.max(0,+get(key)||0)),item=bench?IngestBench.lesson():list[i],id=bench?'files-'+lang:key+'-'+i
   if(!states.has(id)){
@@ -190,10 +190,7 @@ const IngestCourse=(()=>{
  function page(key,crumbs){
   const d=data(key),{n,i,item,list}=d
   if(d.workshop)return d.workshop.page(d,crumbs,desk,saved)
-  const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n&&!d.bench?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
-  const tabs=list.map((x,j)=>`<button data-ig-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
-  const previous=i?`<button data-ig-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:'P03')}">← ${n?t('Anterior','Previous'):'P03'}</a>`
-  const next=i<3?`<button class="action" data-ig-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<6?courseLink(units[n+1].id):courseLink('06.01')}">${n<6?unitText(units[n+1])[0]:unitText(syllabus.processing.units[0])[0]} →</a>`
+  const {nav,tabs,prev:previous,next}=LessonNav.controls(key,units,list,i,{standalone:d.bench})
   return crumbs+`<div class="study farol ingestCourse" data-ingest="${key}" style="--tone:var(--tone1)">
   <aside>${portArt}<div class="sideTitle">${t('Ingestão na Farol','Ingestion at Farol')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-ingestion">${t('Ver no mapa','Show on map')} ↗</a></aside>
   <article><div class="kicker"><span>${d.bench?t('Bancada de ingestão','Ingestion workbench'):((n===6?t('Projeto','Project'):t('Aula','Lesson'))+' '+key)}</span>${d.bench?`<a href="${courseLink(key)}">← ${key}</a>`:`<a class="igBenchLink" href="${courseLink(key)}/files">${t('Testar arquivo','Test a file')} ↗</a>`}<button data-ing="live-lab">${t('API real','Live API')} ↗</button></div>
@@ -445,8 +442,5 @@ const IngestCourse=(()=>{
   refresh(d)
   $('[data-ing="'+k+'"]')?.focus({preventScroll:true})
  })
- function hub(){
-  return `<section class="sqFurther"><h2>${t('Plantão de ingestão','Ingestion on call')}</h2><p>${t('Receba duas remessas da loja, provoque uma falha e retome a carga sem duplicar valores.','Receive two batches, trigger a crash and recover without double counting.')}</p><div class="sqLabs"><a href="${courseLink('05.01')}">${t('Receber arquivos','Receive files')} →</a><a href="${courseLink('05.03')}/api">${t('API do Banco Mundial','World Bank API')}</a><a href="${courseLink('05.02')}/files">${t('Testar um arquivo','Test a file')}</a><a href="${courseLink('P05')}">${t('Simular incidente','Simulate an incident')}</a></div></section>`
- }
- return {switchProfile,page,mount,hub,criteria}
+ return {switchProfile,page,mount,criteria}
 })()

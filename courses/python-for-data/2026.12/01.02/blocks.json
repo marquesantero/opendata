@@ -1,0 +1,92 @@
+{
+  "free": {
+    "type": "python",
+    "title": {
+      "pt": "Quantas caixas ainda podemos oferecer?",
+      "en": "How many boxes can we still offer?"
+    },
+    "starter": "received = 14\nreserved = 3\nprint(received + reserved)",
+    "expected": "11",
+    "hint": {
+      "pt": "Se a reserva aumentar, devemos ter mais ou menos caixas livres? Compare essa previsão com o sinal usado na última linha.",
+      "en": "If the reservation grows, should more or fewer boxes be available? Check the sign on the last line against your prediction."
+    },
+    "feedback": {
+      "pt": "As três reservas saem da quantidade que ainda podemos prometer.",
+      "en": "Those three reservations reduce the number of boxes still available."
+    }
+  },
+  "sequence": {
+    "type": "order",
+    "title": {
+      "pt": "Monte o programa usando as setas.",
+      "en": "Use the arrows to build the program."
+    },
+    "items": [
+      {
+        "pt": "received = 14",
+        "en": "received = 14"
+      },
+      {
+        "pt": "free = received - 3",
+        "en": "free = received - 3"
+      },
+      {
+        "pt": "print(free)",
+        "en": "print(free)"
+      }
+    ],
+    "hint": {
+      "pt": "Antes de usar um nome, procure onde ele recebeu um valor.",
+      "en": "Before using a name, find the line that gives it a value."
+    },
+    "feedback": {
+      "pt": "Primeiro você guarda 14, depois calcula 11 e só então mostra o valor.",
+      "en": "First you store 14, then you calculate 11 and finally you display the value."
+    }
+  },
+  "name": {
+    "type": "python",
+    "title": {
+      "pt": "Por que o Python não encontrou o nome?",
+      "en": "Why can’t Python find this name?"
+    },
+    "starter": "free = 11\nprint(Free)",
+    "expected": "11",
+    "hint": {
+      "pt": "O Python distingue F de f.",
+      "en": "Python treats F and f as different letters."
+    },
+    "feedback": {
+      "pt": "Agora o nome que aparece entre parênteses é o mesmo que recebeu o valor. Uma única letra maiúscula já faria o Python procurar outra variável.",
+      "en": "The name in parentheses now matches the variable you assigned. Changing the case of even one letter would send Python looking for a different variable."
+    }
+  },
+  "solve-name": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Use print(free). Guarde essa técnica de comparar os nomes letra por letra.",
+      "en": "Use print(free). Keep this trick of comparing names letter by letter."
+    }
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "O que print(free) mostraria agora?",
+      "en": "What would print(free) display now?"
+    },
+    "expected": 9,
+    "hint": {
+      "pt": "Calcule primeiro o lado direito com o valor 11.",
+      "en": "Evaluate the right side first using 11."
+    },
+    "feedback": {
+      "pt": "À direita do sinal de igual, free ainda vale 11. Depois que você desconta duas caixas, o mesmo nome passa a guardar 9.",
+      "en": "On the right of the equals sign, free still holds 11. Once you subtract two boxes, that same name holds 9."
+    }
+  }
+}

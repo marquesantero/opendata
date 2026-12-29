@@ -1,0 +1,237 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Na sequência 0, 4, −1, 2, 7, quantos registros você precisa ler para encontrar duas vendas?",
+      "en": "In the sequence 0, 4, −1, 2, 7, how many records do you need to find two sales?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "5",
+          "en": "5"
+        },
+        "feedback": {
+          "pt": "O 7 já está fora da amostra.",
+          "en": "The 7 is outside the sample."
+        }
+      },
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "feedback": {
+          "pt": "O quarto registro completa a amostra.",
+          "en": "The fourth record completes the sample."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Para a primeira entrada, a resposta é [4, 2] depois de quatro leituras. Com limite zero, devolva [] antes de entrar no laço. Se faltar uma venda, devolva o que encontrou. A memória adicional cresce com a amostra. O arquivo completo existe só como dado de teste.",
+      "en": "For the first input the answer is [4, 2] after four reads. For a zero limit, return [] before entering the loop. If there are too few sales, return what you found. Extra memory grows with the sample. The full file only serves as a fixture."
+    }
+  },
+  "sample": {
+    "type": "python",
+    "title": {
+      "pt": "As primeiras vendas",
+      "en": "The first sales"
+    },
+    "prompt": {
+      "pt": "Devolva a amostra sem ler adiante. O painel conta as leituras.",
+      "en": "Return the sample without reading ahead. The panel counts reads."
+    },
+    "inputs": {
+      "pt": [
+        "valores",
+        "limite"
+      ],
+      "en": [
+        "values",
+        "limit"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            0,
+            4,
+            -1,
+            2,
+            7
+          ],
+          2
+        ],
+        "label": {
+          "pt": "Pare antes do 7",
+          "en": "Stop before 7"
+        },
+        "hint": {
+          "pt": "Pare ao aceitar o 2.",
+          "en": "Stop when you accept 2."
+        },
+        "expected": {
+          "pt": "[4, 2] 4",
+          "en": "[4, 2] 4"
+        }
+      },
+      {
+        "values": [
+          [
+            8,
+            1
+          ],
+          0
+        ],
+        "label": {
+          "pt": "Sem leitura",
+          "en": "No reads"
+        },
+        "hint": {
+          "pt": "Retorne antes do for.",
+          "en": "Return before the loop."
+        },
+        "expected": {
+          "pt": "[] 0",
+          "en": "[] 0"
+        }
+      },
+      {
+        "values": [
+          [],
+          3
+        ],
+        "label": {
+          "pt": "Sem linhas",
+          "en": "No lines"
+        },
+        "hint": {
+          "pt": "O arquivo pode estar vazio.",
+          "en": "The file may be empty."
+        },
+        "expected": {
+          "pt": "[] 0",
+          "en": "[] 0"
+        }
+      },
+      {
+        "values": [
+          [
+            -2,
+            1,
+            0
+          ],
+          3
+        ],
+        "label": {
+          "pt": "Arquivo curto",
+          "en": "Short file"
+        },
+        "hint": {
+          "pt": "Devolva o que encontrou.",
+          "en": "Return what you found."
+        },
+        "expected": {
+          "pt": "[1] 3",
+          "en": "[1] 3"
+        }
+      },
+      {
+        "values": [
+          [
+            4,
+            4,
+            9
+          ],
+          2
+        ],
+        "label": {
+          "pt": "Duas vendas iguais",
+          "en": "Two equal sales"
+        },
+        "hint": {
+          "pt": "Ambas contam.",
+          "en": "Both count."
+        },
+        "expected": {
+          "pt": "[4, 4] 2",
+          "en": "[4, 4] 2"
+        }
+      },
+      {
+        "values": [
+          [
+            6
+          ],
+          1
+        ],
+        "label": {
+          "pt": "Última linha",
+          "en": "Last line"
+        },
+        "hint": {
+          "pt": "Não peça um item extra.",
+          "en": "Do not request another item."
+        },
+        "expected": {
+          "pt": "[6] 1",
+          "en": "[6] 1"
+        }
+      },
+      {
+        "values": [
+          [
+            0,
+            -1,
+            0
+          ],
+          1
+        ],
+        "label": {
+          "pt": "Sem vendas",
+          "en": "No sales"
+        },
+        "hint": {
+          "pt": "Leia até o fim.",
+          "en": "Read to the end."
+        },
+        "expected": {
+          "pt": "[] 3",
+          "en": "[] 3"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Você confere o limite antes ou depois de pedir mais um valor?",
+      "en": "Do you check the limit before or after requesting another value?"
+    },
+    "hint": {
+      "pt": "Teste o limite logo depois de acrescentar uma venda.",
+      "en": "Test the limit right after appending a sale."
+    },
+    "analogy": {
+      "pt": "Para achar a primeira letra em 1,A,B, pare ao ler A.",
+      "en": "To find the first letter in 1,A,B, stop as soon as you see A."
+    },
+    "feedback": {
+      "pt": "O painel confirmou que a amostra ficou pronta sem consumir o registro seguinte. Tente duas vendas de valor igual. O que se perderia se você usasse um conjunto para guardá-las?",
+      "en": "The panel confirmed that the next record stayed unread. Try two sales of equal value. What would a set lose from that sample?"
+    },
+    "preserve": true,
+    "probe": "sample"
+  }
+}

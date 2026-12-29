@@ -1,0 +1,78 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Quais dados bastam para responder?",
+      "en": "Which inputs are enough to answer?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Cor da caixa e quantidade de cadernos",
+          "en": "Box color and notebook count"
+        },
+        "feedback": {
+          "pt": "Falta saber quanto espaço resta.",
+          "en": "We still need the available space."
+        }
+      },
+      {
+        "label": {
+          "pt": "Quantidade de cadernos e espaços livres",
+          "en": "Notebook count and free slots"
+        },
+        "feedback": {
+          "pt": "Com a quantidade de cadernos e o espaço livre, já dá para decidir se a caixa inteira cabe. O nome da turma mudaria essa conta?",
+          "en": "The notebook count and the space available tell you whether the whole box fits. Would the class name change that calculation?"
+        }
+      }
+    ]
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Com cinco espaços livres, você pergunta duas vezes se três cadernos cabem. Sem guardar nada, quantos espaços restam?",
+      "en": "With five free slots, you ask twice whether three notebooks fit. Without putting anything away, how many slots remain?"
+    },
+    "expected": 5,
+    "hint": {
+      "pt": "Perguntar muda a estante?",
+      "en": "Does asking change the shelf?"
+    },
+    "feedback": {
+      "pt": "Uma consulta não reserva vagas. Aqui, a alteração fica a cargo de quem usa a resposta.",
+      "en": "Asking does not reserve space. Here the caller handles the change."
+    }
+  },
+  "transfer": {
+    "type": "choice",
+    "title": {
+      "pt": "Ainda basta contar espaços livres?",
+      "en": "Is the number of free slots still enough?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Precisamos saber onde estão as vagas.",
+          "en": "We need to know where the slots are."
+        },
+        "feedback": {
+          "pt": "A posição passou a fazer parte do problema. Revise as entradas da função.",
+          "en": "Position now matters. Revisit the function inputs."
+        }
+      },
+      {
+        "label": {
+          "pt": "Duas vagas sempre bastam.",
+          "en": "Two free slots always work."
+        },
+        "feedback": {
+          "pt": "Desenhe três posições com a do meio ocupada. As pontas ficam separadas.",
+          "en": "Draw three slots with the middle occupied. The ends are separate."
+        }
+      }
+    ]
+  }
+}

@@ -2,6 +2,8 @@
 
 Extraia o kit. Abra o terminal na pasta extraída. Os dados e preços são fictícios e independentes de uma conta de nuvem. A referência usa Python 3.9 ou posterior e a biblioteca padrão.
 
+Abra `runs.csv` antes de executar o programa. O financeiro pode esperar 210 segundos e a expedição, 150. Para cada configuração, marque a execução mais lenta. Qual prazo você aceitaria cumprir com base nessas três medições?
+
 ```sh
 python3 review.py
 ```
@@ -37,6 +39,8 @@ Sem partida, A atende o financeiro e B atende a expedição. Com 25 segundos de 
 # P10 · What is a minute worth?
 
 Unzip the kit and open a terminal in the extracted folder. Use Python 3.9 or later with the standard library. No cloud account is needed. Rates and data are fictional.
+
+Open `runs.csv` before running the program. Finance can wait 210 seconds and Dispatch can wait 150. Mark the slowest run for each setup. Which deadline would you agree to on the strength of these three runs?
 
 Run `python3 review.py`. Each line of `runs.csv` describes one run. Each setup repeats the same workload three times. Sum charges before dividing by total output in millions. The 25-second startup scenario bills startup. The clock includes startup and processing, with no queue. Finishing exactly at the deadline counts.
 

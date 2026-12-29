@@ -1,0 +1,360 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Na saída que guarda um lugar, quem embarca?",
+      "en": "Who boards when we hold one seat?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "[3]",
+          "en": "[3]"
+        },
+        "feedback": {
+          "pt": "Continue depois da recusa.",
+          "en": "Keep going after the refusal."
+        }
+      },
+      {
+        "label": {
+          "pt": "[3, 1]",
+          "en": "[3, 1]"
+        },
+        "feedback": {
+          "pt": "Depois de 3 sobram 2. O grupo de 2 esgotaria as vagas. O de 1 ainda cabe.",
+          "en": "After 3, two remain. A group of 2 would use them all. One still fits."
+        }
+      }
+    ]
+  },
+  "reserve": {
+    "type": "python",
+    "title": {
+      "pt": "Uma função, três políticas",
+      "en": "One function, three policies"
+    },
+    "prompt": {
+      "pt": "Escreva reservar(fila, livres, regra). Consulte regra(tamanho, livres) para cada grupo e desconte apenas os aceitos. Devolva (aceitos, livres) sem modificar a fila. O painel fornece as políticas e exibe os resultados.",
+      "en": "Write reserve(queue, free, rule). Call rule(size, free) for each group and deduct only accepted sizes. Return (accepted, free) without modifying the queue. The panel supplies the policies and displays the results."
+    },
+    "inputs": {
+      "pt": [
+        "fila",
+        "livres",
+        "alvo"
+      ],
+      "en": [
+        "queue",
+        "free",
+        "target"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            3,
+            2,
+            1
+          ],
+          5,
+          2
+        ],
+        "label": {
+          "pt": "Última vaga",
+          "en": "Last seat"
+        },
+        "hint": {
+          "pt": "A regra especial aceita só o grupo de 2.",
+          "en": "The special rule accepts only the group of 2."
+        },
+        "expected": {
+          "pt": "([3, 2], 0)\n([3, 1], 1)\n([2], 3)\n([3, 2], 0)\n[3, 2, 1]",
+          "en": "([3, 2], 0)\n([3, 1], 1)\n([2], 3)\n([3, 2], 0)\n[3, 2, 1]"
+        }
+      },
+      {
+        "values": [
+          [],
+          5,
+          3
+        ],
+        "label": {
+          "pt": "Sem pedidos",
+          "en": "No requests"
+        },
+        "hint": {
+          "pt": "Devolva a lista vazia e todas as vagas.",
+          "en": "Return the empty list and all seats."
+        },
+        "expected": {
+          "pt": "([], 5)\n([], 5)\n([], 5)\n([], 5)\n[]",
+          "en": "([], 5)\n([], 5)\n([], 5)\n([], 5)\n[]"
+        }
+      },
+      {
+        "values": [
+          [
+            6,
+            2,
+            2
+          ],
+          4,
+          2
+        ],
+        "label": {
+          "pt": "Primeira recusa",
+          "en": "First refusal"
+        },
+        "hint": {
+          "pt": "O grupo de 6 não encerra a fila.",
+          "en": "The group of 6 does not end the queue."
+        },
+        "expected": {
+          "pt": "([2, 2], 0)\n([2], 2)\n([2, 2], 0)\n([2, 2], 0)\n[6, 2, 2]",
+          "en": "([2, 2], 0)\n([2], 2)\n([2, 2], 0)\n([2, 2], 0)\n[6, 2, 2]"
+        }
+      },
+      {
+        "values": [
+          [
+            1,
+            1
+          ],
+          0,
+          1
+        ],
+        "label": {
+          "pt": "Lotação esgotada",
+          "en": "Full boat"
+        },
+        "hint": {
+          "pt": "Nenhuma política permite saldo negativo.",
+          "en": "No policy allows a negative balance."
+        },
+        "expected": {
+          "pt": "([], 0)\n([], 0)\n([], 0)\n([], 0)\n[1, 1]",
+          "en": "([], 0)\n([], 0)\n([], 0)\n([], 0)\n[1, 1]"
+        }
+      },
+      {
+        "values": [
+          [
+            2,
+            1,
+            3,
+            2
+          ],
+          6,
+          3
+        ],
+        "label": {
+          "pt": "Mudança de alvo",
+          "en": "New target"
+        },
+        "hint": {
+          "pt": "Recalcule o saldo a cada aceite.",
+          "en": "Update the balance after each acceptance."
+        },
+        "expected": {
+          "pt": "([2, 1, 3], 0)\n([2, 1, 2], 1)\n([3], 3)\n([2, 1, 3], 0)\n[2, 1, 3, 2]",
+          "en": "([2, 1, 3], 0)\n([2, 1, 2], 1)\n([3], 3)\n([2, 1, 3], 0)\n[2, 1, 3, 2]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "A segunda chamada começa com a fila original?",
+      "en": "Does the second call start with the original queue?"
+    },
+    "hint": {
+      "pt": "Crie a lista dentro da função e consulte o parâmetro a cada volta.",
+      "en": "Create the list inside the function and call the parameter on each pass."
+    },
+    "analogy": {
+      "pt": "Um caixa recebe a função desconto e usa desconto(valor) sem saber qual promoção está ativa.",
+      "en": "A checkout receives a discount function and calls discount(amount) without knowing which promotion is active."
+    },
+    "feedback": {
+      "pt": "Confira quem ficou no cais em cada travessia. A mesma fila deu origem a planos diferentes porque a regra de embarque mudou.",
+      "en": "Check who stayed on the dock for each sailing. The same queue produced different boarding plans as the rule changed."
+    },
+    "probe": "reserve",
+    "preserve": true
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Espere ([2, 1], 2). A nova função pode devolver n <= 2 and n <= vagas. Passe essa função a reservar. A documentação, a explicação e a facilidade de trocar a regra precisam de revisão humana.",
+      "en": "Expect ([2, 1], 2). The new function can return n <= 2 and n <= seats. Pass it to reserve. Documentation, explanation and ease of swapping rules need human review."
+    }
+  },
+  "limited": {
+    "type": "python",
+    "title": {
+      "pt": "Uma regra para grupos pequenos",
+      "en": "A rule for small groups"
+    },
+    "prompt": {
+      "pt": "Use reservar(fila, livres, regra) para devolver (aceitos, livres) depois de testar cada grupo com regra(tamanho, livres). Acrescente dupla(n, vagas), que aceita só grupos de até duas pessoas que caibam. O painel testa a fila e depois a regra sozinha com o tamanho alvo.",
+      "en": "Use reserve(queue, free, rule) to return (accepted, free) after testing each group with rule(size, free). Add pair(n, seats), which accepts only groups of up to two that fit. The panel tests the queue and then the rule alone with the target group size."
+    },
+    "inputs": {
+      "pt": [
+        "fila",
+        "livres",
+        "alvo"
+      ],
+      "en": [
+        "queue",
+        "free",
+        "target"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            3,
+            2,
+            1
+          ],
+          5,
+          2
+        ],
+        "label": {
+          "pt": "Última vaga",
+          "en": "Last seat"
+        },
+        "hint": {
+          "pt": "O grupo de três chega primeiro. Mesmo com cinco vagas, qual é o maior grupo permitido nesta saída?",
+          "en": "The group of three arrives first. Even with five seats available, what is the largest group allowed on this trip?"
+        },
+        "expected": {
+          "pt": "([2, 1], 2)\nTrue",
+          "en": "([2, 1], 2)\nTrue"
+        }
+      },
+      {
+        "values": [
+          [],
+          5,
+          3
+        ],
+        "label": {
+          "pt": "Sem pedidos",
+          "en": "No requests"
+        },
+        "hint": {
+          "pt": "Com a fila vazia, o saldo inicial fica intacto. A segunda linha ainda testa um grupo de três.",
+          "en": "With an empty queue, the initial seat count stays intact. The second line still tests a group of three."
+        },
+        "expected": {
+          "pt": "([], 5)\nFalse",
+          "en": "([], 5)\nFalse"
+        }
+      },
+      {
+        "values": [
+          [
+            6,
+            2,
+            2
+          ],
+          4,
+          2
+        ],
+        "label": {
+          "pt": "Primeira recusa",
+          "en": "First refusal"
+        },
+        "hint": {
+          "pt": "A recusa do grupo de seis deixa quatro lugares. Confira o saldo após cada dupla.",
+          "en": "Turning away six leaves four seats. Check how many remain after each pair."
+        },
+        "expected": {
+          "pt": "([2, 2], 0)\nTrue",
+          "en": "([2, 2], 0)\nTrue"
+        }
+      },
+      {
+        "values": [
+          [
+            1,
+            1
+          ],
+          0,
+          1
+        ],
+        "label": {
+          "pt": "Lotação esgotada",
+          "en": "Full boat"
+        },
+        "hint": {
+          "pt": "Um grupo pequeno ainda precisa de lugar no barco. Quantas vagas havia no início?",
+          "en": "Even a small group needs a seat. How many seats were free at the start?"
+        },
+        "expected": {
+          "pt": "([], 0)\nFalse",
+          "en": "([], 0)\nFalse"
+        }
+      },
+      {
+        "values": [
+          [
+            2,
+            1,
+            3,
+            2
+          ],
+          6,
+          3
+        ],
+        "label": {
+          "pt": "Mudança de alvo",
+          "en": "New target"
+        },
+        "hint": {
+          "pt": "Na segunda linha, teste o grupo de três com as seis vagas iniciais. Qual regra ainda o impede de embarcar?",
+          "en": "On the second line, test a group of three against the original six seats. Which rule still keeps them from boarding?"
+        },
+        "expected": {
+          "pt": "([2, 1, 2], 1)\nFalse",
+          "en": "([2, 1, 2], 1)\nFalse"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Um grupo de duas pessoas pode entrar quando sobra uma vaga?",
+      "en": "Can two people board if only one seat remains?"
+    },
+    "hint": {
+      "pt": "Um grupo de duas pessoas ainda pode ser recusado. Confira se a nova regra considera tanto o tamanho máximo quanto as vagas que sobraram. Mantenha reservar como está.",
+      "en": "A pair can still be turned away. Check both the group size limit and the seats left in your new rule. Leave reserve unchanged."
+    },
+    "analogy": {
+      "pt": "Um pacote vai no armário quando cabe na porta e respeita o peso máximo.",
+      "en": "A parcel fits a locker if it passes through the door and meets the weight limit."
+    },
+    "feedback": {
+      "pt": "Sua nova política funciona com a mesma fila. Compare os saldos com a primeira simulação.",
+      "en": "The new policy works on the same queue. Compare the balances with your first simulation."
+    },
+    "probe": "limited",
+    "preserve": true,
+    "from": "reserve"
+  }
+}

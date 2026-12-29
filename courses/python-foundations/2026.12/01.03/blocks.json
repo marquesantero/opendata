@@ -1,0 +1,136 @@
+{
+  "new": {
+    "type": "number",
+    "title": {
+      "pt": "Uma segunda venda tira mais duas vagas. Qual é o novo saldo?",
+      "en": "A second sale takes two more seats. What is the new balance?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "Comece a segunda venda com cinco vagas.",
+      "en": "Start the second sale with five seats."
+    },
+    "feedback": {
+      "pt": "As duas vendas usam o mesmo saldo, uma depois da outra.",
+      "en": "Both sales draw from the same balance, one after the other."
+    }
+  },
+  "timing": {
+    "type": "python",
+    "title": {
+      "pt": "Fechamento da bilheteria",
+      "en": "Closing the ticket office"
+    },
+    "prompt": {
+      "pt": "Imprima só o saldo final, depois das duas vendas. Tente resolver movendo uma única linha.",
+      "en": "Print only the final balance after both sales. Try moving a single line."
+    },
+    "inputs": {
+      "pt": [
+        "livres",
+        "primeira",
+        "segunda"
+      ],
+      "en": [
+        "free",
+        "first",
+        "second"
+      ]
+    },
+    "starter": {
+      "pt": "livres = livres - primeira\nprint(livres)\nlivres = livres - segunda",
+      "en": "free = free - first\nprint(free)\nfree = free - second"
+    },
+    "question": {
+      "pt": "O que já aconteceu quando o programa imprime?",
+      "en": "What has happened by the time the program prints?"
+    },
+    "hint": {
+      "pt": "Pare na linha de print e confira o saldo nesse ponto. Qual das vendas o programa ainda não processou?",
+      "en": "Pause at print. Which sale has yet to affect the balance at that point?"
+    },
+    "analogy": {
+      "pt": "Se você fotografar um relógio às 8, a foto continuará mostrando 8 às 9.",
+      "en": "If you photograph a clock at eight, the photo will still show eight at nine."
+    },
+    "feedback": {
+      "pt": "O recibo agora reflete as duas vendas.",
+      "en": "The receipt now reflects both sales."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Duas vendas",
+          "en": "Two sales"
+        },
+        "values": [
+          8,
+          3,
+          2
+        ],
+        "expected": {
+          "pt": "3",
+          "en": "3"
+        },
+        "hint": {
+          "pt": "A posição de print importa.",
+          "en": "The position of print matters."
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma única venda",
+          "en": "Only one sale"
+        },
+        "values": [
+          5,
+          0,
+          4
+        ],
+        "expected": {
+          "pt": "1",
+          "en": "1"
+        },
+        "hint": {
+          "pt": "A primeira venda pode ser zero.",
+          "en": "The first sale can be zero."
+        }
+      },
+      {
+        "label": {
+          "pt": "Última vaga",
+          "en": "Last seat"
+        },
+        "values": [
+          6,
+          5,
+          1
+        ],
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        },
+        "hint": {
+          "pt": "A segunda venda também reduz o saldo.",
+          "en": "The second sale also reduces the balance."
+        }
+      }
+    ]
+  },
+  "before": {
+    "type": "number",
+    "title": {
+      "pt": "Quanto vale antes após a venda?",
+      "en": "What is the value of before after the sale?"
+    },
+    "expected": 8,
+    "hint": {
+      "pt": "Qual nome recebeu a nova atribuição?",
+      "en": "Which name was assigned a new value?"
+    },
+    "feedback": {
+      "pt": "Os dois nomes começaram com o mesmo valor. Ao descontar a venda, você atualizou apenas livres. Qual nome ainda permite consultar o saldo anterior?",
+      "en": "Both names started with the same value. The sale updated only free. Which name still tells you how many seats were available before the sale?"
+    }
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O arquivo começa com bikes,id. O que fazer antes de importar as linhas?",
+      "en": "The file starts with bikes,id. What should you do before importing any rows?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Inverta só a primeira linha de dados.",
+          "en": "Reverse just the first data row."
+        },
+        "feedback": {
+          "pt": "Se as colunas mudaram de posição no arquivo inteiro, o que acontece a partir da segunda viagem?",
+          "en": "If the columns moved throughout the file, what happens from the second trip onward?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Aceite se os nomes das colunas forem os mesmos.",
+          "en": "Accept it if the column names match in any order."
+        },
+        "feedback": {
+          "pt": "Aqui o leitor usa posições fixas. Que valor ele interpretaria como código se a primeira coluna fosse bikes?",
+          "en": "This reader uses fixed positions. What would it treat as the ID if bikes came first?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Separe o arquivo para revisão.",
+          "en": "Set the file aside for review."
+        },
+        "feedback": {
+          "pt": "Sem conhecer as colunas, a posição de cada valor fica ambígua.",
+          "en": "Without the column contract, the meaning of each position is uncertain."
+        }
+      }
+    ],
+    "correct": 2
+  },
+  "bike-csv": {
+    "type": "python",
+    "title": {
+      "pt": "O zero que identifica a estação",
+      "en": "The zero that identifies the station"
+    },
+    "prompt": {
+      "pt": "Quais códigos você pode guardar como vieram? Que linhas precisa devolver para correção?",
+      "en": "Which station codes can you keep as written? Which rows should you send back for correction?"
+    },
+    "inputs": {
+      "pt": [
+        "text"
+      ],
+      "en": [
+        "text"
+      ]
+    },
+    "starter": {
+      "pt": "import csv, io\nrows = csv.reader(io.StringIO(text))\ngood, bad = [], []\n# ...\nprint(good, bad)",
+      "en": "import csv, io\nrows = csv.reader(io.StringIO(text))\ngood, bad = [], []\n# ...\nprint(good, bad)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Códigos",
+          "en": "Codes"
+        },
+        "values": [
+          "id,bikes\n007,2\n7,0\nA,\n"
+        ],
+        "expected": {
+          "pt": "['007', '7'] [4]",
+          "en": "['007', '7'] [4]"
+        },
+        "hint": {
+          "pt": "Compare 007 e 7 como texto. Ao numerar as rejeições, lembre que o cabeçalho ocupa a primeira linha.",
+          "en": "Compare 007 and 7 as text. When numbering rejected records, count the header as line one."
+        }
+      },
+      {
+        "label": {
+          "pt": "Invertido",
+          "en": "Reversed"
+        },
+        "values": [
+          "bikes,id\n1,A"
+        ],
+        "expected": {
+          "pt": "FILE",
+          "en": "FILE"
+        },
+        "hint": {
+          "pt": "Confira a ordem dos campos antes de interpretar o primeiro registro.",
+          "en": "Check the field order before interpreting the first record."
+        }
+      },
+      {
+        "label": {
+          "pt": "Aspas",
+          "en": "Quotes"
+        },
+        "values": [
+          "id,bikes\n\"A,B\",2\nA\n,-2\n"
+        ],
+        "expected": {
+          "pt": "['A,B'] [3, 4]",
+          "en": "['A,B'] [3, 4]"
+        },
+        "hint": {
+          "pt": "A vírgula entre aspas faz parte do código. Conte os campos que o leitor de CSV entregou antes de acessar o segundo.",
+          "en": "The quoted comma belongs to the ID. Count the fields returned by the CSV reader before accessing the second one."
+        }
+      },
+      {
+        "label": {
+          "pt": "Vazio",
+          "en": "Empty"
+        },
+        "values": [
+          ""
+        ],
+        "expected": {
+          "pt": "FILE",
+          "en": "FILE"
+        },
+        "hint": {
+          "pt": "Sem a primeira linha, como confirmar que o arquivo segue o contrato?",
+          "en": "With no first row, how could you verify that the file follows the contract?"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Como separar um problema no formato do arquivo de um erro em uma linha?",
+      "en": "How can you tell a file format problem from a bad row?"
+    },
+    "hint": {
+      "pt": "O que next deve devolver se o arquivo estiver vazio? Se você já leu o cabeçalho, que número do arquivo deve identificar o primeiro registro em enumerate?",
+      "en": "What should next return if the file is empty? Once you’ve read the header, which file line number should enumerate assign to the first data row?"
+    },
+    "analogy": {
+      "pt": "O campo entre aspas em \"A,B\",2 é um único código.",
+      "en": "The quoted field in \"A,B\",2 is one code."
+    },
+    "feedback": {
+      "pt": "Os códigos mantiveram a grafia original e cada rejeição pode ser localizada no CSV.",
+      "en": "The IDs retain their original spelling, and you can trace each rejection to its CSV record."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "As listas cobrem registros de dados. Uma falha de cabeçalho exige outra contagem por arquivo. Em CSV com quebras entre aspas, registre também a posição lógica e a linha física final de cada registro.",
+      "en": "The lists cover data records. Track header failures separately by file. For quoted line breaks, record both the logical position and the last physical line of each record."
+    }
+  }
+}

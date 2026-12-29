@@ -4,10 +4,19 @@
 
 Abra primeiro `trips.csv`. Cubra as últimas três linhas e anote quanto cobraria de A7. Agora leia o restante. Qual viagem deixou de valer? Qual linha já tinha chegado? Guarde sua hipótese antes de rodar o laboratório.
 
+**Para acompanhar a retomada**, anote o último evento lido, o que ficou gravado e o lote que o financeiro ainda vê. Preencha esses três campos antes e depois da falha. Em que momento a cobrança muda para quem consulta o relatório?
+
 ## Escolha como investigar
 
 - **Só pelo navegador.** No portal, abra o projeto P07, procure **Giro · do Kafka à publicação** e compare os exemplos. Selecione uma etapa para ver a evidência. Decida qual lote manter em cada cenário. São relatórios de execuções gravadas. O navegador não inicia um cluster.
 - **Na sua máquina.** Descompacte o ZIP em uma pasta nova. Abra o terminal onde estão este README, os dois CSVs e a pasta `porto`. No repositório, entre em `docs/field` ou use os alvos do Makefile na raiz. Familiaridade com terminal, SQL e funções em Python ajuda a acompanhar o código.
+
+### E se o computador não comportar os serviços?
+
+Abra **Laboratório → No navegador** para simular a correção em quatro passos. Para executar transações de verdade no SQLite, baixe o kit separado em **Com Python**. As partições do Porto são simuladas nesse roteiro. Outra opção é interpretar os relatórios do P07, que registram uma execução com os serviços ligados.
+
+- **Sem KVM**, use `setup-data` e depois `data`, `mismatch`, `incident`, `continuous` ou `recovery`. O preparo baixa cerca de 618 MiB de artefatos mais os pacotes Python. Ainda são necessários os serviços de dados em Linux.
+- **Com KVM e QEMU**, use `setup-kube` para `kube` ou `setup` para `all` e `identity`. Só esses três modos de execução iniciam a VM. Para `identity`, o ambiente Python do preparo completo também é necessário.
 
 ### Antes de instalar
 

@@ -1,0 +1,95 @@
+{
+  "batches": {
+    "resource": "batches@1"
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas caixas foram para o norte?",
+      "en": "How many boxes went north?"
+    },
+    "expected": 12,
+    "hint": {
+      "pt": "Procure N na coluna hub. Quais quantidades aparecem nas linhas desse ponto?",
+      "en": "Find N in the hub column. Which counts appear on those rows?"
+    },
+    "feedback": {
+      "pt": "As duas entregas do norte têm oito e quatro caixas.",
+      "en": "The two northern deliveries contain eight and four boxes."
+    }
+  },
+  "lookup": {
+    "type": "python",
+    "title": {
+      "pt": "Mostre o código do ponto de coleta",
+      "en": "Display the collection point code"
+    },
+    "starter": "row = {\"lot\": \"A\", \"hub\": \"N\", \"boxes\": 8}\nprint(row[\"lot\"])",
+    "expected": "N",
+    "hint": {
+      "pt": "O ponto de coleta está na chave hub.",
+      "en": "The collection point is stored under hub."
+    },
+    "feedback": {
+      "pt": "A chave hub aponta para N. Trocar hub por Hub causaria KeyError, pois essa outra chave não existe.",
+      "en": "The hub key points to N. Changing hub to Hub would raise KeyError because that key doesn’t exist."
+    }
+  },
+  "north": {
+    "type": "python",
+    "title": {
+      "pt": "Some apenas as caixas do norte (N)",
+      "en": "Add only the northern boxes (N)"
+    },
+    "starter": "rows = [\n    {\"lot\": \"A\", \"hub\": \"N\", \"boxes\": 8},\n    {\"lot\": \"B\", \"hub\": \"S\", \"boxes\": 6},\n    {\"lot\": \"C\", \"hub\": \"N\", \"boxes\": 4}\n]\ntotal = 0\nfor row in rows:\n    if row[\"hub\"] == \"S\":\n        total = total + row[\"boxes\"]\nprint(total)",
+    "expected": "12",
+    "hint": {
+      "pt": "Siga a primeira linha de N até a condição. A letra usada na comparação deixa esse lote entrar na soma?",
+      "en": "Trace the first N row through the condition. Does the letter in the comparison let that batch into the total?"
+    },
+    "feedback": {
+      "pt": "O filtro da tabela e a condição do programa selecionaram os mesmos lotes. As duas contas chegaram às 12 caixas do ponto N.",
+      "en": "The table filter and your code picked the same batches. Both give 12 boxes for N."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual valor aparece?",
+      "en": "What value do you get?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "8",
+          "en": "8"
+        },
+        "feedback": {
+          "pt": "Esse é o valor do registro de índice 0.",
+          "en": "That is the value at index 0."
+        }
+      },
+      {
+        "label": {
+          "pt": "6",
+          "en": "6"
+        },
+        "feedback": {
+          "pt": "O segundo registro é o lote B e tem seis caixas.",
+          "en": "The second record is batch B and has six boxes."
+        }
+      },
+      {
+        "label": {
+          "pt": "B",
+          "en": "B"
+        },
+        "feedback": {
+          "pt": "B é o conteúdo de lot. A chave solicitada foi boxes.",
+          "en": "B is the value of lot. The requested key was boxes."
+        }
+      }
+    ]
+  }
+}

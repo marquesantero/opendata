@@ -1,0 +1,120 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "O que ainda pode dar errado nessa conta?",
+      "en": "What might still be wrong with that calculation?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Um dos cinco códigos pode pertencer a outra turma.",
+          "en": "One of the five codes might belong to another class."
+        },
+        "feedback": {
+          "pt": "Um exemplar de fora pode ocupar o lugar de um que faltou. Precisamos conferir os códigos esperados.",
+          "en": "An unrelated copy can hide a missing one. We need to check the expected codes."
+        }
+      },
+      {
+        "label": {
+          "pt": "Nada. Cinco códigos diferentes garantem que são os cinco esperados.",
+          "en": "Nothing. Five different codes must be the five expected ones."
+        },
+        "feedback": {
+          "pt": "Imagine que esperávamos 11 e 22, mas recebemos 11 e 33. Os dois totais são iguais.",
+          "en": "Suppose we expected 11 and 22 but received 11 and 33. Both counts are two."
+        }
+      }
+    ]
+  },
+  "audit": {
+    "type": "desk",
+    "mode": "audit",
+    "title": {
+      "pt": "Conferência de devoluções",
+      "en": "Returns desk"
+    },
+    "roster": [
+      41,
+      12,
+      35,
+      67,
+      24
+    ],
+    "arrivals": [
+      35,
+      12,
+      35,
+      90,
+      41,
+      12,
+      24
+    ],
+    "other": [
+      12,
+      41,
+      90,
+      24,
+      12,
+      35,
+      35
+    ],
+    "hint": {
+      "pt": "Confira primeiro se o código era esperado. Depois veja se ele já tinha sido confirmado nesse turno.",
+      "en": "First check whether the code was expected. Then check whether it had already been confirmed on this shift."
+    },
+    "feedback": {
+      "pt": "Em cada simulação, quatro exemplares esperados voltaram. Houve duas repetições e um código de fora. O 67 faltou nas duas. O primeiro aviso mudou do 35 para o 12. Que parte do seu registro explica a mudança?",
+      "en": "Each simulation recorded four expected returns, two repeats and one unexpected code. Neither included 67. The first alert changed from 35 to 12. Which part of your record explains why?"
+    }
+  },
+  "transfer": {
+    "type": "desk",
+    "mode": "transfer",
+    "title": {
+      "pt": "Duas vagas na oficina",
+      "en": "Two openings at the repair shop"
+    },
+    "roster": [
+      31,
+      58,
+      24,
+      46
+    ],
+    "arrivals": [
+      58,
+      58,
+      90,
+      31,
+      46
+    ],
+    "other": [
+      46,
+      90,
+      58,
+      58,
+      31
+    ],
+    "hint": {
+      "pt": "Leia a regra da oficina de novo. Confira quem recebeu a primeira vaga antes de decidir a segunda.",
+      "en": "Read the shop policy again. Check who received the first spot before deciding on the second."
+    },
+    "feedback": {
+      "pt": "Na manhã A, entram 58 e 31. Na B, entram 46 e 58. Compare seu texto com um caso em que só uma pessoa autorizada pede atendimento.",
+      "en": "On morning A, 58 and 31 get the spots. On B, 46 and 58 do. Try your instructions on a day when only one approved rider asks for service."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Depois de escrever, faça uma última revisão",
+      "en": "After writing, review your work"
+    },
+    "body": {
+      "pt": "Peça a outra pessoa que use suas instruções com os pedidos 90, 24, 24. Ela conseguiu explicar por que uma vaga permaneceu livre? O que faria se a oficina passasse a priorizar agendamentos de ontem? Diga qual informação nova precisaria receber.",
+      "en": "Ask someone to follow your instructions for requests 90, 24, 24. Could they explain why one spot stayed open? What would change if the shop gave priority to yesterday’s bookings? Say what extra information you would need."
+    }
+  }
+}

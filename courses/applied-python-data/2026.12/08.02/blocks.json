@@ -1,0 +1,207 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Se uma equipe omitiu uma estação sem leitura, as tabelas são equivalentes?",
+      "en": "Are the tables equivalent if one team dropped a station with no reading?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, não havia número.",
+          "en": "Yes, there was no number."
+        },
+        "feedback": {
+          "pt": "Uma linha com leitura ausente ainda registra a estação. Como você distinguiria essa situação de uma estação esquecida?",
+          "en": "A row with a missing reading still identifies the station. How would you distinguish it from an omitted station?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, o conjunto de chaves mudou.",
+          "en": "No, the key set changed."
+        },
+        "feedback": {
+          "pt": "Um registro sem leitura ainda documenta que a estação fazia parte da rede.",
+          "en": "A row with no reading still records membership in the network."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-equal": {
+    "type": "python",
+    "title": {
+      "pt": "As duas equipes chegaram ao mesmo resultado?",
+      "en": "Did both teams get the same result?"
+    },
+    "prompt": {
+      "pt": "Os dois relatórios concordam sobre cada estação? Como conferir se a ordem das linhas mudou?",
+      "en": "Do the two reports agree on each station, even when the rows appear in a different order?"
+    },
+    "inputs": {
+      "pt": [
+        "left",
+        "right",
+        "tol"
+      ],
+      "en": [
+        "left",
+        "right",
+        "tol"
+      ]
+    },
+    "starter": {
+      "pt": "print(left == right)",
+      "en": "print(left == right)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Ordem",
+          "en": "Order"
+        },
+        "values": [
+          [
+            [
+              "A",
+              null
+            ],
+            [
+              "B",
+              0.501
+            ]
+          ],
+          [
+            [
+              "B",
+              0.5
+            ],
+            [
+              "A",
+              null
+            ]
+          ],
+          0.01
+        ],
+        "expected": {
+          "pt": "True",
+          "en": "True"
+        },
+        "hint": {
+          "pt": "Localize B nas duas listas pelo código. Compare a diferença entre 0,501 e 0,5 com a tolerância.",
+          "en": "Find B by ID in both lists. Compare the difference between 0.501 and 0.5 with the tolerance."
+        }
+      },
+      {
+        "label": {
+          "pt": "Ausência",
+          "en": "Missing"
+        },
+        "values": [
+          [
+            [
+              "A",
+              null
+            ]
+          ],
+          [],
+          0.01
+        ],
+        "expected": {
+          "pt": "False",
+          "en": "False"
+        },
+        "hint": {
+          "pt": "Liste os códigos presentes de cada lado antes de olhar os valores de A.",
+          "en": "List the IDs on each side before looking at the values for A."
+        }
+      },
+      {
+        "label": {
+          "pt": "Zero",
+          "en": "Zero"
+        },
+        "values": [
+          [
+            [
+              "A",
+              null
+            ]
+          ],
+          [
+            [
+              "A",
+              0
+            ]
+          ],
+          0.0
+        ],
+        "expected": {
+          "pt": "False",
+          "en": "False"
+        },
+        "hint": {
+          "pt": "Compare o significado de None e zero antes de aplicar qualquer operação aritmética.",
+          "en": "Compare the meaning of None and zero before doing any arithmetic."
+        }
+      },
+      {
+        "label": {
+          "pt": "Diferença",
+          "en": "Difference"
+        },
+        "values": [
+          [
+            [
+              "A",
+              0.2
+            ]
+          ],
+          [
+            [
+              "A",
+              0.3
+            ]
+          ],
+          0.01
+        ],
+        "expected": {
+          "pt": "False",
+          "en": "False"
+        },
+        "hint": {
+          "pt": "A diferença entre as leituras é 0,1. Qual é a maior diferença aceita aqui?",
+          "en": "The readings differ by 0.1. What is the largest difference allowed here?"
+        }
+      }
+    ],
+    "question": {
+      "pt": "O que precisa coincidir antes de você comparar duas medições pela margem de tolerância?",
+      "en": "What must match before you compare two measurements using a tolerance?"
+    },
+    "hint": {
+      "pt": "Escolha uma estação e procure o código dela nos dois relatórios. Se ele faltar em um dos lados, isso é igual a encontrar o código com leitura ausente?",
+      "en": "Pick a station and look for its code in both reports. Is a missing code the same as a code with a missing reading?"
+    },
+    "analogy": {
+      "pt": "Com tolerância 0.01, 0.501 e 0.5 passam. None e 0 falham.",
+      "en": "At tolerance 0.01, 0.501 and 0.5 pass. None and 0 fail."
+    },
+    "feedback": {
+      "pt": "A comparação aceita pequenas diferenças numéricas e ainda detecta a perda de uma estação ou de uma leitura.",
+      "en": "The comparison allows small numerical differences while catching a lost station or reading."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Prefira uma mudança quando a equipe consegue manter a solução e o plano reduz trabalho mensurável. Para uma tabela pequena, clareza e testes existentes também pesam.",
+      "en": "Prefer a change when the team can maintain it and the plan measurably reduces work. For a small table, clarity and existing tests matter too."
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Se o turno terminou sem empréstimos ativos, o que gravar em active?",
+      "en": "When no loans remain, what belongs in active?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "O número 0",
+          "en": "The number 0"
+        },
+        "feedback": {
+          "pt": "O campo precisa manter o formato de dicionário.",
+          "en": "The field must remain a dictionary."
+        }
+      },
+      {
+        "label": {
+          "pt": "Um objeto vazio, {}",
+          "en": "An empty object, {}"
+        },
+        "feedback": {
+          "pt": "O próximo programa ainda pode consultar códigos.",
+          "en": "The next program can still look up IDs."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Um print correto não garante que os dados chegaram ao destino. A releitura verifica o formato e o conteúdo. A validação dos empréstimos continua sendo responsabilidade da regra.",
+      "en": "Correct console output does not guarantee that data reached the file. Reading it back checks structure and contents. The business rule still handles loan validation."
+    }
+  },
+  "publish": {
+    "type": "python",
+    "title": {
+      "pt": "Feche o turno",
+      "en": "Close the shift"
+    },
+    "prompt": {
+      "pt": "Grave active e rejected no destino indicado. Não imprima o relatório.",
+      "en": "Write active and rejected to the specified path. Do not print the report."
+    },
+    "inputs": {
+      "pt": [
+        "pares",
+        "erros"
+      ],
+      "en": [
+        "pairs",
+        "errors"
+      ]
+    },
+    "starter": {
+      "pt": "import json\n\ndef gravar(pares, erros, destino):\n    pass",
+      "en": "import json\n\ndef write(pairs, errors, target):\n    pass"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            [
+              "B",
+              1
+            ],
+            [
+              "A",
+              0
+            ]
+          ],
+          [
+            2,
+            4
+          ]
+        ],
+        "label": {
+          "pt": "Dois ativos",
+          "en": "Two active loans"
+        },
+        "hint": {
+          "pt": "Inclua o saldo zero de A.",
+          "en": "Keep A with zero renewals."
+        },
+        "expected": {
+          "pt": "[('A', 0), ('B', 1)] [2, 4]",
+          "en": "[('A', 0), ('B', 1)] [2, 4]"
+        }
+      },
+      {
+        "values": [
+          [],
+          [
+            1
+          ]
+        ],
+        "label": {
+          "pt": "Só recusas",
+          "en": "Only refusals"
+        },
+        "hint": {
+          "pt": "O saldo é um objeto vazio.",
+          "en": "The balance is an empty object."
+        },
+        "expected": {
+          "pt": "[] [1]",
+          "en": "[] [1]"
+        }
+      },
+      {
+        "values": [
+          [],
+          []
+        ],
+        "label": {
+          "pt": "Turno vazio",
+          "en": "Empty shift"
+        },
+        "hint": {
+          "pt": "Inclua as duas chaves.",
+          "en": "Keep both keys."
+        },
+        "expected": {
+          "pt": "[] []",
+          "en": "[] []"
+        }
+      },
+      {
+        "values": [
+          [
+            [
+              "007",
+              2
+            ]
+          ],
+          []
+        ],
+        "label": {
+          "pt": "Código com zeros",
+          "en": "Zero-padded ID"
+        },
+        "hint": {
+          "pt": "A chave é texto.",
+          "en": "Use a string key."
+        },
+        "expected": {
+          "pt": "[('007', 2)] []",
+          "en": "[('007', 2)] []"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Você gravou ou apenas exibiu?",
+      "en": "Did you write or just display the report?"
+    },
+    "hint": {
+      "pt": "Passe o arquivo aberto para json.dump.",
+      "en": "Pass the open file to json.dump."
+    },
+    "analogy": {
+      "pt": "dict([(\"Z\", 0)]) gera {\"Z\": 0}.",
+      "en": "dict([(\"Z\", 0)]) gives {\"Z\": 0}."
+    },
+    "feedback": {
+      "pt": "Ao reabrir o relatório, o painel encontrou o cadastro de empréstimos e a lista de recusas até no turno vazio. Essa conferência protege quem vai ler o arquivo amanhã.",
+      "en": "The panel reopened the report and found both the loan records and the rejection list, even for an empty shift. Tomorrow’s reader can rely on both fields being there."
+    },
+    "preserve": true,
+    "probe": "publish"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Com três de quatro leituras e threshold de 75%, o relatório passa?",
+      "en": "With three of four readings and a threshold of 75%, does the report pass?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, atingiu o mínimo.",
+          "en": "Yes, it meets the minimum."
+        },
+        "feedback": {
+          "pt": "A igualdade passa na regra combinada. Mudar o operador muda a decisão.",
+          "en": "Equality passes under this rule. Changing the operator changes the decision."
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, precisa superar 75%.",
+          "en": "No, it must exceed 75%."
+        },
+        "feedback": {
+          "pt": "A equipe combinou um mínimo de 75%. Qual é a diferença entre atingir o mínimo e ficar acima dele?",
+          "en": "The team agreed on a minimum of 75%. How does meeting the minimum differ from exceeding it?"
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-alert": {
+    "type": "python",
+    "title": {
+      "pt": "O plantão precisa acordar?",
+      "en": "Should we wake the on-call team?"
+    },
+    "prompt": {
+      "pt": "Quantas leituras chegaram? A cobertura atingiu o threshold para publicar o relatório?",
+      "en": "How many readings came in? Did coverage meet the threshold for publishing the report?"
+    },
+    "inputs": {
+      "pt": [
+        "stock",
+        "threshold"
+      ],
+      "en": [
+        "stock",
+        "threshold"
+      ]
+    },
+    "starter": {
+      "pt": "received = sum(bool(n) for n in stock)\nprint(received, \"PASS\")",
+      "en": "received = sum(bool(n) for n in stock)\nprint(received, \"PASS\")"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Limite",
+          "en": "Boundary"
+        },
+        "values": [
+          [
+            2,
+            0,
+            null,
+            1
+          ],
+          75
+        ],
+        "expected": {
+          "pt": "3 PASS",
+          "en": "3 PASS"
+        },
+        "hint": {
+          "pt": "A conta dá exatamente 75%. Confira se o operador escolhido aceita a igualdade.",
+          "en": "The rate is exactly 75%. Check whether your comparison includes equality."
+        }
+      },
+      {
+        "label": {
+          "pt": "Silêncio",
+          "en": "Silence"
+        },
+        "values": [
+          [
+            null,
+            null,
+            null,
+            null
+          ],
+          80
+        ],
+        "expected": {
+          "pt": "0 HOLD",
+          "en": "0 HOLD"
+        },
+        "hint": {
+          "pt": "Os quatro horários estavam previstos. Quantos deles receberam uma leitura de fato?",
+          "en": "All four slots were scheduled. How many actually received a reading?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Alerta",
+          "en": "Alert"
+        },
+        "values": [
+          [
+            1,
+            null,
+            0,
+            2
+          ],
+          100
+        ],
+        "expected": {
+          "pt": "3 HOLD",
+          "en": "3 HOLD"
+        },
+        "hint": {
+          "pt": "O zero conta como resposta. Mesmo assim, qual horário falta para chegar a 100%?",
+          "en": "Zero counts as a response. Even so, which slot is missing for 100% coverage?"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Se o threshold mudar, qual parte do resultado deve continuar igual?",
+      "en": "If the threshold changes, which part of the result should stay the same?"
+    },
+    "hint": {
+      "pt": "Com três respostas em quatro horários, compare o resultado para 75% e 76%. Quando cobertura e threshold são iguais, qual decisão a equipe combinou?",
+      "en": "With three readings in four slots, compare 75% and 76%. What did the team agree to do when coverage exactly meets the threshold?"
+    },
+    "analogy": {
+      "pt": "Zero bicicletas conta como sinal recebido.",
+      "en": "Zero bikes counts as a received signal."
+    },
+    "feedback": {
+      "pt": "A contagem mostra a evidência disponível. A regra de publicação decide se essa evidência basta.",
+      "en": "The count shows how much evidence you have. The release rule decides whether it is enough."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "A 100% uma falha isolada pode bloquear o turno inteiro. A 0% até uma estação silenciosa passa. Exija evidência mínima por estação e monitore lacunas consecutivas.",
+      "en": "At 100% a single miss can block the shift. At 0% even a silent station passes. Require minimum evidence per station and monitor consecutive gaps."
+    }
+  }
+}

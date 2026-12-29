@@ -25,6 +25,7 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.13'
+      - run: make lint-setup lint-all
       - run: bash tools/check.sh
       - name: Preparar site
         run: python3 tools/pages.py _site
@@ -49,6 +50,9 @@ jobs:
         with:
           node-version: '22.22.1'
       - run: make setup
+      - run: make course-content-check
+        if: matrix.shard == 0
+      - run: python3 tools/courses/serve.py --check --shard ${{ matrix.shard }}
       - run: make reproduce
         if: matrix.shard == 0
       - name: Conferir o portal em /rc/

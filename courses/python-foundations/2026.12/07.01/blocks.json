@@ -1,0 +1,141 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "De onde parte um caminho relativo?",
+      "en": "Where does a relative path start?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Sempre da pasta do programa",
+          "en": "Always the script directory"
+        },
+        "feedback": {
+          "pt": "Rodar um script por seu caminho não muda a pasta de trabalho.",
+          "en": "Running a script by its path does not switch directories."
+        }
+      },
+      {
+        "label": {
+          "pt": "Da pasta de trabalho do processo",
+          "en": "The working directory of the process"
+        },
+        "feedback": {
+          "pt": "Duas janelas de terminal podem começar em pastas diferentes.",
+          "en": "Two terminals may start in different folders."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Use Path.cwd() para conferir de onde partiu. Para um recurso ao lado de um script local, Path(__file__).resolve().parent dá a pasta do script. O editor do navegador trabalha em uma pasta temporária.",
+      "en": "Use Path.cwd() to check where you started. For a resource next to a local script, Path(__file__).resolve().parent gives its directory. The browser editor uses a temporary workspace."
+    }
+  },
+  "paths": {
+    "type": "python",
+    "title": {
+      "pt": "Confira o destino",
+      "en": "Check the destination"
+    },
+    "prompt": {
+      "pt": "Imprima a pasta pai com barras como em A/B, o nome e a última extensão. Use um hífen se não houver extensão.",
+      "en": "Print the parent with forward slashes as in A/B, the filename and the last suffix. Use a dash for a missing suffix."
+    },
+    "inputs": {
+      "pt": [
+        "pasta",
+        "nome"
+      ],
+      "en": [
+        "folder",
+        "name"
+      ]
+    },
+    "starter": {
+      "pt": "from pathlib import Path\np = Path(nome)\nprint(p)",
+      "en": "from pathlib import Path\np = Path(name)\nprint(p)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "A",
+          "01.csv"
+        ],
+        "label": {
+          "pt": "Uma pasta",
+          "en": "One folder"
+        },
+        "hint": {
+          "pt": "Inclua a pasta antes do nome.",
+          "en": "Include the folder before the name."
+        },
+        "expected": {
+          "pt": "A 01.csv .csv",
+          "en": "A 01.csv .csv"
+        }
+      },
+      {
+        "values": [
+          "A/B",
+          "01.v2.csv"
+        ],
+        "label": {
+          "pt": "Dois pontos no nome",
+          "en": "Two dots"
+        },
+        "hint": {
+          "pt": "Use só a última extensão.",
+          "en": "Use only the last suffix."
+        },
+        "expected": {
+          "pt": "A/B 01.v2.csv .csv",
+          "en": "A/B 01.v2.csv .csv"
+        }
+      },
+      {
+        "values": [
+          "C",
+          "R7"
+        ],
+        "label": {
+          "pt": "Sem extensão",
+          "en": "No suffix"
+        },
+        "hint": {
+          "pt": "Troque a string vazia por um hífen.",
+          "en": "Replace the empty string with a dash."
+        },
+        "expected": {
+          "pt": "C R7 -",
+          "en": "C R7 -"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Que parte termina antes do nome?",
+      "en": "Which part ends before the name?"
+    },
+    "hint": {
+      "pt": "Confira o que p.parent mostra antes de chamar as_posix(). Se o arquivo não tiver extensão, o que p.suffix devolve? Compare com o sinal que o relatório pede.",
+      "en": "Check what p.parent gives you before calling as_posix(). What does p.suffix return for a file with no extension? Compare that with the symbol the report expects."
+    },
+    "analogy": {
+      "pt": "Path(\"A\") / \"B\" representa A/B.",
+      "en": "Path(\"A\") / \"B\" represents A/B."
+    },
+    "feedback": {
+      "pt": "Em 01.v2.csv, o nome inteiro preservou a versão v2. A última extensão é só .csv. Qual parte do caminho você usaria para escolher o leitor de arquivos?",
+      "en": "In 01.v2.csv the full name keeps the v2 marker. Only .csv is the final suffix. Which part of the path would you use to choose a file reader?"
+    },
+    "preserve": true
+  }
+}

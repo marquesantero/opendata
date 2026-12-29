@@ -1,0 +1,122 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual é a sequência de contagens?",
+      "en": "What is the sequence of counts?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "1, 1, 2, 3",
+          "en": "1, 1, 2, 3"
+        },
+        "feedback": {
+          "pt": "Essa sequência mede o total de vagas. A porta 2 separa dois trechos.",
+          "en": "That sequence measures total openings. Door 2 separates two stretches."
+        }
+      },
+      {
+        "label": {
+          "pt": "1, 0, 1, 2",
+          "en": "1, 0, 1, 2"
+        },
+        "feedback": {
+          "pt": "A porta ocupada interrompe a sequência. Recomeçamos a contar na porta 3.",
+          "en": "The occupied door breaks the streak. We start counting again at door 3."
+        }
+      }
+    ]
+  },
+  "lockers": {
+    "type": "algorithm",
+    "title": {
+      "pt": "Dois armários lado a lado",
+      "en": "Two lockers side by side"
+    },
+    "task": "group",
+    "row": ".#..#..",
+    "need": 2,
+    "program": [
+      [
+        "set",
+        "pos",
+        "one"
+      ],
+      [
+        "set",
+        "run",
+        "zero"
+      ],
+      [
+        "while",
+        "inside",
+        [
+          [
+            "if",
+            "free",
+            [
+              [
+                "set",
+                "run",
+                "more"
+              ]
+            ],
+            [
+              [
+                "set",
+                "run",
+                "run"
+              ]
+            ]
+          ],
+          [
+            "if",
+            "enough",
+            [
+              [
+                "return",
+                "start"
+              ]
+            ],
+            []
+          ],
+          [
+            "set",
+            "pos",
+            "next"
+          ]
+        ]
+      ],
+      [
+        "return",
+        "zero"
+      ]
+    ],
+    "hint": {
+      "pt": "Quando a porta está ocupada, quantas vagas seguidas terminam nela?",
+      "en": "When the door is taken, how many consecutive free lockers end there?"
+    },
+    "feedback": {
+      "pt": "A busca passou em todas as fileiras de um a oito armários. Se você ocupar a porta do meio de uma sequência livre, de onde recomeça a contagem de vagas seguidas?",
+      "en": "The search worked for every row of one to eight lockers. Lock the middle door of a free stretch. Where does the count of consecutive openings start again?"
+    }
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Onde começa a sequência?",
+      "en": "Where does the stretch start?"
+    },
+    "expected": 5,
+    "hint": {
+      "pt": "A porta 7 já faz parte das três.",
+      "en": "Door 7 is one of the three."
+    },
+    "feedback": {
+      "pt": "As portas 5, 6 e 7 atendem ao pedido. Subtrair três sem somar um apontaria para a porta 4.",
+      "en": "Doors 5, 6 and 7 fit the request. Subtracting three without adding one would point to door 4."
+    }
+  }
+}

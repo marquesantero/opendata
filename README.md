@@ -1,20 +1,20 @@
 <p align="right"><strong>Português</strong> · <a href="README.en.md">English</a></p>
 
-[![Open Data — Engenharia de dados na prática. 12 áreas, 74 aulas, 148 exercícios e 12 projetos.](.github/readme/cover-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/home)
+[![Open Data — Engenharia de dados na prática. 12 áreas, 74 aulas, 148 exercícios e 12 projetos.](.github/readme/cover-pt.png)](https://marquesantero.github.io/opendata/#/pt/home)
 
 <p align="center">
-  <a href="https://marquesantero.github.io/opendata/rc/#/pt/grade/01.01"><strong>Primeira&nbsp;aula →</strong></a> ·
-  <a href="https://marquesantero.github.io/opendata/rc/#/pt/grade">Grade</a> ·
-  <a href="https://marquesantero.github.io/opendata/rc/#/pt/lab">Laboratório&nbsp;SQL</a>
+  <a href="https://opendata.intentus.dev/#/pt/courses"><strong>Todos os cursos →</strong></a> ·
+  <a href="https://marquesantero.github.io/opendata/#/pt/logic/2026.12/01.01">Começar do zero</a> ·
+  <a href="https://marquesantero.github.io/opendata/#/pt/lab">Laboratório</a>
 </p>
 
-O Open Data é uma formação gratuita em engenharia de dados. Você aprende a investigar problemas como este, com **Python e SQL no navegador**, sem instalar nada para começar.
+O Open Data reúne cursos gratuitos de lógica, Python e engenharia de dados em português e inglês. Você pode resolver exercícios e executar **Python e SQL no navegador**. Veja um exemplo de Engenharia de Dados.
 
 [![Dois pedidos viram três linhas depois do JOIN. O pedido 1001 aparece duas vezes, uma por item. Abra o experimento para comparar.](.github/readme/join-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/join)
 
 [Abra o experimento](https://marquesantero.github.io/opendata/rc/#/pt/join) e alterne entre **Antes do JOIN** e **Depois do JOIN**. Acompanhe o pedido 1001. Quantas vezes o valor dele entra na soma?
 
-> Na [versão de teste](https://marquesantero.github.io/opendata/rc/#/pt/home), você estuda sem cadastro e o progresso não fica salvo. Baixe seus arquivos antes de sair. [Acessar a versão anterior](https://marquesantero.github.io/opendata/#/pt/home)
+> Estude na [Intentus](https://opendata.intentus.dev/#/pt) ou no [GitHub Pages](https://marquesantero.github.io/opendata/#/pt). O acesso é livre e o progresso dos visitantes não fica salvo. Guarde o link da aula e baixe seus arquivos antes de fechar a aba.
 
 ## Por onde começar?
 
@@ -44,6 +44,8 @@ São [8h17 da manhã](https://marquesantero.github.io/opendata/rc/#/pt/grade/08.
 Uma viagem de bicicleta teve o preço corrigido. O arquivo com o desconto foi salvo, mas o processo caiu antes de confirmar a leitura no Kafka. **Como retomar sem dar o desconto duas vezes?**
 
 [![O Kafka e o S3 indicam posições diferentes na partição P1. A atividade pede que você escolha como retomar o processamento.](.github/readme/recovery-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/grade/P07)
+
+**Em um computador com poucos recursos**, abra [Laboratório](https://marquesantero.github.io/opendata/rc/#/pt/lab) e escolha **Começar a simulação**. Em quatro passos, você confere uma cobrança repetida e acompanha uma correção atrasada. Para executar o código, escolha **Com Python** e baixe o [kit leve](docs/field/light/PT.md). São cerca de 11 KiB, com Python e SQLite, sem servidores.
 
 **No navegador**, abra o [projeto 07](https://marquesantero.github.io/opendata/rc/#/pt/grade/P07), expanda **Giro · do Kafka à publicação** e escolha **Retomar após a falha**. Você vai comparar registros de uma execução real.
 

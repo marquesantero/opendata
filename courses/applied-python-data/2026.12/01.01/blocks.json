@@ -1,0 +1,253 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Com 2, 0, None e 1, quantas leituras confirmam que a estação estava vazia?",
+      "en": "Given 2, 0, None and 1, how many readings confirm that the station was empty?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Duas.",
+          "en": "Two."
+        },
+        "feedback": {
+          "pt": "Você incluiu o horário em que a estação ficou sem sinal? Como saber se havia bicicletas naquele instante?",
+          "en": "Did you include the time when the station went offline? Could you tell how many bikes were there then?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Uma.",
+          "en": "One."
+        },
+        "feedback": {
+          "pt": "Só o segundo horário tem uma medição igual a zero.",
+          "en": "Only the second slot has a measured zero."
+        }
+      },
+      {
+        "label": {
+          "pt": "Três.",
+          "en": "Three."
+        },
+        "feedback": {
+          "pt": "Três horários têm resposta. Em quantos deles havia pelo menos uma bicicleta?",
+          "en": "Three slots have readings. How many of them show at least one bike?"
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-stock": {
+    "type": "python",
+    "title": {
+      "pt": "A estação ficou vazia?",
+      "en": "Was the station empty?"
+    },
+    "prompt": {
+      "pt": "Quantas leituras chegaram? Em quantas delas havia zero bicicletas?",
+      "en": "How many readings came in? How many of them showed zero bikes?"
+    },
+    "inputs": {
+      "pt": [
+        "stock"
+      ],
+      "en": [
+        "stock"
+      ]
+    },
+    "starter": {
+      "pt": "seen = empty = 0\nfor count in stock:\n    if count is not None:\n        seen += 1\n    if count == 0:\n        empty += 1\nprint(seen, empty)",
+      "en": "seen = empty = 0\nfor count in stock:\n    if count is not None:\n        seen += 1\n    if count == 0:\n        empty += 1\nprint(seen, empty)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Uma falha",
+          "en": "One gap"
+        },
+        "values": [
+          [
+            2,
+            0,
+            null,
+            1
+          ]
+        ],
+        "expected": {
+          "pt": "3 1",
+          "en": "3 1"
+        },
+        "hint": {
+          "pt": "Compare o segundo horário com o terceiro. Só um deles traz uma contagem de bicicletas.",
+          "en": "Compare the second and third slots. Only one gives you a bike count."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem sinal",
+          "en": "Offline"
+        },
+        "values": [
+          [
+            null,
+            null
+          ]
+        ],
+        "expected": {
+          "pt": "0 0",
+          "en": "0 0"
+        },
+        "hint": {
+          "pt": "O sensor ficou fora do ar o tempo todo. De onde viria a confirmação de uma estação vazia?",
+          "en": "The sensor was offline the whole time. What evidence would you have that the station was empty?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Dois zeros",
+          "en": "Two zeros"
+        },
+        "values": [
+          [
+            0,
+            0,
+            2
+          ]
+        ],
+        "expected": {
+          "pt": "3 2",
+          "en": "3 2"
+        },
+        "hint": {
+          "pt": "Cada zero é uma leitura recebida. Veja se o primeiro contador também aumenta nesses dois horários.",
+          "en": "Each zero is a reading. Check that your first counter advances in both slots too."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Se o sensor enviar zero, qual dos dois contadores deve mudar?",
+      "en": "When the sensor sends a zero, which counters should change?"
+    },
+    "hint": {
+      "pt": "Compare 0 e None. Nos dois casos, o Python pula o bloco de if count. Qual deles indica que o sensor respondeu? Como testar especificamente a ausência?",
+      "en": "Compare 0 and None. Python skips the body of if count in both cases. Which one tells you the sensor responded? How can you check specifically for a missing reading?"
+    },
+    "analogy": {
+      "pt": "Um termômetro desligado também não indica zero grau.",
+      "en": "A disconnected thermometer does not indicate zero degrees either."
+    },
+    "feedback": {
+      "pt": "Agora dá para separar duas perguntas. Quantas vezes a estação respondeu? Em quantas dessas respostas ela estava vazia?",
+      "en": "You can now answer two questions. How often did the station report in? How many of those readings showed no bikes?"
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Das quatro leituras previstas, três chegaram. Só às 08h15 houve confirmação de zero bicicletas. Às 08h30 faltou sinal e às 08h45 havia uma bicicleta. A duração exata da falta continua em aberto.",
+      "en": "Three of four scheduled readings arrived. Only the 8:15 AM reading confirmed zero bikes. The signal was lost at 8:30 AM and there was one bike at 8:45 AM. The exact duration of the shortage is still unknown."
+    }
+  },
+  "shift": {
+    "type": "table",
+    "title": {
+      "pt": "O que chegou da estação 007",
+      "en": "Readings from station 007"
+    },
+    "headers": [
+      {
+        "pt": "Horário",
+        "en": "Time"
+      },
+      {
+        "pt": "Bicicletas",
+        "en": "Bikes"
+      },
+      {
+        "pt": "Sinal",
+        "en": "Signal"
+      }
+    ],
+    "rows": [
+      [
+        {
+          "pt": "08h",
+          "en": "8 AM"
+        },
+        2,
+        {
+          "pt": "Recebido",
+          "en": "Received"
+        }
+      ],
+      [
+        {
+          "pt": "08h15",
+          "en": "8:15 AM"
+        },
+        0,
+        {
+          "pt": "Recebido",
+          "en": "Received"
+        }
+      ],
+      [
+        {
+          "pt": "08h30",
+          "en": "8:30 AM"
+        },
+        null,
+        {
+          "pt": "Ausente",
+          "en": "Missing"
+        }
+      ],
+      [
+        {
+          "pt": "08h45",
+          "en": "8:45 AM"
+        },
+        1,
+        {
+          "pt": "Recebido",
+          "en": "Received"
+        }
+      ]
+    ]
+  },
+  "counts": {
+    "type": "contrast",
+    "title": {
+      "pt": "Uma linha, duas perguntas",
+      "en": "One row, two questions"
+    },
+    "sides": [
+      {
+        "label": {
+          "pt": "O sensor respondeu?",
+          "en": "Did the sensor report in?"
+        },
+        "body": {
+          "pt": "Um zero confirma que a leitura chegou. Na tabela, NULL indica o horário sem resposta. Em Python, representamos essa ausência com None.",
+          "en": "A zero confirms that a reading came in. NULL marks the missing reading in the table. In Python we represent that gap with None."
+        }
+      },
+      {
+        "label": {
+          "pt": "A estação estava vazia?",
+          "en": "Was the station empty?"
+        },
+        "body": {
+          "pt": "Só uma contagem igual a zero confirma isso. Para 08h30, a resposta mais precisa é “não sabemos”.",
+          "en": "Only a count of zero confirms this. For 8:30 AM, the most accurate answer is “we don’t know.”"
+        }
+      }
+    ]
+  }
+}

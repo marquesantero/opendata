@@ -1,0 +1,242 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O exemplar A acabou de sair. O contador é zero. Uma devolução é válida?",
+      "en": "A has just been checked out. Its count is zero. Is a return valid?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Sim",
+          "en": "Yes"
+        },
+        "feedback": {
+          "pt": "Existe um empréstimo sem renovações.",
+          "en": "The loan exists with no renewals."
+        }
+      },
+      {
+        "label": {
+          "pt": "Não",
+          "en": "No"
+        },
+        "feedback": {
+          "pt": "Zero indica quantas vezes foi renovado.",
+          "en": "Zero counts previous renewals."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Uma devolução sem empréstimo deixa o exemplar disponível. Ainda assim precisamos registrar a recusa. Devolver um indicador junto com o novo estado permite distinguir o resultado da operação.",
+      "en": "A return without a loan leaves the copy available. It still needs a refusal record. Returning a flag together with the new state tells the caller what happened."
+    }
+  },
+  "transition": {
+    "type": "python",
+    "title": {
+      "pt": "Um exemplar por vez",
+      "en": "One copy at a time"
+    },
+    "prompt": {
+      "pt": "Implemente aplicar. O painel fornece a política pelo último argumento.",
+      "en": "Implement apply. The last argument is the supplied policy."
+    },
+    "inputs": {
+      "pt": [
+        "estado",
+        "acao",
+        "limite"
+      ],
+      "en": [
+        "state",
+        "action",
+        "limit"
+      ]
+    },
+    "starter": {
+      "pt": "def aplicar(estado, acao, permite):\n    return estado, False",
+      "en": "def apply(state, action, allow):\n    return state, False"
+    },
+    "scenarios": [
+      {
+        "values": [
+          null,
+          "OUT",
+          1
+        ],
+        "label": {
+          "pt": "Retirada",
+          "en": "Checkout"
+        },
+        "hint": {
+          "pt": "Inicie em zero.",
+          "en": "Start at zero."
+        },
+        "expected": {
+          "pt": "(0, True)",
+          "en": "(0, True)"
+        }
+      },
+      {
+        "values": [
+          0,
+          "IN",
+          1
+        ],
+        "label": {
+          "pt": "Sem renovação",
+          "en": "No renewal"
+        },
+        "hint": {
+          "pt": "Zero é ativo.",
+          "en": "Zero is active."
+        },
+        "expected": {
+          "pt": "(None, True)",
+          "en": "(None, True)"
+        }
+      },
+      {
+        "values": [
+          null,
+          "IN",
+          1
+        ],
+        "label": {
+          "pt": "Sem empréstimo",
+          "en": "No loan"
+        },
+        "hint": {
+          "pt": "Recuse sem criar empréstimo.",
+          "en": "Refuse without creating a loan."
+        },
+        "expected": {
+          "pt": "(None, False)",
+          "en": "(None, False)"
+        }
+      },
+      {
+        "values": [
+          1,
+          "EXT",
+          2
+        ],
+        "label": {
+          "pt": "Mais uma",
+          "en": "One more"
+        },
+        "hint": {
+          "pt": "Consulte a regra.",
+          "en": "Ask the policy."
+        },
+        "expected": {
+          "pt": "(2, True)",
+          "en": "(2, True)"
+        }
+      },
+      {
+        "values": [
+          1,
+          "EXT",
+          1
+        ],
+        "label": {
+          "pt": "No limite",
+          "en": "At the limit"
+        },
+        "hint": {
+          "pt": "O contador fica igual.",
+          "en": "Keep the count."
+        },
+        "expected": {
+          "pt": "(1, False)",
+          "en": "(1, False)"
+        }
+      },
+      {
+        "values": [
+          0,
+          "OUT",
+          2
+        ],
+        "label": {
+          "pt": "Retirada repetida",
+          "en": "Duplicate checkout"
+        },
+        "hint": {
+          "pt": "Preserve o empréstimo.",
+          "en": "Keep the loan."
+        },
+        "expected": {
+          "pt": "(0, False)",
+          "en": "(0, False)"
+        }
+      },
+      {
+        "values": [
+          null,
+          "EXT",
+          2
+        ],
+        "label": {
+          "pt": "Renovação impossível",
+          "en": "Impossible renewal"
+        },
+        "hint": {
+          "pt": "Verifique a presença antes da política.",
+          "en": "Check presence before the policy."
+        },
+        "expected": {
+          "pt": "(None, False)",
+          "en": "(None, False)"
+        }
+      },
+      {
+        "values": [
+          2,
+          "X",
+          2
+        ],
+        "label": {
+          "pt": "Ação desconhecida",
+          "en": "Unknown action"
+        },
+        "hint": {
+          "pt": "Recuse e preserve 2.",
+          "en": "Refuse and keep 2."
+        },
+        "expected": {
+          "pt": "(2, False)",
+          "en": "(2, False)"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quando zero significa disponível?",
+      "en": "When does zero mean available?"
+    },
+    "hint": {
+      "pt": "Compare o exemplar na estante com aquele que acabou de ser retirado. Como distinguir None de um empréstimo com zero renovações?",
+      "en": "Compare a copy on the shelf with one that just went out. How will you distinguish None from a loan with zero renewals?"
+    },
+    "analogy": {
+      "pt": "O estado (0, True) indica uma retirada aceita.",
+      "en": "The result (0, True) means an accepted checkout."
+    },
+    "feedback": {
+      "pt": "O contador zero continua representando um empréstimo ativo até a devolução.",
+      "en": "A zero count still represents an active loan until the copy is returned."
+    },
+    "preserve": true,
+    "probe": "transition"
+  }
+}

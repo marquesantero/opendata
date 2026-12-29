@@ -1,0 +1,208 @@
+{
+  "unpack": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual é o valor de bilhete na segunda volta do exemplo?",
+      "en": "What is the value of ticket on the second pass?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "False",
+          "en": "False"
+        },
+        "feedback": {
+          "pt": "O segundo par termina em False.",
+          "en": "The second pair ends in False."
+        }
+      },
+      {
+        "label": {
+          "pt": "1",
+          "en": "1"
+        },
+        "feedback": {
+          "pt": "Esse é o tamanho do segundo grupo.",
+          "en": "That is the size of the second group."
+        }
+      }
+    ]
+  },
+  "gate": {
+    "type": "python",
+    "title": {
+      "pt": "A triagem no portão",
+      "en": "Screening at the gate"
+    },
+    "prompt": {
+      "pt": "Some apenas as pessoas de grupos com bilhete. Ignore grupos sem bilhete. Pare no primeiro grupo com bilhete acima do limite, sem somá-lo. Imprima o total.",
+      "en": "Count only people in ticketed groups. Skip groups without tickets. Stop at the first ticketed group above the limit, without counting it. Print the total."
+    },
+    "inputs": {
+      "pt": [
+        "fila",
+        "limite"
+      ],
+      "en": [
+        "line",
+        "limit"
+      ]
+    },
+    "starter": {
+      "pt": "total = 0\nfor tamanho, bilhete in fila:\n    if not bilhete:\n        break\n    if tamanho > limite:\n        continue\n    total = total + tamanho\nprint(total)",
+      "en": "total = 0\nfor size, ticket in line:\n    if not ticket:\n        break\n    if size > limit:\n        continue\n    total = total + size\nprint(total)"
+    },
+    "question": {
+      "pt": "Qual recusa ainda permite chamar o próximo grupo?",
+      "en": "Which refusal still allows the next group to be called?"
+    },
+    "hint": {
+      "pt": "Compare as instruções nos dois blocos if.",
+      "en": "Compare the statements in the two if blocks."
+    },
+    "analogy": {
+      "pt": "Ao ler uma lista de tarefas, pule as já feitas e pare ao encontrar o aviso de fechamento.",
+      "en": "When reading a task list, skip finished tasks and stop at the closing notice."
+    },
+    "feedback": {
+      "pt": "A equipe pula um grupo sem bilhete antes mesmo de conferir o tamanho dele. Aqui o limite vale para cada grupo. No projeto, você terá de recalcular as vagas depois de cada embarque.",
+      "en": "Even an oversized group gets skipped if it has no tickets. Here the limit applies to each group. In the project you’ll also track how many seats remain after each boarding."
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Sem bilhete primeiro",
+          "en": "No tickets first"
+        },
+        "values": [
+          [
+            [
+              8,
+              false
+            ],
+            [
+              2,
+              true
+            ]
+          ],
+          3
+        ],
+        "expected": {
+          "pt": "2",
+          "en": "2"
+        },
+        "hint": {
+          "pt": "O primeiro grupo não pode parar a fila.",
+          "en": "The first group cannot stop the line."
+        }
+      },
+      {
+        "label": {
+          "pt": "Acima do limite",
+          "en": "Above the limit"
+        },
+        "values": [
+          [
+            [
+              2,
+              true
+            ],
+            [
+              5,
+              true
+            ],
+            [
+              1,
+              true
+            ]
+          ],
+          3
+        ],
+        "expected": {
+          "pt": "2",
+          "en": "2"
+        },
+        "hint": {
+          "pt": "A última pessoa nem chega à triagem.",
+          "en": "The last person never reaches screening."
+        }
+      },
+      {
+        "label": {
+          "pt": "Dois grupos no limite",
+          "en": "Two groups at the limit"
+        },
+        "values": [
+          [
+            [
+              3,
+              true
+            ],
+            [
+              3,
+              true
+            ]
+          ],
+          3
+        ],
+        "expected": {
+          "pt": "6",
+          "en": "6"
+        },
+        "hint": {
+          "pt": "O limite é por grupo.",
+          "en": "The limit applies to each group."
+        }
+      },
+      {
+        "label": {
+          "pt": "Fila vazia",
+          "en": "Empty line"
+        },
+        "values": [
+          [],
+          3
+        ],
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        },
+        "hint": {
+          "pt": "Imprima o total mesmo sem grupos.",
+          "en": "Print the total even with no groups."
+        }
+      }
+    ]
+  },
+  "loop": {
+    "type": "choice",
+    "title": {
+      "pt": "Se o primeiro grupo não tem bilhete e o índice nunca muda, o que acontece?",
+      "en": "If the first group has no ticket and the index never changes, what happens?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "O laço termina.",
+          "en": "The loop ends."
+        },
+        "feedback": {
+          "pt": "A condição continua verdadeira enquanto o índice permanecer válido.",
+          "en": "The condition stays true as long as the index is valid."
+        }
+      },
+      {
+        "label": {
+          "pt": "O mesmo grupo é lido novamente.",
+          "en": "The same group is read again."
+        },
+        "feedback": {
+          "pt": "Guarde o grupo atual, avance o índice e só então decida se vai pular o restante da volta.",
+          "en": "Save the current group, advance the index and only then decide whether to skip the rest of the pass."
+        }
+      }
+    ]
+  }
+}

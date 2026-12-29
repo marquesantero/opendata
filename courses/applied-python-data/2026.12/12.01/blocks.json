@@ -1,0 +1,172 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Se faltarem os dois últimos horários, qual o intervalo em índices a partir de zero?",
+      "en": "If the last two slots are missing, what is the zero-based interval?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "(2, 4)",
+          "en": "(2, 4)"
+        },
+        "feedback": {
+          "pt": "A diferença entre fim e início é a quantidade de horários perdidos.",
+          "en": "End minus start gives the number of missed slots."
+        }
+      },
+      {
+        "label": {
+          "pt": "(2, 3)",
+          "en": "(2, 3)"
+        },
+        "feedback": {
+          "pt": "O intervalo termina antes do segundo índice. Quais posições a fatia stock[2:3] cobre?",
+          "en": "The interval stops before the second index. Which positions does stock[2:3] cover?"
+        }
+      }
+    ],
+    "correct": 0
+  },
+  "bike-gaps": {
+    "type": "python",
+    "title": {
+      "pt": "Onde começa e termina a lacuna?",
+      "en": "Where does a gap end?"
+    },
+    "prompt": {
+      "pt": "Agrupe horários seguidos sem leitura. Onde termina o último intervalo se o sinal só voltar depois do turno?",
+      "en": "Group consecutive missing readings. Where does the last gap end if service resumes after the shift?"
+    },
+    "inputs": {
+      "pt": [
+        "stock"
+      ],
+      "en": [
+        "stock"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "No meio",
+          "en": "Middle"
+        },
+        "values": [
+          [
+            1,
+            null,
+            null,
+            0
+          ]
+        ],
+        "expected": {
+          "pt": "[(1, 3)]",
+          "en": "[(1, 3)]"
+        },
+        "hint": {
+          "pt": "As duas ausências são vizinhas. Confira se a segunda apagou o índice em que a falha começou.",
+          "en": "The two missing slots are adjacent. Did the second one overwrite the start of the gap?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Nos extremos",
+          "en": "Ends"
+        },
+        "values": [
+          [
+            null,
+            0,
+            2,
+            null
+          ]
+        ],
+        "expected": {
+          "pt": "[(0, 1), (3, 4)]",
+          "en": "[(0, 1), (3, 4)]"
+        },
+        "hint": {
+          "pt": "O primeiro horário tem índice zero e o segundo tem saldo zero. Qual deles representa uma falha?",
+          "en": "The first slot has index zero and the second has a zero count. Which one represents an outage?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Silêncio",
+          "en": "Silence"
+        },
+        "values": [
+          [
+            null,
+            null,
+            null,
+            null
+          ]
+        ],
+        "expected": {
+          "pt": "[(0, 4)]",
+          "en": "[(0, 4)]"
+        },
+        "hint": {
+          "pt": "Ao terminar o laço, o intervalo ainda está aberto. Qual índice representa o fim do turno?",
+          "en": "The gap is still open when the loop finishes. Which index marks the end of the shift?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Completo",
+          "en": "Complete"
+        },
+        "values": [
+          [
+            0,
+            1,
+            0,
+            2
+          ]
+        ],
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        },
+        "hint": {
+          "pt": "Todos os horários têm resposta. Confira se os dois saldos iguais a zero abriram lacunas indevidas.",
+          "en": "Every slot has a reading. Did either of the zero counts start a gap by mistake?"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Se nenhuma leitura chegar depois da falha, o que marca o fim da lacuna?",
+      "en": "If no reading arrives after an outage, what marks the end of the gap?"
+    },
+    "hint": {
+      "pt": "A última leitura do turno pode faltar. Nesse caso, qual posição marca o fim da lacuna se já não há outra leitura para fechá-la?",
+      "en": "The last reading of the shift may be missing. If there’s no later reading to close the gap, which position marks its end?"
+    },
+    "analogy": {
+      "pt": "[None, 0, None] tem dois intervalos, (0, 1) e (2, 3).",
+      "en": "[None, 0, None] has two gaps, (0, 1) and (2, 3)."
+    },
+    "feedback": {
+      "pt": "Cada intervalo pode ser usado como uma fatia da lista. O tamanho da fatia indica quantos horários ficaram sem leitura.",
+      "en": "Each interval works as a list slice. Its length tells you how many scheduled readings were missing."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Faltaram duas medições entre 08h15 e 08h45. Nesse trecho não sabemos quantas bicicletas havia. A ausência de medição não prova indisponibilidade.",
+      "en": "Two readings were missing between 8:15 and 8:45 AM. We do not know the stock during that gap. Missing readings cannot establish a shortage."
+    }
+  }
+}

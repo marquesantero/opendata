@@ -1,0 +1,89 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "O que muda quando executamos posição ← 1?",
+      "en": "What changes when we run position ← 1?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "A porta 1 fica livre.",
+          "en": "Door 1 becomes free."
+        },
+        "feedback": {
+          "pt": "Apontar para a porta não retira o cadeado.",
+          "en": "Pointing to the door does not remove the padlock."
+        }
+      },
+      {
+        "label": {
+          "pt": "O programa passa a olhar a porta 1.",
+          "en": "The program now looks at door 1."
+        },
+        "feedback": {
+          "pt": "Ocupada ou livre, essa é a porta que vamos consultar.",
+          "en": "Whether free or taken, that is the door we will check."
+        }
+      }
+    ]
+  },
+  "lockers": {
+    "type": "algorithm",
+    "title": {
+      "pt": "A porta que não existe",
+      "en": "The missing door"
+    },
+    "task": "inspect",
+    "row": ".#..#",
+    "need": 1,
+    "program": [
+      [
+        "set",
+        "pos",
+        "zero"
+      ],
+      [
+        "if",
+        "free",
+        [
+          [
+            "return",
+            "one"
+          ]
+        ],
+        [
+          [
+            "return",
+            "zero"
+          ]
+        ]
+      ]
+    ],
+    "hint": {
+      "pt": "Compare a posição inicial com o número na primeira porta.",
+      "en": "Compare the initial position with the number on the first door."
+    },
+    "feedback": {
+      "pt": "Seu algoritmo acertou todas as fileiras de um a oito armários. Mude apenas a última porta de uma fileira longa. Isso pode mudar a resposta sobre a primeira?",
+      "en": "Your algorithm passed every row of one to eight lockers. Change just the last door in a long row. Can it affect the answer about the first?"
+    }
+  },
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Com a primeira porta ocupada e todas as outras livres, qual resposta deve sair?",
+      "en": "If the first door is taken and all others are free, what should the answer be?"
+    },
+    "expected": 0,
+    "hint": {
+      "pt": "A pergunta se refere apenas à primeira porta.",
+      "en": "The question only concerns door one."
+    },
+    "feedback": {
+      "pt": "O zero descreve a primeira porta. As outras não influenciam a decisão.",
+      "en": "Zero describes the first door. The others do not affect the decision."
+    }
+  }
+}

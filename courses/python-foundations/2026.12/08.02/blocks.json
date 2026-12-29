@@ -1,0 +1,165 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Você retirou A com next. O que list faz com o mesmo iterador de A, B e C?",
+      "en": "You took A with next. What does list get from the same iterator over A, B and C?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "B e C",
+          "en": "B and C"
+        },
+        "feedback": {
+          "pt": "O iterador já passou por A.",
+          "en": "The iterator has moved past A."
+        }
+      },
+      {
+        "label": {
+          "pt": "A, B e C",
+          "en": "A, B and C"
+        },
+        "feedback": {
+          "pt": "Isso ocorreria com um novo iterador da lista.",
+          "en": "A fresh iterator over the list would do that."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "iter(valores) cria outro percurso sobre a lista. iter sobre um iterador já esgotado devolve esse mesmo iterador. Para um arquivo, reabra a origem ou reposicione o cursor se ela permitir.",
+      "en": "iter(values) starts a fresh pass over a list. Calling iter on an exhausted iterator gives back that same iterator. For a file, reopen it or reposition the cursor if the source supports it."
+    }
+  },
+  "cursor": {
+    "type": "python",
+    "title": {
+      "pt": "Acompanhe o cursor",
+      "en": "Track the cursor"
+    },
+    "prompt": {
+      "pt": "Imprima na mesma linha o primeiro valor ou None, a lista restante e uma segunda lista do mesmo iterador.",
+      "en": "On one line print the first value or None, the remaining list and a second list from the same iterator."
+    },
+    "inputs": {
+      "pt": [
+        "valores"
+      ],
+      "en": [
+        "values"
+      ]
+    },
+    "starter": {
+      "pt": "it = iter(valores)\nprint(next(it), valores)",
+      "en": "it = iter(values)\nprint(next(it), values)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            3,
+            0,
+            2,
+            -1
+          ]
+        ],
+        "label": {
+          "pt": "Turno misto",
+          "en": "Mixed shift"
+        },
+        "hint": {
+          "pt": "Mantenha a ordem de chegada.",
+          "en": "Keep arrival order."
+        },
+        "expected": {
+          "pt": "3 [0, 2, -1] []",
+          "en": "3 [0, 2, -1] []"
+        }
+      },
+      {
+        "values": [
+          []
+        ],
+        "label": {
+          "pt": "Fila vazia",
+          "en": "Empty queue"
+        },
+        "hint": {
+          "pt": "A lista de saída fica vazia.",
+          "en": "The output list stays empty."
+        },
+        "expected": {
+          "pt": "None [] []",
+          "en": "None [] []"
+        }
+      },
+      {
+        "values": [
+          [
+            0,
+            -1
+          ]
+        ],
+        "label": {
+          "pt": "Sem pagamentos",
+          "en": "No payments"
+        },
+        "hint": {
+          "pt": "Zero não indica pagamento.",
+          "en": "Zero is not a payment."
+        },
+        "expected": {
+          "pt": "0 [-1] []",
+          "en": "0 [-1] []"
+        }
+      },
+      {
+        "values": [
+          [
+            4,
+            4,
+            1
+          ]
+        ],
+        "label": {
+          "pt": "Valores iguais",
+          "en": "Equal amounts"
+        },
+        "hint": {
+          "pt": "Dois valores iguais podem ser duas compras.",
+          "en": "Equal amounts can be separate purchases."
+        },
+        "expected": {
+          "pt": "4 [4, 1] []",
+          "en": "4 [4, 1] []"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual nome guarda a posição?",
+      "en": "Which name remembers the position?"
+    },
+    "hint": {
+      "pt": "Depois de chamar next, procure onde a posição ficou guardada. Se criar outro iterador a partir da lista, em qual posição ele começará?",
+      "en": "After calling next, which object remembers your place? Where would a fresh iterator over the list begin?"
+    },
+    "analogy": {
+      "pt": "Após next(iter([5])), o iterador usado não tem mais itens.",
+      "en": "After next(iter([5])), that iterator has no more items."
+    },
+    "feedback": {
+      "pt": "O primeiro valor saiu com next. Só o restante ficou disponível para a primeira chamada de list.",
+      "en": "The first value came out with next. Only the remaining items reached the first list call."
+    },
+    "preserve": true
+  }
+}

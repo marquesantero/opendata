@@ -23,10 +23,7 @@ const QualityUI=(()=>{
  }
  function page(d,crumbs,desk,saved){
   const {key,n,i,list,item}=d
-  const nav=units.map((u,j)=>`<a href="${courseLink(u.id)}" ${j===n?'aria-current="page"':''}><span>${u.id}</span>${unitText(u)[0]}</a>`).join('')
-  const tabs=list.map((x,j)=>`<button data-ig-step="${j}" ${j===i?'aria-current="step"':''}><span>${j+1}</span>${x.label}</button>`).join('')
-  const prev=i?`<button data-ig-step="${i-1}">← ${list[i-1].label}</button>`:`<a href="${courseLink(n?units[n-1].id:'P07')}">← ${n?t('Anterior','Previous'):'P07'}</a>`
-  const next=i<3?`<button class="action" data-ig-step="${i+1}">${t('Continuar','Continue')} →</button>`:`<a class="action" href="${n<6?courseLink(units[n+1].id):courseLink('09.01')}">${n<6?unitText(units[n+1])[0]:unitText(syllabus.security.units[0])[0]} →</a>`
+  const {nav,tabs,prev,next}=LessonNav.controls(key,units,list,i)
   return crumbs+`<div class="study farol ingestCourse dqCourse" data-ingest="${key}" style="--tone:var(--tone1)">
    <aside>${observatoryArt}<div class="sideTitle">${t('Qualidade na Farol','Quality at Farol')}</div><div class="unit-index">${nav}</div><a class="mapLink" href="${url('map')}/area-trust">${t('Ver no mapa','Show on map')} ↗</a></aside>
    <article><div class="kicker"><span>${n===6?t('Projeto','Project'):t('Aula','Lesson')} ${key}</span><a class="igBenchLink" href="${courseLink(n===6?'08.03':'P08')}">${n===6?t('Rever a conciliação','Review reconciliation'):t('Ir ao projeto','Go to project')} ↗</a></div>
@@ -35,7 +32,7 @@ const QualityUI=(()=>{
    <div class="travel">${prev+next}</div>
    <details class="deeper"><summary>${t('Como executar no computador','How to run this lab on your computer')}</summary>
     <p>${t('O extrato de','The statement from')} ${relatedUnit('P04')} ${t('e os eventos de','and the events from')} ${relatedUnit('P05')} ${t('são fontes independentes. Use apenas exemplos sintéticos. Baixe o extrato e a suíte na mesma pasta. Execute python3 suite.py com Python 3.10 ou posterior. Para verificar uma cópia, rode python3 suite.py candidate.csv.','are independent sources. Use synthetic examples only. Save the statement and test suite together. Run python3 suite.py with Python 3.10 or later. To check a copy, run python3 suite.py candidate.csv.')}</p>
-    <div class="downloads"><a download href="trust/${lang?'en/':''}P08.zip">${t("Kit com solução","Kit with solution")} · P08.zip ↓</a> <a download href="caso/payments.csv">payments.csv ↓</a> <a download href="trust/suite.py">suite.py ↓</a></div>
+    ${LabAccess.kitInfo('3.10')}<div class="downloads"><a download href="trust/${lang?'en/':''}P08.zip">${t("Kit com solução","Kit with solution")} · P08.zip ↓</a> <a download href="caso/payments.csv">payments.csv ↓</a> <a download href="trust/suite.py">suite.py ↓</a></div>
     <p>${t('Para aprofundar','Further reading')} · <a href="https://sre.google/workbook/implementing-slos/">Implementing SLOs</a> · <a href="https://sre.google/workbook/error-budget-policy/">Error Budget Policy</a></p>
    </details><div class="saved">${Learning.labNotice(saved)}</div></article></div>`
  }
@@ -267,8 +264,5 @@ print(json.dumps([result["action"],len(result["issues"]),result["issues"][:30]])
    host.querySelector(`[data-dq="${act}"]:not(:disabled)`)?.focus({preventScroll:true})
   }
  }
- function hub(){
-  return `<section class="sqFurther"><h2>${t('O fechamento contestado','The disputed close')}</h2><p>${t('O caixa bate. Dois pagamentos estão errados. Descubra quais e decida o que liberar.','Cash balances. Two payments are wrong. Find them and decide what to release.')}</p><div class="sqLabs">${['08.01','08.03','08.04','08.05','P08'].map((k,i)=>`<a href="${courseLink(k)}">${[t('Conferir o caixa','Check cash'),t('Comparar pagamentos','Compare payments'),'Thresholds','Data Quality Tax',t('Revisar a edição','Review the release')][i]} →</a>`).join('')}</div></section>`
- }
- return {data,page,panel,mount,hub,verify,files:Q.files}
+ return {data,page,panel,mount,verify,files:Q.files}
 })()

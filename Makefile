@@ -2,7 +2,7 @@
 setup:
 	npm ci --prefix tools/python-web
 	npm ci --prefix tools/sql-web
-	node tools/sql-web/node_modules/playwright-core/cli.js install chromium --only-shell
+	python3 tools/prepare_browser.py
 browser:
 	python3 tools/browser.py
 online:
@@ -17,7 +17,7 @@ runtimes:
 	node tools/workshop-index.cjs --write
 reproduce:
 	node tools/reproduce.mjs
-verify: check reproduce browser
+verify: lint-all check reproduce browser
 
 preview:
 	python3 tools/architecture/preview.py
@@ -72,3 +72,56 @@ porto-check:
 	python3 docs/field/porto/lab.py continuous
 	python3 docs/field/porto/lab.py recovery
 	python3 docs/field/porto/lab.py identity
+
+.PHONY: labs-real labs-vm
+labs-real:
+	python3 tools/check_labs_local.py
+labs-vm:
+	python3 tools/check_labs_local.py --kvm
+
+.PHONY: labs-weekly
+labs-weekly:
+	python3 tools/check_labs_local.py --weekly
+
+.PHONY: lint-setup lint lint-all
+lint-setup:
+	npm ci --prefix tools/lint --ignore-scripts --no-audit --no-fund
+	python3 -m venv .venv/lint
+	.venv/lint/bin/python -m pip install --disable-pip-version-check --only-binary=:all: -r tools/lint/requirements.txt
+lint:
+	python3 tools/lint/run.py
+lint-all:
+	python3 tools/lint/run.py --all
+
+.PHONY: pilot pilot-check
+.PHONY: logic-pilot logic-pilot-check
+logic-pilot:
+	python3 tools/pilot/serve.py --logic
+logic-pilot-check:
+	python3 tools/pilot/serve.py --logic --check --staged
+
+pilot:
+	python3 tools/pilot/serve.py
+pilot-check:
+	python3 tools/pilot/serve.py --check --staged
+
+.PHONY: course-preview course-check course-content-check
+course-preview:
+	python3 tools/courses/serve.py
+course-content-check:
+	node tools/courses/check-foundations.mjs
+	python3 -B tools/courses/check-terminal.py
+	python3 -B tools/courses/check-loans.py
+	python3 -B tools/courses/bikes.py
+	node tools/courses/check-collections.mjs
+	node tools/courses/check-algorithm.mjs
+	node tools/courses/check-logic.mjs
+	node tools/courses/check-progress.mjs
+	node tools/courses/check-learning.mjs
+	node tools/courses/check.mjs
+course-check: course-content-check
+	python3 tools/courses/serve.py --check
+
+.PHONY: course-emulators
+course-emulators:
+	python3 tools/architecture/sql-connect/check.py --courses

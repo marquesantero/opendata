@@ -1,6 +1,38 @@
 # Open Data · Como o aluno encontra seu caminho
 
-Proposta de arquitetura da informação e de formação. O nome ainda é provisório. [Abrir o protótipo](navegacao.html) · [Mapa da formação](navegacao.html#/pt/map) · [Guia de linguagem](guia-editorial.md) · [Pesquisa e decisões](referencias.md) · [Acervo de notebooks](modulos.md)
+[Abrir o portal](navegacao.html) · [Mapa da formação](navegacao.html#/pt/map) · [Guia de linguagem](guia-editorial.md) · [Pesquisa e decisões](referencias.md) · [Acervo de notebooks](modulos.md)
+
+Use este guia para entender a navegação. A grade de cada área define objetivos e pré-requisitos. Os arquivos de aulas descrevem o que acontece na tela. O README indica os endereços públicos. O roadmap registra o que falta entregar, a arquitetura especifica o formato dos dados e o guia de operação explica como testar cada ambiente.
+
+## Como planejar a semana
+
+Na [grade](navegacao.html#/pt/grade), abra **Montar meu plano semanal**. O percurso até o primeiro relatório SQL segue os pré-requisitos de P03. Inclui a primeira área e a parte essencial de SQL. A formação essencial passa pelas 12 áreas e a completa acrescenta as oito aulas opcionais.
+
+Escolha quantas horas você tem. O plano usa a estimativa mais longa de cada atividade, respeita a ordem da grade e divide projetos maiores em partes. Algumas semanas têm tempo livre para revisar. Os atalhos de P03, P06, P09 e P12 levam à semana de conclusão prevista de cada projeto incluído. Você pode baixar o plano em Markdown e marcar as tarefas no seu próprio arquivo. O plano não contém dados de conta nem acompanha o progresso automaticamente.
+
+## Como praticar com outros dados
+
+Antes de avançar para a próxima aula, abra **Outro cenário** ou **Revisão do bloco** no projeto. Veja o que mudou na regra, faça a conta e escolha uma ação. Escreva uma frase que ajude outra pessoa a conferir a decisão. Use **Baixar CSV** para refazer a conta em uma planilha ou em código. Um campo vazio no arquivo corresponde ao traço da tabela.
+
+Há 12 amostras por projeto. **Outra amostra** troca os dados e a situação. Se estiver estudando em dupla, anote o projeto e o número da amostra para reproduzir o caso. Nos projetos de processamento e de segurança, vale comparar dois resultados iguais.
+
+- Em [P06](navegacao.html#/pt/grade/P06), compare as amostras 3 e 4. Nas duas, o saldo é zero. Em qual delas faltam informações para encerrar a análise?
+- Em [P09](navegacao.html#/pt/grade/P09), compare as amostras 2 e 3. O extrato confere nas duas. O parceiro pode receber o mesmo relatório?
+
+O portal verifica o valor e a ação. Quando ambos conferem, compare sua resposta com os exemplos **Parcial** e **Demonstrado**. Uma resposta completa aponta a evidência, explica a regra e mostra a próxima ação. O texto livre não recebe nota automática. Há sugestões de correção no guia **Para quem vai conduzir uma turma**, na grade.
+
+### Bibliotecas · quatro perguntas sobre o mesmo arquivo
+
+Em cada revisão do bloco, selecione **Bibliotecas · 261 linhas**. O CSV tem eventos de seis unidades fictícias. A tabela na tela mostra as seis primeiras linhas. Abra **Consultar as 261 linhas em SQL** para executar uma consulta na tabela `loans`. A edição do código é livre. Cada execução começa com os mesmos dados. A tela exibe até 20 linhas do resultado.
+
+1. [P03](navegacao.html#/pt/grade/P03) · Descubra por que uma retirada pode gerar três linhas.
+2. [P06](navegacao.html#/pt/grade/P06) · Reconstrua os empréstimos ativos após devoluções e reenvios fora de ordem.
+3. [P09](navegacao.html#/pt/grade/P09) · Aplique o threshold de leitores distintos por unidade antes de compartilhar as contagens.
+4. [P12](navegacao.html#/pt/grade/P12) · Confira se o painel pode ser publicado mesmo quando o total geral bate.
+
+Os rascunhos ficam na aba. Para guardar seu SQL, copie a consulta antes de fechar a sessão. Com uma conta, acertar a revisão de um desses quatro projetos agenda uma nova tentativa para três dias depois em **Meu aprendizado**. O backup da conta inclui a data da revisão. As consultas e justificativas ficam de fora. Visitantes podem fazer os mesmos desafios e recebem uma sugestão de quando repetir a atividade.
+
+Na [aula 09.05](navegacao.html#/pt/grade/09.05), avalie um pedido de exclusão em duas etapas. Aplique a política fictícia à campanha, à fatura e à base de testes. Depois simule o fim da disputa e identifique o que precisa mudar.
 
 ## Idiomas, moedas e datas
 
@@ -31,15 +63,17 @@ As cores dos três temas ficam em [temas.css](temas.css). Nas próximas aulas, u
 
 ## Primeiros passos com dados
 
-[A primeira aula](navegacao.html#/pt/grade/01.01) começa com duas compras na loja Farol. As seis aulas e o [projeto](navegacao.html#/pt/grade/P01) têm quatro partes cada, em português e inglês. As escolhas e a parte atual de cada aula ficam no navegador. A mensagem final é separada por idioma. A ficha em texto registra as respostas do aluno, que podem estar incompletas.
+[A primeira aula](navegacao.html#/pt/grade/01.01) começa com duas compras na loja Farol. As seis aulas e o projeto têm quatro partes cada. As escolhas da primeira área ficam na aba durante a sessão. Para guardar o que fez, baixe a ficha de respostas. Ela pode estar incompleta.
 
-Para testar sem servidor, abra o arquivo [navegacao.html](navegacao.html). A aula funciona sem login e sem instalar uma planilha. O armazenamento local pode ser restrito pelo navegador. Nesse caso, baixe a ficha antes de fechar ou recarregar a página.
+No portal público, você estuda como visitante. Guarde o link da aula para abri-la depois. Antes de fechar a aba, baixe os arquivos de que vai precisar. Se o navegador bloquear o armazenamento da sessão, baixe também antes de recarregar. A preferência de tema é independente do progresso.
 
 Os exemplos estão em [aulas](aulas/). Os pedidos vêm dos dois CSVs do caso. Se os dados mudarem, execute `python3 tools/dados_aula.py --write` e revise os enunciados. Para conferir a sincronização, use `python3 tools/dados_aula.py`. Execute `node tools/conferir_aulas.cjs` para validar as 28 partes nos dois idiomas, inclusive os cálculos, a classificação dos pedidos e a ficha do projeto.
 
 ## Programação e ferramentas
 
-A [oficina de Python](navegacao.html#/pt/grade/02.01) parte do caixa da loja e termina com [um validador](navegacao.html#/pt/grade/P02). São 24 práticas em Python e quatro etapas de simulação de Git. O roteiro de terminal é opcional. O editor funciona nos dois temas e salva os rascunhos localmente. No projeto, as três últimas etapas compartilham o mesmo programa. A revisão da mensagem para a equipe é humana.
+A [oficina de Python](navegacao.html#/pt/grade/02.01) vai do caixa da loja a [um validador](navegacao.html#/pt/grade/P02). A primeira aula funciona no navegador. Você também pode repetir a prática no terminal do computador. Os rascunhos ficam na aba. No projeto, as três últimas etapas compartilham o mesmo programa. A revisão da mensagem para a equipe é humana.
+
+Em Python e [SQL](navegacao.html#/pt/grade/03.01), **Começar do zero** abre um roteiro de seis e quatro exercícios, respectivamente. **Testar o que já sei** leva direto ao desafio final. A verificação orienta a escolha de onde começar. É possível ir direto à aula. O desafio inicial não substitui as verificações da aula.
 
 O [editor CodeMirror](https://codemirror.net/) é carregado ao abrir a primeira atividade de programação. A primeira execução carrega o [Pyodide](https://pyodide.org/en/stable/usage/webworker.html) local, cerca de 17 MB. Um worker executa o código em um iframe com origem isolada, sem acesso de rede para os programas. O interpretador recebe cópias dos arquivos da aula. A saída exibida tem limite de 16 mil caracteres e o tempo de execução é de sete segundos após o carregamento. Depois de cada tentativa, um novo interpretador pode ficar preparado por até 90 segundos. Evite colar informações pessoais ou código desconhecido. Os testes são formativos e não constituem um sistema antifraude.
 
@@ -224,13 +258,19 @@ Um material pode atender mais de uma área. O custo de falsos positivos pertence
 - **Na busca**, ordenar primeiro títulos e termos exatos, depois sinônimos e descrições. Distinguir conceito, prática, curso, módulo e tópico previsto. Uma busca como “a receita duplicou” precisa alcançar JOIN, cardinalidade e granularidade. Hoje há correspondência textual e aliases, sem interpretação semântica.
 - **Nos índices**, filtrar por área, nível, formato, ambiente e idioma quando houver opções suficientes. Mostrar títulos reais e contagem de resultados. Uma opção sem conteúdo entra no mapa editorial, nunca numa lista de atividades executáveis.
 - **Em Tecnologias**, distinguir linguagem, banco, mecanismo de processamento, ferramenta de orquestração e plataforma. Não multiplicar tópicos por fornecedor. Criar uma comparação apenas se houver entradas e critérios equivalentes.
-- **No acompanhamento futuro**, distinguir “abriu”, “praticou”, “resolveu sem ajuda” e “revisou em outro contexto”. Uma resposta certa isolada não demonstra domínio. O protótipo preserva a decisão durante a navegação na aba, sem histórico permanente de aluno.
+- **Em Meu aprendizado**, o visitante encontra a grade e o aviso de que seu progresso não fica salvo. Na prévia de contas, a leitura inicia o acompanhamento e as atividades registram a prática. As verificações indicam o que o aluno já conseguiu resolver. A capacidade de aplicar a ideia a outro problema precisa de uma avaliação separada.
 
 ## Contrato editorial e organização técnica
 
 Separar ID estável, versão, tipo, área principal, áreas relacionadas, resultado esperado, pré-requisitos, estimativa testada, formato, ambiente, idiomas, autores, fontes, revisão técnica e estado editorial. IDs relacionam os itens. Títulos e slugs são próprios de cada idioma. Uma trilha registra uma sequência de IDs, sem duplicar as páginas.
 
-Em produção, usar caminhos relativos à raiz do GitHub Pages como `pt/trilhas/eventos/`, `pt/laboratorio/reenvio/`, `pt/biblioteca/conceitos/idempotencia/` e `pt/tecnologias/python/`. O protótipo usa fragmentos de URL e preserva a página, a etapa, a área ou o módulo quando muda o idioma. Se faltar tradução no futuro, identificar o idioma do original e deixar a escolha com o leitor.
+A [navegação das 12 áreas](grade/navigation.js) segue a ordem da [grade](grade/ui.js). O último passo do projeto leva à área seguinte. P12 volta à grade. Essa ordem serve para quem prefere percorrer tudo. Os pré-requisitos continuam definindo os caminhos mais curtos, como o plano para chegar ao P03 sem precisar concluir Python.
+
+A grade oferece o percurso completo. A biblioteca serve para consultar um assunto. O [mapa de vínculos](grade/study.js) liga cada módulo de notebook a uma aula ou projeto. O caminho de volta usa o mesmo mapa e preserva o número original do módulo. Por exemplo, abra a [aula 02.01](navegacao.html#/pt/grade/02.01), procure os notebooks abaixo dos botões de navegação e siga o link para o [módulo 00 de ingestão](navegacao.html#/pt/ingest/m00). O índice destaca o módulo e oferece um link para rever a aula.
+
+**Links diretos e descoberta.** O [teste do catálogo](../tools/sql-web/check-catalog.mjs) percorre as 86 aulas e projetos em dois idiomas. Os 172 links usam fragmentos do mesmo endereço HTTP. O navegador ajusta título e descrição ao abrir a aula. Sem JavaScript, o HTML inicial tem um único título e uma prévia geral. A candidata continua fora dos índices de busca. Ainda falta medir como as pessoas reencontram e compartilham o material. Se a descoberta externa por aula se tornar prioridade, testar páginas estáticas bilíngues em uma área e preservar os links atuais.
+
+**Texto e marcação.** Na busca, no índice de módulos, nos links de retorno e no plano semanal, insira títulos e respostas com `textContent` ou nós do DOM. O SVG fixo da seta e os modelos de página são mantidos no código. Os modelos de navegação escapam os rótulos. Ao incluir uma nova fonte de dados, teste caracteres de marcação como texto nos dois idiomas.
 
 - [Mapa curricular](mapa.js) contém os 12 domínios e suas dependências. Uma relação de pré-requisito não deve criar ciclos.
 - [Percursos e exemplos](curriculo.js) reúne as sequências bilíngues, parte dos conceitos, exercícios e guias. O [protótipo](navegacao.html) conserva o exemplo visual e os primeiros casos.
@@ -244,6 +284,17 @@ Em produção, usar caminhos relativos à raiz do GitHub Pages como `pt/trilhas/
 3. **Diversificar implementações.** Usar uma mesma entrada para comparar duas ferramentas. Documentar o resultado equivalente e as diferenças de operação. Só então ampliar o catálogo de plataformas.
 
 Antes de avançar, pedir a um iniciante que encontre a primeira atividade, a um profissional que investigue “receita duplicada” e a alguém que use outra stack que encontre uma prática sem Databricks. Observar o primeiro clique, onde houve dúvida e se conseguem justificar uma decisão nova. São testes propostos. A validação em navegador não substitui essas sessões.
+
+### Praticar com pouco espaço ou memória
+
+No [Laboratório](navegacao.html#/pt/lab) e nos projetos P05 a P12, use **Uma bicicleta, duas cobranças?**. Dá para alternar entre os percursos durante a atividade sem perder a pergunta atual.
+
+- **No navegador** · A simulação lê quatro CSVs pequenos. Compare a viagem repetida, os dois extratos, o ciclo sem dados e uma correção atrasada. Você pode refazer a atividade e voltar uma etapa. O exercício não precisa carregar os motores de SQL ou de Python.
+- **Investigar uma execução gravada** · Abra o [projeto 07](navegacao.html#/pt/grade/P07/labs) para examinar a queda do líder da Giro ou a retomada do Porto. Os botões abrem os registros correspondentes.
+- **Com Python** · O [kit leve](field/light/PT.md) inclui as entradas e o código para refazer a comparação. A escrita, o rollback e a consulta usam SQLite em memória. As filas e o agendamento são simulados.
+- **Com servidores** · Veja os [requisitos](navegacao.html#/pt/grade/P07/servers) antes do download. O tamanho do ZIP representa o material de aula. A preparação dos serviços baixa os componentes à parte.
+
+A simulação é um treino. Para demonstrar execução local, guarde os comandos e a saída. Para demonstrar operação de um cluster, gere seu próprio relatório com o roteiro completo da etapa escolhida.
 
 ### Plantão na Giro · laboratório distribuído opcional
 

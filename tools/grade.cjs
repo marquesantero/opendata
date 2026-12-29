@@ -5,7 +5,7 @@ const vm=require('node:vm')
 const assert=require('node:assert/strict')
 const docs=resolve(__dirname,'../docs')
 const src=f=>read(resolve(docs,f),'utf8')
-const scripts=['mapa.js','grade/base.js',...readdirSync(resolve(docs,'grade')).filter(f=>/^\d\d-.*\.js$/.test(f)).sort().map(f=>'grade/'+f),'grade/edition.js','grade/ui.js','grade/study.js']
+const scripts=['mapa.js','curriculo.js','modulos.js','grade/base.js',...readdirSync(resolve(docs,'grade')).filter(f=>/^\d\d-.*\.js$/.test(f)).sort().map(f=>'grade/'+f),'grade/edition.js','grade/ui.js','grade/navigation.js','grade/study.js']
 const html=src('navegacao.html')
 let last=-1
 for(const f of scripts){
@@ -13,8 +13,8 @@ for(const f of scripts){
  assert(ix>last,'Ordem de scripts incorreta em '+f)
  last=ix
 }
-const {areas,phases,outline,sequence,caseNotes,method,environments,guidedLinks,progression,fieldCases,Edition,Study}=vm.runInNewContext(
- scripts.map(src).join('\n')+'\n;({areas:fields,phases,outline,sequence,caseNotes,method,environments,guidedLinks,progression,fieldCases,Edition,Study})')
+const {areas,phases,outline,sequence,caseNotes,method,environments,guidedLinks,progression,fieldCases,Edition,Study,tracks,modulesByCourse}=vm.runInNewContext(
+ scripts.map(src).join('\n')+'\n;({areas:fields,phases,outline,sequence,caseNotes,method,environments,guidedLinks,progression,fieldCases,Edition,Study,tracks,modulesByCourse})')
 const ids=new Map()
 const optional=new Set(Edition.extensions)
 assert.equal(Edition.version,'2026.12')
@@ -53,6 +53,25 @@ for(const {key,index,units,files} of outline){
   ids.set(u.id,u)
  })
 }
+// Check both ends of the links, including surplus mappings left by a removed module.
+assert.deepEqual(Object.keys(Study.companions).sort(),Object.keys(modulesByCourse).sort())
+for(const [course,{modules}] of Object.entries(modulesByCourse)){
+ const targets=Study.companions[course]
+ assert.equal(targets.length,modules.length,course)
+ for(const [i,[number,pt,en]] of modules.entries()){
+  const label=course+'/m'+number
+  assert.match(number,/^[0-9]+$/,label)
+  assert.equal(Number(number),i,label)
+  assert(pt.trim()&&en.trim(),label)
+  assert(ids.has(Study.companion(course,number)),label+' → '+targets[i])
+ }
+}
+assert.deepEqual(Object.keys(Study.short).sort(),Object.keys(tracks).sort())
+for(const [track,lessons] of Object.entries(Study.short)){
+ assert(lessons.length>0&&lessons.length===new Set(lessons).size,track)
+ for(const key of lessons)assert(ids.has(key),track+' → '+key)
+}
+console.log('Catálogo ·',Object.values(Study.companions).flat().length,'módulos ·',Object.keys(tracks).length,'trilhas')
 const reached=new Set()
 function visit(id){if(reached.has(id))return;reached.add(id);ids.get(id).requires.forEach(visit)}
 visit('P12')
@@ -64,6 +83,25 @@ for(const id of optional){
  assert(reached.has(current))
 }
 console.log('Minutos · essencial com projetos / completo',sums)
+for(const hours of [2,4,6,8])for(const track of ['sql','core','all']){
+ const {weeks,min,max}=Study.plan(track,hours)
+ const done=new Set()
+ let minutes=0
+ for(const week of weeks){
+  assert(week.used>0&&week.used<=hours*60)
+  assert.equal(week.used,week.items.reduce((m,x)=>m+x.minutes,0))
+  minutes+=week.used
+  for(const item of week.items){
+   assert(!done.has(item.id))
+   assert(ids.get(item.id).requires.every(key=>done.has(key)))
+   if(item.part===item.parts)done.add(item.id)
+  }
+ }
+ assert.equal(minutes,max)
+ assert.deepEqual([min,max],track==='sql'?[340,680]:track==='core'?sums.slice(0,2):sums.slice(2))
+ assert.equal(done.size,track==='sql'?13:track==='core'?78:86)
+ assert.equal([...done].at(-1),track==='sql'?'P03':'P12')
+}
 for(const [k,v] of Object.entries(guidedLinks)){
  assert(ids.has(k)&&[html,src('portal.js'),src('curriculo.js')].some(s=>s.includes("'"+v+"'")||s.includes(' '+v+':[')),k)
 }

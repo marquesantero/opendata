@@ -7,7 +7,14 @@ from pathlib import Path
 
 
 def run(connection, path, fail=False):
-    db = connection
+    with Path(path).open(encoding="utf-8-sig", newline="") as source:
+        rows = csv.reader(source)
+        if next(rows, []) != ["trip", "version", "state", "cents"]:
+            raise ValueError("header")
+        return apply_rows(connection, rows, fail)
+
+
+def apply_rows(db, rows, fail=False):
     db.executescript("""
     CREATE TABLE IF NOT EXISTS events (
         trip TEXT, version INTEGER, state TEXT, cents INTEGER,
@@ -20,10 +27,7 @@ def run(connection, path, fail=False):
       ) WHERE position = 1;
     """)
     inserted = 0
-    with db, Path(path).open(encoding="utf-8") as source:
-        rows = csv.reader(source)
-        if next(rows, []) != ["trip", "version", "state", "cents"]:
-            raise ValueError("header")
+    with db:
         for key, v, state, cents in rows:
             v, cents = int(v), int(cents)
             if not key or state not in ("CLOSED", "VOID") or cents < 0 or v < 1:

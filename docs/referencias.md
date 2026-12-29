@@ -1,6 +1,6 @@
 # Como os portais de aprendizagem orientam o aluno
 
-[Voltar à proposta de estrutura](estrutura.md)
+[Voltar à proposta de estrutura](estrutura.md) · [Como dez plataformas oferecem cursos e acompanham o progresso](oferta-de-cursos.md)
 
 A pesquisa separa alcance, desenho do produto e evidência pedagógica. As contagens são as divulgadas pelos responsáveis por cada iniciativa. Elas ajudam a escolher referências com uso real. Não permitem concluir que um menu causou o sucesso do portal ou que todos os inscritos aprenderam.
 

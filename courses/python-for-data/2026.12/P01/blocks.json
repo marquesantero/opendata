@@ -1,0 +1,133 @@
+{
+  "load": {
+    "type": "python",
+    "title": {
+      "pt": "Some as fichas e mostre a carga total",
+      "en": "Add the slips and display the total load"
+    },
+    "starter": "a = \"14\"\nb = \"5\"\nboxes = a + b\nprint(boxes)",
+    "expected": "19",
+    "hint": {
+      "pt": "Os textos precisam virar inteiros antes da soma.",
+      "en": "Turn the strings into integers before adding."
+    },
+    "feedback": {
+      "pt": "A carga é de 19 caixas. Vamos distribuir essas caixas entre as viagens.",
+      "en": "The load is 19 boxes. Now split them across trips."
+    }
+  },
+  "solve-load": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "Use boxes = int(a) + int(b).",
+      "en": "Use boxes = int(a) + int(b)."
+    }
+  },
+  "space": {
+    "type": "python",
+    "title": {
+      "pt": "Mostre viagens cheias e depois caixas restantes",
+      "en": "Print full trips followed by remaining boxes"
+    },
+    "starter": "boxes = 19\ncapacity = 6\nprint(boxes // capacity)\nprint(boxes // capacity)",
+    "expected": "3\n1",
+    "hint": {
+      "pt": "O primeiro print já conta viagens cheias. Que operação pode mostrar o que ficou no galpão depois dessas viagens?",
+      "en": "The first print already counts full trips. Which operation tells you what’s left in the warehouse after those trips?"
+    },
+    "feedback": {
+      "pt": "Três viagens cheias levam 18 caixas. Uma ainda espera no galpão.",
+      "en": "Three full trips move 18 boxes. One is still waiting at the warehouse."
+    }
+  },
+  "manifest": {
+    "type": "dataset",
+    "title": {
+      "pt": "Plano de viagem",
+      "en": "Trip plan"
+    },
+    "columns": [
+      "trip",
+      "boxes"
+    ],
+    "rows": [
+      [
+        1,
+        6
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas viagens a equipe precisa reservar no total?",
+      "en": "How many trips should the team schedule in total?"
+    },
+    "expected": 4,
+    "hint": {
+      "pt": "Inclua a viagem da caixa que sobrou.",
+      "en": "Include the trip for the remaining box."
+    },
+    "feedback": {
+      "pt": "A quarta viagem leva uma caixa. Ainda há lugar para outras cinco.",
+      "en": "The fourth trip carries one box. Five more would fit."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Com 18 caixas, vale somar uma viagem por precaução?",
+      "en": "With 18 boxes, should we always add a trip just in case?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Não, a sobra é zero.",
+          "en": "No, the remainder is zero."
+        },
+        "feedback": {
+          "pt": "Com 18 caixas, as três viagens saem cheias. Com 19, ainda fica uma caixa na base. É essa sobra que exige a quarta viagem.",
+          "en": "Three full loads take all 18 boxes. With 19, one box stays behind. That’s the reason for a fourth trip."
+        }
+      },
+      {
+        "label": {
+          "pt": "Sim, sempre.",
+          "en": "Yes, always."
+        },
+        "feedback": {
+          "pt": "A quarta viagem sairia vazia. Confira 18 % 6.",
+          "en": "The fourth trip would be empty. Check 18 % 6."
+        }
+      }
+    ]
+  },
+  "why": {
+    "type": "reveal",
+    "title": {
+      "pt": "Compare seu recado",
+      "en": "Compare your message"
+    },
+    "body": {
+      "pt": "Hoje temos 19 caixas. Reserve quatro viagens de até seis caixas. A última leva apenas uma. Se a carga cair para 18, bastam três viagens.",
+      "en": "We have 19 boxes today. Schedule four trips of up to six boxes each. Only one box goes on the last trip. If the load drops to 18, three trips will do."
+    }
+  }
+}

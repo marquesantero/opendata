@@ -1,0 +1,166 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Um teste importa a função. Deve imprimir o relatório do turno?",
+      "en": "A test imports the function. Should it print the shift report?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, importar só carrega definições.",
+          "en": "Yes, importing only loads definitions."
+        },
+        "feedback": {
+          "pt": "Na primeira importação o código no topo também roda.",
+          "en": "Top-level code runs on first import too."
+        }
+      },
+      {
+        "label": {
+          "pt": "Só quando o teste pedir.",
+          "en": "Only if the test requests it."
+        },
+        "feedback": {
+          "pt": "Manter o cálculo separado evita saídas inesperadas.",
+          "en": "Separating the calculation prevents unexpected output."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Na raiz do kit, python -m counter procura counter/__main__.py. Dentro dele, from .policy import trips usa o pacote atual. Abrir esse arquivo diretamente como script perde o contexto da importação relativa.",
+      "en": "From the kit root, python -m counter looks for counter/__main__.py. Inside it, from .policy import trips uses the current package. Running the file directly loses the context required for that relative import."
+    }
+  },
+  "entry": {
+    "type": "python",
+    "title": {
+      "pt": "Uma chamada no lugar certo",
+      "en": "A well-placed call"
+    },
+    "prompt": {
+      "pt": "Imprima o relatório apenas na execução direta. Preserve a função de cálculo.",
+      "en": "Print the report only on direct execution. Keep the calculation available."
+    },
+    "inputs": {
+      "pt": [
+        "direto",
+        "pessoas",
+        "lugares"
+      ],
+      "en": [
+        "direct",
+        "people",
+        "seats"
+      ]
+    },
+    "starter": {
+      "pt": "from math import ceil\n\ndef viagens(pessoas, lugares):\n    return ceil(pessoas / lugares)\n\ndef main():\n    print(\"Viagens\", viagens(pessoas, lugares))\n\nmain()",
+      "en": "from math import ceil\n\ndef trips(people, seats):\n    return ceil(people / seats)\n\ndef main():\n    print(\"Trips\", trips(people, seats))\n\nmain()"
+    },
+    "scenarios": [
+      {
+        "values": [
+          true,
+          11,
+          5
+        ],
+        "label": {
+          "pt": "Direto",
+          "en": "Direct"
+        },
+        "hint": {
+          "pt": "A primeira linha identifica o relatório.",
+          "en": "The first line labels the report."
+        },
+        "expected": {
+          "pt": "Viagens 3\n3",
+          "en": "Trips 3\n3"
+        }
+      },
+      {
+        "values": [
+          false,
+          11,
+          5
+        ],
+        "label": {
+          "pt": "Importado",
+          "en": "Imported"
+        },
+        "hint": {
+          "pt": "O teste imprime só o número.",
+          "en": "The check prints only the number."
+        },
+        "expected": {
+          "pt": "3",
+          "en": "3"
+        }
+      },
+      {
+        "values": [
+          false,
+          0,
+          5
+        ],
+        "label": {
+          "pt": "Importado sem fila",
+          "en": "Import with no queue"
+        },
+        "hint": {
+          "pt": "Zero continua sendo uma resposta.",
+          "en": "Zero is still a result."
+        },
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        }
+      },
+      {
+        "values": [
+          true,
+          4,
+          2
+        ],
+        "label": {
+          "pt": "Saída cheia",
+          "en": "Full boat"
+        },
+        "hint": {
+          "pt": "Confira o título e o número.",
+          "en": "Check the label and number."
+        },
+        "expected": {
+          "pt": "Viagens 2\n2",
+          "en": "Trips 2\n2"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Onde está a chamada solta?",
+      "en": "Where is the unconditional call?"
+    },
+    "hint": {
+      "pt": "A definição de main fica fora do if.",
+      "en": "Keep the definition of main outside the if."
+    },
+    "analogy": {
+      "pt": "O mesmo módulo pode servir a um relatório e a outro programa.",
+      "en": "One module can serve a report and another program."
+    },
+    "feedback": {
+      "pt": "Agora uma colega pode importar a função para testar outra reserva sem imprimir o relatório do turno. Execute o arquivo diretamente para comparar as duas saídas.",
+      "en": "A teammate can now import the function to test another booking without printing a shift report. Run the file directly and compare the outputs."
+    },
+    "preserve": true,
+    "probe": "entry"
+  }
+}

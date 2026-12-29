@@ -1,0 +1,154 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Quantas linhas existem em A seguido de uma quebra e B?",
+      "en": "How many lines are in A followed by a newline and B?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "B ocupa uma linha mesmo sem quebra no fim.",
+          "en": "B occupies a line even without a trailing newline."
+        }
+      },
+      {
+        "label": {
+          "pt": "1",
+          "en": "1"
+        },
+        "feedback": {
+          "pt": "Essa é a quantidade de separadores.",
+          "en": "That counts separators."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Um arquivo de zero bytes não produz linhas. Uma única quebra produz uma linha vazia. Conte as linhas antes de descartar as que ficam vazias com strip().",
+      "en": "A zero-byte file yields no lines. A single newline yields one blank line. Count lines before discarding those that are empty after strip()."
+    }
+  },
+  "lines": {
+    "type": "python",
+    "title": {
+      "pt": "Conte linhas e nomes",
+      "en": "Count lines and names"
+    },
+    "prompt": {
+      "pt": "Devolva a tupla (linhas, nomes) em uma passagem. Inclua linhas em branco na primeira contagem.",
+      "en": "Return (lines, names) in one pass. Include blank lines in the first count."
+    },
+    "inputs": {
+      "pt": [
+        "texto"
+      ],
+      "en": [
+        "text"
+      ]
+    },
+    "starter": {
+      "pt": "def contar(caminho):\n    return 0, 0",
+      "en": "def count(path):\n    return 0, 0"
+    },
+    "scenarios": [
+      {
+        "values": [
+          "Ana\nZoë"
+        ],
+        "label": {
+          "pt": "Sem quebra final",
+          "en": "No trailing newline"
+        },
+        "hint": {
+          "pt": "A última linha conta.",
+          "en": "Count the last line."
+        },
+        "expected": {
+          "pt": "(2, 2)",
+          "en": "(2, 2)"
+        }
+      },
+      {
+        "values": [
+          "A\r\n  \r\nB\r\n"
+        ],
+        "label": {
+          "pt": "CRLF",
+          "en": "CRLF"
+        },
+        "hint": {
+          "pt": "Há uma linha só com espaços.",
+          "en": "One line contains only spaces."
+        },
+        "expected": {
+          "pt": "(3, 2)",
+          "en": "(3, 2)"
+        }
+      },
+      {
+        "values": [
+          ""
+        ],
+        "label": {
+          "pt": "Zero bytes",
+          "en": "Zero bytes"
+        },
+        "hint": {
+          "pt": "Não há primeira volta.",
+          "en": "There is no first iteration."
+        },
+        "expected": {
+          "pt": "(0, 0)",
+          "en": "(0, 0)"
+        }
+      },
+      {
+        "values": [
+          "\n"
+        ],
+        "label": {
+          "pt": "Uma quebra",
+          "en": "One newline"
+        },
+        "hint": {
+          "pt": "Conte a linha mesmo sem nome.",
+          "en": "Count the line even without a name."
+        },
+        "expected": {
+          "pt": "(1, 0)",
+          "en": "(1, 0)"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Onde o segundo contador muda?",
+      "en": "Where does the second counter change?"
+    },
+    "hint": {
+      "pt": "Uma linha só com espaços conta como linha do arquivo. Depois de remover os espaços, ainda há um nome para contar? Confira em qual momento cada contador aumenta.",
+      "en": "A row of spaces is still a line in the file. Once you strip the spaces, is there a name left to count? Check when each counter advances."
+    },
+    "analogy": {
+      "pt": "Uma folha com dois campos em branco tem dois campos e zero respostas.",
+      "en": "A form with two blank fields has two fields and zero answers."
+    },
+    "feedback": {
+      "pt": "Agora dá para distinguir um arquivo vazio de um arquivo com uma linha em branco.",
+      "en": "You can now tell an empty file from one containing a blank line."
+    },
+    "preserve": true,
+    "probe": "lines"
+  }
+}

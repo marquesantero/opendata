@@ -42,6 +42,24 @@ def accounts(users, sql, call):
     for op, args in [('MyEnrollment',{}), ('Enroll',{}), ('Withdraw',{'enrolledAt':'2026-01-01T00:00:00Z'})]:
         call(password['idToken'],op,args,denied=True)
     rules = demo_policy(local_rules(users), 1)
+    # Only this isolated harness accepts the extended study summary.
+    marker = 'function valid(d) {'
+    legacy = '|| (d.schemaVersion == 2'
+    if rules.count(marker) != 1 or rules.count(legacy) != 1:
+        raise ValueError('Unexpected progress policy')
+    rules = rules.replace(marker, """function reviewTime(t) {
+        return t is int && t >= 0 && t <= 8640000000000000;
+      }
+      function continuation(c) {
+        return c is map && c.size() == 3 && c.bookmark is int
+          && c.bookmark >= 0 && c.bookmark <= 86
+          && c.flags is string && c.flags.matches('^[01]{430}$')
+          && c.due is map && c.due.size() == 4
+          && reviewTime(c.due.P03) && reviewTime(c.due.P06)
+          && reviewTime(c.due.P09) && reviewTime(c.due.P12);
+      }
+      function valid(d) {""").replace(legacy,
+            '|| (d.schemaVersion == 3 && d.size() == 7 && continuation(d.continuation))\n            ' + legacy)
     needle = 'hashing.sha256(uid).toHexString().lower() in ['
     assert rules.count(needle) == 1 and "'demo-opendataacademy'" in rules
     digest = hashlib.sha256(uid.encode()).hexdigest()

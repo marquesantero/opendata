@@ -1,0 +1,166 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "O que acontece ao chamar uma função que contém yield?",
+      "en": "What happens when you call a function containing yield?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Você recebe um gerador.",
+          "en": "You get a generator."
+        },
+        "feedback": {
+          "pt": "O corpo começa quando você pede o primeiro item.",
+          "en": "The body starts when you request the first item."
+        }
+      },
+      {
+        "label": {
+          "pt": "O primeiro pagamento sai imediatamente.",
+          "en": "The first payment comes out immediately."
+        },
+        "feedback": {
+          "pt": "Ainda falta pedir um valor com next ou for.",
+          "en": "You still need to request a value with next or for."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Com return, a função comum termina ao encontrar o primeiro valor. O painel espera um iterador e next falha. Com yield, a função pausa e continua do mesmo ponto quando você pede outro item.",
+      "en": "With return, the ordinary function finishes at the first value. The panel expects an iterator and next fails. With yield, the function pauses and resumes at the same spot when you request another item."
+    }
+  },
+  "sales": {
+    "type": "python",
+    "title": {
+      "pt": "Uma venda por vez",
+      "en": "One sale at a time"
+    },
+    "prompt": {
+      "pt": "Escreva um gerador que entregue cada valor positivo em ordem.",
+      "en": "Write a generator that yields each positive value in order."
+    },
+    "inputs": {
+      "pt": [
+        "valores"
+      ],
+      "en": [
+        "values"
+      ]
+    },
+    "starter": {
+      "pt": "def vendas(origem):\n    return list(origem)",
+      "en": "def sales(source):\n    return list(source)"
+    },
+    "scenarios": [
+      {
+        "values": [
+          [
+            3,
+            0,
+            2,
+            -1
+          ]
+        ],
+        "label": {
+          "pt": "Turno misto",
+          "en": "Mixed shift"
+        },
+        "hint": {
+          "pt": "Mantenha a ordem de chegada.",
+          "en": "Keep arrival order."
+        },
+        "expected": {
+          "pt": "3 [2]",
+          "en": "3 [2]"
+        }
+      },
+      {
+        "values": [
+          []
+        ],
+        "label": {
+          "pt": "Fila vazia",
+          "en": "Empty queue"
+        },
+        "hint": {
+          "pt": "A lista de saída fica vazia.",
+          "en": "The output list stays empty."
+        },
+        "expected": {
+          "pt": "None []",
+          "en": "None []"
+        }
+      },
+      {
+        "values": [
+          [
+            0,
+            -1
+          ]
+        ],
+        "label": {
+          "pt": "Sem pagamentos",
+          "en": "No payments"
+        },
+        "hint": {
+          "pt": "Zero não indica pagamento.",
+          "en": "Zero is not a payment."
+        },
+        "expected": {
+          "pt": "None []",
+          "en": "None []"
+        }
+      },
+      {
+        "values": [
+          [
+            4,
+            4,
+            1
+          ]
+        ],
+        "label": {
+          "pt": "Valores iguais",
+          "en": "Equal amounts"
+        },
+        "hint": {
+          "pt": "Dois valores iguais podem ser duas compras.",
+          "en": "Equal amounts can be separate purchases."
+        },
+        "expected": {
+          "pt": "4 [4, 1]",
+          "en": "4 [4, 1]"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quando a função deve pausar?",
+      "en": "When should the function pause?"
+    },
+    "hint": {
+      "pt": "Se a próxima linha for um cancelamento, o caixa deve receber algum valor? Confira se a linha com yield só é alcançada quando há uma venda.",
+      "en": "If the next entry is a cancellation, should the cashier receive anything? Check whether execution reaches yield only for a sale."
+    },
+    "analogy": {
+      "pt": "Um gerador de pares pode usar if n % 2 == 0 antes de yield n.",
+      "en": "An even number generator can check if n % 2 == 0 before yield n."
+    },
+    "feedback": {
+      "pt": "A primeira venda e as restantes saíram em ordem. Acompanhe a pausa no primeiro yield.",
+      "en": "The first sale and the remaining sales came out in order. Find the pause at the first yield."
+    },
+    "preserve": true,
+    "probe": "sales"
+  }
+}

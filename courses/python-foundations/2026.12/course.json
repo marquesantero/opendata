@@ -1,0 +1,1057 @@
+{
+  "schema": 2,
+  "id": "python-foundations",
+  "edition": "2026.12",
+  "status": "published",
+  "title": {
+    "pt": "Python — Fundamentos da linguagem",
+    "en": "Python Fundamentals"
+  },
+  "goal": {
+    "pt": "Comece na bilheteria da ilha, aprenda a investigar erros e teste suas próprias regras. No projeto final, entregue um programa de empréstimos que outra pessoa possa executar e adaptar.",
+    "en": "Start at the island ticket office, learn to investigate errors and test your own rules. For the final project, deliver a library loan program someone else can run and adapt."
+  },
+  "prerequisites": {
+    "pt": "Se você já consegue descrever uma sequência de decisões, faça o diagnóstico. Se precisar praticar, retome o projeto P04 de Lógica. Você pode fazer as primeiras aulas no navegador, sem instalar Python.",
+    "en": "If you can describe a sequence of decisions, try the starting exercise. For practice, revisit project P04 in Programming Logic. You can take these lessons in your browser without installing Python."
+  },
+  "minutes": 2760,
+  "units": [
+    {
+      "id": "01.01",
+      "title": {
+        "pt": "Antes do primeiro programa",
+        "en": "Before your first program"
+      },
+      "minutes": 20,
+      "guided": true,
+      "status": "published",
+      "requires": [],
+      "criteria": {
+        "pt": "Prever uma decisão e explicar por que a equipe não chamou o último grupo.",
+        "en": "Predict a decision and explain why the crew never called the last group."
+      }
+    },
+    {
+      "id": "01.02",
+      "title": {
+        "pt": "O que aparece na tela?",
+        "en": "What appears on screen?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.01"
+      ],
+      "criteria": {
+        "pt": "Distinguir um cálculo de uma instrução que exibe o resultado.",
+        "en": "Distinguish a calculation from an instruction that displays its result."
+      }
+    },
+    {
+      "id": "01.03",
+      "title": {
+        "pt": "Quando o saldo muda",
+        "en": "When the balance changes"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.02"
+      ],
+      "criteria": {
+        "pt": "Acompanhar o valor antes e depois de uma atribuição.",
+        "en": "Track a value before and after assignment."
+      }
+    },
+    {
+      "id": "01.04",
+      "title": {
+        "pt": "Por onde começo a corrigir?",
+        "en": "Where do I start debugging?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.03"
+      ],
+      "criteria": {
+        "pt": "Localizar um erro de escrita e outro de nome e explicar a diferença.",
+        "en": "Locate a syntax error and a name error and explain the difference."
+      }
+    },
+    {
+      "id": "02.01",
+      "title": {
+        "pt": "O mesmo número, dois tipos",
+        "en": "One number, two types"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "01.04"
+      ],
+      "criteria": {
+        "pt": "Identificar int e float e prever o tipo do resultado de uma divisão.",
+        "en": "Recognize int and float and predict the result type of division."
+      }
+    },
+    {
+      "id": "02.02",
+      "title": {
+        "pt": "O código 007 virou 7",
+        "en": "When 007 becomes 7"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.01"
+      ],
+      "criteria": {
+        "pt": "Converter uma quantidade e preservar um identificador como texto.",
+        "en": "Convert a quantity while keeping an identifier as text."
+      }
+    },
+    {
+      "id": "02.03",
+      "title": {
+        "pt": "Zero, vazio ou ausente?",
+        "en": "Zero, empty or missing?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.02"
+      ],
+      "criteria": {
+        "pt": "Distinguir 0, texto vazio e None usando perguntas explícitas.",
+        "en": "Distinguish 0, an empty string and None with explicit checks."
+      }
+    },
+    {
+      "id": "02.04",
+      "title": {
+        "pt": "Um recibo sem quantidade",
+        "en": "A receipt with no quantity"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.03"
+      ],
+      "criteria": {
+        "pt": "Separar um campo em branco de uma venda válida de valor zero.",
+        "en": "Tell a blank quantity apart from a valid zero amount."
+      }
+    },
+    {
+      "id": "03.01",
+      "title": {
+        "pt": "Qual pergunta vem primeiro?",
+        "en": "Which question comes first?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "02.04"
+      ],
+      "criteria": {
+        "pt": "Ordenar condições e incluir o caso em que o grupo cabe exatamente.",
+        "en": "Order the conditions and handle a group that fits exactly."
+      }
+    },
+    {
+      "id": "03.02",
+      "title": {
+        "pt": "Uma volta por grupo",
+        "en": "One pass per group"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.01"
+      ],
+      "criteria": {
+        "pt": "Percorrer uma lista com for e separar quantidade de grupos de quantidade de pessoas.",
+        "en": "Loop over a list with for and distinguish group counts from passenger counts."
+      }
+    },
+    {
+      "id": "03.03",
+      "title": {
+        "pt": "Por que a fila não anda?",
+        "en": "Why is the line stuck?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.02"
+      ],
+      "criteria": {
+        "pt": "Corrigir um while sem avanço e respeitar o limite do último índice.",
+        "en": "Repair a stalled while loop and respect the last valid index."
+      }
+    },
+    {
+      "id": "03.04",
+      "title": {
+        "pt": "Pular um grupo ou parar a fila?",
+        "en": "Skip a group or stop the line?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.03"
+      ],
+      "criteria": {
+        "pt": "Distinguir continue de break e identificar a última chamada.",
+        "en": "Distinguish continue from break and identify the last call."
+      }
+    },
+    {
+      "id": "P03",
+      "title": {
+        "pt": "Projeto · A última travessia",
+        "en": "Project · The last crossing"
+      },
+      "minutes": 75,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "03.04"
+      ],
+      "criteria": {
+        "pt": "Escrever o programa do zero, validar chamadas e saldos e justificar uma mudança de política.",
+        "en": "Write the program from scratch, verify calls and balances and explain a policy change."
+      }
+    },
+    {
+      "id": "04.01",
+      "title": {
+        "pt": "Quem está na próxima saída?",
+        "en": "Who is on the next sailing?"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P03"
+      ],
+      "criteria": {
+        "pt": "Separar um trecho da fila e explicar qual posição ficou de fora.",
+        "en": "Slice a queue and explain which position was left out."
+      }
+    },
+    {
+      "id": "04.02",
+      "title": {
+        "pt": "Em qual fila o bilhete vai aparecer?",
+        "en": "Which queue will show the new ticket?"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "04.01"
+      ],
+      "criteria": {
+        "pt": "Identificar dois nomes para a mesma lista e criar uma cópia independente.",
+        "en": "Identify two names for one list and create an independent copy."
+      }
+    },
+    {
+      "id": "04.03",
+      "title": {
+        "pt": "Uma cópia dentro da outra",
+        "en": "A copy inside a copy"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "04.02"
+      ],
+      "criteria": {
+        "pt": "Isolar uma alteração em uma lista de grupos.",
+        "en": "Isolate an edit to a list of groups."
+      }
+    },
+    {
+      "id": "04.04",
+      "title": {
+        "pt": "Quatro formas de guardar os bilhetes",
+        "en": "Four ways to store tickets"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "04.03"
+      ],
+      "criteria": {
+        "pt": "Escolher a coleção pela pergunta e somar quantidades por código.",
+        "en": "Choose a collection for the question and total quantities by code."
+      }
+    },
+    {
+      "id": "04.05",
+      "title": {
+        "pt": "Um catálogo sem duplicatas",
+        "en": "A catalog without duplicates"
+      },
+      "minutes": 80,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "04.04"
+      ],
+      "criteria": {
+        "pt": "Preservar a primeira ocorrência e listar cada repetição posterior.",
+        "en": "Keep first occurrences in order and record every later repeat."
+      }
+    },
+    {
+      "id": "05.01",
+      "title": {
+        "pt": "Quem recebe a resposta?",
+        "en": "Who gets the answer?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "04.05"
+      ],
+      "criteria": {
+        "pt": "Devolver um valor e combinar argumentos posicionais e nomeados.",
+        "en": "Return a value and combine positional and keyword arguments."
+      }
+    },
+    {
+      "id": "05.02",
+      "title": {
+        "pt": "O mesmo nome em dois lugares",
+        "en": "One name in two places"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "05.01"
+      ],
+      "criteria": {
+        "pt": "Localizar um nome no escopo certo e acompanhar chamadas aninhadas.",
+        "en": "Locate a name in the right scope and follow nested calls."
+      }
+    },
+    {
+      "id": "05.03",
+      "title": {
+        "pt": "Um turno herdou a fila do outro",
+        "en": "One shift inherited another’s queue"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "05.02"
+      ],
+      "criteria": {
+        "pt": "Evitar estado compartilhado acidental e respeitar uma lista recebida.",
+        "en": "Avoid accidental shared state and honor a supplied list."
+      }
+    },
+    {
+      "id": "05.04",
+      "title": {
+        "pt": "A regra também pode ser um argumento",
+        "en": "A rule can be an argument"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "05.03"
+      ],
+      "criteria": {
+        "pt": "Receber uma função e aplicá-la a cada grupo sem alterar a entrada.",
+        "en": "Accept a function and apply it to each group without changing the input."
+      }
+    },
+    {
+      "id": "P05",
+      "title": {
+        "pt": "Projeto · Reservas para três travessias",
+        "en": "Project · Bookings for three crossings"
+      },
+      "minutes": 70,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "05.04"
+      ],
+      "criteria": {
+        "pt": "Entregar uma função que aceite políticas diferentes, conserve a fila e reproduza o saldo.",
+        "en": "Deliver a function that accepts different policies, preserves the queue and reproduces the balance."
+      }
+    },
+    {
+      "id": "06.01",
+      "title": {
+        "pt": "Por onde começar a ler o erro?",
+        "en": "Where do you start reading an error?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P05"
+      ],
+      "criteria": {
+        "pt": "Seguir a pilha até a conversão que falhou e corrigir a causa.",
+        "en": "Follow a stack to a failed conversion and correct the cause."
+      }
+    },
+    {
+      "id": "06.02",
+      "title": {
+        "pt": "Reduza o caso até sobrar a causa",
+        "en": "Reduce the case to its cause"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "06.01"
+      ],
+      "criteria": {
+        "pt": "Separar chave ausente de saldo zero com um exemplo mínimo.",
+        "en": "Distinguish a missing key from zero with a minimal example."
+      }
+    },
+    {
+      "id": "06.03",
+      "title": {
+        "pt": "Qual falha cabe tratar aqui?",
+        "en": "Which failure belongs here?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "06.02"
+      ],
+      "criteria": {
+        "pt": "Recuperar um ValueError e deixar um TypeError chegar ao chamador.",
+        "en": "Recover from ValueError and let TypeError reach the caller."
+      }
+    },
+    {
+      "id": "06.04",
+      "title": {
+        "pt": "Qual linha precisa de correção?",
+        "en": "Which row needs fixing?"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "06.03"
+      ],
+      "criteria": {
+        "pt": "Validar uma pré-condição, continuar o lote e relatar a linha sem expor dados.",
+        "en": "Validate a precondition, continue the batch and report the row without exposing data."
+      }
+    },
+    {
+      "id": "07.01",
+      "title": {
+        "pt": "Onde ficou o arquivo?",
+        "en": "Where did the file go?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "06.04"
+      ],
+      "criteria": {
+        "pt": "Montar um caminho relativo e separar pasta, nome e extensão.",
+        "en": "Build a relative path and identify its parent, name and suffix."
+      }
+    },
+    {
+      "id": "07.02",
+      "title": {
+        "pt": "O acento virou dois bytes",
+        "en": "One letter, two bytes"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "07.01"
+      ],
+      "criteria": {
+        "pt": "Medir texto e bytes em UTF-8 e verificar a decodificação.",
+        "en": "Measure text and UTF-8 bytes and verify decoding."
+      }
+    },
+    {
+      "id": "07.03",
+      "title": {
+        "pt": "O último nome sumiu",
+        "en": "The last name went missing"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "07.02"
+      ],
+      "criteria": {
+        "pt": "Ler com with, fechar o recurso e contar linhas sem depender da quebra final.",
+        "en": "Use with, close the stream and count lines even without a final newline."
+      }
+    },
+    {
+      "id": "07.04",
+      "title": {
+        "pt": "Uma vírgula no sobrenome",
+        "en": "A comma in the surname"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "07.03"
+      ],
+      "criteria": {
+        "pt": "Ler registros CSV com aspas, quebras internas e códigos com zeros.",
+        "en": "Read quoted CSV records, embedded newlines and zero-padded IDs."
+      }
+    },
+    {
+      "id": "07.05",
+      "title": {
+        "pt": "O que voltou do JSON?",
+        "en": "What came back from JSON?"
+      },
+      "minutes": 65,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "07.04"
+      ],
+      "criteria": {
+        "pt": "Gravar, reabrir e comparar os registros com a origem.",
+        "en": "Write, reopen and compare records with their source."
+      }
+    },
+    {
+      "id": "08.01",
+      "title": {
+        "pt": "Preciso guardar todos os valores?",
+        "en": "Do I need to keep every value?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "07.05"
+      ],
+      "criteria": {
+        "pt": "Filtrar com uma compreensão e distinguir tamanho da saída e memória adicional.",
+        "en": "Filter with a comprehension and distinguish output size from extra memory."
+      }
+    },
+    {
+      "id": "08.02",
+      "title": {
+        "pt": "Por que a segunda leitura veio vazia?",
+        "en": "Why was the second read empty?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "08.01"
+      ],
+      "criteria": {
+        "pt": "Usar iter, next e um valor padrão para demonstrar consumo único.",
+        "en": "Use iter, next and a default to demonstrate single-pass consumption."
+      }
+    },
+    {
+      "id": "08.03",
+      "title": {
+        "pt": "Pause depois de cada venda",
+        "en": "Pause after each sale"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "08.02"
+      ],
+      "criteria": {
+        "pt": "Produzir valores com yield e retomar uma função geradora.",
+        "en": "Yield values and resume a generator function."
+      }
+    },
+    {
+      "id": "08.04",
+      "title": {
+        "pt": "O último lote ficou no balcão",
+        "en": "The last batch stayed behind"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "08.03"
+      ],
+      "criteria": {
+        "pt": "Produzir lotes independentes e conservar a sobra final.",
+        "en": "Yield independent batches and keep the final partial batch."
+      }
+    },
+    {
+      "id": "P08",
+      "title": {
+        "pt": "Projeto · Pare na última venda pedida",
+        "en": "Project · Stop at the last requested sale"
+      },
+      "minutes": 80,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "08.04"
+      ],
+      "criteria": {
+        "pt": "Ler um fluxo uma única vez e demonstrar que a leitura para no limite pedido.",
+        "en": "Read a stream once and prove it stops at the requested limit."
+      }
+    },
+    {
+      "id": "09.01",
+      "title": {
+        "pt": "Onde o Python procura um módulo?",
+        "en": "Where does Python look for a module?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P08"
+      ],
+      "criteria": {
+        "pt": "Corrigir uma importação e distinguir módulo e pacote.",
+        "en": "Repair an import and distinguish modules from packages."
+      }
+    },
+    {
+      "id": "09.02",
+      "title": {
+        "pt": "Importar sem imprimir",
+        "en": "Import without printing"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "09.01"
+      ],
+      "criteria": {
+        "pt": "Separar o ponto de entrada da função importável.",
+        "en": "Separate the entry point from an importable function."
+      }
+    },
+    {
+      "id": "09.03",
+      "title": {
+        "pt": "Qual Python está rodando?",
+        "en": "Which Python is running?"
+      },
+      "minutes": 65,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "09.02"
+      ],
+      "criteria": {
+        "pt": "Criar um venv e identificar seu intérprete e versão.",
+        "en": "Create a venv and identify its interpreter and version."
+      }
+    },
+    {
+      "id": "09.04",
+      "title": {
+        "pt": "Outra pessoa consegue repetir?",
+        "en": "Can someone else reproduce the run?"
+      },
+      "minutes": 80,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "09.03"
+      ],
+      "criteria": {
+        "pt": "Instalar uma versão local, executar o pacote e registrar o ambiente em pasta limpa.",
+        "en": "Install a local version, run the package and record the environment in a clean folder."
+      }
+    },
+    {
+      "id": "10.01",
+      "title": {
+        "pt": "Ainda há exemplares na estante?",
+        "en": "Are there any copies left?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "09.04"
+      ],
+      "criteria": {
+        "pt": "Calcular a disponibilidade sem alterar os dados do balcão.",
+        "en": "Compute availability without changing the desk records."
+      }
+    },
+    {
+      "id": "10.02",
+      "title": {
+        "pt": "Dois campos que ninguém deveria trocar",
+        "en": "Two fields that should stay put"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "10.01"
+      ],
+      "criteria": {
+        "pt": "Criar um registro imutável com dataclass e preservar códigos como texto.",
+        "en": "Create a frozen dataclass and keep IDs as text."
+      }
+    },
+    {
+      "id": "10.03",
+      "title": {
+        "pt": "Uma estante não pode emprestar pela outra",
+        "en": "One shelf cannot lend for another"
+      },
+      "minutes": 80,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "10.02"
+      ],
+      "criteria": {
+        "pt": "Proteger o saldo e manter instâncias independentes.",
+        "en": "Guard a balance and keep instances independent."
+      }
+    },
+    {
+      "id": "10.04",
+      "title": {
+        "pt": "Uma política para cada balcão",
+        "en": "A policy for each desk"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "10.03"
+      ],
+      "criteria": {
+        "pt": "Trocar uma função de decisão sem alterar a operação.",
+        "en": "Swap a decision function without changing the operation."
+      }
+    },
+    {
+      "id": "11.01",
+      "title": {
+        "pt": "Quando a biblioteca deve recusar a renovação?",
+        "en": "When should the library refuse a renewal?"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "10.04"
+      ],
+      "criteria": {
+        "pt": "Verificar várias combinações com uma tabela de casos.",
+        "en": "Check several combinations with one table of cases."
+      }
+    },
+    {
+      "id": "11.02",
+      "title": {
+        "pt": "Seu teste percebe uma regra quebrada?",
+        "en": "Can your test spot a broken rule?"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "11.01"
+      ],
+      "criteria": {
+        "pt": "Escrever asserções que aceitem a regra correta e detectem duas falhas.",
+        "en": "Write assertions that accept the correct rule and expose two faults."
+      }
+    },
+    {
+      "id": "11.03",
+      "title": {
+        "pt": "Um teste que funciona amanhã",
+        "en": "A test that still works tomorrow"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "11.02"
+      ],
+      "criteria": {
+        "pt": "Receber o relógio como função e calcular prazos em datas fixas.",
+        "en": "Inject a clock function and calculate deadlines on fixed dates."
+      }
+    },
+    {
+      "id": "11.04",
+      "title": {
+        "pt": "E se o arquivo nem chegou?",
+        "en": "What if the file never arrived?"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "11.03"
+      ],
+      "criteria": {
+        "pt": "Isolar testes em pasta temporária e distinguir ausência de arquivo vazio.",
+        "en": "Isolate file tests in a temporary folder and distinguish missing from empty."
+      }
+    },
+    {
+      "id": "11.05",
+      "title": {
+        "pt": "O que o plantão precisa saber?",
+        "en": "What does the next shift need to know?"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "11.04"
+      ],
+      "criteria": {
+        "pt": "Registrar a posição do erro com logging e evitar identificadores pessoais.",
+        "en": "Log the position of an error without personal identifiers."
+      }
+    },
+    {
+      "id": "12.01",
+      "title": {
+        "pt": "Um arquivo para o próximo turno",
+        "en": "A file for the next shift"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "11.05"
+      ],
+      "criteria": {
+        "pt": "Entregar pares de código e ação sem perder a ordem do CSV.",
+        "en": "Yield pairs of IDs and actions in CSV order."
+      }
+    },
+    {
+      "id": "12.02",
+      "title": {
+        "pt": "Zero renovações ainda é um empréstimo",
+        "en": "Zero renewals still means a loan"
+      },
+      "minutes": 55,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "12.01"
+      ],
+      "criteria": {
+        "pt": "Decidir uma operação sem confundir ausência com zero.",
+        "en": "Decide a transaction without confusing zero with absence."
+      }
+    },
+    {
+      "id": "12.03",
+      "title": {
+        "pt": "O arquivo que a próxima equipe vai ler",
+        "en": "The file the next shift will read"
+      },
+      "minutes": 45,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "12.02"
+      ],
+      "criteria": {
+        "pt": "Gravar um relatório JSON com saldo por exemplar e posições recusadas.",
+        "en": "Write a JSON report with active loans by copy and rejected positions."
+      }
+    },
+    {
+      "id": "P12",
+      "title": {
+        "pt": "Projeto final · A biblioteca fecha às seis",
+        "en": "Final project · The library closes at six"
+      },
+      "minutes": 105,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "12.03"
+      ],
+      "criteria": {
+        "pt": "Entregar um processador de empréstimos com política substituível, exemplos e testes reproduzíveis.",
+        "en": "Deliver a loan processor with a replaceable policy, examples and reproducible tests."
+      }
+    },
+    {
+      "id": "12.04",
+      "title": {
+        "pt": "Diagnóstico de saída · A primeira remessa",
+        "en": "Exit check · The first shipment"
+      },
+      "minutes": 50,
+      "guided": true,
+      "status": "published",
+      "requires": [
+        "P12"
+      ],
+      "criteria": {
+        "pt": "Transferir leitura incremental, validação e testes para um arquivo novo.",
+        "en": "Apply incremental reading, validation and testing to a new file."
+      }
+    }
+  ],
+  "authors": [
+    "Open Data"
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "resources": [],
+  "chapters": [
+    {
+      "code": "F01",
+      "start": "01.01",
+      "title": {
+        "pt": "Ler um programa",
+        "en": "Reading a program"
+      }
+    },
+    {
+      "code": "F02",
+      "start": "02.01",
+      "title": {
+        "pt": "Valores e nomes",
+        "en": "Values and names"
+      }
+    },
+    {
+      "code": "F03",
+      "start": "03.01",
+      "title": {
+        "pt": "Decisões e laços",
+        "en": "Decisions and loops"
+      }
+    },
+    {
+      "code": "F04",
+      "start": "04.01",
+      "title": {
+        "pt": "Coleções e referências",
+        "en": "Collections and references"
+      }
+    },
+    {
+      "code": "F05",
+      "start": "05.01",
+      "title": {
+        "pt": "Funções e escopo",
+        "en": "Functions and scope"
+      }
+    },
+    {
+      "code": "F06",
+      "start": "06.01",
+      "title": {
+        "pt": "Falhas e diagnóstico",
+        "en": "Failures and debugging"
+      }
+    },
+    {
+      "code": "F07",
+      "start": "07.01",
+      "title": {
+        "pt": "Arquivos de texto",
+        "en": "Text files"
+      }
+    },
+    {
+      "code": "F08",
+      "start": "08.01",
+      "title": {
+        "pt": "Iteração e memória",
+        "en": "Iteration and memory"
+      }
+    },
+    {
+      "code": "F09",
+      "start": "09.01",
+      "title": {
+        "pt": "Módulos e ambiente",
+        "en": "Modules and environments"
+      }
+    },
+    {
+      "code": "F10",
+      "start": "10.01",
+      "title": {
+        "pt": "Objetos e regras",
+        "en": "Objects and rules"
+      }
+    },
+    {
+      "code": "F11",
+      "start": "11.01",
+      "title": {
+        "pt": "Testes e manutenção",
+        "en": "Testing and maintenance"
+      }
+    },
+    {
+      "code": "F12",
+      "start": "12.01",
+      "title": {
+        "pt": "Empréstimos na biblioteca",
+        "en": "Library loans"
+      }
+    }
+  ]
+}

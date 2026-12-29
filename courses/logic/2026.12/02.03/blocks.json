@@ -1,0 +1,199 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas vezes a segunda regra será consultada em uma fila de cinco grupos?",
+      "en": "How many times will the second rule be checked for five groups?"
+    },
+    "expected": 0,
+    "hint": {
+      "pt": "Há algum caso em que “sempre” seja falso?",
+      "en": "Can “always” ever be false?"
+    },
+    "feedback": {
+      "pt": "A segunda regra é inalcançável. Ela está escrita, mas nunca chega a ser executada.",
+      "en": "The second rule is unreachable. It is written down but never runs."
+    }
+  },
+  "crossing": {
+    "type": "logic",
+    "title": {
+      "pt": "Dê prioridade ao bilhete",
+      "en": "Check tickets first"
+    },
+    "mode": "edit",
+    "policy": "tickets",
+    "sample": {
+      "capacity": 5,
+      "groups": [
+        [
+          2,
+          false
+        ],
+        [
+          4,
+          true
+        ],
+        [
+          1,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "fits",
+        "board"
+      ],
+      [
+        "missing",
+        "wait"
+      ]
+    ],
+    "cases": [
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 5,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            5,
+            true
+          ],
+          [
+            2,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 2,
+        "groups": []
+      },
+      {
+        "capacity": 4,
+        "groups": [
+          [
+            1,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            1,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 3,
+        "groups": [
+          [
+            5,
+            false
+          ],
+          [
+            3,
+            true
+          ]
+        ]
+      },
+      {
+        "capacity": 6,
+        "groups": [
+          [
+            4,
+            true
+          ],
+          [
+            2,
+            false
+          ],
+          [
+            3,
+            true
+          ],
+          [
+            2,
+            true
+          ]
+        ]
+      }
+    ],
+    "hint": {
+      "pt": "Imagine que o primeiro grupo caiba no barco, mas esteja sem bilhete. Qual regra dá a primeira resposta nesse caso? Alguma outra regra ainda será consultada?",
+      "en": "Suppose the first group fits but has no tickets. Which rule gives the first answer? Will the crew check any other rule after that?"
+    },
+    "feedback": {
+      "pt": "A equipe já consegue recusar quem está sem bilhete antes de conferir as vagas. O que aconteceria se a primeira regra aceitasse todo grupo que coubesse?",
+      "en": "The crew can now turn away groups without tickets before checking seats. What would happen if the first rule admitted every group that fit?"
+    }
+  },
+  "steps": {
+    "type": "order",
+    "title": {
+      "pt": "Ordene as regras usando a primeira que se aplicar.",
+      "en": "Order the rules using first-match priority."
+    },
+    "items": [
+      {
+        "pt": "Se tiver convite, liberar a entrada",
+        "en": "If invited, admit for free"
+      },
+      {
+        "pt": "Se for estudante, cobrar meia",
+        "en": "If a student, charge half"
+      },
+      {
+        "pt": "Nos demais casos, cobrar inteira",
+        "en": "Otherwise charge full price"
+      }
+    ],
+    "hint": {
+      "pt": "Confira o estudante com convite. A primeira regra verdadeira encerra a decisão.",
+      "en": "Check the invited student. The first true condition settles the decision."
+    },
+    "feedback": {
+      "pt": "O estudante com convite entra de graça porque a equipe já resolveu o caso na primeira pergunta. Só paga o valor integral quem não tem convite nem é estudante.",
+      "en": "An invitation settles the student’s case on the first question. Full price applies only to someone who has neither an invitation nor a student discount."
+    }
+  }
+}

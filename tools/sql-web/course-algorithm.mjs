@@ -1,0 +1,180 @@
+import {chooseTheme} from './choose-theme.mjs'
+// The blank project is built entirely with keyboard-accessible UI controls.
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {chromium} from 'playwright-core'
+
+const base=process.argv[2],course='logic/2026.12/'
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
+const p=await browser.newPage({reducedMotion:'reduce'})
+p.setDefaultTimeout(6500)
+const errors=[]
+p.on('pageerror',e=>errors.push(e.message))
+await p.route('**/*',r=>{
+  const url=r.request().url()
+  if(/^https?:/.test(url)&&(!url.startsWith(base)||url.includes('runtime.js'))){errors.push(url);return r.abort()}
+  return r.continue()
+})
+const go=async(lang,unit)=>{
+  await p.goto(base+'#/'+lang+'/'+course+unit+'/step-2')
+  await p.waitForSelector('main:not([aria-busy]) .algorithm')
+}
+const click=sel=>p.locator(sel).click()
+const line=i=>'[data-line="'+i+'"]'
+const branch=(i,part=1)=>line(i)+' + .algoBody > .algoSection:nth-of-type('+part+')'
+const root='.algoCode > .algoSection'
+const add=(selector,value)=>p.selectOption(selector+' > .algoAdd',value)
+const set=(i,value,n=0)=>p.locator(line(i)+' select').nth(n).selectOption(value)
+const result=async answer=>{
+  await click('.algoEnd')
+  assert.equal(await p.innerText('.algoMemory div:last-child dd'),String(answer))
+}
+const verify=async count=>{
+  await click('.algoVerify')
+  await p.waitForSelector('.algoCheck .right')
+  assert((await p.innerText('.algoCheck .right')).includes(String(count)))
+}
+const pick=async name=>{
+  await p.click('.studyTrigger')
+  await p.click('[data-person='+name+']')
+  await p.waitForSelector('.studyTrigger:text("'+name+'")')
+}
+const saved=()=>p.waitForSelector('.studySignal:text("Salvo neste navegador")')
+const audit=async()=>{
+  const violations=await p.evaluate(async()=>(await axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa']}}))
+    .violations.map(v=>[v.id,v.nodes.slice(0,2).map(n=>[n.target,n.failureSummary])]))
+  assert.deepEqual(violations,[],JSON.stringify(violations))
+}
+const fit=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url())
+try{
+  for(const lang of ['pt','en']){
+    await p.goto('about:blank')
+    await p.setViewportSize({width:lang==='pt'?1120:320,height:870})
+    await go(lang,'05.01')
+    await click('.algoStep')
+    await click('.algoStep')
+    await p.waitForSelector('.problemStep')
+    await set(1,'one',1)
+    await result(1)
+    await click('.locker:first-child')
+    await result(0)
+    await verify(510)
+    await go(lang,'05.02')
+    await click('.algoEnd')
+    assert.match(await p.innerText('.problemStep'),/passo 2|step 2/)
+    await click('.algoHistory summary')
+    await click('.algoHistory tbody tr:nth-child(3) button')
+    assert.equal(await p.inputValue('.algoScrub input'),'2')
+    await p.locator('.algoScrub input').press('Home')
+    assert.equal(await p.inputValue('.algoScrub input'),'0')
+    await set(5,'next',1)
+    await result(3)
+    await verify(510)
+    await go(lang,'05.03')
+    await click('.algoEnd')
+    assert.match(await p.innerText('.problemStep'),/120/)
+    await click('.algoVerify')
+    await click('.algoTests button')
+    await p.waitForSelector('.problemStep')
+    await click('.lockerConfig button')
+    await add(branch(3),'set')
+    await set(6,'next',1)
+    await result(4)
+    await verify(510)
+    await go(lang,'05.04')
+    await result(2)
+    await click('.algoVerify')
+    await p.waitForSelector('.algoCheck .retry')
+    await set(6,'zero',1)
+    await result(3)
+    await verify(2040)
+    await fit()
+    await go(lang,'P05')
+    assert.equal(await p.locator('.algoLine').count(),0)
+    if(lang==='pt')await pick('Lia')
+    await add(root,'set')
+    await add(root,'set')
+    await set(2,'run')
+    await set(2,'zero',1)
+    await add(root,'while')
+    await add(branch(3),'if')
+    await add(branch(4),'set')
+    await set(5,'run')
+    await set(5,'more',1)
+    await add(branch(4,2),'set')
+    await set(6,'run')
+    await set(6,'zero',1)
+    await add(branch(3),'if')
+    await set(7,'enough')
+    await add(branch(7),'return')
+    await set(8,'start')
+    await add(branch(3),'set')
+    await set(9,'next',1)
+    await add(root,'return')
+    await click(line(1)+' .lineTools button:nth-child(2)')
+    assert.equal(await p.inputValue(line(1)+' select'),'run')
+    await click('.algoUndo')
+    await click('.algoRedo')
+    await click(line(2)+' .lineTools button:first-child')
+    await click(line(3)+' .lineTools button:last-child')
+    assert.equal(await p.locator('.algoLine').count(),3)
+    await click('.algoUndo')
+    assert.equal(await p.locator('.algoLine').count(),10)
+    await fit()
+    await click('.tryRow')
+    await p.waitForFunction(()=>Number(document.querySelector('.algoScrub input').value)>0)
+    await click('.algoPlay')
+    const paused=await p.inputValue('.algoScrub input')
+    await p.waitForTimeout(1050)
+    assert.equal(await p.inputValue('.algoScrub input'),paused)
+    if(lang==='pt'){
+      await saved()
+      await p.reload()
+      await pick('Lia')
+      await p.waitForSelector(line(10))
+      assert.equal(await p.inputValue('.algoScrub input'),paused)
+    }
+    await result(3)
+    assert.equal(await p.locator('.locker.assigned').count(),3)
+    await click('.reserve')
+    await p.locator('.lockerConfig select').last().selectOption('2')
+    await result(7)
+    await click('.reserve')
+    await result(0)
+    assert.equal(await p.locator('.locker.vacant').count(),1)
+    assert(!await p.isVisible('.reserve'))
+    await verify(2040)
+    if(lang==='pt'){
+      await saved()
+      await p.reload()
+      await pick('Lia')
+      await p.waitForSelector(line(10))
+      assert.equal(await p.locator('.locker.vacant').count(),1)
+      assert.equal(await p.locator('.lockerConfig select').last().inputValue(),'2')
+      await p.evaluate(readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8'))
+      await click('.algoHistory summary')
+      for(const theme of ['dark','pink','light']){
+        await chooseTheme(p,theme)
+        for(const width of [320,1130]){
+          await p.setViewportSize({width,height:820})
+          await fit()
+          await audit()
+        }
+      }
+      await pick('Rui')
+      await p.waitForSelector('.algoAdd')
+      assert.equal(await p.locator('.algoLine').count(),0)
+      await pick('Lia')
+      await p.waitForSelector(line(10))
+      await p.goto(base+'#/pt/lab/'+course+'P05-lockers')
+      await p.waitForSelector('.solo .algoAdd')
+      await add(root,'return')
+      await click('.algoVerify')
+      await p.waitForSelector('.solo .retry')
+      await go('pt','P05')
+      await p.waitForSelector(line(10))
+    }
+  }
+  assert.deepEqual(errors,[])
+  console.log('Algorithm editor · PT/EN, 5 tasks, playback, history, reservations 3/7/0, draft isolation, axe, 3 themes OK')
+}finally{await browser.close()}

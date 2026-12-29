@@ -1,0 +1,127 @@
+{
+  "balance": {
+    "type": "number",
+    "title": {
+      "pt": "Quantos lugares restam logo antes de chamar C?",
+      "en": "How many seats are left just before C is called?"
+    },
+    "expected": 2,
+    "hint": {
+      "pt": "Desconte apenas quem embarcou. B está sem bilhete.",
+      "en": "Subtract only the people who boarded. B has no tickets."
+    },
+    "feedback": {
+      "pt": "A ocupou quatro lugares. Ninguém de B embarcou.",
+      "en": "A took four seats. Nobody from B boarded."
+    }
+  },
+  "dock": {
+    "type": "logic",
+    "title": {
+      "pt": "A fila da manhã",
+      "en": "The morning line"
+    },
+    "mode": "trace",
+    "policy": "queue",
+    "sample": {
+      "capacity": 6,
+      "groups": [
+        [
+          4,
+          true
+        ],
+        [
+          3,
+          false
+        ],
+        [
+          3,
+          true
+        ],
+        [
+          2,
+          true
+        ]
+      ]
+    },
+    "rules": [
+      [
+        "missing",
+        "wait"
+      ],
+      [
+        "fits",
+        "board"
+      ],
+      [
+        "always",
+        "close"
+      ]
+    ],
+    "cases": [],
+    "hint": {
+      "pt": "Confira primeiro quem tem bilhete. Em qual chamada a equipe precisa comparar o tamanho do grupo com os lugares que ainda restam?",
+      "en": "Check the tickets first. At which call does the crew need to compare the group size with the seats still available?"
+    },
+    "feedback": {
+      "pt": "Depois que A embarca, B fica de fora por falta de bilhete. C tem bilhete, mas não cabe. O que impede a equipe de chamar D para ocupar as vagas?",
+      "en": "A boards. B has no tickets. C has tickets, but there aren’t enough seats left. Which rule keeps the crew from calling D to fill those seats?"
+    }
+  },
+  "stop": {
+    "type": "choice",
+    "title": {
+      "pt": "Por que D ficou no cais?",
+      "en": "Why did D stay on the dock?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Só restava um lugar.",
+          "en": "There was only one seat left."
+        },
+        "feedback": {
+          "pt": "Apenas A embarcou. Volte à linha de C e confira o saldo.",
+          "en": "Only A boarded. Go back to C and check the balance."
+        }
+      },
+      {
+        "label": {
+          "pt": "A chamada terminou em C.",
+          "en": "Boarding stopped at C."
+        },
+        "feedback": {
+          "pt": "D caberia, mas a equipe já tinha encerrado a fila.",
+          "en": "D would have fit, but the crew had stopped calling groups."
+        }
+      },
+      {
+        "label": {
+          "pt": "B encerrou a fila.",
+          "en": "B stopped the line."
+        },
+        "feedback": {
+          "pt": "Sem bilhete, B é pulado. A equipe ainda chama C.",
+          "en": "B has no tickets, so the crew skips B and still calls C."
+        }
+      }
+    ]
+  },
+  "transfer": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas pessoas viajam com essa mudança?",
+      "en": "How many people travel under the new rule?"
+    },
+    "expected": 6,
+    "hint": {
+      "pt": "Quem poderia usar os dois lugares restantes?",
+      "en": "Who could use the two remaining seats?"
+    },
+    "feedback": {
+      "pt": "A e D viajam. Essa pequena mudança decide se o programa continua ou termina.",
+      "en": "A and D travel. That small change determines whether the program continues or stops."
+    }
+  }
+}

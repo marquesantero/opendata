@@ -1,0 +1,171 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Há cem viagens distintas distribuídas entre maio e junho. Com um arquivo por mês, quantos arquivos serão criados?",
+      "en": "A hundred distinct trips span May and June. How many files will you create if you write one per month?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "100",
+          "en": "100"
+        },
+        "feedback": {
+          "pt": "Cem é a quantidade de viagens distintas. Que valores diferentes aparecem na coluna usada para criar as pastas?",
+          "en": "One hundred counts distinct trips. Which distinct values appear in the column used to create folders?"
+        }
+      },
+      {
+        "label": {
+          "pt": "1",
+          "en": "1"
+        },
+        "feedback": {
+          "pt": "Uma única gravação pode escrever em mais de uma pasta. Quantas pastas mensais ela precisa abrir?",
+          "en": "One write can create files in multiple folders. How many monthly folders will it need?"
+        }
+      },
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "A chave escolhida define o agrupamento. Em produção uma partição pode conter vários arquivos.",
+          "en": "The key controls grouping. In production one partition can contain several files."
+        }
+      }
+    ],
+    "correct": 2
+  },
+  "bike-files": {
+    "type": "python",
+    "title": {
+      "pt": "Mil pastas para mil viagens?",
+      "en": "A thousand folders for a thousand trips?"
+    },
+    "prompt": {
+      "pt": "Quantos arquivos você criaria se separasse as viagens por mês? E se usasse o ID da viagem?",
+      "en": "How many files would you write if you grouped trips by month? What if you used the trip ID instead?"
+    },
+    "inputs": {
+      "pt": [
+        "rows"
+      ],
+      "en": [
+        "rows"
+      ]
+    },
+    "starter": {
+      "pt": "print(len({m for m,t in rows}), len({t for m,t in rows}))",
+      "en": "print(len({m for m,t in rows}), len({t for m,t in rows}))"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Repetição",
+          "en": "Replay"
+        },
+        "values": [
+          [
+            [
+              "05",
+              "a"
+            ],
+            [
+              "05",
+              "a"
+            ],
+            [
+              "05",
+              "b"
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "1 2",
+          "en": "1 2"
+        },
+        "hint": {
+          "pt": "O par de maio com a viagem a aparece duas vezes. Risque a cópia e reconte cada coluna.",
+          "en": "The May record for trip a appears twice. Cross out the copy and count each column again."
+        }
+      },
+      {
+        "label": {
+          "pt": "Dois meses",
+          "en": "Two months"
+        },
+        "values": [
+          [
+            [
+              "05",
+              "a"
+            ],
+            [
+              "05",
+              "b"
+            ],
+            [
+              "06",
+              "c"
+            ]
+          ]
+        ],
+        "expected": {
+          "pt": "2 3",
+          "en": "2 3"
+        },
+        "hint": {
+          "pt": "Duas viagens compartilham maio. Faça uma lista de meses e outra de IDs antes de contar.",
+          "en": "Two trips share May. List months and trip IDs separately before counting."
+        }
+      },
+      {
+        "label": {
+          "pt": "Vazio",
+          "en": "Empty"
+        },
+        "values": [
+          []
+        ],
+        "expected": {
+          "pt": "0 0",
+          "en": "0 0"
+        },
+        "hint": {
+          "pt": "Sem registros, nenhuma chave apareceu. Lembre de mostrar as contagens das duas estratégias.",
+          "en": "No records means no keys appeared. Remember to show counts for both strategies."
+        }
+      }
+    ],
+    "question": {
+      "pt": "Se uma linha chegar duas vezes, em quantas pastas novas ela vai entrar?",
+      "en": "If a row arrives twice, how many new folders will it need?"
+    },
+    "hint": {
+      "pt": "Marque a primeira vez que cada mês aparece. Faça o mesmo para os IDs. Quando uma viagem se repete, qual das duas contagens deve aumentar?",
+      "en": "Mark the first appearance of each month, then do the same for trip IDs. If the same trip row appears again, which count should go up?"
+    },
+    "analogy": {
+      "pt": "A, A e B precisam de duas pastas.",
+      "en": "A, A and B need two folders."
+    },
+    "feedback": {
+      "pt": "Você mediu o efeito de escolher outra chave. Agora confira no kit quantos arquivos a gravação realmente criou.",
+      "en": "You measured the effect of changing keys. Now check how many files the writer actually created in the kit."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Para consultas mensais, o mês costuma facilitar a seleção. Arquivos minúsculos pagam metadados repetidos. Em uma amostra pequena, a compressão pode aumentar o tamanho.",
+      "en": "Monthly queries benefit from month selection. Tiny files repeat metadata. On a small sample compression can increase size."
+    }
+  }
+}

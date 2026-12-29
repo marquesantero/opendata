@@ -1,0 +1,230 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Para filtrar saldo zero, dá para ignorar bikes durante a leitura?",
+      "en": "Can the scan skip bikes when filtering for zero stock?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Sim, só aparece o código na saída.",
+          "en": "Yes, the output only lists codes."
+        },
+        "feedback": {
+          "pt": "Imagine duas linhas da mesma estação, uma com zero e outra com três bicicletas. Sem bikes, como decidir qual passa?",
+          "en": "Imagine two rows for the same station, one with zero bikes and one with three. Without bikes, how would you pick the matching row?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Não, o filtro usa essa coluna.",
+          "en": "No, the predicate needs it."
+        },
+        "feedback": {
+          "pt": "Uma coluna usada no filtro pode desaparecer da saída e ainda ser necessária durante a leitura.",
+          "en": "A filter column can disappear from the result and still be needed during scanning."
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-plan": {
+    "type": "python",
+    "title": {
+      "pt": "O filtro chegou à leitura?",
+      "en": "Did the filter reach the scan?"
+    },
+    "prompt": {
+      "pt": "Liste as estações que registraram saldo zero no mês escolhido. Quais colunas você precisa ler para decidir?",
+      "en": "Which stations reported zero bikes in the selected month? Which columns do you need to read to find out?"
+    },
+    "inputs": {
+      "pt": [
+        "rows",
+        "month"
+      ],
+      "en": [
+        "rows",
+        "month"
+      ]
+    },
+    "starter": {
+      "pt": "print(rows)",
+      "en": "print(rows)"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Junho",
+          "en": "June"
+        },
+        "values": [
+          [
+            [
+              "06",
+              "B",
+              0,
+              "x"
+            ],
+            [
+              "06",
+              "A",
+              0,
+              "y"
+            ],
+            [
+              "05",
+              "Z",
+              0,
+              "z"
+            ]
+          ],
+          "06"
+        ],
+        "expected": {
+          "pt": "['A', 'B']",
+          "en": "['A', 'B']"
+        },
+        "hint": {
+          "pt": "Z também tem saldo zero. Confira o mês dessa linha e a ordem dos códigos que sobraram.",
+          "en": "Z has zero bikes too. Check its month and the order of the remaining IDs."
+        }
+      },
+      {
+        "label": {
+          "pt": "Nulo",
+          "en": "Null"
+        },
+        "values": [
+          [
+            [
+              "06",
+              "A",
+              null,
+              "x"
+            ]
+          ],
+          "06"
+        ],
+        "expected": {
+          "pt": "[]",
+          "en": "[]"
+        },
+        "hint": {
+          "pt": "Uma leitura ausente também faz um teste de valor lógico falhar. Compare explicitamente com o saldo procurado.",
+          "en": "A missing reading also tests as false. Compare the reading explicitly with the count you want."
+        }
+      },
+      {
+        "label": {
+          "pt": "Repetição",
+          "en": "Replay"
+        },
+        "values": [
+          [
+            [
+              "05",
+              "A",
+              0,
+              "x"
+            ],
+            [
+              "05",
+              "A",
+              0,
+              "x"
+            ]
+          ],
+          "05"
+        ],
+        "expected": {
+          "pt": "['A']",
+          "en": "['A']"
+        },
+        "hint": {
+          "pt": "Duas observações da mesma estação passaram pelo filtro. Quantas estações a equipe precisa visitar?",
+          "en": "Two observations from the same station passed the filter. How many stations does the team need to visit?"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Quais colunas você precisa ler para decidir e qual delas precisa mostrar?",
+      "en": "Which columns do you need to make the decision, and which one do you need to show?"
+    },
+    "hint": {
+      "pt": "Teste uma estação com saldo 0 e outra com None. Seu filtro distingue as duas? O que acontece se a mesma estação registrar saldo zero duas vezes?",
+      "en": "Try a station with 0 bikes and one with None. Does your filter tell them apart? What if the same station reports zero twice?"
+    },
+    "analogy": {
+      "pt": "Selecionar o nome no fim não elimina a necessidade de ler o mês.",
+      "en": "Selecting a name at the end still requires reading the month."
+    },
+    "feedback": {
+      "pt": "O resultado contém os códigos que atendem aos dois filtros, sem repetições. Confira no plano quais colunas o leitor usou.",
+      "en": "The result lists each ID matching both filters once. Check the plan to see which columns the reader used."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "O filtro usa month e bikes. A saída usa station. O leitor pode dispensar trip e note. O kit encontra apenas B, pois A não enviou leitura. No primeiro caso do navegador, A enviou zero e também entra na lista. Para estimar a economia de tempo, meça as duas consultas com o mesmo arquivo.",
+      "en": "The filter uses month and bikes. The result uses station. The reader can skip trip and note. The kit finds only B because A sent no reading. In the first browser case, A reported zero and belongs on the list too. To estimate time saved, measure both queries on the same file."
+    }
+  },
+  "june": {
+    "type": "lens",
+    "title": {
+      "pt": "Quais colunas você pode esconder?",
+      "en": "Which columns can you hide?"
+    },
+    "headers": [
+      {
+        "pt": "Mês",
+        "en": "Month"
+      },
+      {
+        "pt": "Estação",
+        "en": "Station"
+      },
+      {
+        "pt": "Bicicletas",
+        "en": "Bikes"
+      },
+      {
+        "pt": "Nota",
+        "en": "Note"
+      }
+    ],
+    "rows": [
+      [
+        "06",
+        "B",
+        0,
+        "x"
+      ],
+      [
+        "06",
+        "A",
+        0,
+        "y"
+      ],
+      [
+        "05",
+        "Z",
+        0,
+        "z"
+      ],
+      [
+        "06",
+        "C",
+        null,
+        "w"
+      ]
+    ]
+  }
+}

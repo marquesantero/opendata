@@ -1,0 +1,151 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Às 03h00 UTC do dia 2, qual dia começa em UTC−3?",
+      "en": "At 03:00 UTC on the 2nd, which day starts in UTC−3?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Dia 1.",
+          "en": "The 1st."
+        },
+        "feedback": {
+          "pt": "Volte três horas a partir das 03h. Ao chegar exatamente à meia-noite, confira a data no calendário.",
+          "en": "Count back three hours from 3 AM. At exactly midnight, check the calendar date."
+        }
+      },
+      {
+        "label": {
+          "pt": "Dia 2.",
+          "en": "The 2nd."
+        },
+        "feedback": {
+          "pt": "À meia-noite começa um novo dia na estação. Se você também incluísse esse instante no dia anterior, em quantos relatórios a viagem apareceria?",
+          "en": "Midnight starts a new day at the station. If you also included that instant in the previous day, how many reports would count the trip?"
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-cut": {
+    "type": "python",
+    "title": {
+      "pt": "Qual é o dia dessa viagem?",
+      "en": "Which day owns the trip?"
+    },
+    "prompt": {
+      "pt": "Quais viagens entram no relatório do dia pelo relógio da estação?",
+      "en": "Which trips belong in the daily report if you use the station’s local time?"
+    },
+    "inputs": {
+      "pt": [
+        "times",
+        "offset",
+        "day"
+      ],
+      "en": [
+        "times",
+        "offset",
+        "day"
+      ]
+    },
+    "starter": {
+      "pt": "from datetime import datetime, timezone, timedelta\nzone = timezone(timedelta(hours=offset))\nprint(sum(datetime.fromisoformat(t).date().isoformat() == day for t in times))",
+      "en": "from datetime import datetime, timezone, timedelta\nzone = timezone(timedelta(hours=offset))\nprint(sum(datetime.fromisoformat(t).date().isoformat() == day for t in times))"
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Virada",
+          "en": "Midnight"
+        },
+        "values": [
+          [
+            "2026-05-02T02:59+00:00",
+            "2026-05-02T03:00+00:00"
+          ],
+          -3,
+          "2026-05-01"
+        ],
+        "expected": {
+          "pt": "1",
+          "en": "1"
+        },
+        "hint": {
+          "pt": "Os instantes estão separados por um minuto. Escreva a hora local de cada lado da meia-noite.",
+          "en": "The timestamps are a minute apart. Write down the local time on either side of midnight."
+        }
+      },
+      {
+        "label": {
+          "pt": "Leste",
+          "en": "East"
+        },
+        "values": [
+          [
+            "2026-05-01T23:10+00:00",
+            "2026-05-02T04:00+02:00"
+          ],
+          2,
+          "2026-05-02"
+        ],
+        "expected": {
+          "pt": "2",
+          "en": "2"
+        },
+        "hint": {
+          "pt": "O segundo horário já vem com +02:00. Confira se você aplicou o deslocamento duas vezes.",
+          "en": "The second timestamp already has a +02:00 offset. Did you apply it twice?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Sem viagens",
+          "en": "No trips"
+        },
+        "values": [
+          [],
+          0,
+          "2026-05-02"
+        ],
+        "expected": {
+          "pt": "0",
+          "en": "0"
+        },
+        "hint": {
+          "pt": "Comece com o total que você mostraria antes de ler a primeira viagem.",
+          "en": "Start with the count you would show before reading the first trip."
+        }
+      }
+    ],
+    "question": {
+      "pt": "O que se perde se você extrair a data antes de mudar de fuso?",
+      "en": "What information do you lose if you take the date before changing time zones?"
+    },
+    "hint": {
+      "pt": "Compare a data que fromisoformat leu com a data do mesmo instante após astimezone(zone). Em qual dessas duas etapas já vale o relógio da estação?",
+      "en": "Compare the date read by fromisoformat with the date of the same instant after astimezone(zone). Which one uses the station’s clock?"
+    },
+    "analogy": {
+      "pt": "00h30 em UTC+2 equivale a 22h30 UTC da véspera.",
+      "en": "00:30 at UTC+2 is 22:30 UTC the previous day."
+    },
+    "feedback": {
+      "pt": "Seu recorte acompanha a meia-noite da estação mesmo quando a origem registra outro fuso.",
+      "en": "Your daily count follows midnight at the station even when the source uses a different time zone."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Use o nome da zona da estação e suas regras históricas. O estoque conta bicicletas disponíveis. Separe horários sem fuso até a origem esclarecer o relógio. Vamos testar a hora repetida no kit de D06.",
+      "en": "Use the station’s time zone name and its historical rules. Stock counts available bikes. Set aside timestamps with no offset until the source clarifies the clock. We will test the repeated hour in the D06 kit."
+    }
+  }
+}

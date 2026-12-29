@@ -1,0 +1,104 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Com seis registros e 42 na primeira posição, quantas leituras da lista faz a busca direta por 42?",
+      "en": "With six records and 42 in the first position, how many list reads does a direct search for 42 take?"
+    },
+    "expected": 1,
+    "hint": {
+      "pt": "Pare assim que o encontrar.",
+      "en": "Stop as soon as you find it."
+    },
+    "feedback": {
+      "pt": "Você encontrou o código logo na primeira leitura. Se essa fosse a única consulta do turno, valeria a pena ler as seis etiquetas antes de responder?",
+      "en": "The very first scan found the code. If that were the shift’s only request, would you want to read all six labels before answering?"
+    }
+  },
+  "shelf": {
+    "type": "collection",
+    "mode": "compare",
+    "title": {
+      "pt": "Duas maneiras de atender aos mesmos pedidos",
+      "en": "Two ways to handle the same requests"
+    },
+    "codes": [
+      42,
+      17,
+      35,
+      17,
+      58,
+      26
+    ],
+    "queries": [
+      42,
+      17,
+      99
+    ],
+    "hint": {
+      "pt": "Conte até o primeiro acerto em cada busca, incluindo todas as posições quando o pedido estiver ausente.",
+      "en": "Count up to the first hit in each search and include all positions for a missing request."
+    },
+    "feedback": {
+      "pt": "A busca direta lê 1 + 2 + 6 registros. A outra estratégia lê seis para criar cinco fichas, depois faz três consultas ao índice.",
+      "en": "Direct search reads 1 + 2 + 6 records. The other strategy reads six to build five cards and then makes three index lookups."
+    }
+  },
+  "again": {
+    "type": "number",
+    "title": {
+      "pt": "Com quatro pedidos de 99, quantas leituras da lista a busca direta faz a mais que a criação do índice?",
+      "en": "For four requests for 99, how many more list reads does direct search take than building the index?"
+    },
+    "expected": 18,
+    "hint": {
+      "pt": "O código 99 aparece na lista? Conte as etiquetas lidas em uma busca sem sucesso. Quantas vezes você repete esse trabalho em quatro buscas? E para criar o índice?",
+      "en": "Is code 99 on the list? Count the labels you read in one unsuccessful search. How many times do you do that work for four searches? What about building the index?"
+    },
+    "feedback": {
+      "pt": "São 24 leituras contra seis. Ainda há quatro consultas ao índice. Se a lista mudar, precisamos também atualizar as fichas.",
+      "en": "That is 24 reads versus six. There are still four index lookups. If the list changes, the cards need updating too."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Quando a decisão pode mudar",
+      "en": "When the decision can change"
+    },
+    "body": {
+      "pt": "Se a equipe souber os pedidos com antecedência, pode procurá-los juntos em uma passagem. Se puder guardar a resposta anterior, pode evitar refazer a mesma busca. O resultado de 24 leituras vale para a estratégia que recomeça a cada pedido.",
+      "en": "If the team knows the requests in advance, it can look for them together in one pass. If it keeps earlier answers, it can skip repeated searches. The 24 reads apply to the strategy that restarts for every request."
+    }
+  },
+  "choose": {
+    "type": "choice",
+    "correct": 1,
+    "title": {
+      "pt": "A cada minuto chega uma lista nova com 500 registros. Há só um pedido por lista e o código costuma aparecer nas primeiras posições. Qual estratégia você testaria primeiro para economizar leituras?",
+      "en": "A fresh list of 500 entries arrives every minute. There is one request per list, usually matching one of the first entries. Which strategy would you try first to save list reads?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "Preparar um índice completo a cada troca.",
+          "en": "Build a full index on every update."
+        },
+        "feedback": {
+          "pt": "O preparo exige ler 500 registros. Neste turno só haveria uma consulta antes da troca.",
+          "en": "Building it takes 500 reads. There would be just one lookup before the list changes."
+        }
+      },
+      {
+        "label": {
+          "pt": "Começar pela primeira etiqueta e parar no primeiro acerto.",
+          "en": "Start at the first label and stop at the first match."
+        },
+        "feedback": {
+          "pt": "Mesmo se o código estiver ausente, a busca direta lê no máximo os mesmos 500 registros necessários para montar o índice. Se houver muitos pedidos por lista, vale refazer a comparação.",
+          "en": "Even when the code is missing, direct search reads at most the same 500 entries needed to build an index. With many requests per list, compare the strategies again."
+        }
+      }
+    ]
+  }
+}

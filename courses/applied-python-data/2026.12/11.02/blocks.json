@@ -1,0 +1,178 @@
+{
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "A página de índice 0 foi confirmada. O processo caiu ao ler a de índice 1. De qual índice você retoma?",
+      "en": "Page 0 was committed. The process crashed while reading page 1. Which page index should you resume from?"
+    },
+    "options": [
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "feedback": {
+          "pt": "Ao pular para 2, onde entraria o valor da página 1, que ainda não foi confirmada?",
+          "en": "If you skip to 2, what happens to the value on page 1, which was never confirmed?"
+        }
+      },
+      {
+        "label": {
+          "pt": "1",
+          "en": "1"
+        },
+        "feedback": {
+          "pt": "A página temporária ainda não faz parte dos dados confirmados.",
+          "en": "The staged page is not yet part of committed data."
+        }
+      },
+      {
+        "label": {
+          "pt": "0",
+          "en": "0"
+        },
+        "feedback": {
+          "pt": "A página de índice 0 já foi confirmada. Qual é a primeira que ainda precisa de trabalho?",
+          "en": "Page 0 was already committed. Which page still needs work first?"
+        }
+      }
+    ],
+    "correct": 1
+  },
+  "bike-commit": {
+    "type": "python",
+    "title": {
+      "pt": "Gravou, mas confirmou?",
+      "en": "Written or committed?"
+    },
+    "prompt": {
+      "pt": "A coleta parou no meio de uma página. De onde você pode retomar sem somar o mesmo valor duas vezes?",
+      "en": "The run stopped before a page was committed. Where can you resume without adding the same value twice?"
+    },
+    "inputs": {
+      "pt": [
+        "pages",
+        "cursor",
+        "fail"
+      ],
+      "en": [
+        "pages",
+        "cursor",
+        "fail"
+      ]
+    },
+    "starter": {
+      "pt": "",
+      "en": ""
+    },
+    "scenarios": [
+      {
+        "label": {
+          "pt": "Falhou",
+          "en": "Failed"
+        },
+        "values": [
+          [
+            3,
+            5,
+            1
+          ],
+          0,
+          1
+        ],
+        "expected": {
+          "pt": "1 3",
+          "en": "1 3"
+        },
+        "hint": {
+          "pt": "O índice começa em zero. A página com valor 5 falhou antes da confirmação. Confira até onde a soma avançou.",
+          "en": "Indexing starts at zero. The page worth 5 failed before commit. Check how far your sum went."
+        }
+      },
+      {
+        "label": {
+          "pt": "Retomada",
+          "en": "Resume"
+        },
+        "values": [
+          [
+            3,
+            5,
+            1
+          ],
+          1,
+          -1
+        ],
+        "expected": {
+          "pt": "3 9",
+          "en": "3 9"
+        },
+        "hint": {
+          "pt": "A primeira página já estava confirmada. Seu total inclui o que foi salvo antes da retomada?",
+          "en": "The first page was already committed. Does your total include work saved before the restart?"
+        }
+      },
+      {
+        "label": {
+          "pt": "Concluído",
+          "en": "Complete"
+        },
+        "values": [
+          [
+            2,
+            7
+          ],
+          2,
+          -1
+        ],
+        "expected": {
+          "pt": "2 9",
+          "en": "2 9"
+        },
+        "hint": {
+          "pt": "O cursor já chegou ao fim. Se você não ler mais nada, que total precisa recuperar?",
+          "en": "The cursor is already at the end. If you read nothing new, what total should you recover?"
+        }
+      }
+    ],
+    "question": {
+      "pt": "Qual parte da soma já está garantida antes de tentar ler a próxima página?",
+      "en": "Which part of the total is already committed before you try to read the next page?"
+    },
+    "hint": {
+      "pt": "Desenhe uma linha antes da página que falhou. Quais valores já estavam confirmados à esquerda dessa linha? Em que página a próxima execução começa?",
+      "en": "Draw a line just before the page that failed. Which values to its left were already committed? Which page will the next run start with?"
+    },
+    "analogy": {
+      "pt": "Com cursor 2, as páginas 0 e 1 já foram confirmadas.",
+      "en": "With cursor 2, pages 0 and 1 are already committed."
+    },
+    "feedback": {
+      "pt": "A soma acompanha apenas as páginas confirmadas. A primeira página pendente ficou pronta para a próxima tentativa.",
+      "en": "The sum covers only committed pages. The cursor points to where the next attempt can start."
+    }
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Conferir o raciocínio",
+      "en": "Check your reasoning"
+    },
+    "body": {
+      "pt": "Um arquivo pode existir sem estar publicado. O leitor segue a referência confirmada. A troca local do manifesto pressupõe um escritor e o mesmo sistema de arquivos.",
+      "en": "A file may exist before publication. Readers follow the committed reference. Local manifest replacement assumes a single writer and one filesystem."
+    }
+  },
+  "restart": {
+    "type": "flow",
+    "title": {
+      "pt": "A mesma página entrou duas vezes?",
+      "en": "Did one page count twice?"
+    },
+    "pages": [
+      3,
+      5,
+      1
+    ]
+  }
+}

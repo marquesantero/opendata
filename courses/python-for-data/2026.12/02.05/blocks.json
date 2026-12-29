@@ -1,0 +1,93 @@
+{
+  "check": {
+    "type": "number",
+    "title": {
+      "pt": "Quantas caixas por visita, em média?",
+      "en": "How many boxes per visit on average?"
+    },
+    "expected": 4,
+    "hint": {
+      "pt": "Divida 12 pelas três visitas.",
+      "en": "Divide 12 by all three visits."
+    },
+    "feedback": {
+      "pt": "Excluir a visita vazia daria 6. Essa seria a média só das visitas com carga.",
+      "en": "Excluding the empty visit would give 6. That would be the average for loaded visits only."
+    }
+  },
+  "divide": {
+    "type": "python",
+    "title": {
+      "pt": "Preserve a fração da média",
+      "en": "Keep the fractional part of the average"
+    },
+    "starter": "boxes = [5, 4]\nprint(sum(boxes) // len(boxes))",
+    "expected": "4.5",
+    "hint": {
+      "pt": "Se você dividir 9 caixas entre duas visitas, onde aparece a metade que sobra? Compare a saída das duas formas de divisão.",
+      "en": "If you divide 9 boxes across two visits, where does the extra half show up? Compare the results of the two division operators."
+    },
+    "feedback": {
+      "pt": "A média de 4,5 resume as duas visitas. Cada entrega continua tendo caixas inteiras.",
+      "en": "The 4.5 average describes both visits. Each delivery still has a whole number of boxes."
+    }
+  },
+  "empty": {
+    "type": "python",
+    "title": {
+      "pt": "Proteja a divisão quando a lista estiver vazia",
+      "en": "Guard the division when the list is empty"
+    },
+    "starter": "def average(values):\n    if len(values) == 1:\n        return None\n    return sum(values) / len(values)\n\nprint(average([]))\nprint(average([0]))",
+    "expected": "None\n0.0",
+    "hint": {
+      "pt": "Quantos elementos há em []? Teste esse número na primeira condição.",
+      "en": "How many entries does [] have? Test for that number in the first condition."
+    },
+    "feedback": {
+      "pt": "Na primeira linha, None avisa que não houve visita para calcular a média. Na segunda, a visita aconteceu e o caminhão trouxe zero caixas.",
+      "en": "On the first line, None means there were no visits to average. On the second, a truck did visit and brought back zero boxes."
+    }
+  },
+  "solve-empty": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma forma de resolver",
+      "en": "One way to solve it"
+    },
+    "body": {
+      "pt": "A condição é if len(values) == 0: e a linha seguinte devolve None.",
+      "en": "The condition is if len(values) == 0: and the following line returns None."
+    }
+  },
+  "predict": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual legenda descreve essa conta?",
+      "en": "Which label describes the calculation?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Média por visita com carga",
+          "en": "Average per loaded visit"
+        },
+        "feedback": {
+          "pt": "A conta usou só as duas visitas com carga. Esse 2 é o denominador, o número pelo qual você dividiu o total. A legenda precisa dizer quais visitas entraram.",
+          "en": "The calculation used only the two visits that brought boxes. That 2 is the denominator, the number you divided by. The caption needs to say which visits counted."
+        }
+      },
+      {
+        "label": {
+          "pt": "Média por visita",
+          "en": "Average per visit"
+        },
+        "feedback": {
+          "pt": "Essa legenda incluiria as três visitas e daria 4.",
+          "en": "That label would include all three visits and give 4."
+        }
+      }
+    ]
+  }
+}
