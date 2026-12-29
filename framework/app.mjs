@@ -19,6 +19,8 @@ function footer(lang,t,route){
     if(route===topic)a.setAttribute('aria-current','page')
     links.append(a)
   }
+  links.append(link(t('Sobre o projeto','About the project'),'https://github.com/marquesantero/opendata/blob/main/'+t('README.md','README.en.md')),
+    link(t('Contribuir','Contribute'),'https://github.com/marquesantero/opendata/blob/main/CONTRIBUTING.md'))
   const repo=link('GitHub ↗','https://github.com/marquesantero/opendata')
   repo.target='_blank'
   repo.rel='noopener noreferrer'

@@ -1,3 +1,4 @@
+import {evaluate} from './scratch.mjs'
 import {el,button} from '../dom.mjs'
 import {stage} from './learning-ui.mjs'
 
@@ -93,29 +94,6 @@ export function mount(b,{state,lang,t,signal}){
     draw()
     summary.textContent=t('Exemplos restaurados.','Examples restored.')
   }
-  async function evaluate(source){
-    if(!source.trim())return {error:true,text:t('Escreva algo antes de executar.','Enter some code before running.')}
-    if(python){
-      const reply=await new Promise(done=>{
-        cancel=PythonRunner.launch({source,files:{},args:[],checks:'',english:lang==='en'},e=>{if(e.kind!=='ready')done(e)})
-      })
-      const r=reply.result
-      if(!r)throw Error(reply.kind)
-      if(r.error)return {error:true,text:[r.error,r.detail].filter(Boolean).join(' · ')}
-      return {text:r.out,key:r.out}
-    }
-    cancel=()=>SqlEngine.stop()
-    const reply=await SqlEngine.run({sql:source,setup:'',files:{}})
-    if(reply.kind!=='stopped')SqlEngine.stop()
-    const r=reply.result
-    if(!r){
-      if(!reply.message)throw Error(reply.kind)
-      return {error:true,text:reply.message}
-    }
-    const rows=r.rows.slice(0,50)
-    const text=[r.columns,...rows].map(row=>row.map(v=>v===null?'NULL':v).join('    ')).join('\n')
-    return {text,key:JSON.stringify([r.columns,rows]),partial:r.count>rows.length}
-  }
   async function execute(indices){
     if(run.disabled||signal.aborted)return
     const stamp=++token
@@ -133,7 +111,7 @@ export function mount(b,{state,lang,t,signal}){
       for(const i of indices){
         if(!current())return
         summary.textContent=t('Executando ','Running ')+labels[i]+'…'
-        const result=await evaluate(state.versions[i])
+        const result=await evaluate(state.versions[i],python,lang,t,stop=>{cancel=stop})
         if(!current())return
         cancel=null
         state.results[i]=result

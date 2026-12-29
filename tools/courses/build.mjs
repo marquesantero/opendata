@@ -272,8 +272,8 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
     const samples=new Map()
     for(const [key,entry] of bundle){
       const {index,units,raw}=entry[lang]
-      catalog.push(describe(index))
       search.push(discover(index,units,(path,block)=>save('content/'+lang+'/'+path+'.json',block)))
+      catalog.push({...describe(index),labs:search.at(-1).items.filter(i=>i.type==='lab').length})
       if(rehearsal||release)delete index.tracking
       save('content/'+lang+'/'+key+'/index.json',index)
       if(key==='python-foundations/2026.12'&&units.P12)save('content/'+lang+'/'+key+'/loans.json',loanKit(lang))
