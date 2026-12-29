@@ -26,6 +26,14 @@ Abra a [aula de contagem](http://127.0.0.1:19487/#/pt/logic/2026.12/05.03/step-2
 - A decisão `["if","free",[],[]]` recebe os caminhos sim e não. A repetição `["while","inside",[]]` testa antes de cada passagem. As condições são `inside`, `free`, `taken` e `enough`. As duas condições sobre a porta exigem posição válida. A última compara contagem e pedido.
 - Rode `node tools/courses/check-algorithm.mjs` e `make course-check`. Toda solução de referência deve resolver o domínio completo. Verifique ao menos uma solução com os caminhos invertidos e um exemplo que falhe apenas fora da entrada inicial.
 
+### Coleções e conferência
+
+Use a [estante](http://127.0.0.1:19487/#/pt/@blocks/collection) para acompanhar leituras e o [balcão](http://127.0.0.1:19487/#/en/@blocks/desk) para revisar entregas. Ambos usam `title`, `hint` e `feedback` em português e inglês. Os códigos são inteiros de 10 a 99. Cada chegada é identificada pela posição inicial, a partir de 1.
+
+- **collection** · Em `codes`, inclua até oito registros, admitindo a lista vazia. Para `mode` igual a `find`, informe um pedido em `queries`. Para `compare`, use de um a cinco pedidos. Para `tally` ou `order`, use `queries` vazio. Confira a [comparação de estratégias](../../courses/logic/2026.12/06.03/blocks.json). A previsão sempre usa os dados do autor. As variações do aluno só alteram a simulação.
+- **desk** · A lista `roster` contém códigos únicos. Os campos `arrivals` e `other` contêm as mesmas ocorrências em duas ordens distintas. Use listas não vazias de até oito códigos. Em `audit`, inclua um código ausente, um registro de fora e repetições com primeiro alerta diferente nas duas ordens. Em `transfer`, inclua pelo menos três pessoas autorizadas que tenham enviado pedidos e faça o resultado das duas vagas mudar. Consulte o [projeto](../../courses/logic/2026.12/P06/blocks.json).
+- **Verificação** · Rode `node tools/courses/check-collections.mjs` para testar o modelo. Em `make course-check`, o [teste do navegador](../sql-web/course-collections.mjs) compara leituras, fichas, previsões, downloads e separação entre perfis. Ao mudar um exemplo, reveja também a pergunta, a resposta comentada, as duas traduções e as referências nos testes.
+
 ## Conferir Primeiros passos com Python
 
 A [edição em português](http://127.0.0.1:19487/#/pt/courses/python-for-data/2026.12) e a [edição em inglês](http://127.0.0.1:19487/#/en/courses/python-for-data/2026.12) usam o mesmo [manifesto](../../courses/python-for-data/2026.12/course.json). Para criar uma aula sem adaptar uma oficina antiga, veja [o primeiro programa](../../courses/python-for-data/2026.12/01.01/pt.md) e os [blocos correspondentes](../../courses/python-for-data/2026.12/01.01/blocks.json). No [projeto de rotas](../../courses/python-for-data/2026.12/P02/blocks.json), a função recebe entradas alternativas.

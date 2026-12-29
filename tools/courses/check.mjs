@@ -58,16 +58,17 @@ try{
   cpSync(path,draftRoot,{recursive:true})
   const logicDraft=join(root,'logic-author')
   cpSync('courses/logic/2026.12',logicDraft,{recursive:true})
+  const logicTypes=['logic','algorithm','collection','desk']
   let seq=0
   for(const type of types){
     const id='99.'+String(++seq).padStart(2,'0')
-    const folder=['logic','algorithm'].includes(type)?logicDraft:draftRoot
+    const folder=logicTypes.includes(type)?logicDraft:draftRoot
     createUnit(folder,id,type)
     assert.throws(()=>createUnit(folder,id,type),/existente/)
   }
   assert.throws(()=>createUnit(draftRoot,'../x','choice'))
   const draft=JSON.parse(readFileSync(join(draftRoot,'course.json')))
-  assert.equal(draft.units.length,manifest.units.length+types.size-2)
+  assert.equal(draft.units.length,manifest.units.length+types.size-logicTypes.length)
   assert.equal(draft.units.at(-1).status,'draft')
   const releaseRoot=join(root,'candidates')
   const candidate=join(releaseRoot,'data-engineering','2026.12')

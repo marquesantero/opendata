@@ -34,7 +34,7 @@ function line(title,meta,url,tag=''){
 }
 
 export async function directory({lang,t,signal,catalog,load,portalRoot,route,edition,unit,extra}){
-  const toolName=type=>({sql:'SQL',python:'Python',logic:t('Lógica','Logic'),algorithm:t('Algoritmos','Algorithms')})[type]
+  const toolName=type=>({sql:'SQL',python:'Python',logic:t('Lógica','Logic'),algorithm:t('Algoritmos','Algorithms'),collection:t('Coleções','Collections'),desk:t('Conferência','Reconciliation')})[type]
   const root='#/'+lang+'/'
   const portal=portalRoot+root
   const page=el('section','directory')

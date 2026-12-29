@@ -4,7 +4,7 @@
 
 Um aluno consegue alterar uma linha e obter a resposta certa. Como descobrir se ele saberia começar com a tela vazia? A cada curso, vamos retirar parte da ajuda e propor uma situação que ele ainda não viu.
 
-1. **Lógica de programação e pensamento computacional** · Descrever uma solução que outra pessoa consiga executar. A primeira sequência já está [em prévia](courses/logic/2026.12/course.json).
+1. **Lógica de programação e pensamento computacional** · Descrever uma solução que outra pessoa consiga executar. Os seis módulos estão [em prévia](courses/logic/2026.12/course.json).
 2. **Python — Fundamentos da linguagem** · Traduzir uma solução em um programa que outra pessoa consiga executar, testar e alterar. Planejado.
 3. **Python para dados** · Produzir um conjunto de dados confiável, explicar perdas e repetir o processamento com segurança. Planejado.
 
@@ -13,14 +13,14 @@ A [oficina Primeiros passos com Python](courses/python-for-data/2026.12/course.j
 ## Como escolher onde começar
 
 - **Nunca programei.** Comece na travessia. Você só precisa comparar números, somar e subtrair. O primeiro contato com símbolos vem acompanhado de uma leitura em voz alta.
-- **Já consigo formular regras.** Tente o projeto dos tablets sem abrir a solução. Se conseguir explicar os saldos e adaptar a regra de parada, tente criar o programa de P05. Quem consegue iniciar a busca, avançar e justificar a parada pode experimentar Fundamentos. Se o saldo se perder, retome 01.03 e 03.02. Se o problema for a ordem das decisões, retome 02.03 e 03.03.
+- **Já consigo formular regras.** Tente o projeto dos tablets sem abrir a solução. Se conseguir explicar os saldos e adaptar a regra de parada, tente criar o programa de P05. Se conseguir iniciar a busca, avançar e justificar a parada, tente P06. Quem consegue distinguir ordem de chegada, identidade e quantidade e explicar sua estratégia pode experimentar Fundamentos. Se o saldo se perder, retome 01.03 e 03.02. Se o problema for a ordem das decisões, retome 02.03 e 03.03.
 - **Já programo.** Para entrar em Python para dados, tente ler um arquivo sem carregar tudo na memória, separar linhas inválidas e testar a transformação em uma função isolada. As revisões indicadas são F05, F07, F08 e F11.
 
 As entradas são recomendações. O catálogo deve manter acesso direto às aulas e um histórico por curso, edição e perfil. Os tempos abaixo incluem prática e projetos e são estimativas de autoria. Validar com iniciantes antes de anunciar duração.
 
 ## 1 · Lógica de programação e pensamento computacional
 
-**Primeira sequência em prévia** · 16 aulas, cinco projetos, 63 etapas por idioma, 11 h 50 min estimadas. Aulas na ordem abaixo, com um projeto ao fim de cada módulo. A execução começa com exemplos resolvidos, passa por correções e chega à construção das próprias regras. Cada projeto pede um registro fora da bancada para separar a capacidade de explicar da habilidade de operar a interface.
+**Primeira sequência em prévia** · 20 aulas, seis projetos, 78 etapas por idioma, 15 h 10 min estimadas. Aulas na ordem abaixo, com um projeto ao fim de cada módulo. A execução começa com exemplos resolvidos, passa por correções e chega à construção das próprias regras. Em cada projeto o aluno também registra como chegou à solução. Em P06, pode escrever e baixar essa explicação na própria atividade.
 
 ### L01 · Como uma decisão muda a próxima · 1 h 50 min
 
@@ -70,9 +70,17 @@ Requer P04. A pergunta da estante em 04.02 volta na biblioteca da escola. Um gru
 
 O corretor compara as respostas em todas as 510 fileiras de uma a oito portas. Para busca de vizinhos, combina cada fileira com quatro tamanhos de pedido. Aceita algoritmos equivalentes. A reserva é uma ação do aluno após uma resposta correta na fileira atual. A correção automática não atribui nota à justificativa nem exige que o aluno tenha feito as três reservas.
 
-### Próxima expansão de lógica
+### L06 · Coleções e estratégias de resolução de problemas · 3 h 20 min
 
-- **L06 · Coleções e estratégias.** Após L05, procurar um código ausente, identificar duplicatas, comparar duas estratégias pelo número de leituras e verificar quando ordenar mudaria o resultado. Projeto de conferência de uma devolução de livros com lista incompleta, duplicatas e duas ordens de chegada. Pedir uma solução inédita sem barco, modelo pronto ou nomes de operações sugeridos.
+Requer P05. No balcão da biblioteca, a equipe precisa distinguir o exemplar físico de cada passagem pelo leitor. O número na etiqueta identifica o exemplar. O número de chegada identifica uma leitura. A [estante](http://127.0.0.1:19487/#/pt/logic/2026.12/06.01/step-2) permite mudar os registros e os pedidos sem alterar o enunciado que vale para o progresso.
+
+- **06.01 · O livro voltou?** Prever onde a busca para. Contrastar a primeira ocorrência, uma busca sem sucesso e uma lista vazia. Explicar por que duas buscas que devolvem zero podem exigir trabalhos diferentes.
+- **06.02 · Sete leituras, quantos exemplares?** Contar códigos distintos, passagens por exemplar e leituras extras. Escolher o que conservar para responder sobre existência, frequência e posição. Construir um par de sequências com as mesmas quantidades e histórias diferentes.
+- **06.03 · Vale a pena preparar um índice?** Comparar buscas independentes e um mapa de primeiras posições. Contar leituras da lista e consultas ao mapa separadamente. Trocar um pedido fácil por quatro ausências. Discutir o custo de atualizar o mapa e o que muda quando todos os pedidos são conhecidos de antemão.
+- **06.04 · O que muda quando ordenamos?** Identificar a primeira repetição em duas ordens. Restaurar a sequência pela identificação original. Mostrar uma entrada que esconde o erro de usar a cópia ordenada para reconstruir a primeira ocorrência de um alerta.
+- **P06 · Feche o turno da biblioteca.** Classificar os sete registros de cada turno, localizar a ausência, reconciliar os totais e explicar a mudança no primeiro alerta. A seguir, criar do zero instruções para uma oficina de bicicletas com dois horários e confrontá-las com duas manhãs diferentes. Inventar e testar uma terceira manhã. Baixar o texto de cada entrega para revisão.
+
+O verificador de P06 confere os registros, as ausências e a ordem dos atendimentos. A prática adicional aceita inclusive um dia sem mensagens. A justificativa, a escolha do caso inédito e a capacidade de outra pessoa executar as instruções pertencem à [revisão humana](PILOTO.md#lógica-de-programação-e-pensamento-computacional).
 
 ## 2 · Python — Fundamentos da linguagem
 
@@ -124,6 +132,6 @@ O corretor compara as respostas em todas as 510 fileiras de uma a oito portas. P
 
 Cada curso terá manifesto e histórico próprios. Usar as chaves logic, python-foundations e applied-python-data. Somente a primeira está implementada nesta formação. A oficina usa python-for-data. Não reaproveitar essa chave para o conteúdo avançado. As unidades usam Markdown nos dois idiomas com atividades compartilhadas em JSON. Novos recursos entram no registro do motor e na galeria de autoria.
 
-O simulador de lógica interpreta uma lista limitada de regras. Os programas Python devem rodar em worker isolado, com interrupção e limites de saída. Começar cada laboratório com dados fictícios locais. Oferecer respostas de API gravadas ou sintéticas e banco local descartável. Para pacotes que não couberem no navegador, testar primeiro uma versão reduzida e distribuir um kit de terminal com dependências fixadas. Validar tamanho, licenças e compatibilidade antes de incluir uma biblioteca no portal. Não exigir conta, chave de API ou nuvem para os exercícios.
+Em Lógica, a travessia interpreta regras, os armários executam instruções limitadas e a estante permite comparar percursos sobre listas sintéticas. Os programas Python devem rodar em worker isolado, com interrupção e limites de saída. Começar cada laboratório com dados fictícios locais. Oferecer respostas de API gravadas ou sintéticas e banco local descartável. Para pacotes que não couberem no navegador, testar primeiro uma versão reduzida e distribuir um kit de terminal com dependências fixadas. Validar tamanho, licenças e compatibilidade antes de incluir uma biblioteca no portal. Não exigir conta, chave de API ou nuvem para os exercícios.
 
-A próxima entrega é L06, seguida pelo piloto de transferência. Para Fundamentos, construir F01 a F03 e validar o editor vazio antes de expandir. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).
+A próxima etapa é o piloto de Lógica, com revisão independente e uma nova tarefa de transferência. Para Fundamentos, construir F01 a F03 e validar o editor vazio antes de expandir. Para dados, começar pelo contrato, fixtures de arquivo e API e uma conferência simples por SQL. Acompanhar cada entrega no [roadmap](ROADMAP.md).

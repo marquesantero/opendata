@@ -8,14 +8,14 @@
     "en": "Programming Logic and Computational Thinking"
   },
   "goal": {
-    "pt": "Descubra quem embarca na última travessia e como distribuir armários na biblioteca. Acompanhe cada decisão, corrija erros e monte seu próprio algoritmo.",
-    "en": "Work out who boards the last ferry and how to allocate library lockers. Trace decisions, fix mistakes and build your own algorithm."
+    "pt": "Descubra quem embarca na última travessia, distribua armários e investigue devoluções na biblioteca. Crie seu próprio algoritmo e compare maneiras de resolver o mesmo problema.",
+    "en": "Work out who boards the last ferry, allocate lockers and investigate library returns. Build your own algorithm and compare ways to solve the same problem."
   },
   "prerequisites": {
     "pt": "Comece aqui se nunca programou. Para os testes de mesa, tenha papel e lápis ou um editor de texto por perto.",
     "en": "Start here if you’ve never programmed. Keep a pencil and paper or a text editor handy for tracing."
   },
-  "minutes": 710,
+  "minutes": 910,
   "units": [
     {
       "id": "01.01",
@@ -370,6 +370,91 @@
       "criteria": {
         "pt": "Construir um algoritmo completo, simular reservas consecutivas e explicar uma recusa.",
         "en": "Build a complete algorithm, simulate consecutive bookings and explain a refusal."
+      }
+    },
+    {
+      "id": "06.01",
+      "title": {
+        "pt": "O livro voltou?",
+        "en": "Did the book come back?"
+      },
+      "minutes": 30,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "P05"
+      ],
+      "criteria": {
+        "pt": "Distinguir posição de código e justificar quantas leituras uma busca exige.",
+        "en": "Distinguish position from code and explain how many reads a search takes."
+      }
+    },
+    {
+      "id": "06.02",
+      "title": {
+        "pt": "Sete leituras, quantos exemplares?",
+        "en": "Seven scans, how many copies?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "06.01"
+      ],
+      "criteria": {
+        "pt": "Distinguir registros, códigos distintos e repetições sem descartar evidência.",
+        "en": "Distinguish records, distinct codes and repeats without losing evidence."
+      }
+    },
+    {
+      "id": "06.03",
+      "title": {
+        "pt": "Vale a pena preparar um índice?",
+        "en": "Is building an index worth it?"
+      },
+      "minutes": 40,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "06.02"
+      ],
+      "criteria": {
+        "pt": "Medir leituras e consultas separadamente e escolher uma estratégia conforme o uso.",
+        "en": "Measure reads and lookups separately and choose a strategy for the workload."
+      }
+    },
+    {
+      "id": "06.04",
+      "title": {
+        "pt": "O que muda quando ordenamos?",
+        "en": "What changes when we sort?"
+      },
+      "minutes": 35,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "06.03"
+      ],
+      "criteria": {
+        "pt": "Distinguir ordem de chegada de ordem de exibição e proteger a informação original.",
+        "en": "Distinguish arrival order from display order and preserve the original evidence."
+      }
+    },
+    {
+      "id": "P06",
+      "title": {
+        "pt": "Feche o turno da biblioteca",
+        "en": "Close the library shift"
+      },
+      "minutes": 60,
+      "guided": true,
+      "status": "review",
+      "requires": [
+        "06.04"
+      ],
+      "criteria": {
+        "pt": "Conferir devoluções com divergências, explicar o efeito da ordem e propor uma solução em outro contexto.",
+        "en": "Reconcile returns with discrepancies, explain the effect of order and design a solution in another setting."
       }
     }
   ],

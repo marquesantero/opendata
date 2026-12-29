@@ -1,0 +1,88 @@
+{
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "O que fazer com a segunda leitura de 35?",
+      "en": "What should we do with the second scan of 35?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Guardar a leitura e contar o exemplar uma vez.",
+          "en": "Keep the scan and count the copy once."
+        },
+        "feedback": {
+          "pt": "Assim podemos responder tanto quantos exemplares voltaram quanto quantas vezes o leitor apitou.",
+          "en": "That lets us answer both how many copies came back and how many times the scanner beeped."
+        }
+      },
+      {
+        "label": {
+          "pt": "Apagar todas as leituras de 35.",
+          "en": "Delete every scan of 35."
+        },
+        "feedback": {
+          "pt": "O primeiro registro é evidência de que o exemplar foi lido.",
+          "en": "The first record is evidence that the copy was scanned."
+        }
+      }
+    ]
+  },
+  "shelf": {
+    "type": "collection",
+    "mode": "tally",
+    "title": {
+      "pt": "A ficha de cada exemplar",
+      "en": "A card for each copy"
+    },
+    "codes": [
+      35,
+      12,
+      35,
+      41,
+      12,
+      35,
+      24
+    ],
+    "queries": [],
+    "hint": {
+      "pt": "Em cada ficha, reserve uma leitura para a primeira passagem. Quantas sobraram?",
+      "en": "On each card, set aside one scan for the first appearance. How many remain?"
+    },
+    "feedback": {
+      "pt": "São quatro exemplares. O 35 tem duas leituras extras e o 12 tem uma. Quatro mais três explica os sete registros.",
+      "en": "There are four copies. Code 35 has two extra scans and 12 has one. Four plus three accounts for all seven records."
+    }
+  },
+  "transfer": {
+    "type": "choice",
+    "title": {
+      "pt": "Se guardarmos só as quantidades por código, o que deixaremos de saber?",
+      "en": "If we keep only the counts by code, what will we lose?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Quantos códigos diferentes apareceram.",
+          "en": "How many different codes appeared."
+        },
+        "feedback": {
+          "pt": "Basta contar as fichas.",
+          "en": "Count the cards."
+        }
+      },
+      {
+        "label": {
+          "pt": "Em que posição ocorreu a segunda leitura de 35.",
+          "en": "At what position 35 was scanned a second time."
+        },
+        "feedback": {
+          "pt": "As sequências 35, 12, 35 e 35, 35, 12 geram as mesmas quantidades. A segunda leitura de 35 muda de posição.",
+          "en": "The sequences 35, 12, 35 and 35, 35, 12 produce the same counts. The second scan of 35 changes position."
+        }
+      }
+    ]
+  }
+}

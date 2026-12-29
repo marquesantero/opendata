@@ -1,0 +1,76 @@
+.collections{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;container-type:inline-size;--padded:clamp(11px,3cqi,20px)}
+.collections h3,.collections h4{font:700 22px/1.2 Space,sans-serif;letter-spacing:-.025em;margin:0}
+.collections p{margin:0}
+.collections button:not(.btn){background:var(--panel);color:var(--ink);border:1px solid var(--control);border-radius:9px;padding:8px 11px;font-size:15px;font-weight:650}
+.collections button.btn{font-size:16px;padding:10px 16px}
+.collections button:not(.btn):enabled:hover,.bookModes button[aria-pressed=true]:not(.btn){background:var(--pick);color:var(--strong);border-color:var(--strong)}
+.bookModes,.bookQuery,.bookEntries,.bookWalk,.bookSlider,.bookSummary{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.bookBench,.bookChallenge,.bookInputs,.deskPaper{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.bookBench,.deskPaper{padding:var(--padded);border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.collections .bookTip{color:var(--sub);font-size:15px;line-height:1.45}
+.bookQuery span,.bookEntries span{background:var(--wash);border-radius:7px;font-size:16px;padding:4px 9px;font-weight:650}
+.bookQuery [aria-current]{background:var(--mark);color:var(--mark-ink);outline:2px solid var(--mark-ink)}
+.bookShelf{display:flex;justify-content:center;align-items:end;gap:clamp(2px,.8cqi,7px);border-radius:12px;position:relative;padding:24px 9px 6px;background:var(--desk);isolation:isolate}
+.bookShelf:before{content:"";position:absolute;bottom:33px;left:0;right:0;border-block:2px solid #563f34;height:8px;background:#b37d51;box-shadow:inset 0 2px #efc790,0 4px #29211822;z-index:-1}
+.spine{display:grid;gap:17px;min-width:0;max-width:73px;flex:1 1 0;justify-items:stretch;text-align:center}
+.volumeArt{border:2px solid #273b43;border-radius:7px 7px 3px 3px;background:linear-gradient(90deg,#0002,transparent 18%,#fff2 35%,transparent 70%,#0002),var(--cloth);position:relative;display:grid;align-items:center;justify-items:center;height:clamp(90px,20cqi,138px);box-shadow:inset 0 4px #fff3,inset 0 -3px #0002}
+.volumeArt.size1{height:clamp(80px,17cqi,123px)}
+.volumeArt.size2{height:clamp(88px,19cqi,131px)}
+.cloth0{--cloth:#326d69}.cloth1{--cloth:#a84139}.cloth2{--cloth:#465f8d}.cloth3{--cloth:#97622d}.cloth4{--cloth:#715178}
+.volumeArt:before,.volumeArt:after{content:"";position:absolute;inset:11% 0 auto;border-block:1px solid #ffda96;height:5px}
+.volumeArt:after{inset:auto 0 10%}
+.volumeArt strong{background:#fff2ce;color:#222b34;border-radius:2px;padding:1px 9%;font:700 clamp(15px,4.3cqi,25px)/1.35 Space,sans-serif;box-shadow:0 2px #26191955}
+.volumeArt i{position:absolute;bottom:23%;width:7px;height:7px;transform:rotate(45deg);background:#ffda96}
+.arrivalNo{font:700 15px/22px Space,sans-serif;color:var(--ink);background:var(--panel);border-radius:6px}
+.spine[aria-current] .volumeArt{transform:translateY(-10px);outline:3px solid var(--ink);outline-offset:1px}
+.spine[aria-current] .arrivalNo{background:var(--mark);color:var(--mark-ink);outline:2px solid var(--ink)}
+.spine.earlier .arrivalNo{outline:2px dashed var(--ink)}
+.emptyShelf{background:var(--panel);color:var(--ink);padding:8px 14px;margin:20px 0 52px;border-radius:9px}
+.bookMessage{font-size:17px;font-weight:600;min-height:3em}
+.bookSummary{gap:12px 24px;font-variant-numeric:tabular-nums}
+.bookSummary strong{font:700 21px Space,sans-serif;color:var(--strong)}
+.bookCosts{display:grid;width:100%;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 26px;align-items:center;gap:8px;font-size:15px}
+.bookCosts progress{width:100%;height:18px;accent-color:var(--bar)}
+.bookCosts progress:last-of-type{accent-color:var(--focus)}
+.bookCosts b{text-align:right}
+.bookSlider{flex-wrap:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+.lesson .bookSlider input{padding:0;min-width:0;flex:1;accent-color:var(--accent)}
+.bookLedger:empty{display:none}
+.bookEntries{margin-top:8px}
+.bookLedger table{table-layout:fixed}
+.bookLedger th{font-weight:650}
+.bookSettings summary,.customCase summary{font-weight:700;color:var(--strong);cursor:pointer}
+.bookSettings p,.customCase p,.bookInputs{margin-top:12px}
+.bookInputs label,.deskField,.deskWriting{display:grid;gap:6px;font-weight:650;min-width:0}
+.bookInputs input,.deskField input,.deskWriting textarea{font-size:16px;min-width:0;font-weight:400;width:100%}
+.bookInputs .response:not(:empty):not(.right){color:var(--warn-text);background:var(--warn);padding:8px;border-radius:8px}
+.bookChallenge{border-top:1px solid var(--line);padding-top:16px}
+.bookChallenge label{display:grid;grid-template-columns:minmax(0,1fr) 75px;align-items:center;gap:12px;font-weight:600}
+.bookChallenge input{text-align:center;min-width:0}
+.bookChallenge .btn{justify-self:start}
+.collections .response{margin-top:0}
+.roster{background:var(--wash);padding:12px 16px;border-radius:10px;font-variant-numeric:tabular-nums}
+.deskPaper{border-top:5px solid var(--bar)}
+.deskTotals{display:flex;flex-wrap:wrap;gap:4px 16px}
+.deskTotals span{white-space:nowrap}
+.collections .deskIssue{font-size:15px;color:var(--warn-text);background:var(--warn);padding:8px 12px}
+.deskPaper h4{font:700 19px Space,sans-serif}
+.deskScan{display:grid;grid-template-columns:minmax(0,1fr) 1fr minmax(102px,1fr);align-items:center;border-bottom:1px dashed var(--control);padding:7px 0;font-size:15px;gap:6px}
+.deskScan b{place-self:center start;font:700 20px Space,sans-serif;border-radius:4px;padding:3px 8px;background:var(--wash)}
+.deskScan[data-mark=accept] b{background:var(--good);color:var(--good-text)}
+.deskScan[data-mark=repeat] b{background:var(--mark);color:var(--mark-ink)}
+.deskScan[data-mark=outside] b{background:var(--warn);color:var(--warn-text)}
+.deskScan select{font-size:15px;min-width:0}
+.deskWriting textarea{background:var(--panel);border:1px solid var(--control);padding:12px;border-radius:10px;resize:vertical;font-family:inherit;line-height:1.55;color:var(--ink)}
+.deskOrders{border-left:4px solid var(--bar);padding-left:12px}
+@container(max-width:460px){
+ .bookShelf{padding-inline:4px}
+ .volumeArt strong{padding-inline:2px}
+ .deskScan{grid-template-columns:minmax(0,1fr) auto minmax(105px,1.6fr)}
+ .deskScan b{padding-inline:4px}
+ .bookCosts{grid-template-columns:minmax(0,2fr) minmax(0,1fr) 20px}
+ .bookLedger th{padding:5px 2px}
+ .bookMessage{font-size:16px}
+ .bookWalk{gap:6px}
+}
+@media(prefers-reduced-motion:no-preference){.volumeArt{transition:transform .18s ease-out}}

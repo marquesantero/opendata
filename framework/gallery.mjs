@@ -3,6 +3,8 @@ import {registry} from './registry.mjs'
 import {el,link,button,status} from './dom.mjs'
 
 const names={
+  collection:['Coleções e leituras','Collections and reads'],
+  desk:['Conferência de registros','Record reconciliation'],
   algorithm:['Editor visual de algoritmos','Visual algorithm editor'],
   logic:['Execução passo a passo','Step-by-step execution'],
   lab:['Oficina guiada','Guided workshop'],

@@ -1,0 +1,84 @@
+{
+  "count": {
+    "type": "number",
+    "title": {
+      "pt": "Em que posição veio o primeiro aviso?",
+      "en": "At which position did the first alert sound?"
+    },
+    "expected": 3,
+    "hint": {
+      "pt": "Procure a primeira leitura de um código que já tinha aparecido.",
+      "en": "Look for the first scan of a code you have already seen."
+    },
+    "feedback": {
+      "pt": "Na terceira chegada, o 42 aparece pela segunda vez. O 17 só se repete na quinta.",
+      "en": "On arrival three, 42 appears for the second time. Code 17 repeats only at arrival five."
+    }
+  },
+  "shelf": {
+    "type": "collection",
+    "mode": "order",
+    "title": {
+      "pt": "O primeiro código a se repetir",
+      "en": "The first code to repeat"
+    },
+    "codes": [
+      42,
+      17,
+      42,
+      35,
+      17,
+      58
+    ],
+    "queries": [],
+    "hint": {
+      "pt": "Compare a segunda aparição de cada código nas duas ordens. Responda com o código, não com a posição.",
+      "en": "Compare the second appearance of each code in both orders. Enter the code itself."
+    },
+    "feedback": {
+      "pt": "Na chegada, o 42 se repete primeiro. Na cópia ordenada, os dois registros de 17 ficam juntos no início. As quantidades são as mesmas.",
+      "en": "In arrival order, 42 repeats first. In the sorted copy, both scans of 17 come first. The counts stay the same."
+    }
+  },
+  "decision": {
+    "type": "choice",
+    "title": {
+      "pt": "Como recuperar essa informação?",
+      "en": "How can we recover that information?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Examinar os dois menores códigos.",
+          "en": "Inspect the two smallest codes."
+        },
+        "feedback": {
+          "pt": "O valor do código não informa o horário da leitura.",
+          "en": "The code value tells us nothing about the scan time."
+        }
+      },
+      {
+        "label": {
+          "pt": "Recolocar os registros na sequência dos números de chegada e conferir de novo.",
+          "en": "Restore the records by arrival number and check again."
+        },
+        "feedback": {
+          "pt": "Com os números originais, conseguimos reconstruir o turno. Só com as quantidades, haveria várias sequências possíveis.",
+          "en": "The original numbers let us reconstruct the shift. Counts alone would allow several possible sequences."
+        }
+      }
+    ]
+  },
+  "review": {
+    "type": "reveal",
+    "title": {
+      "pt": "Experimente outra pilha",
+      "en": "Try another stack"
+    },
+    "body": {
+      "pt": "Use 21, 21, 45, 45. A primeira repetição coincide nas duas ordens. Esse exemplo sozinho poderia esconder o erro de ordenar antes de investigar.",
+      "en": "Try 21, 21, 45, 45. The first repeat is the same in both orders. This example alone could hide the mistake of sorting before investigating."
+    }
+  }
+}

@@ -33,7 +33,7 @@ try{
     await p.goto('about:blank')
     await p.setViewportSize({width:lang==='pt'?320:1150,height:850})
     const index=await data(lang,'index')
-    assert.equal(index.units.length,21)
+    assert.equal(index.units.length,26)
     assert.equal(index.minutes,index.units.reduce((n,u)=>n+u.minutes,0))
     for(const [i,u] of index.units.entries()){
       assert.deepEqual(u.requires,i?[index.units[i-1].id]:[])
@@ -101,7 +101,7 @@ try{
       }
     }
   }
-  assert.equal(visits,126)
+  assert.equal(visits,156)
   assert.equal(edits,16)
   await p.goto(base+'#/pt/'+course+'/P02/step-2')
   await p.waitForSelector('.addRule')

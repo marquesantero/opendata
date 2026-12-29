@@ -1,5 +1,7 @@
 // Only framework maintainers select executable modules. Content supplies data.
 export const registry = new Map([
+  ['collection', () => import('./components/collection.mjs')],
+  ['desk', () => import('./components/return-desk.mjs')],
   ['algorithm', () => import('./components/algorithm.mjs')],
   ['logic', () => import('./components/logic.mjs')],
   ['lab', () => import('./components/lab.mjs')],
