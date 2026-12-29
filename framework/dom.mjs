@@ -24,3 +24,17 @@ export function feedback(s,pass,body,t){
   s.className='response '+(pass?'right':'retry')
   s.replaceChildren(el('strong','',pass?t('Isso mesmo. ','That’s right. '):t('Tente de novo. ','Try again. ')),body)
 }
+
+// Route styles are fixed by the platform, never supplied by a lesson.
+export function styleSheet(href,signal){
+  return new Promise((resolve,reject)=>{
+    if(signal.aborted)return resolve()
+    const sheet=el('link')
+    sheet.rel='stylesheet'
+    sheet.href=href
+    sheet.onload=resolve
+    sheet.onerror=reject
+    signal.addEventListener('abort',()=>{sheet.remove();resolve()},{once:true})
+    document.head.append(sheet)
+  })
+}

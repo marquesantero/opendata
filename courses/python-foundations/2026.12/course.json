@@ -7,6 +7,23 @@
     "pt": "Python — Fundamentos da linguagem",
     "en": "Python Fundamentals"
   },
+  "listing": {
+    "order": 30,
+    "level": "logic",
+    "topics": [
+      "python",
+      "testing",
+      "files"
+    ],
+    "situation": {
+      "pt": "Quero aprender Python com calma, até conseguir escrever e testar um programa por conta própria.",
+      "en": "I want to learn Python thoroughly so I can write and test a program on my own."
+    },
+    "keywords": {
+      "pt": "funções listas referências depuração memória exceções módulos geradores terminal arquivos testes",
+      "en": "functions lists references debugging memory exceptions modules generators terminal files tests"
+    }
+  },
   "goal": {
     "pt": "Comece na bilheteria da ilha, aprenda a investigar erros e teste suas próprias regras. No projeto final, entregue um programa de empréstimos que outra pessoa possa executar e adaptar.",
     "en": "Start at the island ticket office, learn to investigate errors and test your own rules. For the final project, deliver a library loan program someone else can run and adapt."

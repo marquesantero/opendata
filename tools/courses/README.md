@@ -6,6 +6,18 @@ Use Node 22 e Python 3 na raiz do repositório. O compilador usa apenas a biblio
 - `node tools/courses/check.mjs` testa o compilador sem navegador. `make course-check` inclui Chromium, Playwright e axe. Para um ambiente novo, use a preparação de navegador descrita em [Operação](../../OPERACAO.md).
 - O servidor local expõe a prévia compilada e o portal estático de referência em `/portal/`. O site público recebe os módulos do motor e o conteúdo compilado, sem a galeria de autoria ou os perfis de teste. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
 
+## Incluir um curso no catálogo
+
+Siga o [exemplo de Lógica](../../courses/logic/2026.12/course.json). Cada curso aparece uma vez na página Cursos, com a edição mais recente disponível. O aluno encontra as outras edições na página do curso.
+
+O campo opcional `listing` ajuda o aluno a encontrar o curso.
+
+- Use `order` para indicar a ordem sugerida de estudo. Números inteiros positivos menores vêm primeiro. Deixe intervalos para futuros cursos.
+- Em `level`, indique o que o aluno já precisa saber. Em `topics`, inclua os assuntos que ele vai praticar. Consulte os [identificadores e rótulos](listings.mjs) e, se faltar um assunto, inclua o nome nos dois idiomas.
+- Escreva `situation` em primeira pessoa, em `pt` e `en`. Pense no que um aluno diria ao pedir uma indicação. Confira se a descrição e os pré-requisitos respondem a essa dúvida. Use `keywords` para termos de busca que faltam no título e na descrição, também nos dois idiomas.
+
+Sem `listing`, o curso continua disponível pelo nome, descrição e duração. Para estimativas com intervalo, vale o tempo mínimo. O compilador gera `browse.json` por idioma. A página lê esses dados ao abrir o catálogo e exibe até seis cursos por vez. Para testar, procure um assunto, combine filtros e compare dois cursos antes de abrir uma aula.
+
 ## Conferir Lógica
 
 Abra a [travessia em português](http://127.0.0.1:19487/#/pt/logic/2026.12/01.01/step-2), o [projeto em inglês](http://127.0.0.1:19487/#/en/logic/2026.12/P02/step-2) ou a [grade](http://127.0.0.1:19487/#/pt/courses/logic/2026.12). Veja [o primeiro exemplo guiado](../../courses/logic/2026.12/01.01/blocks.json) e [um exercício com correção](../../courses/logic/2026.12/03.03/blocks.json).

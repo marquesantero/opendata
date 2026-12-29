@@ -7,6 +7,22 @@
     "pt": "Lógica de programação e pensamento computacional",
     "en": "Programming Logic and Computational Thinking"
   },
+  "listing": {
+    "order": 10,
+    "level": "start",
+    "topics": [
+      "logic",
+      "algorithms"
+    ],
+    "situation": {
+      "pt": "Nunca programei e quero entender como um programa toma decisões.",
+      "en": "I’ve never coded. I want to understand how a program makes decisions."
+    },
+    "keywords": {
+      "pt": "pensamento computacional decisões condições repetições variáveis listas busca filas índices",
+      "en": "computational thinking decisions conditions loops variables lists search queues indexes"
+    }
+  },
   "goal": {
     "pt": "Descubra quem embarca na última travessia, distribua armários e investigue devoluções na biblioteca. Crie seu próprio algoritmo e compare maneiras de resolver o mesmo problema.",
     "en": "Work out who boards the last ferry, allocate lockers and investigate library returns. Build your own algorithm and compare ways to solve the same problem."

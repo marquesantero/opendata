@@ -48,7 +48,7 @@ function navigation(lang,t){
   jump.onclick=e=>{e.preventDefault();main.focus();main.scrollIntoView()}
   const nav=el('nav','destinations')
   nav.setAttribute('aria-label',t('Principal','Main'))
-  const route=location.hash.split('/')[2]
+  const route=location.hash.split('?')[0].split('/')[2]
   footer(lang,t,route)
   for(const [key,title] of [['courses',t('Cursos','Courses')],['learning',t('Meu aprendizado','My learning')],['lab',t('Laboratório','Lab')],['library',t('Biblioteca','Library')]]){
     const item=link(title,'#/'+lang+'/'+key)
@@ -56,8 +56,9 @@ function navigation(lang,t){
     nav.append(item)
   }
   const search=link('','#/'+lang+'/search','lookup search')
-  search.setAttribute('aria-label',t('Buscar','Search'))
-  search.append(el('span','',t('Buscar','Search')),el('kbd','','/'))
+  const label=route==='courses'&&!location.hash.split('?')[0].split('/')[3]?t('Buscar aulas','Find lessons'):t('Buscar','Search')
+  search.setAttribute('aria-label',label)
+  search.append(el('span','',label),el('kbd','','/'))
   if(route==='library'){
     search.href='#/'+lang+'/library'
     search.onclick=event=>{
@@ -110,7 +111,7 @@ async function render(reuse){
   controller?.abort()
   controller=new AbortController()
   const {signal}=controller
-  const [,language,course,edition,unit,...extra]=location.hash.split('/')
+  const [,language,course,edition,unit,...extra]=location.hash.split('?')[0].split('/')
   const lang=language==='en'?'en':'pt'
   const t=(pt,en)=>lang==='en'?en:pt
   if(course==='library'&&edition!==undefined){
