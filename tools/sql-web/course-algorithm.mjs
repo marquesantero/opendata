@@ -1,3 +1,4 @@
+import {chooseTheme} from './choose-theme.mjs'
 // The blank project is built entirely with keyboard-accessible UI controls.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -153,7 +154,7 @@ try{
       await p.evaluate(readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8'))
       await click('.algoHistory summary')
       for(const theme of ['dark','pink','light']){
-        await p.selectOption('header select',theme)
+        await chooseTheme(p,theme)
         for(const width of [320,1130]){
           await p.setViewportSize({width,height:820})
           await fit()

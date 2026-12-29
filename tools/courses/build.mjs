@@ -1,6 +1,6 @@
 import {materials} from './library.mjs'
 import {compileProgram} from './program.mjs'
-import {describe,discover,paths} from './discovery.mjs'
+import {describe,discover,paths,publishSearch} from './discovery.mjs'
 import {rmSync,readFileSync,writeFileSync,mkdirSync,readdirSync,cpSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -288,7 +288,7 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
     save('content/'+lang+'/paths.json',paths(lang))
     save('content/'+lang+'/library.json',materials(join(root,'library'),destination,lang))
     save('content/'+lang+'/catalog.json',catalog)
-    save('content/'+lang+'/search.json',search)
+    publishSearch(lang,catalog,search,(file,data)=>save('content/'+lang+'/find/'+file+'.json',data))
     save('content/'+lang+'/labs.json',search.map(g=>({...g,items:g.items.filter(i=>i.type==='lab')})))
     if(!release&&!rehearsal)save('content/'+lang+'/examples.json',[...samples.values()])
   }

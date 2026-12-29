@@ -1,3 +1,4 @@
+import {kinds,toolNames,normalize as norm} from './search-index.mjs'
 import {ticketOffice} from './ticket-office.mjs'
 import {el,link,button} from './dom.mjs'
 import {sandbox,examples,owner,shelf,getBook} from './study.mjs'
@@ -6,7 +7,6 @@ import {observatoryArt,portArt,sqlArt} from './art.mjs'
 import {registry} from './registry.mjs'
 
 const key=c=>c.id+'/'+c.edition
-const norm=s=>s.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'')
 
 const scene=art=>{
   const source=art.includes('xmlns=')?art:art.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" ')
@@ -35,15 +35,15 @@ function line(title,meta,url,tag=''){
 }
 
 export async function directory({lang,t,signal,catalog,load,portalRoot,route,edition,unit,extra}){
-  const toolName=type=>({sql:'SQL',python:'Python',logic:t('Lógica','Logic'),algorithm:t('Algoritmos','Algorithms'),collection:t('Coleções','Collections'),desk:t('Conferência','Reconciliation')})[type]
+  const tools=toolNames(t)
+  const toolName=type=>tools[type]
   const root='#/'+lang+'/'
   const portal=portalRoot+root
   const page=el('section','directory')
   const courses=latest(catalog)
-  const searchIndex=()=>load(examples?'demo-search':'search',true)
   const labIndex=()=>load(examples?'demo-labs':'labs',true)
   const detail=c=>root+'courses/'+key(c)
-  const label={practice:t('Prática extra','Extra practice'),lesson:t('Aula','Lesson'),project:t('Projeto','Project'),lab:t('Laboratório','Lab'),course:t('Curso','Course')}
+  const label=kinds(t)
   const time=minutes=>[minutes>=60?Math.floor(minutes/60)+' h':'',minutes%60?minutes%60+' min':''].filter(Boolean).join(' ')
   const duration=c=>[c.lessons+' '+t(c.lessons===1?'aula':'aulas',c.lessons===1?'lesson':'lessons'),
     c.projects?c.projects+' '+t(c.projects===1?'projeto':'projetos',c.projects===1?'project':'projects'):'',c.optional?c.optional+t(' aulas opcionais',' optional lessons'):'',c.extras?c.extras+t(c.extras===1?' prática extra':' práticas extras',c.extras===1?' extra exercise':' extra exercises'):'',c.hours?c.hours.join('–')+' h':time(c.minutes)].filter(Boolean).join(' · ')
@@ -89,11 +89,12 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   if(route==='courses'&&edition?.startsWith('path-')&&!unit){
     const path=(await load('paths',true)).find(p=>'path-'+p.id===edition)
     if(!path)throw Error('Unknown path')
-    const idx=(await searchIndex()).find(g=>key(g)==='data-engineering/2026.12')
+    const idx=catalog.find(g=>key(g)==='data-engineering/2026.12')
+    const outline=idx?{...idx,items:await load(key(idx)+'/outline',true)}:null
     page.append(back(t('Cursos','Courses'),'courses'),panel(path.title,path.goal,coast()))
     page.querySelector('.intro').append(link(t('Abrir trilha →','Open path →'),portal+path.id,'btn'))
     page.append(el('h2','sectionTitle',t('Aulas para praticar','Practice lessons')))
-    for(const item of path.units)page.append(line(item.title,t('Engenharia de Dados','Data Engineering'),related(idx,item.id),item.id))
+    for(const item of path.units)page.append(line(item.title,t('Engenharia de Dados','Data Engineering'),related(outline,item.id),item.id))
     return page
   }
   if(route==='courses'&&edition){
@@ -145,23 +146,23 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
       link(t('Grade completa e plano semanal →','Full curriculum and weekly plan →'),portal+'grade/plan')))
     return page
   }
-  if(route==='search'||route==='lab'){
-    const labs=route==='lab'
-    const groups=await (labs?labIndex():searchIndex())
-    page.append(labs?panel(t('Laboratório','Lab'),t('Teste regras de embarque, escreva uma consulta ou rode um programa. Aqui você pode recomeçar sem alterar seu progresso no curso.','Try boarding rules, write a query or run a program. Start over whenever you like without changing your course progress.'),observatoryArt):el('h1','',t('Buscar','Search')))
+  if(route==='search'){
+    const {searchView}=await import('./search.mjs')
+    return searchView({lang,t,catalog,load,signal})
+  }
+  if(route==='lab'){
+    const groups=await labIndex()
+    page.append(panel(t('Laboratório','Lab'),t('Teste regras de embarque, escreva uma consulta ou rode um programa. Aqui você pode recomeçar sem alterar seu progresso no curso.','Try boarding rules, write a query or run a program. Start over whenever you like without changing your course progress.'),observatoryArt))
     const rows=[]
     const byCourse=new Map(groups.map(group=>[key(group),group.items]))
     for(const c of catalog){
-      if(!labs)rows.push({c,type:'course',title:c.title,body:c.goal,url:detail(c)})
       for(const i of byCourse.get(key(c))??[]){
-        if(labs&&i.type!=='lab')continue
-        rows.push({...i,c,url:i.type==='lab'?root+'lab/'+key(c)+'/'+i.unit+'-'+i.activity:exact(c,i)})
+        rows.push({...i,c,url:root+'lab/'+key(c)+'/'+i.unit+'-'+i.activity})
       }
     }
-    if(!labs)page.append(link(t('Buscar materiais na Biblioteca →','Search the library →'),root+'library','returnLink'))
     const q=el('input')
     q.type='search'
-    q.placeholder=labs?t('Buscar um exercício','Find an exercise'):t('Ex. Python, pedidos, SQL…','Try Python, orders, SQL…')
+    q.placeholder=t('Buscar um exercício','Find an exercise')
     q.setAttribute('aria-label',t('Termo de busca','Search term'))
     const filters=el('div','finder',q)
     const select=name=>{
@@ -173,9 +174,9 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     }
     const scope=select(t('Todos os cursos','All courses'))
     for(const c of catalog)scope.add(new Option(c.title+' · '+c.edition,key(c)))
-    const type=select(labs?t('Todas as ferramentas','All tools'):t('Todos os tipos','All types'))
-    const category=r=>labs?r.tool:r.type
-    for(const k of new Set(rows.map(category)))type.add(new Option(labs?toolName(k)||t('Simulação','Simulation'):label[k],k))
+    const type=select(t('Todas as ferramentas','All tools'))
+    const category=r=>r.tool
+    for(const k of new Set(rows.map(category)))type.add(new Option(toolName(k)||t('Simulação','Simulation'),k))
     const count=el('p','matches')
     count.setAttribute('role','status')
     const list=el('div','matchesList')
@@ -193,7 +194,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
         t('Nenhum resultado. Tente outra palavra ou remova um filtro.','No results. Try another word or remove a filter.')
       list.replaceChildren(...matches.map(r=>line(r.title,
         [r.type==='course'?'':r.c?.title,r.c?.edition,r.unit,r.body].filter(Boolean).join(' · '),r.url,
-        labs?toolName(r.tool)||t('Simulação','Simulation'):label[r.type])))
+        toolName(r.tool)||t('Simulação','Simulation'))))
     }
     const change=()=>{
       history.replaceState({directory:{hash:location.hash,values:filtersState()}},'')
@@ -216,13 +217,12 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     if(saved.length&&sandbox)page.append(el('p','guideNote',t('As barras contam aulas e projetos essenciais. As atividades opcionais ficam na ficha de cada curso.','The bars count core lessons and projects. See each course outline for optional activities.')))
   }
   if(saved.length&&(learning||route==='home')){
-    const groups=await searchIndex()
     const recent=saved.filter(s=>s.last)
     if(!learning&&recent.length)page.append(el('h1','',t('Continue de onde parou','Pick up where you left off')))
     const reviews=[]
     for(const row of learning?saved:recent.slice(0,1)){
       const c=row.entry
-      const units=groups.find(g=>key(g)===key(c))?.items.filter(i=>i.type!=='lab')??[]
+      const units=await load(key(c)+'/outline',true)
       const current=units.find(i=>i.progressKey===row.last?.unit)
       const counted=units.filter(i=>!i.optional&&i.type!=='practice')
       const done=counted.filter(i=>row.completed?.includes(i.progressKey)).length

@@ -1,3 +1,4 @@
+import {bucket,kinds,terms,toolNames} from '../../framework/search-index.mjs'
 import {curriculum} from './syllabus.mjs'
 import {readFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
@@ -34,5 +35,42 @@ export function discover(index,units,save){
       save(id+'/'+edition+'/labs/'+unit+'-'+b.id,b)
     }
   }
+  save(id+'/'+edition+'/outline',items.filter(i=>i.type!=='lab'))
   return {id,edition,items}
+}
+
+// Each lookup fetches only routing information and small, independently cacheable pages.
+// The prefix of a partial word may occur anywhere, e.g. "culo" in "cálculo".
+export function publishSearch(lang,catalog,groups,save){
+  const t=(pt,en)=>lang==='pt'?pt:en
+  const labels=kinds(t),tools=toolNames(t)
+  const postings=Array.from({length:32},()=>new Map())
+  const pages=[]
+  for(const [i,group] of groups.entries()){
+    const course=catalog[i],key=group.id+'/'+group.edition
+    if(key!==course.id+'/'+course.edition)throw Error('Mismatched course index')
+    const items=[{type:'course',title:course.title,body:course.goal},...group.items]
+    for(let offset=0;offset<items.length;offset+=32){
+      const page=items.slice(offset,offset+32)
+      const id=pages.length
+      pages.push({key,types:[...new Set(page.map(r=>r.type))]})
+      save('page-'+id,page)
+      const grams=new Set()
+      for(const item of page){
+        for(const word of terms(item,course,labels,tools).split(/\s+/)){
+          for(let k=0;k<word.length-1;k++){
+            grams.add(word.slice(k,k+2))
+            if(k+2<word.length)grams.add(word.slice(k,k+3))
+          }
+        }
+      }
+      for(const gram of grams){
+        const part=postings[bucket(gram)]
+        if(!part.has(gram))part.set(gram,[])
+        part.get(gram).push(id)
+      }
+    }
+  }
+  save('pages',pages)
+  postings.forEach((map,n)=>save('keys-'+n,Object.fromEntries(map)))
 }

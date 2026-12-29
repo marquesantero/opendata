@@ -1,3 +1,4 @@
+import {chooseTheme} from './choose-theme.mjs'
 // Exercise the actual decision editor, including alternative solutions and a new profile.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -119,7 +120,7 @@ try{
   await p.click('.logbook summary')
   await p.evaluate(readFileSync(new URL('node_modules/axe-core/axe.min.js',import.meta.url),'utf8'))
   for(const theme of ['light','dark','pink']){
-    await p.selectOption('header select',theme)
+    await chooseTheme(p,theme)
     for(const width of [320,1150]){
       await p.setViewportSize({width,height:820})
       await fit(theme)

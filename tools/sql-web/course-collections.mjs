@@ -1,3 +1,4 @@
+import {chooseTheme} from './choose-theme.mjs'
 // Use the actual exercises and two unassisted cases. No cloud or analytics.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -37,7 +38,7 @@ try{
     }
     const themes=async()=>{
       for(const theme of ['dark','pink','light']){
-        await p.selectOption('header select',theme)
+        await chooseTheme(p,theme)
         for(const width of [320,1120]){
           await p.setViewportSize({width,height:840})
           await fit()

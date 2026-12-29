@@ -43,7 +43,6 @@ const Profile=(()=>{
   pop.ariaLabel=t('Meu perfil','My profile')
   trigger.onclick=()=>{
    if(!pop.hidden)return close()
-   closeThemes()
    const a=account()
    if(a?.loginDialog)return a.login()
    pop.hidden=false;trigger.ariaExpanded='true';refresh();pop.scrollTop=0

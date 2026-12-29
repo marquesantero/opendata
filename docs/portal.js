@@ -70,32 +70,6 @@ function hero(){
  return `<section class="hero"><div class="copy"><span class="live">${id==='home'?t('Experimento em destaque','Featured experiment'):t('Simulação de um JOIN','JOIN simulation')}</span><h1>${d.title}</h1><p>${d.summary}</p>${id==='home'?cta('join',t('Investigar o caso','Investigate the case')):cta('grain',t('O que é granularidade?','What is data grain?'))}</div>
  <div class="scene" aria-live="polite">${diagram()}<div class="switch" aria-label="JOIN"><button data-join="0" aria-pressed="${!joined}">${t('Antes do JOIN','Before the JOIN')}</button><button data-join="1" aria-pressed="${joined}">${t('Depois do JOIN','After the JOIN')}</button></div></div></section>`
 }
-function themeControl(){
- const label=t('Escolher tema','Choose theme')
- const choices=[
-  ['light',t('Claro','Light'),'#ade0e6','#479fa9','#17505b',
-   '<circle cx="15" cy="13" r="8" fill="#fff6da"/><circle cx="15" cy="13" r="6" fill="#ffb02b"/><path d="M29 12q3-2 5 1 0-3 4-4m1-3q2-1 3 1 0-2 2-2" fill="none" stroke="#204452" stroke-width="1.5"/>'],
-  ['dark',t('Escuro','Dark'),'#35313b','#665651','#231e20',
-   '<path fill="#ffebbc" d="M40 5a9 9 0 1 0 6 12q-11 1-6-12ZM12 6l1 3 3 1-3 1-1 3-1-3-3-1 3-1Zm10 5 1 2 2 1-2 .5-1 2-1-2-2-.5 2-1Z"/>'],
-  ['pink',t('Rosa','Pink'),'#ffc3d5','#de7797','#90335e',
-   '<circle cx="27" cy="17" r="10" fill="#fff0c6"/><path d="M7 13h14m13 2h14M16 9h8" stroke="#fff7ee" stroke-width="1.6" stroke-linecap="round"/>']
- ]
- const options=choices.map(([key,name,sky,sea,coast,detail])=>`<button type="button" data-choice-theme="${key}">
-  <svg viewBox="0 0 54 30" aria-hidden="true">
-   <rect x="1" y="1" width="52" height="28" rx="14" fill="${sky}" stroke="var(--control)" stroke-width="1.2"/>
-   ${detail}
-   <path fill="${sea}" d="M3 19q10-6 18-1t15 0q7-5 15 0Q48 28 39 28H15Q6 28 3 19Z"/>
-   <path fill="${coast}" d="M6 22q8-4 15 0t15 0q8-4 13-1Q45 28 39 28H15Q9 28 6 22Z"/>
-  </svg>${name}</button>`).join('')
- return `<details class="themeSwitch"><summary data-label="${label}"><svg aria-hidden="true"></svg></summary>
-  <div class="themeChoices" role="group" aria-label="${label}">${options}</div></details>`
-}
-function closeThemes(restoreFocus=false){
- const menu=document.querySelector('.themeSwitch[open]')
- if(!menu)return
- menu.open=false
- if(restoreFocus)menu.querySelector('summary').focus({preventScroll:true})
-}
 function home(p){
  const subtitles=[t('Escolha uma trilha ou siga a grade completa.','Choose a learning path or follow the full curriculum.'),t('Execute código e teste soluções no navegador.','Run code and test your ideas in the browser.'),t('Consulte conceitos e notebooks.','Browse concepts and notebooks.'),t('Veja exemplos em Python, PostgreSQL, Spark e Databricks.','See examples in Python, PostgreSQL, Spark and Databricks.')]
  return hero()+ '<div class="entryLesson"><div class="coastPanel">'+coast()+'</div><span>'+t('É sua primeira aula?','First lesson?')+'</span><a href="'+courseLink('01.01')+'">'+t('Comece com duas compras na loja Farol','Start with two purchases at Farol')+' →</a></div>' +'<div class="shelf">'+topKeys.map((k,i)=>`<a class="tile" href="${url(k)}">${icon(i)}${arrow}<h3>${p[k].title}</h3><p>${subtitles[i]}</p></a>`).join('')+'</div>'+title(t('Por onde começar?','Where should I start?'))+rows(['start','grade','map'])
@@ -207,7 +181,7 @@ function render(){
  document.documentElement.lang=t('pt-BR','en-US')
  document.querySelector('meta[name="description"]').content=t('Aprenda engenharia de dados com 12 projetos, aulas em português e inglês e laboratórios de Python e SQL no navegador.','Learn data engineering with 12 projects, lessons in English and Portuguese, and hands-on Python and SQL labs in your browser.')
  document.title=(p[id]?.title||t('Engenharia de dados','Data engineering'))+' · Open Data'
- $('header').innerHTML=`<a class="logo" href="${url('home')}">${logo}Open Data</a><nav>${topKeys.map(i=>`<a href="${url(i)}" class="${sectionOf(id,p)===i?'current':''}">${p[i].title}</a>`).join('')}</nav><div class="tools"><a class="journalLink" href="${url('learning')}" aria-label="${p.learning.title}" title="${p.learning.title}" ${id==='learning'?'aria-current="page"':''}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18M11 3v9l3-2 3 2V3"/></svg><span>${p.learning.title}</span></a><button class="search" aria-label="${t('Buscar','Search')}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.3" cy="8.3" r="6.5"/><path d="m13.2 13.2 5 5"/></svg><span>${t('Buscar','Search')}</span><kbd>/</kbd></button>${themeControl()}<div class="lang"><button data-lang="pt" aria-label="Português" aria-pressed="${!lang}">PT</button><button data-lang="en" aria-label="English" aria-pressed="${!!lang}">EN</button></div><div class="profile"></div></div>`
+ $('header').innerHTML=`<a class="logo" href="${url('home')}">${logo}Open Data</a><nav>${topKeys.map(i=>`<a href="${url(i)}" class="${sectionOf(id,p)===i?'current':''}">${p[i].title}</a>`).join('')}</nav><div class="tools"><a class="journalLink" href="${url('learning')}" aria-label="${p.learning.title}" title="${p.learning.title}" ${id==='learning'?'aria-current="page"':''}><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 0v18M11 3v9l3-2 3 2V3"/></svg><span>${p.learning.title}</span></a><button class="search" aria-label="${t('Buscar','Search')}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="8.3" cy="8.3" r="6.5"/><path d="m13.2 13.2 5 5"/></svg><span>${t('Buscar','Search')}</span><kbd>/</kbd></button>${appearance.control(t)}<div class="lang"><button data-lang="pt" aria-label="Português" aria-pressed="${!lang}">PT</button><button data-lang="en" aria-label="English" aria-pressed="${!!lang}">EN</button></div><div class="profile"></div></div>`
  Profile.mount()
  appearance.apply()
  $('.skip').textContent=t('Pular para o conteúdo','Skip to content')
@@ -295,22 +269,18 @@ document.addEventListener('toggle',e=>{
 },true)
 function search(){input.value='';results();modal.showModal();input.focus()
 }
-document.addEventListener('focusin',e=>{if(!e.target.closest('.themeSwitch'))closeThemes()})
 document.addEventListener('keydown',e=>{
  if(e.key!=='Escape')return
  if(modal.open){e.preventDefault();modal.close()}
- else closeThemes(true)
 })
 input.oninput=results
 $('.bar').onsubmit=e=>{if(document.activeElement===input){e.preventDefault();$('.results a')?.click()}}
 document.addEventListener('click',e=>{
  const b=e.target.closest('button')
- if(!e.target.closest('.themeSwitch'))closeThemes()
  if(e.target.closest('dialog a')){modal.close();if(e.target.closest('a').hash===location.hash)position()}
  if(!b)return
  if(b.dataset.ready)Study.answer(b)
  if(b.hasAttribute("data-print"))Teacher.print()
- if(b.dataset.choiceTheme){appearance.choose(b.dataset.choiceTheme);closeThemes(true)}
  if(b.classList.contains('search'))search()
  if(b.dataset.lang)location.hash='/'+b.dataset.lang+'/'+id+(location.hash.split('/').slice(3).map(x=>'/'+x).join(''))
  if(b.dataset.join){joined=!!Number(b.dataset.join);$('.scene>svg').outerHTML=diagram();document.querySelectorAll('[data-join]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)))}

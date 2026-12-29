@@ -153,3 +153,43 @@
  .bookCover{width:52px;font-size:10px;letter-spacing:0}
  .materialActions{gap:12px 18px}
 }
+
+.wrap header .themeChoices{z-index:3}
+.wrap header .lookup{height:42px;gap:10px;font-weight:400}
+.wrap header .lookup:before{margin-right:3px}
+@media(max-width:760px){
+ .wrap header .themeChoices{left:0;right:auto}
+ .wrap header .tools .lookup{width:42px;justify-content:center;padding:0}
+}
+@media(max-width:410px){
+ .wrap header .tools,.wrap header:has(.studyTrigger) .tools{gap:5px}
+ .wrap header .studyTrigger{padding-inline:8px}
+}
+
+/* Course search uses the same controls in the dialog and at a bookmarked search URL. */
+html:has(.lookupDialog[open]){overflow:hidden}
+.lookupDialog{width:min(760px,94vw);padding:0;margin:clamp(16px,8vh,86px) auto auto;max-height:84dvh;border:1px solid var(--line);background:var(--panel)}
+.lookupDialog::backdrop{background:#17131099}
+.lookupDialog .lookupPanel{padding:clamp(18px,3vw,32px)}
+.lookupDialog .lookupPanel h1{font-size:28px;padding-right:44px}
+.closeLookup{position:absolute;top:15px;right:16px;font-size:26px;line-height:1;background:var(--wash);color:var(--ink);border-radius:50%;height:40px;width:40px}
+.lookupPanel .finder{display:grid;grid-template-columns:minmax(0,1fr) minmax(132px,auto) auto;gap:12px;margin:19px 0 12px}
+.lookupPanel .finder input{grid-column:1/-1;width:100%;background:var(--page);color:var(--ink)}
+.lookupPanel .finder select{width:100%;max-width:100%;min-width:0}
+.lookupPanel .matches{margin:10px 0 16px;font-size:15px}
+.lookupPanel .listing{padding:13px 6px;gap:12px}
+.lookupPanel .listing strong{font-size:17px}
+.lookupPanel .listing small{font-size:14px}
+.lookupPanel .returnLink{margin:20px 0 0}
+.pageButtons{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--strong);font-weight:700}
+.pageButtons:not(:empty){padding-top:14px;border-top:1px solid var(--line)}
+.pageButtons button{padding:9px 12px;border:1px solid var(--control);border-radius:10px}
+.pageButtons .nextResults{margin-left:auto}
+@media(max-width:560px){
+ .lookupDialog{margin-top:3dvh;max-height:94dvh}
+ .lookupDialog .lookupPanel h1{font-size:23px}
+ .lookupPanel .finder{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .lookupPanel .finder select:first-of-type{grid-column:1/-1}
+ .lookupPanel .listing{gap:4px 10px}
+ .closeLookup{top:11px;right:10px}
+}

@@ -1,4 +1,4 @@
-import {describe,discover} from './discovery.mjs'
+import {describe,discover,publishSearch} from './discovery.mjs'
 // Only called by the loopback preview. No synthetic offerings in a published build.
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join} from 'node:path'
@@ -8,7 +8,11 @@ for(const lang of ['pt','en']){
   const root=join(folder,'content',lang)
   const read=name=>JSON.parse(readFileSync(join(root,name+'.json')))
   const save=(name,data)=>writeFileSync(join(root,name+'.json'),JSON.stringify(data))
-  const list=read('catalog'),search=read('search')
+  const list=read('catalog'),search=list.map(({id,edition})=>({id,edition,items:[]}))
+  const groups=new Map(search.map(group=>[group.id+'/'+group.edition,group]))
+  for(const [n,{key}] of read('find/pages').entries()){
+    groups.get(key).items.push(...read('find/page-'+n).filter(item=>item.type!=='course'))
+  }
   const source='data-engineering/2026.12/'
   for(const [id,edition,title] of [['data-engineering','2027.01',lang==='pt'?'Engenharia de Dados':'Data Engineering'],
     ['analytics','2026.12',lang==='pt'?'Análise de Dados':'Data Analytics']]){
@@ -32,6 +36,7 @@ for(const lang of ['pt','en']){
     list.push({...describe(index),demo:true})
   }
   save('demo',list)
-  save('demo-search',search)
+  mkdirSync(join(root,'demo-find'),{recursive:true})
+  publishSearch(lang,list,search,(name,data)=>save('demo-find/'+name,data))
   save('demo-labs',search.map(g=>({...g,items:g.items.filter(i=>i.type==='lab')})))
 }

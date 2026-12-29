@@ -1,3 +1,4 @@
+import {chooseTheme} from './choose-theme.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {chromium} from 'playwright-core'
@@ -164,7 +165,7 @@ try{
   for(const width of [320,768,1100]){
     await a.setViewportSize({width,height:720})
     for(const theme of ['light','dark','pink']){
-      await a.selectOption('header select',theme)
+      await chooseTheme(a,theme)
       await a.click('.studyTrigger')
       assert.ok(await a.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&document.querySelector('dialog').scrollWidth<=document.querySelector('dialog').clientWidth))
       const violations=await a.evaluate(async()=>(await axe.run(document,{runOnly:{type:'rule',values:['color-contrast','button-name','label','aria-dialog-name','link-name']}})).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]))

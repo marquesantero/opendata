@@ -1,3 +1,4 @@
+import {chooseTheme} from './choose-theme.mjs'
 // Run the bilingual program labs through the actual sandbox, without remote requests.
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
@@ -169,7 +170,7 @@ try{
           }
           if(part.id==='boarding'){
             for(const theme of ['light','pink','dark']){
-              await p.selectOption('header select',theme)
+              await chooseTheme(p,theme)
               await audit()
             }
             const download=p.waitForEvent('download')

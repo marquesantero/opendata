@@ -1,3 +1,4 @@
+import {chooseTheme} from './choose-theme.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {execFileSync} from 'node:child_process'
@@ -51,7 +52,7 @@ try{
     await go('en',unit)
     if(unit==='02.01'||unit==='03.01')await p.waitForSelector('.cm-editor')
     for(const theme of ['light','dark','pink']){
-      await p.selectOption('header select',theme)
+      await chooseTheme(p,theme)
       for(const width of [320,768,1180]){
         await p.setViewportSize({width,height:870})
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),unit+' '+width)

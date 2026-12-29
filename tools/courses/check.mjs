@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import {existsSync,cpSync,mkdtempSync,rmSync,readFileSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
+import {publishSearch} from './discovery.mjs'
+import {bucket} from '../../framework/search-index.mjs'
 import {materials} from './library.mjs'
 import {build,lesson,compileCourse} from './build.mjs'
 import {createUnit} from './new.mjs'
@@ -32,6 +34,21 @@ try{
     assert.throws(()=>sampleMaterial('markdown',{file}),/Biblioteca/)
   }
   rmSync(fixtures,{recursive:true})
+  // A large course still has bounded search pages, even for a very common term.
+  const course={id:'scale',edition:'1',title:'Exercícios',goal:'Testes'}
+  const items=Array.from({length:3200},(_,i)=>({type:'lesson',unit:String(i),title:i===3199?'Último cálculo':'Exemplo'}))
+  const shards=new Map()
+  publishSearch('pt',[course],[{...course,items}],(file,data)=>shards.set(file,data))
+  const pages=shards.get('pages')
+  assert.equal(pages.length,101)
+  assert.deepEqual(pages.flatMap((_,n)=>{
+    const rows=shards.get('page-'+n)
+    assert(rows.length<=32)
+    return rows.filter(r=>r.type==='lesson')
+  }),items)
+  for(const gram of ['ca','ult','cal','cul']){
+    assert.deepEqual(shards.get('keys-'+bucket(gram))[gram],[100])
+  }
   const entries=build()
   const types=new Set()
   for(const {pt,en} of entries.values()){
@@ -127,7 +144,8 @@ try{
   }
   for(const lang of ['pt','en']){
     const dir=join(target,'content',lang)
-    for(const name of ['catalog.json','search.json','data-engineering/2026.12/index.json']){
+    assert(!existsSync(join(dir,'search.json')))
+    for(const name of ['catalog.json','find/pages.json','data-engineering/2026.12/index.json']){
       assert(!readFileSync(join(dir,name),'utf8').includes('UNPUBLISHED'))
     }
     const books=JSON.parse(readFileSync(join(dir,'library.json')))

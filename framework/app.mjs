@@ -15,12 +15,8 @@ function navigation(lang,t){
   logo.alt=''
   const brand=link('Open Data','#/'+lang,'logo')
   brand.prepend(logo)
-  const theme=el('select')
-  theme.setAttribute('aria-label',t('Tema','Theme'))
-  for(const [key,text] of [['light',t('Claro','Light')],['dark',t('Escuro','Dark')],['pink',t('Rosa','Pink')]])
-    theme.add(new Option(text,key))
-  theme.value=document.documentElement.dataset.theme
-  theme.onchange=()=>appearance.choose(theme.value)
+  // The shared illustration contains only fixed theme labels and SVG assets.
+  const theme=new DOMParser().parseFromString(appearance.control(t),'text/html').body.firstElementChild
   const languages=el('div','lang')
   for(const code of ['pt','en']){
     const control=button(code.toUpperCase(),()=>{location.hash='#/'+code+location.hash.split('/').slice(2).map(v=>'/'+v).join('')})
@@ -38,7 +34,9 @@ function navigation(lang,t){
     if(key===route||key==='courses'&&(!route||/^\d{4}\./.test(location.hash.split('/')[3])))item.setAttribute('aria-current','page')
     nav.append(item)
   }
-  const search=link(t('Buscar','Search'),'#/'+lang+'/search','lookup')
+  const search=link('','#/'+lang+'/search','lookup search')
+  search.setAttribute('aria-label',t('Buscar','Search'))
+  search.append(el('span','',t('Buscar','Search')),el('kbd','','/'))
   if(route==='library'){
     search.href='#/'+lang+'/library'
     search.onclick=event=>{
@@ -47,6 +45,7 @@ function navigation(lang,t){
     }
   }
   header.replaceChildren(brand,nav,el('div','tools',search,theme,languages))
+  appearance.apply()
   if(authorPreview)header.insertBefore(link(t('Componentes','Components'),'#/'+lang+'/@blocks/chart','galleryLink'),header.lastChild)
 }
 function sidebar(index,unit,base,t,lang){
@@ -102,10 +101,10 @@ async function render(reuse){
   navigation(lang,t)
   main.replaceChildren(el('p','',t('Carregando…','Loading…')))
   main.setAttribute('aria-busy','true')
-  async function load(path,cache=false){
+  async function load(path,cache=false,requestSignal=signal){
     const key=lang+'/'+path
     if(cache&&indexes.has(key))return indexes.get(key)
-    const response=await fetch('content/'+lang+'/'+path+'.json',{signal,credentials:'omit',redirect:'error',mode:'same-origin'})
+    const response=await fetch('content/'+lang+'/'+path+'.json',{signal:requestSignal,credentials:'omit',redirect:'error',mode:'same-origin'})
     if(!response.ok)throw Error('Content unavailable')
     const value=await response.json()
     if(cache)indexes.set(key,value)
@@ -120,6 +119,21 @@ async function render(reuse){
       return
     }
     const catalog=await load(examples?'demo':'catalog',true)
+    if(signal.aborted)return
+    if(course!=='search'){
+      const show=async()=>{
+        const {openSearch}=await import('./search.mjs')
+        openSearch({lang,t,signal,catalog,load})
+      }
+      const launch=event=>{
+        if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
+        event.preventDefault()
+        show()
+      }
+      if(course!=='library')header.querySelector('.lookup').onclick=launch
+      main.addEventListener('click',event=>{if(event.target.closest('.findAll'))launch(event)},{signal})
+      if(history.state?.lookup?.modal&&history.state.lookup.hash===location.hash)show()
+    }else header.querySelector('.lookup').onclick=event=>{event.preventDefault();main.querySelector('.finder input')?.focus()}
     const entry=catalog.find(c=>c.id===course&&c.edition===edition)
     if(!entry&&[undefined,'','home','courses','learning','library','lab','search'].includes(course)){
       const {directory}=await import('./catalog.mjs')
@@ -333,7 +347,7 @@ async function render(reuse){
     if(!signal.aborted){
       main.removeAttribute('aria-busy')
       document.querySelector('.routeName').textContent=document.title
-      if(!main.contains(document.activeElement))main.focus({preventScroll:true})
+      if(!document.querySelector('dialog[open]')&&!main.contains(document.activeElement))main.focus({preventScroll:true})
       scrollTo(0,0)
     }
   }

@@ -1,3 +1,4 @@
+import {chooseTheme} from './choose-theme.mjs'
 // Browser regression for discovery, isolation and transfer size. No cloud services.
 import {chromium} from 'playwright-core'
 import {readFileSync} from 'node:fs'
@@ -32,7 +33,7 @@ async function measure(path,scale){
   const page=await tab()
   const requests=[]
   page.on('request',r=>requests.push(new URL(r.url()).pathname))
-  if(scale!==labs.length)await page.route('**/content/*/{catalog,search,labs}.json',async route=>{
+  if(scale!==labs.length)await page.route('**/content/*/{catalog,labs}.json',async route=>{
     const original=await route.fetch()
     const data=await original.json()
     const more=Array.from({length:Math.max(0,scale-data.length)},(_,n)=>({...data[0],id:'test-'+n}))
@@ -59,6 +60,54 @@ async function measure(path,scale){
 try{
   for(const lang of ['pt','en']){
     const prefix='#/'+lang+'/'
+    const home=await tab()
+    const requests=[]
+    home.on('request',r=>requests.push(new URL(r.url()).pathname))
+    const url=base+'#/'+lang
+    await home.goto(url,{waitUntil:'networkidle'})
+    await home.evaluate(axe)
+    await chooseTheme(home,'dark')
+    for(const width of [320,375,760,768,1190,1360]){
+      await home.setViewportSize({width,height:740})
+      await home.click('.themeSwitch summary')
+      const panel=home.locator('.themeChoices')
+      const box=await panel.boundingBox()
+      assert(box.x>=0&&box.x+box.width<=width,JSON.stringify({width,box}))
+      await panel.locator('button').last().click({trial:true})
+      await home.keyboard.press('Escape')
+    }
+    await home.click('.findAll')
+    await home.waitForSelector('dialog input:focus')
+    assert.equal(home.url(),url)
+    await home.fill('dialog input','p')
+    await home.waitForTimeout(320)
+    assert.equal(await home.locator('dialog .listing').count(),0)
+    assert(!requests.some(r=>/\/(find\/|search\.json)/.test(r)))
+    requests.length=0
+    await home.fill('dialog input','python')
+    await home.waitForSelector('dialog .nextResults')
+    const rows=home.locator('dialog .listing')
+    assert.equal(await rows.count(),8)
+    assert(requests.length<=5&&requests.every(r=>r.includes('/find/')),requests.join(' '))
+    const first=await rows.allTextContents()
+    await audit(home)
+    await home.click('dialog .nextResults')
+    await home.waitForSelector('dialog .listing')
+    assert.notDeepEqual(await rows.allTextContents(),first)
+    await home.click('dialog .pageButtons button:first-child')
+    await home.waitForSelector('dialog .listing')
+    assert.deepEqual(await rows.allTextContents(),first)
+    await home.keyboard.press('Escape')
+    await home.waitForSelector('dialog.lookupDialog',{state:'detached'})
+    await home.click('header .lookup')
+    await home.waitForSelector('dialog input:focus')
+    assert.equal(await home.inputValue('dialog input'),'')
+    await home.route('**/find/pages.json',r=>r.abort(),{times:1})
+    await home.selectOption('dialog .finder select:last-of-type','lesson')
+    await home.click('dialog .pageButtons button:not(.nextResults)')
+    await home.waitForSelector('dialog .listing')
+    assert.equal(await rows.count(),8)
+    await home.close()
     const p=await tab()
     const go=async(path,selector)=>{
       await p.goto(preview+prefix+path)
@@ -79,18 +128,22 @@ try{
     await p.fill('.finder input',lang==='pt'?'calculo':'calculation')
     await p.selectOption('.finder select:first-of-type',analytics)
     await p.selectOption('.finder select:last-of-type','lesson')
-    assert.equal(await p.locator('.listing').count(),1)
-    await p.click('.listing')
+    await p.waitForSelector('dialog .listing')
+    assert.equal(await p.locator('dialog .listing').count(),1)
+    await p.click('dialog .listing')
     await p.waitForSelector('.lesson')
     assert(p.url().endsWith(analytics+'/02.01'))
     await p.goBack()
-    await p.waitForSelector('.finder')
-    assert.equal(await p.locator('.listing').count(),1)
+    await p.waitForSelector('dialog .listing')
+    assert.equal(await p.locator('dialog .listing').count(),1)
     await p.click('.finder button')
     assert.equal(await p.locator('.finder option[value=notebook],.listing[href*="/library/"]').count(),0)
     await p.fill('.finder input','zzqq')
-    assert.equal(await p.locator('.listing').count(),0)
+    await p.waitForSelector('dialog .matchesList:not([aria-busy])',{state:'attached'})
+    assert.equal(await p.locator('dialog .listing').count(),0)
     await p.click('.finder button')
+    await p.keyboard.press('Escape')
+    await p.waitForSelector('dialog.lookupDialog',{state:'detached'})
     await go('courses/'+engineering,'.editions')
     assert.equal(await p.locator('.editions a').count(),2)
     await p.click('.editions a:last-child')
@@ -204,7 +257,7 @@ try{
       await go(path,selector)
       for(const [theme,width] of [['light',320],['pink',640],['dark',1220]]){
         await p.setViewportSize({width,height:900})
-        await p.selectOption('header select',theme)
+        await chooseTheme(p,theme)
         await p.evaluate(()=>document.fonts.ready)
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' '+width)
         await audit(p)
