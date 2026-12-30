@@ -1,0 +1,65 @@
+{
+  "cutoff": {
+    "type": "note",
+    "body": {
+      "pt": "Use o fim de 08/02/2026 como corte. Marque os cancelados primeiro. Para os demais, o traço indica pedido em aberto. A entrega no último dia ainda vale.",
+      "en": "Use the end of February 8, 2026 as your cutoff. Mark cancellations first. For the rest a dash means open. Delivery on the due date counts."
+    }
+  },
+  "sort": {
+    "type": "orders",
+    "mode": "audit",
+    "title": {
+      "pt": "Situação no corte",
+      "en": "Status at cutoff"
+    }
+  },
+  "before": {
+    "type": "orders",
+    "mode": "before",
+    "title": {
+      "pt": "No fechamento",
+      "en": "At cutoff"
+    }
+  },
+  "after": {
+    "type": "orders",
+    "mode": "after",
+    "title": {
+      "pt": "Pedido 1007",
+      "en": "Order 1007"
+    },
+    "intro": {
+      "pt": "O 1007 está em aberto e já faz parte dos pedidos válidos. Registre a entrega para calcular o novo resultado.",
+      "en": "1007 is open and already eligible. Record the delivery to work out the new rates."
+    }
+  },
+  "delivery": {
+    "type": "orders",
+    "mode": "report",
+    "title": {
+      "pt": "Sua mensagem",
+      "en": "Your message"
+    },
+    "example": {
+      "pt": "Os 80% consideram só as cinco entregas. Quatro chegaram no prazo. Dos sete pedidos válidos, dois ainda estavam em aberto, então a taxa no prazo sobre o total era 57,1%. Na simulação, o 1007 chegou tarde. A primeira taxa caiu para 66,7% e a segunda ficou em 57,1%.",
+      "en": "The 80% covers only the five deliveries. Four were on time. Two of seven eligible orders were still open, so the overall on-time rate was 57.1%. In the simulation, 1007 arrived late. The first rate fell to 66.7% and the second stayed at 57.1%."
+    },
+    "brief": {
+      "pt": "Outra semana, outros pedidos. A loja 007 fez 9 das 10 entregas no prazo. A loja 7 fez 3 de 5. A gerente quer anunciar 75% de pontualidade nas entregas da rede. Você publicaria esse número?",
+      "en": "New week, new orders. Store 007 delivered 9 of 10 orders on time. Store 7 delivered 3 of 5 on time. The manager wants to report a 75% on-time rate across all deliveries. Would you publish it?"
+    },
+    "feedback": {
+      "pt": "São 12 entregas no prazo em 15, ou 80%. Os 75% vêm da média de 90% e 60%, que dá o mesmo peso às lojas. A gerente perguntou pelas entregas. Cada entrega deve ter o mesmo peso.",
+      "en": "12 of 15 deliveries were on time, or 80%. Averaging 90% and 60% yields 75% by weighting both stores equally. The manager asked about deliveries. Each delivery should have equal weight."
+    },
+    "reminder": {
+      "pt": "A ficha guarda suas respostas, inclusive as que você ainda quer rever. Confira antes de entregar.",
+      "en": "Your sheet keeps your own answers, even those you still want to review. Check them before handing it in."
+    },
+    "review": {
+      "pt": "O texto é para você revisar. A página confere os números dos exercícios, mas a clareza da mensagem fica a seu critério.",
+      "en": "Review your own writing. The page checks the exercise numbers. You decide whether the message is clear."
+    }
+  }
+}

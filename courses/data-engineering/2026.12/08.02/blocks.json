@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "08.02-1",
+    "hint": {
+      "pt": "O pedido 1003 foi cancelado. A loja não espera uma data de entrega para ele.",
+      "en": "Order 1003 was canceled. No delivery date is expected for it."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "08.02-2",
+    "hint": {
+      "pt": "Centro usa `007` e Praia usa `7`. Procure as duas lojas depois da conversão. A quantidade de linhas precisa diminuir para uma loja sumir do relatório?",
+      "en": "Downtown uses `007` and Beach uses `7`. Find both stores after conversion. Can one disappear from the report even if the row count stays the same?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "08.02-3",
+    "hint": {
+      "pt": "Compare a largura da linha com o que cada consumidor exige. Observe se os códigos das lojas foram preservados.",
+      "en": "Compare the row width with each reader’s requirements. Check whether store codes survived."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "08.02-4",
+    "hint": {
+      "pt": "COUNT(delivered_on) só conta datas preenchidas. Use FILTER com IS NULL ou subtraia do total.",
+      "en": "COUNT(delivered_on) only counts known dates. Use FILTER with IS NULL or subtract from the total."
+    },
+    "starter": {
+      "pt": "SELECT store_id, COUNT(*) AS orders,\n       COUNT(delivered_on) AS missing\nFROM orders GROUP BY store_id ORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS orders,\n       COUNT(delivered_on) AS missing\nFROM orders GROUP BY store_id ORDER BY store_id;"
+    },
+    "solution": {
+      "pt": "SELECT store_id, COUNT(*) AS orders,\n       COUNT(*) FILTER (WHERE delivered_on IS NULL) AS missing\nFROM orders GROUP BY store_id ORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS orders,\n       COUNT(*) FILTER (WHERE delivered_on IS NULL) AS missing\nFROM orders GROUP BY store_id ORDER BY store_id;"
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import {verifyPortfolio} from './portfolio-browser.mjs'
 import {verifyWithoutSQL} from './no-sql-browser.mjs'
 import {createHash} from 'node:crypto'
 import {matchesAccount} from './google.mjs'
@@ -16,12 +17,12 @@ assert.equal(maskedAccount('learner@example.invalid'),'l•••@example.invali
 assert.equal(maskedAccount(null),'')
 assert.equal(maskedAccount('bad address'),'')
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
-const base='http://127.0.0.1:19376/navegacao.html'
+const base='http://127.0.0.1:19376/index.html'
 const errors=[],requests=[]
 try {
   const page=await browser.newPage({viewport:{width:1200,height:850}, reducedMotion:'reduce'})
   page.setDefaultTimeout(5500)
-  page.on('pageerror',e=>errors.push(e.message))
+  page.on('pageerror',e=>{console.error(e.stack);errors.push(e.message)})
   page.on('console',m=>{if(m.type()==='error'&&!m.text().includes('net::ERR_FAILED'))errors.push(m.text().slice(0,155))})
   let drop=false
   await page.route('**/*',async route=>{
@@ -64,7 +65,7 @@ try {
   }
   // Header sign-in must keep work in progress intact, even outside My learning.
   const menu=page.locator('.profilePanel')
-  await go('pt/grade/03.01')
+  await go('pt/data-engineering/2026.12/03.01')
   const editor=page.locator('.cm-content').first()
   await editor.click()
   await page.keyboard.insertText('-- rascunho')
@@ -79,21 +80,21 @@ try {
   await menu.locator('[data-profile=edit]').waitFor()
   assert.equal(await menu.locator('h2').innerText(),'Aninha')
   await page.evaluate(async()=>{
-    await loadWorkshops(5)
-    const sample=await IngestBench.operate('new',{name:'private.jsonl',text:IngestBench.example()})
-    const first=await IngestBench.operate('commit',null,sample.revision)
-    try{await IngestBench.operate('abort',null,first.revision);throw Error('expected rollback')}
-    catch(e){if(e.message!=='aborted')throw e}
-    if((await IngestBench.operate('read')).pos!==3)throw Error('rollback')
+    const {owner}=await import('./framework/study.mjs')
+    const {checkpoint}=await import('./framework/progress.mjs')
+    const index={id:'data-engineering',edition:'2026.12'}
+    await checkpoint(owner(),index,'BRL',()=>({pos:3}))
+    try{await checkpoint(owner(),index,'BRL',()=>{throw Error('aborted')})}catch{}
+    if((await checkpoint(owner(),index,'BRL')).pos!==3)throw Error('rollback')
   })
-  assert.equal(await page.evaluate(()=>Learning.book.pending()),null)
-  assert.ok(!JSON.stringify(await page.evaluate(()=>Learning.book.snapshot())).includes('Aninha'))
+  assert.equal(await page.evaluate(()=>pilotTest.book.pending()),null)
+  assert.ok(!JSON.stringify(await page.evaluate(()=>pilotTest.book.snapshot())).includes('Aninha'))
   assert.match(await editor.innerText(),/rascunho/)
   await menu.locator('[data-profile=leave]').click()
   await menu.locator('[data-profile=login-third]').waitFor()
   assert.match(await editor.innerText(),/rascunho/)
   assert.equal(await menu.locator('h2').innerText(),'Visitante')
-  assert.equal(await page.evaluate(()=>IngestBench.operate('read')),null)
+  assert.equal(await page.evaluate(async()=> (await import('./framework/study.mjs')).owner()),'')
   assert.equal(await page.locator('.recordStudy').count(),0)
   await menu.locator('[data-profile=login-third]').click()
   await menu.locator('[data-profile=leave]').waitFor()
@@ -115,15 +116,31 @@ try {
   assert.equal(requests.filter(x=>x==='Enroll').length,1)
   await go('en/learning'); await wait('enrolled')
   assert.match(await panel.innerText(),/Enrollment confirmed on/)
+  // Two courses use 01.01. Studying Logic must never update the Engineering document.
+  const logic=write=>page.evaluate(async write=>{
+    const {getBook}=await import('./framework/study.mjs')
+    const index=await (await fetch('content/en/logic/2026.12/index.json')).json()
+    const before=JSON.stringify(pilotTest.book.snapshot())
+    const book=await getBook(index)
+    if(write){
+      book.record({unit:'01.01',activity:'decision',passed:true})
+      await book.flush()
+    }
+    if(before!==JSON.stringify(pilotTest.book.snapshot()))throw Error('Course collision')
+    return book.snapshot().units['01.01']?.passed??[]
+  },write)
+  assert.deepEqual(await logic(true),['decision'])
   await click('confirm');await click('keep'); await wait('enrolled')
   await click('leave'); await wait('guest')
   await click('login',1);await wait('available')
   await page.click('.profileToggle')
   assert.equal(await menu.locator('h2').innerText(),'Sam')
+  assert.deepEqual(await logic(false),[])
   await page.keyboard.press('Escape')
   assert.ok(!(await panel.innerText()).includes('Ana'))
   await click('leave');await wait('guest')
   await click('login');await wait('enrolled')
+  assert.deepEqual(await logic(false),['decision'])
   await click('confirm');await click('withdraw');await wait('available')
   await page.reload();await wait('guest')
   assert.deepEqual(errors,[])
@@ -132,4 +149,5 @@ try {
   await verifySync(browser)
   await verifyDevices(browser)
   await verifyWithoutSQL(browser)
+  await verifyPortfolio(browser)
 } finally {await browser.close()}

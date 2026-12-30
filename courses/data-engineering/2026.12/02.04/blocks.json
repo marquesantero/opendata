@@ -1,0 +1,54 @@
+{
+  "collections": {
+    "type": "file-program",
+    "test": "02.04-1",
+    "hint": {
+      "pt": "Na primeira linha, acrescente uma vírgula e 1003 antes de ].",
+      "en": "On the first line, add a comma and 1003 before ]."
+    },
+    "starter": {
+      "pt": "ids = [1001, 1001, 1002]\nunique = set(ids)\nstores = {1001: \"007\", 1002: \"7\"}\n\nprint(ids)\nprint(len(unique))\nprint(stores[1001])",
+      "en": "ids = [1001, 1001, 1002]\nunique = set(ids)\nstores = {1001: \"007\", 1002: \"7\"}\n\nprint(ids)\nprint(len(unique))\nprint(stores[1001])"
+    }
+  },
+  "scan": {
+    "type": "file-program",
+    "test": "02.04-2",
+    "hint": {
+      "pt": "Acrescente 9999 ao fim da segunda lista na chamada de scan. Uma busca sem sucesso percorre a lista toda.",
+      "en": "Add 9999 to the second list in the call to scan. An unsuccessful search visits every entry."
+    },
+    "starter": {
+      "pt": "def scan(ids, targets):\n    comparisons = 0\n    for target in targets:\n        for key in ids:\n            comparisons += 1\n            if key == target:\n                break\n    return comparisons\n\nids = [1001, 1002, 1003]\nprint(scan(ids, [1003, 1001]))",
+      "en": "def scan(ids, targets):\n    comparisons = 0\n    for target in targets:\n        for key in ids:\n            comparisons += 1\n            if key == target:\n                break\n    return comparisons\n\nids = [1001, 1002, 1003]\nprint(scan(ids, [1003, 1001]))"
+    }
+  },
+  "index": {
+    "type": "file-program",
+    "test": "02.04-3",
+    "hint": {
+      "pt": "Com três pedidos em sequência, a primeira busca examina uma posição, a segunda examina duas e a terceira, três. Repita a conta com `n = 1000`. Quanto trabalho você faz uma vez só ao montar o índice?",
+      "en": "With three orders in sequence, the first lookup checks one position, the second checks two and the third checks three. Try `n = 1000`. Which part of the work happens just once when you build the index?"
+    },
+    "starter": {
+      "pt": "def scan(ids, targets):\n    comparisons = 0\n    for target in targets:\n        for key in ids:\n            comparisons += 1\n            if key == target:\n                break\n    return comparisons\n\nn = 10\nids = list(range(n))\nindex = {key: key for key in ids}\nprint(scan(ids, ids))\nprint(len(index), sum(key in index for key in ids))",
+      "en": "def scan(ids, targets):\n    comparisons = 0\n    for target in targets:\n        for key in ids:\n            comparisons += 1\n            if key == target:\n                break\n    return comparisons\n\nn = 10\nids = list(range(n))\nindex = {key: key for key in ids}\nprint(scan(ids, ids))\nprint(len(index), sum(key in index for key in ids))"
+    }
+  },
+  "conflict": {
+    "type": "file-program",
+    "test": "02.04-4",
+    "hint": {
+      "pt": "Dentro do for, antes da atribuição, verifique se key já está em index.",
+      "en": "Inside the loop, check whether key is already in index before assigning."
+    },
+    "starter": {
+      "pt": "def index_by_id(rows):\n    index = {}\n    for key, store in rows:\n        index[key] = store\n    return index\n\nprint(index_by_id([(1001,\"007\"), (1002,\"7\")]))",
+      "en": "def index_by_id(rows):\n    index = {}\n    for key, store in rows:\n        index[key] = store\n    return index\n\nprint(index_by_id([(1001,\"007\"), (1002,\"7\")]))"
+    },
+    "solution": {
+      "pt": "def index_by_id(rows):\n    index = {}\n    for key, store in rows:\n        if key in index:\n            raise ValueError(key)\n        index[key] = store\n    return index\n\nprint(index_by_id([(1001,\"007\"), (1002,\"7\")]))",
+      "en": "def index_by_id(rows):\n    index = {}\n    for key, store in rows:\n        if key in index:\n            raise ValueError(key)\n        index[key] = store\n    return index\n\nprint(index_by_id([(1001,\"007\"), (1002,\"7\")]))"
+    }
+  }
+}

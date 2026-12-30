@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "11.03-1",
+    "hint": {
+      "pt": "Um warehouse gerencia tabelas para consulta. Um data lake guarda arquivos variados. Um lakehouse acrescenta gerenciamento de tabelas sobre arquivos. O que você decidiu preservar?",
+      "en": "A warehouse manages queryable tables. A data lake stores varied files. A lakehouse adds table management over files. What did you choose to keep?"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "11.03-2",
+    "hint": {
+      "pt": "Imagine abrir o relatório bem no meio da publicação. De que versão veio cada arquivo? A troca é **atômica** quando toda leitura vê uma versão completa, seja a anterior ou a nova.",
+      "en": "Imagine opening the report halfway through publication. Which version did each file come from? The switch is **atomic** when every read sees one complete version, either the old one or the new one."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "11.03-3",
+    "hint": {
+      "pt": "Acompanhe uma consulta grande e a atualização do painel ao mesmo tempo. Separar filas ou compute protege o painel, mas acrescenta custo.",
+      "en": "Trace a large query and a dashboard update running together. Separate queues or compute protect the dashboard but add costs."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "11.03-4",
+    "hint": {
+      "pt": "Substitua MIN por MAX. Cada custo usa segundos de execução multiplicados pelos workers e pela tarifa horária, divididos por 3.600.",
+      "en": "Replace MIN with MAX. Multiply seconds by workers and hourly rate, then divide by 3,600."
+    },
+    "starter": {
+      "pt": "SELECT setup, workers, MIN(seconds) AS slowest,\n       ROUND(SUM(seconds * workers * rate_per_worker_hour) / 3600, 2) AS cost\nFROM runs\nGROUP BY setup, workers ORDER BY setup;",
+      "en": "SELECT setup, workers, MIN(seconds) AS slowest,\n       ROUND(SUM(seconds * workers * rate_per_worker_hour) / 3600, 2) AS cost\nFROM runs\nGROUP BY setup, workers ORDER BY setup;"
+    },
+    "solution": {
+      "pt": "SELECT setup, workers, MAX(seconds) AS slowest,\n       ROUND(SUM(seconds * workers * rate_per_worker_hour) / 3600, 2) AS cost\nFROM runs\nGROUP BY setup, workers ORDER BY setup;",
+      "en": "SELECT setup, workers, MAX(seconds) AS slowest,\n       ROUND(SUM(seconds * workers * rate_per_worker_hour) / 3600, 2) AS cost\nFROM runs\nGROUP BY setup, workers ORDER BY setup;"
+    }
+  }
+}

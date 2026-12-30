@@ -7,6 +7,15 @@ const names={
   memory:['Referências na memória','References in memory'],flow:['Falha e recuperação','Failure and recovery'],
   sandbox:['Comparar programas','Compare programs'],
   list:['Lista','List'],snippet:['Trecho de código','Code sample'],contrast:['Comparação lado a lado','Side-by-side comparison'],
+  engineering:['Laboratório de engenharia','Engineering lab'],
+  ingest:['Ingestão de dados','Data ingestion'],'ingest-note':['Notas de ingestão','Ingestion notes'],
+  model:['Modelagem de dados','Data modeling'],'model-note':['Contratos e entrega','Definitions and submission'],
+  query:['Bancada SQL','SQL workbench'],'query-note':['Análise SQL','SQL analysis'],
+  git:['Histórico do Git','Git history'],'file-program':['Python com arquivos','Python with files'],
+  'batch-note':['Análise do lote','Batch review'],
+  orders:['Pedidos e entregas','Orders and deliveries'],
+  ratio:['Proporções','Proportions'],waits:['Tempos de espera','Waiting times'],
+  variants:['Comparar interpretações','Compare interpretations'],
   table:['Tabela de referência','Reference table'],related:['Link para outra aula','Lesson link'],
   collection:['Coleções e leituras','Collections and reads'],
   desk:['Conferência de registros','Record reconciliation'],
@@ -56,7 +65,9 @@ export async function gallery({type='chart',lang,t,signal,load}){
   picker.onchange=()=>{location.hash='#/'+lang+'/@blocks/'+picker.value}
   const aside=el('aside','sampleRail',el('strong','courseName',t('Componentes','Components')),picker,filter,notice,nav)
   const title=label(type)
-  const demo=module.mount(part,{lang,t,signal,state:{},report(){}})
+  const prepared=await module.prepare?.(part,signal)
+  if(signal.aborted)return
+  const demo=module.mount(part,{lang,t,signal,state:{},records:new Map(),prepared,base:'#/'+lang+'/'+info.key+'/',report(){}})
   const original=link(t('Abrir na prática','View in lesson')+' ↗','#/'+lang+'/'+info.key+'/'+info.unit+(info.step?'/step-'+info.step:''),'galleryLink')
   const code=el('details','sourceView',el('summary','',t('Como usar na aula','Use in a lesson')))
   function snippet(filename,body){

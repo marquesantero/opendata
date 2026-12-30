@@ -87,7 +87,7 @@ def launch(emails, *, android=False, interrupt=False):
             publish(candidate,previous)
             try:
                 with usb_forward(target, port) if android else nullcontext():
-                    print('Read-only profile · http://127.0.0.1:19378/navegacao.html#/pt/learning',flush=True)
+                    print('Read-only profile · http://127.0.0.1:19378/index.html#/pt/learning',flush=True)
                     probe = time.monotonic()
                     while time.time()<end:
                         if android and time.monotonic()>=probe:

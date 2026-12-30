@@ -1,0 +1,71 @@
+{
+  "sales": {
+    "type": "query",
+    "test": "P03-1",
+    "hint": {
+      "pt": "Use COUNT(*), SUM(amount) e GROUP BY store_id. A fonte contém uma linha por pedido.",
+      "en": "Use COUNT(*), SUM(amount) and GROUP BY store_id. There is one source row per order."
+    },
+    "starter": {
+      "pt": "SELECT *\nFROM orders;",
+      "en": "SELECT *\nFROM orders;"
+    },
+    "answer": {
+      "pt": "SELECT store_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nORDER BY store_id;"
+    }
+  },
+  "audit": {
+    "type": "query",
+    "test": "P03-2",
+    "hint": {
+      "pt": "Agrupe items antes de ligar com orders. Preserve a venda mesmo sem par. Trate o NULL explicitamente.",
+      "en": "Group items before joining orders. Keep unmatched orders and test NULL explicitly."
+    },
+    "starter": {
+      "pt": "SELECT order_id, amount FROM orders ORDER BY order_id;",
+      "en": "SELECT order_id, amount FROM orders ORDER BY order_id;"
+    },
+    "answer": {
+      "pt": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o\nLEFT JOIN lines l ON o.order_id = l.order_id\nWHERE o.canceled = 0\n  AND (l.order_id IS NULL OR l.line_total <> o.amount)\nORDER BY o.order_id;",
+      "en": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o\nLEFT JOIN lines l ON o.order_id = l.order_id\nWHERE o.canceled = 0\n  AND (l.order_id IS NULL OR l.line_total <> o.amount)\nORDER BY o.order_id;"
+    }
+  },
+  "stress": {
+    "type": "query",
+    "test": "P03-3",
+    "hint": {
+      "pt": "Imagine dois pedidos de mesmo valor. Se você usar `DISTINCT` apenas no preço, quantos deles vão entrar na soma?",
+      "en": "Imagine two orders for the same amount. If you apply `DISTINCT` to the amount alone, how many will count toward the total?"
+    },
+    "shared": "sales",
+    "answer": {
+      "pt": "SELECT store_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nORDER BY store_id;"
+    }
+  },
+  "strategies-note": {
+    "type": "query-note",
+    "mode": "strategies"
+  },
+  "cash": {
+    "type": "query",
+    "test": "P03-4",
+    "hint": {
+      "pt": "Some cada tabela separadamente. Use uma subconsulta entre parênteses por medida para evitar multiplicar vendas.",
+      "en": "Sum each table separately. One parenthesized subquery per measure avoids multiplying sales."
+    },
+    "starter": {
+      "pt": "SELECT SUM(amount) AS sales\nFROM orders WHERE canceled = 0;",
+      "en": "SELECT SUM(amount) AS sales\nFROM orders WHERE canceled = 0;"
+    },
+    "answer": {
+      "pt": "SELECT\n  (SELECT SUM(amount) FROM orders WHERE canceled = 0) AS sales,\n  (SELECT SUM(amount) FROM payments) AS cash,\n  (SELECT SUM(amount) FROM payments WHERE amount < 0) AS refunds;",
+      "en": "SELECT\n  (SELECT SUM(amount) FROM orders WHERE canceled = 0) AS sales,\n  (SELECT SUM(amount) FROM payments) AS cash,\n  (SELECT SUM(amount) FROM payments WHERE amount < 0) AS refunds;"
+    }
+  },
+  "handoff-note": {
+    "type": "query-note",
+    "mode": "handoff"
+  }
+}

@@ -2,6 +2,23 @@ import {button,el,status} from './dom.mjs'
 import {openBook,bookmarks,totals,decode,maxBackup} from './progress.mjs'
 
 const books=new Map()
+let provider
+// The disposable account build installs a driver before loading the router.
+// Static releases never enable a session or load an authentication SDK.
+export function installAccount(driver){
+  if(!sandbox||provider)throw Error('Account provider unavailable')
+  provider=driver
+  driver.connect(key=>{
+    for(const book of books.values())book.flush()
+    books.clear()
+    const previous=profile
+    profile=key
+    refresh(previous)
+  })
+}
+export function accountPage(context){provider?.page(context)}
+export function startStep(index,unit){provider?.start(index,unit)}
+
 let profile='',refresh=()=>{}
 const active=()=>Array.from(books.values())
 export const owner=()=>profile
@@ -16,9 +33,13 @@ export async function getBook(index){
   const key=JSON.stringify([profile,index.id,index.edition])
   if(!books.has(key)){
     const who=profile
-    const book=await openBook(who,index,()=>refresh())
+    const book=await openBook(who,index,()=>{if(!provider)refresh()})
     if(profile!==who)return null
-    if(!books.has(key))books.set(key,book)
+    if(!books.has(key)){
+      const attached=provider?provider.wrap(book):book
+      if(!attached)return null
+      books.set(key,attached)
+    }
   }
   return books.get(key)
 }
@@ -28,6 +49,7 @@ export async function shelf(catalog){
   await Promise.all(active().filter(b=>b.status()==='saving').map(b=>b.flush()))
   const rows=await bookmarks(who)
   if(profile!==who)return []
+  if(provider)provider.shelf(rows)
   return rows.map(row=>({...row,entry:catalog.find(c=>c.id===row.course&&c.edition===row.edition)}))
     .filter(row=>row.entry).sort((a,b)=>b.updated-a.updated)
 }
@@ -40,6 +62,10 @@ function exportFile(book){
   setTimeout(()=>URL.revokeObjectURL(a.href),1500)
 }
 export function account({book,index,unit,base,lang,t,signal,reset,resume,catalog}){
+  if(provider){
+    refresh=reset
+    return provider.controls({index,unit,lang,t,signal})
+  }
   const who=profile,key=unit?.progressKey
   const trigger=button(who||t('Visitante','Guest'),show,'studyTrigger')
   trigger.setAttribute('aria-haspopup','dialog')

@@ -25,13 +25,3 @@ export function reference(id,lang){
   const next=curriculum.get(order[order.indexOf(id)+1])
   return {title,goal,practice,challenge,criteria,previous:u.requires,next:next&&{id:next.id,title:next[lang][0]}}
 }
-export function expand(manifest){
-  const units=manifest.units.map(u=>{
-    if(!u.workshop)return u
-    const source=curriculum.get(u.id)
-    if(!source||u.workshop!==true||Object.keys(u).sort().join(' ')!=='id status workshop')throw Error('Oficina inválida: '+u.id)
-    const pair=n=>({pt:source.pt[n],en:source.en[n]})
-    return {...u,minutes:source.max,title:pair(0),criteria:pair(4),requires:[...source.requires]}
-  })
-  return {...manifest,units}
-}

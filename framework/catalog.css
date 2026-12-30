@@ -202,7 +202,7 @@ html:has(.lookupDialog[open]){overflow:hidden}
 .heroActions{margin:26px 0 14px;gap:24px;flex-wrap:wrap}
 .heroActions .btn{margin:0;font-size:16px;padding:14px 23px}
 .caseLink,.tryTools button:not(.btn){font-weight:700;color:var(--strong)}
-.caseLink:hover,.tryTools button:not(.btn):hover,.homeLinks a:hover h3,.startGuide a:hover span:first-of-type{text-decoration:underline;text-underline-offset:4px}
+.caseLink:hover,.tryTools button:not(.btn):hover,.homeLinks a:hover h3,.startGuide a:hover b{text-decoration:underline;text-underline-offset:4px}
 .directory .freeStudy{font-size:14px}
 .showcase{background:var(--panel);border-radius:20px;border:1px solid var(--line);position:relative;min-width:0}
 .caseScene .landscape{aspect-ratio:3;border-radius:19px 19px 0 0}
@@ -210,7 +210,23 @@ html:has(.lookupDialog[open]){overflow:hidden}
 .caseNav button{border-radius:50%;height:40px;width:40px;line-height:1;font-size:21px}
 .caseNav button:hover{background:var(--panel)}
 .caseNav span{margin-right:auto}
-.caseBody{padding:20px 24px 21px}
+.caseTopics{display:flex;flex-wrap:wrap;gap:0 16px;padding:0 24px;border-bottom:1px solid var(--line)}
+.caseTopics button{padding:11px 0 8px;border-bottom:3px solid transparent;color:var(--body);font-size:14px;font-weight:650}
+.caseTopics button:is(:hover,[aria-pressed=true]){color:var(--strong);border-color:currentColor}
+.caseBody{padding:18px 24px 21px}
+.caseOptions .quizChoices{background:none;padding:0;gap:8px}
+.quizChoices button{border:1px solid var(--strong);color:var(--strong)}
+.quizChoices button:hover{background:var(--hero)}
+.startGuide a small{display:block;margin-top:5px;font-weight:400;font-size:14px;line-height:1.35;color:var(--body)}
+.homeShelf{display:flex;justify-content:space-between;align-items:center;gap:8px 25px;flex-wrap:wrap;margin-top:12px}
+.homeNext{margin-top:26px;background:var(--hero);padding:20px 24px;border-radius:16px}
+.homeNext h2{font-size:20px}
+.homeNext .listing{border:0;padding:12px 0 0}
+.homeNext .listing:hover{background:transparent}
+@media(max-width:510px){
+ .caseTopics{gap:0 10px;padding:0 14px;justify-content:space-between}
+ .caseTopics button{font-size:clamp(12px,3.4vw,14px);min-height:40px}
+}
 .caseBody h2{text-wrap:balance;font-size:clamp(23px,2.15vw,29px);letter-spacing:-.045em}
 .caseBody .casePrompt{margin-top:8px;color:var(--body);line-height:1.4}
 .caseClues{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0 18px;font:700 16px/1.35 Space,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
@@ -241,6 +257,7 @@ html:has(.lookupDialog[open]){overflow:hidden}
 .picks{grid-template-columns:repeat(6,minmax(0,1fr));gap:36px 26px}
 .picks .volume{grid-column:span 2}
 @media(min-width:881px){
+ .picks:has(>.volume:nth-child(4):last-child)>.volume,
  .picks .volume:nth-child(3n+1):nth-last-child(2),.picks .volume:nth-child(3n+2):last-child{grid-column:span 3}
 }
 .picks h3{font:700 clamp(21px,2vw,25px)/1.15 Space,sans-serif;letter-spacing:-.035em}
@@ -257,8 +274,16 @@ html:has(.lookupDialog[open]){overflow:hidden}
 .tryTools{padding:14px 18px;gap:15px;flex-wrap:wrap;font-size:15px}
 .tryTools .btn{padding:10px 18px}
 .tryTools button:disabled{opacity:.55;cursor:wait}
-.tryOutput{max-height:240px;overflow:auto;margin:0;white-space:pre-wrap;font:15px/1.55 monospace}
-.tryOutput:not(:empty){padding:16px 20px;border-top:1px solid var(--line)}
+.tryTools kbd{font:13px Sans,sans-serif;color:var(--body)}
+.tryTools button:last-child{margin-left:auto}
+.tryResults:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));border-top:1px solid var(--line)}
+.tryResults>div{min-width:0;padding:14px 18px}
+.tryResults>div:first-child:not([hidden]){background:var(--wash)}
+.tryResults strong{display:block;font:700 14px Sans,sans-serif;color:var(--strong)}
+.tryResults pre{max-height:240px;overflow:auto;margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.55 monospace}
+.tryMessage:not(:empty),.tryFollow:not(:empty){border-top:1px solid var(--line);padding:14px 18px;font-size:15px;overflow-wrap:anywhere}
+.tryMessage{white-space:pre-wrap;max-height:180px;overflow:auto}
+.tryFollow p{margin:0 0 9px;color:var(--body)}
 .homeLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:24px}
 .homeLinks a{padding-top:16px;border-top:2px solid var(--line)}
 .homeLinks h3{color:var(--strong);margin-bottom:8px}
@@ -329,3 +354,36 @@ html:has(.lookupDialog[open]){overflow:hidden}
  .policyLinks{order:-1;width:100%;gap:0 16px}
  .siteFooter{font-size:14px;gap:4px 12px}
 }
+
+.weeklyPlan,.pathLesson,.areaGuide{max-width:920px;margin:0 auto 48px;overflow-wrap:anywhere}
+.weeklyPlan h1,.areaGuide h1{font-size:clamp(2rem,5vw,3.6rem)}
+.planOptions,.planWeek,.planProjects,.pathSteps{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:18px 0}
+.planOptions label,.planWeek label{flex:1;min-width:min(170px,100%);font-weight:600}
+.planOptions label:first-child{flex:2;min-width:min(280px,100%)}
+.weeklyPlan select,.planWeek button,.planProjects button,.pathSteps button{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-width:100%;min-height:44px}
+.weeklyPlan select{display:block;width:100%;margin-top:6px}
+.planWeek button:disabled{opacity:.55;cursor:default}
+.planTotal{font:700 1.5rem Space;color:var(--strong)}
+.planLessons,.areaGuide details,.pathLesson{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,28px)}
+.planLessons{list-style:none}
+.planLessons li{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;padding:12px 0}
+.planLessons li+li{border-top:1px solid var(--line)}
+.planLessons a,.areaGuide a,.pathLesson a{color:var(--strong);font-weight:650}
+.planProjects button:hover,.pathSteps button[aria-pressed=true],.planWeek button:enabled:hover{background:var(--hero);border-color:var(--strong)}
+.weeklyPlan h2,.areaGuide h2,.pathLesson h2{font-size:1.42rem;margin-top:24px}
+.areaGuide details{margin:10px 0}
+.areaGuide summary{cursor:pointer;font-weight:700}
+.areaGuide a{display:inline-block;margin:6px 12px 6px 0}
+.pathLesson .scene{max-width:600px;margin:16px auto}
+.pathLesson pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:550px){.planWeek label{order:-1;flex-basis:100%}.planWeek button{flex:1}.planOptions label{flex-basis:100%}}
+
+.courseWorkshops{margin:20px 0}
+.courseWorkshops summary{cursor:pointer;font-size:1.15rem;font-weight:650}
+.courseWorkshops .sqFurther{padding:18px 0;border-bottom:1px solid var(--line)}
+.courseWorkshops h2{font-size:1.2rem}
+.courseWorkshops .sqLabs{display:flex;gap:12px 22px;flex-wrap:wrap}
+.courseWorkshops a{color:var(--strong);font-weight:650}
+.areaGuide .worksheet pre{max-width:100%;overflow:auto}
+.variantsBench .benchControls button[aria-pressed=true]{border-color:var(--strong);box-shadow:inset 0 -3px var(--strong)}
+.variantsBench mark{background:var(--hero);color:var(--ink);padding:1px 4px}

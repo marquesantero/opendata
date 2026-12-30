@@ -14,7 +14,7 @@ for(const lang of ['pt','en']){
     groups.get(key).items.push(...read('find/page-'+n).filter(item=>item.type!=='course'))
   }
   const source='data-engineering/2026.12/'
-  for(const [id,edition,title] of [['data-engineering','2027.01',lang==='pt'?'Engenharia de Dados':'Data Engineering'],
+  for(const [id,edition,title] of [['data-engineering','2027.01',lang==='pt'?'Engenharia de dados':'Data Engineering'],
     ['analytics','2026.12',lang==='pt'?'Análise de Dados':'Data Analytics']]){
     if(list.some(item=>item.id===id&&item.edition===edition))continue
     const index=read(source+'index')

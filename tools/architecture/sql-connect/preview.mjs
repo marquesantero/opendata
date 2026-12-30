@@ -1,3 +1,4 @@
+import {installDriver} from './driver.mjs'
 import {accessMethods} from './providers.mjs'
 import {chooseAccess} from './auth-dialog.mjs'
 import {mountRestore} from './restore.mjs'
@@ -10,6 +11,7 @@ import {mountEnrollment} from './panel.mjs'
 
 // This entry point only exists in the isolated emulator preview.
 if (location.origin !== (AUTH_DEMO?'http://127.0.0.1:19379':'http://127.0.0.1:19376')) throw Error('Local preview only')
+installDriver(pilotSession)
 const projectId='demo-opendataacademy'
 const app=initializeApp({projectId,apiKey:'demo-only'})
 const auth=initializeAuth(app,{persistence:inMemoryPersistence})
@@ -35,3 +37,6 @@ else if(['?restore','?interrupt'].includes(location.search))mountRestore({projec
   getUser:()=>auth.currentUser,login:()=>login('first'),logout:()=>signOut(auth)})
 // Manual mode is restricted to the isolated conflict and quota test harness.
 else mountEnrollment({api:profileOnly?null:api,login,study,automatic:location.search!=='?manual',logout:()=>signOut(auth),profiles})
+
+// Only the demo emulator harness can drive protocol-level conflict scenarios.
+globalThis.pilotTest={get book(){return pilotSession.book},backup:pilotSession.backup,criteria:Notebook.criteria}

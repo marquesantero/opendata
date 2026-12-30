@@ -37,9 +37,43 @@ service cloud.firestore {
           && r.scenario == 'after-write' && r.language in ['pt','en']
           && r.step is int && r.step >= 0 && r.step <= 3);
       }
+      function reviewTime(t) {
+        return t is int && t >= 0 && t <= 8640000000000000;
+      }
+      function continuation(c) {
+        return c is map && c.size() == 3 && c.bookmark is int
+          && c.bookmark >= 0 && c.bookmark <= 86
+          && c.flags is string && c.flags.matches('^[01]{430}$')
+          && c.due is map && c.due.size() == 4
+          && reviewTime(c.due.P03) && reviewTime(c.due.P06)
+          && reviewTime(c.due.P09) && reviewTime(c.due.P12);
+      }
+      function course(c, size, levels, checks, dates) {
+        return c is map && c.size() == 6 && c.levels.matches(levels) && c.checks.matches(checks)
+          && c.dates.size() <= size * 51 && c.dates.matches(dates)
+          && c.last is int && c.last >= 0 && c.last <= size
+          && c.activity is int && c.activity >= 0 && c.activity <= 64
+          && reviewTime(c.updated);
+      }
+      function courses(m) {
+        return m is map && m.keys().hasOnly(['logic__2026_12', 'python-foundations__2026_12',
+            'python-for-data__2026_12', 'applied-python-data__2026_12', 'data-engineering__2026_12'])
+          && (!('logic__2026_12' in m) || course(m['logic__2026_12'], 26,
+              '^[0-3]{26}$', '^[01]{79}$', '^([0-9]+:[0-9]+:[0-9]+,){26}$'))
+          && (!('python-foundations__2026_12' in m) || course(m['python-foundations__2026_12'], 55,
+              '^[0-3]{55}$', '^[01]{125}$', '^([0-9]+:[0-9]+:[0-9]+,){55}$'))
+          && (!('python-for-data__2026_12' in m) || course(m['python-for-data__2026_12'], 18,
+              '^[0-3]{18}$', '^[01]{73}$', '^([0-9]+:[0-9]+:[0-9]+,){18}$'))
+          && (!('applied-python-data__2026_12' in m) || course(m['applied-python-data__2026_12'], 25,
+              '^[0-3]{25}$', '^[01]{50}$', '^([0-9]+:[0-9]+:[0-9]+,){25}$'))
+          && (!('data-engineering__2026_12' in m) || course(m['data-engineering__2026_12'], 87,
+              '^[0-3]{87}$', '^[01]{202}$', '^([0-9]+:[0-9]+:[0-9]+,){87}$'));
+      }
       function valid(d) {
         return mode() == 'pilot' && d.catalogVersion == '2026.12'
           && d.schemaVersion is int && ((d.schemaVersion == 1 && d.size() == 6)
+            || (d.schemaVersion == 4 && d.size() == 8 && continuation(d.continuation) && courses(d.courses))
+            || (d.schemaVersion == 3 && d.size() == 7 && continuation(d.continuation))
             || (d.schemaVersion == 2 && d.size() == 7 && resume(d.resume)))
           && d.generation.matches('^[a-f0-9]{32}$')
           && d.revision is int && d.revision >= 1 && d.updatedAt == request.time && states(d.areas);

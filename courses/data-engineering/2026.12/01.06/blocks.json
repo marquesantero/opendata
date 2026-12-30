@@ -1,0 +1,233 @@
+{
+  "subset": {
+    "type": "orders",
+    "mode": "sample",
+    "title": {
+      "pt": "Pedidos na amostra",
+      "en": "Orders in the sample"
+    },
+    "labels": [
+      {
+        "pt": "Primeiras 4",
+        "en": "First 4"
+      },
+      {
+        "pt": "Últimas 4",
+        "en": "Last 4"
+      },
+      {
+        "pt": "Todas",
+        "en": "All"
+      },
+      {
+        "pt": "Escolher pedidos",
+        "en": "Pick orders"
+      }
+    ],
+    "intro": {
+      "pt": "Toque nos pedidos para incluir ou retirar. O 1003 continua excluído pela regra da loja.",
+      "en": "Select orders to include or remove them. Store policy still excludes 1003."
+    }
+  },
+  "note-1": {
+    "type": "note",
+    "body": {
+      "pt": "Uma amostra é a parte que observamos. O conjunto que queremos conhecer é a população. Aqui queremos falar de todos os pedidos válidos do arquivo.",
+      "en": "A sample is the part we observe. The population is the group we want to describe. Here that means all eligible orders in this file."
+    }
+  },
+  "table-2": {
+    "type": "table",
+    "title": {
+      "pt": "Entregas por período",
+      "en": "Deliveries by period"
+    },
+    "headers": [
+      {
+        "pt": "Pedidos",
+        "en": "Orders"
+      },
+      {
+        "pt": "Datas da compra",
+        "en": "Purchase dates"
+      },
+      {
+        "pt": "Entregues",
+        "en": "Delivered"
+      }
+    ],
+    "rows": [
+      [
+        {
+          "pt": "1001–1004",
+          "en": "1001–1004"
+        },
+        {
+          "pt": "30/01 a 01/02",
+          "en": "Jan 30 to Feb 1"
+        },
+        {
+          "pt": "3 / 3",
+          "en": "3 / 3"
+        }
+      ],
+      [
+        {
+          "pt": "1005–1008",
+          "en": "1005–1008"
+        },
+        {
+          "pt": "01/02 a 04/02",
+          "en": "Feb 1 to Feb 4"
+        },
+        {
+          "pt": "2 / 4",
+          "en": "2 / 4"
+        }
+      ]
+    ]
+  },
+  "q61": {
+    "type": "choice",
+    "title": {
+      "pt": "O que esses números permitem dizer?",
+      "en": "What do these numbers support?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "O entregador piorou.",
+          "en": "The courier got worse."
+        },
+        "feedback": {
+          "pt": "Faltam dados sobre a transportadora, as rotas e os prazos. Só observamos uma diferença.",
+          "en": "We lack carrier, route and deadline data. We only observed a difference."
+        }
+      },
+      {
+        "label": {
+          "pt": "Os quatro últimos têm duas entregas registradas.",
+          "en": "The last four have two recorded deliveries."
+        },
+        "feedback": {
+          "pt": "Podemos descrever a diferença. Para explicar a causa, precisaríamos investigar outras possibilidades.",
+          "en": "We can describe a difference. To explain its cause, we would need to investigate alternatives."
+        }
+      }
+    ]
+  },
+  "plan": {
+    "type": "ratio",
+    "title": {
+      "pt": "Loja 007 na amostra",
+      "en": "Store 007’s share of the sample"
+    },
+    "total": 40,
+    "initial": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "40 da loja 007",
+          "en": "40 from 007"
+        },
+        "count": 40,
+        "feedback": {
+          "pt": "Faltam os pedidos da loja 7. Aumentar a amostra só na 007 não corrige isso.",
+          "en": "Store 7 is missing. More orders from 007 alone will not fix this."
+        }
+      },
+      {
+        "label": {
+          "pt": "20 de cada",
+          "en": "20 each"
+        },
+        "count": 20,
+        "feedback": {
+          "pt": "Cada loja ganhou metade da amostra. Para estimar a rede, dê peso de 75% à taxa da 007 e de 25% à outra.",
+          "en": "Each store got half the sample. To estimate the network rate, weight 007 at 75% and the other at 25%."
+        }
+      },
+      {
+        "label": {
+          "pt": "30 e 10",
+          "en": "30 and 10"
+        },
+        "count": 30,
+        "feedback": {
+          "pt": "A proporção das lojas foi mantida. Distribua as vagas de cada loja pelas semanas conforme o volume e sorteie dentro de cada grupo.",
+          "en": "The store shares match. Allocate each store’s slots to weeks by volume and randomly draw from each group."
+        }
+      }
+    ]
+  },
+  "review-3-6": {
+    "type": "reveal",
+    "title": {
+      "pt": "Como fazer o sorteio na prática?",
+      "en": "How would I draw the sample?"
+    },
+    "body": {
+      "pt": "Separe os pedidos por loja e semana, atribua um número aleatório a cada um e guarde os números. Ordene cada grupo pelo sorteio e pegue a quantidade planejada, sem repetir pedidos.",
+      "en": "Group orders by store and week. Assign and save a random number for each order. Sort each group by that number and take the planned count without repeats."
+    }
+  },
+  "q63": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual frase cabe no relatório?",
+      "en": "Which statement belongs in the report?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "90% dos matriculados gostaram.",
+          "en": "90% of enrollees liked it."
+        },
+        "feedback": {
+          "pt": "Não sabemos o que pensam as outras 60 pessoas.",
+          "en": "We do not know what the other 60 think."
+        }
+      },
+      {
+        "label": {
+          "pt": "90% dos respondentes gostaram.",
+          "en": "90% of respondents liked it."
+        },
+        "feedback": {
+          "pt": "18 de 20 é 90%. Indique também quem recebeu o convite.",
+          "en": "18 out of 20 is 90%. Say who was invited too."
+        }
+      },
+      {
+        "label": {
+          "pt": "Só 18 pessoas gostaram.",
+          "en": "Only 18 people liked it."
+        },
+        "feedback": {
+          "pt": "Outras pessoas podem ter gostado sem responder.",
+          "en": "Others may have liked it without responding."
+        }
+      }
+    ]
+  },
+  "note-4": {
+    "type": "note",
+    "body": {
+      "pt": "Para ouvir também quem saiu no meio, convide pessoas de ambos os grupos. Registre quantas responderam em cada grupo. A falta de resposta ainda pode afetar o resultado.",
+      "en": "Invite people who left early as well as finishers. Record response counts for each group. Nonresponse may still affect the result."
+    }
+  },
+  "review-4-4": {
+    "type": "reveal",
+    "title": {
+      "pt": "Uma amostra maior sempre resolve?",
+      "en": "Does a larger sample always help?"
+    },
+    "body": {
+      "pt": "Ouvir mais pessoas que concluíram o curso ainda deixa de fora quem saiu antes. Verifique quem teve chance de participar antes de decidir quantas respostas precisa.",
+      "en": "More responses from course finishers still exclude people who dropped out. Check who has a chance to participate before deciding on sample size."
+    }
+  }
+}

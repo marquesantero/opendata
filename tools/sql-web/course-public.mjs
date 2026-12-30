@@ -5,15 +5,28 @@ import {chromium} from 'playwright-core'
 const base=process.argv[2]
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
 try{
-  const page=await browser.newPage()
+  const page=await browser.newPage({locale:'pt-BR'})
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.on('response',r=>{if(r.status()>=400)errors.push(r.url())})
+  // The bare URL opens in English even with a Portuguese browser locale.
+  await page.goto(base)
+  await page.waitForSelector('main:not([aria-busy]) .showcase')
+  assert.equal(await page.locator('html').getAttribute('lang'),'en')
+  assert.equal(await page.locator('.lang button[aria-pressed=true]').textContent(),'EN')
+  assert.equal(await page.locator('.destinations a').first().getAttribute('href'),'#/en/courses')
+  await page.click('.lang button[data-lang=pt]')
+  await page.waitForSelector('html[lang=pt-BR] main:not([aria-busy]) .showcase')
+  await page.reload()
+  await page.waitForSelector('html[lang=pt-BR] main:not([aria-busy]) .showcase')
   for(const lang of ['pt','en']){
     const catalog=await (await page.request.get(base+'content/'+lang+'/catalog.json')).json()
     assert(catalog.length>0)
     await page.goto(base+'#/'+lang)
-    await page.waitForSelector('main:not([aria-busy]) .showcase')
+    await page.waitForSelector('html[lang^='+lang+'] main:not([aria-busy]) .showcase')
+    const readme=lang==='en'?'README.md':'README.pt.md'
+    assert.equal(await page.locator('.siteFooter a[href*="/README"]').getAttribute('href'),
+      'https://github.com/marquesantero/opendata/blob/main/'+readme)
     assert.equal(await page.locator('.picks .volume').count(),Math.min(new Set(catalog.map(c=>c.id)).size,5))
     for(const width of [320,390,640,1280]){
       await page.setViewportSize({width,height:840})
@@ -27,13 +40,11 @@ try{
     await page.click('.destinations a[href$="/learning"]')
     await page.waitForSelector('main:not([aria-busy]) .pathsList')
     assert.equal(await page.locator('.pathsList a').count(),6)
-    if(await page.locator('html[data-portal]').count()){
-      const plan=await page.locator('.subheading a[href$="/grade/plan"]').evaluate(a=>a.href)
-      await page.goto(plan)
-      await page.click('.platformBack')
-      await page.waitForSelector('.catalogTop')
-      assert.equal(page.url(),base+'#/'+lang+'/courses')
-    }
+    await page.click('.subheading a[href$="/courses/plan"]')
+    await page.waitForSelector('.weeklyPlan .planLessons a')
+    await page.click('.weeklyPlan .returnLink')
+    await page.waitForSelector('.directory .listing')
+    let visited=0
     for(const {id,edition} of catalog){
       const key=id+'/'+edition
       const index=await (await page.request.get(base+'content/'+lang+'/'+key+'/index.json')).json()
@@ -45,8 +56,7 @@ try{
         assert.equal(await page.locator('a[href$="/resume"]').count(),0,key)
       }
       const start=async()=>{
-        await page.waitForFunction(title=>document.querySelector('main:not([aria-busy]) .lesson h1')?.textContent===title||
-          document.querySelector('main:not([aria-busy]) .workshopUnit')!==null,index.units[0].title)
+        await page.waitForFunction(title=>document.querySelector('main:not([aria-busy]) .lesson h1')?.textContent===title,index.units[0].title)
         assert.equal(page.url(),root+key+'/'+index.units[0].id)
       }
       await open()
@@ -62,8 +72,14 @@ try{
       await open()
       await page.goto(root+key+'/resume')
       await start()
+      for(const hash of links){
+        await page.goto(base+hash)
+        await page.waitForSelector('main:not([aria-busy]) a[aria-current][href="'+hash+'"]',{state:'attached',timeout:8000})
+        assert.equal(page.url(),base+hash)
+        visited++
+      }
     }
-    console.log(lang,catalog.length,'public courses · start button, outline and old resume links OK')
+    console.log(lang,catalog.length,'public courses ·',visited,'destinations, start button, outline and resume links OK')
 
     // Use the links the student sees. The local author preview has different state.
     const root=base+'#/'+lang+'/'
@@ -80,7 +96,7 @@ try{
       await page.goto(engineering+'P08')
       await page.click('.labPick [data-mode="'+mode+'"]')
       await page.click('.labAccess a[href$="/P07/'+target+'"]')
-      await page.waitForSelector('.workshopTop span:text("P07")')
+      await page.waitForSelector('main:not([aria-busy]) a[aria-current][href$="/P07"]',{state:'attached'})
       await page.waitForFunction(mode=>{
         const panel=document.querySelector('main:not([aria-busy]) .labAccess')
         return panel?.querySelector('[data-mode="'+mode+'"][aria-pressed="true"]')&&

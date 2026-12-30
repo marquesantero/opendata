@@ -1,0 +1,42 @@
+{
+  "queue": {
+    "type": "ingest",
+    "test": "05.05-1",
+    "hint": {
+      "pt": "A hora de chegada mudou. Compare ID, versão, operação, valor e hora do evento.",
+      "en": "Arrival time changed. Compare ID, version, operation, amount and event time."
+    }
+  },
+  "tombstone": {
+    "type": "ingest",
+    "test": "05.05-2",
+    "hint": {
+      "pt": "Compare o saldo com E01 v2 e sem o registro da versão 2.",
+      "en": "Compare the balance with and without the E01 v2 record."
+    }
+  },
+  "conflict": {
+    "type": "ingest",
+    "test": "05.05-3",
+    "hint": {
+      "pt": "Compare a versão e o valor da linha 7 com os da mensagem já aceita. Se você inverter a ordem de chegada, terá alguma evidência nova sobre qual valor está certo?",
+      "en": "Compare the version and amount on line 7 with the message you accepted earlier. Would reversing the arrival order give you any new evidence about which amount is right?"
+    }
+  },
+  "conflict-note": {
+    "type": "ingest-note",
+    "mode": "conflict"
+  },
+  "replay": {
+    "type": "ingest",
+    "test": "05.05-4",
+    "hint": {
+      "pt": "O resultado precisa ficar igual ao de [8]. O histórico de tentativas deve crescer.",
+      "en": "The result must match [8]. The attempt log should grow."
+    },
+    "starter": {
+      "pt": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\nfrom ingest import process\n\nfor limits in ([3], [5], [8], [5, 8, 8]):\n    result = process(lines, limits)\n    print(limits, result[\"balance\"], len(result[\"quarantine\"]))",
+      "en": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\nfrom ingest import process\n\nfor limits in ([3], [5], [8], [5, 8, 8]):\n    result = process(lines, limits)\n    print(limits, result[\"balance\"], len(result[\"quarantine\"]))"
+    }
+  }
+}

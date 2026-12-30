@@ -18,17 +18,17 @@ export async function verifyWithoutSQL(browser){
       if(target.pathname.endsWith(':commit'))writes++
       return route.continue()
     })
-    await page.goto('http://127.0.0.1:19376/navegacao.html?no-sql#/'+lang+'/learning')
+    await page.goto('http://127.0.0.1:19376/index.html?no-sql#/'+lang+'/learning')
     const panel=page.locator('academy-enrollment')
     const wait=s=>page.locator('academy-enrollment[data-state="'+s+'"]').waitFor()
     const click=(action,n=0)=>panel.locator('[data-action='+action+']').nth(n).click()
     const login=async(n=0,state='profile')=>{await click('login',n);await wait(state)}
     const leave=async()=>{await click('leave');await wait('guest')}
     const sync=async()=>{
-      await page.waitForFunction(()=>!Learning.book.pending(),null,{timeout:12000})
+      await page.waitForFunction(()=>!pilotTest.book.pending(),null,{timeout:12000})
       assert.equal(await panel.locator('[data-study-action=sync]').count(),0)
     }
-    const marks=()=>page.evaluate(()=>Learning.book?.snapshot().units??null)
+    const marks=()=>page.evaluate(()=>pilotTest.book?.snapshot().units??null)
     await wait('guest')
     return {page,panel,click,login,leave,sync,marks,wait}
   }
@@ -45,7 +45,7 @@ export async function verifyWithoutSQL(browser){
     await a.click('read');await a.wait('profile')
     assert.match(await a.panel.innerText(),/matrículas estão pausadas/)
     assert.equal(await a.panel.locator('[data-action=enroll],[data-action=withdraw]').count(),0)
-    await a.page.evaluate(()=>Learning.book.mark('12.06',3))
+    await a.page.evaluate(()=>pilotTest.book.mark('12.06',3))
     await a.page.click('.profileToggle')
     await a.page.click('[data-profile=edit]')
     await a.page.fill('.profilePanel [name=nickname]','Vela')
@@ -56,7 +56,7 @@ export async function verifyWithoutSQL(browser){
     await a.sync()
     await b.login()
     assert.match(await b.panel.innerText(),/Enrollment is paused/)
-    assert.deepEqual(await b.page.evaluate(()=>Learning.book.appearance()),{nickname:'Vela',avatar:1})
+    assert.deepEqual(await b.page.evaluate(()=>pilotTest.book.appearance()),{nickname:'Vela',avatar:1})
     const before=writes
     await b.sync()
     assert.equal((await b.marks())['12.06'],3)
@@ -64,7 +64,7 @@ export async function verifyWithoutSQL(browser){
     await b.leave()
     assert.equal(await b.marks(),null)
     await b.login(1)
-    assert.notEqual(await b.page.evaluate(()=>Learning.book.appearance().nickname),'Vela')
+    assert.notEqual(await b.page.evaluate(()=>pilotTest.book.appearance().nickname),'Vela')
     assert.equal(sql,0)
     assert.deepEqual(errors,[])
     console.log('No SQL OK · authorization, outage, profile and progress in two browsers, zero enrollment calls')

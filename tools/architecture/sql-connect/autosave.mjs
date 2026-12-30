@@ -2,11 +2,11 @@
 export function autosave(study,report){
   const events=new AbortController()
   const {signal}=events
-  const book=Learning.book
+  const book=pilotSession.book
   // Linux network namespaces have no external route even when loopback works.
   let online=study.emulated||navigator.onLine
   let timer,flight,first=true,failed=false,blocked=false,notBefore=0,dirtySince=0,failures=0
-  const current=()=>!signal.aborted&&study.active()&&Learning.book===book
+  const current=()=>!signal.aborted&&study.active()&&pilotSession.book===book
   function schedule(delay){
     clearTimeout(timer)
     if(!current()||blocked)return

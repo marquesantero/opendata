@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "09.04-1",
+    "hint": {
+      "pt": "O prazo vem do pedido. A confirmação de entrega vem da operação logística.",
+      "en": "The promise comes from the order. Delivery confirmation comes from logistics."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "09.04-2",
+    "hint": {
+      "pt": "Siga primeiro quem lê o campo direto da origem. Depois acompanhe quem usa o indicador calculado com ele. Quem sentiria o efeito de uma mudança sem nunca ter lido o campo original?",
+      "en": "First trace who reads the source field directly. Then follow the people who use the metric built from it. Who could be affected by a change without ever reading the original field?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "09.04-3",
+    "hint": {
+      "pt": "Um alias mantém o nome antigo durante a migração. A igualdade dos valores precisa ser conferida em uma cópia.",
+      "en": "An alias preserves the old name during migration. Verify value equality on a copy."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "09.04-4",
+    "hint": {
+      "pt": "A solução usa WITH RECURSIVE. A primeira linha começa no nível zero. A cada JOIN, acrescente um passo. Este grafo pequeno não tem ciclos.",
+      "en": "The example uses WITH RECURSIVE. Begin at depth zero and add one per join. This small graph has no cycles."
+    },
+    "starter": {
+      "pt": "SELECT output_asset, 1 FROM edges WHERE input_asset = 'due_on';",
+      "en": "SELECT output_asset, 1 FROM edges WHERE input_asset = 'due_on';"
+    },
+    "solution": {
+      "pt": "WITH RECURSIVE downstream(asset, depth) AS (\n  SELECT 'due_on', 0\n  UNION ALL\n  SELECT e.output_asset, d.depth + 1\n  FROM downstream d\n  JOIN edges e ON e.input_asset = d.asset\n)\nSELECT asset, MIN(depth) AS distance\nFROM downstream WHERE depth > 0\nGROUP BY asset ORDER BY distance, asset;",
+      "en": "WITH RECURSIVE downstream(asset, depth) AS (\n  SELECT 'due_on', 0\n  UNION ALL\n  SELECT e.output_asset, d.depth + 1\n  FROM downstream d\n  JOIN edges e ON e.input_asset = d.asset\n)\nSELECT asset, MIN(depth) AS distance\nFROM downstream WHERE depth > 0\nGROUP BY asset ORDER BY distance, asset;"
+    }
+  }
+}

@@ -85,7 +85,7 @@ async function render(browser,lang){
     }
   }
   await page.close()
-  const readme=resolve(output,'../..',pt?'README.md':'README.en.md')
+  const readme=resolve(output,'../..',pt?'README.pt.md':'README.md')
   const source=readFileSync(readme,'utf8')
   const parts=counts.map((n,i)=>n+' '+labels[i])
   const stats=parts.slice(0,-1).join(', ')+(pt?' e ':' and ')+parts.at(-1)

@@ -1,0 +1,74 @@
+{
+  "columns": {
+    "type": "query",
+    "test": "03.02-1",
+    "hint": {
+      "pt": "Separe os dois nomes com uma vírgula depois de SELECT.",
+      "en": "Separate both names with a comma after SELECT."
+    },
+    "starter": {
+      "pt": "SELECT * FROM orders\nORDER BY order_id LIMIT 2;",
+      "en": "SELECT * FROM orders\nORDER BY order_id LIMIT 2;"
+    },
+    "answer": {
+      "pt": "SELECT order_id, due_on FROM orders\nORDER BY order_id LIMIT 2;",
+      "en": "SELECT order_id, due_on FROM orders\nORDER BY order_id LIMIT 2;"
+    }
+  },
+  "store": {
+    "type": "query",
+    "test": "03.02-2",
+    "hint": {
+      "pt": "A loja é texto e precisa das aspas simples. O 1003 foi cancelado.",
+      "en": "Store codes need single quotes. Order 1003 was canceled."
+    },
+    "starter": {
+      "pt": "SELECT order_id FROM orders\nWHERE store_id = '007'\nORDER BY order_id;",
+      "en": "SELECT order_id FROM orders\nWHERE store_id = '007'\nORDER BY order_id;"
+    },
+    "answer": {
+      "pt": "SELECT order_id FROM orders\nWHERE store_id = '007' AND canceled = 0\nORDER BY order_id;",
+      "en": "SELECT order_id FROM orders\nWHERE store_id = '007' AND canceled = 0\nORDER BY order_id;"
+    }
+  },
+  "missing": {
+    "type": "query",
+    "test": "03.02-3",
+    "hint": {
+      "pt": "A linha do filtro deve terminar em delivered_on IS NULL.",
+      "en": "The filter should end with delivered_on IS NULL."
+    },
+    "starter": {
+      "pt": "SELECT order_id, canceled FROM orders\nWHERE delivered_on = NULL\nORDER BY order_id;",
+      "en": "SELECT order_id, canceled FROM orders\nWHERE delivered_on = NULL\nORDER BY order_id;"
+    },
+    "answer": {
+      "pt": "SELECT order_id, canceled FROM orders\nWHERE delivered_on IS NULL ORDER BY order_id;",
+      "en": "SELECT order_id, canceled FROM orders\nWHERE delivered_on IS NULL ORDER BY order_id;"
+    },
+    "moreSQL": {
+      "pt": "SELECT NULL IS NULL AS missing, '' IS NULL AS empty_is_missing, LENGTH('') AS size;",
+      "en": "SELECT NULL IS NULL AS missing, '' IS NULL AS empty_is_missing, LENGTH('') AS size;"
+    },
+    "moreLabel": {
+      "pt": "Comparar NULL e texto vazio",
+      "en": "Compare NULL and empty text"
+    }
+  },
+  "pending": {
+    "type": "query",
+    "test": "03.02-4",
+    "hint": {
+      "pt": "Procure o pedido 1003 entre os que estão sem data de entrega. Ele deve entrar na fila? Confira também qual coluna decide a ordem quando dois prazos coincidem.",
+      "en": "Look for order 1003 among those with no delivery date. Does it belong in the queue? Check which column breaks a tie when two orders share a due date."
+    },
+    "starter": {
+      "pt": "SELECT order_id, due_on\nFROM orders;",
+      "en": "SELECT order_id, due_on\nFROM orders;"
+    },
+    "answer": {
+      "pt": "SELECT order_id, due_on\nFROM orders\nWHERE delivered_on IS NULL\n  AND canceled = 0\nORDER BY due_on, order_id;",
+      "en": "SELECT order_id, due_on\nFROM orders\nWHERE delivered_on IS NULL\n  AND canceled = 0\nORDER BY due_on, order_id;"
+    }
+  }
+}

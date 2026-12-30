@@ -1,0 +1,62 @@
+{
+  "raw": {
+    "type": "ingest",
+    "test": "05.01-1",
+    "hint": {
+      "pt": "Leia as linhas 1 e 3 como se fossem recibos. Qual horário foi registrado por quem fez a operação? Qual foi registrado por quem recebeu a mensagem?",
+      "en": "Read lines 1 and 3 as receipts. Which timestamp did the sender record when the event happened? Which one did the receiver add?"
+    },
+    "starter": {
+      "pt": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\n\nfor n, e in enumerate(events, 1):\n    print(n, e[\"batch\"], e[\"id\"], e[\"version\"], e[\"arrival\"])",
+      "en": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\n\nfor n, e in enumerate(events, 1):\n    print(n, e[\"batch\"], e[\"id\"], e[\"version\"], e[\"arrival\"])"
+    }
+  },
+  "clocks": {
+    "type": "ingest",
+    "test": "05.01-2",
+    "hint": {
+      "pt": "Subtraia event_time de arrival. Converta os dois textos para TIME e use date_diff.",
+      "en": "Subtract event_time from arrival. Cast both strings to TIME and use date_diff."
+    },
+    "starter": {
+      "pt": "SELECT line_no, id, event_time, arrival\nFROM events ORDER BY line_no;",
+      "en": "SELECT line_no, id, event_time, arrival\nFROM events ORDER BY line_no;"
+    },
+    "solution": {
+      "pt": "SELECT line_no, id,\n       date_diff('minute', event_time::TIME, arrival::TIME) AS delay_min\nFROM events WHERE delay_min > 10 ORDER BY line_no;",
+      "en": "SELECT line_no, id,\n       date_diff('minute', event_time::TIME, arrival::TIME) AS delay_min\nFROM events WHERE delay_min > 10 ORDER BY line_no;"
+    }
+  },
+  "contract": {
+    "type": "ingest",
+    "test": "05.01-3",
+    "hint": {
+      "pt": "Teste DELETE antes de exigir o inteiro. Um saldo zero é válido.",
+      "en": "Check DELETE before requiring an integer. A zero balance is valid."
+    },
+    "starter": {
+      "pt": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\n\ndef valid(e):\n    if e[\"op\"] == \"DELETE\":\n        return False\n    value = e.get(\"amount\")\n    return (e[\"op\"] == \"UPSERT\" and type(value) is int\n            and 0 <= value <= 10**9)\n\ntest = events + [dict(events[0], amount=None)]\nbad = [n for n, e in enumerate(test, 1) if not valid(e)]\nprint(bad)",
+      "en": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\n\ndef valid(e):\n    if e[\"op\"] == \"DELETE\":\n        return False\n    value = e.get(\"amount\")\n    return (e[\"op\"] == \"UPSERT\" and type(value) is int\n            and 0 <= value <= 10**9)\n\ntest = events + [dict(events[0], amount=None)]\nbad = [n for n, e in enumerate(test, 1) if not valid(e)]\nprint(bad)"
+    },
+    "solution": {
+      "pt": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\n\ndef valid(e):\n    if e[\"op\"] == \"DELETE\":\n        return e.get(\"amount\") is None\n    value = e.get(\"amount\")\n    return (e[\"op\"] == \"UPSERT\" and type(value) is int\n            and 0 <= value <= 10**9)\n\ntest = events + [dict(events[0], amount=None)]\nbad = [n for n, e in enumerate(test, 1) if not valid(e)]\nprint(bad)",
+      "en": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\n\ndef valid(e):\n    if e[\"op\"] == \"DELETE\":\n        return e.get(\"amount\") is None\n    value = e.get(\"amount\")\n    return (e[\"op\"] == \"UPSERT\" and type(value) is int\n            and 0 <= value <= 10**9)\n\ntest = events + [dict(events[0], amount=None)]\nbad = [n for n, e in enumerate(test, 1) if not valid(e)]\nprint(bad)"
+    }
+  },
+  "trace": {
+    "type": "ingest",
+    "test": "05.01-4",
+    "hint": {
+      "pt": "Abra ingest.py e procure parse. A evidência precisa apontar para o texto anterior à conversão.",
+      "en": "Open ingest.py and find parse. Evidence must point to the original text before conversion."
+    },
+    "starter": {
+      "pt": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\nfrom ingest import parse\n\ncopy = lines.copy()\ncopy[1] = copy[1][:-1]\ncopy[5] = json.dumps({k:v for k,v in events[5].items() if k != \"id\"})\nissues = []\nfor n, raw in enumerate(copy, 1):\n    event, error = parse(raw)\n    if error:\n        issues.append((n, error))\n        print(\"events.jsonl\", n, error)\nprint(lines == Path(\"events.jsonl\").read_text().splitlines())",
+      "en": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\nfrom ingest import parse\n\ncopy = lines.copy()\ncopy[1] = copy[1][:-1]\ncopy[5] = json.dumps({k:v for k,v in events[5].items() if k != \"id\"})\nissues = []\nfor n, raw in enumerate(copy, 1):\n    event, error = parse(raw)\n    if error:\n        issues.append((n, error))\n        print(\"events.jsonl\", n, error)\nprint(lines == Path(\"events.jsonl\").read_text().splitlines())"
+    }
+  },
+  "trace-note": {
+    "type": "ingest-note",
+    "mode": "trace"
+  }
+}

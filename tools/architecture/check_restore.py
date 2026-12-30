@@ -34,9 +34,14 @@ class Restore(unittest.TestCase):
         second=live_pilot.build('f'*64,collision='pause')
         self.assertNotEqual(first['pilot-window.txt'],second['pilot-window.txt'])
         for assets in [first,second]:
+            self.assertIn(b'src="pilot.js"',assets['index.html'])
+            self.assertNotIn(b'src="framework/app.mjs"',assets['index.html'])
+            self.assertIn(b"installAccount(pilotSession.driver(decode))",assets['pilot.js'])
+            self.assertTrue(assets['pilot.js'].rstrip().endswith(b"await import('./framework/app.mjs')"))
+            self.assertNotIn(b'pilotTest',assets['pilot.js'])
             self.assertIn(assets['pilot-window.txt'],assets['pilot.js'])
             self.assertIn(b'pilot-window.txt',assets['pilot.js'])
-        self.assertNotIn(b'firebasedataconnect.googleapis.com',first['navegacao.html'])
+        self.assertNotIn(b'firebasedataconnect.googleapis.com',first['index.html'])
 
     def test_scope(self):
         source=render_restore('test_learner',1234)

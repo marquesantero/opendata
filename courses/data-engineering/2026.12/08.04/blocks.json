@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "08.04-1",
+    "hint": {
+      "pt": "Dez etiquetas em 500 correspondem a 2%. Leia a regra em voz alta. “Acima de 2%” inclui o caso de exatamente 2%? E “a partir de 2%”?",
+      "en": "Ten labels out of 500 is 2%. Read the rule aloud. Does “over 2%” include exactly 2%? What about “at least 2%”?"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "08.04-2",
+    "hint": {
+      "pt": "No lote de 500, o denominador errado seria 490.",
+      "en": "In a batch of 500 the wrong denominator would be 490."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "08.04-3",
+    "hint": {
+      "pt": "Sem linhas, a divisão não existe. Sem confirmação, o fechamento fica pendente.",
+      "en": "With no rows, there is no rate to calculate. Without confirmation, closing stays on hold."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "08.04-4",
+    "hint": {
+      "pt": "A comparação 100 × falhas > 2 × total evita arredondar o percentual antes de decidir.",
+      "en": "Comparing 100 × defects > 2 × total avoids rounding the rate before deciding."
+    },
+    "starter": {
+      "pt": "def decision(bad, total, critical=False, confirmed=False):\n    if critical:\n        return \"block\"\n    if total == 0:\n        return \"empty\" if confirmed else \"hold\"\n    if 100 * bad >= 2 * total:\n        return \"block\"\n    return \"isolate\" if bad else \"release\"\n\nfor bad in [9, 10, 11]:\n    print(bad, decision(bad, 500))",
+      "en": "def decision(bad, total, critical=False, confirmed=False):\n    if critical:\n        return \"block\"\n    if total == 0:\n        return \"empty\" if confirmed else \"hold\"\n    if 100 * bad >= 2 * total:\n        return \"block\"\n    return \"isolate\" if bad else \"release\"\n\nfor bad in [9, 10, 11]:\n    print(bad, decision(bad, 500))"
+    },
+    "solution": {
+      "pt": "def decision(bad, total, critical=False, confirmed=False):\n    if critical:\n        return \"block\"\n    if total == 0:\n        return \"empty\" if confirmed else \"hold\"\n    if 100 * bad > 2 * total:\n        return \"block\"\n    return \"isolate\" if bad else \"release\"\n\nfor bad in [9, 10, 11]:\n    print(bad, decision(bad, 500))",
+      "en": "def decision(bad, total, critical=False, confirmed=False):\n    if critical:\n        return \"block\"\n    if total == 0:\n        return \"empty\" if confirmed else \"hold\"\n    if 100 * bad > 2 * total:\n        return \"block\"\n    return \"isolate\" if bad else \"release\"\n\nfor bad in [9, 10, 11]:\n    print(bad, decision(bad, 500))"
+    }
+  }
+}

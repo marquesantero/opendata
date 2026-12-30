@@ -1,3 +1,4 @@
+import {installDriver} from './driver.mjs'
 import {windowGuard} from './window-guard.mjs'
 import {mountRestore} from './restore.mjs'
 // Entry point for the invited pilot only. The public build never imports this module.
@@ -23,13 +24,14 @@ export function mountGoogle(config,{progressEnabled=false,localPilot=false,windo
   if(expected!==null && (!localPilot || !/^[0-9a-f]{64}$/.test(expected))) throw Error('Invalid pilot account')
   if(rehearsal&&(!localPilot||restoreOnly||!expected||!progressEnabled))throw Error('Invalid rehearsal')
   const validOrigin=localPilot ? (rehearsal?['http://127.0.0.1:19377','http://127.0.0.1:19378'].includes(location.origin):
-    location.origin===(expected?'http://127.0.0.1:19378':'http://127.0.0.1:19377')) && location.pathname==='/navegacao.html' :
+    location.origin===(expected?'http://127.0.0.1:19378':'http://127.0.0.1:19377')) && ['/', '/index.html'].includes(location.pathname) :
     location.origin==='https://marquesantero.github.io' && location.pathname.startsWith('/opendata/')
   if (!validOrigin ||
       config?.projectId!==projectId || config.authDomain!==projectId+'.firebaseapp.com' ||
       !config.appId || !config.apiKey || Edition.track!=='data-engineering' || Edition.version!=='2026.12') {
     throw Error('Pilot target mismatch')
   }
+  installDriver(pilotSession)
   const verifyWindow=localPilot?windowGuard(windowMarker):null
   let auth
   const api=enrollmentApi({verifyWindow,

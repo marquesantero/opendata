@@ -1,0 +1,34 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "10.01-1",
+    "hint": {
+      "pt": "O job já está rodando com uma identidade de serviço. Antes de enviar a requisição, ele precisa descobrir para qual endereço ir.",
+      "en": "The job is already running under a service identity. It needs to find an address before sending the request."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "10.01-2",
+    "hint": {
+      "pt": "O DNS traduz um nome em endereço. Procure o último passo que deu certo. Se só houver um timeout, você sabe que o tempo de espera acabou. Que registro ajudaria a descobrir onde a leitura parou?",
+      "en": "DNS translates a name into an address. Find the last step that succeeded. A timeout alone tells you the wait ended. Which log entry would help you locate where the read stopped?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "10.01-3",
+    "hint": {
+      "pt": "A rota leva até o serviço. A permissão define qual arquivo a identidade svc_cost pode ler. Verifique as duas decisões separadamente.",
+      "en": "The route reaches the service. The grant defines which file svc_cost can read. Check both decisions separately."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "10.01-4",
+    "hint": {
+      "pt": "Multiplique o volume de uma transferência pela quantidade de dias e pelo preço por GB. Inclua o compute adicional na origem.",
+      "en": "Multiply the amount per transfer by the number of days and price per GB. Include the extra compute at source."
+    }
+  }
+}

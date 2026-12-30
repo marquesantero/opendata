@@ -1,0 +1,178 @@
+{
+  "select": {
+    "type": "git",
+    "phase": "select",
+    "hint": {
+      "pt": "O que sua colega precisa receber para rodar o programa? Confira se a regra de exclusão vai junto. Ignorar um arquivo já rastreado mantém as versões anteriores no histórico.",
+      "en": "What does your teammate need to run the program? Check that the ignore rules travel with it. Ignoring a file Git already tracks leaves earlier versions in the history."
+    }
+  },
+  "commit": {
+    "type": "git",
+    "phase": "commit",
+    "hint": {
+      "pt": "Faça primeiro o registro da versão que funciona. Depois altere a mensagem.",
+      "en": "Record the working version first. Then change the message."
+    },
+    "frames": [
+      {
+        "message": {
+          "pt": "A pasta ainda não tem commits. Selecione os dois arquivos que formam a primeira versão.",
+          "en": "There are no commits yet. Stage both files for the first version."
+        },
+        "action": {
+          "pt": "git add programa.py .gitignore",
+          "en": "git add program.py .gitignore"
+        }
+      },
+      {
+        "message": {
+          "pt": "O stage agora tem dois arquivos. Se você editar o programa, será preciso adicioná-lo de novo para incluir a edição.",
+          "en": "Two files are staged. If you edit the program, stage it again to include that edit."
+        },
+        "action": {
+          "pt": "git commit -m \"Read order file\"",
+          "en": "git commit -m \"Read order file\""
+        }
+      },
+      {
+        "message": {
+          "pt": "A versão A ficou salva. Faça uma mudança no editor simulado.",
+          "en": "Version A is saved. Make a change in the simulated editor."
+        },
+        "action": {
+          "pt": "Editar programa.py",
+          "en": "Edit program.py"
+        }
+      },
+      {
+        "message": {
+          "pt": "Você alterou a cópia de trabalho. O que o Git vai mostrar como diferença?",
+          "en": "You changed your working copy. What will Git show?"
+        },
+        "action": {
+          "pt": "git diff",
+          "en": "git diff"
+        }
+      },
+      {
+        "message": {
+          "pt": "O sinal − indica o que saiu. O + mostra o que entrou. A versão A ainda contém o texto antigo.",
+          "en": "The − line was removed and the + line was added. A still contains the old text."
+        }
+      }
+    ]
+  },
+  "branch": {
+    "type": "git",
+    "phase": "branch",
+    "hint": {
+      "pt": "Antes de integrar, main ainda aponta para a versão A. A mensagem nova está em B.",
+      "en": "Before merging, main still points to A. The new message lives in B."
+    },
+    "frames": [
+      {
+        "message": {
+          "pt": "Começamos novamente com A, sem alterações pendentes.",
+          "en": "Start again at A with a clean working copy."
+        },
+        "action": {
+          "pt": "git switch -c mensagem",
+          "en": "git switch -c missing-path"
+        }
+      },
+      {
+        "message": {
+          "pt": "As duas branches ainda apontam para A. Você está em mensagem.",
+          "en": "Both branches point to A. You’re on missing-path."
+        },
+        "action": {
+          "pt": "Editar programa.py",
+          "en": "Edit program.py"
+        }
+      },
+      {
+        "message": {
+          "pt": "A alteração só existe na cópia de trabalho.",
+          "en": "The change only exists in your working copy."
+        },
+        "action": {
+          "pt": "git add programa.py",
+          "en": "git add program.py"
+        }
+      },
+      {
+        "message": {
+          "pt": "A seleção contém a correção. Falta gravá-la no histórico.",
+          "en": "The correction is staged. It is not in history yet."
+        },
+        "action": {
+          "pt": "git commit -m \"Show missing path\"",
+          "en": "git commit -m \"Show missing path\""
+        }
+      },
+      {
+        "message": {
+          "pt": "O commit B está em mensagem. main ainda aponta para A.",
+          "en": "B is on missing-path. main still points to A."
+        },
+        "action": {
+          "pt": "git switch main",
+          "en": "git switch main"
+        }
+      },
+      {
+        "message": {
+          "pt": "A mensagem antiga voltou. B continua acessível em mensagem.",
+          "en": "The old warning is back. You can still find B on the missing-path branch."
+        }
+      }
+    ]
+  },
+  "revert": {
+    "type": "git",
+    "phase": "revert",
+    "hint": {
+      "pt": "Com main em A, o merge avança até B. O revert cria C com o texto de A.",
+      "en": "With main at A, merging moves it to B. Reverting creates C with the text of A."
+    },
+    "frames": [
+      {
+        "message": {
+          "pt": "main está em A. A correção está em B.",
+          "en": "main points to A. B holds the fix."
+        },
+        "action": {
+          "pt": "git merge --ff-only mensagem",
+          "en": "git merge --ff-only missing-path"
+        }
+      },
+      {
+        "message": {
+          "pt": "Agora main e mensagem apontam para B. HEAD é o commit atual.",
+          "en": "Both branches now point to B. HEAD is the current commit."
+        },
+        "action": {
+          "pt": "git revert --no-edit HEAD",
+          "en": "git revert --no-edit HEAD"
+        }
+      },
+      {
+        "message": {
+          "pt": "O texto voltou ao de A. Confira o histórico.",
+          "en": "The text matches A again. Inspect the history."
+        },
+        "action": {
+          "pt": "git log --oneline",
+          "en": "git log --oneline"
+        }
+      },
+      {
+        "message": {
+          "pt": "C desfez B. As três versões continuam no histórico de main.",
+          "en": "C undid B. All three versions remain in the history of main."
+        }
+      }
+    ]
+  }
+}

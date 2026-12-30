@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "10.06-1",
+    "hint": {
+      "pt": "Duas propostas podem somar R$ 340 e cobrar valores diferentes de cada equipe. Onde entraram os R$ 40 sem identificação? Qual regra autorizou essa divisão?",
+      "en": "Two proposals can both add up to $340 and still charge the teams different amounts. Where did the unassigned $40 go? Which policy authorized that split?"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "10.06-2",
+    "hint": {
+      "pt": "O alerta dispara quando o valor atinge o percentual configurado. A projeção é o gasto médio diário multiplicado por 30.",
+      "en": "The alert fires when the value reaches the selected percentage. Forecast daily average spend over 30 days."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "10.06-3",
+    "hint": {
+      "pt": "Não arredonde as duas parcelas para baixo. Subtraia do total compartilhado o que já foi atribuído.",
+      "en": "Do not round both shares down. Subtract the assigned amount from the shared total."
+    },
+    "starter": {
+      "pt": "def allocate(shared, pending, pct):\n    first = shared * pct // 100\n    return first, shared * (100 - pct) // 100, pending\n\nprint(allocate(30000, 4000, 20))\nprint(allocate(101, 0, 50))",
+      "en": "def allocate(shared, pending, pct):\n    first = shared * pct // 100\n    return first, shared * (100 - pct) // 100, pending\n\nprint(allocate(30000, 4000, 20))\nprint(allocate(101, 0, 50))"
+    },
+    "solution": {
+      "pt": "def allocate(shared, pending, pct):\n    first = shared * pct // 100\n    return first, shared - first, pending\n\nprint(allocate(30000, 4000, 20))\nprint(allocate(101, 0, 50))",
+      "en": "def allocate(shared, pending, pct):\n    first = shared * pct // 100\n    return first, shared - first, pending\n\nprint(allocate(30000, 4000, 20))\nprint(allocate(101, 0, 50))"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "10.06-4",
+    "hint": {
+      "pt": "A equipe de plataforma tem acesso aos registros de uso dos recursos. Quem investiga um gasto pode ser diferente de quem vai pagá-lo.",
+      "en": "The platform team has access to resource usage logs. The investigator and the team ultimately paying can differ."
+    }
+  }
+}

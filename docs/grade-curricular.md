@@ -2,7 +2,7 @@
 
 São 12 áreas com 74 aulas interativas, 148 exercícios e 12 projetos. Você pode executar Python e SQL no navegador e reproduzir a entrega final em uma pasta limpa.
 
-[Abrir a grade interativa](navegacao.html#/pt/grade) · [English](curriculum.md)
+[Abrir a grade interativa](https://marquesantero.github.io/opendata/#/pt/courses/data-engineering/2026.12) · [English](curriculum.md)
 
 A numeração sugere uma ordem. Depois de P01, programação e SQL podem avançar em paralelo. Para entrar em outra área diretamente, consulte os projetos indicados como pré-requisitos. As oito extensões são opcionais. Você pode ir de 03.05 ao projeto P03 e voltar às extensões depois.
 
@@ -76,7 +76,7 @@ Faça as atividades no navegador. Se preferir uma planilha, importe os códigos 
 
 #### 01.01 · O que uma linha representa?
 
-**Pré-requisitos** — Nenhum · [Ver no portal](navegacao.html#/pt/grade/01.01)
+**Pré-requisitos** — Nenhum · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/01.01)
 
 Distinguir pedido, item e loja antes de somar.
 
@@ -88,7 +88,7 @@ Distinguir pedido, item e loja antes de somar.
 
 #### 01.02 · Códigos, preços e datas
 
-**Pré-requisitos** — [01.01 · O que uma linha representa?](#u-01-01) · [Ver no portal](navegacao.html#/pt/grade/01.02)
+**Pré-requisitos** — [01.01 · O que uma linha representa?](#u-01-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/01.02)
 
 Escolher a representação de um código, de um preço e de uma data.
 
@@ -100,7 +100,7 @@ Escolher a representação de um código, de um preço e de uma data.
 
 #### 01.03 · Quando falta um valor
 
-**Pré-requisitos** — [01.02 · Códigos, preços e datas](#u-01-02) · [Ver no portal](navegacao.html#/pt/grade/01.03)
+**Pré-requisitos** — [01.02 · Códigos, preços e datas](#u-01-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/01.03)
 
 Diferenciar um dado desconhecido de um evento que não se aplica.
 
@@ -112,7 +112,7 @@ Diferenciar um dado desconhecido de um evento que não se aplica.
 
 #### 01.04 · Quem entra na conta?
 
-**Pré-requisitos** — [01.03 · Quando falta um valor](#u-01-03) · [Ver no portal](navegacao.html#/pt/grade/01.04)
+**Pré-requisitos** — [01.03 · Quando falta um valor](#u-01-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/01.04)
 
 Definir quem entra na conta e qual é a data de corte.
 
@@ -124,7 +124,7 @@ Definir quem entra na conta e qual é a data de corte.
 
 #### 01.05 · Quanto tempo é normal esperar?
 
-**Pré-requisitos** — [01.04 · Quem entra na conta?](#u-01-04) · [Ver no portal](navegacao.html#/pt/grade/01.05)
+**Pré-requisitos** — [01.04 · Quem entra na conta?](#u-01-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/01.05)
 
 Escolher entre média, mediana e percentil para descrever espera.
 
@@ -136,7 +136,7 @@ Escolher entre média, mediana e percentil para descrever espera.
 
 #### 01.06 · Uma parte conta a história toda?
 
-**Pré-requisitos** — [01.05 · Quanto tempo é normal esperar?](#u-01-05) · [Ver no portal](navegacao.html#/pt/grade/01.06)
+**Pré-requisitos** — [01.05 · Quanto tempo é normal esperar?](#u-01-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/01.06)
 
 Reconhecer viés de seleção e limites de uma comparação.
 
@@ -148,7 +148,7 @@ Reconhecer viés de seleção e limites de uma comparação.
 
 #### P01 · As entregas da Farol
 
-**Pré-requisitos** — [01.06 · Uma parte conta a história toda?](#u-01-06) · [Ver no portal](navegacao.html#/pt/grade/P01)
+**Pré-requisitos** — [01.06 · Uma parte conta a história toda?](#u-01-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P01)
 
 A equipe de entregas anuncia 80% de pontualidade. A direção quer saber se isso inclui pedidos em aberto.
 
@@ -180,7 +180,7 @@ Python no navegador e simulação de Git. Para repetir no computador, use Python
 
 #### 02.01 · Seu primeiro programa em Python
 
-**Pré-requisitos** — [P01 · As entregas da Farol](#u-p01) · [Ver no portal](navegacao.html#/pt/grade/02.01)
+**Pré-requisitos** — [P01 · As entregas da Farol](#u-p01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/02.01)
 
 Executar um programa no navegador e descobrir onde ele procura um arquivo.
 
@@ -192,7 +192,7 @@ Executar um programa no navegador e descobrir onde ele procura um arquivo.
 
 #### 02.02 · O que mudou no código? (extensão)
 
-**Pré-requisitos** — [02.01 · Seu primeiro programa em Python](#u-02-01) · [Ver no portal](navegacao.html#/pt/grade/02.02)
+**Pré-requisitos** — [02.01 · Seu primeiro programa em Python](#u-02-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/02.02)
 
 Explicar o que mudou e recuperar uma versão anterior.
 
@@ -204,7 +204,7 @@ Explicar o que mudou e recuperar uma versão anterior.
 
 #### 02.03 · Como ensinar uma regra ao Python?
 
-**Pré-requisitos** — [02.01 · Seu primeiro programa em Python](#u-02-01) · [Ver no portal](navegacao.html#/pt/grade/02.03)
+**Pré-requisitos** — [02.01 · Seu primeiro programa em Python](#u-02-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/02.03)
 
 Leitura opcional · [02.02 · O que mudou no código?](#u-02-02)
 
@@ -218,7 +218,7 @@ Transformar uma regra de negócio em passos verificáveis.
 
 #### 02.04 · Como encontrar um pedido?
 
-**Pré-requisitos** — [02.03 · Como ensinar uma regra ao Python?](#u-02-03) · [Ver no portal](navegacao.html#/pt/grade/02.04)
+**Pré-requisitos** — [02.03 · Como ensinar uma regra ao Python?](#u-02-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/02.04)
 
 Escolher listas, conjuntos ou dicionários conforme a pergunta.
 
@@ -230,7 +230,7 @@ Escolher listas, conjuntos ou dicionários conforme a pergunta.
 
 #### 02.05 · Quando o CSV vem com erros
 
-**Pré-requisitos** — [02.04 · Como encontrar um pedido?](#u-02-04) · [Ver no portal](navegacao.html#/pt/grade/02.05)
+**Pré-requisitos** — [02.04 · Como encontrar um pedido?](#u-02-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/02.05)
 
 Ler CSV linha a linha e gravar JSON sem perder precisão.
 
@@ -242,7 +242,7 @@ Ler CSV linha a linha e gravar JSON sem perder precisão.
 
 #### 02.06 · Como saber se o código ainda funciona?
 
-**Pré-requisitos** — [02.05 · Quando o CSV vem com erros](#u-02-05) · [Ver no portal](navegacao.html#/pt/grade/02.06)
+**Pré-requisitos** — [02.05 · Quando o CSV vem com erros](#u-02-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/02.06)
 
 Separar testes unitários de uma verificação do programa inteiro.
 
@@ -254,7 +254,7 @@ Separar testes unitários de uma verificação do programa inteiro.
 
 #### P02 · Um validador de pedidos
 
-**Pré-requisitos** — [02.06 · Como saber se o código ainda funciona?](#u-02-06) · [Ver no portal](navegacao.html#/pt/grade/P02)
+**Pré-requisitos** — [02.06 · Como saber se o código ainda funciona?](#u-02-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P02)
 
 Uma filial envia arquivos com erros. A equipe precisa de uma forma segura de separar as linhas aproveitáveis.
 
@@ -286,7 +286,7 @@ DuckDB no navegador, com duas sessões, planos de consulta e leitura de CSV, JSO
 
 #### 03.01 · Sua primeira consulta SQL
 
-**Pré-requisitos** — [P01 · As entregas da Farol](#u-p01) · [Ver no portal](navegacao.html#/pt/grade/03.01)
+**Pré-requisitos** — [P01 · As entregas da Farol](#u-p01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/03.01)
 
 Ler as primeiras vendas e entender por que o banco rejeita alguns itens.
 
@@ -298,7 +298,7 @@ Ler as primeiras vendas e entender por que o banco rejeita alguns itens.
 
 #### 03.02 · Quem espera a entrega?
 
-**Pré-requisitos** — [03.01 · Sua primeira consulta SQL](#u-03-01) · [Ver no portal](navegacao.html#/pt/grade/03.02)
+**Pré-requisitos** — [03.01 · Sua primeira consulta SQL](#u-03-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/03.02)
 
 Escolha quais linhas devem entrar no resultado e quais colunas quer mostrar. Relacione essas escolhas a WHERE e SELECT.
 
@@ -310,7 +310,7 @@ Escolha quais linhas devem entrar no resultado e quais colunas quer mostrar. Rel
 
 #### 03.03 · Como calcular as taxas?
 
-**Pré-requisitos** — [03.02 · Quem espera a entrega?](#u-03-02) · [Ver no portal](navegacao.html#/pt/grade/03.03)
+**Pré-requisitos** — [03.02 · Quem espera a entrega?](#u-03-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/03.03)
 
 Usar GROUP BY, HAVING e agregação condicional sem truncar uma taxa.
 
@@ -322,7 +322,7 @@ Usar GROUP BY, HAVING e agregação condicional sem truncar uma taxa.
 
 #### 03.04 · Por que o JOIN repetiu a venda?
 
-**Pré-requisitos** — [03.03 · Como calcular as taxas?](#u-03-03) · [Ver no portal](navegacao.html#/pt/grade/03.04)
+**Pré-requisitos** — [03.03 · Como calcular as taxas?](#u-03-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/03.04)
 
 Prever a multiplicação de linhas em relações de um para muitos.
 
@@ -334,7 +334,7 @@ Prever a multiplicação de linhas em relações de um para muitos.
 
 #### 03.05 · O saldo a cada lançamento
 
-**Pré-requisitos** — [03.04 · Por que o JOIN repetiu a venda?](#u-03-04) · [Ver no portal](navegacao.html#/pt/grade/03.05)
+**Pré-requisitos** — [03.04 · Por que o JOIN repetiu a venda?](#u-03-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/03.05)
 
 Separar etapas de cálculo e comparar linhas sem perder o detalhe.
 
@@ -346,7 +346,7 @@ Separar etapas de cálculo e comparar linhas sem perder o detalhe.
 
 #### 03.06 · Duas pessoas no mesmo banco (extensão)
 
-**Pré-requisitos** — [03.05 · O saldo a cada lançamento](#u-03-05) · [Ver no portal](navegacao.html#/pt/grade/03.06)
+**Pré-requisitos** — [03.05 · O saldo a cada lançamento](#u-03-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/03.06)
 
 Proteger duas alterações que precisam acontecer juntas.
 
@@ -358,7 +358,7 @@ Proteger duas alterações que precisam acontecer juntas.
 
 #### 03.07 · Quando um índice ajuda? (extensão)
 
-**Pré-requisitos** — [03.06 · Duas pessoas no mesmo banco](#u-03-06) · [Ver no portal](navegacao.html#/pt/grade/03.07)
+**Pré-requisitos** — [03.06 · Duas pessoas no mesmo banco](#u-03-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/03.07)
 
 Relacionar seletividade, estatísticas e custo de acesso.
 
@@ -370,7 +370,7 @@ Relacionar seletividade, estatísticas e custo de acesso.
 
 #### 03.08 · Um pedido ou um mês inteiro? (extensão)
 
-**Pré-requisitos** — [03.07 · Quando um índice ajuda?](#u-03-07) · [Ver no portal](navegacao.html#/pt/grade/03.08)
+**Pré-requisitos** — [03.07 · Quando um índice ajuda?](#u-03-07) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/03.08)
 
 Distinguir banco relacional, acesso NoSQL por chave e arquivos em armazenamento de objetos.
 
@@ -382,7 +382,7 @@ Distinguir banco relacional, acesso NoSQL por chave e arquivos em armazenamento 
 
 #### P03 · O relatório de vendas da Farol
 
-**Pré-requisitos** — [03.05 · O saldo a cada lançamento](#u-03-05) · [Ver no portal](navegacao.html#/pt/grade/P03)
+**Pré-requisitos** — [03.05 · O saldo a cada lançamento](#u-03-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P03)
 
 Leitura opcional · [03.08 · Um pedido ou um mês inteiro?](#u-03-08)
 
@@ -418,7 +418,7 @@ SQL no navegador com diagrama interativo, simulações de corte e dados do proje
 
 #### 04.01 · Como definir uma métrica?
 
-**Pré-requisitos** — [P03 · O relatório de vendas da Farol](#u-p03) · [Ver no portal](navegacao.html#/pt/grade/04.01)
+**Pré-requisitos** — [P03 · O relatório de vendas da Farol](#u-p03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/04.01)
 
 Transformar “quanto vendemos?” em duas perguntas mensuráveis.
 
@@ -430,7 +430,7 @@ Transformar “quanto vendemos?” em duas perguntas mensuráveis.
 
 #### 04.02 · Fatos e dimensões
 
-**Pré-requisitos** — [04.01 · Como definir uma métrica?](#u-04-01) · [Ver no portal](navegacao.html#/pt/grade/04.02)
+**Pré-requisitos** — [04.01 · Como definir uma métrica?](#u-04-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/04.02)
 
 Projetar tabelas em que medidas tenham uma interpretação única.
 
@@ -442,7 +442,7 @@ Projetar tabelas em que medidas tenham uma interpretação única.
 
 #### 04.03 · Calendário e data de corte
 
-**Pré-requisitos** — [04.02 · Fatos e dimensões](#u-04-02) · [Ver no portal](navegacao.html#/pt/grade/04.03)
+**Pré-requisitos** — [04.02 · Fatos e dimensões](#u-04-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/04.03)
 
 Separar a data do negócio da data em que a informação ficou disponível.
 
@@ -454,7 +454,7 @@ Separar a data do negócio da data em que a informação ficou disponível.
 
 #### 04.04 · A loja mudou de região
 
-**Pré-requisitos** — [04.03 · Calendário e data de corte](#u-04-03) · [Ver no portal](navegacao.html#/pt/grade/04.04)
+**Pré-requisitos** — [04.03 · Calendário e data de corte](#u-04-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/04.04)
 
 Escolher entre corrigir um atributo e preservar seu histórico com SCD tipos 1 e 2.
 
@@ -466,7 +466,7 @@ Escolher entre corrigir um atributo e preservar seu histórico com SCD tipos 1 e
 
 #### 04.05 · A média das médias funciona?
 
-**Pré-requisitos** — [04.04 · A loja mudou de região](#u-04-04) · [Ver no portal](navegacao.html#/pt/grade/04.05)
+**Pré-requisitos** — [04.04 · A loja mudou de região](#u-04-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/04.05)
 
 Distinguir fluxos, saldos e taxas antes de publicar medidas reutilizáveis.
 
@@ -478,7 +478,7 @@ Distinguir fluxos, saldos e taxas antes de publicar medidas reutilizáveis.
 
 #### 04.06 · Fechamento e revisão
 
-**Pré-requisitos** — [04.05 · A média das médias funciona?](#u-04-05) · [Ver no portal](navegacao.html#/pt/grade/04.06)
+**Pré-requisitos** — [04.05 · A média das médias funciona?](#u-04-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/04.06)
 
 Explicar variações entre duas edições sem apagar a publicação anterior.
 
@@ -490,7 +490,7 @@ Explicar variações entre duas edições sem apagar a publicação anterior.
 
 #### P04 · Vendas e Financeiro conseguem concordar?
 
-**Pré-requisitos** — [04.06 · Fechamento e revisão](#u-04-06) · [Ver no portal](navegacao.html#/pt/grade/P04)
+**Pré-requisitos** — [04.06 · Fechamento e revisão](#u-04-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P04)
 
 As equipes mostram valores diferentes para janeiro e fevereiro. Descubra se existe erro.
 
@@ -522,7 +522,7 @@ Python e DuckDB no navegador. A API do Banco Mundial requer internet. Os inciden
 
 #### 05.01 · O primeiro lote da Farol
 
-**Pré-requisitos** — [P02 · Um validador de pedidos](#u-p02) + [P03 · O relatório de vendas da Farol](#u-p03) · [Ver no portal](navegacao.html#/pt/grade/05.01)
+**Pré-requisitos** — [P02 · Um validador de pedidos](#u-p02) + [P03 · O relatório de vendas da Farol](#u-p03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/05.01)
 
 Distinguir a entrega física do evento de negócio.
 
@@ -534,7 +534,7 @@ Distinguir a entrega física do evento de negócio.
 
 #### 05.02 · O arquivo chegou inteiro?
 
-**Pré-requisitos** — [05.01 · O primeiro lote da Farol](#u-05-01) · [Ver no portal](navegacao.html#/pt/grade/05.02)
+**Pré-requisitos** — [05.01 · O primeiro lote da Farol](#u-05-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/05.02)
 
 Reconhecer entregas completas, vazias e ausentes.
 
@@ -546,7 +546,7 @@ Reconhecer entregas completas, vazias e ausentes.
 
 #### 05.03 · Como retomar a coleta da API?
 
-**Pré-requisitos** — [05.02 · O arquivo chegou inteiro?](#u-05-02) · [Ver no portal](navegacao.html#/pt/grade/05.03)
+**Pré-requisitos** — [05.02 · O arquivo chegou inteiro?](#u-05-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/05.03)
 
 Fazer paginação sem perder linhas ao retomar uma extração.
 
@@ -558,7 +558,7 @@ Fazer paginação sem perder linhas ao retomar uma extração.
 
 #### 05.04 · O que mudou no banco?
 
-**Pré-requisitos** — [05.03 · Como retomar a coleta da API?](#u-05-03) · [Ver no portal](navegacao.html#/pt/grade/05.04)
+**Pré-requisitos** — [05.03 · Como retomar a coleta da API?](#u-05-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/05.04)
 
 Comparar snapshot completo, carga incremental e Change Data Capture (CDC).
 
@@ -570,7 +570,7 @@ Comparar snapshot completo, carga incremental e Change Data Capture (CDC).
 
 #### 05.05 · Essa mensagem já passou aqui?
 
-**Pré-requisitos** — [05.04 · O que mudou no banco?](#u-05-04) · [Ver no portal](navegacao.html#/pt/grade/05.05)
+**Pré-requisitos** — [05.04 · O que mudou no banco?](#u-05-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/05.05)
 
 Separar posição de leitura, identidade do evento e ordem da versão.
 
@@ -582,7 +582,7 @@ Separar posição de leitura, identidade do evento e ordem da versão.
 
 #### 05.06 · O formato mudou. E agora?
 
-**Pré-requisitos** — [05.05 · Essa mensagem já passou aqui?](#u-05-05) · [Ver no portal](navegacao.html#/pt/grade/05.06)
+**Pré-requisitos** — [05.05 · Essa mensagem já passou aqui?](#u-05-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/05.06)
 
 Distinguir uma extensão compatível de uma quebra de contrato.
 
@@ -594,7 +594,7 @@ Distinguir uma extensão compatível de uma quebra de contrato.
 
 #### P05 · O lote que chegou duas vezes
 
-**Pré-requisitos** — [05.06 · O formato mudou. E agora?](#u-05-06) · [Ver no portal](navegacao.html#/pt/grade/P05)
+**Pré-requisitos** — [05.06 · O formato mudou. E agora?](#u-05-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P05)
 
 Uma interrupção fez a origem reenviar os dois lotes. A operação precisa saber qual estado pode usar.
 
@@ -628,7 +628,7 @@ Use Python, SQL e Web Workers no navegador. As filas, a rede e o relógio do flu
 
 #### 06.01 · Onde o tempo é gasto?
 
-**Pré-requisitos** — [P02 · Um validador de pedidos](#u-p02) + [P03 · O relatório de vendas da Farol](#u-p03) · [Ver no portal](navegacao.html#/pt/grade/06.01)
+**Pré-requisitos** — [P02 · Um validador de pedidos](#u-p02) + [P03 · O relatório de vendas da Farol](#u-p03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/06.01)
 
 Separar CPU, memória, disco e rede em uma medição.
 
@@ -640,7 +640,7 @@ Separar CPU, memória, disco e rede em uma medição.
 
 #### 06.02 · Partições e paralelismo
 
-**Pré-requisitos** — [06.01 · Onde o tempo é gasto?](#u-06-01) · [Ver no portal](navegacao.html#/pt/grade/06.02)
+**Pré-requisitos** — [06.01 · Onde o tempo é gasto?](#u-06-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/06.02)
 
 Calcular a duração de uma etapa a partir das tarefas.
 
@@ -652,7 +652,7 @@ Calcular a duração de uma etapa a partir das tarefas.
 
 #### 06.03 · Shuffle e estratégias de JOIN
 
-**Pré-requisitos** — [06.02 · Partições e paralelismo](#u-06-02) · [Ver no portal](navegacao.html#/pt/grade/06.03)
+**Pré-requisitos** — [06.02 · Partições e paralelismo](#u-06-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/06.03)
 
 Identificar quais dados precisam atravessar a rede.
 
@@ -664,7 +664,7 @@ Identificar quais dados precisam atravessar a rede.
 
 #### 06.04 · Skew e agregação parcial (extensão)
 
-**Pré-requisitos** — [06.03 · Shuffle e estratégias de JOIN](#u-06-03) · [Ver no portal](navegacao.html#/pt/grade/06.04)
+**Pré-requisitos** — [06.03 · Shuffle e estratégias de JOIN](#u-06-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/06.04)
 
 Diagnosticar concentração de trabalho em uma única chave.
 
@@ -676,7 +676,7 @@ Diagnosticar concentração de trabalho em uma única chave.
 
 #### 06.05 · Batch, streaming e janelas
 
-**Pré-requisitos** — [06.03 · Shuffle e estratégias de JOIN](#u-06-03) · [Ver no portal](navegacao.html#/pt/grade/06.05)
+**Pré-requisitos** — [06.03 · Shuffle e estratégias de JOIN](#u-06-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/06.05)
 
 Leitura opcional · [06.04 · Skew e agregação parcial](#u-06-04)
 
@@ -690,7 +690,7 @@ Separar hora do evento e hora de chegada sem depender de um motor específico.
 
 #### 06.06 · Watermark, estado e retomada
 
-**Pré-requisitos** — [06.05 · Batch, streaming e janelas](#u-06-05) · [Ver no portal](navegacao.html#/pt/grade/06.06)
+**Pré-requisitos** — [06.05 · Batch, streaming e janelas](#u-06-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/06.06)
 
 Definir quando encerrar uma janela e como corrigir atrasos.
 
@@ -702,7 +702,7 @@ Definir quando encerrar uma janela e como corrigir atrasos.
 
 #### P06 · Um painel rápido que aceita correções
 
-**Pré-requisitos** — [06.06 · Watermark, estado e retomada](#u-06-06) · [Ver no portal](navegacao.html#/pt/grade/P06)
+**Pré-requisitos** — [06.06 · Watermark, estado e retomada](#u-06-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P06)
 
 A operação quer acompanhar volume de mensagens sem esperar indefinidamente por atrasos.
 
@@ -738,7 +738,7 @@ Para os exercícios de código, revise funções e listas em Python e filtros em
 
 #### 07.01 · Da chegada dos arquivos à publicação
 
-**Pré-requisitos** — [P05 · O lote que chegou duas vezes](#u-p05) · [Ver no portal](navegacao.html#/pt/grade/07.01)
+**Pré-requisitos** — [P05 · O lote que chegou duas vezes](#u-p05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/07.01)
 
 Construir um grafo de tarefas sem ciclos (DAG).
 
@@ -750,7 +750,7 @@ Construir um grafo de tarefas sem ciclos (DAG).
 
 #### 07.02 · Agendamento e parâmetros
 
-**Pré-requisitos** — [07.01 · Da chegada dos arquivos à publicação](#u-07-01) · [Ver no portal](navegacao.html#/pt/grade/07.02)
+**Pré-requisitos** — [07.01 · Da chegada dos arquivos à publicação](#u-07-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/07.02)
 
 Separar intervalo lógico, horário real e ambiente de execução.
 
@@ -762,7 +762,7 @@ Separar intervalo lógico, horário real e ambiente de execução.
 
 #### 07.03 · Retries e falha parcial
 
-**Pré-requisitos** — [07.02 · Agendamento e parâmetros](#u-07-02) · [Ver no portal](navegacao.html#/pt/grade/07.03)
+**Pré-requisitos** — [07.02 · Agendamento e parâmetros](#u-07-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/07.03)
 
 Separar indisponibilidade temporária de erro permanente.
 
@@ -774,7 +774,7 @@ Separar indisponibilidade temporária de erro permanente.
 
 #### 07.04 · Backfill e recuperação
 
-**Pré-requisitos** — [07.03 · Retries e falha parcial](#u-07-03) · [Ver no portal](navegacao.html#/pt/grade/07.04)
+**Pré-requisitos** — [07.03 · Retries e falha parcial](#u-07-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/07.04)
 
 Refazer o passado sem alterar entregas alheias.
 
@@ -786,7 +786,7 @@ Refazer o passado sem alterar entregas alheias.
 
 #### 07.05 · Ambientes, containers e infraestrutura (extensão)
 
-**Pré-requisitos** — [07.04 · Backfill e recuperação](#u-07-04) · [Ver no portal](navegacao.html#/pt/grade/07.05)
+**Pré-requisitos** — [07.04 · Backfill e recuperação](#u-07-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/07.05)
 
 Separar código, configuração e recursos provisionados.
 
@@ -798,7 +798,7 @@ Separar código, configuração e recursos provisionados.
 
 #### 07.06 · CI/CD e rollback
 
-**Pré-requisitos** — [07.04 · Backfill e recuperação](#u-07-04) · [Ver no portal](navegacao.html#/pt/grade/07.06)
+**Pré-requisitos** — [07.04 · Backfill e recuperação](#u-07-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/07.06)
 
 Leitura opcional · [07.05 · Ambientes, containers e infraestrutura](#u-07-05)
 
@@ -812,7 +812,7 @@ Decidir quando promover uma alteração e quando recuar.
 
 #### P07 · Um job que pode ser interrompido
 
-**Pré-requisitos** — [07.06 · CI/CD e rollback](#u-07-06) · [Ver no portal](navegacao.html#/pt/grade/P07)
+**Pré-requisitos** — [07.06 · CI/CD e rollback](#u-07-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P07)
 
 O processo de publicação perde a confirmação final. Quem está de plantão precisa saber se deve repetir a carga.
 
@@ -852,7 +852,7 @@ Use a bancada de CSV, Python, DuckDB e o simulador de custos no navegador.
 
 #### 08.01 · Contrato de saída e risco
 
-**Pré-requisitos** — [P04 · Vendas e Financeiro conseguem concordar?](#u-p04) + [P05 · O lote que chegou duas vezes](#u-p05) · [Ver no portal](navegacao.html#/pt/grade/08.01)
+**Pré-requisitos** — [P04 · Vendas e Financeiro conseguem concordar?](#u-p04) + [P05 · O lote que chegou duas vezes](#u-p05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/08.01)
 
 Relacionar cada regra à decisão que depende dela.
 
@@ -864,7 +864,7 @@ Relacionar cada regra à decisão que depende dela.
 
 #### 08.02 · Perfil e drift
 
-**Pré-requisitos** — [08.01 · Contrato de saída e risco](#u-08-01) · [Ver no portal](navegacao.html#/pt/grade/08.02)
+**Pré-requisitos** — [08.01 · Contrato de saída e risco](#u-08-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/08.02)
 
 Separar mudanças de volume, distribuição e schema.
 
@@ -876,7 +876,7 @@ Separar mudanças de volume, distribuição e schema.
 
 #### 08.03 · Reconciliação e cobertura
 
-**Pré-requisitos** — [08.02 · Perfil e drift](#u-08-02) · [Ver no portal](navegacao.html#/pt/grade/08.03)
+**Pré-requisitos** — [08.02 · Perfil e drift](#u-08-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/08.03)
 
 Testar presença, unicidade e valor usando uma referência independente.
 
@@ -888,7 +888,7 @@ Testar presença, unicidade e valor usando uma referência independente.
 
 #### 08.04 · Thresholds e testes de fronteira
 
-**Pré-requisitos** — [08.03 · Reconciliação e cobertura](#u-08-03) · [Ver no portal](navegacao.html#/pt/grade/08.04)
+**Pré-requisitos** — [08.03 · Reconciliação e cobertura](#u-08-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/08.04)
 
 Escolher operador, denominador e regra para ausência de entrada.
 
@@ -900,7 +900,7 @@ Escolher operador, denominador e regra para ausência de entrada.
 
 #### 08.05 · Data Quality Tax
 
-**Pré-requisitos** — [08.04 · Thresholds e testes de fronteira](#u-08-04) · [Ver no portal](navegacao.html#/pt/grade/08.05)
+**Pré-requisitos** — [08.04 · Thresholds e testes de fronteira](#u-08-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/08.05)
 
 Medir tanto o custo de deixar passar erros quanto o de controlar demais.
 
@@ -912,7 +912,7 @@ Medir tanto o custo de deixar passar erros quanto o de controlar demais.
 
 #### 08.06 · Observabilidade e incidentes
 
-**Pré-requisitos** — [08.05 · Data Quality Tax](#u-08-05) · [Ver no portal](navegacao.html#/pt/grade/08.06)
+**Pré-requisitos** — [08.05 · Data Quality Tax](#u-08-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/08.06)
 
 Converter sinais em um objetivo de serviço (SLO) e uma resposta operacional.
 
@@ -924,7 +924,7 @@ Converter sinais em um objetivo de serviço (SLO) e uma resposta operacional.
 
 #### P08 · Publicar, isolar ou bloquear?
 
-**Pré-requisitos** — [08.06 · Observabilidade e incidentes](#u-08-06) · [Ver no portal](navegacao.html#/pt/grade/P08)
+**Pré-requisitos** — [08.06 · Observabilidade e incidentes](#u-08-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P08)
 
 Um relatório fecha no total, mas a operação contesta dois pagamentos.
 
@@ -956,7 +956,7 @@ Use a loja simulada, o catálogo e o histórico de acessos no navegador. Os exem
 
 #### 09.01 · Finalidade e classificação
 
-**Pré-requisitos** — [P01 · As entregas da Farol](#u-p01) · [Ver no portal](navegacao.html#/pt/grade/09.01)
+**Pré-requisitos** — [P01 · As entregas da Farol](#u-p01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/09.01)
 
 Decidir quais dados uma tarefa realmente precisa.
 
@@ -968,7 +968,7 @@ Decidir quais dados uma tarefa realmente precisa.
 
 #### 09.02 · Identidades e acesso mínimo
 
-**Pré-requisitos** — [09.01 · Finalidade e classificação](#u-09-01) · [Ver no portal](navegacao.html#/pt/grade/09.02)
+**Pré-requisitos** — [09.01 · Finalidade e classificação](#u-09-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/09.02)
 
 Distinguir identidade humana, serviço e autorização.
 
@@ -980,7 +980,7 @@ Distinguir identidade humana, serviço e autorização.
 
 #### 09.03 · Segredos e ambientes
 
-**Pré-requisitos** — [09.02 · Identidades e acesso mínimo](#u-09-02) · [Ver no portal](navegacao.html#/pt/grade/09.03)
+**Pré-requisitos** — [09.02 · Identidades e acesso mínimo](#u-09-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/09.03)
 
 Identificar onde credenciais poderiam ser expostas no trabalho diário.
 
@@ -992,7 +992,7 @@ Identificar onde credenciais poderiam ser expostas no trabalho diário.
 
 #### 09.04 · Catálogo e lineage
 
-**Pré-requisitos** — [09.03 · Segredos e ambientes](#u-09-03) · [Ver no portal](navegacao.html#/pt/grade/09.04)
+**Pré-requisitos** — [09.03 · Segredos e ambientes](#u-09-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/09.04)
 
 Rastrear um indicador até seus campos de origem.
 
@@ -1004,7 +1004,7 @@ Rastrear um indicador até seus campos de origem.
 
 #### 09.05 · Privacidade e retenção
 
-**Pré-requisitos** — [09.04 · Catálogo e lineage](#u-09-04) · [Ver no portal](navegacao.html#/pt/grade/09.05)
+**Pré-requisitos** — [09.04 · Catálogo e lineage](#u-09-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/09.05)
 
 Distinguir mascaramento na leitura, minimização e descarte.
 
@@ -1016,7 +1016,7 @@ Distinguir mascaramento na leitura, minimização e descarte.
 
 #### 09.06 · Auditoria e revisão
 
-**Pré-requisitos** — [09.05 · Privacidade e retenção](#u-09-05) · [Ver no portal](navegacao.html#/pt/grade/09.06)
+**Pré-requisitos** — [09.05 · Privacidade e retenção](#u-09-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/09.06)
 
 Produzir evidência suficiente para investigar uma decisão de acesso.
 
@@ -1028,7 +1028,7 @@ Produzir evidência suficiente para investigar uma decisão de acesso.
 
 #### P09 · Um relatório que pode ser compartilhado
 
-**Pré-requisitos** — [09.06 · Auditoria e revisão](#u-09-06) · [Ver no portal](navegacao.html#/pt/grade/P09)
+**Pré-requisitos** — [09.06 · Auditoria e revisão](#u-09-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P09)
 
 Uma equipe externa precisa acompanhar atrasos por loja, sem consultar registros individuais.
 
@@ -1066,7 +1066,7 @@ Simule rede, cache e capacidade no navegador. Compare prazos e custos com runs.c
 
 #### 10.01 · O caminho dos dados na nuvem
 
-**Pré-requisitos** — [P06 · Um painel rápido que aceita correções](#u-p06) + [P09 · Um relatório que pode ser compartilhado](#u-p09) · [Ver no portal](navegacao.html#/pt/grade/10.01)
+**Pré-requisitos** — [P06 · Um painel rápido que aceita correções](#u-p06) + [P09 · Um relatório que pode ser compartilhado](#u-p09) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/10.01)
 
 Relacionar região, rede, identidade, armazenamento e compute.
 
@@ -1078,7 +1078,7 @@ Relacionar região, rede, identidade, armazenamento e compute.
 
 #### 10.02 · Unidades de consumo
 
-**Pré-requisitos** — [10.01 · O caminho dos dados na nuvem](#u-10-01) · [Ver no portal](navegacao.html#/pt/grade/10.02)
+**Pré-requisitos** — [10.01 · O caminho dos dados na nuvem](#u-10-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/10.02)
 
 Calcular custo por execução e por unidade útil.
 
@@ -1090,7 +1090,7 @@ Calcular custo por execução e por unidade útil.
 
 #### 10.03 · Benchmark controlado (extensão)
 
-**Pré-requisitos** — [10.02 · Unidades de consumo](#u-10-02) · [Ver no portal](navegacao.html#/pt/grade/10.03)
+**Pré-requisitos** — [10.02 · Unidades de consumo](#u-10-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/10.03)
 
 Comparar tempo, custo e correção com a mesma carga.
 
@@ -1102,7 +1102,7 @@ Comparar tempo, custo e correção com a mesma carga.
 
 #### 10.04 · Arquivos, cache e leitura seletiva
 
-**Pré-requisitos** — [10.02 · Unidades de consumo](#u-10-02) · [Ver no portal](navegacao.html#/pt/grade/10.04)
+**Pré-requisitos** — [10.02 · Unidades de consumo](#u-10-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/10.04)
 
 Leitura opcional · [10.03 · Benchmark controlado](#u-10-03)
 
@@ -1116,7 +1116,7 @@ Separar ganho de layout de ganho por cache.
 
 #### 10.05 · Elasticidade e prazo
 
-**Pré-requisitos** — [10.04 · Arquivos, cache e leitura seletiva](#u-10-04) · [Ver no portal](navegacao.html#/pt/grade/10.05)
+**Pré-requisitos** — [10.04 · Arquivos, cache e leitura seletiva](#u-10-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/10.05)
 
 Decidir quando a capacidade extra tem valor.
 
@@ -1128,7 +1128,7 @@ Decidir quando a capacidade extra tem valor.
 
 #### 10.06 · FinOps e rateio
 
-**Pré-requisitos** — [10.05 · Elasticidade e prazo](#u-10-05) · [Ver no portal](navegacao.html#/pt/grade/10.06)
+**Pré-requisitos** — [10.05 · Elasticidade e prazo](#u-10-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/10.06)
 
 Atribuir custos sem esconder capacidade compartilhada.
 
@@ -1140,7 +1140,7 @@ Atribuir custos sem esconder capacidade compartilhada.
 
 #### P10 · Quanto vale um minuto?
 
-**Pré-requisitos** — [10.06 · FinOps e rateio](#u-10-06) · [Ver no portal](navegacao.html#/pt/grade/P10)
+**Pré-requisitos** — [10.06 · FinOps e rateio](#u-10-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P10)
 
 Um consumidor aceita 210 segundos e outro exige 150. A equipe quer escolher uma configuração com base em evidência.
 
@@ -1174,7 +1174,7 @@ Simule picos e falhas, compare dois desenhos e exporte as decisões. Os exercíc
 
 #### 11.01 · Requisitos que mudam o desenho
 
-**Pré-requisitos** — [P07 · Um job que pode ser interrompido](#u-p07) + [P08 · Publicar, isolar ou bloquear?](#u-p08) + [P10 · Quanto vale um minuto?](#u-p10) · [Ver no portal](navegacao.html#/pt/grade/11.01)
+**Pré-requisitos** — [P07 · Um job que pode ser interrompido](#u-p07) + [P08 · Publicar, isolar ou bloquear?](#u-p08) + [P10 · Quanto vale um minuto?](#u-p10) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/11.01)
 
 Transformar “quase em tempo real” em uma meta verificável.
 
@@ -1186,7 +1186,7 @@ Transformar “quase em tempo real” em uma meta verificável.
 
 #### 11.02 · Dimensionamento e picos
 
-**Pré-requisitos** — [11.01 · Requisitos que mudam o desenho](#u-11-01) · [Ver no portal](navegacao.html#/pt/grade/11.02)
+**Pré-requisitos** — [11.01 · Requisitos que mudam o desenho](#u-11-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/11.02)
 
 Converter demanda de negócio em volume, vazão e fila.
 
@@ -1198,7 +1198,7 @@ Converter demanda de negócio em volume, vazão e fila.
 
 #### 11.03 · Warehouse, lake ou lakehouse?
 
-**Pré-requisitos** — [11.02 · Dimensionamento e picos](#u-11-02) · [Ver no portal](navegacao.html#/pt/grade/11.03)
+**Pré-requisitos** — [11.02 · Dimensionamento e picos](#u-11-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/11.03)
 
 Comparar alternativas pelo padrão de uso e pelas responsabilidades operacionais.
 
@@ -1210,7 +1210,7 @@ Comparar alternativas pelo padrão de uso e pelas responsabilidades operacionais
 
 #### 11.04 · Domínios e interfaces de consumo (extensão)
 
-**Pré-requisitos** — [11.03 · Warehouse, lake ou lakehouse?](#u-11-03) · [Ver no portal](navegacao.html#/pt/grade/11.04)
+**Pré-requisitos** — [11.03 · Warehouse, lake ou lakehouse?](#u-11-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/11.04)
 
 Delimitar responsabilidades por produto de dados e escolher entre tabela, arquivo, evento e API.
 
@@ -1222,7 +1222,7 @@ Delimitar responsabilidades por produto de dados e escolher entre tabela, arquiv
 
 #### 11.05 · Consistência e indisponibilidade
 
-**Pré-requisitos** — [11.03 · Warehouse, lake ou lakehouse?](#u-11-03) · [Ver no portal](navegacao.html#/pt/grade/11.05)
+**Pré-requisitos** — [11.03 · Warehouse, lake ou lakehouse?](#u-11-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/11.05)
 
 Leitura opcional · [11.04 · Domínios e interfaces de consumo](#u-11-04)
 
@@ -1236,7 +1236,7 @@ Definir quais decisões toleram informação desatualizada.
 
 #### 11.06 · Recuperação e decisão registrada
 
-**Pré-requisitos** — [11.05 · Consistência e indisponibilidade](#u-11-05) · [Ver no portal](navegacao.html#/pt/grade/11.06)
+**Pré-requisitos** — [11.05 · Consistência e indisponibilidade](#u-11-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/11.06)
 
 Confrontar perda tolerável (RPO) e tempo de recuperação (RTO) com um ensaio.
 
@@ -1248,7 +1248,7 @@ Confrontar perda tolerável (RPO) e tempo de recuperação (RTO) com um ensaio.
 
 #### P11 · Uma arquitetura sob revisão
 
-**Pré-requisitos** — [11.06 · Recuperação e decisão registrada](#u-11-06) · [Ver no portal](navegacao.html#/pt/grade/P11)
+**Pré-requisitos** — [11.06 · Recuperação e decisão registrada](#u-11-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P11)
 
 A Rede Farol precisa de um painel em 15 minutos e fechamento financeiro diário auditável. Use o pico do módulo 11.02.
 
@@ -1284,7 +1284,7 @@ Use a simulação no navegador. Para a revisão independente, extraia o kit em u
 
 #### 12.01 · Quem vai usar o produto?
 
-**Pré-requisitos** — [P11 · Uma arquitetura sob revisão](#u-p11) · [Ver no portal](navegacao.html#/pt/grade/12.01)
+**Pré-requisitos** — [P11 · Uma arquitetura sob revisão](#u-p11) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/12.01)
 
 Descobrir qual decisão o dado deve apoiar e quem responde pelos erros.
 
@@ -1296,7 +1296,7 @@ Descobrir qual decisão o dado deve apoiar e quem responde pelos erros.
 
 #### 12.02 · Critérios de aceite e plano de teste
 
-**Pré-requisitos** — [12.01 · Quem vai usar o produto?](#u-12-01) · [Ver no portal](navegacao.html#/pt/grade/12.02)
+**Pré-requisitos** — [12.01 · Quem vai usar o produto?](#u-12-01) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/12.02)
 
 Transformar promessas em condições que outra pessoa consiga verificar.
 
@@ -1308,7 +1308,7 @@ Transformar promessas em condições que outra pessoa consiga verificar.
 
 #### 12.03 · Uma entrega de ponta a ponta
 
-**Pré-requisitos** — [12.02 · Critérios de aceite e plano de teste](#u-12-02) · [Ver no portal](navegacao.html#/pt/grade/12.03)
+**Pré-requisitos** — [12.02 · Critérios de aceite e plano de teste](#u-12-02) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/12.03)
 
 Montar uma primeira versão pequena, da leitura à publicação.
 
@@ -1320,7 +1320,7 @@ Montar uma primeira versão pequena, da leitura à publicação.
 
 #### 12.04 · Documentação e revisão independente
 
-**Pré-requisitos** — [12.03 · Uma entrega de ponta a ponta](#u-12-03) · [Ver no portal](navegacao.html#/pt/grade/12.04)
+**Pré-requisitos** — [12.03 · Uma entrega de ponta a ponta](#u-12-03) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/12.04)
 
 Entregar um roteiro que funcione fora da máquina do autor.
 
@@ -1332,7 +1332,7 @@ Entregar um roteiro que funcione fora da máquina do autor.
 
 #### 12.05 · Comunicação de incidente
 
-**Pré-requisitos** — [12.04 · Documentação e revisão independente](#u-12-04) · [Ver no portal](navegacao.html#/pt/grade/12.05)
+**Pré-requisitos** — [12.04 · Documentação e revisão independente](#u-12-04) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/12.05)
 
 Explicar o mesmo problema para públicos diferentes.
 
@@ -1344,7 +1344,7 @@ Explicar o mesmo problema para públicos diferentes.
 
 #### 12.06 · Defesa e passagem para operação
 
-**Pré-requisitos** — [12.05 · Comunicação de incidente](#u-12-05) · [Ver no portal](navegacao.html#/pt/grade/12.06)
+**Pré-requisitos** — [12.05 · Comunicação de incidente](#u-12-05) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/12.06)
 
 Demonstrar que o produto continua confiável quando mudam as condições.
 
@@ -1356,7 +1356,7 @@ Demonstrar que o produto continua confiável quando mudam as condições.
 
 #### P12 · Projeto final da Rede Farol
 
-**Pré-requisitos** — [12.06 · Defesa e passagem para operação](#u-12-06) · [Ver no portal](navegacao.html#/pt/grade/P12)
+**Pré-requisitos** — [12.06 · Defesa e passagem para operação](#u-12-06) · [Ver no portal](https://marquesantero.github.io/opendata/#/pt/data-engineering/2026.12/P12)
 
 Entregue uma solução que permita acompanhar pedidos e fechar o caixa com evidência de cada decisão. Use dados sintéticos e execução local reproduzível.
 

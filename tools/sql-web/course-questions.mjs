@@ -23,7 +23,6 @@ try{
     for(const {id,edition} of await read('catalog')){
       const course=id+'/'+edition
       for(const unit of (await read(course+'/index')).units){
-        if(unit.workshop)continue
         for(const item of await read(course+'/'+unit.id)){
           if(!['choice','number','order'].includes(item.type))continue
           const path=course+'/'+unit.id+'/at-'+item.id

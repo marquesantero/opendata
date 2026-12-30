@@ -1,17 +1,23 @@
+import {compileData,reviewSamples} from './foundations-data.mjs'
+import {compileIngest,ingestionData,fieldLabs} from './ingestion.mjs'
+import {compileModel,linkModels,modelAssets} from './modeling.mjs'
+import {compileQuery,linkQueries,querySetup} from './queries.mjs'
+import {compileProgramming,linkPrograms} from './programming.mjs'
 import {listing} from './listings.mjs'
 import {learningShapes,compileLearning,resolveReadingLinks} from './learning.mjs'
 import {loanKit} from './loans.mjs'
 import {execFileSync} from 'node:child_process'
 import {materials} from './library.mjs'
 import {compileProgram} from './program.mjs'
-import {describe,discover,paths,publishSearch} from './discovery.mjs'
+import {describe,discover,paths,pathContent,publishSearch} from './discovery.mjs'
 import {rmSync,readFileSync,writeFileSync,mkdirSync,readdirSync,cpSync} from 'node:fs'
 import {dirname,join,resolve} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
 import {tracking} from './tracking.mjs'
-import {areas,expand,curriculum,reference} from './syllabus.mjs'
-import {packageWorkshops} from './workshops.mjs'
+import {areas,curriculum,reference} from './syllabus.mjs'
+import {packageMaterials} from './materials.mjs'
+import {compileEngineering,packageLabs} from './engineering.mjs'
 import {resolveLab,lightKit} from './labs.mjs'
 import {validCollection,validDesk} from '../../framework/components/collection-model.mjs'
 import {tasks,validRow,validProgram} from '../../framework/components/algorithm-model.mjs'
@@ -41,7 +47,7 @@ function local(v,lang){
 }
 const cell=v=>text(v)||Number.isFinite(v)
 const shape={
-  ...learningShapes,
+  ...learningShapes,engineering:'',ingest:'','ingest-note':'',model:'','model-note':'',query:'','query-note':'',git:'','file-program':'','batch-note':'',orders:'',ratio:'',waits:'',
   collection:'title mode codes queries hint feedback',
   desk:'title mode roster arrivals other hint feedback',
   algorithm:'title task row need program hint feedback',
@@ -55,6 +61,12 @@ const shape={
 function activity(id,source,lang){
   const type=source?.type
   expect(slug(id)&&registry.has(type)&&Object.hasOwn(shape,type),'Componente inválido: '+id)
+  if(type==='engineering')return compileEngineering(source,id,lang,fields,v=>local(v,lang))
+  if(['ingest','ingest-note'].includes(type))return compileIngest(source,id,lang,fields,v=>local(v,lang))
+  if(['model','model-note'].includes(type))return compileModel(source,id,lang,fields,v=>local(v,lang))
+  if(['query','query-note'].includes(type))return compileQuery(source,id,lang,fields,v=>local(v,lang))
+  if(['file-program','git','batch-note'].includes(type))return compileProgramming(source,id,lang,fields,v=>local(v,lang))
+  if(['orders','ratio','waits'].includes(type))return compileData(source,id,v=>local(v,lang),fields)
   const cases=['python','sql'].includes(type)&&Object.hasOwn(source,'cases')
   const program=type==='python'&&Object.hasOwn(source,'scenarios')
   if(program){
@@ -168,6 +180,9 @@ export function lesson(markdown,blocks,lang){
     const earlier=parts.slice(0,i).find(other=>other.id===b.from)
     expect(b.scenarios&&b.starter===''&&earlier?.scenarios&&JSON.stringify(earlier.inputs)===JSON.stringify(b.inputs),'blocks.json · '+b.id+'.from')
   }
+  linkPrograms(parts)
+  linkQueries(parts)
+  linkModels(parts)
   return parts
 }
 
@@ -175,10 +190,9 @@ export function compileCourse(source,m,{release=false}={}){
   try{
     fields(m,'schema id edition status title goal prerequisites minutes units authors license resources'+(Object.hasOwn(m,'chapters')?' chapters':'')+(Object.hasOwn(m,'listing')?' listing':''))
     listing(m.listing,'pt')
-    m=expand(m)
     validateEdition(m)
     if(Object.hasOwn(m,'chapters')){
-      expect(list(m.chapters)&&!m.units.some(u=>u.workshop)&&m.chapters[0].start===m.units[0].id,'chapters')
+      expect(list(m.chapters)&&m.chapters[0].start===m.units[0].id,'chapters')
       const codes=new Set()
       let previous=-1
       for(const chapter of m.chapters){
@@ -197,7 +211,7 @@ export function compileCourse(source,m,{release=false}={}){
     }
   }catch(e){throw Error(join(source,'course.json')+' · '+e.message)}
   const result={}
-  const raw=new Map(m.units.filter(u=>!u.workshop).map(({id})=>[id,loadBlocks(source,id,m,release)]))
+  const raw=new Map(m.units.map(({id})=>[id,loadBlocks(source,id,m,release)]))
   for(const lang of languages){
     const index={...m,title:local(m.title,lang),goal:local(m.goal,lang),prerequisites:local(m.prerequisites,lang),
       units:m.units.map(u=>({...u,title:local(u.title,lang),criteria:local(u.criteria,lang)}))}
@@ -210,7 +224,7 @@ export function compileCourse(source,m,{release=false}={}){
         u.chapter=current.code
       }
     }
-    if(index.units.some(u=>u.workshop)){
+    if(index.id==='data-engineering'){
       index.areas=areas.map(a=>({key:a.key,title:a[lang],number:a.number}))
       for(const u of index.units){
         const source=curriculum.get(u.id)
@@ -219,18 +233,22 @@ export function compileCourse(source,m,{release=false}={}){
         u.optional=source.optional
         if(source.recommended)u.recommended=source.recommended
         u.range=[source.min,source.max]
-        if(!u.workshop)u.reference=reference(u.id,lang)
+        u.reference=reference(u.id,lang)
       }
     }
     const units={}
-    for(const {id,guided,workshop} of m.units){
-      if(workshop){
-        const {area,checks}=curriculum.get(id)
-        units[id]=[{type:'workshop',area,checks,...reference(id,lang)}]
-        continue
-      }
+    for(const {id,guided} of m.units){
       try{
         units[id]=lesson(read(join(source,id,lang+'.md')),raw.get(id),lang)
+        if(m.id==='data-engineering'&&curriculum.get(id)?.area>=6){
+          const steps=units[id].filter(b=>b.type==='engineering')
+          expect(steps.length===4&&steps.every((b,i)=>b.unit===id&&b.i===i&&b.id==='step-'+(i+1)),'Etapas da área')
+        }
+        if(m.id==='data-engineering'&&/^P(0[1-9]|1[012])$/.test(id)){
+          const first=units[id].find(b=>id==='P05'?b.preset==='incident':id==='P01'?b.mode==='audit':b.test===id+'-1')
+          if(id==='P04')units[id].find(b=>b.assessed).title=index.units.find(u=>u.id===id).title
+          first.review=reviewSamples(id,lang)
+        }
         if(guided){
           const parts=units[id]
           expect(parts[0].type==='heading'&&parts.every((p,i)=>p.type!=='heading'||(p.body.trim()&&parts[i+1]&&parts[i+1].type!=='heading')),'Etapa sem título ou conteúdo')
@@ -285,7 +303,7 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
         save('content/'+lang+'/'+key+'/'+unit+'.json',parts)
         const {title,guided}=index.units.find(u=>u.id===unit)
         if(parts.some(b=>b.preset==='incident'))save('content/'+lang+'/light.json',lightKit(lang))
-        if(release||rehearsal||parts[0].type==='workshop')continue
+        if(release||rehearsal)continue
         let step=0
         for(const part of parts){
           if(guided&&part.type==='heading')step++
@@ -299,6 +317,7 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
       }
     }
     save('content/'+lang+'/paths.json',paths(lang))
+    save('content/'+lang+'/path-content.json',pathContent(lang))
     save('content/'+lang+'/library.json',materials(join(root,'library'),destination,lang))
     save('content/'+lang+'/browse.json',browse)
     save('content/'+lang+'/catalog.json',catalog)
@@ -307,10 +326,16 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
     if(!release&&!rehearsal)save('content/'+lang+'/examples.json',[...samples.values()])
   }
   const docs=join(root,'docs')
-  if([...bundle.values()].some(e=>e.pt.index.areas))packageWorkshops(destination,docs)
+  if([...bundle.values()].some(e=>e.pt.index.areas)){packageMaterials(destination,docs);packageLabs(destination,docs)}
   cpSync(join(root,'framework'),join(destination,'framework'),{recursive:true})
   if(rehearsal||release)for(const file of ['gallery','draft'])rmSync(join(destination,'framework',file+'.mjs'))
   writeFileSync(join(destination,'framework/zip.mjs'),read(join(docs,'assets/zip.js'))+'\nexport {kitZip}\n')
+  writeFileSync(join(destination,'framework/join.mjs'),read(join(docs,'locale.js'))+'\n'+read(join(docs,'assets/join.js'))+'\nexport {CaseFormat,drawJoin}\n')
+  writeFileSync(join(destination,'framework/ingestion-data.mjs'),ingestionData()+'\n')
+  writeFileSync(join(destination,'framework/field-labs.mjs'),fieldLabs()+'\n')
+  writeFileSync(join(destination,'framework/model-data.mjs'),'export const modelAssets='+JSON.stringify(modelAssets)+'\n')
+  writeFileSync(join(destination,'framework/sql-data.mjs'),read(join(docs,'sql/files.js'))+'\nexport {sqlFiles}\nexport const setup='+JSON.stringify(querySetup)+'\n')
+  writeFileSync(join(destination,'framework/sql-sources.mjs'),'export function sources(lang,t){\n'+read(join(docs,'sql/lab.js'))+'\nreturn SqlLab\n}\n')
   const art=['porto','observatorio','arquivo'].map(file=>read(join(docs,'assets/'+file+'.js')))
   writeFileSync(join(destination,'framework/art.mjs'),art.join('\n')+'\nexport {portArt,observatoryArt,sqlArt}\n')
   if(bundle.has('applied-python-data/2026.12'))execFileSync('python3',['-I','-B',join(here,'bikes.py'),'--build',join(destination,'content')])
@@ -321,10 +346,10 @@ export function build(destination,source=join(root,'courses'),{release=false,reh
     hashes[language]=createHash('sha256').update(bytes).digest('hex')
   }
   writeFileSync(join(destination,'hashes.js'),'const runtimeHashes='+JSON.stringify(hashes)+', authorPreview='+!(release||rehearsal))
-  for(const file of ['portal.css','temas.css','appearance.js','assets/icon.svg','assets/farol.js','assets/basket.js','assets/dm-sans.woff2','assets/space-grotesk.woff2','runtime-cache.js','python/editor.js','sql/editor.js','python/runner.js','sql/runner.js','python/runtime.js','sql/runtime.js'])
+  for(const file of ['portal.css','temas.css','appearance.js','assets/icon.svg','assets/open-data.png','assets/farol.js','assets/basket.js','assets/dm-sans.woff2','assets/dm-sans-LICENSE.txt','assets/space-grotesk.woff2','assets/space-grotesk-LICENSE.txt','runtime-cache.js','python/editor.js','sql/editor.js','python/runner.js','sql/runner.js','python/runtime.js','sql/runtime.js'])
     cpSync(join(docs,file),join(destination,file))
-  const csp=read(join(docs,'navegacao.html')).match(/<meta http-equiv="Content-Security-Policy"[^>]+>/)[0]
-  writeFileSync(join(destination,'index.html'),read(join(here,'index.html')).replace('<!--CSP-->',csp.replace(/connect-src [^;]+;/,"connect-src 'self' blob: https://servicodados.ibge.gov.br https://api.worldbank.org;")))
+  const csp=read(join(here,'policy.html')).trim()
+  writeFileSync(join(destination,'index.html'),read(join(here,'index.html')).replace('<!--CSP-->',csp))
   return bundle
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){

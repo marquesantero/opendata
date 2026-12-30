@@ -1,122 +1,122 @@
-<p align="right"><strong>Português</strong> · <a href="README.en.md">English</a></p>
+<p align="right"><strong>English</strong> · <a href="README.pt.md">Português</a></p>
 
 <p align="center">
-<a href="https://opendata.intentus.dev/#/pt/home">
+<a href="https://opendata.intentus.dev/#/en/home">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/cover-pt.png">
-    <img width="100%" src=".github/readme/day-pt.png" alt="Open Data — Lógica, Python e engenharia de dados. 5 cursos, 182 aulas, 160 exercícios no lab e 28 projetos.">
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/cover-en.png">
+    <img width="100%" src=".github/readme/day-en.png" alt="Open Data — Logic, Python and data engineering. 5 courses, 182 lessons, 160 lab exercises and 28 projects.">
   </picture>
 </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/marquesantero/opendata/actions/workflows/pages.yml"><img alt="Testes e publicação na main" src="https://img.shields.io/github/actions/workflow/status/marquesantero/opendata/pages.yml?branch=main&amp;label=CI&amp;logo=github"></a>
-  <a href="README.en.md"><img alt="Cursos em português e inglês" src="https://img.shields.io/badge/idiomas-PT%20%C2%B7%20EN-236b79"></a>
-  <a href="https://opendata.intentus.dev/#/pt/lab"><img alt="Laboratório de Python e SQL" src="https://img.shields.io/badge/lab-Python%20%2B%20SQL-146859"></a>
-  <a href="LICENSE"><img alt="Código sob a licença MIT" src="https://img.shields.io/badge/c%C3%B3digo-MIT-346590"></a>
-  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br"><img alt="Conteúdo sob CC BY-NC-SA 4.0" src="https://img.shields.io/badge/conte%C3%BAdo-CC%20BY--NC--SA%204.0-974628"></a>
-  <a href="https://github.com/marquesantero/opendata/issues"><img alt="Issues abertas no GitHub" src="https://img.shields.io/github/issues-raw/marquesantero/opendata?label=issues"></a>
+  <a href="https://github.com/marquesantero/opendata/actions/workflows/pages.yml"><img alt="Tests and deployment on main" src="https://img.shields.io/github/actions/workflow/status/marquesantero/opendata/pages.yml?branch=main&amp;label=CI&amp;logo=github"></a>
+  <a href="README.pt.md"><img alt="Courses in Portuguese and English" src="https://img.shields.io/badge/languages-PT%20%C2%B7%20EN-236b79"></a>
+  <a href="https://opendata.intentus.dev/#/en/lab"><img alt="Python and SQL lab" src="https://img.shields.io/badge/lab-Python%20%2B%20SQL-146859"></a>
+  <a href="LICENSE"><img alt="Code licensed under MIT" src="https://img.shields.io/badge/code-MIT-346590"></a>
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en"><img alt="Course material licensed under CC BY-NC-SA 4.0" src="https://img.shields.io/badge/content-CC%20BY--NC--SA%204.0-974628"></a>
+  <a href="https://github.com/marquesantero/opendata/issues"><img alt="Open GitHub issues" src="https://img.shields.io/github/issues-raw/marquesantero/opendata?label=issues"></a>
 </p>
 
 <p align="center">
-  <a href="https://opendata.intentus.dev/#/pt/home"><strong>Abrir o Open Data →</strong></a> &nbsp; · &nbsp;
-  <a href="https://opendata.intentus.dev/#/pt/courses">Cursos</a> &nbsp; · &nbsp;
-  <a href="https://opendata.intentus.dev/#/pt/courses/paths">Trilhas&nbsp;curtas</a> &nbsp; · &nbsp;
-  <a href="https://opendata.intentus.dev/#/pt/lab">Laboratório</a> &nbsp; · &nbsp;
-  <a href="https://opendata.intentus.dev/#/pt/library">Biblioteca</a>
+  <a href="https://opendata.intentus.dev/#/en/home"><strong>Open the platform →</strong></a> &nbsp; · &nbsp;
+  <a href="https://opendata.intentus.dev/#/en/courses">Courses</a> &nbsp; · &nbsp;
+  <a href="https://opendata.intentus.dev/#/en/courses/paths">Short&nbsp;paths</a> &nbsp; · &nbsp;
+  <a href="https://opendata.intentus.dev/#/en/lab">Lab</a> &nbsp; · &nbsp;
+  <a href="https://opendata.intentus.dev/#/en/library">Library</a>
 </p>
 
-O **Open Data** é uma plataforma gratuita para aprender a programar e trabalhar com dados. Você pode começar sem cadastro, escrever **Python e SQL no navegador** e ver o que muda quando altera uma regra ou um valor.
+**Open Data** offers free, hands-on courses in programming and data engineering. You can run **Python and SQL in your browser**, change a value or a rule, and see how it affects the result. No sign-up required.
 
-## Por onde começar?
+## Where should I start?
 
-Se você nunca programou, experimente a travessia de barco. Já entende como funcionam decisões e repetições? **Primeiros passos** é uma oficina curta. **Fundamentos** dá mais tempo para praticar, investigar erros e testar seus próprios programas.
+New to programming? Try the ferry challenge. If you already know how conditions and loops work, **First Steps** gives you a short introduction to Python. Choose **Python Fundamentals** if you want more practice writing, debugging, and testing your own programs.
 
 <table>
   <tr>
-    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/logic/2026.12"><img src=".github/readme/logic.png" width="160" alt="Lógica de programação e pensamento computacional"></a></td>
-    <td><a href="https://opendata.intentus.dev/#/pt/courses/logic/2026.12"><strong>Lógica de programação e pensamento computacional</strong></a><br>
-      Na fila há grupos de duas, cinco e três pessoas. O barco tem seis lugares e os grupos precisam ficar juntos. <a href="https://opendata.intentus.dev/#/pt/logic/2026.12/01.01">Quem embarca? →</a></td>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/en/courses/logic/2026.12"><img src=".github/readme/logic.png" width="160" alt="Programming Logic and Computational Thinking"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/en/courses/logic/2026.12"><strong>Programming Logic and Computational Thinking</strong></a><br>
+      Groups of two, five, and three are waiting for the last ferry. There are six seats, and each group has to travel together. <a href="https://opendata.intentus.dev/#/en/logic/2026.12/01.01">Who gets on board? →</a></td>
   </tr>
   <tr>
-    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/python-for-data/2026.12"><img src=".github/readme/python-for-data.png" width="160" alt="Primeiros passos com Python"></a></td>
-    <td><a href="https://opendata.intentus.dev/#/pt/courses/python-for-data/2026.12"><strong>Primeiros passos com Python</strong></a><br>
-      A Cesta do Bairro recebeu uma lista de doações com lotes repetidos. Quantas caixas cada equipe pode distribuir? <a href="https://opendata.intentus.dev/#/pt/python-for-data/2026.12/01.01">Some as primeiras entregas →</a></td>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/en/courses/python-for-data/2026.12"><img src=".github/readme/python-for-data.png" width="160" alt="First Steps with Python"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/en/courses/python-for-data/2026.12"><strong>First Steps with Python</strong></a><br>
+      Some deliveries appear twice in the Neighborhood Pantry’s records. How many boxes can each team hand out? <a href="https://opendata.intentus.dev/#/en/python-for-data/2026.12/01.01">Add up the first two deliveries →</a></td>
   </tr>
   <tr>
-    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/python-foundations/2026.12"><img src=".github/readme/python-foundations.png" width="160" alt="Python — Fundamentos da linguagem"></a></td>
-    <td><a href="https://opendata.intentus.dev/#/pt/courses/python-foundations/2026.12"><strong>Python — Fundamentos da linguagem</strong></a><br>
-      Da venda de passagens ao empréstimo de livros, aprenda a dividir um programa em funções e a testar suas regras. <a href="https://opendata.intentus.dev/#/pt/python-foundations/2026.12/01.01">Confira os bilhetes →</a></td>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/en/courses/python-foundations/2026.12"><img src=".github/readme/python-foundations.png" width="160" alt="Python Fundamentals"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/en/courses/python-foundations/2026.12"><strong>Python Fundamentals</strong></a><br>
+      Write and test functions that handle everything from ferry tickets to library loans. <a href="https://opendata.intentus.dev/#/en/python-foundations/2026.12/01.01">Check passengers’ tickets →</a></td>
   </tr>
   <tr>
-    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/applied-python-data/2026.12"><img src=".github/readme/applied-python-data.png" width="160" alt="Python para dados"></a></td>
-    <td><a href="https://opendata.intentus.dev/#/pt/courses/applied-python-data/2026.12"><strong>Python para dados</strong></a><br>
-      Faltaram bicicletas ou a estação perdeu o sinal? Cruze as leituras com as viagens em Python e SQL. <a href="https://opendata.intentus.dev/#/pt/applied-python-data/2026.12/01.01">Investigue a primeira estação →</a></td>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/en/courses/applied-python-data/2026.12"><img src=".github/readme/applied-python-data.png" width="160" alt="Python for Data"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/en/courses/applied-python-data/2026.12"><strong>Python for Data</strong></a><br>
+      Did the station run out of bikes or lose its connection? Use Python and SQL to compare sensor readings with trip records. <a href="https://opendata.intentus.dev/#/en/applied-python-data/2026.12/01.01">Check the first station →</a></td>
   </tr>
   <tr>
-    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/data-engineering/2026.12"><img src=".github/readme/data-engineering.png" width="160" alt="Engenharia de Dados"></a></td>
-    <td><a href="https://opendata.intentus.dev/#/pt/courses/data-engineering/2026.12"><strong>Engenharia de Dados</strong></a><br>
-      Acompanhe os pedidos da loja Farol desde a chegada dos arquivos até a entrega de um produto de dados que outra equipe consiga operar. <a href="https://opendata.intentus.dev/#/pt/data-engineering/2026.12/01.01">Compare dois pedidos →</a></td>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/en/courses/data-engineering/2026.12"><img src=".github/readme/data-engineering.png" width="160" alt="Data Engineering"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/en/courses/data-engineering/2026.12"><strong>Data Engineering</strong></a><br>
+      Turn the Farol store’s raw sales files into a data product another team can run. <a href="https://opendata.intentus.dev/#/en/data-engineering/2026.12/01.01">Compare two orders →</a></td>
   </tr>
 </table>
 
-O portal não salva o progresso de visitantes. Antes de sair, guarde o link da aula e baixe seus arquivos. O portal também está disponível no [GitHub Pages](https://marquesantero.github.io/opendata/#/pt/home).
+Guest progress isn’t saved. Bookmark your lesson and download any files you want to keep before you leave. You can also study on [GitHub Pages](https://marquesantero.github.io/opendata/#/en/home).
 
-## Uma estação sem bicicletas ou sem sinal?
+## No bikes or no signal?
 
-Um sensor deveria informar quantas bicicletas havia na estação em quatro momentos do dia. Recebemos `[2, 0, None, 1]`. **Quantas vezes temos certeza de que a estação estava vazia?**
+A sensor was supposed to report how many bikes were at the station four times today. The readings were `[2, 0, None, 1]`. **How many times do we know for sure that the station was empty?**
 
-[![Exemplo de Python no Open Data. O programa conta quantas vezes o zero aparece nas leituras e imprime 1.](.github/readme/practice-pt.png)](https://opendata.intentus.dev/#/pt/home)
+[![Python example on Open Data. The program counts the zeros in the readings and prints 1.](.github/readme/practice-en.png)](https://opendata.intentus.dev/#/en/home)
 
-[Abra a página inicial](https://opendata.intentus.dev/#/pt/home) e procure **Teste no navegador**. Execute o exemplo em Python. Depois, troque `None` por `0` e execute de novo.
+On the [home page](https://opendata.intentus.dev/#/en/home), find **Try it in your browser**. Run the Python example, replace `None` with `0`, and run it again.
 
 <details>
-<summary><strong>Por que a contagem mudou?</strong></summary>
+<summary><strong>Why did the count change?</strong></summary>
 
-O programa encontra **uma** leitura igual a zero. Na terceira posição, `None` indica que falta uma leitura. A estação poderia estar vazia ou cheia naquele momento.
+The first run finds **one** zero. The third reading, `None`, means the sensor didn’t report a number. The station could have been empty or full at the time.
 
-Depois da troca, o programa conta **duas** leituras iguais a zero. Se esse número orientasse a reposição de bicicletas, a equipe poderia mandar um caminhão para uma estação que já tinha bicicletas.
+After the edit, the program counts **two** zeros. If the dispatch team used that count to decide where to send more bikes, a truck might make an unnecessary trip.
 
 </details>
 
-## Já trabalha com dados?
+## Already work with data?
 
-- [**O lote que chegou duas vezes**](https://opendata.intentus.dev/#/pt/data-engineering/2026.12/P05) · Um parceiro reenviou dois lotes de pagamentos. Como impedir que uma cobrança cancelada volte a aparecer no saldo?
-- [**O alerta das 8h17**](https://opendata.intentus.dev/#/pt/data-engineering/2026.12/08.06) · Todos os jobs terminaram sem erro, mas o painel mostra 12% menos pedidos. O que você verifica primeiro?
-- [**Um job interrompido**](https://opendata.intentus.dev/#/pt/data-engineering/2026.12/P07) · A publicação ficou sem confirmação. Simule uma falha antes da gravação e outra logo depois. Como decidir se é seguro repetir a carga?
+- [**The batch that arrived twice**](https://opendata.intentus.dev/#/en/data-engineering/2026.12/P05) · A partner sent two payment batches again. How do you keep a canceled charge from reappearing on the balance?
+- [**The 8:17 a.m. alert**](https://opendata.intentus.dev/#/en/data-engineering/2026.12/08.06) · Every job succeeded, yet the dashboard shows 12% fewer orders. What do you check first?
+- [**An interrupted job**](https://opendata.intentus.dev/#/en/data-engineering/2026.12/P07) · The job never received confirmation that the data was published. Simulate a crash just before and just after the write. How do you decide whether to retry?
 
 <details>
-<summary><strong>Quero reproduzir as falhas na minha máquina</strong></summary>
+<summary><strong>Reproduce failures on your own machine</strong></summary>
 
-- [Kit leve](docs/field/light/PT.md) · Confira cobranças repetidas com Python e SQLite, sem instalar serviços.
-- [Giro](docs/field/PT.md) · Compare as viagens com o extrato bancário. No laboratório opcional, simule a queda de um servidor com NATS, Dagster e PostgreSQL.
-- [Porto](docs/field/porto/PT.md) · Interrompa e retome um pipeline com Kafka, Airflow, Spark e SeaweedFS, que oferece uma API compatível com S3. A etapa de Kubernetes é opcional.
+- [Lightweight kit](docs/field/light/EN.md) · Check for duplicate charges using Python and SQLite. No services to install.
+- [Giro](docs/field/EN.md) · Reconcile trip records with a bank statement. In the optional cluster lab, take a server offline and see how NATS, Dagster, and PostgreSQL handle the failure.
+- [Porto](docs/field/porto/EN.md) · Stop and restart a pipeline built with Kafka, Airflow, Spark, and the S3-compatible API in SeaweedFS. The Kubernetes exercise is optional.
 
 </details>
 
-## Como contribuir
+## Contributing
 
-Se uma explicação ficou confusa ou um exercício deu um resultado inesperado, [conte o que aconteceu](https://github.com/marquesantero/opendata/issues/new?template=report.md). Inclua o link da aula e o passo em que surgiu a dúvida.
+If an explanation left you puzzled or an exercise gave an unexpected result, [tell us what happened](https://github.com/marquesantero/opendata/issues/new?template=report.md). Include the lesson link and the step where you got stuck.
 
-Para propor uma aula ou um curso, consulte o [guia de contribuição](CONTRIBUTING.md), o [guia editorial](docs/guia-editorial.md) e o [exemplo de atividade interativa](tools/courses/README.md).
+To propose a lesson or course, see the [contribution guide](CONTRIBUTING.md), [editorial guidelines](docs/guia-editorial.md), and [interactive exercise walkthrough](tools/courses/README.md). Some contributor guides are in Portuguese.
 
 <details>
-<summary><strong>Rodar o portal e os testes localmente</strong></summary>
+<summary><strong>Run the portal and tests locally</strong></summary>
 
-Com Python 3.10+, Node.js 22 e Make instalados, rode o comando abaixo na raiz do repositório. Depois, abra a [prévia local](http://127.0.0.1:19487/).
+With Python 3.10+, Node.js 22, and Make installed, run the following command from the repository root. Then open the [local preview](http://127.0.0.1:19487/).
 
 ```sh
 make course-preview
 ```
 
-Reinicie a prévia depois de editar as aulas. Para validar o material, execute `make check`. Para os testes no navegador, rode `make setup` uma vez e depois `make course-check`.
+Restart the preview after editing lessons. Run `make check` to validate course materials. For browser tests, run `make setup` once, then `make course-check`.
 
-Para atualizar as capas, os números do catálogo e as capturas de tela, execute `node tools/sql-web/readme-art.mjs` após o setup. O [piloto de contas](tools/architecture/README.md) tem uma prévia separada com dados fictícios, disponível com `make preview`.
+After setup, run `node tools/sql-web/readme-art.mjs` to refresh the banners, catalog counts, and screenshots. The [account pilot](tools/architecture/README.md) has a separate preview with fictional users. Start it with `make preview`.
 
-[Arquitetura](ARQUITETURA.md) · [Operação e custos](OPERACAO.md) · [Roadmap](ROADMAP.md) · [Segurança](SECURITY.md)
+[Architecture](ARQUITETURA.md) · [Operations and costs](OPERACAO.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
 
 </details>
 
 ---
 
-**Licenças** · O código, inclusive o dos exemplos, usa a licença [MIT](LICENSE). O material didático original segue a [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Materiais de terceiros mantêm suas próprias licenças.
+**Licensing** · Software and code examples use the [MIT license](LICENSE). Original course materials are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.en). Third-party materials retain their own terms.

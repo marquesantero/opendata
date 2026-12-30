@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "06.01-1",
+    "hint": {
+      "pt": "Localize `t0` no programa. As cópias já estavam prontas nesse momento? Para medir cada etapa, subtraia o horário de início do horário de término.",
+      "en": "Find `t0` in the program. Had it already made the copies by then? To time each stage, subtract its start time from its end time."
+    },
+    "starter": {
+      "pt": "import csv, io, time\nfrom pathlib import Path\nfrom decimal import Decimal\n\ndef now():\n    return time.perf_counter() * 1000\n\ndef generate(copies):\n    with open(\"orders.csv\", newline=\"\") as source:\n        base = list(csv.DictReader(source))\n    with open(\"input.csv\", \"w\", newline=\"\") as f:\n        out = csv.DictWriter(f, fieldnames=list(base[0]))\n        out.writeheader()\n        for n in range(copies):\n            for row in base:\n                out.writerow(dict(row, order_id=f\"{n}-{row['order_id']}\"))\n\ncopies = 200\ngenerate(copies)\nt0 = now()\nraw = Path(\"input.csv\").read_bytes()\nrows = list(csv.DictReader(io.StringIO(raw.decode())))\nt1 = now()\nvalid = [r for r in rows if r[\"canceled\"] == \"0\"]\ntotal = sum(Decimal(r[\"amount\"]) for r in valid)\nt2 = now()\nPath(\"total.txt\").write_text(str(total))\nt3 = now()\nprint(len(rows), \"rows\", len(raw), \"bytes\")\nprint(\"read / compute / write (ms)\")\nprint([round(b-a, 3) for a, b in [(t0,t1),(t1,t2),(t2,t3)]])\nprint(\"total\", total)",
+      "en": "import csv, io, time\nfrom pathlib import Path\nfrom decimal import Decimal\n\ndef now():\n    return time.perf_counter() * 1000\n\ndef generate(copies):\n    with open(\"orders.csv\", newline=\"\") as source:\n        base = list(csv.DictReader(source))\n    with open(\"input.csv\", \"w\", newline=\"\") as f:\n        out = csv.DictWriter(f, fieldnames=list(base[0]))\n        out.writeheader()\n        for n in range(copies):\n            for row in base:\n                out.writerow(dict(row, order_id=f\"{n}-{row['order_id']}\"))\n\ncopies = 200\ngenerate(copies)\nt0 = now()\nraw = Path(\"input.csv\").read_bytes()\nrows = list(csv.DictReader(io.StringIO(raw.decode())))\nt1 = now()\nvalid = [r for r in rows if r[\"canceled\"] == \"0\"]\ntotal = sum(Decimal(r[\"amount\"]) for r in valid)\nt2 = now()\nPath(\"total.txt\").write_text(str(total))\nt3 = now()\nprint(len(rows), \"rows\", len(raw), \"bytes\")\nprint(\"read / compute / write (ms)\")\nprint([round(b-a, 3) for a, b in [(t0,t1),(t1,t2),(t2,t3)]])\nprint(\"total\", total)"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "06.01-2",
+    "hint": {
+      "pt": "O tamanho impresso é o do objeto rows. O gerador ainda depende das oito linhas de base.",
+      "en": "The size shown is for the rows object. The generator still needs the eight base records."
+    },
+    "starter": {
+      "pt": "import csv, time, sys\nfrom decimal import Decimal\n\ndef measure(materialize):\n    start = time.perf_counter()\n    with open(\"orders.csv\") as f:\n        base = list(csv.DictReader(f))\n    stream = (dict(r, order_id=f\"{n}-{r['order_id']}\")\n              for n in range(500) for r in base)\n    rows = list(stream) if materialize else stream\n    total = sum(Decimal(r[\"amount\"]) for r in rows\n                if r[\"canceled\"] == \"0\")\n    ms = (time.perf_counter()-start)*1000\n    print(\"list\" if materialize else \"generator\",\n          round(ms, 2), \"ms\", sys.getsizeof(rows), \"B\", total)\n    return total\n\na = measure(True)\nb = measure(False)",
+      "en": "import csv, time, sys\nfrom decimal import Decimal\n\ndef measure(materialize):\n    start = time.perf_counter()\n    with open(\"orders.csv\") as f:\n        base = list(csv.DictReader(f))\n    stream = (dict(r, order_id=f\"{n}-{r['order_id']}\")\n              for n in range(500) for r in base)\n    rows = list(stream) if materialize else stream\n    total = sum(Decimal(r[\"amount\"]) for r in rows\n                if r[\"canceled\"] == \"0\")\n    ms = (time.perf_counter()-start)*1000\n    print(\"list\" if materialize else \"generator\",\n          round(ms, 2), \"ms\", sys.getsizeof(rows), \"B\", total)\n    return total\n\na = measure(True)\nb = measure(False)"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "06.01-3",
+    "hint": {
+      "pt": "Comece com a amostra pequena. Depois aumente o volume e repita algumas vezes.",
+      "en": "Start small. Then increase the volume and repeat a few times."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "06.01-4",
+    "hint": {
+      "pt": "Mude uma coisa por vez. O trecho acelerado passa a durar a metade.",
+      "en": "Change one factor at a time. The accelerated phase takes half as long."
+    }
+  }
+}

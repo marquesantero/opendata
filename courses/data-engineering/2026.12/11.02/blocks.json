@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "11.02-1",
+    "hint": {
+      "pt": "Um dia tem 86.400 segundos. Durante o pico, some apenas 200 eventos extras por segundo à base. Um GB decimal tem um bilhão de bytes.",
+      "en": "A day has 86,400 seconds. Add only the extra 200 events per second during the burst. One decimal GB is a billion bytes."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "11.02-2",
+    "hint": {
+      "pt": "Com capacidade de 200 eventos por segundo, compare o que entra e o que sai em um segundo de pico. Repita a conta depois das 10h10. Quando a diferença muda de sinal, o que acontece com a fila?",
+      "en": "With capacity for 200 events per second, compare arrivals and departures during one second of the burst. Repeat after 10:10 a.m. What happens to the queue when the difference changes sign?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "11.02-3",
+    "hint": {
+      "pt": "Os próximos eventos ficam atrás do seu. Para a espera individual, divida a fila pela capacidade total. Para esvaziar a fila, desconte o fluxo que continua entrando.",
+      "en": "New arrivals join behind you. For individual wait divide backlog by full capacity. For drainage subtract ongoing arrivals from service capacity."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "11.02-4",
+    "hint": {
+      "pt": "Use o maior valor entre zero e a fila calculada. Passe o saldo do primeiro intervalo como initial no segundo.",
+      "en": "Take the larger of zero and the computed backlog. Pass the first interval’s result as initial for the second."
+    },
+    "starter": {
+      "pt": "def backlog(incoming, capacity, seconds, initial=0):\n    return initial + (incoming - capacity) * seconds\n\npeak = backlog(300, 200, 600)\nprint(peak)\nprint(backlog(100, 200, 600, peak))\nprint(backlog(100,200,601,peak))",
+      "en": "def backlog(incoming, capacity, seconds, initial=0):\n    return initial + (incoming - capacity) * seconds\n\npeak = backlog(300, 200, 600)\nprint(peak)\nprint(backlog(100, 200, 600, peak))\nprint(backlog(100,200,601,peak))"
+    },
+    "solution": {
+      "pt": "def backlog(incoming, capacity, seconds, initial=0):\n    return max(0, initial + (incoming - capacity) * seconds)\n\npeak = backlog(300, 200, 600)\nprint(peak)\nprint(backlog(100, 200, 600, peak))\nprint(backlog(100,200,601,peak))",
+      "en": "def backlog(incoming, capacity, seconds, initial=0):\n    return max(0, initial + (incoming - capacity) * seconds)\n\npeak = backlog(300, 200, 600)\nprint(peak)\nprint(backlog(100, 200, 600, peak))\nprint(backlog(100,200,601,peak))"
+    }
+  }
+}

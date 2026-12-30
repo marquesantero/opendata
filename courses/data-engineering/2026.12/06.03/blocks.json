@@ -1,0 +1,38 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "06.03-1",
+    "hint": {
+      "pt": "Neste exercício a loja 007 ficou em A. A loja 7 ficou em B.",
+      "en": "Store 007 belongs to A. Store 7 belongs to B."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "06.03-2",
+    "hint": {
+      "pt": "Conte 64 bytes por pedido movido e 32 bytes por linha de cadastro enviada.",
+      "en": "Count 64 bytes per moved order and 32 bytes per transmitted directory row."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "06.03-3",
+    "hint": {
+      "pt": "Converta os 32 KiB em bytes multiplicando por 1.024. A cópia inteira precisa caber em cada worker. Quanto sobra em um deles depois de carregar 256 lojas?",
+      "en": "Multiply 32 KiB by 1,024 to get bytes. Each worker needs room for a full copy. How much space does one worker have left after loading 256 stores?"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "06.03-4",
+    "hint": {
+      "pt": "O JOIN precisa de uma única linha de cadastro por código.",
+      "en": "The join needs one directory row per store code."
+    },
+    "starter": {
+      "pt": "WITH dim(store_id, name) AS (\n  VALUES ('007', 'Centro'), ('7', 'Praia')\n)\nSELECT o.store_id, d.name, COUNT(*) AS n, SUM(o.amount) AS sales\nFROM orders o JOIN dim d USING (store_id)\nWHERE canceled=0 GROUP BY o.store_id, d.name\nORDER BY o.store_id;",
+      "en": "WITH dim(store_id, name) AS (\n  VALUES ('007', 'Downtown'), ('7', 'Beach')\n)\nSELECT o.store_id, d.name, COUNT(*) AS n, SUM(o.amount) AS sales\nFROM orders o JOIN dim d USING (store_id)\nWHERE canceled=0 GROUP BY o.store_id, d.name\nORDER BY o.store_id;"
+    }
+  }
+}

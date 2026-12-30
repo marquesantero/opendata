@@ -145,7 +145,7 @@ def second_device(ids):
     with ThreadingHTTPServer((HOST,19378),PrivatePage) as server:
         server.assets=build(expected)
         server.timeout=1
-        print('Second device · first approved identity · http://127.0.0.1:19378/navegacao.html#/pt/learning',flush=True)
+        print('Second device · first approved identity · http://127.0.0.1:19378/index.html#/pt/learning',flush=True)
         try:
             while time.time()<end:
                 server.handle_request()

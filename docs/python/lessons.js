@@ -34,7 +34,7 @@ with open("orders.csv", encoding="utf-8", newline="") as f:
 import re
 
 def cents(text):
-    if not re.fullmatch(r"[0-9]{1,12}(?:\.[0-9]{1,2})?", text):
+    if not re.fullmatch(r"[0-9]{1,12}(?:[.][0-9]{1,2})?", text):
         raise ValueError("amount")
     return int(Decimal(text) * 100)`
  const validate=`import csv
@@ -103,6 +103,11 @@ with tempfile.TemporaryDirectory() as tmp:
     probe.write_text("\\n".join([lines[0],lines[1].replace("120.00","?"),lines[1],lines[1].replace("120.00","1.00")]))
     ok,bad=validate(probe)
     assert ok==a[:1] and len(bad)==2, "?, 120.00, 1.00 → 12000"
+    for price in ["1e2", "12,50", "1234567890123"]:
+        row = lines[1].replace("120.00", '"' + price + '"')
+        probe.write_text("\\n".join([lines[0], row, lines[1]]))
+        ok,bad = validate(probe)
+        assert ok==a[:1] and bad==[{"line":2,"reason":"amount"}], price
 assert [len(group) for group in validate("${invalid}")]==[6,2], "${invalid} → 6 + 2"`
  const checkFiles=`
 expected_files=validate(sys.argv[1])
@@ -353,12 +358,13 @@ for price in ["12.50", "?", "12.505", "0"]:
     except ValueError as err:
         print(price, err)`,
  `assert cents("0.29")==29 and cents("0")==0
-for bad in ["?", "-1", "NaN", "1.001"]:
+assert cents("12.5")==1250 and cents("999999999999.99")==99999999999999
+for bad in ["?", "-1", "NaN", "1.001", "1e2", "12,50", "1234567890123"]:
     try: cents(bad)
     except ValueError: continue
     raise AssertionError(bad)`,
  'Rode o exemplo original. Verifique se os valores com três casas e caracteres inválidos são recusados.|Run the original example. Check that excess precision and invalid characters are rejected.',
- {explain:L('<code>re.fullmatch</code> testa o texto inteiro. <code>[0-9]</code> aceita um dígito. As chaves definem quantas repetições cabem. O bloco <code>except</code> captura só o erro previsto. A próxima volta do laço ainda acontece.|<code>re.fullmatch</code> checks the whole string. <code>[0-9]</code> matches one digit. Braces specify a repeat count. <code>except</code> catches the expected error so the loop continues.')}),
+ {explain:L('<code>re.fullmatch</code> testa o texto inteiro. <code>[0-9]</code> aceita um dígito. As chaves definem quantas repetições cabem. O padrão <code>[.]</code> exige um ponto. Sem os colchetes, o ponto também aceitaria a vírgula de <code>12,50</code> ou a letra de <code>1e2</code>. O bloco <code>except</code> captura só o erro previsto. A próxima volta do laço ainda acontece.|<code>re.fullmatch</code> checks the whole string. <code>[0-9]</code> matches one digit. Braces specify a repeat count. The pattern <code>[.]</code> matches a literal period. A bare dot would also match the comma in <code>12,50</code> or the letter in <code>1e2</code>. <code>except</code> catches the expected error so the loop continues.')}),
  step('Saída|Output','Duas linhas com defeito. E as outras seis?|Two bad rows. What about the other six?',
  'Abra a prévia de <code>falhas.csv</code>. Há uma data impossível e um preço inválido. Antes de rodar, localize os dois problemas. Depois abra o JSON produzido e verifique os pedidos preservados.|Preview <code>invalid.csv</code>. Find an impossible date and an invalid amount before running. Then open the generated JSON to inspect the surviving orders.',
  parseCSV,

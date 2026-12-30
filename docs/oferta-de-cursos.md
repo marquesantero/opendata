@@ -90,7 +90,7 @@ As seis trilhas curtas atuais continuam disponíveis como atalhos por assunto. U
 
 ## O que precisa mudar por dentro
 
-A matrícula no [modelo acadêmico](../ARQUITETURA.md) já distingue aluno, curso e edição. A [grade](grade/edition.js), o [registro local](grade/notebook.js), a [retomada](grade/learning.js) e o [backup](progress.js) estão orientados à edição de Engenharia de Dados. O [piloto de contas](../tools/architecture/sql-connect/README.md) tem escopo restrito.
+O [motor de progresso](../framework/progress.mjs) distingue conta, curso e edição. O [piloto de contas](../tools/architecture/sql-connect/README.md) sincroniza os cinco cursos da edição 2026.12. A mesma conta pode retomar cada curso em outro aparelho, inclusive em outro idioma. Arquivos e rascunhos ficam no navegador de origem.
 
 - Dar a cada curso um identificador estável, uma edição, conteúdo nos dois idiomas, unidades, critérios e materiais. O nome traduzido pode mudar sem apagar histórico.
 - Separar as preferências do perfil das informações de cada matrícula. Associar progresso, verificações, revisões, rascunhos e posição ao aluno, curso e edição. Uma unidade como 01.01 pode existir em dois cursos.

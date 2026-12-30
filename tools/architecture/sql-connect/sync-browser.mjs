@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-const base='http://127.0.0.1:19376/navegacao.html?manual#/'
+const base='http://127.0.0.1:19376/index.html?manual#/'
 export async function verifySync(browser) {
   const devices=[],errors=[]
   let writes=0, reads=0, profileReads=0, profileWrites=0
@@ -25,7 +25,7 @@ export async function verifySync(browser) {
       if (target.pathname.endsWith(':commit')){
         writes++
         const {writes:[op]}=req.postDataJSON()
-        assert.deepEqual(Object.keys(op.update.fields).sort(),['areas','catalogVersion','generation','revision','schemaVersion'])
+        assert.deepEqual(Object.keys(op.update.fields).sort(),['areas','catalogVersion','continuation','courses','generation','revision','schemaVersion'])
         assert.equal(Object.keys(op.update.fields.areas.mapValue.fields).length,12)
         assert.ok(op.currentDocument.updateTime || op.currentDocument.exists===false)
       }
@@ -49,8 +49,8 @@ export async function verifySync(browser) {
       try {await panel.locator('.sync-status').filter({hasText:expected}).waitFor()}
       catch(e){console.log('Sync status',await panel.innerText());throw e}
     }
-    const mark=(id,stage)=>page.evaluate(([id,stage])=>Learning.book.mark(id,stage),[id,stage])
-    const units=()=>page.evaluate(()=>Learning.book?.snapshot().units??null)
+    const mark=(id,stage)=>page.evaluate(([id,stage])=>pilotTest.book.mark(id,stage),[id,stage])
+    const units=()=>page.evaluate(()=>pilotTest.book?.snapshot().units??null)
     const later=()=>page.evaluate(()=>{const before=Date.now;Date.now=()=>before()+901000})
     return {page,panel,login,leave,sync,study,mark,units,later}
   }
@@ -85,7 +85,7 @@ export async function verifySync(browser) {
     assert.deepEqual(operations(),[1,1,1,1])
     await b.login();await b.sync(/Progress synced/)
     assert.deepEqual(operations(),[2,1,2,1])
-    assert.equal(await b.page.evaluate(()=>Learning.book.appearance().nickname),'Brisa')
+    assert.equal(await b.page.evaluate(()=>pilotTest.book.appearance().nickname),'Brisa')
     console.log('Combined requests OK · guest 0, profile edit + sync 2 reads/2 writes, repeat blocked, second browser +2 reads only')
     if(process.env.ODA_SNAPSHOT) await b.panel.screenshot({path:process.env.ODA_SNAPSHOT+"/desktop-account.png"})
     assert.deepEqual(await b.units(),{'01.01':3})
@@ -106,7 +106,7 @@ export async function verifySync(browser) {
     assert.deepEqual(await a.units(),await b.units())
     assert.equal(writes,4)
     await a.page.evaluate(()=>sessionStorage.setItem('open-data.sql.v1.01.01','private-example'))
-    const backup=await a.page.evaluate(()=>Progress.backup())
+    const backup=await a.page.evaluate(()=>pilotTest.backup())
     assert.deepEqual(Object.keys(backup).sort(),['format','study'])
     assert.deepEqual(backup.study.units,await a.units())
     await a.leave()

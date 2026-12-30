@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "09.02-1",
+    "hint": {
+      "pt": "Uma conta de serviço representa um programa. Ela também precisa de permissões específicas e de uma equipe responsável.",
+      "en": "A service identity represents a program. It also needs explicit permissions and an accountable team."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "09.02-2",
+    "hint": {
+      "pt": "Faça duas verificações. A fila de Centro ainda mostra algum pedido de Praia? Para os pedidos de Centro, quais colunas a equipe consegue abrir?",
+      "en": "Check two things. Does the Downtown queue still show any Beach orders? For Downtown orders, which columns can the team open?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "09.02-3",
+    "hint": {
+      "pt": "A solicitação sozinha não libera nada. O intervalo inclui 9h e termina antes das 11h.",
+      "en": "A request alone grants nothing. The interval includes 09:00 and excludes 11:00."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "09.02-4",
+    "hint": {
+      "pt": "O último símbolo de comparação precisa excluir 11. As três condições ligadas por and devem ser verdadeiras.",
+      "en": "The last comparison must exclude 11. All conditions joined by and must hold."
+    },
+    "starter": {
+      "pt": "def can_read(hour, active, approved):\n    return active and approved and 9 <= hour <= 11\n\nfor hour in [8, 9, 10, 11]:\n    print(hour, can_read(hour, True, True))",
+      "en": "def can_read(hour, active, approved):\n    return active and approved and 9 <= hour <= 11\n\nfor hour in [8, 9, 10, 11]:\n    print(hour, can_read(hour, True, True))"
+    },
+    "solution": {
+      "pt": "def can_read(hour, active, approved):\n    return active and approved and 9 <= hour < 11\n\nfor hour in [8, 9, 10, 11]:\n    print(hour, can_read(hour, True, True))",
+      "en": "def can_read(hour, active, approved):\n    return active and approved and 9 <= hour < 11\n\nfor hour in [8, 9, 10, 11]:\n    print(hour, can_read(hour, True, True))"
+    }
+  }
+}

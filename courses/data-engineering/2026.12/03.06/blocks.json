@@ -1,0 +1,58 @@
+{
+  "rollback": {
+    "type": "query",
+    "test": "03.06-1",
+    "hint": {
+      "pt": "Anote o saldo e conte os lançamentos antes e depois do `ROLLBACK`. Se só o saldo voltasse ao valor inicial, que vestígio do depósito sobraria?",
+      "en": "Record the balance and count the ledger entries before and after `ROLLBACK`. If only the balance returned to its original value, what trace of the deposit would remain?"
+    },
+    "starter": {
+      "pt": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nROLLBACK;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;",
+      "en": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nROLLBACK;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;"
+    }
+  },
+  "commit": {
+    "type": "query",
+    "test": "03.06-2",
+    "hint": {
+      "pt": "Use COMMIT antes de consultar o saldo.",
+      "en": "Use COMMIT before reading the balance."
+    },
+    "starter": {
+      "pt": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nROLLBACK;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;",
+      "en": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nROLLBACK;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;"
+    },
+    "answer": {
+      "pt": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nCOMMIT;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;",
+      "en": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nCOMMIT;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;"
+    }
+  },
+  "sessions": {
+    "type": "query",
+    "test": "03.06-3",
+    "hint": {
+      "pt": "Reinicie as sessões para começar outra vez. Na leitura de B antes do COMMIT, procure 630 e nenhum lançamento.",
+      "en": "Reset both sessions to start over. In B before the commit, look for 630 and no entries."
+    },
+    "starter": {
+      "pt": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;",
+      "en": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;"
+    }
+  },
+  "constraint": {
+    "type": "query",
+    "test": "03.06-4",
+    "hint": {
+      "pt": "Troque apenas o primeiro valor em VALUES (1, 40). O saldo inicial já inclui o lançamento antigo.",
+      "en": "Change only the first value in VALUES (1, 40). The starting balance already includes the old entry."
+    },
+    "starter": {
+      "pt": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nCOMMIT;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;",
+      "en": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (1, 40);\nCOMMIT;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;"
+    },
+    "answer": {
+      "pt": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (2, 40);\nCOMMIT;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;",
+      "en": "BEGIN;\nUPDATE account SET balance = balance + 40 WHERE id = 1;\nINSERT INTO ledger VALUES (2, 40);\nCOMMIT;\nSELECT balance, (SELECT COUNT(*) FROM ledger) AS entries\nFROM account WHERE id = 1;"
+    }
+  }
+}

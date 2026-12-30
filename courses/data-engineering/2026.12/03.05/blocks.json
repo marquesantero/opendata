@@ -1,0 +1,54 @@
+{
+  "refund": {
+    "type": "query",
+    "test": "03.05-1",
+    "hint": {
+      "pt": "Procure o evento E09 na tabela payments.",
+      "en": "Look for E09 in payments."
+    },
+    "starter": {
+      "pt": "WITH refunds AS (\n  SELECT * FROM payments WHERE amount < 0\n)\nSELECT order_id, posted_on, amount\nFROM refunds ORDER BY posted_on, event_id;",
+      "en": "WITH refunds AS (\n  SELECT * FROM payments WHERE amount < 0\n)\nSELECT order_id, posted_on, amount\nFROM refunds ORDER BY posted_on, event_id;"
+    }
+  },
+  "balance": {
+    "type": "query",
+    "test": "03.05-2",
+    "hint": {
+      "pt": "Após E02, E04 e E05, os saldos são 200, 350 e 440. O estorno reduz 650 para 630.",
+      "en": "Balances after E02, E04 and E05 are 200, 350 and 440. The refund takes 650 down to 630."
+    },
+    "starter": {
+      "pt": "WITH movements AS (\n  SELECT event_id, posted_on, amount,\n         SUM(amount) OVER (\n           ORDER BY posted_on, event_id\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS balance\n  FROM payments\n)\nSELECT event_id, balance\nFROM movements\nORDER BY posted_on, event_id;",
+      "en": "WITH movements AS (\n  SELECT event_id, posted_on, amount,\n         SUM(amount) OVER (\n           ORDER BY posted_on, event_id\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS balance\n  FROM payments\n)\nSELECT event_id, balance\nFROM movements\nORDER BY posted_on, event_id;"
+    }
+  },
+  "ties": {
+    "type": "query",
+    "test": "03.05-3",
+    "hint": {
+      "pt": "Se dois lançamentos têm a mesma data, qual deles vem primeiro? Mesmo que duas execuções coincidam, procure uma segunda coluna que defina a ordem dentro daquele dia.",
+      "en": "When two entries share a date, which one comes first? Even if two runs agree, look for a second column that fixes the order within that day."
+    },
+    "starter": {
+      "pt": "WITH movements AS (\n  SELECT event_id, posted_on, amount,\n         SUM(amount) OVER (\n           ORDER BY posted_on\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS balance\n  FROM payments\n)\nSELECT event_id, balance\nFROM movements\nORDER BY posted_on, event_id;",
+      "en": "WITH movements AS (\n  SELECT event_id, posted_on, amount,\n         SUM(amount) OVER (\n           ORDER BY posted_on\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS balance\n  FROM payments\n)\nSELECT event_id, balance\nFROM movements\nORDER BY posted_on, event_id;"
+    },
+    "answer": {
+      "pt": "WITH movements AS (\n  SELECT event_id, posted_on, amount,\n         SUM(amount) OVER (\n           ORDER BY posted_on, event_id\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS balance\n  FROM payments\n)\nSELECT event_id, balance\nFROM movements\nORDER BY posted_on, event_id;",
+      "en": "WITH movements AS (\n  SELECT event_id, posted_on, amount,\n         SUM(amount) OVER (\n           ORDER BY posted_on, event_id\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS balance\n  FROM payments\n)\nSELECT event_id, balance\nFROM movements\nORDER BY posted_on, event_id;"
+    }
+  },
+  "change": {
+    "type": "query",
+    "test": "03.05-4",
+    "hint": {
+      "pt": "O terceiro argumento de LAG fornece um valor para quando não existe linha anterior.",
+      "en": "LAG’s third argument supplies a default when there is no preceding row."
+    },
+    "starter": {
+      "pt": "WITH movements AS (\n  SELECT event_id, posted_on, amount,\n         SUM(amount) OVER (\n           ORDER BY posted_on, event_id\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS balance\n  FROM payments\n)\nSELECT event_id, balance,\n       balance - LAG(balance, 1, 0) OVER (\n         ORDER BY posted_on, event_id\n       ) AS change_cost\nFROM movements\nORDER BY posted_on, event_id;",
+      "en": "WITH movements AS (\n  SELECT event_id, posted_on, amount,\n         SUM(amount) OVER (\n           ORDER BY posted_on, event_id\n           ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW\n         ) AS balance\n  FROM payments\n)\nSELECT event_id, balance,\n       balance - LAG(balance, 1, 0) OVER (\n         ORDER BY posted_on, event_id\n       ) AS change_cost\nFROM movements\nORDER BY posted_on, event_id;"
+    }
+  }
+}

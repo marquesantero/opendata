@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "09.05-1",
+    "hint": {
+      "pt": "Confira a exportação. O campo que ficou escondido na tela ainda está no arquivo? Confira quais colunas a consulta selecionou para exportar.",
+      "en": "Check the export. Is the field hidden on screen still in the file? Look at which columns the query selected for export."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "09.05-2",
+    "hint": {
+      "pt": "O evento inicial é o encerramento. No instante em que se completam 30 dias, as cópias de trabalho saem de uso.",
+      "en": "Start at case closure. Working copies leave service when 30 full days have elapsed."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "09.05-3",
+    "hint": {
+      "pt": "O registro de descartes deve acompanhar a restauração. Uma exceção restrita não libera outras cópias.",
+      "en": "Use the deletion ledger during restoration. A narrow exception does not authorize other copies."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "09.05-4",
+    "hint": {
+      "pt": "timedelta soma uma duração à data. O dia do encerramento é o dia zero.",
+      "en": "timedelta adds a duration. The closure date is day zero."
+    },
+    "starter": {
+      "pt": "from datetime import date, timedelta\n\ndef expires(closed):\n    return closed + timedelta(days=28)\n\nclosed = date(2026, 2, 9)\nprint(expires(closed))",
+      "en": "from datetime import date, timedelta\n\ndef expires(closed):\n    return closed + timedelta(days=28)\n\nclosed = date(2026, 2, 9)\nprint(expires(closed))"
+    },
+    "solution": {
+      "pt": "from datetime import date, timedelta\n\ndef expires(closed):\n    return closed + timedelta(days=30)\n\nclosed = date(2026, 2, 9)\nprint(expires(closed))",
+      "en": "from datetime import date, timedelta\n\ndef expires(closed):\n    return closed + timedelta(days=30)\n\nclosed = date(2026, 2, 9)\nprint(expires(closed))"
+    }
+  }
+}

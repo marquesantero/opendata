@@ -5,12 +5,44 @@ import {runInNewContext} from 'node:vm'
 
 // Fixed portal sources only. Course files never supply executable code or URLs.
 const read=name=>readFileSync(new URL('../../docs/'+name+'.js',import.meta.url),'utf8')
-const {tracks,Study}=runInNewContext(
-  ['curriculo','grade/edition','grade/study'].map(read).join('\n;')+'\n;({tracks,Study})')
+const {tracks,Study,concepts,tasks,toolsByTopic,fields,phases,addShortTopics,shortQuestions,caseNotes,method,environments,progression}=runInNewContext(
+  ['curriculo','mapa','grade/base','grade/edition','grade/study'].map(read).join('\n;')+'\n;({tracks,Study,concepts,tasks,toolsByTopic,fields,phases,addShortTopics,shortQuestions,caseNotes,method,environments,progression})')
 export function paths(lang){
   const n=Number(lang==='en')
   return Object.entries(tracks).map(([id,row])=>({id,title:row[n],goal:row[2+n],
     units:Study.short[id].map(code=>({id:code,title:curriculum.get(code)[lang][0]}))}))
+}
+
+// Compile typed text and choices once per language. No executable course input.
+export function pathContent(lang){
+  const n=Number(lang==='en'),t=(pt,en)=>n?en:pt
+  const topics={}
+  addShortTopics((id,parent,title,body,keys,related,example)=>{topics[id]={title,body,example}},t)
+  const quiz=shortQuestions(t)
+  for(const [id,d] of Object.entries(concepts))topics[id]={title:d[n],body:d[2+n],example:d[4+n]}
+  for(const [id,d] of Object.entries(tasks)){
+    topics[id]={title:d[n],body:d[2+n]}
+    quiz[id]=[d[4+n],d[6+n],d[8],d[9+n]]
+  }
+  for(const [id,[title,labels,correct,feedback]] of Object.entries(quiz)){
+    if(!labels[correct]||labels.length!==feedback.length)throw Error('Invalid practice '+id)
+    topics[id].quiz={title,correct,options:labels.map((label,i)=>({label,feedback:feedback[i]}))}
+  }
+  const paths=Object.fromEntries(Object.entries(tracks).map(([id,row])=>{
+    if(row[6].some(code=>!Object.hasOwn(topics,code)))throw Error('Missing step '+id)
+    return [id,{before:row[4+n],after:row[7+n],steps:row[6]}]
+  }))
+  const areas=fields.map((a,i)=>({id:a[0],title:a[1+n],phase:phases[Math.floor(i/3)][n],body:a[3+n],
+    challenge:a[5+n],requires:a[7],paths:a[8],environment:environments[i][n],
+    assessment:diagnostic(Study.questions[i],n)}))
+  const guides=Object.values(toolsByTopic).map(d=>({title:d[0],goal:d[1+n],body:d[3+n],code:d[5],expected:d[6],url:d[7],topics:d[8]}))
+  return {paths,topics,areas,guides,notes:caseNotes.map(row=>row[n]),method:method.map(row=>row[n]),
+    phases:progression.map(row=>({title:row[0]+' · '+row[1+n],body:row[3+n]}))}
+}
+
+function diagnostic(q,n){
+  const options=q.slice(2,4).map(value=>value.split('|')[n]??value)
+  return {title:q[n],options,correct:q[4],review:q[5],feedback:q[6+n]}
 }
 
 export function describe(index){

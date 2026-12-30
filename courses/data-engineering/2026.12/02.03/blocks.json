@@ -1,0 +1,58 @@
+{
+  "rule": {
+    "type": "file-program",
+    "test": "02.03-1",
+    "hint": {
+      "pt": "O dia combinado também vale. Confira se usou <=.",
+      "en": "Delivery on the due date counts. Check for <=."
+    },
+    "starter": {
+      "pt": "due = \"2026-02-02\"\ndelivered = \"2026-02-02\"\n\nif delivered < due:\n    print(\"pontual\")\nelse:\n    print(\"atrasado\")",
+      "en": "due = \"2026-02-02\"\ndelivered = \"2026-02-02\"\n\nif delivered < due:\n    print(\"on_time\")\nelse:\n    print(\"late\")"
+    }
+  },
+  "function": {
+    "type": "file-program",
+    "test": "02.03-2",
+    "hint": {
+      "pt": "return encerra a função. Se o primeiro teste já devolve aberto, o cancelamento nunca é verificado.",
+      "en": "return ends the function. If the first check returns open, cancellation is never checked."
+    },
+    "starter": {
+      "pt": "def status(cancel, due, delivered):\n    if not delivered:\n        return \"aberto\"\n    if cancel == \"1\":\n        return \"cancelado\"\n    if delivered <= due:\n        return \"pontual\"\n    return \"atrasado\"\n\nprint(status(\"1\", \"2026-02-02\", \"\"))",
+      "en": "def status(cancel, due, delivered):\n    if not delivered:\n        return \"open\"\n    if cancel == \"1\":\n        return \"canceled\"\n    if delivered <= due:\n        return \"on_time\"\n    return \"late\"\n\nprint(status(\"1\", \"2026-02-02\", \"\"))"
+    },
+    "solution": {
+      "pt": "def status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"cancelado\"\n    if not delivered:\n        return \"aberto\"\n    if delivered <= due:\n        return \"pontual\"\n    return \"atrasado\"\n\nprint(status(\"1\", \"2026-02-02\", \"\"))",
+      "en": "def status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"canceled\"\n    if not delivered:\n        return \"open\"\n    if delivered <= due:\n        return \"on_time\"\n    return \"late\"\n\nprint(status(\"1\", \"2026-02-02\", \"\"))"
+    }
+  },
+  "loop": {
+    "type": "file-program",
+    "test": "02.03-3",
+    "hint": {
+      "pt": "Insira (\"0\", \"2026-02-04\", \"2026-02-05\"), antes do colchete de fechamento.",
+      "en": "Insert (\"0\", \"2026-02-04\", \"2026-02-05\"), before the closing bracket."
+    },
+    "starter": {
+      "pt": "def status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"cancelado\"\n    if not delivered:\n        return \"aberto\"\n    if delivered <= due:\n        return \"pontual\"\n    return \"atrasado\"\n\ncases = [\n    (\"0\", \"2026-02-02\", \"2026-02-02\"),\n    (\"1\", \"2026-02-02\", \"\"),\n]\nfor cancel, due, delivered in cases:\n    print(status(cancel, due, delivered))",
+      "en": "def status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"canceled\"\n    if not delivered:\n        return \"open\"\n    if delivered <= due:\n        return \"on_time\"\n    return \"late\"\n\ncases = [\n    (\"0\", \"2026-02-02\", \"2026-02-02\"),\n    (\"1\", \"2026-02-02\", \"\"),\n]\nfor cancel, due, delivered in cases:\n    print(status(cancel, due, delivered))"
+    }
+  },
+  "challenge": {
+    "type": "file-program",
+    "test": "02.03-4",
+    "hint": {
+      "pt": "Siga um pedido cancelado e outro em aberto. Os dois estão sem data de entrega. Qual campo a função precisa consultar para distingui-los antes de comparar as datas?",
+      "en": "Trace one canceled order and one open order. Neither has a delivery date. Which field tells them apart before the function compares dates?"
+    },
+    "starter": {
+      "pt": "def status(cancel, due, delivered):\n    pass\n\nimport csv\n\nwith open(\"orders.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    orders = list(csv.DictReader(f))\nfor row in orders:\n    print(row[\"order_id\"], status(row[\"canceled\"],\n          row[\"due_on\"], row[\"delivered_on\"]))",
+      "en": "def status(cancel, due, delivered):\n    pass\n\nimport csv\n\nwith open(\"orders.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    orders = list(csv.DictReader(f))\nfor row in orders:\n    print(row[\"order_id\"], status(row[\"canceled\"],\n          row[\"due_on\"], row[\"delivered_on\"]))"
+    },
+    "solution": {
+      "pt": "def status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"cancelado\"\n    if not delivered:\n        return \"aberto\"\n    if delivered <= due:\n        return \"pontual\"\n    return \"atrasado\"\n\nimport csv\n\nwith open(\"orders.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    orders = list(csv.DictReader(f))\nfor row in orders:\n    print(row[\"order_id\"], status(row[\"canceled\"],\n          row[\"due_on\"], row[\"delivered_on\"]))",
+      "en": "def status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"canceled\"\n    if not delivered:\n        return \"open\"\n    if delivered <= due:\n        return \"on_time\"\n    return \"late\"\n\nimport csv\n\nwith open(\"orders.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    orders = list(csv.DictReader(f))\nfor row in orders:\n    print(row[\"order_id\"], status(row[\"canceled\"],\n          row[\"due_on\"], row[\"delivered_on\"]))"
+    }
+  }
+}

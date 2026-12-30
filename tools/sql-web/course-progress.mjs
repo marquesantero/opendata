@@ -78,7 +78,7 @@ try{
   await a.click('.editorTools button')
   await a.fill('.editor textarea','print("rascunho")')
   await saved(a)
-  await a.click('.lang button:last-child')
+  await a.click('.lang button[data-lang=en]')
   await a.waitForSelector('html[lang=en] .cm-editor')
   await a.click('.editorTools button')
   assert.doesNotMatch(await a.inputValue('.editor textarea'),/rascunho/)

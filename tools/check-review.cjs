@@ -1,11 +1,13 @@
 // Reference solutions reconstruct each answer from the exported CSV. Do not
 // import the generator's parameters or use its answer to select a business rule.
 const assert=require('node:assert/strict')
-const {readFileSync}=require('node:fs')
 const vm=require('node:vm')
+const {sampleCsv}=require('../framework/components/review.mjs')
+const {readFileSync}=require('node:fs')
 function load(lang){
- const code=['locale','grade/cases','grade/review'].map(file=>readFileSync(__dirname+'/../docs/'+file+'.js','utf8')).join('\n')
- return vm.runInNewContext(code+'\n;({ReviewCases,Review})',{lang,t:(pt,en)=>lang?en:pt})
+ const code=['locale','grade/cases'].map(file=>readFileSync(__dirname+'/../docs/'+file+'.js','utf8')).join('\n;')
+ const ReviewCases=vm.runInNewContext(code+'\n;ReviewCases',{lang,t:(pt,en)=>lang?en:pt})
+ return {ReviewCases,Review:{scenario:ReviewCases.scenario,csv:sampleCsv}}
 }
 const sum=(rows,fn)=>rows.reduce((s,r)=>s+fn(r),0)
 function groups(rows,key){

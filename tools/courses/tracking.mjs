@@ -29,21 +29,17 @@ export function tracking(index,units){
     const parts=units[id]
     const key=id==='X01'?'extra-reconciliation':id
     unit.progressKey=key
-    if(unit.workshop){
-      const checks=parts[0].checks
-      const required=checks.length?checks:['reflection']
-      const steps=['step-1','step-2','step-3','step-4']
-      rules[key]={checks:required,required,steps,drafts:Object.fromEntries(steps.map(k=>[k,'code'])),optional:unit.optional}
-      continue
-    }
     const checks=parts.filter(b=>b.assessed||['choice','number','order','sql','python','compare'].includes(b.type)).map(b=>b.id)
     const required=compatible&&equivalents[id]&&equivalents[id].every(x=>checks.includes(x))?equivalents[id]:checks
     const drafts={}
     for(const part of parts){
-      if(part.kind||['python','sql','logic','algorithm','collection','desk'].includes(part.type))drafts[part.id]='code'
+      if(part.draft||part.kind||['python','sql','logic','algorithm','collection','desk'].includes(part.type))drafts[part.id]='code'
       if(part.preset==='handoff')drafts[part.id]='notes'
     }
-    rules[key]={checks,required,drafts,optional:!!rules[key]?.optional,practice:key!==id,
+    const shared=Object.fromEntries(parts.filter(p=>p.shared).map(p=>[p.id,p.shared]))
+    const credits=Object.fromEntries(parts.filter(p=>p.pair&&!p.assessed).map(p=>[p.id,p.pair]))
+    rules[key]={checks,required,drafts,...(Object.keys(shared).length?{shared}:{}),
+      ...(Object.keys(credits).length?{credits}:{}),optional:!!rules[key]?.optional,practice:key!==id,
       manual:parts.some(b=>b.preset==='handoff')}
   }
   return {rules,legacy:compatible?{ids:old.ids,reviews:old.reviews,criteria:old.criteria}:null}

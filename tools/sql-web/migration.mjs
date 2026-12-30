@@ -50,7 +50,7 @@ try{
     assert.equal(await p.locator('tbody .selected').count(),3)
     for(const file of ['orders.csv','items.csv']){
       const pending=p.waitForEvent('download')
-      await p.getByText('↓ '+file,{exact:true}).click()
+      await p.locator('[data-activity=downloads]').getByText('↓ '+file,{exact:true}).click()
       assert.deepEqual(readFileSync(await (await pending).path()),readFileSync('docs/caso/'+file))
     }
     await step(2,'amounts')
@@ -149,6 +149,23 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     assert.deepEqual(report.python,report.simulation)
     assert.match(report.sql,/positions/)
     assert.equal(Object.values(report.notes)[0],'line 5')
+    const handoff=p.locator('[data-activity=handoff]')
+    const check=async pattern=>{
+      await handoff.getByRole('button',{name:/Conferir a entrega|Check handoff/}).click()
+      assert.match(await handoff.locator('[role=status]').innerText(),pattern)
+    }
+    await check(/Falta incluir|Still needed/)
+    const notes=['line 5','140 after audit','replay 1–8','E02 → owner, v3 → 145']
+    for(const [i,line] of notes.entries())await handoff.locator('textarea').nth(i).fill(line)
+    await check(/Registro preenchido|Notes complete/)
+    await step(1,'replay')
+    await p.waitForSelector('.cm-editor, .editor textarea')
+    if(await p.locator('.cm-editor').count())await p.click('.editorTools button')
+    await p.fill('.editor textarea','print(140)')
+    await step(3,'handoff')
+    await check(/relatório Python|Python report/)
+    assert.equal(await handoff.locator('.proof li').filter({hasText:/pendente|pending/}).count(),2)
+    for(const [i,line] of notes.entries())assert.equal(await handoff.locator('textarea').nth(i).inputValue(),line)
     await p.close()
     console.log(lang,'receipts, files, resume, replay, Python → SQL → handoff OK')
   }

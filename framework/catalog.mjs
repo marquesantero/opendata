@@ -36,11 +36,10 @@ function line(title,meta,url,tag=''){
   return a
 }
 
-export async function directory({lang,t,signal,catalog,load,portalRoot,route,edition,unit,extra}){
+export async function directory({lang,t,signal,catalog,load,route,edition,unit,extra}){
   const tools=toolNames(t)
   const toolName=type=>tools[type]
   const root='#/'+lang+'/'
-  const portal=portalRoot+root
   const page=el('section','directory')
   const courses=latest(catalog)
   const labIndex=()=>load(examples?'demo-labs':'labs',true)
@@ -52,14 +51,24 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   const back=(text,path)=>link('← '+text,root+path,'returnLink')
   const entry=unit?catalog.find(c=>c.id===edition&&c.edition===unit):courses.find(c=>c.id===edition)
   const exact=(c,item)=>root+key(c)+'/'+item.unit+(item.activity?'/at-'+item.activity:'')
-  const related=(idx,code)=>{
-    const migrated=idx?.items.find(i=>i.unit===code&&i.type!=='lab'&&i.progressKey===code)
-    return migrated?exact(idx,migrated):portal+'grade/'+code
+  const engineering=catalog.find(c=>key(c)==='data-engineering/2026.12')
+  const plan=c=>root+'courses/plan/'+key(c)
+  if(route==='courses'&&edition==='plan'&&extra.length<=1){
+    const selected=unit?catalog.find(c=>c.id===unit&&c.edition===extra[0]):engineering??courses[0]
+    if(!selected)throw Error('Unknown course')
+    const [{planner},index]=await Promise.all([import('./planner.mjs'),load(key(selected)+'/index',true)])
+    return planner({index,courses:catalog,root,t,lang})
+  }
+  if(route==='courses'&&edition==='map'&&engineering&&!extra.length){
+    const [{areaMap},index,data,tracks,{orientation}]=await Promise.all([import('./paths.mjs'),load(key(engineering)+'/index',true),
+      load('path-content',true),load('paths',true),import('./orientation.mjs')])
+    const {Teacher}=orientation(t,Number(lang==='en'),root+key(engineering)+'/')
+    return areaMap({index,root,data,tracks,t,focus:unit,Teacher})
   }
   const resources=async(standalone=false)=>{
     const tracks=await load('paths',true)
     page.append(el('div','subheading',el(standalone?'h1':'h2','',t('Trilhas curtas','Short paths')),
-      link(t('Planejar a semana →','Plan my week →'),portal+'grade/plan','returnLink')))
+      link(t('Planejar a semana →','Plan my week →'),root+'courses/plan','returnLink')))
     const paths=el('div','pathsList')
     for(const path of tracks)paths.append(line(path.title,path.goal,root+'courses/path-'+path.id))
     page.append(paths)
@@ -98,12 +107,13 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   if(route==='courses'&&edition?.startsWith('path-')&&!unit){
     const path=(await load('paths',true)).find(p=>'path-'+p.id===edition)
     if(!path)throw Error('Unknown path')
-    const idx=catalog.find(g=>key(g)==='data-engineering/2026.12')
-    const outline=idx?{...idx,items:await load(key(idx)+'/outline',true)}:null
-    page.append(back(t('Cursos','Courses'),'courses'),panel(path.title,path.goal,coast()))
-    page.querySelector('.intro').append(link(t('Abrir trilha →','Open path →'),portal+path.id,'btn'))
-    page.append(el('h2','sectionTitle',t('Aulas para praticar','Practice lessons')))
-    for(const item of path.units)page.append(line(item.title,t('Engenharia de Dados','Data Engineering'),related(outline,item.id),item.id))
+    const [{pathLesson},data]=await Promise.all([import('./paths.mjs'),load('path-content',true)])
+    page.append(back(t('Trilhas curtas','Short paths'),'courses/paths'),panel(path.title,path.goal,coast()),
+      pathLesson({path,data,t,lang}))
+    if(engineering){
+      page.append(el('h2','sectionTitle',t('Aulas para praticar','Practice lessons')))
+      for(const item of path.units)page.append(line(item.title,engineering.title,exact(engineering,{unit:item.id}),item.id))
+    }
     return page
   }
   if(route==='courses'&&edition){
@@ -120,7 +130,9 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     banner.firstChild.append(action)
     const returnLink=back(t('Cursos','Courses'),'courses')
     if(catalogReturn?.startsWith(root))returnLink.href=catalogReturn
-    page.append(returnLink,banner)
+    const options=el('div','bridgeLinks',link(t('Planejar a semana →','Plan my week →'),plan(entry)))
+    if(entry===engineering)options.append(link(t('Mapa da formação →','Curriculum map →'),root+'courses/map'))
+    page.append(returnLink,banner,options)
     if(key(entry)==='applied-python-data/2026.12'){
       const kit=link(t('Baixar kit da rede de bicicletas (.zip)','Download the bike network kit (.zip)'),
         'content/'+lang+'/'+key(entry)+'/bikes.zip','terminalKit')
@@ -159,8 +171,6 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
       if(last===u)row.classList.add('recentUnit')
       ;(sections.get(u.chapter??u.area??0)??page).append(row)
     }
-    if(key(entry)==='data-engineering/2026.12')page.append(el('div','bridgeLinks',
-      link(t('Grade completa e plano semanal →','Full curriculum and weekly plan →'),portal+'grade/plan')))
     return page
   }
   if(route==='search'){
@@ -219,6 +229,26 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
     }
     filters.oninput=change
     filters.append(button(t('Limpar','Clear'),()=>{q.value=scope.value=type.value='';change();q.focus()}))
+    if(engineering){
+      const extra=el('details','courseWorkshops',el('summary','',t('Oficinas de Engenharia de Dados','Data Engineering workshops')))
+      extra.ontoggle=async()=>{
+        if(!extra.open||extra.childElementCount>1)return
+        const status=el('p','',t('Carregando…','Loading…'))
+        status.setAttribute('role','status')
+        extra.append(status)
+        try{
+          const {orientation}=await import('./orientation.mjs')
+          if(signal.aborted)return
+          const {labDirectory}=orientation(t,Number(lang==='en'),root+key(engineering)+'/')
+          const sections=new DOMParser().parseFromString(labDirectory(),'text/html')
+          status.replaceWith(...sections.body.children)
+        }catch{
+          status.replaceChildren(t('Não foi possível abrir as oficinas. ','Couldn’t load the workshops. '),
+            button(t('Recarregar página','Reload page'),()=>location.reload()))
+        }
+      }
+      page.append(extra)
+    }
     page.append(filters,count,list)
     draw()
     return page
@@ -235,17 +265,45 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   }
   const home=route==='home'
   const recent=saved.filter(s=>s.last)
+  let suggested
   if(saved.length&&(learning||home)){
-    if(!learning&&recent.length)page.append(el('h1','',t('Continue de onde parou','Pick up where you left off')))
-    const reviews=[]
-    for(const row of learning?saved:recent.slice(0,3)){
+    const returning=home&&recent.length>0
+    const heading=el('h1','',t('Continue de onde parou','Pick up where you left off'))
+    if(returning){
+      const status=el('small','homeSave',t('Progresso neste navegador','Progress on this browser'))
+      status.setAttribute('role','status')
+      page.append(heading,el('div','homeShelf',status,link(t('Meu aprendizado →','My learning →'),root+'learning','caseLink')))
+    }
+    const tomorrow=new Date()
+    tomorrow.setHours(24,0,0,0)
+    const reviews=[],finished=[]
+    const visible=new Set(learning?saved:recent.slice(0,3))
+    // Choose the dates before fetching outlines. A long review queue should
+    // never force the home page to fetch the student's entire course history.
+    const agenda=saved.flatMap(row=>(row.reviews??[]).map(([id,when])=>({row,id,when})))
+      .filter(({when})=>learning||returning&&when>0&&when<tomorrow)
+      .sort((a,b)=>a.when-b.when)
+    const selected=learning?agenda:agenda.slice(0,3)
+    const scheduled=new Map()
+    for(const item of selected){
+      if(!scheduled.has(item.row))scheduled.set(item.row,[])
+      scheduled.get(item.row).push(item)
+    }
+    for(const row of new Set([...visible,...scheduled.keys()])){
       const c=row.entry
       const units=await load(key(c)+'/outline',true)
+      for(const {id,when} of scheduled.get(row)??[]){
+        const u=units.find(i=>i.progressKey===id)
+        if(u)reviews.push({when,u,c})
+      }
+      if(!visible.has(row))continue
       const current=row.last?.unit&&units.find(i=>i.progressKey===row.last.unit)
       const counted=units.filter(i=>!i.optional&&i.type!=='practice')
       const done=counted.filter(i=>row.completed?.includes(i.progressKey)).length
-      const note=current?current.unit+' · '+current.title:t('Ver atividades disponíveis','View available activities')
-      const a=line(c.title+' · '+c.edition,note,current?root+key(c)+'/resume':detail(c))
+      const complete=returning&&done>0&&done===counted.length
+      if(complete)finished.push(c)
+      const note=complete?t('Você concluiu as atividades essenciais.','You finished all core activities.'):current?current.unit+' · '+current.title:t('Ver atividades disponíveis','View available activities')
+      const a=line(c.title+' · '+c.edition,note,current&&!complete?root+key(c)+'/resume':detail(c))
       const info=a.querySelector('.subject')
       if(row.completed){
         const meter=el('progress')
@@ -254,20 +312,35 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
         meter.setAttribute('aria-label',t('Atividades concluídas','Completed activities'))
         info.append(el('small','courseMeter',meter,t(done+' de '+counted.length+' atividades essenciais concluídas',done+' of '+counted.length+' core activities completed')))
       }
-      a.lastChild.textContent=current?t('Continuar →','Resume →'):t('Ver curso →','View course →')
+      a.lastChild.textContent=complete?t('Rever curso →','Revisit course →'):current?t('Continuar →','Resume →'):t('Ver curso →','View course →')
       const block=el('div','bookmark',scene(artwork(c)),a)
       if(row===recent[0])block.classList.add('topPick')
       page.append(block)
-      for(const [id,when] of row.reviews??[]){
-        const u=units.find(i=>i.progressKey===id)
-        if(u)reviews.push({when,u,c})
-      }
     }
-    if(learning&&reviews.length){
-      page.append(el('h2','sectionTitle',t('Revisões','Reviews')))
-      for(const {when,c,u} of reviews.sort((a,b)=>a.when-b.when)){
+    if(reviews.length){
+      page.append(el('h2','sectionTitle',learning?t('Revisões','Reviews'):t('Para revisar hoje','Review today')))
+      reviews.sort((a,b)=>a.when-b.when)
+      for(const {when,c,u} of reviews){
         const date=new Date(when).toLocaleDateString(t('pt-BR','en-US'))
-        page.append(line(u.title,c.title+' · '+c.edition,exact(c,u),when<=Date.now()?t('Hoje','Today'):date))
+        page.append(line(u.title,c.title+' · '+c.edition,exact(c,u),when<tomorrow?t('Hoje','Today'):date))
+      }
+      if(!learning&&agenda.length>3)page.append(link(t('Ver todas as revisões →','View all reviews →'),root+'learning','caseLink'))
+    }
+    if(returning&&finished.length){
+      if(finished.length===recent.length)heading.textContent=t('Cursos concluídos','Completed courses')
+      const next={
+        logic:['python-foundations',t('Use em Python a lógica que você praticou com blocos.','Turn the logic you practiced with blocks into Python code.')],
+        'python-for-data':['python-foundations',t('Aprenda a dividir seus programas em funções e a testá-las.','Learn to break your programs into functions and test them.')],
+        'python-foundations':['applied-python-data',t('Use funções e testes para investigar falhas nos sensores de bicicletas.','Use functions and tests to investigate gaps in bike station readings.')],
+        'applied-python-data':['data-engineering',t('Acompanhe os dados desde a origem até o relatório de vendas.','Follow the data from its source to a sales report.')]
+      }
+      for(const c of finished){
+        const [id,reason]=next[c.id]??[]
+        const target=courses.find(item=>item.id===id)
+        if(!target||recent.some(row=>row.course===id))continue
+        suggested=target
+        page.append(el('section','homeNext',el('h2','',t('O que estudar agora?','What’s next?')),line(target.title,reason,detail(target))))
+        break
       }
     }
     if(learning){
@@ -288,7 +361,7 @@ export async function directory({lang,t,signal,catalog,load,portalRoot,route,edi
   }
   if(home){
     const {landing}=await import('./home.mjs')
-    return landing({page,t,root,courses,recent,detail,scene,artwork,duration,signal,lang,catalog})
+    return landing({page,t,root,courses,recent,detail,scene,artwork,duration,signal,lang,catalog,load,suggested})
   }
   const [{browse},meta]=await Promise.all([import('./browse.mjs'),load('browse',true),styleSheet('framework/browse.css',signal)])
   if(signal.aborted)return page

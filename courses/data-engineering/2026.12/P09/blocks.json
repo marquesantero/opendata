@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "P09-1",
+    "hint": {
+      "pt": "A tabela de entrada contém detalhes desnecessários. Aprovar o próprio acesso elimina a revisão independente.",
+      "en": "The landing table contains unnecessary detail. Self-approval removes independent review."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "P09-2",
+    "hint": {
+      "pt": "Se o parceiro já conhece os números de Centro, subtraia-os dos totais da rede. O que ele consegue descobrir sobre Praia? Confira quantos pedidos elegíveis há no grupo que a conta revela.",
+      "en": "If the partner already knows the Downtown counts, subtract them from the network totals. What can they learn about Beach? Check the number of eligible orders in the group that the subtraction reveals."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "P09-3",
+    "hint": {
+      "pt": "O resultado esperado do SQL é uma tabela sem linhas. Use HAVING para filtrar cada grupo depois da contagem.",
+      "en": "The expected SQL output is an empty table. HAVING filters each group after counting."
+    },
+    "starter": {
+      "pt": "SELECT store_id, COUNT(*) AS eligible\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nHAVING COUNT(*) >= 3\nORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS eligible\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nHAVING COUNT(*) >= 3\nORDER BY store_id;"
+    },
+    "solution": {
+      "pt": "SELECT store_id, COUNT(*) AS eligible\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nHAVING COUNT(*) >= 5\nORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS eligible\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nHAVING COUNT(*) >= 5\nORDER BY store_id;"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "P09-4",
+    "hint": {
+      "pt": "O CSV contém apenas o que foi liberado. O JSON interno traz política, evidência, catálogo e sua justificativa. Nunca inclua dados reais nas anotações.",
+      "en": "The CSV contains only the approved output. Internal JSON holds the policy, evidence, catalog and your reasoning. Never include real data in notes."
+    }
+  }
+}

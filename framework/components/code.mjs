@@ -21,24 +21,33 @@ function checks(b){
   ].join('\n')).join('\n')
 }
 export function mount(b,ctx){
-  const {t,state,signal,report,lang}=ctx
+  const {t,state,signal,report,lang,filesUI}=ctx
   const python=b.type==='python',title=python?'Python':'SQL'
   const field=el('textarea'),host=el('div','codeSurface')
   const out=el('pre','terminal'),message=status(),results=el('div','testCases')
+  out.tabIndex=0
+  out.setAttribute('aria-label',t('Resultado','Output'))
   const hint=el('details','reveal',el('summary','',t('Dica','Hint')),el('p','',b.hint))
   const run=button(t('Executar','Run'),execute,'btn')
   const reset=button(b.scenarios&&!b.starter?t('Limpar editor','Clear editor'):t('Restaurar exemplo','Reset example'),()=>{
     if(b.scenarios&&!b.starter&&state.source&&!confirm(t('Apagar o programa que você escreveu?','Clear the program you wrote?')))return
-    if(editor)editor.replace(b.starter)
-    else{field.value=b.starter;change(field.value);field.focus()}
+    replace(b.starter)
   })
   let editor,cancel,job=0
-  const panel=b.scenarios?programPanel(b,ctx,line=>{
+  function replace(source,undo=true){
+    const old=state.source??b.starter
+    if(old===source)return
+    if(editor)editor.replace(source)
+    else{field.value=source;change(source);field.focus()}
+    if(undo)filesUI?.remember(()=>replace(old,false))
+  }
+  function goToLine(line){
     if(editor)return editor.line(line)
     const start=field.value.split('\n').slice(0,line-1).reduce((n,v)=>n+v.length+1,0)
     field.focus()
     field.setSelectionRange(start,start+(field.value.split('\n')[line-1]?.length??0))
-  }):null
+  }
+  const panel=b.scenarios?programPanel(b,ctx,goToLine):null
   const stop=button(t('Parar','Stop'),()=>{interrupt();message.textContent=t('Execução interrompida.','Execution stopped.')})
   stop.hidden=true
   function busy(active){
@@ -65,6 +74,10 @@ export function mount(b,ctx){
     if(panel){
       if(state.trials)panel.receive({rows:state.trials},message)
       else panel.draw()
+      return
+    }
+    if(filesUI){
+      filesUI.draw(message,results,goToLine)
       return
     }
     if(b.kind){
@@ -103,6 +116,7 @@ export function mount(b,ctx){
       const audit=ctx.records.get('audit:'+lang)
       if(audit){audit.passed=false;delete audit.comment;delete audit.output}
     }
+    delete state.runResult
     delete state.artifact
     delete state.comment
     delete state.output
@@ -118,6 +132,9 @@ export function mount(b,ctx){
   field.rows=Math.max(5,b.starter.split('\n').length+1)
   field.setAttribute('aria-label',title)
   field.oninput=()=>change(field.value)
+  field.onkeydown=e=>{
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();execute()}
+  }
   host.append(field)
   const mode=button(t('Editor simples','Plain editor'),()=>{
     if(editor){
@@ -136,6 +153,12 @@ export function mount(b,ctx){
       if(signal.aborted)return
       const surface=el('div')
       editor=(python?window.createPythonEditor:window.createSqlEditor)(surface,state.source??b.starter,title,change,execute)
+      const scroll=surface.querySelector('.cm-scroller')
+      if(scroll){
+        scroll.tabIndex=0
+        scroll.setAttribute('role','region')
+        scroll.setAttribute('aria-label',t('Área de rolagem do editor','Scrollable code editor')+' · '+title)
+      }
       host.replaceChildren(surface)
       mode.hidden=false
       mode.textContent=t('Editor simples','Plain editor')
@@ -161,6 +184,15 @@ export function mount(b,ctx){
       if(panel){
         const result=await runProgram(b,source,ctx,stop=>{cancel=stop})
         if(active())report(panel.receive(result,message))
+        return
+      }
+      if(filesUI){
+        const result=await filesUI.execute(source,stop=>{cancel=stop})
+        if(!active())return
+        state.runResult=result
+        state.output=result.output
+        if(result.graded)report(result.passed)
+        draw()
         return
       }
       if(b.kind){
@@ -222,7 +254,8 @@ export function mount(b,ctx){
       if(active()){cancel=null;busy(false)}
     }
   }
+  filesUI?.connect(replace)
   draw()
   enhance()
-  return el('section','editor',...(b.title?[el(panel&&!ctx.solo?'h3':'h2','',b.title)]:[]),...(panel?[panel.tools]:[]),el('div','editorTools',el('strong','',title),mode),host,el('div','options',run,stop,reset,...(panel?[panel.download]:[])),out,message,results,...(panel?[panel.display,...panel.help]:[hint]))
+  return el('section','editor',...(b.title?[el(panel&&!ctx.solo?'h3':'h2','',b.title)]:[]),...(panel?[panel.tools]:[]),el('div','editorTools',el('strong','',b.script??title),mode),host,el('div','options',run,stop,reset,...(panel?[panel.download]:[])),out,message,results,...(panel?[panel.display,...panel.help]:filesUI?[]:[hint]))
 }

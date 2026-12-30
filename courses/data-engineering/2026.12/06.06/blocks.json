@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "06.06-1",
+    "hint": {
+      "pt": "Feche quando o fim da janela for menor ou igual ao watermark. O cálculo usa o relógio do evento.",
+      "en": "Close when the window end is at or before the watermark. Use event time."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "06.06-2",
+    "hint": {
+      "pt": "Localize o horário do evento E02 e o fim da janela que o contém. Qual desses dois horários a regra de fechamento compara com o watermark?",
+      "en": "Find the timestamp of E02 and the end of its window. Which of those times does the closing rule compare with the watermark?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "06.06-3",
+    "hint": {
+      "pt": "pos conta linhas já confirmadas. O índice Python da próxima linha é pos.",
+      "en": "pos counts committed records. The next Python index is pos."
+    },
+    "starter": {
+      "pt": "import json\nfrom pathlib import Path\nfrom collections import Counter\n\nrows = [json.loads(s) for s in Path(\"events.jsonl\").read_text().splitlines()]\ndef simulate(delay, split):\n    state = {\"pos\": 0, \"max\": -1, \"counts\": [0, 0], \"late\": []}\n\n    def consume(end):\n        for i in range(max(0, state[\"pos\"] - 1), end):\n            minute = int(rows[i][\"event_time\"].split(\":\")[1])\n            window = minute // 10\n            watermark = state[\"max\"] - delay\n            if (window + 1)*10 <= watermark:\n                state[\"late\"].append(i + 1)\n            else:\n                state[\"counts\"][window] += 1\n            state[\"max\"] = max(state[\"max\"], minute)\n            state[\"pos\"] = i + 1\n\n    consume(split)\n    Path(\"checkpoint.json\").write_text(json.dumps(state))\n    state = json.loads(Path(\"checkpoint.json\").read_text())\n    consume(len(rows))\n    return state\n\nfor delay in (5, 15):\n    print(delay, simulate(delay, 5))",
+      "en": "import json\nfrom pathlib import Path\nfrom collections import Counter\n\nrows = [json.loads(s) for s in Path(\"events.jsonl\").read_text().splitlines()]\ndef simulate(delay, split):\n    state = {\"pos\": 0, \"max\": -1, \"counts\": [0, 0], \"late\": []}\n\n    def consume(end):\n        for i in range(max(0, state[\"pos\"] - 1), end):\n            minute = int(rows[i][\"event_time\"].split(\":\")[1])\n            window = minute // 10\n            watermark = state[\"max\"] - delay\n            if (window + 1)*10 <= watermark:\n                state[\"late\"].append(i + 1)\n            else:\n                state[\"counts\"][window] += 1\n            state[\"max\"] = max(state[\"max\"], minute)\n            state[\"pos\"] = i + 1\n\n    consume(split)\n    Path(\"checkpoint.json\").write_text(json.dumps(state))\n    state = json.loads(Path(\"checkpoint.json\").read_text())\n    consume(len(rows))\n    return state\n\nfor delay in (5, 15):\n    print(delay, simulate(delay, 5))"
+    },
+    "solution": {
+      "pt": "import json\nfrom pathlib import Path\nfrom collections import Counter\n\nrows = [json.loads(s) for s in Path(\"events.jsonl\").read_text().splitlines()]\ndef simulate(delay, split):\n    state = {\"pos\": 0, \"max\": -1, \"counts\": [0, 0], \"late\": []}\n\n    def consume(end):\n        for i in range(state[\"pos\"], end):\n            minute = int(rows[i][\"event_time\"].split(\":\")[1])\n            window = minute // 10\n            watermark = state[\"max\"] - delay\n            if (window + 1)*10 <= watermark:\n                state[\"late\"].append(i + 1)\n            else:\n                state[\"counts\"][window] += 1\n            state[\"max\"] = max(state[\"max\"], minute)\n            state[\"pos\"] = i + 1\n\n    consume(split)\n    Path(\"checkpoint.json\").write_text(json.dumps(state))\n    state = json.loads(Path(\"checkpoint.json\").read_text())\n    consume(len(rows))\n    return state\n\nfor delay in (5, 15):\n    print(delay, simulate(delay, 5))",
+      "en": "import json\nfrom pathlib import Path\nfrom collections import Counter\n\nrows = [json.loads(s) for s in Path(\"events.jsonl\").read_text().splitlines()]\ndef simulate(delay, split):\n    state = {\"pos\": 0, \"max\": -1, \"counts\": [0, 0], \"late\": []}\n\n    def consume(end):\n        for i in range(state[\"pos\"], end):\n            minute = int(rows[i][\"event_time\"].split(\":\")[1])\n            window = minute // 10\n            watermark = state[\"max\"] - delay\n            if (window + 1)*10 <= watermark:\n                state[\"late\"].append(i + 1)\n            else:\n                state[\"counts\"][window] += 1\n            state[\"max\"] = max(state[\"max\"], minute)\n            state[\"pos\"] = i + 1\n\n    consume(split)\n    Path(\"checkpoint.json\").write_text(json.dumps(state))\n    state = json.loads(Path(\"checkpoint.json\").read_text())\n    consume(len(rows))\n    return state\n\nfor delay in (5, 15):\n    print(delay, simulate(delay, 5))"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "06.06-4",
+    "hint": {
+      "pt": "O relógio da plataforma avança até 10h28, mas o maior horário de evento continua em 10h16.",
+      "en": "Arrival reaches 10:28 but the maximum event time stays at 10:16."
+    }
+  }
+}

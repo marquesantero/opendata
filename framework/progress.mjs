@@ -100,8 +100,8 @@ export function attempt(index,study,event,now=Date.now()){
   const spec=rule(index,unit)
   valid(accepts(spec,activity))
   const u=study.units[unit]??=blank()
-  if(draft!==undefined)(u.drafts[activity]??={})[lang]=structuredClone(draft)
-  const credit=spec.steps?event.credit:activity
+  if(draft!==undefined)(u.drafts[spec.shared?.[activity]??activity]??={})[lang]=structuredClone(draft)
+  const credit=spec.steps?event.credit:spec.credits?.[activity]??activity
   if(passed&&spec.checks.includes(credit)&&!u.passed.includes(credit))u.passed.push(credit)
   if(submit&&spec.manual)u.submittedAt=now
   if(u.level!==3){

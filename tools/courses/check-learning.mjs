@@ -22,6 +22,7 @@ for(const [type,b] of blocks){
 }
 for(const [type,changes] of [
   ['list',{items:[]}],['contrast',{sides:[]}],['snippet',{language:'html'}],
+  ['variants',{versions:[]}],['variants',{rows:[]}],
   ['table',{rows:[[1]]}],['lens',{headers:[{en:'Key',pt:'x'},{en:'Year',pt:'x'}]}],
   ['join',{charges:[['999',1]]}],['join',{keys:['1','1']}],['flow',{pages:[-1]}],
   ['memory',{additions:['']}],['sandbox',{language:'shell'}],['sandbox',{versions:[]}],

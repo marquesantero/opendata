@@ -1,0 +1,74 @@
+{
+  "count": {
+    "type": "query",
+    "test": "03.03-1",
+    "hint": {
+      "pt": "Um pedido em aberto entra em qual das duas contagens? Use a diferença para criar a coluna `open_orders`.",
+      "en": "Which count includes an open order? Use the difference between the counts to build the `open_orders` column."
+    },
+    "starter": {
+      "pt": "SELECT COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered\nFROM orders WHERE canceled = 0;",
+      "en": "SELECT COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered\nFROM orders WHERE canceled = 0;"
+    },
+    "answer": {
+      "pt": "SELECT COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered,\n       COUNT(*) - COUNT(delivered_on) AS open_orders\nFROM orders WHERE canceled = 0;",
+      "en": "SELECT COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered,\n       COUNT(*) - COUNT(delivered_on) AS open_orders\nFROM orders WHERE canceled = 0;"
+    }
+  },
+  "group": {
+    "type": "query",
+    "test": "03.03-2",
+    "hint": {
+      "pt": "WHERE age antes de agrupar. HAVING testa o resultado de cada grupo.",
+      "en": "WHERE acts before grouping. HAVING checks the result for each group."
+    },
+    "starter": {
+      "pt": "SELECT store_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nORDER BY store_id;"
+    },
+    "answer": {
+      "pt": "SELECT store_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nHAVING COUNT(*) >= 4\nORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS order_count, SUM(amount) AS sales_amount\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nHAVING COUNT(*) >= 4\nORDER BY store_id;"
+    }
+  },
+  "ratio": {
+    "type": "query",
+    "test": "03.03-3",
+    "hint": {
+      "pt": "A primeira taxa é 5/7. A segunda usa as cinco entregas. A terceira inclui os dois pedidos em aberto.",
+      "en": "The first rate is 5/7. The second uses five deliveries. The third includes both open orders."
+    },
+    "starter": {
+      "pt": "SELECT COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered,\n       SUM(CASE WHEN delivered_on <= due_on\n                THEN 1 ELSE 0 END) AS on_time\nFROM orders\nWHERE canceled = 0;",
+      "en": "SELECT COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered,\n       SUM(CASE WHEN delivered_on <= due_on\n                THEN 1 ELSE 0 END) AS on_time\nFROM orders\nWHERE canceled = 0;"
+    },
+    "answer": {
+      "pt": "WITH totals AS (\nSELECT COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered,\n       SUM(CASE WHEN delivered_on <= due_on\n                THEN 1 ELSE 0 END) AS on_time\nFROM orders\nWHERE canceled = 0\n)\nSELECT ROUND(100.0 * delivered / NULLIF(eligible, 0), 1) AS delivered_pct,\n       ROUND(100.0 * on_time / NULLIF(delivered, 0), 1) AS on_time_pct,\n       ROUND(100.0 * on_time / NULLIF(eligible, 0), 1) AS overall_pct\nFROM totals;",
+      "en": "WITH totals AS (\nSELECT COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered,\n       SUM(CASE WHEN delivered_on <= due_on\n                THEN 1 ELSE 0 END) AS on_time\nFROM orders\nWHERE canceled = 0\n)\nSELECT ROUND(100.0 * delivered / NULLIF(eligible, 0), 1) AS delivered_pct,\n       ROUND(100.0 * on_time / NULLIF(delivered, 0), 1) AS on_time_pct,\n       ROUND(100.0 * on_time / NULLIF(eligible, 0), 1) AS overall_pct\nFROM totals;"
+    },
+    "switchLabel": {
+      "pt": "Calcular as taxas",
+      "en": "Calculate rates"
+    }
+  },
+  "empty": {
+    "type": "query",
+    "test": "03.03-4",
+    "hint": {
+      "pt": "O grupo B precisa existir no resultado. Filtrar os cancelados com WHERE faria B desaparecer.",
+      "en": "Group B must still appear. Filtering canceled orders with WHERE would remove B."
+    },
+    "starter": {
+      "pt": "WITH sample(store_id, canceled, delivered) AS (\n  VALUES ('A', 0, 0), ('B', 1, 0)\n)\nSELECT store_id,\n       SUM(CASE WHEN canceled = 0 THEN 1 ELSE 0 END) AS eligible,\n       ROUND(100.0 * SUM(delivered) /\n         NULLIF(SUM(CASE WHEN canceled = 0 THEN 1 ELSE 0 END), 0), 1) AS pct\nFROM sample GROUP BY store_id ORDER BY store_id;",
+      "en": "WITH sample(store_id, canceled, delivered) AS (\n  VALUES ('A', 0, 0), ('B', 1, 0)\n)\nSELECT store_id,\n       SUM(CASE WHEN canceled = 0 THEN 1 ELSE 0 END) AS eligible,\n       ROUND(100.0 * SUM(delivered) /\n         NULLIF(SUM(CASE WHEN canceled = 0 THEN 1 ELSE 0 END), 0), 1) AS pct\nFROM sample GROUP BY store_id ORDER BY store_id;"
+    },
+    "moreSQL": {
+      "pt": "SELECT store_id, COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered,\n       COUNT(*) FILTER (WHERE delivered_on <= due_on) AS on_time\nFROM orders WHERE canceled = 0\nGROUP BY store_id ORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS eligible,\n       COUNT(delivered_on) AS delivered,\n       COUNT(*) FILTER (WHERE delivered_on <= due_on) AS on_time\nFROM orders WHERE canceled = 0\nGROUP BY store_id ORDER BY store_id;"
+    },
+    "moreLabel": {
+      "pt": "Conferir as contagens por loja",
+      "en": "Check the counts by store"
+    }
+  }
+}

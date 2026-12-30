@@ -1,0 +1,90 @@
+{
+  "lookup": {
+    "type": "query",
+    "test": "03.07-1",
+    "hint": {
+      "pt": "A busca por igualdade retorna uma referência. O filtro id < 99000 inclui o zero.",
+      "en": "Equality returns one reference. The filter id < 99000 includes zero."
+    },
+    "starter": {
+      "pt": "SELECT ref FROM tickets WHERE id = 72459;",
+      "en": "SELECT ref FROM tickets WHERE id = 72459;"
+    },
+    "moreSQL": {
+      "pt": "SELECT count(*) FROM tickets WHERE id < 99000;",
+      "en": "SELECT count(*) FROM tickets WHERE id < 99000;"
+    },
+    "moreLabel": {
+      "pt": "Contar o filtro amplo",
+      "en": "Count the broad filter"
+    }
+  },
+  "scan": {
+    "type": "query",
+    "test": "03.07-2",
+    "hint": {
+      "pt": "Quantas linhas saíram do operador de leitura? Procure a condição do filtro no plano. Uma única linha no resultado basta para saber quantas o banco examinou?",
+      "en": "How many rows came out of the scan? Locate the filter in the plan. If the result has just one row, can you tell how many the database examined?"
+    },
+    "starter": {
+      "pt": "EXPLAIN SELECT ref FROM tickets WHERE id = 72459;",
+      "en": "EXPLAIN SELECT ref FROM tickets WHERE id = 72459;"
+    },
+    "moreSQL": {
+      "pt": "EXPLAIN ANALYZE SELECT ref FROM tickets WHERE id = 72459;",
+      "en": "EXPLAIN ANALYZE SELECT ref FROM tickets WHERE id = 72459;"
+    },
+    "moreLabel": {
+      "pt": "Medir a consulta",
+      "en": "Measure query"
+    }
+  },
+  "index": {
+    "type": "query",
+    "test": "03.07-3",
+    "hint": {
+      "pt": "Compare Sequential Scan e Index Scan. O banco decide se usa o índice.",
+      "en": "Compare Sequential Scan and Index Scan. The engine chooses whether to use the index."
+    },
+    "starter": {
+      "pt": "EXPLAIN ANALYZE SELECT ref FROM tickets WHERE id = 72459;",
+      "en": "EXPLAIN ANALYZE SELECT ref FROM tickets WHERE id = 72459;"
+    },
+    "moreSQL": {
+      "pt": "CREATE INDEX ticket_id ON tickets(id);\nEXPLAIN ANALYZE SELECT ref FROM tickets WHERE id = 72459;",
+      "en": "CREATE INDEX ticket_id ON tickets(id);\nEXPLAIN ANALYZE SELECT ref FROM tickets WHERE id = 72459;"
+    },
+    "moreLabel": {
+      "pt": "Criar índice e medir",
+      "en": "Index and measure"
+    }
+  },
+  "index-note": {
+    "type": "query-note",
+    "mode": "index"
+  },
+  "range": {
+    "type": "query",
+    "test": "03.07-4",
+    "hint": {
+      "pt": "Procure as linhas que saem da leitura da tabela, antes do COUNT.",
+      "en": "Look at rows emitted by the table scan before COUNT."
+    },
+    "starter": {
+      "pt": "EXPLAIN ANALYZE SELECT ref FROM tickets WHERE id = 72459;",
+      "en": "EXPLAIN ANALYZE SELECT ref FROM tickets WHERE id = 72459;"
+    },
+    "moreSQL": {
+      "pt": "EXPLAIN ANALYZE SELECT count(*) FROM tickets WHERE id < 99000;",
+      "en": "EXPLAIN ANALYZE SELECT count(*) FROM tickets WHERE id < 99000;"
+    },
+    "moreLabel": {
+      "pt": "Medir o filtro amplo",
+      "en": "Measure the broad filter"
+    }
+  },
+  "plan-note": {
+    "type": "query-note",
+    "mode": "plan"
+  }
+}

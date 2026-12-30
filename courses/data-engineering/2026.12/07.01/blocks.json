@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "07.01-1",
+    "hint": {
+      "pt": "Selecione uma tarefa no desenho para ver o que ela lê e o que deixa pronto.",
+      "en": "Select a task in the diagram to inspect its inputs and outputs."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "07.01-2",
+    "hint": {
+      "pt": "Considere duas vagas disponíveis. Receber e validar levam um minuto cada. Aplicar leva dois, auditar leva quatro e publicar leva um.",
+      "en": "Assume two available slots. Receipt and validation each take one minute. Apply takes two, audit takes four and publishing takes one."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "07.01-3",
+    "hint": {
+      "pt": "Anote quando Publicar fica verde e quando Auditar termina. Se alguém abrir o painel entre esses dois momentos, que edição poderá ver?",
+      "en": "Note when Publish turns green and when Audit finishes. Which edition could someone see if they opened the dashboard between those two events?"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "07.01-4",
+    "hint": {
+      "pt": "Use dois nomes entre aspas, separados por vírgula. O for imprime um grupo por vez.",
+      "en": "Use two quoted names separated by a comma. The for loop prints each group in turn."
+    },
+    "starter": {
+      "pt": "from job import DAG, waves\n\n# publish waits for both tasks\nDAG[\"publish\"] = [\"apply\"]\nfor group in waves(DAG):\n    print(group)\nprint(DAG[\"publish\"])",
+      "en": "from job import DAG, waves\n\n# publish waits for both tasks\nDAG[\"publish\"] = [\"apply\"]\nfor group in waves(DAG):\n    print(group)\nprint(DAG[\"publish\"])"
+    },
+    "solution": {
+      "pt": "from job import DAG, waves\n\n# publish waits for both tasks\nDAG[\"publish\"] = [\"apply\", \"audit\"]\nfor group in waves(DAG):\n    print(group)\nprint(DAG[\"publish\"])",
+      "en": "from job import DAG, waves\n\n# publish waits for both tasks\nDAG[\"publish\"] = [\"apply\", \"audit\"]\nfor group in waves(DAG):\n    print(group)\nprint(DAG[\"publish\"])"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "store": {
+    "type": "model",
+    "test": "04.05-1",
+    "hint": {
+      "pt": "Divida 420 por quatro e 230 por três.",
+      "en": "Divide 420 by four and 230 by three."
+    },
+    "starter": {
+      "pt": "SELECT store_id, revenue, orders_sold,\n       ROUND(revenue / NULLIF(orders_sold,0),2) AS ticket\nFROM store_metrics ORDER BY store_id;",
+      "en": "SELECT store_id, revenue, orders_sold,\n       ROUND(revenue / NULLIF(orders_sold,0),2) AS ticket\nFROM store_metrics ORDER BY store_id;"
+    }
+  },
+  "average": {
+    "type": "model",
+    "test": "04.05-2",
+    "hint": {
+      "pt": "Se todas as vendas estivessem numa lista só, qual seria o total vendido? Por quantos pedidos você dividiria esse valor?",
+      "en": "If every sale were on one list, what would the total revenue be? How many orders would you divide it by?"
+    },
+    "starter": {
+      "pt": "SELECT ROUND(AVG(revenue / orders_sold), 2) AS ticket\nFROM store_metrics;",
+      "en": "SELECT ROUND(AVG(revenue / orders_sold), 2) AS ticket\nFROM store_metrics;"
+    },
+    "answer": {
+      "pt": "SELECT ROUND(SUM(revenue) / NULLIF(SUM(orders_sold),0),2) AS ticket\nFROM store_metrics;",
+      "en": "SELECT ROUND(SUM(revenue) / NULLIF(SUM(orders_sold),0),2) AS ticket\nFROM store_metrics;"
+    }
+  },
+  "ontime": {
+    "type": "model",
+    "test": "04.05-3",
+    "hint": {
+      "pt": "Quatro entregas no prazo entre cinco concluídas.",
+      "en": "Four on-time deliveries out of five completed."
+    },
+    "starter": {
+      "pt": "WITH stores AS (\n SELECT store_id, COUNT(*) AS delivered,\n        COUNT(*) FILTER (WHERE delivered_on <= due_on) AS on_time\n FROM orders WHERE canceled = 0 AND delivered_on IS NOT NULL\n GROUP BY store_id\n)\nSELECT ROUND(AVG(100.0 * on_time / delivered),2) AS mean_store,\n       ROUND(100.0 * SUM(on_time) / NULLIF(SUM(delivered),0),2) AS overall\nFROM stores;",
+      "en": "WITH stores AS (\n SELECT store_id, COUNT(*) AS delivered,\n        COUNT(*) FILTER (WHERE delivered_on <= due_on) AS on_time\n FROM orders WHERE canceled = 0 AND delivered_on IS NOT NULL\n GROUP BY store_id\n)\nSELECT ROUND(AVG(100.0 * on_time / delivered),2) AS mean_store,\n       ROUND(100.0 * SUM(on_time) / NULLIF(SUM(delivered),0),2) AS overall\nFROM stores;"
+    }
+  },
+  "balances": {
+    "type": "model",
+    "test": "04.05-4",
+    "hint": {
+      "pt": "O estorno vem depois do pico de R$ 650.",
+      "en": "The refund comes after the $650 peak."
+    },
+    "starter": {
+      "pt": "WITH daily AS (\n SELECT posted_on, SUM(cash) AS net FROM f_cash GROUP BY posted_on\n), balances AS (\n SELECT posted_on, SUM(net) OVER (ORDER BY posted_on) AS balance\n FROM daily\n)\nSELECT SUM(balance), MAX(balance), arg_max(balance, posted_on)\nFROM balances;",
+      "en": "WITH daily AS (\n SELECT posted_on, SUM(cash) AS net FROM f_cash GROUP BY posted_on\n), balances AS (\n SELECT posted_on, SUM(net) OVER (ORDER BY posted_on) AS balance\n FROM daily\n)\nSELECT SUM(balance), MAX(balance), arg_max(balance, posted_on)\nFROM balances;"
+    }
+  }
+}

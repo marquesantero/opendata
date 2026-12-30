@@ -1,0 +1,46 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "12.03-1",
+    "hint": {
+      "pt": "O item 1 pode aparecer em vários pedidos. Use `order_id` e `line_id` para localizar cada item. Para conferir o total do pedido, quais linhas você precisa somar juntas?",
+      "en": "Several orders can have a line 1. Use `order_id` and `line_id` to identify each item. Which rows belong together when you check the order total?"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "12.03-2",
+    "hint": {
+      "pt": "Use FILTER na soma da venda. Os movimentos do extrato já têm sinal e usam a data de lançamento.",
+      "en": "Apply FILTER to the sales sum. Statement entries are signed and use posting date."
+    },
+    "starter": {
+      "pt": "SELECT COUNT(*) AS valid_orders,\n       COUNT(*) FILTER (WHERE canceled = 0) AS sold,\n       SUM(amount) AS sales,\n       (SELECT SUM(amount) FROM bank) AS net_cash\nFROM orders;",
+      "en": "SELECT COUNT(*) AS valid_orders,\n       COUNT(*) FILTER (WHERE canceled = 0) AS sold,\n       SUM(amount) AS sales,\n       (SELECT SUM(amount) FROM bank) AS net_cash\nFROM orders;"
+    },
+    "solution": {
+      "pt": "SELECT COUNT(*) AS valid_orders,\n       COUNT(*) FILTER (WHERE canceled = 0) AS sold,\n       SUM(amount) FILTER (WHERE canceled = 0) AS sales,\n       (SELECT SUM(amount) FROM bank) AS net_cash\nFROM orders;",
+      "en": "SELECT COUNT(*) AS valid_orders,\n       COUNT(*) FILTER (WHERE canceled = 0) AS sold,\n       SUM(amount) FILTER (WHERE canceled = 0) AS sales,\n       (SELECT SUM(amount) FROM bank) AS net_cash\nFROM orders;"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "12.03-3",
+    "hint": {
+      "pt": "A identidade da entrega e o conteúdo devem ser verificados juntos. Uma repetição idêntica pode devolver a mesma referência.",
+      "en": "Check identity and content together. An identical repeat can return the same reference."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "12.03-4",
+    "hint": {
+      "pt": "Cada linha de history tem edição solicitada, resultado da tentativa e edição visível. Procure ack_lost e veja a coluna final.",
+      "en": "Each history row contains requested edition, attempt outcome and visible edition. Find ack_lost and inspect the last column."
+    },
+    "starter": {
+      "pt": "from release import exercise\nimport json\nprint(json.dumps(exercise()))",
+      "en": "from release import exercise\nimport json\nprint(json.dumps(exercise()))"
+    }
+  }
+}

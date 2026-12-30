@@ -156,7 +156,7 @@ const LabAccess=(()=>{
    for(const other of modes)other.setAttribute('aria-pressed',String(other===button))
    for(const path of panel.querySelectorAll('[data-path]'))path.hidden=path.dataset.path!==button.dataset.mode
   }
-  if(key&&location.hash.split('/')[4]==='servers')modes[2].click()
+  if(key&&location.hash.endsWith('/servers'))modes[2].click()
   for(const button of panel.querySelectorAll('[data-light-open]'))button.onclick=()=>{
    const name=button.dataset.lightOpen
    const target=name==='giro'?giro:name==='field'?parent.querySelector('.field'):porto

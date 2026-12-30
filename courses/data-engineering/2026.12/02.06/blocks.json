@@ -1,0 +1,54 @@
+{
+  "failure": {
+    "type": "file-program",
+    "test": "02.06-1",
+    "hint": {
+      "pt": "Devolva o texto original. Converter para inteiro apaga os zeros à esquerda.",
+      "en": "Return the original string. Integer conversion drops leading zeros."
+    },
+    "starter": {
+      "pt": "def store_code(raw):\n    return str(int(raw))\n\nassert store_code(\"007\") == \"007\", \"007\"\nassert store_code(\"7\") == \"7\", \"7\"\nprint(\"OK\")",
+      "en": "def store_code(raw):\n    return str(int(raw))\n\nassert store_code(\"007\") == \"007\", \"007\"\nassert store_code(\"7\") == \"7\", \"7\"\nprint(\"OK\")"
+    },
+    "solution": {
+      "pt": "def store_code(raw):\n    return raw\n\nassert store_code(\"007\") == \"007\", \"007\"\nassert store_code(\"7\") == \"7\", \"7\"\nprint(\"OK\")",
+      "en": "def store_code(raw):\n    return raw\n\nassert store_code(\"007\") == \"007\", \"007\"\nassert store_code(\"7\") == \"7\", \"7\"\nprint(\"OK\")"
+    }
+  },
+  "unit": {
+    "type": "file-program",
+    "test": "02.06-2",
+    "hint": {
+      "pt": "Use a mesma data para o prazo e para a entrega. Pela regra da loja, esse pedido chegou a tempo? Escreva sua previsão em um `assert` antes do `print`.",
+      "en": "Use the same date for the deadline and delivery. Under the store’s policy, is that on time? Put your prediction in an `assert` before the `print`."
+    },
+    "starter": {
+      "pt": "def status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"cancelado\"\n    if not delivered:\n        return \"aberto\"\n    if delivered <= due:\n        return \"pontual\"\n    return \"atrasado\"\n\nassert status(\"1\",\"2026-02-02\",\"\") == \"cancelado\"\nassert status(\"0\",\"2026-02-02\",\"\") == \"aberto\"\nprint(\"OK\")",
+      "en": "def status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"canceled\"\n    if not delivered:\n        return \"open\"\n    if delivered <= due:\n        return \"on_time\"\n    return \"late\"\n\nassert status(\"1\",\"2026-02-02\",\"\") == \"canceled\"\nassert status(\"0\",\"2026-02-02\",\"\") == \"open\"\nprint(\"OK\")"
+    }
+  },
+  "integration": {
+    "type": "file-program",
+    "test": "02.06-3",
+    "hint": {
+      "pt": "O último False mostra que a pasta de teste foi removida ao sair do with.",
+      "en": "The final False tells you the temporary folder was removed on leaving the with block."
+    },
+    "starter": {
+      "pt": "import csv, json\nfrom tempfile import TemporaryDirectory\nfrom pathlib import Path\n\ndef convert(folder):\n    with (folder / \"in.csv\").open(newline=\"\") as f:\n        rows = list(csv.DictReader(f))\n    (folder / \"out.json\").write_text(json.dumps(rows))\n\nwith TemporaryDirectory() as tmp:\n    folder = Path(tmp)\n    (folder / \"in.csv\").write_text(\"store_id\\n007\\n7\\n\")\n    convert(folder)\n    result = json.loads((folder / \"out.json\").read_text())\n    assert [r[\"store_id\"] for r in result] == [\"007\", \"7\"]\n    print(result)\nprint(folder.exists())",
+      "en": "import csv, json\nfrom tempfile import TemporaryDirectory\nfrom pathlib import Path\n\ndef convert(folder):\n    with (folder / \"in.csv\").open(newline=\"\") as f:\n        rows = list(csv.DictReader(f))\n    (folder / \"out.json\").write_text(json.dumps(rows))\n\nwith TemporaryDirectory() as tmp:\n    folder = Path(tmp)\n    (folder / \"in.csv\").write_text(\"store_id\\n007\\n7\\n\")\n    convert(folder)\n    result = json.loads((folder / \"out.json\").read_text())\n    assert [r[\"store_id\"] for r in result] == [\"007\", \"7\"]\n    print(result)\nprint(folder.exists())"
+    }
+  },
+  "suite": {
+    "type": "file-program",
+    "test": "02.06-4",
+    "hint": {
+      "pt": "Na classe, defina test_late(self) e compare a entrega de 05/02 com o prazo de 04/02. Use o texto atrasado.",
+      "en": "In the class, define test_late(self) and compare a Feb 5 delivery with a Feb 4 due date. Use late."
+    },
+    "starter": {
+      "pt": "import unittest\ndef status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"cancelado\"\n    if not delivered:\n        return \"aberto\"\n    if delivered <= due:\n        return \"pontual\"\n    return \"atrasado\"\n\nclass DeliveryTest(unittest.TestCase):\n    def test_limit(self):\n        self.assertEqual(status(\"0\",\"2026-02-02\",\"2026-02-02\"),\"pontual\")\n\n    def test_cancel(self):\n        self.assertEqual(status(\"1\",\"2026-02-02\",\"\"),\"cancelado\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(DeliveryTest)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)",
+      "en": "import unittest\ndef status(cancel, due, delivered):\n    if cancel == \"1\":\n        return \"canceled\"\n    if not delivered:\n        return \"open\"\n    if delivered <= due:\n        return \"on_time\"\n    return \"late\"\n\nclass DeliveryTest(unittest.TestCase):\n    def test_limit(self):\n        self.assertEqual(status(\"0\",\"2026-02-02\",\"2026-02-02\"),\"on_time\")\n\n    def test_cancel(self):\n        self.assertEqual(status(\"1\",\"2026-02-02\",\"\"),\"canceled\")\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(DeliveryTest)\nresult = unittest.TextTestRunner(verbosity=2).run(suite)"
+    }
+  }
+}
