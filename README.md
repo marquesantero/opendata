@@ -1,77 +1,122 @@
 <p align="right"><strong>Português</strong> · <a href="README.en.md">English</a></p>
 
-[![Open Data — Engenharia de dados na prática. 12 áreas, 74 aulas, 148 exercícios e 12 projetos.](.github/readme/cover-pt.png)](https://marquesantero.github.io/opendata/#/pt/home)
-
 <p align="center">
-  <a href="https://opendata.intentus.dev/#/pt/courses"><strong>Todos os cursos →</strong></a> ·
-  <a href="https://marquesantero.github.io/opendata/#/pt/logic/2026.12/01.01">Começar do zero</a> ·
-  <a href="https://marquesantero.github.io/opendata/#/pt/lab">Laboratório</a>
+<a href="https://opendata.intentus.dev/#/pt/home">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/readme/cover-pt.png">
+    <img width="100%" src=".github/readme/day-pt.png" alt="Open Data — Lógica, Python e engenharia de dados. 5 cursos, 182 aulas, 160 exercícios no lab e 28 projetos.">
+  </picture>
+</a>
 </p>
 
-O Open Data reúne cursos gratuitos de lógica, Python e engenharia de dados em português e inglês. Você pode resolver exercícios e executar **Python e SQL no navegador**. Veja um exemplo de Engenharia de Dados.
+<p align="center">
+  <a href="https://github.com/marquesantero/opendata/actions/workflows/pages.yml"><img alt="Testes e publicação na main" src="https://img.shields.io/github/actions/workflow/status/marquesantero/opendata/pages.yml?branch=main&amp;label=CI&amp;logo=github"></a>
+  <a href="README.en.md"><img alt="Cursos em português e inglês" src="https://img.shields.io/badge/idiomas-PT%20%C2%B7%20EN-236b79"></a>
+  <a href="https://opendata.intentus.dev/#/pt/lab"><img alt="Laboratório de Python e SQL" src="https://img.shields.io/badge/lab-Python%20%2B%20SQL-146859"></a>
+  <a href="LICENSE"><img alt="Código sob a licença MIT" src="https://img.shields.io/badge/c%C3%B3digo-MIT-346590"></a>
+  <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br"><img alt="Conteúdo sob CC BY-NC-SA 4.0" src="https://img.shields.io/badge/conte%C3%BAdo-CC%20BY--NC--SA%204.0-974628"></a>
+  <a href="https://github.com/marquesantero/opendata/issues"><img alt="Issues abertas no GitHub" src="https://img.shields.io/github/issues-raw/marquesantero/opendata?label=issues"></a>
+</p>
 
-[![Dois pedidos viram três linhas depois do JOIN. O pedido 1001 aparece duas vezes, uma por item. Abra o experimento para comparar.](.github/readme/join-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/join)
+<p align="center">
+  <a href="https://opendata.intentus.dev/#/pt/home"><strong>Abrir o Open Data →</strong></a> &nbsp; · &nbsp;
+  <a href="https://opendata.intentus.dev/#/pt/courses">Cursos</a> &nbsp; · &nbsp;
+  <a href="https://opendata.intentus.dev/#/pt/courses/paths">Trilhas&nbsp;curtas</a> &nbsp; · &nbsp;
+  <a href="https://opendata.intentus.dev/#/pt/lab">Laboratório</a> &nbsp; · &nbsp;
+  <a href="https://opendata.intentus.dev/#/pt/library">Biblioteca</a>
+</p>
 
-[Abra o experimento](https://marquesantero.github.io/opendata/rc/#/pt/join) e alterne entre **Antes do JOIN** e **Depois do JOIN**. Acompanhe o pedido 1001. Quantas vezes o valor dele entra na soma?
-
-> Estude na [Intentus](https://opendata.intentus.dev/#/pt) ou no [GitHub Pages](https://marquesantero.github.io/opendata/#/pt). O acesso é livre e o progresso dos visitantes não fica salvo. Guarde o link da aula e baixe seus arquivos antes de fechar a aba.
+O **Open Data** é uma plataforma gratuita para aprender a programar e trabalhar com dados. Você pode começar sem cadastro, escrever **Python e SQL no navegador** e ver o que muda quando altera uma regra ou um valor.
 
 ## Por onde começar?
 
-**Nunca programei.**
+Se você nunca programou, experimente a travessia de barco. Já entende como funcionam decisões e repetições? **Primeiros passos** é uma oficina curta. **Fundamentos** dá mais tempo para praticar, investigar erros e testar seus próprios programas.
 
-Comece com [duas compras da Farol](https://marquesantero.github.io/opendata/rc/#/pt/grade/01.01). Basta comparar os dois arquivos. Depois do [primeiro projeto](https://marquesantero.github.io/opendata/rc/#/pt/grade/P01), você pode seguir por [Python](https://marquesantero.github.io/opendata/rc/#/pt/grade/02.01) ou [SQL](https://marquesantero.github.io/opendata/rc/#/pt/grade/03.01).
+<table>
+  <tr>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/logic/2026.12"><img src=".github/readme/logic.png" width="160" alt="Lógica de programação e pensamento computacional"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/pt/courses/logic/2026.12"><strong>Lógica de programação e pensamento computacional</strong></a><br>
+      Na fila há grupos de duas, cinco e três pessoas. O barco tem seis lugares e os grupos precisam ficar juntos. <a href="https://opendata.intentus.dev/#/pt/logic/2026.12/01.01">Quem embarca? →</a></td>
+  </tr>
+  <tr>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/python-for-data/2026.12"><img src=".github/readme/python-for-data.png" width="160" alt="Primeiros passos com Python"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/pt/courses/python-for-data/2026.12"><strong>Primeiros passos com Python</strong></a><br>
+      A Cesta do Bairro recebeu uma lista de doações com lotes repetidos. Quantas caixas cada equipe pode distribuir? <a href="https://opendata.intentus.dev/#/pt/python-for-data/2026.12/01.01">Some as primeiras entregas →</a></td>
+  </tr>
+  <tr>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/python-foundations/2026.12"><img src=".github/readme/python-foundations.png" width="160" alt="Python — Fundamentos da linguagem"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/pt/courses/python-foundations/2026.12"><strong>Python — Fundamentos da linguagem</strong></a><br>
+      Da venda de passagens ao empréstimo de livros, aprenda a dividir um programa em funções e a testar suas regras. <a href="https://opendata.intentus.dev/#/pt/python-foundations/2026.12/01.01">Confira os bilhetes →</a></td>
+  </tr>
+  <tr>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/applied-python-data/2026.12"><img src=".github/readme/applied-python-data.png" width="160" alt="Python para dados"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/pt/courses/applied-python-data/2026.12"><strong>Python para dados</strong></a><br>
+      Faltaram bicicletas ou a estação perdeu o sinal? Cruze as leituras com as viagens em Python e SQL. <a href="https://opendata.intentus.dev/#/pt/applied-python-data/2026.12/01.01">Investigue a primeira estação →</a></td>
+  </tr>
+  <tr>
+    <td width="21%"><a href="https://opendata.intentus.dev/#/pt/courses/data-engineering/2026.12"><img src=".github/readme/data-engineering.png" width="160" alt="Engenharia de Dados"></a></td>
+    <td><a href="https://opendata.intentus.dev/#/pt/courses/data-engineering/2026.12"><strong>Engenharia de Dados</strong></a><br>
+      Acompanhe os pedidos da loja Farol desde a chegada dos arquivos até a entrega de um produto de dados que outra equipe consiga operar. <a href="https://opendata.intentus.dev/#/pt/data-engineering/2026.12/01.01">Compare dois pedidos →</a></td>
+  </tr>
+</table>
 
-**Já trabalho com dados.**
+O portal não salva o progresso de visitantes. Antes de sair, guarde o link da aula e baixe seus arquivos. O portal também está disponível no [GitHub Pages](https://marquesantero.github.io/opendata/#/pt/home).
 
-Tente resolver [o lote que chegou duas vezes](https://marquesantero.github.io/opendata/rc/#/pt/grade/P05). Se o total fechar, como você vai provar que nenhum pedido entrou em duplicidade?
+## Uma estação sem bicicletas ou sem sinal?
 
-**Quero testar minhas decisões.**
+Um sensor deveria informar quantas bicicletas havia na estação em quatro momentos do dia. Recebemos `[2, 0, None, 1]`. **Quantas vezes temos certeza de que a estação estava vazia?**
 
-São [8h17 da manhã](https://marquesantero.github.io/opendata/rc/#/pt/grade/08.06). Todos os jobs terminaram sem erro, mas o painel mostra 12% menos pedidos. O que você verifica antes de avisar o time de vendas?
+[![Exemplo de Python no Open Data. O programa conta quantas vezes o zero aparece nas leituras e imprime 1.](.github/readme/practice-pt.png)](https://opendata.intentus.dev/#/pt/home)
 
-## O que muda ao longo do curso
-
-- **01–03 · Dados, Python e SQL.** Leia os arquivos da loja, escreva um validador e monte o primeiro relatório de vendas.
-- **04–06 · Modelagem, ingestão e processamento.** Defina o que conta como venda e trate atrasos, reenvios e correções.
-- **07–09 · Orquestração, qualidade e segurança.** Recupere uma execução interrompida, investigue alertas e decida quem pode acessar o relatório.
-- **10–12 · Custos, arquitetura e produto.** Compare soluções e entregue um [projeto final](https://marquesantero.github.io/opendata/rc/#/pt/grade/P12) que outra pessoa consiga operar.
-
-[Consultar as 74 aulas, os pré-requisitos e os critérios de cada projeto →](docs/grade-curricular.md)
-
-## Um desafio de produção
-
-Uma viagem de bicicleta teve o preço corrigido. O arquivo com o desconto foi salvo, mas o processo caiu antes de confirmar a leitura no Kafka. **Como retomar sem dar o desconto duas vezes?**
-
-[![O Kafka e o S3 indicam posições diferentes na partição P1. A atividade pede que você escolha como retomar o processamento.](.github/readme/recovery-pt.png)](https://marquesantero.github.io/opendata/rc/#/pt/grade/P07)
-
-**Em um computador com poucos recursos**, abra [Laboratório](https://marquesantero.github.io/opendata/rc/#/pt/lab) e escolha **Começar a simulação**. Em quatro passos, você confere uma cobrança repetida e acompanha uma correção atrasada. Para executar o código, escolha **Com Python** e baixe o [kit leve](docs/field/light/PT.md). São cerca de 11 KiB, com Python e SQLite, sem servidores.
-
-**No navegador**, abra o [projeto 07](https://marquesantero.github.io/opendata/rc/#/pt/grade/P07), expanda **Giro · do Kafka à publicação** e escolha **Retomar após a falha**. Você vai comparar registros de uma execução real.
-
-**Na sua máquina**, reproduza a falha com o [kit Porto](docs/field/porto/PT.md). Ele usa Kafka, Airflow, Spark e SeaweedFS com API S3. A etapa de Kubernetes é opcional. Para investigar a queda de um servidor com NATS, Dagster e PostgreSQL, use o [kit Giro](docs/field/PT.md).
-
-## Quer contribuir?
-
-Uma explicação ficou confusa? [Conte onde travou](https://github.com/marquesantero/opendata/issues/new?template=report.md) e inclua o link da aula. Para propor um exercício ou uma nova área, veja o [guia de contribuição](CONTRIBUTING.md).
+[Abra a página inicial](https://opendata.intentus.dev/#/pt/home) e procure **Teste no navegador**. Execute o exemplo em Python. Depois, troque `None` por `0` e execute de novo.
 
 <details>
-<summary><strong>Rodar o portal localmente e conferir os testes</strong></summary>
+<summary><strong>Por que a contagem mudou?</strong></summary>
 
-Na raiz do repositório, execute o comando abaixo e abra o [portal local](http://127.0.0.1:18746/navegacao.html#/pt/home).
+O programa encontra **uma** leitura igual a zero. Na terceira posição, `None` indica que falta uma leitura. A estação poderia estar vazia ou cheia naquele momento.
+
+Depois da troca, o programa conta **duas** leituras iguais a zero. Se esse número orientasse a reposição de bicicletas, a equipe poderia mandar um caminhão para uma estação que já tinha bicicletas.
+
+</details>
+
+## Já trabalha com dados?
+
+- [**O lote que chegou duas vezes**](https://opendata.intentus.dev/#/pt/data-engineering/2026.12/P05) · Um parceiro reenviou dois lotes de pagamentos. Como impedir que uma cobrança cancelada volte a aparecer no saldo?
+- [**O alerta das 8h17**](https://opendata.intentus.dev/#/pt/data-engineering/2026.12/08.06) · Todos os jobs terminaram sem erro, mas o painel mostra 12% menos pedidos. O que você verifica primeiro?
+- [**Um job interrompido**](https://opendata.intentus.dev/#/pt/data-engineering/2026.12/P07) · A publicação ficou sem confirmação. Simule uma falha antes da gravação e outra logo depois. Como decidir se é seguro repetir a carga?
+
+<details>
+<summary><strong>Quero reproduzir as falhas na minha máquina</strong></summary>
+
+- [Kit leve](docs/field/light/PT.md) · Confira cobranças repetidas com Python e SQLite, sem instalar serviços.
+- [Giro](docs/field/PT.md) · Compare as viagens com o extrato bancário. No laboratório opcional, simule a queda de um servidor com NATS, Dagster e PostgreSQL.
+- [Porto](docs/field/porto/PT.md) · Interrompa e retome um pipeline com Kafka, Airflow, Spark e SeaweedFS, que oferece uma API compatível com S3. A etapa de Kubernetes é opcional.
+
+</details>
+
+## Como contribuir
+
+Se uma explicação ficou confusa ou um exercício deu um resultado inesperado, [conte o que aconteceu](https://github.com/marquesantero/opendata/issues/new?template=report.md). Inclua o link da aula e o passo em que surgiu a dúvida.
+
+Para propor uma aula ou um curso, consulte o [guia de contribuição](CONTRIBUTING.md), o [guia editorial](docs/guia-editorial.md) e o [exemplo de atividade interativa](tools/courses/README.md).
+
+<details>
+<summary><strong>Rodar o portal e os testes localmente</strong></summary>
+
+Com Python 3.10+, Node.js 22 e Make instalados, rode o comando abaixo na raiz do repositório. Depois, abra a [prévia local](http://127.0.0.1:19487/).
 
 ```sh
-python3 -m http.server 18746 --bind 127.0.0.1 --directory docs
+make course-preview
 ```
 
-Use Python 3.10+ e Node.js 22 para validar o material com `make check`. Para testar o navegador, rode `make setup` e depois `make browser`. Para atualizar as imagens deste guia, execute `node tools/sql-web/readme-art.mjs` após o setup.
+Reinicie a prévia depois de editar as aulas. Para validar o material, execute `make check`. Para os testes no navegador, rode `make setup` uma vez e depois `make course-check`.
 
-O [piloto de contas](tools/architecture/README.md) é separado do portal público. Use `make preview` para simular duas sessões com dados fictícios.
+Para atualizar as capas, os números do catálogo e as capturas de tela, execute `node tools/sql-web/readme-art.mjs` após o setup. O [piloto de contas](tools/architecture/README.md) tem uma prévia separada com dados fictícios, disponível com `make preview`.
 
 [Arquitetura](ARQUITETURA.md) · [Operação e custos](OPERACAO.md) · [Roadmap](ROADMAP.md) · [Segurança](SECURITY.md)
 
 </details>
 
-[![Testes e publicação](https://github.com/marquesantero/opendata/actions/workflows/pages.yml/badge.svg?branch=main)](https://github.com/marquesantero/opendata/actions/workflows/pages.yml)
+---
 
-[Código sob MIT](LICENSE) · [Conteúdo sob CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br) · [Termos de uso](LICENSE)
+**Licenças** · O código, inclusive o dos exemplos, usa a licença [MIT](LICENSE). O material didático original segue a [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.pt-br). Materiais de terceiros mantêm suas próprias licenças.
