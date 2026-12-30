@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "11.01-1",
+    "hint": {
+      "pt": "Procure um início, um fim, um limite e alguém que possa conferir. A hora em que o job começou deixa de fora uma parte da espera.",
+      "en": "Look for a start, an end, a limit and someone who can check it. Starting the clock with the job leaves out part of the wait."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "11.01-2",
+    "hint": {
+      "pt": "Um pedido chegou um segundo depois das 10h. A coleta das 10h já tinha passado. Se a próxima coleta for às 10h10, quanto tempo já terá passado antes de começar o processamento?",
+      "en": "An order arrived at 10:00:01 a.m., just after the 10:00 pickup. If the next pickup is at 10:10, how long will the order have waited before processing even starts?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "11.01-3",
+    "hint": {
+      "pt": "Comece pelos 15 minutos. Reserve quatro para processar e publicar e três para uma nova tentativa. O restante é o intervalo máximo.",
+      "en": "Start with 15 minutes. Set aside four for processing and publication and three for one retry. The remainder is your maximum interval."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "11.01-4",
+    "hint": {
+      "pt": "Some os três tempos antes de comparar. Rode também com retry igual a zero.",
+      "en": "Add all three times before comparing. Also try a zero retry."
+    },
+    "starter": {
+      "pt": "def fits(interval, processing, retry, deadline=900):\n    return interval + processing <= deadline\n\nprint(fits(600, 240, 180))\nprint(fits(480, 240, 180))",
+      "en": "def fits(interval, processing, retry, deadline=900):\n    return interval + processing <= deadline\n\nprint(fits(600, 240, 180))\nprint(fits(480, 240, 180))"
+    },
+    "solution": {
+      "pt": "def fits(interval, processing, retry, deadline=900):\n    return interval + processing + retry <= deadline\n\nprint(fits(600, 240, 180))\nprint(fits(480, 240, 180))",
+      "en": "def fits(interval, processing, retry, deadline=900):\n    return interval + processing + retry <= deadline\n\nprint(fits(600, 240, 180))\nprint(fits(480, 240, 180))"
+    }
+  }
+}

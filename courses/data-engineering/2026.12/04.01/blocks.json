@@ -1,0 +1,80 @@
+{
+  "metrics": {
+    "type": "model",
+    "test": "04.01-1",
+    "hint": {
+      "pt": "Veja qual coluna de data aparece em cada consulta.",
+      "en": "Look at the date column used by each query."
+    },
+    "starter": {
+      "pt": "SELECT strftime(ordered_on, '%Y-%m') AS period, SUM(amount) AS sales\nFROM orders WHERE canceled = 0\nGROUP BY period ORDER BY period;",
+      "en": "SELECT strftime(ordered_on, '%Y-%m') AS period, SUM(amount) AS sales\nFROM orders WHERE canceled = 0\nGROUP BY period ORDER BY period;"
+    },
+    "variants": [
+      {
+        "name": {
+          "pt": "Vendas",
+          "en": "Sales"
+        }
+      },
+      {
+        "name": {
+          "pt": "Caixa",
+          "en": "Cash"
+        },
+        "starter": {
+          "pt": "SELECT strftime(posted_on, '%Y-%m') AS period, SUM(amount) AS cash\nFROM payments GROUP BY period ORDER BY period;",
+          "en": "SELECT strftime(posted_on, '%Y-%m') AS period, SUM(amount) AS cash\nFROM payments GROUP BY period ORDER BY period;"
+        }
+      }
+    ]
+  },
+  "dates": {
+    "type": "model",
+    "test": "04.01-2",
+    "hint": {
+      "pt": "O último dia de janeiro e o primeiro de fevereiro são meses diferentes.",
+      "en": "January 31 and February 1 belong to different months."
+    },
+    "starter": {
+      "pt": "SELECT o.ordered_on, p.event_id, p.posted_on, p.amount\nFROM orders o JOIN payments p USING (order_id)\nWHERE o.order_id = 1002;",
+      "en": "SELECT o.ordered_on, p.event_id, p.posted_on, p.amount\nFROM orders o JOIN payments p USING (order_id)\nWHERE o.order_id = 1002;"
+    }
+  },
+  "refund": {
+    "type": "model",
+    "test": "04.01-3",
+    "hint": {
+      "pt": "Confira separadamente as duas condições do filtro. Qual delas identifica a compra? Qual delas esconde um lançamento negativo?",
+      "en": "Look at the two conditions separately. Which one identifies the order? Which one hides a negative entry?"
+    },
+    "starter": {
+      "pt": "SELECT event_id, amount FROM payments\nWHERE order_id = 1001 AND amount > 0\nORDER BY event_id;",
+      "en": "SELECT event_id, amount FROM payments\nWHERE order_id = 1001 AND amount > 0\nORDER BY event_id;"
+    },
+    "answer": {
+      "pt": "SELECT event_id, amount FROM payments\nWHERE order_id = 1001 ORDER BY event_id;",
+      "en": "SELECT event_id, amount FROM payments\nWHERE order_id = 1001 ORDER BY event_id;"
+    }
+  },
+  "keys": {
+    "type": "model-note",
+    "mode": "keys"
+  },
+  "totals": {
+    "type": "model",
+    "test": "04.01-4",
+    "hint": {
+      "pt": "Na carga de exemplo, f_order já exclui cancelados e f_cash guarda os dois sinais.",
+      "en": "In the sample model, f_order excludes cancellations and f_cash keeps both signs."
+    },
+    "starter": {
+      "pt": "SELECT (SELECT SUM(sales) FROM f_order WHERE ordered_on <= DATE '2026-02-09') AS sales,\n       (SELECT SUM(cash) FROM f_cash WHERE available_on <= DATE '2026-02-09') AS cash;",
+      "en": "SELECT (SELECT SUM(sales) FROM f_order WHERE ordered_on <= DATE '2026-02-09') AS sales,\n       (SELECT SUM(cash) FROM f_cash WHERE available_on <= DATE '2026-02-09') AS cash;"
+    }
+  },
+  "model-contract-note": {
+    "type": "model-note",
+    "mode": "contract"
+  }
+}

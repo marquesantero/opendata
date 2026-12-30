@@ -1,0 +1,58 @@
+{
+  "extension": {
+    "type": "ingest",
+    "test": "05.06-1",
+    "hint": {
+      "pt": "Mantenha os campos extras no bruto, mesmo que a projeção ainda não os use.",
+      "en": "Keep new fields in raw storage even when the projection ignores them."
+    },
+    "starter": {
+      "pt": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\n\nold = events[0]\nnew = dict(old, source=\"mobile\")\nstrict = set(new) == set(old)\nview = {k: new[k] for k in old}\nprint(strict, view == old, new[\"source\"])",
+      "en": "from pathlib import Path\nimport json\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nevents = [json.loads(line) for line in lines]\n\nold = events[0]\nnew = dict(old, source=\"mobile\")\nstrict = set(new) == set(old)\nview = {k: new[k] for k in old}\nprint(strict, view == old, new[\"source\"])"
+    }
+  },
+  "schema": {
+    "type": "ingest",
+    "test": "05.06-2",
+    "hint": {
+      "pt": "Examine state e quarantine. Um estado vazio é diferente de um saldo aceito com valor zero.",
+      "en": "Check state and quarantine. Empty state is different from an accepted zero balance."
+    },
+    "starter": {
+      "pt": "import json\nfrom ingest import process\n\n\nraw = '{\"batch\":\"C\",\"id\":\"E04\",\"version\":1,\"op\":\"UPSERT\",\"amount\":{\"value\":75,\"currency\":\"BRL\"},\"event_time\":\"10:33\",\"arrival\":\"10:34\"}'\nbefore = process([raw], [1])\nrejected = before[\"quarantine\"][0]\nprint(before[\"state\"])\nprint(rejected)",
+      "en": "import json\nfrom ingest import process\n\n\nraw = '{\"batch\":\"C\",\"id\":\"E04\",\"version\":1,\"op\":\"UPSERT\",\"amount\":{\"value\":75,\"currency\":\"USD\"},\"event_time\":\"10:33\",\"arrival\":\"10:34\"}'\nbefore = process([raw], [1])\nrejected = before[\"quarantine\"][0]\nprint(before[\"state\"])\nprint(rejected)"
+    }
+  },
+  "adapter": {
+    "type": "ingest",
+    "test": "05.06-3",
+    "hint": {
+      "pt": "Compare `isinstance(True, int)` com `type(True) is int`. Qual teste mantém o zero e recusa o booleano? Confira também a moeda do novo formato.",
+      "en": "Compare `isinstance(True, int)` with `type(True) is int`. Which check keeps zero and rejects a Boolean? Remember to check the currency in the new format too."
+    },
+    "starter": {
+      "pt": "def amount(x):\n    if isinstance(x, int) and 0 <= x <= 10**9:\n        return x\n    if isinstance(x, dict):\n        value = x.get(\"value\")\n        if type(value) is int and 0 <= value <= 10**9:\n            return value\n    raise ValueError(\"invalid_amount\")\n\nfor v in [0, 35, {\"value\": 75, \"currency\": \"BRL\"},\n          {\"value\": 75, \"currency\": \"USD\"}, True, None]:\n    try:\n        print(amount(v))\n    except ValueError as error:\n        print(error)",
+      "en": "def amount(x):\n    if isinstance(x, int) and 0 <= x <= 10**9:\n        return x\n    if isinstance(x, dict):\n        value = x.get(\"value\")\n        if type(value) is int and 0 <= value <= 10**9:\n            return value\n    raise ValueError(\"invalid_amount\")\n\nfor v in [0, 35, {\"value\": 75, \"currency\": \"USD\"},\n          {\"value\": 75, \"currency\": \"BRL\"}, True, None]:\n    try:\n        print(amount(v))\n    except ValueError as error:\n        print(error)"
+    },
+    "solution": {
+      "pt": "def amount(x):\n    if type(x) is int and 0 <= x <= 10**9:\n        return x\n    if isinstance(x, dict) and x.get(\"currency\") == \"BRL\":\n        value = x.get(\"value\")\n        if type(value) is int and 0 <= value <= 10**9:\n            return value\n    raise ValueError(\"invalid_amount\")\n\nfor v in [0, 35, {\"value\": 75, \"currency\": \"BRL\"},\n          {\"value\": 75, \"currency\": \"USD\"}, True, None]:\n    try:\n        print(amount(v))\n    except ValueError as error:\n        print(error)",
+      "en": "def amount(x):\n    if type(x) is int and 0 <= x <= 10**9:\n        return x\n    if isinstance(x, dict) and x.get(\"currency\") == \"USD\":\n        value = x.get(\"value\")\n        if type(value) is int and 0 <= value <= 10**9:\n            return value\n    raise ValueError(\"invalid_amount\")\n\nfor v in [0, 35, {\"value\": 75, \"currency\": \"USD\"},\n          {\"value\": 75, \"currency\": \"BRL\"}, True, None]:\n    try:\n        print(amount(v))\n    except ValueError as error:\n        print(error)"
+    }
+  },
+  "adapter-note": {
+    "type": "ingest-note",
+    "mode": "adapter"
+  },
+  "redrive": {
+    "type": "ingest",
+    "test": "05.06-4",
+    "hint": {
+      "pt": "O exemplo isola E04 em um cenário separado de A e B.",
+      "en": "This example isolates E04 in a separate scenario from A and B."
+    },
+    "starter": {
+      "pt": "import json\nfrom ingest import process\ndef amount(x):\n    if type(x) is int and 0 <= x <= 10**9:\n        return x\n    if isinstance(x, dict) and x.get(\"currency\") == \"BRL\":\n        value = x.get(\"value\")\n        if type(value) is int and 0 <= value <= 10**9:\n            return value\n    raise ValueError(\"invalid_amount\")\n\nraw = '{\"batch\":\"C\",\"id\":\"E04\",\"version\":1,\"op\":\"UPSERT\",\"amount\":{\"value\":75,\"currency\":\"BRL\"},\"event_time\":\"10:33\",\"arrival\":\"10:34\"}'\nbefore = process([raw], [1])\nrejected = before[\"quarantine\"][0]\nfixed = json.loads(rejected[\"raw\"])\nfixed[\"amount\"] = amount(fixed[\"amount\"])\nafter = process([json.dumps(fixed)], [1, 1])\nprint(rejected[\"decision\"], after[\"balance\"])\nprint([x[\"decision\"] for x in after[\"history\"]])",
+      "en": "import json\nfrom ingest import process\ndef amount(x):\n    if type(x) is int and 0 <= x <= 10**9:\n        return x\n    if isinstance(x, dict) and x.get(\"currency\") == \"USD\":\n        value = x.get(\"value\")\n        if type(value) is int and 0 <= value <= 10**9:\n            return value\n    raise ValueError(\"invalid_amount\")\n\nraw = '{\"batch\":\"C\",\"id\":\"E04\",\"version\":1,\"op\":\"UPSERT\",\"amount\":{\"value\":75,\"currency\":\"USD\"},\"event_time\":\"10:33\",\"arrival\":\"10:34\"}'\nbefore = process([raw], [1])\nrejected = before[\"quarantine\"][0]\nfixed = json.loads(rejected[\"raw\"])\nfixed[\"amount\"] = amount(fixed[\"amount\"])\nafter = process([json.dumps(fixed)], [1, 1])\nprint(rejected[\"decision\"], after[\"balance\"])\nprint([x[\"decision\"] for x in after[\"history\"]])"
+    }
+  }
+}

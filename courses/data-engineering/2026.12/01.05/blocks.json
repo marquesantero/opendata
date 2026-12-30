@@ -1,0 +1,207 @@
+{
+  "sort": {
+    "type": "waits",
+    "title": {
+      "pt": "Tempo em minutos",
+      "en": "Wait in minutes"
+    },
+    "mode": "sort",
+    "values": [
+      3,
+      42,
+      2,
+      1,
+      2
+    ],
+    "extra": [],
+    "labels": [
+      {
+        "pt": "Ordem das ligações",
+        "en": "Call order"
+      },
+      {
+        "pt": "Do menor para o maior",
+        "en": "Shortest first"
+      }
+    ],
+    "comments": [
+      {
+        "pt": "Quatro pessoas esperaram até três minutos. Uma ficou na linha por 42. Esse retrato de como os tempos se espalham é a distribuição das esperas.",
+        "en": "Four people waited at most three minutes. One waited 42. This pattern of how the times spread out is the distribution of waits."
+      },
+      {
+        "pt": "O terceiro valor, 2 minutos, fica no meio. Essa é a mediana. Há duas posições antes dele e duas depois.",
+        "en": "The third value, 2 minutes, sits in the middle. That’s the median. Two positions come before it and two after."
+      }
+    ]
+  },
+  "review-1-5": {
+    "type": "reveal",
+    "title": {
+      "pt": "E com quatro pessoas?",
+      "en": "What about four people?"
+    },
+    "body": {
+      "pt": "Em 1, 2, 4, 9, os dois tempos do meio são 2 e 4. A mediana é (2 + 4) ÷ 2 = 3 minutos.",
+      "en": "For 1, 2, 4, 9 the two middle times are 2 and 4. The median is (2 + 4) ÷ 2 = 3 minutes."
+    }
+  },
+  "slow": {
+    "type": "waits",
+    "title": {
+      "pt": "Espera mais longa",
+      "en": "Longest wait"
+    },
+    "mode": "mean",
+    "values": [
+      1,
+      2,
+      2,
+      3,
+      42
+    ],
+    "limit": 92,
+    "step": 5
+  },
+  "note-2": {
+    "type": "note",
+    "body": {
+      "pt": "Esse valor tão distante dos outros é um valor extremo. Confira se houve erro de registro antes de decidir o que fazer com ele. Alguém pode ter esperado mesmo.",
+      "en": "A value far from the others is an outlier. Check for a recording error before deciding what to do. Someone may really have waited that long."
+    }
+  },
+  "ten": {
+    "type": "waits",
+    "title": {
+      "pt": "Tempo em minutos",
+      "en": "Wait in minutes"
+    },
+    "mode": "p90",
+    "values": [
+      1,
+      2,
+      2,
+      3,
+      42
+    ],
+    "extra": [
+      3,
+      4,
+      4,
+      6,
+      8
+    ],
+    "labels": [
+      {
+        "pt": "5 ligações",
+        "en": "5 calls"
+      },
+      {
+        "pt": "10 ligações",
+        "en": "10 calls"
+      }
+    ],
+    "comments": [
+      {
+        "pt": "5 × 0,9 = 4,5, que sobe para 5. Na posição 5, o P90 é 42 minutos.",
+        "en": "5 × 0.9 = 4.5, rounded up to 5. At position 5, P90 is 42 minutes."
+      },
+      {
+        "pt": "10 × 0,9 = 9. Na posição 9, o P90 é 8 minutos.",
+        "en": "10 × 0.9 = 9. At position 9, P90 is 8 minutes."
+      }
+    ]
+  },
+  "review-3-5": {
+    "type": "reveal",
+    "title": {
+      "pt": "Por que minha planilha deu outro valor?",
+      "en": "Why does my spreadsheet disagree?"
+    },
+    "body": {
+      "pt": "Aqui, conte as posições a partir de 1. Se a conta der 4,5, use a 5ª posição. Algumas planilhas estimam um valor entre duas observações. Confira qual método a função usa antes de comparar os resultados.",
+      "en": "Here, positions start at 1. If the calculation gives 4.5, use the fifth value. Some spreadsheets estimate a value between two observations. Check which method the function uses before comparing results."
+    }
+  },
+  "q53": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual frase descreve melhor o que aconteceu?",
+      "en": "Which sentence best describes what happened?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "Todo mundo esperou uns 10 minutos.",
+          "en": "Everyone waited about 10 minutes."
+        },
+        "feedback": {
+          "pt": "A média é 10, mas ninguém esperou esse tempo.",
+          "en": "The mean is 10, but no one waited 10 minutes."
+        }
+      },
+      {
+        "label": {
+          "pt": "Quatro esperaram até 3 minutos. Uma pessoa esperou 42.",
+          "en": "Four waited up to 3 minutes. One waited 42."
+        },
+        "feedback": {
+          "pt": "Você mostrou o caso mais comum e o mais demorado. Com cinco ligações, o P90 ainda coincide com o maior tempo.",
+          "en": "You showed both typical waits and the longest. With five calls, P90 still equals the maximum."
+        }
+      },
+      {
+        "label": {
+          "pt": "Ninguém esperou mais de 2 minutos.",
+          "en": "No one waited more than 2 minutes."
+        },
+        "feedback": {
+          "pt": "A mediana é 2. Duas pessoas esperaram mais.",
+          "en": "The median is 2. Two people waited longer."
+        }
+      }
+    ]
+  },
+  "q54": {
+    "type": "choice",
+    "title": {
+      "pt": "Quantos minutos de espera a equipe acumulou?",
+      "en": "How much total waiting time was there?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "10",
+          "en": "10"
+        },
+        "feedback": {
+          "pt": "10 é a média por pessoa. Multiplique pelas cinco pessoas.",
+          "en": "10 is the mean per person. Multiply it by five."
+        }
+      },
+      {
+        "label": {
+          "pt": "50",
+          "en": "50"
+        },
+        "feedback": {
+          "pt": "Some os tempos ou multiplique a média de 10 por 5.",
+          "en": "Sum the waits or multiply the mean of 10 by 5."
+        }
+      }
+    ]
+  },
+  "review-4-4": {
+    "type": "reveal",
+    "title": {
+      "pt": "Qual medida eu usaria para acompanhar a fila?",
+      "en": "Which measure would I track for the queue?"
+    },
+    "body": {
+      "pt": "Para falar do meio da fila, use a mediana. Para acompanhar esperas longas, veja o P90 e quantas ligações entraram na conta. Com poucos dados, mostre também os valores individuais.",
+      "en": "Use the median for the middle wait. For long waits, report P90 and the call count. With few observations, also show individual times."
+    }
+  }
+}

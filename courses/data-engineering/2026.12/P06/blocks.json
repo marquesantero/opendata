@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "P06-1",
+    "hint": {
+      "pt": "Compare as contagens janela por janela. Se uma mensagem sair de uma janela e entrar em outra, o que acontece com o total do turno?",
+      "en": "Compare counts one window at a time. If a message moves from one window to another, what happens to the shift total?"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "P06-2",
+    "hint": {
+      "pt": "Faça as três ações nas duas políticas. O estado de cada uma fica separado.",
+      "en": "Complete the three actions under both policies. Each has its own state."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "P06-3",
+    "hint": {
+      "pt": "Agrupe as linhas de `events` pelo horário do evento. Para cada janela de `panels`, some `initial` e `corrections`. Subtraia dessa soma a contagem do lote completo. O que a diferença indica?",
+      "en": "Group the rows in `events` by event time. For each window in `panels`, add `initial` and `corrections`. Subtract the full batch count from that sum. What does the difference tell you?"
+    },
+    "starter": {
+      "pt": "SELECT * FROM panels ORDER BY delay, start;",
+      "en": "SELECT * FROM panels ORDER BY delay, start;"
+    },
+    "solution": {
+      "pt": "WITH batch AS (\n SELECT (minute(event_time::TIME)//10)*10 AS start_min,\n        COUNT(*) AS n\n FROM events GROUP BY start_min\n)\nSELECT p.delay, p.start, p.initial, p.corrections,\n       p.initial + p.corrections - b.n AS gap\nFROM panels p JOIN batch b ON p.start = b.start_min\nORDER BY p.delay, p.start;",
+      "en": "WITH batch AS (\n SELECT (minute(event_time::TIME)//10)*10 AS start_min,\n        COUNT(*) AS n\n FROM events GROUP BY start_min\n)\nSELECT p.delay, p.start, p.initial, p.corrections,\n       p.initial + p.corrections - b.n AS gap\nFROM panels p JOIN batch b ON p.start = b.start_min\nORDER BY p.delay, p.start;"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "P06-4",
+    "hint": {
+      "pt": "Às 10h05 havia três entregas conhecidas. Diferencie a frequência de atualização do atraso tolerado pelo watermark.",
+      "en": "Three messages were known by 10:05. Separate refresh cadence from the delay allowed by the watermark."
+    }
+  }
+}

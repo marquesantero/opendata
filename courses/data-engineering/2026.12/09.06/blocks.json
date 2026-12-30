@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "09.06-1",
+    "hint": {
+      "pt": "Horário, identidade, recurso, ação, decisão, resultado e motivo são os sete campos pedidos neste contrato.",
+      "en": "This contract needs time, identity, resource, action, decision, outcome and reason."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "09.06-2",
+    "hint": {
+      "pt": "Leia os dois campos do mesmo evento. `allow` indica que a regra permitiu a leitura. Que valor no resultado comprova que a leitura terminou? Confira também a hora da ação.",
+      "en": "Read both fields in the same event. `allow` means the policy permitted the read. Which result shows that it finished? Check the time of the action too."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "09.06-3",
+    "hint": {
+      "pt": "Neste cenário, a sessão guarda as permissões de grupo até ser renovada. Confira a nova tentativa, além de revisar a configuração.",
+      "en": "This session caches group membership until refreshed. Test a fresh request as well as reviewing the configuration."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "09.06-4",
+    "hint": {
+      "pt": "Exija allow e completed. Os horários no arquivo estão todos em UTC e têm o mesmo formato.",
+      "en": "Require allow and completed. All timestamps use the same UTC format."
+    },
+    "starter": {
+      "pt": "SELECT at_utc, principal, reason\nFROM audit\nWHERE principal = 'analyst' AND resource = 'schedule_007'\n  AND operation = 'read'\n  AND at_utc >= '2026-02-09T11:00:00Z'\nORDER BY at_utc;",
+      "en": "SELECT at_utc, principal, reason\nFROM audit\nWHERE principal = 'analyst' AND resource = 'schedule_007'\n  AND operation = 'read'\n  AND at_utc >= '2026-02-09T11:00:00Z'\nORDER BY at_utc;"
+    },
+    "solution": {
+      "pt": "SELECT at_utc, principal, reason\nFROM audit\nWHERE principal = 'analyst' AND resource = 'schedule_007'\n  AND operation = 'read'\n  AND at_utc >= '2026-02-09T11:00:00Z'\n  AND decision = 'allow' AND outcome = 'completed'\nORDER BY at_utc;",
+      "en": "SELECT at_utc, principal, reason\nFROM audit\nWHERE principal = 'analyst' AND resource = 'schedule_007'\n  AND operation = 'read'\n  AND at_utc >= '2026-02-09T11:00:00Z'\n  AND decision = 'allow' AND outcome = 'completed'\nORDER BY at_utc;"
+    }
+  }
+}

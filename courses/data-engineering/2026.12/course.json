@@ -4,7 +4,7 @@
   "edition": "2026.12",
   "status": "published",
   "title": {
-    "pt": "Engenharia de Dados",
+    "pt": "Engenharia de dados",
     "en": "Data Engineering"
   },
   "listing": {
@@ -51,12 +51,103 @@
       },
       "guided": true
     },
-    {"id": "01.02", "workshop": true, "status": "published"},
-    {"id": "01.03", "workshop": true, "status": "published"},
-    {"id": "01.04", "workshop": true, "status": "published"},
-    {"id": "01.05", "workshop": true, "status": "published"},
-    {"id": "01.06", "workshop": true, "status": "published"},
-    {"id": "P01", "workshop": true, "status": "published"},
+    {
+      "id": "01.02",
+      "title": {"pt": "Códigos, preços e datas", "en": "Codes, prices and dates"},
+      "requires": ["01.01"],
+      "status": "published",
+      "minutes": 40,
+      "criteria": {
+        "pt": "As lojas 007 e 7 permanecem distintas. O par order_id e line_id identifica cada item.",
+        "en": "Stores 007 and 7 remain distinct. The pair order_id and line_id identifies each line."
+      },
+      "guided": true
+    },
+    {
+      "id": "01.03",
+      "status": "published",
+      "title": {
+        "pt": "Quando falta um valor",
+        "en": "When a value is missing"
+      },
+      "requires": [
+        "01.02"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "As categorias não se sobrepõem. Um cancelado, cinco entregues e dois em aberto explicam as oito linhas.",
+        "en": "The groups do not overlap. One canceled, five delivered and two open account for all eight rows."
+      },
+      "guided": true
+    },
+    {
+      "id": "01.04",
+      "status": "published",
+      "title": {
+        "pt": "Quem entra na conta?",
+        "en": "Who counts?"
+      },
+      "requires": [
+        "01.03"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Dos 7 pedidos válidos, 5 chegaram. Dos 5 entregues, 4 chegaram no prazo. Explique por que a pontualidade pode ser 4/5 ou 4/7, dependendo da pergunta.",
+        "en": "Of the 7 eligible orders, 5 arrived. Of those 5 deliveries, 4 were on time. Explain why the on-time rate can be 4/5 or 4/7 depending on the question."
+      },
+      "guided": true
+    },
+    {
+      "id": "01.05",
+      "status": "published",
+      "title": {
+        "pt": "Quanto tempo é normal esperar?",
+        "en": "How long is a typical wait?"
+      },
+      "requires": [
+        "01.04"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "A média passa de 10 a 20, a mediana fica em 2 e o P90 acompanha o máximo. Você explica por que cinco observações são poucas.",
+        "en": "The mean rises from 10 to 20, the median stays at 2 and P90 follows the maximum. Explain the limits of five observations."
+      },
+      "guided": true
+    },
+    {
+      "id": "01.06",
+      "status": "published",
+      "title": {
+        "pt": "Uma parte conta a história toda?",
+        "en": "Can a sample tell the whole story?"
+      },
+      "requires": [
+        "01.05"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Você explica por que 3/3 não representa 5/7 e evita atribuir a diferença a uma causa sem evidência.",
+        "en": "Explain why 3/3 does not represent 5/7. Avoid causal claims without evidence."
+      },
+      "guided": true
+    },
+    {
+      "id": "P01",
+      "status": "published",
+      "title": {
+        "pt": "As entregas da Farol",
+        "en": "Deliveries at Farol"
+      },
+      "requires": [
+        "01.06"
+      ],
+      "minutes": 120,
+      "criteria": {
+        "pt": "Entre as entregas, a pontualidade passa de 4/5 para 4/6. Entre todos os pedidos válidos, fica em 4/7. Explique o que aconteceu com o pedido 1007 e qual grupo inclui os pedidos em aberto.",
+        "en": "Among deliveries, the on-time rate changes from 4/5 to 4/6. Across all eligible orders it stays at 4/7. Explain what happened to order 1007 and which group includes open orders."
+      },
+      "guided": true
+    },
     {
       "id": "02.01",
       "title": {
@@ -74,12 +165,108 @@
       },
       "guided": true
     },
-    {"id": "02.02", "workshop": true, "status": "published"},
-    {"id": "02.03", "workshop": true, "status": "published"},
-    {"id": "02.04", "workshop": true, "status": "published"},
-    {"id": "02.05", "workshop": true, "status": "published"},
-    {"id": "02.06", "workshop": true, "status": "published"},
-    {"id": "P02", "workshop": true, "status": "published"},
+    {
+      "id": "02.02",
+      "status": "published",
+      "title": {
+        "pt": "O que mudou no código?",
+        "en": "What changed in the code?"
+      },
+      "requires": [
+        "02.01"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "O histórico permite reproduzir as duas versões. Não há dados pessoais, segredos nem arquivos gerados.",
+        "en": "Both versions are reproducible. No personal data, secrets or generated files are tracked."
+      },
+      "guided": true
+    },
+    {
+      "id": "02.03",
+      "status": "published",
+      "title": {
+        "pt": "Como ensinar uma regra ao Python?",
+        "en": "How do you teach Python a rule?"
+      },
+      "requires": [
+        "02.01"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Cada entrada recebe uma única classificação. A função não lê arquivos nem depende do relógio da máquina.",
+        "en": "Each input gets exactly one label. The function uses neither file access nor the system clock."
+      },
+      "guided": true
+    },
+    {
+      "id": "02.04",
+      "status": "published",
+      "title": {
+        "pt": "Como encontrar um pedido?",
+        "en": "How do you find an order?"
+      },
+      "requires": [
+        "02.03"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Você diferencia a varredura repetida do custo de construir o índice e explica o consumo extra de memória.",
+        "en": "Distinguish repeated scans from index construction and explain the memory trade-off."
+      },
+      "guided": true
+    },
+    {
+      "id": "02.05",
+      "status": "published",
+      "title": {
+        "pt": "Quando o CSV vem com erros",
+        "en": "When a CSV contains errors"
+      },
+      "requires": [
+        "02.04"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Duas linhas vão para a saída de erros. As demais são processadas e o arquivo original permanece intacto.",
+        "en": "Two rows reach the error output. The others are processed and the source stays intact."
+      },
+      "guided": true
+    },
+    {
+      "id": "02.06",
+      "status": "published",
+      "title": {
+        "pt": "Como saber se o código ainda funciona?",
+        "en": "Does the code still work?"
+      },
+      "requires": [
+        "02.05"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Um único comando roda os testes. A falha identifica o caso 007 e o reparo preserva os dois códigos.",
+        "en": "One command runs the suite. The failing case identifies 007 and the fix preserves both codes."
+      },
+      "guided": true
+    },
+    {
+      "id": "P02",
+      "status": "published",
+      "title": {
+        "pt": "Um validador de pedidos",
+        "en": "An order validator"
+      },
+      "requires": [
+        "02.06"
+      ],
+      "minutes": 120,
+      "criteria": {
+        "pt": "Dez entradas geram oito registros aceitos e duas rejeições identificáveis por execução. O segundo comando não acumula resultados.",
+        "en": "Ten input rows yield eight accepted and two traceable rejections on each run. Rerunning does not append duplicate results."
+      },
+      "guided": true
+    },
     {
       "id": "03.01",
       "title": {
@@ -97,27 +284,364 @@
       },
       "guided": true
     },
-    {"id": "03.02", "workshop": true, "status": "published"},
-    {"id": "03.03", "workshop": true, "status": "published"},
-    {"id": "03.04", "workshop": true, "status": "published"},
-    {"id": "03.05", "workshop": true, "status": "published"},
-    {"id": "03.06", "workshop": true, "status": "published"},
-    {"id": "03.07", "workshop": true, "status": "published"},
-    {"id": "03.08", "workshop": true, "status": "published"},
-    {"id": "P03", "workshop": true, "status": "published"},
-    {"id": "04.01", "workshop": true, "status": "published"},
-    {"id": "04.02", "workshop": true, "status": "published"},
-    {"id": "04.03", "workshop": true, "status": "published"},
-    {"id": "04.04", "workshop": true, "status": "published"},
-    {"id": "04.05", "workshop": true, "status": "published"},
-    {"id": "04.06", "workshop": true, "status": "published"},
-    {"id": "P04", "workshop": true, "status": "published"},
-    {"id": "05.01", "workshop": true, "status": "published"},
-    {"id": "05.02", "workshop": true, "status": "published"},
-    {"id": "05.03", "workshop": true, "status": "published"},
-    {"id": "05.04", "workshop": true, "status": "published"},
-    {"id": "05.05", "workshop": true, "status": "published"},
-    {"id": "05.06", "workshop": true, "status": "published"},
+    {
+      "id": "03.02",
+      "status": "published",
+      "title": {
+        "pt": "Quem espera a entrega?",
+        "en": "Who is still waiting?"
+      },
+      "requires": [
+        "03.01"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Restam 1007 e 1008, nessa ordem. Você explica por que uma comparação de igualdade com NULL falha.",
+        "en": "Only 1007 and 1008 remain, in that order. Explain why equality with NULL fails."
+      },
+      "guided": true
+    },
+    {
+      "id": "03.03",
+      "status": "published",
+      "title": {
+        "pt": "Como calcular as taxas?",
+        "en": "How do we calculate rates?"
+      },
+      "requires": [
+        "03.02"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Os numeradores por loja somam os do conjunto. A ausência de base fica explícita e não vira taxa zero.",
+        "en": "Store counts reconcile to the overall counts. Missing evidence is distinct from a zero rate."
+      },
+      "guided": true
+    },
+    {
+      "id": "03.04",
+      "status": "published",
+      "title": {
+        "pt": "Por que o JOIN repetiu a venda?",
+        "en": "Why did the join repeat a sale?"
+      },
+      "requires": [
+        "03.03"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Você explica R$ 320 contra R$ 200 e encontra a ausência sem eliminar pedidos de mesmo valor.",
+        "en": "Explain $320 versus $200 and detect the missing lines without merging equal-value orders."
+      },
+      "guided": true
+    },
+    {
+      "id": "03.05",
+      "status": "published",
+      "title": {
+        "pt": "O saldo a cada lançamento",
+        "en": "Running balances"
+      },
+      "requires": [
+        "03.04"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "O último saldo é R$ 630. Reordenar fisicamente a entrada não muda a sequência.",
+        "en": "The closing balance is $630. Shuffling the source rows does not change the sequence."
+      },
+      "guided": true
+    },
+    {
+      "id": "03.06",
+      "status": "published",
+      "title": {
+        "pt": "Duas pessoas no mesmo banco",
+        "en": "Two people, one database"
+      },
+      "requires": [
+        "03.05"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "Depois da falha, o saldo e os lançamentos continuam coerentes. Explique como distinguir uma consulta que ficou esperando de outra que mostrou o saldo anterior.",
+        "en": "After the failure, the balance still agrees with the ledger. Explain how to tell a query that had to wait from one that returned the previous balance."
+      },
+      "guided": true
+    },
+    {
+      "id": "03.07",
+      "status": "published",
+      "title": {
+        "pt": "Quando um índice ajuda?",
+        "en": "When does an index help?"
+      },
+      "requires": [
+        "03.06"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "As consultas retornam os mesmos dados. A conclusão sobre o índice usa evidências do plano, mesmo que o motor escolha varredura.",
+        "en": "Both plans preserve results. Justify the index from the plan even if the engine chooses a scan."
+      },
+      "guided": true
+    },
+    {
+      "id": "03.08",
+      "status": "published",
+      "title": {
+        "pt": "Um pedido ou um mês inteiro?",
+        "en": "One order or a whole month?"
+      },
+      "requires": [
+        "03.07"
+      ],
+      "minutes": 40,
+      "criteria": {
+        "pt": "A soma é idêntica. Você separa bytes lidos, tamanho armazenado e limitações de uma consulta por chave.",
+        "en": "Totals agree. Distinguish bytes scanned, storage size and the limitations of key-based lookups."
+      },
+      "guided": true
+    },
+    {
+      "id": "P03",
+      "status": "published",
+      "title": {
+        "pt": "O relatório de vendas da Farol",
+        "en": "Farol’s sales report"
+      },
+      "requires": [
+        "03.05"
+      ],
+      "minutes": 120,
+      "criteria": {
+        "pt": "Na base intacta, sete vendas somam R$ 650. O controle detecta a falta e a métrica conta as duas vendas de mesmo valor.",
+        "en": "The original seven sales total $650. The check catches the missing item and both equal-price sales count."
+      },
+      "guided": true
+    },
+    {
+      "id": "04.01",
+      "status": "published",
+      "title": {
+        "pt": "Como definir uma métrica?",
+        "en": "How do we define a metric?"
+      },
+      "requires": [
+        "P03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Cada contrato especifica grão, filtro, sinal, calendário, corte e responsável pela aprovação.",
+        "en": "Each definition names its grain, filter, sign convention, calendar, cutoff and approver."
+      },
+      "guided": true
+    },
+    {
+      "id": "04.02",
+      "status": "published",
+      "title": {
+        "pt": "Fatos e dimensões",
+        "en": "Facts and dimensions"
+      },
+      "requires": [
+        "04.01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "As chaves de cada fato são únicas. Um pedido com dois itens e um estorno não multiplica a receita.",
+        "en": "Each fact key is unique. Two items and a refund do not inflate order revenue."
+      },
+      "guided": true
+    },
+    {
+      "id": "04.03",
+      "status": "published",
+      "title": {
+        "pt": "Calendário e data de corte",
+        "en": "Calendar and cutoff"
+      },
+      "requires": [
+        "04.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A visão antiga permanece reproduzível. Você distingue um dia sem evento de uma carga ausente.",
+        "en": "The earlier view remains reproducible. Distinguish zero activity from a missing delivery."
+      },
+      "guided": true
+    },
+    {
+      "id": "04.04",
+      "status": "published",
+      "title": {
+        "pt": "A loja mudou de região",
+        "en": "A store changes region"
+      },
+      "requires": [
+        "04.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A mudança vale desde 01/02. Um teste sinaliza tanto zero quanto duas versões para um pedido.",
+        "en": "The change applies on February 1. A check flags both zero and two matches for an order."
+      },
+      "guided": true
+    },
+    {
+      "id": "04.05",
+      "status": "published",
+      "title": {
+        "pt": "A média das médias funciona?",
+        "en": "Can you average averages?"
+      },
+      "requires": [
+        "04.04"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O ticket global é 650/7. O indicador continua correto quando uma loja tem mais pedidos.",
+        "en": "The overall average is 650/7. It remains correct when store volumes differ."
+      },
+      "guided": true
+    },
+    {
+      "id": "04.06",
+      "status": "published",
+      "title": {
+        "pt": "Fechamento e revisão",
+        "en": "Closing and revisions"
+      },
+      "requires": [
+        "04.05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A diferença é de −R$ 20 no caixa de fevereiro. A receita bruta de pedidos continua igual.",
+        "en": "February cash changes by −$20. Gross order sales stay unchanged."
+      },
+      "guided": true
+    },
+    {
+      "id": "P04",
+      "status": "published",
+      "title": {
+        "pt": "Vendas e Financeiro conseguem concordar?",
+        "en": "Can Sales and Finance agree?"
+      },
+      "requires": [
+        "04.06"
+      ],
+      "minutes": 240,
+      "criteria": {
+        "pt": "Janeiro tem vendas de R$ 200 e caixa de R$ 120. Fevereiro tem R$ 450 e R$ 510. Os R$ 60 de diferença ficam explicados por E02 e E09.",
+        "en": "January sales and cash are $200 and $120. February shows $450 and $510. E02 and E09 explain the $60 difference."
+      },
+      "guided": true
+    },
+    {
+      "id": "05.01",
+      "status": "published",
+      "title": {
+        "pt": "O primeiro lote da Farol",
+        "en": "Farol’s first batch"
+      },
+      "requires": [
+        "P02",
+        "P03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "DELETE pode vir sem valor. Um UPSERT sem valor é rejeitado com referência à linha original.",
+        "en": "DELETE may omit the amount. An UPSERT without one is rejected with a source line reference."
+      },
+      "guided": true
+    },
+    {
+      "id": "05.02",
+      "status": "published",
+      "title": {
+        "pt": "O arquivo chegou inteiro?",
+        "en": "Is the file complete?"
+      },
+      "requires": [
+        "05.01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A tem três registros e B tem cinco. Uma entrega vazia confirmada não passa por arquivo desaparecido.",
+        "en": "A has three records and B has five. A confirmed empty delivery is distinct from a missing file."
+      },
+      "guided": true
+    },
+    {
+      "id": "05.03",
+      "status": "published",
+      "title": {
+        "pt": "Como retomar a coleta da API?",
+        "en": "How do we resume an API read?"
+      },
+      "requires": [
+        "05.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A coleta produz oito IDs distintos, respeita a espera informada e para com um erro claro se a falha persistir.",
+        "en": "Collect eight distinct IDs, honor the requested delay and report a persistent failure clearly."
+      },
+      "guided": true
+    },
+    {
+      "id": "05.04",
+      "status": "published",
+      "title": {
+        "pt": "O que mudou no banco?",
+        "en": "What changed in the database?"
+      },
+      "requires": [
+        "05.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Você detecta a remoção com snapshot completo ou evento de exclusão e documenta a fronteira entre histórico e mudanças.",
+        "en": "Detect the removal with a complete snapshot or a delete event. Define the boundary between history and changes."
+      },
+      "guided": true
+    },
+    {
+      "id": "05.05",
+      "status": "published",
+      "title": {
+        "pt": "Essa mensagem já passou aqui?",
+        "en": "Have we seen this message?"
+      },
+      "requires": [
+        "05.04"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "E01 continua excluído. E02 vale R$ 90 e E03 vale R$ 50. Explique por que a mensagem de R$ 95 ficou isolada e confira os três IDs depois de repetir a carga.",
+        "en": "E01 stays deleted. E02 is $90 and E03 is $50. Explain why the $95 message was set aside and check all three IDs after replaying the load."
+      },
+      "guided": true
+    },
+    {
+      "id": "05.06",
+      "status": "published",
+      "title": {
+        "pt": "O formato mudou. E agora?",
+        "en": "The schema changed. Now what?"
+      },
+      "requires": [
+        "05.05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O original é rastreável. A mudança incompatível não produz um zero silencioso nem um segundo crédito.",
+        "en": "The raw input remains traceable. The incompatible change creates neither a silent zero nor a duplicate credit."
+      },
+      "guided": true
+    },
     {
       "id": "P05",
       "title": {
@@ -135,55 +659,844 @@
         "en": "Recover from a crash and audit the balance, attempts and conflict before releasing the batch."
       }
     },
-    {"id": "06.01", "workshop": true, "status": "published"},
-    {"id": "06.02", "workshop": true, "status": "published"},
-    {"id": "06.03", "workshop": true, "status": "published"},
-    {"id": "06.04", "workshop": true, "status": "published"},
-    {"id": "06.05", "workshop": true, "status": "published"},
-    {"id": "06.06", "workshop": true, "status": "published"},
-    {"id": "P06", "workshop": true, "status": "published"},
-    {"id": "07.01", "workshop": true, "status": "published"},
-    {"id": "07.02", "workshop": true, "status": "published"},
-    {"id": "07.03", "workshop": true, "status": "published"},
-    {"id": "07.04", "workshop": true, "status": "published"},
-    {"id": "07.05", "workshop": true, "status": "published"},
-    {"id": "07.06", "workshop": true, "status": "published"},
-    {"id": "P07", "workshop": true, "status": "published"},
-    {"id": "08.01", "workshop": true, "status": "published"},
-    {"id": "08.02", "workshop": true, "status": "published"},
-    {"id": "08.03", "workshop": true, "status": "published"},
-    {"id": "08.04", "workshop": true, "status": "published"},
-    {"id": "08.05", "workshop": true, "status": "published"},
-    {"id": "08.06", "workshop": true, "status": "published"},
-    {"id": "P08", "workshop": true, "status": "published"},
-    {"id": "09.01", "workshop": true, "status": "published"},
-    {"id": "09.02", "workshop": true, "status": "published"},
-    {"id": "09.03", "workshop": true, "status": "published"},
-    {"id": "09.04", "workshop": true, "status": "published"},
-    {"id": "09.05", "workshop": true, "status": "published"},
-    {"id": "09.06", "workshop": true, "status": "published"},
-    {"id": "P09", "workshop": true, "status": "published"},
-    {"id": "10.01", "workshop": true, "status": "published"},
-    {"id": "10.02", "workshop": true, "status": "published"},
-    {"id": "10.03", "workshop": true, "status": "published"},
-    {"id": "10.04", "workshop": true, "status": "published"},
-    {"id": "10.05", "workshop": true, "status": "published"},
-    {"id": "10.06", "workshop": true, "status": "published"},
-    {"id": "P10", "workshop": true, "status": "published"},
-    {"id": "11.01", "workshop": true, "status": "published"},
-    {"id": "11.02", "workshop": true, "status": "published"},
-    {"id": "11.03", "workshop": true, "status": "published"},
-    {"id": "11.04", "workshop": true, "status": "published"},
-    {"id": "11.05", "workshop": true, "status": "published"},
-    {"id": "11.06", "workshop": true, "status": "published"},
-    {"id": "P11", "workshop": true, "status": "published"},
-    {"id": "12.01", "workshop": true, "status": "published"},
-    {"id": "12.02", "workshop": true, "status": "published"},
-    {"id": "12.03", "workshop": true, "status": "published"},
-    {"id": "12.04", "workshop": true, "status": "published"},
-    {"id": "12.05", "workshop": true, "status": "published"},
-    {"id": "12.06", "workshop": true, "status": "published"},
-    {"id": "P12", "workshop": true, "status": "published"},
+    {
+      "id": "06.01",
+      "status": "published",
+      "title": {
+        "pt": "Onde o tempo é gasto?",
+        "en": "Where does time go?"
+      },
+      "requires": [
+        "P02",
+        "P03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O resultado é igual nas duas versões. Você distingue tempo de espera de processamento sem extrapolar além do teste.",
+        "en": "Outputs match. Distinguish waiting from processing without generalizing beyond the test."
+      },
+      "guided": true
+    },
+    {
+      "id": "06.02",
+      "status": "published",
+      "title": {
+        "pt": "Partições e paralelismo",
+        "en": "Partitions and parallelism"
+      },
+      "requires": [
+        "06.01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Sem tempo extra de preparação, quatro vagas bastam para terminar em 14 segundos. Com duas vagas, a ordem original leva 16 segundos e começar pela tarefa mais longa leva 14. Mostre na linha do tempo de onde vêm os dois segundos.",
+        "en": "With no setup time, four slots finish the work in 14 seconds. With two slots, the original order takes 16 seconds and starting the longest task first takes 14. Use the timeline to explain the two-second difference."
+      },
+      "guided": true
+    },
+    {
+      "id": "06.03",
+      "status": "published",
+      "title": {
+        "pt": "Shuffle e estratégias de JOIN",
+        "en": "Shuffle and join strategies"
+      },
+      "requires": [
+        "06.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O resultado lógico não muda. A escolha explicita bytes enviados, memória por executor e limites da estimativa.",
+        "en": "Logical results match. Explain bytes moved, memory per worker and the limits of the estimate."
+      },
+      "guided": true
+    },
+    {
+      "id": "06.04",
+      "status": "published",
+      "title": {
+        "pt": "Skew e agregação parcial",
+        "en": "Skew and partial aggregation"
+      },
+      "requires": [
+        "06.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O total permanece exato e a comparação mostra o volume antes e depois da redução.",
+        "en": "Totals stay exact. Show the volume before and after partial aggregation."
+      },
+      "guided": true
+    },
+    {
+      "id": "06.05",
+      "status": "published",
+      "title": {
+        "pt": "Batch, streaming e janelas",
+        "en": "Batch, streaming and windows"
+      },
+      "requires": [
+        "06.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Por evento há 5 e 3 mensagens nas duas primeiras janelas. Por chegada há 3, 4 e 1. Aqui até reenvios contam.",
+        "en": "Event time gives 5 and 3 messages in the first two windows. Arrival time gives 3, 4 and 1. Retries count here."
+      },
+      "guided": true
+    },
+    {
+      "id": "06.06",
+      "status": "published",
+      "title": {
+        "pt": "Watermark, estado e retomada",
+        "en": "Watermarks, state and recovery"
+      },
+      "requires": [
+        "06.05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Quando o maior horário chega a 10h16, a referência é 10h11. A primeira janela já fechou com três mensagens. O reenvio de E01 e a chegada de E03 elevam a contagem corrigida para cinco.",
+        "en": "At a maximum event time of 10:16 the watermark is 10:11. The first window closed with three messages. The E01 retry and E03 arrival bring the corrected count to five."
+      },
+      "guided": true
+    },
+    {
+      "id": "P06",
+      "status": "published",
+      "title": {
+        "pt": "Um painel rápido que aceita correções",
+        "en": "A fast dashboard that accepts corrections"
+      },
+      "requires": [
+        "06.06"
+      ],
+      "minutes": 240,
+      "criteria": {
+        "pt": "Com cinco minutos, duas mensagens exigem correção. Com quinze, nenhuma. Após o fechamento, as oito mensagens entram uma vez por posição. Mostre o custo em estado aberto e a espera de cada política.",
+        "en": "Two messages need correction at five minutes and none at fifteen. After closure, all eight messages count once by source position. Report open state and waiting time for each policy."
+      },
+      "guided": true
+    },
+    {
+      "id": "07.01",
+      "status": "published",
+      "title": {
+        "pt": "Da chegada dos arquivos à publicação",
+        "en": "From file arrival to publication"
+      },
+      "requires": [
+        "P05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Você distingue ordem obrigatória de mera preferência. Uma falha na auditoria impede a publicação.",
+        "en": "Distinguish hard dependencies from preferences. An audit failure prevents publication."
+      },
+      "guided": true
+    },
+    {
+      "id": "07.02",
+      "status": "published",
+      "title": {
+        "pt": "Agendamento e parâmetros",
+        "en": "Schedules and parameters"
+      },
+      "requires": [
+        "07.01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Executar amanhã com os mesmos parâmetros seleciona o mesmo intervalo de origem. Mostre como impedir que duas execuções sobrescrevam as mudanças uma da outra na mesma partição.",
+        "en": "Running tomorrow with the same parameters selects the same source interval. Show how to prevent two runs from overwriting each other’s changes to the same partition."
+      },
+      "guided": true
+    },
+    {
+      "id": "07.03",
+      "status": "published",
+      "title": {
+        "pt": "Retries e falha parcial",
+        "en": "Retries and partial failure"
+      },
+      "requires": [
+        "07.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O retry não gera segunda publicação. Um erro de contrato não entra em repetição infinita.",
+        "en": "A retry cannot publish twice. Contract errors cannot trigger an endless loop."
+      },
+      "guided": true
+    },
+    {
+      "id": "07.04",
+      "status": "published",
+      "title": {
+        "pt": "Backfill e recuperação",
+        "en": "Backfills and recovery"
+      },
+      "requires": [
+        "07.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A execução preserva os dados de entrada e justifica por que B precisa ser reavaliado.",
+        "en": "The source stays intact. Explain why B needs reevaluation."
+      },
+      "guided": true
+    },
+    {
+      "id": "07.05",
+      "status": "published",
+      "title": {
+        "pt": "Ambientes, containers e infraestrutura",
+        "en": "Environments, containers and infrastructure"
+      },
+      "requires": [
+        "07.04"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O mesmo artefato usa destinos separados. Nenhuma credencial aparece no código, imagem ou plano entregue.",
+        "en": "One artifact targets isolated destinations. No credentials appear in source, images or submitted plans."
+      },
+      "guided": true
+    },
+    {
+      "id": "07.06",
+      "status": "published",
+      "title": {
+        "pt": "CI/CD e rollback",
+        "en": "CI/CD and rollback"
+      },
+      "requires": [
+        "07.04"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A versão defeituosa é barrada. A instrução de rollback cobre código e dados separadamente.",
+        "en": "The defective version is blocked. The rollback instructions address code and data separately."
+      },
+      "guided": true
+    },
+    {
+      "id": "P07",
+      "status": "published",
+      "title": {
+        "pt": "Um job que pode ser interrompido",
+        "en": "A job that can survive interruption"
+      },
+      "requires": [
+        "07.06"
+      ],
+      "minutes": 240,
+      "criteria": {
+        "pt": "Uma única edição fica ativa, o estado final de P05 se mantém e outra pessoa identifica o último passo confirmado.",
+        "en": "Only one edition is active, P05 state is preserved and another person can identify the last confirmed step."
+      },
+      "guided": true
+    },
+    {
+      "id": "08.01",
+      "status": "published",
+      "title": {
+        "pt": "Contrato de saída e risco",
+        "en": "Output contracts and risk"
+      },
+      "requires": [
+        "P04",
+        "P05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Cada teste tem consequência explícita. Um conflito financeiro crítico não é diluído na taxa geral.",
+        "en": "Every check has a consequence. Critical financial conflicts cannot hide in an overall rate."
+      },
+      "guided": true
+    },
+    {
+      "id": "08.02",
+      "status": "published",
+      "title": {
+        "pt": "Perfil e drift",
+        "en": "Profiling and drift"
+      },
+      "requires": [
+        "08.01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Você distingue perda de identidade de evolução compatível e evita inferir tendência com oito linhas.",
+        "en": "Distinguish lost identity from a compatible extension. Avoid inferring a trend from eight rows."
+      },
+      "guided": true
+    },
+    {
+      "id": "08.03",
+      "status": "published",
+      "title": {
+        "pt": "Reconciliação e cobertura",
+        "en": "Reconciliation and coverage"
+      },
+      "requires": [
+        "08.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O teste por valor identifica os dois erros e o de cobertura encontra a chave ausente e a inesperada.",
+        "en": "Amount checks find both errors. Coverage checks identify both the missing and unexpected keys."
+      },
+      "guided": true
+    },
+    {
+      "id": "08.04",
+      "status": "published",
+      "title": {
+        "pt": "Thresholds e testes de fronteira",
+        "en": "Thresholds and boundary tests"
+      },
+      "requires": [
+        "08.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Só 11 excede o threshold inicial. A igualdade detecta a regressão. Ausência e falha crítica têm decisões próprias.",
+        "en": "Only 11 exceeds the original threshold. Equality exposes the regression. Missing input and critical errors have separate rules."
+      },
+      "guided": true
+    },
+    {
+      "id": "08.05",
+      "status": "published",
+      "title": {
+        "pt": "Data Quality Tax",
+        "en": "Data Quality Tax"
+      },
+      "requires": [
+        "08.04"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A custa R$ 740 por mês. B passa de R$ 560 para R$ 760 com as investigações. Mostre por que o ponto de equilíbrio passa de R$ 50 para cerca de R$ 83,33 por erro que chega ao cliente.",
+        "en": "A costs $740 a month. Investigations raise the cost of B from $560 to $760. Show why the break-even cost per missed error rises from $50 to about $83.33."
+      },
+      "guided": true
+    },
+    {
+      "id": "08.06",
+      "status": "published",
+      "title": {
+        "pt": "Observabilidade e incidentes",
+        "en": "Observability and incidents"
+      },
+      "requires": [
+        "08.05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O orçamento permite dois atrasos. A taxa de 98,5% exige ação. Registre o descumprimento mesmo depois da correção.",
+        "en": "Two delays are allowed. A 98.5% rate needs action. Preserve the breach after recovery."
+      },
+      "guided": true
+    },
+    {
+      "id": "P08",
+      "status": "published",
+      "title": {
+        "pt": "Publicar, isolar ou bloquear?",
+        "en": "Release, isolate or block?"
+      },
+      "requires": [
+        "08.06"
+      ],
+      "minutes": 240,
+      "criteria": {
+        "pt": "A versão íntegra passa, todas as falhas plantadas são detectadas e uma divergência crítica impede a publicação mesmo com saldo correto.",
+        "en": "Clean data passes, every planted defect is detected and a critical discrepancy blocks release despite matching totals."
+      },
+      "guided": true
+    },
+    {
+      "id": "09.01",
+      "status": "published",
+      "title": {
+        "pt": "Finalidade e classificação",
+        "en": "Purpose and classification"
+      },
+      "requires": [
+        "P01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Cada campo mantido tem finalidade e responsável. A remoção do contato não altera o indicador.",
+        "en": "Every retained field has a purpose and an owner. Removing the contact leaves the metric intact."
+      },
+      "guided": true
+    },
+    {
+      "id": "09.02",
+      "status": "published",
+      "title": {
+        "pt": "Identidades e acesso mínimo",
+        "en": "Identities and least privilege"
+      },
+      "requires": [
+        "09.01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Cada permissão se justifica por uma tarefa. Você demonstra uma solicitação permitida e outra recusada.",
+        "en": "Each permission supports a task. Demonstrate one allowed and one denied request."
+      },
+      "guided": true
+    },
+    {
+      "id": "09.03",
+      "status": "published",
+      "title": {
+        "pt": "Segredos e ambientes",
+        "en": "Secrets and environments"
+      },
+      "requires": [
+        "09.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Nenhum segredo real é usado. A evidência mostra quem pode trocar o valor e como validar a troca.",
+        "en": "Use no real secrets. Show who can rotate the value and how to verify the change."
+      },
+      "guided": true
+    },
+    {
+      "id": "09.04",
+      "status": "published",
+      "title": {
+        "pt": "Catálogo e lineage",
+        "en": "Catalog and lineage"
+      },
+      "requires": [
+        "09.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O catálogo liga coluna, transformação, produto, responsável e consumidor. O alerta chega aos dois níveis.",
+        "en": "Connect column, transformation, product, owner and consumer. Notify both dependency levels."
+      },
+      "guided": true
+    },
+    {
+      "id": "09.05",
+      "status": "published",
+      "title": {
+        "pt": "Privacidade e retenção",
+        "en": "Privacy and retention"
+      },
+      "requires": [
+        "09.04"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A regra cita quando o prazo começa, quem autoriza exceções e como verificar o descarte sem reexpor dados.",
+        "en": "Define when the clock starts, who approves exceptions and how to verify deletion without exposing data again."
+      },
+      "guided": true
+    },
+    {
+      "id": "09.06",
+      "status": "published",
+      "title": {
+        "pt": "Auditoria e revisão",
+        "en": "Audit and review"
+      },
+      "requires": [
+        "09.05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A trilha distingue tentativa recusada de leitura efetiva e aponta como confirmar a revogação.",
+        "en": "Distinguish a denied attempt from a successful read and show how to verify revocation."
+      },
+      "guided": true
+    },
+    {
+      "id": "P09",
+      "status": "published",
+      "title": {
+        "pt": "Um relatório que pode ser compartilhado",
+        "en": "A report safe to share"
+      },
+      "requires": [
+        "09.06"
+      ],
+      "minutes": 240,
+      "criteria": {
+        "pt": "Cada loja tem menos de cinco pedidos elegíveis. Confira se o parceiro consegue deduzir o resultado de uma loja a partir do total da rede e dos relatórios anteriores. Explique os limites dessa proteção.",
+        "en": "Each store has fewer than five eligible orders. Check whether the carrier could infer a store’s figures from the network total and earlier reports. Explain the limits of this safeguard."
+      },
+      "guided": true
+    },
+    {
+      "id": "10.01",
+      "status": "published",
+      "title": {
+        "pt": "O caminho dos dados na nuvem",
+        "en": "The cloud data path"
+      },
+      "requires": [
+        "P06",
+        "P09"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O diagnóstico separa conectividade e permissão. Todas as medições podem ser feitas com registros simulados.",
+        "en": "Separate connectivity and authorization. Simulated records suffice for this exercise."
+      },
+      "guided": true
+    },
+    {
+      "id": "10.02",
+      "status": "published",
+      "title": {
+        "pt": "Unidades de consumo",
+        "en": "Units of consumption"
+      },
+      "requires": [
+        "10.01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A custa R$ 0,95 no total e B R$ 1,30. O denominador é 2.997.000 linhas úteis por configuração.",
+        "en": "A costs $0.95 in total and B costs $1.30. Use 2,997,000 output rows for each setup."
+      },
+      "guided": true
+    },
+    {
+      "id": "10.03",
+      "status": "published",
+      "title": {
+        "pt": "Benchmark controlado",
+        "en": "Controlled benchmarks"
+      },
+      "requires": [
+        "10.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "As medianas são 190 e 130 segundos. Três medições não sustentam afirmações sobre o percentil 99 em produção.",
+        "en": "Medians are 190 and 130 seconds. Three runs cannot establish a production 99th percentile."
+      },
+      "guided": true
+    },
+    {
+      "id": "10.04",
+      "status": "published",
+      "title": {
+        "pt": "Arquivos, cache e leitura seletiva",
+        "en": "File layout, cache and selective reads"
+      },
+      "requires": [
+        "10.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O relatório distingue o benefício por leitura do custo inicial e dá o número de leituras necessário para compensá-lo.",
+        "en": "Separate per-read savings from setup cost and calculate how many reads would recover it."
+      },
+      "guided": true
+    },
+    {
+      "id": "10.05",
+      "status": "published",
+      "title": {
+        "pt": "Elasticidade e prazo",
+        "en": "Elasticity and deadlines"
+      },
+      "requires": [
+        "10.04"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "B passa de 3/3 para 1/3 dentro do prazo. A permanece em 0/3. A recomendação declara quando começa o relógio.",
+        "en": "B falls from 3/3 to 1/3 on time. A remains at 0/3. State when the clock starts."
+      },
+      "guided": true
+    },
+    {
+      "id": "10.06",
+      "status": "published",
+      "title": {
+        "pt": "FinOps e rateio",
+        "en": "FinOps and allocation"
+      },
+      "requires": [
+        "10.05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "R$ 60, R$ 240 e R$ 40 pendentes reconciliam a conta inteira. As hipóteses são explícitas.",
+        "en": "$60, $240 and $40 pending reconcile to the full bill. Document assumptions."
+      },
+      "guided": true
+    },
+    {
+      "id": "P10",
+      "status": "published",
+      "title": {
+        "pt": "Quanto vale um minuto?",
+        "en": "What is a minute worth?"
+      },
+      "requires": [
+        "10.06"
+      ],
+      "minutes": 240,
+      "criteria": {
+        "pt": "Sem tempo de inicialização, A é a opção mais barata para o prazo de 210 segundos. Só B cumpre o de 150 segundos nas três medições. Ao incluir a inicialização, nenhuma cumpre o prazo menor nas três tentativas.",
+        "en": "With no startup time, A is the cheapest option for the 210-second deadline. Only B meets the 150-second deadline on all three runs. Once startup is included, neither meets the shorter deadline every time."
+      },
+      "guided": true
+    },
+    {
+      "id": "11.01",
+      "status": "published",
+      "title": {
+        "pt": "Requisitos que mudam o desenho",
+        "en": "Requirements that change a design"
+      },
+      "requires": [
+        "P07",
+        "P08",
+        "P10"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Você identifica o pior caso próximo de 14 ou 19 minutos e explica por que a primeira opção também pode falhar no retry.",
+        "en": "Identify worst cases close to 14 and 19 minutes and explain why the first option can also fail on retry."
+      },
+      "guided": true
+    },
+    {
+      "id": "11.02",
+      "status": "published",
+      "title": {
+        "pt": "Dimensionamento e picos",
+        "en": "Capacity and bursts"
+      },
+      "requires": [
+        "11.01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "A base é 8,64 GB por dia antes de cópias. O pico cria fila de 60 mil eventos que leva dez minutos para drenar.",
+        "en": "Baseline is 8.64 GB per day before copies. The peak creates a 60,000-event queue that takes ten minutes to drain."
+      },
+      "guided": true
+    },
+    {
+      "id": "11.03",
+      "status": "published",
+      "title": {
+        "pt": "Warehouse, lake ou lakehouse?",
+        "en": "Warehouse, lake or lakehouse?"
+      },
+      "requires": [
+        "11.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Você explica quem garante consistência e quais recursos seriam dispensáveis se o requisito mudasse.",
+        "en": "Name who guarantees consistency and which components become unnecessary when requirements change."
+      },
+      "guided": true
+    },
+    {
+      "id": "11.04",
+      "status": "published",
+      "title": {
+        "pt": "Domínios e interfaces de consumo",
+        "en": "Domains and consumer interfaces"
+      },
+      "requires": [
+        "11.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Dois consumidores com necessidades diferentes têm interfaces justificadas e um plano para desativar a versão anterior.",
+        "en": "Justify interfaces for two different consumers and specify how to retire the old version."
+      },
+      "guided": true
+    },
+    {
+      "id": "11.05",
+      "status": "published",
+      "title": {
+        "pt": "Consistência e indisponibilidade",
+        "en": "Consistency and outages"
+      },
+      "requires": [
+        "11.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O desenho explicita quais operações param e como evitar decisões financeiras duplicadas. O painel mostra seu último corte.",
+        "en": "Name operations that stop and safeguards against duplicate financial decisions. The dashboard shows its cutoff."
+      },
+      "guided": true
+    },
+    {
+      "id": "11.06",
+      "status": "published",
+      "title": {
+        "pt": "Recuperação e decisão registrada",
+        "en": "Recovery and decision records"
+      },
+      "requires": [
+        "11.05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Com até 20 minutos de dados perdidos, o ensaio ultrapassa o RPO. A volta em 35 minutos respeita o RTO. Que mudança reduziria a perda de dados? Como você a testaria?",
+        "en": "Losing up to 20 minutes of data exceeds the RPO. Restoring service in 35 minutes meets the RTO. What change could reduce data loss? How would you test it?"
+      },
+      "guided": true
+    },
+    {
+      "id": "P11",
+      "status": "published",
+      "title": {
+        "pt": "Uma arquitetura sob revisão",
+        "en": "An architecture under review"
+      },
+      "requires": [
+        "11.06"
+      ],
+      "minutes": 240,
+      "criteria": {
+        "pt": "Defenda uma opção com números e declare quando trocaria de desenho. Identifique hipóteses que ainda precisam de medição.",
+        "en": "Defend a design with numbers, state when you would switch and identify assumptions that still need measurement."
+      },
+      "guided": true
+    },
+    {
+      "id": "12.01",
+      "status": "published",
+      "title": {
+        "pt": "Quem vai usar o produto?",
+        "en": "Who will use the product?"
+      },
+      "requires": [
+        "P11"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Cada requisito cita usuário, decisão, consequência e aprovador. Suposições aparecem como questões em aberto.",
+        "en": "Each requirement names a user, decision, consequence and approver. Assumptions remain open questions."
+      },
+      "guided": true
+    },
+    {
+      "id": "12.02",
+      "status": "published",
+      "title": {
+        "pt": "Critérios de aceite e plano de teste",
+        "en": "Acceptance criteria and test plan"
+      },
+      "requires": [
+        "12.01"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Para cada caso, registre a entrada, o resultado esperado, o que observou e a decisão. Se o extrato do banco faltar, o fechamento fica pendente.",
+        "en": "For each case, record the input, expected result, what you observed and your decision. If the bank statement is missing, closing stays on hold."
+      },
+      "guided": true
+    },
+    {
+      "id": "12.03",
+      "status": "published",
+      "title": {
+        "pt": "Uma entrega de ponta a ponta",
+        "en": "A thin end-to-end delivery"
+      },
+      "requires": [
+        "12.02"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Há oito registros válidos, dos quais sete vendas não canceladas somam R$ 650. O caixa líquido de R$ 630 é explicado sem misturar o cenário de CDC.",
+        "en": "Eight valid records include seven noncanceled orders totaling $650. Explain $630 net cash without mixing in the CDC scenario."
+      },
+      "guided": true
+    },
+    {
+      "id": "12.04",
+      "status": "published",
+      "title": {
+        "pt": "Documentação e revisão independente",
+        "en": "Documentation and independent review"
+      },
+      "requires": [
+        "12.03"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O roteiro reproduz a primeira edição, identifica os artefatos e recupera um erro sem instruções orais.",
+        "en": "The guide reproduces the first release, identifies outputs and recovers from an error without verbal instructions."
+      },
+      "guided": true
+    },
+    {
+      "id": "12.05",
+      "status": "published",
+      "title": {
+        "pt": "Comunicação de incidente",
+        "en": "Incident communication"
+      },
+      "requires": [
+        "12.04"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "O aviso diz qual decisão suspender. A nota permite reproduzir a falha sem expor dados sensíveis.",
+        "en": "The notice names the decision on hold. The note reproduces the failure without exposing sensitive data."
+      },
+      "guided": true
+    },
+    {
+      "id": "12.06",
+      "status": "published",
+      "title": {
+        "pt": "Defesa e passagem para operação",
+        "en": "Defense and handover"
+      },
+      "requires": [
+        "12.05"
+      ],
+      "minutes": 60,
+      "criteria": {
+        "pt": "Há um responsável pela operação, limites conhecidos, custo estimado e uma justificativa verificável para a próxima melhoria.",
+        "en": "Identify an operator, known limits, estimated cost and a verifiable reason for the next improvement."
+      },
+      "guided": true
+    },
+    {
+      "id": "P12",
+      "status": "published",
+      "title": {
+        "pt": "Projeto final da Rede Farol",
+        "en": "Farol capstone"
+      },
+      "requires": [
+        "12.06"
+      ],
+      "minutes": 480,
+      "criteria": {
+        "pt": "O replay não duplica vendas. A divergência bloqueia a edição afetada, a última edição segura permanece acessível e a recuperação reconcilia por chave. Depois da demonstração, antecipe o fechamento em 15 minutos e retire a confirmação de que o reenvio substitui o arquivo anterior. Reavalie sua decisão, diga quem avisaria e quando voltaria a avaliar. Aplique a rubrica da grade.",
+        "en": "Replay does not duplicate sales. The discrepancy blocks the affected edition, the last safe release stays accessible and recovery reconciles by key. After the demo, move closing 15 minutes earlier and remove confirmation that the resend replaces the earlier file. Reassess your decision, say who needs an update and when you will review it again. Apply the curriculum rubric."
+      },
+      "guided": true
+    },
     {
       "id": "X01",
       "title": {

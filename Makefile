@@ -14,7 +14,7 @@ kits:
 runtimes:
 	node tools/python-web/build.mjs
 	node tools/sql-web/build.mjs
-	node tools/workshop-index.cjs --write
+	node tools/check-runtimes.cjs
 reproduce:
 	node tools/reproduce.mjs
 verify: lint-all check reproduce browser
@@ -109,6 +109,12 @@ pilot-check:
 course-preview:
 	python3 tools/courses/serve.py
 course-content-check:
+	node tools/courses/check-orders.mjs
+	node tools/courses/check-programming.mjs
+	node tools/courses/check-queries.mjs
+	node tools/courses/check-modeling.mjs
+	node tools/courses/check-ingestion.mjs
+	node tools/courses/check-engineering.mjs
 	node tools/courses/check-foundations.mjs
 	python3 -B tools/courses/check-terminal.py
 	python3 -B tools/courses/check-loans.py

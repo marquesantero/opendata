@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "11.04-1",
+    "hint": {
+      "pt": "Um domínio é a parte do negócio responsável pela definição e qualidade de determinados dados. Pedidos registra a venda. Pagamentos registra cada movimento de dinheiro.",
+      "en": "A domain owns the meaning and quality of part of the business data. Orders records a sale. Payments records each cash movement."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "11.04-2",
+    "hint": {
+      "pt": "Comece pelo atendimento. O pedido já tem um código e alguém precisa consultá-lo agora. O que muda se a equipe precisar receber um aviso a cada alteração ou conferir todos os pedidos do dia?",
+      "en": "Start with Support. They have an order ID and need to look it up now. What changes if a team needs a notification for each update or a way to review every order for the day?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "11.04-3",
+    "hint": {
+      "pt": "A versão 1 lê amount. A versão 2 lê amount_cents e currency. Um número pode continuar sendo inteiro e mudar completamente de sentido.",
+      "en": "Version 1 reads amount. Version 2 reads amount_cents and currency. An integer can keep its type while its meaning changes completely."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "11.04-4",
+    "hint": {
+      "pt": "Multiplique por 100 antes do arredondamento. Usamos valores exatos em reais inteiros nesta amostra. Para frações, combine escala decimal e regra de arredondamento.",
+      "en": "Multiply by 100 before rounding. The fixture contains exact whole dollars. Agree on decimal scale and rounding for fractional values."
+    },
+    "starter": {
+      "pt": "SELECT event_id, order_id,\n       CAST(ROUND(amount) AS BIGINT) AS amount_cents,\n       'BRL' AS currency\nFROM payments\nWHERE posted_on = DATE '2026-02-01'\nORDER BY event_id;",
+      "en": "SELECT event_id, order_id,\n       CAST(ROUND(amount) AS BIGINT) AS amount_cents,\n       'USD' AS currency\nFROM payments\nWHERE posted_on = DATE '2026-02-01'\nORDER BY event_id;"
+    },
+    "solution": {
+      "pt": "SELECT event_id, order_id,\n       CAST(ROUND(amount * 100) AS BIGINT) AS amount_cents,\n       'BRL' AS currency\nFROM payments\nWHERE posted_on = DATE '2026-02-01'\nORDER BY event_id;",
+      "en": "SELECT event_id, order_id,\n       CAST(ROUND(amount * 100) AS BIGINT) AS amount_cents,\n       'USD' AS currency\nFROM payments\nWHERE posted_on = DATE '2026-02-01'\nORDER BY event_id;"
+    }
+  }
+}

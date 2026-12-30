@@ -2,7 +2,7 @@ import {validId,requireField as check} from './edition.mjs'
 
 export const learningShapes={
   list:'title ordered items',snippet:'title language code',contrast:'title sides',
-  table:'title headers rows',related:'title unit step',
+  variants:'title headers rows versions',table:'title headers rows',related:'title unit step',
   lens:'title headers rows',join:'title keys charges',memory:'title values additions',
   flow:'title pages',sandbox:'title language prompt versions'
 }
@@ -28,6 +28,20 @@ export function compileLearning(b,local,fields){
         return {label:local(s.label),body:local(s.body)}
       })
       break
+    case 'variants':{
+      check(some(b.versions,8)&&b.versions.length>=2&&some(b.headers,8)&&b.headers.length>=2,'versions')
+      const base=compileLearning({type:'table',headers:b.headers.slice(0,-1),rows:b.rows},local,fields)
+      b.headers=[...base.headers,local(b.headers.at(-1))]
+      check(unique(b.headers),'headers')
+      b.rows=base.rows
+      b.versions=b.versions.map(v=>{
+        fields(v,'label values feedback')
+        check(some(v.values,60)&&v.values.length===b.rows.length,'values')
+        return {label:local(v.label),values:v.values.map(x=>Number.isFinite(x)||token(x)?x:local(x)),feedback:local(v.feedback)}
+      })
+      check(unique(b.versions.map(v=>v.label)),'version labels')
+      break
+    }
     case 'table':
     case 'lens':
       check(some(b.headers,8)&&some(b.rows,60),'headers / rows')
@@ -70,7 +84,7 @@ export function resolveReadingLinks(index,units){
     if(b.type!=='related')continue
     const unit=index.units.find(u=>u.id===b.unit)
     const count=unit?.guided?units[b.unit].filter(p=>p.type==='heading').length:1
-    check(unit&&!unit.workshop&&b.step<=count,id+'/blocks.json · '+b.id+' · unit / step')
+    check(unit&&b.step<=count,id+'/blocks.json · '+b.id+' · unit / step')
     b.path=index.id+'/'+index.edition+'/'+b.unit+(unit.guided?'/step-'+b.step:'')
   }
 }

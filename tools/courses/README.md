@@ -4,7 +4,7 @@ Use Node 22 e Python 3 na raiz do repositório. O compilador usa apenas a biblio
 
 - `make course-preview` compila em uma pasta temporária e abre um servidor restrito a [este computador](http://127.0.0.1:19487/). Abra o endereço, edite os arquivos e reinicie o comando para recompilar. Ctrl+C encerra a prévia.
 - `node tools/courses/check.mjs` testa o compilador sem navegador. `make course-check` inclui Chromium, Playwright e axe. Para um ambiente novo, use a preparação de navegador descrita em [Operação](../../OPERACAO.md).
-- O servidor local expõe a prévia compilada e o portal estático de referência em `/portal/`. O site público recebe os módulos do motor e o conteúdo compilado, sem a galeria de autoria ou os perfis de teste. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
+- A prévia local disponibiliza apenas o motor atual. Os testes percorrem o conteúdo compilado e usam os dados dos exercícios para conferir as respostas. O [piloto de contas](../architecture/sql-connect/README.md) carrega o mesmo motor em uma pasta temporária. O site público recebe os módulos do motor e o conteúdo compilado, sem a galeria de autoria ou os perfis de teste. Não inclua credenciais, dados de alunos ou provas sigilosas. A política de licença é a do [repositório](../../LICENSE).
 
 ## Incluir um curso no catálogo
 
@@ -88,7 +88,29 @@ Ao trocar um exemplo, confira também a [solução que o teste digita no editor]
 
 Abra a [grade de 12 áreas](http://127.0.0.1:19487/#/pt/courses/data-engineering/2026.12). Comece pela [aula 01.02](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/01.02), altere o limite de tentativas em [07.03](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/07.03) ou baixe o kit da [entrega final](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/P12).
 
-Uma entrada marcada com `"workshop": true` referencia uma oficina de Engenharia de Dados já existente. Para editar essas 82 unidades, localize a área no [empacotador](workshops.mjs) e ajuste sua fonte em `docs/`. Confira a [equivalência e a reversão](../../MOTOR.md#como-conferir-a-conversão) antes de remover qualquer origem. Para uma unidade nova, siga o fluxo de autoria em Markdown e JSON descrito abaixo.
+Para criar uma atividade sobre proporções, consulte o bloco `ratio` em [01.04](../../courses/data-engineering/2026.12/01.04/blocks.json). O campo `initial` indica o índice da primeira opção, a partir de zero. A [aula 01.05](../../courses/data-engineering/2026.12/01.05/blocks.json) usa `waits` para ordenar, variar a última espera e destacar o P90. Em ambos os casos, confira se cada explicação acompanha os valores escolhidos.
+
+O bloco `orders` usa os oito pedidos da Farol. Para editar o [P01](../../courses/data-engineering/2026.12/P01/blocks.json), mantenha os identificadores `sort`, `before`, `after` e `delivery`. A ficha final consulta as respostas anteriores com essas chaves. Rode `node tools/courses/check-orders.mjs` para conferir o cálculo e `make course-check` para testar também a experiência no navegador.
+
+Em [02.02](../../courses/data-engineering/2026.12/02.02/blocks.json), o bloco `git` tem quatro fases. A primeira permite selecionar arquivos. As outras usam `frames` com uma mensagem e uma ação por estado. O último estado tem apenas a mensagem. O simulador não executa comandos na máquina de quem estuda.
+
+Nas aulas 02.03 a 02.06 e no [P02](../../courses/data-engineering/2026.12/P02/blocks.json), use `file-program` para associar o código inicial e a dica à verificação indicada por `test`. Por exemplo, `02.05-3` inclui a experiência com preços. A solução é opcional. O [compilador](programming.mjs) resolve os dados de teste, argumentos e arquivos durante a compilação. O campo `test` só aceita identificadores conhecidos.
+
+No P02, `validator` guarda o programa. Mantenha `"shared": "validator"` em `replay` e `handoff` para editar a mesma versão nas três etapas. Cada etapa executa sua própria verificação. Os blocos `batch-note` guardam a análise em `inspect` e a decisão em `notes`. O aluno pode preencher os dois campos em qualquer ordem. O sistema confere se há texto em ambos. A qualidade da justificativa exige leitura humana. Rode `node tools/courses/check-programming.mjs` para conferir o conteúdo e `python3 tools/courses/serve.py --check --shard 0` para executar os programas e verificar os arquivos no navegador.
+
+Nas aulas 03.02 a 03.08, cada bloco `query` associa uma consulta inicial (`starter`) e uma dica (`hint`) a um teste. Em [03.04](../../courses/data-engineering/2026.12/03.04/blocks.json), por exemplo, `03.04-1` identifica a demonstração do JOIN. O [compilador de SQL](queries.mjs) busca os dados, os resultados esperados e as ações de cada sessão em fontes conhecidas. Se houver uma solução ou uma consulta alternativa, confira também `answer` e `moreSQL` nos dois idiomas.
+
+No [P03](../../courses/data-engineering/2026.12/P03/blocks.json), mantenha `"shared": "sales"` no bloco `stress`. Assim, o aluno usa a mesma consulta nas etapas 1 e 3. Os blocos `query-note` registram a estratégia e a justificativa final. Quando os dois campos têm texto, o motor registra a entrega das anotações. A revisão da decisão cabe a quem lê o relato. Confira o conteúdo com `node tools/courses/check-queries.mjs`. Para testar no navegador, use `python3 tools/courses/serve.py --check --shard 4` para as aulas e o projeto e `--shard 1` para os laboratórios.
+
+Nas aulas 04.01 a 04.06, use `model` para combinar uma consulta com a base de Modelagem. O campo `test` identifica a etapa. Em [04.04](../../courses/data-engineering/2026.12/04.04/blocks.json), o bloco `intervals` compara a vigência correta com uma sobreposição e uma lacuna. A primeira opção usa o SQL inicial do bloco. Cada uma das seguintes tem seu próprio `starter`. Os rascunhos alternativos permanecem na aba durante a prática. O [compilador](modeling.mjs) associa cada opção aos dados e à resposta correspondente.
+
+No [P04](../../courses/data-engineering/2026.12/P04/blocks.json), mantenha os blocos `model-note` de chaves e de contrato com os mesmos identificadores da [aula 04.01](../../courses/data-engineering/2026.12/04.01/blocks.json). O projeto aproveita o que já foi preenchido no mesmo perfil e idioma. As edições feitas no P04 deixam a aula intacta. A entrega reúne as quatro consultas na ordem das etapas. O bloco `delivery` verifica os rascunhos e o preenchimento dos campos, registra a conclusão e gera o SQL, o relatório Markdown com diagrama Mermaid e os três CSVs. A qualidade das notas e a decisão sobre o fechamento ficam para revisão humana. Rode `node tools/courses/check-modeling.mjs` para comparar com a referência e `python3 tools/courses/serve.py --check --shard 2` para testar no navegador.
+
+Nas aulas 05.01 a 05.06, o bloco `ingest` associa a atividade ao verificador pelo campo `test`. Em [05.03](../../courses/data-engineering/2026.12/05.03/blocks.json), por exemplo, `05.03-3` combina a simulação de HTTP 429 com um programa em Python. Mantenha o enunciado e a explicação nos arquivos Markdown. Edite a dica, o código inicial e a solução, quando houver, em `blocks.json` nos dois idiomas. Os arquivos, o endereço da API, os limites e os resultados de referência vêm do [compilador](ingestion.mjs).
+
+Use `ingest-note` para registrar uma reflexão sem atribuir um acerto. Veja o exemplo do [conflito em 05.05](../../courses/data-engineering/2026.12/05.05/blocks.json). Confira os blocos com `node tools/courses/check-ingestion.mjs`. Para testar a atividade com dados públicos sem acessar a API, abra [05.03](http://127.0.0.1:19487/#/pt/data-engineering/2026.12/05.03/api), escolha a cópia local antes de buscar a primeira página e conclua a coleta antes de executar o SQL.
+
+Nas áreas 06 a 12, abra uma unidade como [07.01](../../courses/data-engineering/2026.12/07.01). Em cada idioma, a pergunta vem antes do simulador e a explicação vem logo depois. Em `blocks.json`, cada bloco `engineering` indica um caso registrado por meio de `test`, como `07.01-1`. Preserve a ordem das etapas nos dois idiomas. O [compilador](engineering.mjs) fornece os dados, os testes de código e as condições de entrega. Confira o resultado com `node tools/courses/check-engineering.mjs` e `make course-check`.
 
 ## Testar o catálogo
 
@@ -212,7 +234,7 @@ Na [aula sobre pedidos](../../courses/data-engineering/2026.12/01.01/pt.md), `::
 - **SQL** · de `sql-warm-1` a `sql-warm-4` e de `sql-1` a `sql-4`. Os exercícios de escrita conferem a tabela gravada na mesma sessão do banco.
 - **Ingestão** · copie a sequência do [P05](../../courses/data-engineering/2026.12/P05/pt.md). Mantenha os IDs `incident`, `replay`, `audit` e `handoff` para o relatório passar entre as etapas. O SQL indica se recebeu o relatório do aluno ou a referência. O arquivo de plantão reúne código, consulta, evidências disponíveis e anotações. Uma pessoa precisa avaliar a justificativa.
 
-Como visitante, você mantém a etapa atual e as respostas até recarregar ou fechar a aba. Os editores das oficinas separam o código por idioma. A transição usa o conteúdo revisado do portal durante a compilação. Nenhum arquivo recebido de um autor é avaliado como JavaScript. Ao mudar o material compartilhado, rode `make course-check`. O teste abre duas prévias locais e compara as atividades nos dois idiomas antes de executar as soluções.
+Como visitante, você mantém a etapa atual e as respostas até recarregar ou fechar a aba. Os editores separam o código por idioma. Ao mudar o material compartilhado, rode `make course-check` para conferir os percursos e executar as soluções nos dois idiomas.
 
 ## Experimentar o progresso de duas pessoas
 

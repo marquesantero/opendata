@@ -42,7 +42,8 @@ def capture(ids):
     for uid,path in zip(ids,paths):
         row=by_id[uid]
         fields=docs[path]['fields']
-        check(fields['schemaVersion']['integerValue']=='1' and
+        # This rehearsal intentionally projects only the 86 original Engineering slots.
+        check(fields['schemaVersion']['integerValue'] in ('1','3','4') and
               fields['catalogVersion']['stringValue']==row['edition'],'unsupported document version')
         rows.append({'track':row['trackId'],'edition':row['edition'],
                      'enrolled':datetime.fromisoformat(row['enrolledAt']).astimezone(timezone.utc).isoformat(),

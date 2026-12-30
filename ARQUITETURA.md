@@ -39,8 +39,8 @@ Para isso, cada informação tem um responsável. **O PostgreSQL do SQL Connect 
 
 O app Web, o provedor Google, o conector SQL Connect e o Firestore Standard existem em `opendataacademy`. A base documental permanece [fechada para clientes](tools/architecture/firestore/locked.rules). O conector exige convite. O [ambiente de desenvolvimento](tools/architecture/sql-connect/README.md) usa emuladores separados dos serviços hospedados. O site público continua sem acesso aos bancos.
 
-- [Portal e rotas](docs/portal.js) carregam as oficinas em conjunto quando uma aula, laboratório ou busca precisa delas. Preservar os links `#/pt/grade/...` e `#/en/grade/...`.
-- [Backup](docs/progress.js) disponível para contas. O arquivo contém as marcações de estudo. Código e arquivos de exercícios têm downloads próprios.
+- O [roteador](framework/app.mjs) abre a unidade pelo curso e pela edição e carrega os simuladores sob demanda. As rotas de aula seguem o formato `#/{idioma}/{curso}/{edição}/{unidade}`.
+- O [piloto de contas](framework/progress.mjs) exporta as marcações de estudo. Os editores oferecem downloads próprios para o código e os arquivos de exercícios.
 - Os rascunhos dos laboratórios ficam na aba. A [bancada de ingestão](docs/ingest/bench.js) usa um checkpoint temporário para visitantes e uma transação local do IndexedDB por conta para quem entrou.
 - As atividades permanecem bilíngues. Uma aula tem a mesma identidade nos dois idiomas. Código, textos e evidências que dependem de idioma ou moeda permanecem separados.
 - A produção é estática. O [workflow atual](.github/workflows/pages.yml) publica a pasta `docs`. Manter exemplos de regras, planejamento operacional e testes fora dela. Nenhuma configuração privada pode entrar no repositório público.
@@ -179,9 +179,13 @@ No banco `academy`, a relação é `public.enrollment(learner_uid, track_id, edi
 
 ### Firestore · um documento remoto por aluno
 
-Caminho proposto para o MVP: `progress/{uid}` no banco `(default)`. Sem subcoleções, consultas de coleção ou documentos por clique. Para 86 unidades, um pequeno resumo reduz leituras e simplifica a exclusão. O compromisso é que uma alteração concorre com o progresso de outras áreas no mesmo documento. Medir conflitos antes de dividir.
+O piloto mantém um documento `progress/{uid}` no banco `(default)`. Uma leitura recupera os cinco cursos. As alterações pendentes compartilham uma gravação com controle de revisão. O perfil e a matrícula continuam separados. Uma nova matrícula no PostgreSQL não é necessária para guardar o progresso de outro curso.
 
-Exemplo de documento de referência, com datas ilustrativas. A data será um Timestamp do servidor, representado como texto apenas neste exemplo.
+Na versão 4, `courses` separa curso e edição. Cada entrada usa posições fixas para registrar o estágio das unidades, os acertos, a última atividade e as datas. Os campos `areas` e `continuation` preservam o resumo de Engenharia de Dados. O [contrato de compilação](tools/architecture/course_site.py) confere as duas línguas e a ordem dos identificadores antes de montar o piloto. Ao mudar os critérios, defina outra edição ou faça uma migração explícita. Atualize também as [regras do ensaio](tools/architecture/firestore.rules) e o [teste de compatibilidade](tools/architecture/sql-connect/check-portfolio.mjs).
+
+O [cliente](tools/architecture/sql-connect/progress.mjs) lê as versões 1 e 3. A primeira mudança efetiva atualiza o formato, mantendo a geração. Se dois dispositivos gravarem sobre a mesma revisão, o segundo relê a versão confirmada e combina os acertos. A posição mais recente de cada curso usa o horário registrado pelo navegador. Relógios desajustados podem afetar a ordem de retomada. Os rascunhos continuam locais.
+
+O exemplo abaixo mostra a versão 1 usada no ensaio de compatibilidade. O campo `updatedAt` é um Timestamp do servidor, aqui representado em texto.
 
 ```json
 {
@@ -290,7 +294,7 @@ Uma leitura sem nova atividade mantém o marcador remoto. Se dois aparelhos muda
 
 - Empacotar o SDK modular com dependências fixadas e incluí-lo na verificação de builds. Não distribuir credenciais de serviço, arquivos de login, segredos OAuth, chaves privadas ou tokens em JavaScript, logs, ZIPs ou histórico Git.
 - Preservar os workers e iframes isolados. Não expor identidade, tokens ou cópias privadas ao código executado pelo estudante. Verificar ausência de tráfego de credenciais vindo de Python, SQL e atividades com dados fornecidos pelo usuário.
-- A [CSP atual](docs/navegacao.html) exige revisão para OAuth, Firestore e SQL Connect. Medir os destinos necessários por provedor e liberar somente os hosts e diretivas exigidos. Proibir curingas globais e a flexibilização do sandbox dos labs. Testar popup bloqueado, erro de origem e cancelamento.
+- A [CSP atual](tools/courses/policy.html) exige revisão para OAuth, Firestore e SQL Connect. Medir os destinos necessários por provedor e liberar somente os hosts e diretivas exigidos. Proibir curingas globais e a flexibilização do sandbox dos labs. Testar popup bloqueado, erro de origem e cancelamento.
 - Após sair, limpar memória, referências e cópias locais do perfil conforme a escolha confirmada. Não usar o e-mail como chave, nome de arquivo ou parâmetro de URL. Em ambiente compartilhado, não oferecer falsa segurança de isolamento por perfil.
 - Exigir revisão de mudanças em dependências, CSP, regras e scripts de publicação. Revalidar a lista de permissões a cada mudança de provedor. Revisar separadamente regras do Firestore, privilégios SQL, RLS e permissões administrativas. Proibir dados reais em ambientes de teste.
 
@@ -342,6 +346,6 @@ Separar ordem editorial, dependência obrigatória e recomendação. Se uma comp
 2. Em 11.04 e 11.05, identificar o responsável por cada fato, desenhar a tela durante a falha e explicar por que uma nova inscrição automática seria arriscada.
 3. Em 11.06, simular a volta do serviço, conferir a chave da matrícula antes de repetir a operação e demonstrar que apagar o progresso não cancela a inscrição. Registrar o que ainda precisa de conferência humana.
 
-**Critério de correção.** A resposta identifica matrícula a confirmar, progresso confirmado e cache antigo. Depois da recuperação há no máximo uma matrícula por chave. A retomada preserva as ações dos dois dispositivos. Uma resposta que transforma indisponibilidade em cancelamento ou concede certificado pelo avanço declarado precisa de revisão. Usar perfis fictícios e simulação local. O [exercício interativo](docs/grade/outage.js) está no final da aula 11.05 nos dois idiomas. As perguntas de 11.02, 11.04 e 11.06 acima complementam a discussão em aula.
+**Critério de correção.** A resposta identifica matrícula a confirmar, progresso confirmado e cache antigo. Depois da recuperação há no máximo uma matrícula por chave. A retomada preserva as ações dos dois dispositivos. Uma resposta que transforma indisponibilidade em cancelamento ou concede certificado pelo avanço declarado precisa de revisão. Usar perfis fictícios e simulação local. O [exercício interativo](framework/engineering/outage.mjs) está no final da aula 11.05 nos dois idiomas. As perguntas de 11.02, 11.04 e 11.06 acima complementam a discussão em aula.
 
 Os [limites, procedimentos de contingência e testes de aceite](OPERACAO.md) completam este contrato. O [roadmap](ROADMAP.md) registra o que já existe, o que está apenas planejado e como aprovar cada entrega.

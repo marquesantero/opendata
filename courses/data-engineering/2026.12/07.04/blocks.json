@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "07.04-1",
+    "hint": {
+      "pt": "Parta do lote A e siga as setas até o painel. Em cada etapa, pergunte qual resultado mudaria com a correção de E02. Alguma seta desse caminho chega ao estoque?",
+      "en": "Start at batch A and follow the arrows to the dashboard. At each step, ask what would change after correcting E02. Does any arrow on that path lead to inventory?"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "07.04-2",
+    "hint": {
+      "pt": "A versão 2 de E02 substitui a versão 1. Na linha 7, o valor muda de novo sem mudança de versão.",
+      "en": "E02 version 2 replaces version 1. At row 7 the amount changes again without a new version."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "07.04-3",
+    "hint": {
+      "pt": "A edição ativa é uma referência. As duas cópias continuam guardadas.",
+      "en": "The active edition is a reference. Both copies remain stored."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "07.04-4",
+    "hint": {
+      "pt": "FIRST_VALUE encontra o primeiro saldo na ordem da janela. Subtraia esse valor do atual.",
+      "en": "FIRST_VALUE finds the first balance in window order. Subtract it from the current one."
+    },
+    "starter": {
+      "pt": "SELECT * FROM versions ORDER BY edition;",
+      "en": "SELECT * FROM versions ORDER BY edition;"
+    },
+    "solution": {
+      "pt": "SELECT edition, after_a - first_value(after_a) OVER w AS delta_a,\n       after_b - first_value(after_b) OVER w AS delta_b, conflicts\nFROM versions WINDOW w AS (ORDER BY edition)\nORDER BY edition;",
+      "en": "SELECT edition, after_a - first_value(after_a) OVER w AS delta_a,\n       after_b - first_value(after_b) OVER w AS delta_b, conflicts\nFROM versions WINDOW w AS (ORDER BY edition)\nORDER BY edition;"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "07.03-1",
+    "hint": {
+      "pt": "A primeira chamada já conta. O relógio mostra só a pausa entre chamadas.",
+      "en": "The first call counts. The clock only measures pauses between calls."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "07.03-2",
+    "hint": {
+      "pt": "A resposta pode se perder depois que o destino grava. Confira o recibo antes de repetir a chamada. Neste exemplo, cada nova escrita acrescenta uma cópia.",
+      "en": "The reply can get lost after the destination saves the data. Check the receipt before retrying. In this example, each new write adds a copy."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "07.03-3",
+    "hint": {
+      "pt": "Nenhuma espera traz a coluna de volta. Preserve o arquivo e registre qual campo falta.",
+      "en": "Waiting will not restore a column. Keep the file and record the missing field."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "07.03-4",
+    "hint": {
+      "pt": "Se attempt já vale 3, retornar retry abriria a quarta chamada. O return encerra a função.",
+      "en": "If attempt is already 3, returning retry would allow a fourth call. Return exits the function."
+    },
+    "starter": {
+      "pt": "def decide(error, attempt, receipt):\n    if error == \"schema\":\n        return \"stop\"\n    if receipt == \"match\":\n        return \"confirmed\"\n    if receipt != \"absent\":\n        return \"stop\"\n    if error == \"timeout\" and attempt <= 3:\n        return \"retry\"\n    return \"stop\"\n\nprint(decide(\"timeout\", 2, \"match\"))",
+      "en": "def decide(error, attempt, receipt):\n    if error == \"schema\":\n        return \"stop\"\n    if receipt == \"match\":\n        return \"confirmed\"\n    if receipt != \"absent\":\n        return \"stop\"\n    if error == \"timeout\" and attempt <= 3:\n        return \"retry\"\n    return \"stop\"\n\nprint(decide(\"timeout\", 2, \"match\"))"
+    },
+    "solution": {
+      "pt": "def decide(error, attempt, receipt):\n    if error == \"schema\":\n        return \"stop\"\n    if receipt == \"match\":\n        return \"confirmed\"\n    if receipt != \"absent\":\n        return \"stop\"\n    if error == \"timeout\" and attempt < 3:\n        return \"retry\"\n    return \"stop\"\n\nprint(decide(\"timeout\", 2, \"match\"))",
+      "en": "def decide(error, attempt, receipt):\n    if error == \"schema\":\n        return \"stop\"\n    if receipt == \"match\":\n        return \"confirmed\"\n    if receipt != \"absent\":\n        return \"stop\"\n    if error == \"timeout\" and attempt < 3:\n        return \"retry\"\n    return \"stop\"\n\nprint(decide(\"timeout\", 2, \"match\"))"
+    }
+  }
+}

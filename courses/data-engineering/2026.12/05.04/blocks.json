@@ -1,0 +1,66 @@
+{
+  "snapshot": {
+    "type": "ingest",
+    "test": "05.04-1",
+    "hint": {
+      "pt": "Parta da cópia completa e preserve suas linhas no JOIN.",
+      "en": "Start from the complete copy and preserve its rows in the join."
+    },
+    "starter": {
+      "pt": "SELECT id, p.total AS old_total, s.total AS current_total\nFROM previous p LEFT JOIN src s USING (id) ORDER BY id;",
+      "en": "SELECT id, p.total AS old_total, s.total AS current_total\nFROM previous p LEFT JOIN src s USING (id) ORDER BY id;"
+    }
+  },
+  "ties": {
+    "type": "ingest",
+    "test": "05.04-2",
+    "hint": {
+      "pt": "Compare (updated_at, id) com (TIMESTAMP '2026-02-02 10:00:00',1001).",
+      "en": "Compare (updated_at, id) with (TIMESTAMP '2026-02-02 10:00:00',1001)."
+    },
+    "starter": {
+      "pt": "SELECT id, total FROM src\nWHERE updated_at > TIMESTAMP '2026-02-02 10:00:00'\nORDER BY updated_at, id;",
+      "en": "SELECT id, total FROM src\nWHERE updated_at > TIMESTAMP '2026-02-02 10:00:00'\nORDER BY updated_at, id;"
+    },
+    "solution": {
+      "pt": "SELECT id, total FROM src\nWHERE (updated_at, id) > (TIMESTAMP '2026-02-02 10:00:00',1001)\nORDER BY updated_at, id;",
+      "en": "SELECT id, total FROM src\nWHERE (updated_at, id) > (TIMESTAMP '2026-02-02 10:00:00',1001)\nORDER BY updated_at, id;"
+    }
+  },
+  "deleted": {
+    "type": "ingest",
+    "test": "05.04-3",
+    "hint": {
+      "pt": "Comece pelos IDs de `previous`. Para cada um, procure um par em `src`. Qual lado do `ANTI JOIN` deve guardar os IDs sem par?",
+      "en": "Start with the IDs in `previous`. Look for a match in `src` for each one. Which side of the `ANTI JOIN` should supply the unmatched IDs?"
+    },
+    "starter": {
+      "pt": "SELECT id FROM src WHERE updated_at > TIMESTAMP '2026-02-02 10:03:00';",
+      "en": "SELECT id FROM src WHERE updated_at > TIMESTAMP '2026-02-02 10:03:00';"
+    },
+    "solution": {
+      "pt": "SELECT id FROM previous ANTI JOIN src USING (id);",
+      "en": "SELECT id FROM previous ANTI JOIN src USING (id);"
+    }
+  },
+  "delete-note": {
+    "type": "ingest-note",
+    "mode": "delete"
+  },
+  "cdc": {
+    "type": "ingest",
+    "test": "05.04-4",
+    "hint": {
+      "pt": "O filtro de operação deve ficar no SELECT final. Mantenha seq > 40 no log.",
+      "en": "Move the operation filter to the final SELECT. Keep seq > 40 on the log."
+    },
+    "starter": {
+      "pt": "WITH combined AS (\n SELECT 40 AS seq, id, 'UPSERT' AS op, total FROM snapshot\n UNION ALL\n SELECT seq, id, op, total FROM change_log WHERE seq > 40 AND op <> 'DELETE'\n), latest AS (\n SELECT * FROM combined\n QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY seq DESC) = 1\n)\nSELECT id, total FROM latest ORDER BY id;",
+      "en": "WITH combined AS (\n SELECT 40 AS seq, id, 'UPSERT' AS op, total FROM snapshot\n UNION ALL\n SELECT seq, id, op, total FROM change_log WHERE seq > 40 AND op <> 'DELETE'\n), latest AS (\n SELECT * FROM combined\n QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY seq DESC) = 1\n)\nSELECT id, total FROM latest ORDER BY id;"
+    },
+    "solution": {
+      "pt": "WITH combined AS (\n SELECT 40 AS seq, id, 'UPSERT' AS op, total FROM snapshot\n UNION ALL\n SELECT seq, id, op, total FROM change_log WHERE seq > 40\n), latest AS (\n SELECT * FROM combined\n QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY seq DESC) = 1\n)\nSELECT id, total FROM latest WHERE op <> 'DELETE' ORDER BY id;",
+      "en": "WITH combined AS (\n SELECT 40 AS seq, id, 'UPSERT' AS op, total FROM snapshot\n UNION ALL\n SELECT seq, id, op, total FROM change_log WHERE seq > 40\n), latest AS (\n SELECT * FROM combined\n QUALIFY ROW_NUMBER() OVER (PARTITION BY id ORDER BY seq DESC) = 1\n)\nSELECT id, total FROM latest WHERE op <> 'DELETE' ORDER BY id;"
+    }
+  }
+}

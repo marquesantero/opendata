@@ -1,0 +1,82 @@
+{
+  "current": {
+    "type": "model",
+    "test": "04.04-1",
+    "hint": {
+      "pt": "A versão sem data final é a atual nesta base.",
+      "en": "The open-ended version is current here."
+    },
+    "starter": {
+      "pt": "SELECT o.order_id, h.region\nFROM f_order o JOIN store_history h USING (store_id)\nWHERE o.store_id = '007' AND h.valid_to IS NULL\nORDER BY o.order_id;",
+      "en": "SELECT o.order_id, h.region\nFROM f_order o JOIN store_history h USING (store_id)\nWHERE o.store_id = '007' AND h.valid_to IS NULL\nORDER BY o.order_id;"
+    }
+  },
+  "history": {
+    "type": "model",
+    "test": "04.04-2",
+    "hint": {
+      "pt": "O início entra no intervalo. O fim já pertence ao próximo período.",
+      "en": "The start is included. The end belongs to the next period."
+    },
+    "starter": {
+      "pt": "SELECT o.order_id, o.ordered_on, h.region\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nWHERE o.store_id = '007' ORDER BY o.order_id;",
+      "en": "SELECT o.order_id, o.ordered_on, h.region\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nWHERE o.store_id = '007' ORDER BY o.order_id;"
+    }
+  },
+  "intervals": {
+    "type": "model",
+    "test": "04.04-3",
+    "hint": {
+      "pt": "Quando falta uma versão, a linha do pedido continua no resultado. Compare `COUNT(*)` com `COUNT(h.version_id)` nessa linha. Qual deles permite detectar que houve zero correspondências?",
+      "en": "When no version matches, the order still appears in the result. Compare `COUNT(*)` and `COUNT(h.version_id)` for that order. Which count reveals that there were zero matches?"
+    },
+    "starter": {
+      "pt": "SELECT o.order_id, COUNT(h.version_id) AS matches\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nGROUP BY o.order_id\nHAVING COUNT(h.version_id) <> 1\nORDER BY o.order_id;",
+      "en": "SELECT o.order_id, COUNT(h.version_id) AS matches\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nGROUP BY o.order_id\nHAVING COUNT(h.version_id) <> 1\nORDER BY o.order_id;"
+    },
+    "variants": [
+      {
+        "name": {
+          "pt": "Sem falha",
+          "en": "Valid"
+        }
+      },
+      {
+        "name": {
+          "pt": "Sobreposição",
+          "en": "Overlap"
+        },
+        "starter": {
+          "pt": "SELECT o.order_id, COUNT(h.version_id) AS matches\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nGROUP BY o.order_id\nHAVING COUNT(h.version_id) <> 1\nORDER BY o.order_id;",
+          "en": "SELECT o.order_id, COUNT(h.version_id) AS matches\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nGROUP BY o.order_id\nHAVING COUNT(h.version_id) <> 1\nORDER BY o.order_id;"
+        }
+      },
+      {
+        "name": {
+          "pt": "Lacuna",
+          "en": "Gap"
+        },
+        "starter": {
+          "pt": "SELECT o.order_id, COUNT(h.version_id) AS matches\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nGROUP BY o.order_id\nHAVING COUNT(h.version_id) <> 1\nORDER BY o.order_id;",
+          "en": "SELECT o.order_id, COUNT(h.version_id) AS matches\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nGROUP BY o.order_id\nHAVING COUNT(h.version_id) <> 1\nORDER BY o.order_id;"
+        }
+      }
+    ]
+  },
+  "gaps": {
+    "type": "model",
+    "test": "04.04-4",
+    "hint": {
+      "pt": "Parta de d_day. Restrinja a loja no ON para preservar dias sem versão.",
+      "en": "Start with d_day. Filter the store in ON to keep unmatched days."
+    },
+    "starter": {
+      "pt": "SELECT o.order_id, COUNT(h.version_id) AS matches\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nGROUP BY o.order_id\nHAVING COUNT(h.version_id) <> 1\nORDER BY o.order_id;",
+      "en": "SELECT o.order_id, COUNT(h.version_id) AS matches\nFROM f_order o\nLEFT JOIN store_history h ON h.store_id = o.store_id\n  AND o.ordered_on >= h.valid_from\n  AND (o.ordered_on < h.valid_to OR h.valid_to IS NULL)\nGROUP BY o.order_id\nHAVING COUNT(h.version_id) <> 1\nORDER BY o.order_id;"
+    },
+    "answer": {
+      "pt": "SELECT d.day_id, COUNT(h.version_id) AS matches\nFROM d_day d LEFT JOIN store_history h ON h.store_id = '007'\n  AND d.day_id >= h.valid_from\n  AND (d.day_id < h.valid_to OR h.valid_to IS NULL)\nWHERE d.day_id BETWEEN DATE '2026-01-30' AND DATE '2026-02-02'\nGROUP BY d.day_id HAVING COUNT(h.version_id) <> 1\nORDER BY d.day_id;",
+      "en": "SELECT d.day_id, COUNT(h.version_id) AS matches\nFROM d_day d LEFT JOIN store_history h ON h.store_id = '007'\n  AND d.day_id >= h.valid_from\n  AND (d.day_id < h.valid_to OR h.valid_to IS NULL)\nWHERE d.day_id BETWEEN DATE '2026-01-30' AND DATE '2026-02-02'\nGROUP BY d.day_id HAVING COUNT(h.version_id) <> 1\nORDER BY d.day_id;"
+    }
+  }
+}

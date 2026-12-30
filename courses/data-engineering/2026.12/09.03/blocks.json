@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "09.03-1",
+    "hint": {
+      "pt": "A configuração informa onde procurar o segredo. O serviço recebe autorização apenas para o caminho do próprio ambiente.",
+      "en": "Configuration identifies where to look up the secret. The service may use only its environment’s path."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "09.03-2",
+    "hint": {
+      "pt": "O suporte precisa localizar a execução e reconhecer a falha. Que identificadores permitem fazer isso sem copiar credenciais, dados de contato ou o conteúdo do pedido?",
+      "en": "Support needs to locate the run and identify the failure. Which identifiers would help them do that without copying credentials, contact details or the contents of the order?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "09.03-3",
+    "hint": {
+      "pt": "O job usa a referência. A equipe do cofre altera as versões. Uma candidata que falhou não deve ser promovida.",
+      "en": "The job uses the reference. The vault team changes versions. Do not promote a failed candidate."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "09.03-4",
+    "hint": {
+      "pt": "Em vez de percorrer row, percorra fields. A expressão row[key] busca o valor pelo nome.",
+      "en": "Iterate over fields. The expression row[key] looks up the corresponding value."
+    },
+    "starter": {
+      "pt": "def event(row):\n    fields = [\"run_id\", \"task\", \"status\"]\n    return {key: row[key] for key in row}\n\nrow = {\"run_id\": \"R17\", \"task\": \"load\", \"status\": \"failed\",\n       \"contact\": \"DEMO_ONLY\", \"credential\": \"DEMO_ONLY\"}\nprint(event(row))",
+      "en": "def event(row):\n    fields = [\"run_id\", \"task\", \"status\"]\n    return {key: row[key] for key in row}\n\nrow = {\"run_id\": \"R17\", \"task\": \"load\", \"status\": \"failed\",\n       \"contact\": \"DEMO_ONLY\", \"credential\": \"DEMO_ONLY\"}\nprint(event(row))"
+    },
+    "solution": {
+      "pt": "def event(row):\n    fields = [\"run_id\", \"task\", \"status\"]\n    return {key: row[key] for key in fields}\n\nrow = {\"run_id\": \"R17\", \"task\": \"load\", \"status\": \"failed\",\n       \"contact\": \"DEMO_ONLY\", \"credential\": \"DEMO_ONLY\"}\nprint(event(row))",
+      "en": "def event(row):\n    fields = [\"run_id\", \"task\", \"status\"]\n    return {key: row[key] for key in fields}\n\nrow = {\"run_id\": \"R17\", \"task\": \"load\", \"status\": \"failed\",\n       \"contact\": \"DEMO_ONLY\", \"credential\": \"DEMO_ONLY\"}\nprint(event(row))"
+    }
+  }
+}

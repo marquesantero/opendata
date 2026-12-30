@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "12.06-1",
+    "hint": {
+      "pt": "Comece pela decisão que o painel apoia. Mostre a falha por chave e termine repetindo o processamento sem duplicar a entrega.",
+      "en": "Start with the dashboard decision. Show the per-key failure and finish with a safe replay."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "12.06-2",
+    "hint": {
+      "pt": "Antes da fila, a conta já inclui um minuto para a coleta e sete para as demais etapas. Quanto tempo sobra para esperar sem perder o prazo? Use os preços e a capacidade do cenário para avaliar se vale acrescentar um worker.",
+      "en": "The estimate already includes one minute for polling and seven for the remaining steps. How much time can the event spend in the queue and still meet the deadline? Use the scenario’s prices and capacity to decide whether to add a worker."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "12.06-3",
+    "hint": {
+      "pt": "Divida a fila pela capacidade total. Quem chega depois do seu evento não aumenta a espera dele neste modelo.",
+      "en": "Divide backlog by full capacity. Later arrivals do not increase the wait of an earlier event in this model."
+    },
+    "starter": {
+      "pt": "def bound(rate, capacity, interval):\n    queue = max(0, rate - capacity) * 600\n    return interval + 240 + 180\n\nfor rate in [300, 450, 600]:\n    print(rate, bound(rate, 300, 60))",
+      "en": "def bound(rate, capacity, interval):\n    queue = max(0, rate - capacity) * 600\n    return interval + 240 + 180\n\nfor rate in [300, 450, 600]:\n    print(rate, bound(rate, 300, 60))"
+    },
+    "solution": {
+      "pt": "def bound(rate, capacity, interval):\n    queue = max(0, rate - capacity) * 600\n    return queue / capacity + interval + 240 + 180\n\nfor rate in [300, 450, 600]:\n    print(rate, bound(rate, 300, 60))",
+      "en": "def bound(rate, capacity, interval):\n    queue = max(0, rate - capacity) * 600\n    return queue / capacity + interval + 240 + 180\n\nfor rate in [300, 450, 600]:\n    print(rate, bound(rate, 300, 60))"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "12.06-4",
+    "hint": {
+      "pt": "O fornecedor confirma a origem. A engenharia testa e publica a edição técnica. O financeiro decide sobre o fechamento.",
+      "en": "The supplier confirms provenance. Engineering tests and publishes the technical edition. Finance authorizes closing."
+    }
+  }
+}

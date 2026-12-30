@@ -30,7 +30,7 @@ def reconcile(events, bank):
 def check_cluster_kit():
     # Offline packaging check. The real cluster is opt-in via make giro-check.
     folder = ROOT / 'docs/field/cluster'
-    desk = (ROOT / 'docs/grade/field.js').read_text()
+    desk = (ROOT / 'framework/engineering/practice.mjs').read_text()
     for name in ('lab.py', 'sandbox.py', 'worker.py', 'pipeline.py', 'access.sql', 'requirements.in', 'requirements.lock'):
         source = (folder / name).read_text()
         assert source and repr(name) in desk

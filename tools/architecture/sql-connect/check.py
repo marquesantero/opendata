@@ -160,7 +160,6 @@ def run(emulator, fd):
             subprocess.run([HERE.parents[1]/'sql-web/node_modules/.bin/esbuild',HERE/'preview.mjs',
                             '--bundle','--platform=browser','--loader:.png=dataurl','--loader:.svg=dataurl',
                             '--define:AUTH_DEMO='+json.dumps(multi),'--outfile=pilot.js'],check=True)
-            shutil.copyfile(HERE/'panel.css','pilot.css')
             Path('demo.rules').write_text(rules)
             with server(['java','-jar',os.environ['ODA_JAR'],'--host','127.0.0.1','--port','8080',
                          '--project_id',PROJECT,'--single_project_mode','true','--rules','demo.rules'],8080):
@@ -170,6 +169,7 @@ def run(emulator, fd):
                         request(FS+'/'+collection+'/'+uid,token=token,expect=(403,))
                 elif not fd:
                     check_profiles(users)
+                    check_course_rules(users)
                 run_browser(fd, multi)
     finally:
         pg_run('pg_ctl','-D','pg','-m','fast','-w','stop')
@@ -194,6 +194,41 @@ def check_profiles(users):
     request(ref, 'DELETE', token=owner)
     request(ref, token=owner, expect=(404,))
     print('Private profile rules OK · owner only, no lists, nickname and avatar validation', flush=True)
+
+
+def check_course_rules(users):
+    """Try malformed summaries on the loopback emulator before the browser starts."""
+    (uid, owner), (_, other), _ = users
+    ref = FS + '/progress/' + uid
+
+    def value(item):
+        if isinstance(item, dict):
+            return {'mapValue': {'fields': {key: value(v) for key, v in item.items()}}}
+        return {'integerValue': str(item)} if isinstance(item, int) else {'stringValue': item}
+
+    def create(courses, token=owner, allowed=False):
+        doc = {'catalogVersion': '2026.12', 'schemaVersion': 4, 'generation': '1'*32, 'revision': 1,
+               'areas': {f'a{i:02d}': '0'*(9 if i == 3 else 7) for i in range(1, 13)},
+               'continuation': {'bookmark': 0, 'flags': '0'*430,
+                                'due': {key: 0 for key in ['P03', 'P06', 'P09', 'P12']}},
+               'courses': courses}
+        op = {'update': {'name': ref.split('/v1/')[1], 'fields': value(doc)['mapValue']['fields']},
+              'currentDocument': {'exists': False},
+              'updateTransforms': [{'fieldPath': 'updatedAt', 'setToServerValue': 'REQUEST_TIME'}]}
+        request(FS+':commit', 'POST', {'writes': [op]}, token, (200,) if allowed else (403,))
+
+    key = 'logic__2026_12'
+    course = {'levels': '2'+'0'*25, 'checks': '1'+'0'*78,
+              'dates': '0:0:0,'*26, 'last': 1, 'activity': 1, 'updated': 42}
+    create({'logic__2027_01': course})
+    create({key: course}, other)
+    for patch in [{'draft': 'private'}, {'levels': '4'*26}, {'checks': '0'*80},
+                  {'last': 27}, {'activity': -1}, {'dates': 'notes'}]:
+        create({key: {**course, **patch}})
+    create({key: course}, allowed=True)
+    request(ref, token=other, expect=(403,))
+    request(ref, 'DELETE', token=owner)
+    print('Course rules OK · private owner, scope, edition, shape and extra fields', flush=True)
 
 
 def run_browser(fd, multi):

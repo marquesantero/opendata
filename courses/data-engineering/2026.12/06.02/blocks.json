@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "06.02-1",
+    "hint": {
+      "pt": "Tarefas que começam juntas podem terminar em momentos diferentes.",
+      "en": "Tasks that start together can finish at different times."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "06.02-2",
+    "hint": {
+      "pt": "Siga a tarefa de 14 segundos nas duas filas. Em que instante ela consegue uma vaga? Some os 14 segundos a esse instante e confira se ainda há outra tarefa em execução.",
+      "en": "Track the 14-second task in both queues. When does it get a slot? Add 14 seconds to that start time and check whether any other task is still running."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "06.02-3",
+    "hint": {
+      "pt": "As partes claras no começo de cada barra representam inicialização.",
+      "en": "Light sections at the start of bars represent startup."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "06.02-4",
+    "hint": {
+      "pt": "Procure o maior instante em free.",
+      "en": "Look for the largest timestamp in free."
+    },
+    "starter": {
+      "pt": "def schedule(tasks, slots):\n    free = [0] * slots\n    for cost in tasks:\n        worker = free.index(min(free))\n        free[worker] += cost\n    return sum(free)\n\nwork = [2, 2, 2, 14]\nprint(schedule(work, 4))\nprint(schedule(work, 2))\nprint(schedule(sorted(work, reverse=True), 2))",
+      "en": "def schedule(tasks, slots):\n    free = [0] * slots\n    for cost in tasks:\n        worker = free.index(min(free))\n        free[worker] += cost\n    return sum(free)\n\nwork = [2, 2, 2, 14]\nprint(schedule(work, 4))\nprint(schedule(work, 2))\nprint(schedule(sorted(work, reverse=True), 2))"
+    },
+    "solution": {
+      "pt": "def schedule(tasks, slots):\n    free = [0] * slots\n    for cost in tasks:\n        worker = free.index(min(free))\n        free[worker] += cost\n    return max(free)\n\nwork = [2, 2, 2, 14]\nprint(schedule(work, 4))\nprint(schedule(work, 2))\nprint(schedule(sorted(work, reverse=True), 2))",
+      "en": "def schedule(tasks, slots):\n    free = [0] * slots\n    for cost in tasks:\n        worker = free.index(min(free))\n        free[worker] += cost\n    return max(free)\n\nwork = [2, 2, 2, 14]\nprint(schedule(work, 4))\nprint(schedule(work, 2))\nprint(schedule(sorted(work, reverse=True), 2))"
+    }
+  }
+}

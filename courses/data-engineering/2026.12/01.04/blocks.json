@@ -1,0 +1,298 @@
+{
+  "lunch": {
+    "type": "ratio",
+    "title": {
+      "pt": "Almoços entregues",
+      "en": "Lunches delivered"
+    },
+    "total": 4,
+    "initial": 3,
+    "options": [
+      {
+        "label": {
+          "pt": "0",
+          "en": "0"
+        },
+        "count": 0
+      },
+      {
+        "label": {
+          "pt": "1",
+          "en": "1"
+        },
+        "count": 1
+      },
+      {
+        "label": {
+          "pt": "2",
+          "en": "2"
+        },
+        "count": 2
+      },
+      {
+        "label": {
+          "pt": "3",
+          "en": "3"
+        },
+        "count": 3
+      },
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "count": 4
+      }
+    ]
+  },
+  "note-1": {
+    "type": "note",
+    "body": {
+      "pt": "Divida a parte pelo total e multiplique por 100. Com três entregas, 3 ÷ 4 = 0,75. Isso equivale a 75%.",
+      "en": "Divide the part by the total and multiply by 100. With three deliveries, 3 ÷ 4 = 0.75. That’s 75%."
+    }
+  },
+  "table-2": {
+    "type": "table",
+    "title": {
+      "pt": "Prazo e entrega",
+      "en": "Due and delivery dates"
+    },
+    "headers": [
+      {
+        "pt": "Pedido",
+        "en": "Order"
+      },
+      {
+        "pt": "Prazo",
+        "en": "Due"
+      },
+      {
+        "pt": "Entrega",
+        "en": "Delivery"
+      }
+    ],
+    "rows": [
+      [
+        {
+          "pt": "1001",
+          "en": "1001"
+        },
+        {
+          "pt": "02/02",
+          "en": "Feb 2"
+        },
+        {
+          "pt": "02/02",
+          "en": "Feb 2"
+        }
+      ],
+      [
+        {
+          "pt": "1004",
+          "en": "1004"
+        },
+        {
+          "pt": "04/02",
+          "en": "Feb 4"
+        },
+        {
+          "pt": "05/02",
+          "en": "Feb 5"
+        }
+      ]
+    ]
+  },
+  "q41": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual pedido cumpriu o prazo?",
+      "en": "Which order met the deadline?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "1001",
+          "en": "1001"
+        },
+        "feedback": {
+          "pt": "O 1001 chegou no dia combinado. O 1004 chegou um dia depois.",
+          "en": "1001 arrived on the agreed date. 1004 arrived a day late."
+        }
+      },
+      {
+        "label": {
+          "pt": "1004",
+          "en": "1004"
+        },
+        "feedback": {
+          "pt": "O prazo do 1004 era dia 4. A entrega foi no dia 5.",
+          "en": "1004 was due on the 4th and arrived on the 5th."
+        }
+      },
+      {
+        "label": {
+          "pt": "Ambos",
+          "en": "Both"
+        },
+        "feedback": {
+          "pt": "Os dois chegaram, mas só o 1001 chegou até a data prometida.",
+          "en": "Both arrived, but only 1001 met the deadline."
+        }
+      }
+    ]
+  },
+  "note-2": {
+    "type": "note",
+    "body": {
+      "pt": "Neste relatório, a entrega precisa estar registrada até o fim de 08/02/2026. Um pedido em aberto com prazo vencido não é uma entrega atrasada já realizada.",
+      "en": "Deliveries must be recorded by the end of February 8, 2026. An overdue open order is different from a completed late delivery."
+    }
+  },
+  "rate": {
+    "type": "orders",
+    "mode": "rates",
+    "title": {
+      "pt": "Qual é a pergunta?",
+      "en": "What are you measuring?"
+    },
+    "labels": [
+      {
+        "pt": "Quantos chegaram?",
+        "en": "How many arrived?"
+      },
+      {
+        "pt": "Dos que chegaram, quantos vieram no prazo?",
+        "en": "Of deliveries, how many were on time?"
+      },
+      {
+        "pt": "Do total válido, quantos vieram no prazo?",
+        "en": "Of all eligible orders, how many were on time?"
+      }
+    ],
+    "comments": [
+      {
+        "pt": "Cinco entregues entre sete pedidos válidos. Aqui só importa se chegaram.",
+        "en": "Five deliveries out of seven eligible orders. Only delivery matters here."
+      },
+      {
+        "pt": "Quatro das cinco entregas chegaram no prazo. O 1004 chegou tarde. Os dois abertos ficam de fora.",
+        "en": "Four out of five deliveries were on time. 1004 arrived late. Both open orders are excluded."
+      },
+      {
+        "pt": "Os dois abertos voltaram à base. Continuam quatro entregas no prazo, agora em sete pedidos.",
+        "en": "Both open orders are back in the base. There are still four on-time deliveries, now out of seven orders."
+      }
+    ]
+  },
+  "table-4": {
+    "type": "table",
+    "title": {
+      "pt": "Trabalhos entregues",
+      "en": "Assignments submitted"
+    },
+    "headers": [
+      {
+        "pt": "Turma",
+        "en": "Class"
+      },
+      {
+        "pt": "Entregaram o trabalho",
+        "en": "Submitted"
+      },
+      {
+        "pt": "Taxa",
+        "en": "Rate"
+      }
+    ],
+    "rows": [
+      [
+        {
+          "pt": "A",
+          "en": "A"
+        },
+        {
+          "pt": "1 / 1",
+          "en": "1 / 1"
+        },
+        {
+          "pt": "100%",
+          "en": "100%"
+        }
+      ],
+      [
+        {
+          "pt": "B",
+          "en": "B"
+        },
+        {
+          "pt": "1 / 3",
+          "en": "1 / 3"
+        },
+        {
+          "pt": "33,3%",
+          "en": "33.3%"
+        }
+      ]
+    ]
+  },
+  "q43": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual foi a porcentagem de entregas entre os quatro estudantes?",
+      "en": "What percentage of the four students submitted their work?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "50%",
+          "en": "50%"
+        },
+        "feedback": {
+          "pt": "Some as pessoas. São duas entregas para quatro estudantes, ou 50%.",
+          "en": "Count people. Two submissions out of four students is 50%."
+        }
+      },
+      {
+        "label": {
+          "pt": "66,7%",
+          "en": "66.7%"
+        },
+        "feedback": {
+          "pt": "Essa média dá o mesmo peso às duas turmas, embora B tenha três vezes mais gente.",
+          "en": "Averaging rates gives equal weight to both classes, though B has three times as many students."
+        }
+      },
+      {
+        "label": {
+          "pt": "100%",
+          "en": "100%"
+        },
+        "feedback": {
+          "pt": "Só na turma A todos entregaram. Veja a turma B também.",
+          "en": "Only class A had perfect participation. Include B too."
+        }
+      }
+    ]
+  },
+  "note-4": {
+    "type": "note",
+    "body": {
+      "pt": "Guarde quantos estudantes entregaram a atividade e quantos havia em cada turma. Se ninguém estiver nas duas turmas, some as entregas e divida pelo total de estudantes.",
+      "en": "Keep both counts for each class. How many students turned in the assignment? How many were enrolled? If the classes share no students, divide all submissions by total enrollment."
+    }
+  },
+  "review-4-4": {
+    "type": "reveal",
+    "title": {
+      "pt": "Como eu apresentaria uma taxa a outra pessoa?",
+      "en": "How would I explain a rate to someone else?"
+    },
+    "body": {
+      "pt": "Diga a parte, o total e a data. Por exemplo, até 8 de fevereiro, quatro das cinco entregas da Farol chegaram no prazo. Assim outra pessoa consegue refazer a conta.",
+      "en": "Give the part, the total and the date. For example, by February 8 four of Farol’s five deliveries were on time. Someone else can now repeat the calculation."
+    }
+  }
+}

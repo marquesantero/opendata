@@ -1,0 +1,58 @@
+{
+  "versions": {
+    "type": "model",
+    "test": "04.06-1",
+    "hint": {
+      "pt": "Cada edição tem sua própria chave.",
+      "en": "Each release has its own key."
+    },
+    "starter": {
+      "pt": "SELECT edition, cutoff, reason FROM releases ORDER BY edition;",
+      "en": "SELECT edition, cutoff, reason FROM releases ORDER BY edition;"
+    }
+  },
+  "compare": {
+    "type": "model",
+    "test": "04.06-2",
+    "hint": {
+      "pt": "Inclua edition no SELECT, GROUP BY e ORDER BY.",
+      "en": "Include edition in SELECT, GROUP BY and ORDER BY."
+    },
+    "starter": {
+      "pt": "SELECT SUM(cash) FROM published\nWHERE posted_on >= DATE '2026-02-01';",
+      "en": "SELECT SUM(cash) FROM published\nWHERE posted_on >= DATE '2026-02-01';"
+    },
+    "answer": {
+      "pt": "SELECT edition, SUM(cash) AS feb_cash\nFROM published WHERE posted_on >= DATE '2026-02-01'\n  AND posted_on < DATE '2026-03-01'\nGROUP BY edition ORDER BY edition;",
+      "en": "SELECT edition, SUM(cash) AS feb_cash\nFROM published WHERE posted_on >= DATE '2026-02-01'\n  AND posted_on < DATE '2026-03-01'\nGROUP BY edition ORDER BY edition;"
+    }
+  },
+  "delta": {
+    "type": "model",
+    "test": "04.06-3",
+    "hint": {
+      "pt": "Procure um evento que só apareceu na segunda edição. Se a consulta conservar apenas as chaves da primeira, onde esse evento vai aparecer?",
+      "en": "Look for an event that first appeared in the second edition. Where would it show up if the query kept only keys from the first edition?"
+    },
+    "starter": {
+      "pt": "WITH a AS (SELECT * FROM published WHERE edition = 'v1'),\n     b AS (SELECT * FROM published WHERE edition = 'v2')\nSELECT event_id, a.cash AS old_amount, b.cash AS new_amount,\n       COALESCE(b.cash,0) - COALESCE(a.cash,0) AS delta\nFROM a FULL JOIN b USING (event_id)\nWHERE a.cash IS DISTINCT FROM b.cash ORDER BY event_id;",
+      "en": "WITH a AS (SELECT * FROM published WHERE edition = 'v1'),\n     b AS (SELECT * FROM published WHERE edition = 'v2')\nSELECT event_id, a.cash AS old_amount, b.cash AS new_amount,\n       COALESCE(b.cash,0) - COALESCE(a.cash,0) AS delta\nFROM a FULL JOIN b USING (event_id)\nWHERE a.cash IS DISTINCT FROM b.cash ORDER BY event_id;"
+    }
+  },
+  "replay": {
+    "type": "model",
+    "test": "04.06-4",
+    "hint": {
+      "pt": "Desta vez somamos janeiro e fevereiro. published é uma tabela e f_cash é uma view.",
+      "en": "This time both months count. published is a table and f_cash a view."
+    },
+    "starter": {
+      "pt": "UPDATE payments SET amount = -30 WHERE event_id = 'E09';\nSELECT (SELECT SUM(cash) FROM published WHERE edition='v1') AS first_total,\n       (SELECT SUM(cash) FROM published WHERE edition='v2') AS revised_total,\n       (SELECT SUM(cash) FROM f_cash) AS current_total;",
+      "en": "UPDATE payments SET amount = -30 WHERE event_id = 'E09';\nSELECT (SELECT SUM(cash) FROM published WHERE edition='v1') AS first_total,\n       (SELECT SUM(cash) FROM published WHERE edition='v2') AS revised_total,\n       (SELECT SUM(cash) FROM f_cash) AS current_total;"
+    }
+  },
+  "model-release-note": {
+    "type": "model-note",
+    "mode": "release"
+  }
+}

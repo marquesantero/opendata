@@ -2,12 +2,15 @@
 import json
 import mimetypes
 import os
+import sys
 from http.client import HTTPConnection
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs
 
-ROOT = Path(__file__).resolve().parents[3]/'docs'
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from course_site import asset, pilot_entry, pilot_module, pilot_css, build
+
 MULTI = os.environ.get('ODA_AUTH_DEMO') == '1'
 PORT = 19379 if MULTI else 19376
 HOST = f'127.0.0.1:{PORT}'
@@ -65,18 +68,12 @@ class Preview(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get('Host')!=HOST:
             return self.send_error(403)
-        name=urlsplit(self.path).path.lstrip('/') or 'navegacao.html'
-        if name in ('pilot.js','pilot.css'):
-            data=Path(name).read_bytes()
-        else:
-            path=(ROOT/name).resolve()
-            if not path.is_relative_to(ROOT) or not path.is_file():
-                return self.send_error(404)
-            data=path.read_bytes()
-        if name=='navegacao.html':
-            data=data.replace(b'https://servicodados.ibge.gov.br https://api.worldbank.org;',b';')
-            data=data.replace(b'</head>',b'<link rel="stylesheet" href="pilot.css"></head>')
-            data=data.replace(b'<script src="portal.js">',b'<script src="pilot.js"></script><script src="portal.js">')
+        name=urlsplit(self.path).path.lstrip('/') or 'index.html'
+        data=self.server.assets.get(name)
+        if data is None:
+            data=asset(name)
+        if data is None:
+            return self.send_error(404)
         self.send(200,mimetypes.guess_type(name)[0] or 'application/octet-stream',data)
 
     def do_POST(self):
@@ -157,13 +154,18 @@ class Preview(BaseHTTPRequestHandler):
 
 
 def preview(listener=None):
+    build()
+    page = pilot_entry().replace("https://servicodados.ibge.gov.br https://api.worldbank.org;", ";")
+    assets = {"index.html": page.encode(), "pilot.js": pilot_module(Path("pilot.js").read_bytes()),
+              "pilot.css": pilot_css()}
     address=('127.0.0.1',PORT)
     with ThreadingHTTPServer(address,Preview,bind_and_activate=listener is None) as http:
+        http.assets = assets
         if listener is not None:
             assert listener.getsockname()==address
             http.socket.close()
             http.socket=listener
-            print(f'http://{HOST}/navegacao.html#/pt/learning',flush=True)
+            print(f'http://{HOST}/index.html#/pt/learning',flush=True)
         http.serve_forever()
 
 

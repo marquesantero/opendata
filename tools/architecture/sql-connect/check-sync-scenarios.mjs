@@ -22,7 +22,7 @@ async function scenario(kind){
   const profile={ready:async()=>{},temporary:()=>false,pending:()=>false,
     checkpoint:()=>({summary:{units:structuredClone(local)},generation,change:1}),
     acceptRemote:async({units})=>{local=units}}
-  globalThis.Learning={book:profile}
+  globalThis.pilotSession={book:profile}
   const events=[]
   const sync=progressStore({...opts,getUser:()=>current,rehearsal:async(stage,revision,attempt)=>{
     events.push([stage,revision,attempt])
@@ -97,7 +97,7 @@ async function interruptedRestore(){
    assert.equal(only,true);assert.equal(gen,generation);assert.equal(change,0)
    accepted++;local=units
   }}
- globalThis.Learning={book:profile}
+ globalThis.pilotSession={book:profile}
  globalThis.fetch=async(url,req)=>{
   assert.equal(url,opts.origin+'/v1/'+path+':batchGet')
   assert.deepEqual(JSON.parse(req.body),{documents:[name]})
@@ -126,12 +126,12 @@ for(const fault of ['switched','storage','ambiguous','revision','schema']){
   let calls=0,accepted=0,receipts=0,reservations=0,temporary=false
   const profile={temporary:()=>temporary,ready:async()=>{},checkpoint:()=>({summary:{units:original},generation,change:1}),
     acceptRemote:async()=>accepted++}
-  globalThis.Learning={book:profile}
+  globalThis.pilotSession={book:profile}
   globalThis.Notebook={transaction:async(key,fn)=>{reservations++;return fn([])}}
   globalThis.fetch=async url=>{
     assert.match(url,/:batchGet$/)
     calls++
-    if(fault==='switched')Learning.book=null
+    if(fault==='switched')pilotSession.book=null
     if(fault==='storage')temporary=true
     const record=doc(original,fault==='revision'?0:5)
     if(fault==='schema')record.schemaVersion=3

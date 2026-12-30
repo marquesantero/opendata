@@ -11,6 +11,8 @@ import {simulate} from '../../framework/components/replay.mjs'
 import {resolveLab} from './labs.mjs'
 import {registry} from '../../framework/registry.mjs'
 
+import {schedule} from '../../framework/planner.mjs'
+
 const root=mkdtempSync(join(tmpdir(),'od-test-'))
 try{
   const fixtures=mkdtempSync(join(root,'fixtures-'))
@@ -50,13 +52,30 @@ try{
     assert.deepEqual(shards.get('keys-'+bucket(gram))[gram],[100])
   }
   const entries=build()
+  for(const {pt,en} of entries.values()){
+    for(const {index} of [pt,en]){
+      const units=index.units.filter(u=>u.id!=='X01')
+      const engineering=index.id==='data-engineering'
+      for(const hours of [2,4,6,8])for(const track of engineering?['sql','core','all']:['all']){
+        const actual=schedule(units,track,hours)
+        if(engineering){
+          const expected=track==='sql'?[340,680,13,'P03']:track==='core'?[3450,6400,78,'P12']:[3670,6800,86,'P12']
+          const plan=new Set(actual.weeks.flatMap(w=>w.items.map(i=>i.id)))
+          assert.deepEqual([actual.min,actual.max,plan.size,[...plan].at(-1)],expected)
+          for(const id of plan)assert(units.find(u=>u.id===id).requires.every(dep=>plan.has(dep)))
+        }
+        assert(actual.weeks.every(w=>w.used>0&&w.used<=hours*60))
+        assert.equal(actual.weeks.reduce((sum,w)=>sum+w.used,0),actual.max)
+        if(track==='all')assert.deepEqual([...new Set(actual.weeks.flatMap(w=>w.items.map(x=>x.id)))],units.map(u=>u.id))
+      }
+    }
+  }
   const types=new Set()
   for(const {pt,en} of entries.values()){
     assert.deepEqual(Object.keys(pt.units),Object.keys(en.units))
-    for(const unit of Object.values(pt.units))for(const b of unit)if(b.type!=='workshop')types.add(b.type)
+    for(const unit of Object.values(pt.units))for(const b of unit)types.add(b.type)
   }
   assert.deepEqual(types,new Set(registry.keys()))
-  for(const loader of registry.values())assert.equal(typeof (await loader()).mount,'function')
   assert.throws(()=>lesson(':::demo',{demo:{type:'lab',preset:'../untrusted'}},'pt'),/desconhecido/)
   for(const lang of ['pt','en']){
     const {events}=resolveLab('incident',lang)
@@ -164,6 +183,8 @@ try{
   writeFileSync(join(candidate,'course.json'),JSON.stringify(ready))
   writeFileSync(join(candidate,'internal.md'),'UNPUBLISHED')
   build(target,releaseRoot,{release:true})
+  const compiled=await import(join(target,"framework/registry.mjs"))
+  for(const loader of compiled.registry.values())assert.equal(typeof (await loader()).mount,"function")
   for(const file of ['gallery','draft'])assert(!existsSync(join(target,'framework',file+'.mjs')))
   assert(!readFileSync(join(target,'hashes.js'),'utf8').includes('authorPreview=true'))
   const folders=['delivery','trust','security','infra','arch','product']

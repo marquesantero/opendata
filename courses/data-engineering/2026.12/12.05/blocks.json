@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "12.05-1",
+    "hint": {
+      "pt": "Calcule a diferença de cada lançamento e conserve o sinal. Se um deles estiver R$ 10 acima e outro R$ 10 abaixo, o que a pessoa que viu apenas o total deixou de perceber?",
+      "en": "Calculate the difference for each entry and keep its sign. If one is $10 over and another is $10 under, what did someone who checked only the total miss?"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "12.05-2",
+    "hint": {
+      "pt": "Use uma condição adicional com OR e IS DISTINCT FROM. O FULL OUTER JOIN também preserva chaves que só aparecem em um dos lados.",
+      "en": "Add an OR condition with IS DISTINCT FROM. FULL OUTER JOIN also preserves keys present on just one side."
+    },
+    "starter": {
+      "pt": "SELECT COALESCE(b.event_id, c.event_id) AS event_id,\n       b.amount AS expected, c.amount AS received,\n       c.amount - b.amount AS delta\nFROM bank b FULL OUTER JOIN candidate c USING (event_id)\nWHERE b.order_id IS DISTINCT FROM c.order_id\n   OR b.posted_on IS DISTINCT FROM c.posted_on\nORDER BY event_id;",
+      "en": "SELECT COALESCE(b.event_id, c.event_id) AS event_id,\n       b.amount AS expected, c.amount AS received,\n       c.amount - b.amount AS delta\nFROM bank b FULL OUTER JOIN candidate c USING (event_id)\nWHERE b.order_id IS DISTINCT FROM c.order_id\n   OR b.posted_on IS DISTINCT FROM c.posted_on\nORDER BY event_id;"
+    },
+    "solution": {
+      "pt": "SELECT COALESCE(b.event_id, c.event_id) AS event_id,\n       b.amount AS expected, c.amount AS received,\n       c.amount - b.amount AS delta\nFROM bank b FULL OUTER JOIN candidate c USING (event_id)\nWHERE b.amount IS DISTINCT FROM c.amount\n   OR b.order_id IS DISTINCT FROM c.order_id\n   OR b.posted_on IS DISTINCT FROM c.posted_on\nORDER BY event_id;",
+      "en": "SELECT COALESCE(b.event_id, c.event_id) AS event_id,\n       b.amount AS expected, c.amount AS received,\n       c.amount - b.amount AS delta\nFROM bank b FULL OUTER JOIN candidate c USING (event_id)\nWHERE b.amount IS DISTINCT FROM c.amount\n   OR b.order_id IS DISTINCT FROM c.order_id\n   OR b.posted_on IS DISTINCT FROM c.posted_on\nORDER BY event_id;"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "12.05-3",
+    "hint": {
+      "pt": "Evite nomes, números de pedido e explicações de causa ainda não confirmadas. O leitor precisa saber qual decisão pode tomar.",
+      "en": "Exclude names, order numbers and unverified explanations. Readers need to know what they can decide."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "12.05-4",
+    "hint": {
+      "pt": "Aponte a consulta que revela as duas diferenças. Explique o que precisa vir do fornecedor antes de promover a nova edição.",
+      "en": "Name the query showing both differences. State what the supplier needs to provide before promotion."
+    }
+  }
+}

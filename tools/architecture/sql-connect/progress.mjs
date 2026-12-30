@@ -3,10 +3,6 @@ import {decode,reconcile,reserve,pilotLimits} from '../continuity.mjs'
 import {firestoreClient,encodeValue,decodeValue} from './firestore-client.mjs'
 import {accountPreferences} from './preferences.mjs'
 
-// This format is accepted only by the multi-provider emulator. Keep the live
-// pilot on its existing protocol until its recovery and rules have been tested.
-const supportsContinuation=options=>options.origin==='http://127.0.0.1:19379'&&
-  options.project==='demo-opendataacademy'&&!options.restoreOnly
 function remoteStudy(remote) {
   if(!remote)return {units:{},last:null,details:Notebook.blankDetails()}
   const units=decode(Edition,{...remote,schemaVersion:1})
@@ -45,21 +41,21 @@ export function nextAttempt(log,now){
 }
 
 export function progressStore(options) {
-  const extended=supportsContinuation(options)
+  const portfolio=pilotSession.portfolio
   if(options.interruption&&!options.restoreOnly)throw Error('interruption scope')
   const {send,path}=firestoreClient(options)
   const {getUser,restoreOnly}=options
   return async function sync(user,profile,localKey,onConfirmed=()=>{},batch=null,opening=false) {
     if (!/^[a-zA-Z0-9_-]{1,128}$/.test(user.uid) || profile.temporary()) throw Error('storage')
     const active=()=>{
-      if(getUser()!==user||profile!==Learning.book)throw Error('session')
+      if(getUser()!==user||profile!==pilotSession.book)throw Error('session')
       if(profile.temporary())throw Error('storage')
     }
     await profile.ready()
     active()
     if(restoreOnly){
       const local=profile.checkpoint()
-      if(local.generation||Object.keys(local.summary.units).length)throw Error('occupied')
+      if(local.generation||Object.keys(local.summary.units).length||Object.keys(local.courses||{}).length)throw Error('occupied')
     }
     const name=path+'/progress/'+user.uid
     // A login read and the first grouped write share one reserved attempt.
@@ -94,11 +90,22 @@ export function progressStore(options) {
       const remote=found?decodeValue({mapValue:{fields:found.fields}}):null
       if (remote && (!/^[a-f0-9]{32}$/.test(remote.generation) ||
           !Number.isSafeInteger(remote.revision) || remote.revision<1 ||
-          remote.revision===Number.MAX_SAFE_INTEGER || !(remote.schemaVersion===1||extended&&remote.schemaVersion===3)))throw Error('format')
+          remote.revision===Number.MAX_SAFE_INTEGER || !(remote.schemaVersion===1||portfolio&&[3,4].includes(remote.schemaVersion))))throw Error('format')
+      const courses=remote?.schemaVersion===4?portfolio.unpack(remote.courses):{}
+      const count=(units,books)=>{
+        const core=new Set(Object.keys(units))
+        let total=0
+        for(const [key,course] of Object.entries(books)){
+          const ids=Object.keys(course.units)
+          if(key==='data-engineering__2026_12')ids.forEach(id=>core.add(id))
+          else total+=ids.length
+        }
+        return core.size+total
+      }
       if (restoreOnly) {
         if(!remote)return 'empty'
-        if(getUser()!==user || profile!==Learning.book)throw Error('session')
-        const units=decode(Edition,remote)
+        if(getUser()!==user || profile!==pilotSession.book)throw Error('session')
+        const restored=portfolio?remoteStudy(remote):{units:decode(Edition,remote),last:null}
         // Stop only after validation, before any local write or success receipt.
         if(options.interruption){
           const key='opendata:restore-test:'+options.interruption
@@ -107,8 +114,8 @@ export function progressStore(options) {
             throw Object.assign(Error('interrupted'),{nextTry:nextAttempt(reserved,Date.now())})
           }
         }
-        await profile.acceptRemote({version:Edition.version,units,last:null},sent.change,remote.generation,null,true)
-        onConfirmed(Object.keys(units).length)
+        await profile.acceptRemote({version:Edition.version,...restored},sent.change,remote.generation,null,true,courses)
+        onConfirmed(count(restored.units,courses))
         return 'restored'
       }
       if (conflict) {
@@ -117,17 +124,27 @@ export function progressStore(options) {
         if(options.rehearsal)await options.rehearsal('retry',remote?.revision,i)
       }
       if (!remote && !sent.generation && !Object.keys(sent.summary.units).length &&
-          !(extended&&Object.values(sent.summary.details.due).some(Boolean))) {
+          !(portfolio&&(Object.values(sent.summary.details.due).some(Boolean)||Object.keys(sent.courses).length))) {
         remember(response)
         onConfirmed(0)
         return 'empty'
       }
       const policy={generation:sent.generation||remote?.generation,create:!sent.generation}
-      const next=extended?withContinuation(sent,remote,policy):reconcile(Edition,sent.summary,remote,policy)
+      let next=portfolio?withContinuation(sent,remote,policy):reconcile(Edition,sent.summary,remote,policy)
+      if(portfolio){
+        const merged=portfolio.merge(sent.courses,courses)
+        // Compare canonical summaries. A login or a retry with a lost receipt must not write.
+        if(next||portfolio.pending(merged,courses).length){
+          const stored=next??{generation:remote.generation,revision:remote.revision+1,
+            catalogVersion:remote.catalogVersion,areas:remote.areas,continuation:remote.continuation}
+          if(!stored.continuation)stored.continuation={...Notebook.blankDetails(),bookmark:0}
+          next={...stored,schemaVersion:4,courses:portfolio.pack(merged)}
+        }
+      }
       if (next) {
         if(options.rehearsal) {
           await options.rehearsal('before',remote?.revision,i)
-          if(getUser()!==user || profile!==Learning.book)throw Error('session')
+          if(getUser()!==user || profile!==pilotSession.book)throw Error('session')
         }
         try {
           const result=await send(user,'commit',{writes:[{
@@ -148,12 +165,13 @@ export function progressStore(options) {
         }
       }
       const confirmed=next||remote
-      if (getUser()!==user || profile!==Learning.book) throw Error('session')
-      const received=extended?remoteStudy(confirmed):{units:decode(Edition,confirmed),last:null}
+      if (getUser()!==user || profile!==pilotSession.book) throw Error('session')
+      const received=portfolio?remoteStudy(confirmed):{units:decode(Edition,confirmed),last:null}
+      const confirmedCourses=confirmed.schemaVersion===4?portfolio.unpack(confirmed.courses):{}
       await profile.acceptRemote({version:Edition.version,...received},
-        sent.change,confirmed.generation,sent.generation)
+        sent.change,confirmed.generation,sent.generation,false,confirmedCourses)
       if(!next)remember(response)
-      onConfirmed(Object.keys(received.units).length)
+      onConfirmed(count(received.units,confirmedCourses))
       return profile.pending()?'pending':'synced'
     }
   }
@@ -169,13 +187,16 @@ export function studySession(options) {
     const bytes=new TextEncoder().encode(options.project+'/'+user.uid)
     const hash=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
     ref.key=Array.from(hash,x=>x.toString(16).padStart(2,'0')).join('')
-    const extended=supportsContinuation(options)
-    ref.book=Notebook.profile('account:'+ref.key,()=>{if(session===ref){Learning.refresh();ref.changed?.()}},extended)
+    ref.book=Notebook.profile('account:'+ref.key,()=>{if(session===ref){pilotSession.refresh();ref.changed?.()}},true,pilotSession.portfolio)
     await ref.book.ready()
     if (session!==ref||options.getUser()!==user) {ref.book.close();throw Error('session')}
     if(!options.restoreOnly){
       ref.preferences=accountPreferences(options,ref,()=>session===ref&&options.getUser()===user)
-      try {await ref.preferences.load(options.profileOnly===true)}
+      try {
+        await ref.preferences.load(options.profileOnly===true)
+        if(session!==ref||options.getUser()!==user)throw Error('session')
+        await pilotSession.importLocal(ref.book,'account:'+ref.key)
+      }
       catch(error){
         ref.book.close()
         if(session===ref)session=null
@@ -183,11 +204,11 @@ export function studySession(options) {
       }
       if(session!==ref||options.getUser()!==user){ref.book.close();throw Error('session')}
     }
-    Learning.selectProfile(ref.book)
+    pilotSession.select(ref.book,ref.key)
   }
   function end() {
     session=null
-    Learning.selectProfile()
+    pilotSession.select(null)
   }
   function syncCurrent(opening=false){
     const ref=session
@@ -204,5 +225,5 @@ export function studySession(options) {
   }
   return {start,end,availableAt,emulated:options.project==='demo-opendataacademy',
     watch(fn){if(session)session.changed=fn},sync:syncCurrent,preferences:()=>session?.preferences,receipt:()=>session?.receipt,
-    active:()=>!!session?.book&&Learning.book===session.book}
+    active:()=>!!session?.book&&pilotSession.book===session.book}
 }

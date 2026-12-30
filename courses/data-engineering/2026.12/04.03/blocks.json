@@ -1,0 +1,72 @@
+{
+  "calendar": {
+    "type": "model",
+    "test": "04.03-1",
+    "hint": {
+      "pt": "Use LEFT JOIN com d_day à esquerda.",
+      "en": "Use LEFT JOIN with d_day on the left."
+    },
+    "starter": {
+      "pt": "SELECT d.day_id, COALESCE(SUM(c.cash),0) AS net\nFROM d_day d JOIN f_cash c ON c.posted_on = d.day_id\nWHERE d.day_id BETWEEN DATE '2026-02-04' AND DATE '2026-02-07'\nGROUP BY d.day_id ORDER BY d.day_id;",
+      "en": "SELECT d.day_id, COALESCE(SUM(c.cash),0) AS net\nFROM d_day d JOIN f_cash c ON c.posted_on = d.day_id\nWHERE d.day_id BETWEEN DATE '2026-02-04' AND DATE '2026-02-07'\nGROUP BY d.day_id ORDER BY d.day_id;"
+    },
+    "answer": {
+      "pt": "SELECT d.day_id, COALESCE(SUM(c.cash),0) AS net\nFROM d_day d LEFT JOIN f_cash c ON c.posted_on = d.day_id\nWHERE d.day_id BETWEEN DATE '2026-02-04' AND DATE '2026-02-07'\nGROUP BY d.day_id ORDER BY d.day_id;",
+      "en": "SELECT d.day_id, COALESCE(SUM(c.cash),0) AS net\nFROM d_day d LEFT JOIN f_cash c ON c.posted_on = d.day_id\nWHERE d.day_id BETWEEN DATE '2026-02-04' AND DATE '2026-02-07'\nGROUP BY d.day_id ORDER BY d.day_id;"
+    }
+  },
+  "coverage": {
+    "type": "model",
+    "test": "04.03-2",
+    "hint": {
+      "pt": "O CASE sem ELSE devolve NULL quando a carga não foi confirmada.",
+      "en": "CASE without ELSE returns NULL when delivery is unconfirmed."
+    },
+    "starter": {
+      "pt": "WITH audit(day_id, complete) AS (\n VALUES (DATE '2026-02-05', true), (DATE '2026-02-07', false)\n)\nSELECT a.day_id, a.complete,\n       CASE WHEN a.complete THEN COALESCE(SUM(c.cash),0) END AS net\nFROM audit a LEFT JOIN f_cash c ON c.posted_on = a.day_id\nGROUP BY a.day_id, a.complete ORDER BY a.day_id;",
+      "en": "WITH audit(day_id, complete) AS (\n VALUES (DATE '2026-02-05', true), (DATE '2026-02-07', false)\n)\nSELECT a.day_id, a.complete,\n       CASE WHEN a.complete THEN COALESCE(SUM(c.cash),0) END AS net\nFROM audit a LEFT JOIN f_cash c ON c.posted_on = a.day_id\nGROUP BY a.day_id, a.complete ORDER BY a.day_id;"
+    }
+  },
+  "arrival": {
+    "type": "model",
+    "test": "04.03-3",
+    "hint": {
+      "pt": "A data de chegada foi acrescentada no SQL de carga.",
+      "en": "The setup SQL added the arrival date."
+    },
+    "starter": {
+      "pt": "SELECT event_id, posted_on, available_on,\n       available_on - posted_on AS delay_days\nFROM f_cash WHERE available_on > posted_on;",
+      "en": "SELECT event_id, posted_on, available_on,\n       available_on - posted_on AS delay_days\nFROM f_cash WHERE available_on > posted_on;"
+    }
+  },
+  "cutoff": {
+    "type": "model",
+    "test": "04.03-4",
+    "hint": {
+      "pt": "Para decidir o que já sabíamos no dia do corte, consulte `available_on`. Para decidir em qual dia do caixa o valor entra, consulte `posted_on`. Em qual dessas datas uma entrega tardia do arquivo interfere?",
+      "en": "Use `available_on` to decide what was known by the cutoff and `posted_on` to assign the amount to a business day. Which date changes if the file arrives late?"
+    },
+    "starter": {
+      "pt": "SELECT posted_on, SUM(cash) AS net\nFROM f_cash\nWHERE available_on <= DATE '2026-02-08'\n  AND posted_on >= DATE '2026-02-01'\nGROUP BY posted_on ORDER BY posted_on;",
+      "en": "SELECT posted_on, SUM(cash) AS net\nFROM f_cash\nWHERE available_on <= DATE '2026-02-08'\n  AND posted_on >= DATE '2026-02-01'\nGROUP BY posted_on ORDER BY posted_on;"
+    },
+    "variants": [
+      {
+        "name": {
+          "pt": "8 de fevereiro",
+          "en": "February 8"
+        }
+      },
+      {
+        "name": {
+          "pt": "9 de fevereiro",
+          "en": "February 9"
+        },
+        "starter": {
+          "pt": "SELECT posted_on, SUM(cash) AS net\nFROM f_cash\nWHERE available_on <= DATE '2026-02-09'\n  AND posted_on >= DATE '2026-02-01'\nGROUP BY posted_on ORDER BY posted_on;",
+          "en": "SELECT posted_on, SUM(cash) AS net\nFROM f_cash\nWHERE available_on <= DATE '2026-02-09'\n  AND posted_on >= DATE '2026-02-01'\nGROUP BY posted_on ORDER BY posted_on;"
+        }
+      }
+    ]
+  }
+}

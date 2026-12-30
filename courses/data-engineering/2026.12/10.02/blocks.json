@@ -1,0 +1,50 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "10.02-1",
+    "hint": {
+      "pt": "Imagine dois workers ocupados ao mesmo tempo por dez segundos. Quantos segundos se passaram no relógio? Quantos segundos de uso aparecem na fatura? Para converter o uso em horas, divida por 3.600.",
+      "en": "Imagine two workers running at the same time for ten seconds. How many seconds passed on the clock? How many worker-seconds show up on the bill? Divide usage by 3,600 to get worker-hours."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "10.02-2",
+    "hint": {
+      "pt": "Use uma divisão comum por 3600. A divisão inteira apagaria as frações de hora.",
+      "en": "Use regular division by 3600. Integer division would drop partial hours."
+    },
+    "starter": {
+      "pt": "def cost(workers, seconds, hourly):\n    return workers * seconds * hourly\n\nprint(cost(2, 180, 3))\nprint(cost(4, 120, 3))",
+      "en": "def cost(workers, seconds, hourly):\n    return workers * seconds * hourly\n\nprint(cost(2, 180, 3))\nprint(cost(4, 120, 3))"
+    },
+    "solution": {
+      "pt": "def cost(workers, seconds, hourly):\n    return workers * seconds * hourly / 3600\n\nprint(cost(2, 180, 3))\nprint(cost(4, 120, 3))",
+      "en": "def cost(workers, seconds, hourly):\n    return workers * seconds * hourly / 3600\n\nprint(cost(2, 180, 3))\nprint(cost(4, 120, 3))"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "10.02-3",
+    "hint": {
+      "pt": "Uma tentativa que falha ainda pode ser cobrada. No cenário de falha, retire a saída de B3, mas preserve seu custo.",
+      "en": "A failed attempt may still be billed. Remove B3 output in the failure scenario but keep its cost."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "10.02-4",
+    "hint": {
+      "pt": "Na primeira seleção, substitua rows_in por rows_out e preserve o nome usado na soma. Faça o arredondamento no fim.",
+      "en": "In the first selection, replace rows_in with rows_out and preserve the name used by the sum. Round at the end."
+    },
+    "starter": {
+      "pt": "WITH usage AS (\n  SELECT setup, rows_in AS rows_out,\n         workers * seconds * rate_per_worker_hour / 3600.0 AS cost\n  FROM runs\n)\nSELECT setup, SUM(rows_out) AS useful,\n       ROUND(SUM(cost), 2) AS total_cost,\n       ROUND(SUM(cost) * 1000000 / SUM(rows_out), 4) AS per_million\nFROM usage GROUP BY setup ORDER BY setup;",
+      "en": "WITH usage AS (\n  SELECT setup, rows_in AS rows_out,\n         workers * seconds * rate_per_worker_hour / 3600.0 AS cost\n  FROM runs\n)\nSELECT setup, SUM(rows_out) AS useful,\n       ROUND(SUM(cost), 2) AS total_cost,\n       ROUND(SUM(cost) * 1000000 / SUM(rows_out), 4) AS per_million\nFROM usage GROUP BY setup ORDER BY setup;"
+    },
+    "solution": {
+      "pt": "WITH usage AS (\n  SELECT setup, rows_out,\n         workers * seconds * rate_per_worker_hour / 3600.0 AS cost\n  FROM runs\n)\nSELECT setup, SUM(rows_out) AS useful,\n       ROUND(SUM(cost), 2) AS total_cost,\n       ROUND(SUM(cost) * 1000000 / SUM(rows_out), 4) AS per_million\nFROM usage GROUP BY setup ORDER BY setup;",
+      "en": "WITH usage AS (\n  SELECT setup, rows_out,\n         workers * seconds * rate_per_worker_hour / 3600.0 AS cost\n  FROM runs\n)\nSELECT setup, SUM(rows_out) AS useful,\n       ROUND(SUM(cost), 2) AS total_cost,\n       ROUND(SUM(cost) * 1000000 / SUM(rows_out), 4) AS per_million\nFROM usage GROUP BY setup ORDER BY setup;"
+    }
+  }
+}

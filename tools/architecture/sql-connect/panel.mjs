@@ -117,7 +117,7 @@ export function mountEnrollment({api,login,logout,profiles,study,choose=false,au
     if (action==='leave') {
       if(saver){
         show('leaving')
-        await Learning.book.ready()
+        await pilotSession.book.ready()
         await saver.flush()
         saver.stop()
         saver=null
@@ -179,7 +179,7 @@ export function mountEnrollment({api,login,logout,profiles,study,choose=false,au
             'You can sync again on '+when('en-US')+'. You can keep studying on this device until then.']
   }
   function progressKey(){
-    return Learning.book.pending()&&['ready','synced','empty'].includes(progress)?'pending':progress
+    return pilotSession.book.pending()&&['ready','synced','empty'].includes(progress)?'pending':progress
   }
   class Panel extends HTMLElement {
     // Expose display data and the same controls as the panel, never the SDK user.

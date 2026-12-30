@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "12.02-1",
+    "hint": {
+      "pt": "Compare a hora da consulta com a do último corte confirmado. Um painel antigo pode continuar disponível se estiver identificado como histórico.",
+      "en": "Compare the query time with the last verified cutoff. Older data can remain visible when clearly labeled historical."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "12.02-2",
+    "hint": {
+      "pt": "Duas diferenças podem se anular no total. Qual comparação revelaria as duas? Se o extrato ainda não chegou, você tem evidência suficiente para fazer essa comparação?",
+      "en": "Two errors can cancel out in the total. Which comparison would expose both? If the bank statement has yet to arrive, do you have enough evidence to make that comparison?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "12.02-3",
+    "hint": {
+      "pt": "A segunda condição precisa de duas evidências simultâneas. Use and entre statement e matched.",
+      "en": "The second condition needs two simultaneous pieces of evidence. Use and between statement and matched."
+    },
+    "starter": {
+      "pt": "def decide(age, statement, matched):\n    board = \"current\" if age <= 15 else \"stale\"\n    close = \"submit\" if matched else \"hold\"\n    return board, close\n\nprint(decide(15, False, True))\nprint(decide(16, True, True))",
+      "en": "def decide(age, statement, matched):\n    board = \"current\" if age <= 15 else \"stale\"\n    close = \"submit\" if matched else \"hold\"\n    return board, close\n\nprint(decide(15, False, True))\nprint(decide(16, True, True))"
+    },
+    "solution": {
+      "pt": "def decide(age, statement, matched):\n    board = \"current\" if age <= 15 else \"stale\"\n    close = \"submit\" if statement and matched else \"hold\"\n    return board, close\n\nprint(decide(15, False, True))\nprint(decide(16, True, True))",
+      "en": "def decide(age, statement, matched):\n    board = \"current\" if age <= 15 else \"stale\"\n    close = \"submit\" if statement and matched else \"hold\"\n    return board, close\n\nprint(decide(15, False, True))\nprint(decide(16, True, True))"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "12.02-4",
+    "hint": {
+      "pt": "Uma origem atrasada afeta apenas as decisões que dependem dela. Mantenha o horário de cada corte visível.",
+      "en": "A late source affects the decisions that depend on it. Keep both cutoffs visible."
+    }
+  }
+}

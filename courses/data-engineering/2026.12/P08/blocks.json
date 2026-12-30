@@ -1,0 +1,46 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "P08-1",
+    "hint": {
+      "pt": "Use missing, unexpected, duplicate, order, date e amount. Conte por cenário e ID antes do FULL OUTER JOIN. Para uma chave duplicada, reporte apenas duplicate.",
+      "en": "Use missing, unexpected, duplicate, order, date and amount. Count by scenario and ID before the full outer join. For duplicates return duplicate only."
+    },
+    "starter": {
+      "pt": "SELECT scenario, COUNT(*), SUM(amount) FROM copies GROUP BY scenario ORDER BY scenario;",
+      "en": "SELECT scenario, COUNT(*), SUM(amount) FROM copies GROUP BY scenario ORDER BY scenario;"
+    },
+    "solution": {
+      "pt": "WITH ref AS (\n  SELECT scenario, b.* FROM bank b\n  CROSS JOIN (SELECT DISTINCT scenario FROM copies)\n), counts AS (\n  SELECT scenario, event_id, COUNT(*) AS n,\n         MIN(order_id) AS order_id, MIN(posted_on) AS posted_on,\n         MIN(amount) AS amount\n  FROM copies GROUP BY scenario, event_id\n), checks AS (\n  SELECT scenario, event_id,\n    CASE WHEN b.event_id IS NULL THEN 'unexpected'\n         WHEN c.event_id IS NULL THEN 'missing'\n         WHEN c.n > 1 THEN 'duplicate'\n         WHEN b.order_id IS DISTINCT FROM c.order_id THEN 'order'\n         WHEN b.posted_on IS DISTINCT FROM c.posted_on THEN 'date'\n         WHEN b.amount IS DISTINCT FROM c.amount THEN 'amount'\n    END AS issue\n  FROM ref b FULL OUTER JOIN counts c USING (scenario, event_id)\n)\nSELECT * FROM checks WHERE issue IS NOT NULL\nORDER BY scenario, event_id;",
+      "en": "WITH ref AS (\n  SELECT scenario, b.* FROM bank b\n  CROSS JOIN (SELECT DISTINCT scenario FROM copies)\n), counts AS (\n  SELECT scenario, event_id, COUNT(*) AS n,\n         MIN(order_id) AS order_id, MIN(posted_on) AS posted_on,\n         MIN(amount) AS amount\n  FROM copies GROUP BY scenario, event_id\n), checks AS (\n  SELECT scenario, event_id,\n    CASE WHEN b.event_id IS NULL THEN 'unexpected'\n         WHEN c.event_id IS NULL THEN 'missing'\n         WHEN c.n > 1 THEN 'duplicate'\n         WHEN b.order_id IS DISTINCT FROM c.order_id THEN 'order'\n         WHEN b.posted_on IS DISTINCT FROM c.posted_on THEN 'date'\n         WHEN b.amount IS DISTINCT FROM c.amount THEN 'amount'\n    END AS issue\n  FROM ref b FULL OUTER JOIN counts c USING (scenario, event_id)\n)\nSELECT * FROM checks WHERE issue IS NOT NULL\nORDER BY scenario, event_id;"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "P08-2",
+    "hint": {
+      "pt": "Escolha um relatório e siga uma volta do `for`. Leia cada `assert` como uma previsão. Que resultado faria o teste parar nessa linha?",
+      "en": "Pick one report and trace one pass through the `for` loop. Read each `assert` as a prediction. What result would make the test stop on that line?"
+    },
+    "starter": {
+      "pt": "from suite import exercise\n\nreports = exercise()\nfor name, report in reports.items():\n    print(name, report[\"action\"], report[\"issues\"], \"late\", report[\"late\"])\n\nassert reports[\"absent\"][\"action\"] == \"block\"\nassert reports[\"late\"][\"late\"] is True\nassert reports[\"revised\"][\"action\"] == \"release\"",
+      "en": "from suite import exercise\n\nreports = exercise()\nfor name, report in reports.items():\n    print(name, report[\"action\"], report[\"issues\"], \"late\", report[\"late\"])\n\nassert reports[\"absent\"][\"action\"] == \"block\"\nassert reports[\"late\"][\"late\"] is True\nassert reports[\"revised\"][\"action\"] == \"release\""
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "P08-3",
+    "hint": {
+      "pt": "Para publicar a edição revisada, confira o SQL e a suíte nas partes anteriores. A edição v1 permanece ativa enquanto você investiga.",
+      "en": "Verify SQL and the suite in the earlier steps to release the revised edition. v1 stays active during the investigation."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "P08-4",
+    "hint": {
+      "pt": "Explique como o total pôde bater. Separe o custo mensal dos controles do valor das duas divergências.",
+      "en": "Explain how the total could match. Keep monthly control cost separate from the two payment discrepancies."
+    }
+  }
+}

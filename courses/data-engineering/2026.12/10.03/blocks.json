@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "10.03-1",
+    "hint": {
+      "pt": "Coloque os três tempos em ordem. A mediana é o valor do meio.",
+      "en": "Sort the three times. The median is the middle value."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "10.03-2",
+    "hint": {
+      "pt": "Se uma linha aparece duas vezes de um lado e uma vez do outro, quantas cópias sobram? Compare `EXCEPT` e `EXCEPT ALL`. Depois inverta a ordem das tabelas e repita.",
+      "en": "If a row appears twice on one side and once on the other, how many copies are left over? Compare `EXCEPT` with `EXCEPT ALL`. Then swap the tables and run the comparison again."
+    },
+    "starter": {
+      "pt": "WITH a AS (SELECT id, cents FROM sample WHERE side = 'A'),\n     b AS (SELECT id, cents FROM sample WHERE side = 'B')\nSELECT 'A' AS side, * FROM (FROM a EXCEPT FROM b)\nUNION ALL\nSELECT 'B' AS side, * FROM (FROM b EXCEPT FROM a)\nORDER BY side, id;",
+      "en": "WITH a AS (SELECT id, cents FROM sample WHERE side = 'A'),\n     b AS (SELECT id, cents FROM sample WHERE side = 'B')\nSELECT 'A' AS side, * FROM (FROM a EXCEPT FROM b)\nUNION ALL\nSELECT 'B' AS side, * FROM (FROM b EXCEPT FROM a)\nORDER BY side, id;"
+    },
+    "solution": {
+      "pt": "WITH a AS (SELECT id, cents FROM sample WHERE side = 'A'),\n     b AS (SELECT id, cents FROM sample WHERE side = 'B')\nSELECT 'A' AS side, * FROM (FROM a EXCEPT ALL FROM b)\nUNION ALL\nSELECT 'B' AS side, * FROM (FROM b EXCEPT ALL FROM a)\nORDER BY side, id;",
+      "en": "WITH a AS (SELECT id, cents FROM sample WHERE side = 'A'),\n     b AS (SELECT id, cents FROM sample WHERE side = 'B')\nSELECT 'A' AS side, * FROM (FROM a EXCEPT ALL FROM b)\nUNION ALL\nSELECT 'B' AS side, * FROM (FROM b EXCEPT ALL FROM a)\nORDER BY side, id;"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "10.03-3",
+    "hint": {
+      "pt": "Observe a diferença entre A e B em cada par. Os tempos de referência vêm de runs.csv. O desconto de 30 segundos é uma hipótese adicional.",
+      "en": "Watch the A minus B gap in each pair. Base times come from runs.csv. The 30-second saving is an additional assumption."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "10.03-4",
+    "hint": {
+      "pt": "Observe B3. Para conferir conteúdo, procure onde estariam as linhas produzidas. Elas não fazem parte de runs.csv.",
+      "en": "Look at B3. To verify contents, locate the output rows. They are absent from runs.csv."
+    }
+  }
+}

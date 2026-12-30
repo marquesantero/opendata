@@ -1,0 +1,213 @@
+{
+  "table-1": {
+    "type": "table",
+    "title": {
+      "pt": "Custo do frete",
+      "en": "Shipping cost"
+    },
+    "headers": [
+      {
+        "pt": "Compra",
+        "en": "Order"
+      },
+      {
+        "pt": "Frete",
+        "en": "Shipping"
+      },
+      {
+        "pt": "O que sabemos",
+        "en": "What we know"
+      }
+    ],
+    "rows": [
+      [
+        {
+          "pt": "1",
+          "en": "1"
+        },
+        {
+          "pt": "R$ 0",
+          "en": "$0"
+        },
+        {
+          "pt": "A loja pagou o envio.",
+          "en": "The store covered shipping."
+        }
+      ],
+      [
+        {
+          "pt": "2",
+          "en": "2"
+        },
+        {
+          "pt": "—",
+          "en": "—"
+        },
+        {
+          "pt": "A transportadora ainda vai calcular.",
+          "en": "The carrier will quote a price."
+        }
+      ],
+      [
+        {
+          "pt": "3",
+          "en": "3"
+        },
+        {
+          "pt": "—",
+          "en": "—"
+        },
+        {
+          "pt": "A pessoa retirou na loja.",
+          "en": "The customer picked it up."
+        }
+      ]
+    ]
+  },
+  "q30": {
+    "type": "choice",
+    "title": {
+      "pt": "Em qual compra o envio custou zero ao cliente, com certeza?",
+      "en": "Which order definitely shipped at zero cost to the customer?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Na primeira",
+          "en": "The first"
+        },
+        "feedback": {
+          "pt": "O segundo frete ainda pode ser cobrado. No terceiro pedido nem houve envio.",
+          "en": "The second fee could still be charged. The third order never shipped."
+        }
+      },
+      {
+        "label": {
+          "pt": "Nas três",
+          "en": "All three"
+        },
+        "feedback": {
+          "pt": "No segundo, o preço ainda não chegou. No terceiro, não houve envio.",
+          "en": "The second fee is unknown. The third order never shipped."
+        }
+      }
+    ]
+  },
+  "note-1": {
+    "type": "note",
+    "body": {
+      "pt": "Zero é um valor conhecido. O traço indica que falta um valor. Em bancos de dados, você vai encontrar NULL para representar essa ausência. O motivo depende do contexto.",
+      "en": "Zero is a known value. A dash means a value is missing here. In databases, NULL represents a missing value. The reason depends on the context."
+    }
+  },
+  "reveal": {
+    "type": "orders",
+    "mode": "reveal",
+    "title": {
+      "pt": "O que falta saber?",
+      "en": "What’s missing?"
+    },
+    "labels": [
+      {
+        "pt": "Só a entrega",
+        "en": "Delivery only"
+      },
+      {
+        "pt": "Ver também o cancelamento",
+        "en": "Show cancellations too"
+      }
+    ],
+    "comments": [
+      {
+        "pt": "Os dois pedidos estão sem data de entrega. Revele a outra coluna. O que ela conta sobre o pedido 1003?",
+        "en": "Neither order has a delivery date. Reveal the other column. What does it tell you about order 1003?"
+      },
+      {
+        "pt": "O 1003 foi cancelado. O 1007 segue em aberto. Mesmo com o prazo vencido, ainda pode chegar.",
+        "en": "Order 1003 was canceled. Order 1007 remains open. Even though it is overdue, it may still arrive."
+      }
+    ]
+  },
+  "review-2-5": {
+    "type": "reveal",
+    "title": {
+      "pt": "O que significa “em aberto” aqui?",
+      "en": "What does “open” mean here?"
+    },
+    "body": {
+      "pt": "A Farol trata pedidos sem cancelamento e sem entrega registrada como abertos. Na prática, uma falha no registro também pode deixar o campo vazio. Confira a fonte antes de dizer que o pacote não chegou.",
+      "en": "Farol treats orders with neither cancellation nor recorded delivery as open. A recording error can also leave a blank. Check the source before saying the package never arrived."
+    }
+  },
+  "group-check": {
+    "type": "orders",
+    "mode": "classify",
+    "title": {
+      "pt": "Situação de cada pedido",
+      "en": "Order status"
+    }
+  },
+  "q33": {
+    "type": "choice",
+    "title": {
+      "pt": "Qual é a média até agora?",
+      "en": "What is the mean so far?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "8",
+          "en": "8"
+        },
+        "feedback": {
+          "pt": "Raul fez a prova e recebeu nota. O zero também entra.",
+          "en": "Raul took the test. His zero counts."
+        }
+      },
+      {
+        "label": {
+          "pt": "4",
+          "en": "4"
+        },
+        "feedback": {
+          "pt": "(8 + 0) ÷ 2 = 4. Falta corrigir uma prova, então avise que a média ainda pode mudar.",
+          "en": "(8 + 0) ÷ 2 = 4. One test is ungraded, so the mean may change."
+        }
+      },
+      {
+        "label": {
+          "pt": "2,67",
+          "en": "2.67"
+        },
+        "feedback": {
+          "pt": "Dividir por três daria zero a Bia antes da correção.",
+          "en": "Dividing by three assigns Bia a zero before grading."
+        }
+      }
+    ]
+  },
+  "review-4-3": {
+    "type": "reveal",
+    "title": {
+      "pt": "E se Bia tirar 10?",
+      "en": "What if Bia scores 10?"
+    },
+    "body": {
+      "pt": "Agora são três notas conhecidas. (8 + 0 + 10) ÷ 3 = 6. Mudaram a soma e a quantidade de provas corrigidas.",
+      "en": "Now there are three known grades. (8 + 0 + 10) ÷ 3 = 6. Both the sum and the number of graded tests changed."
+    }
+  },
+  "review-4-4": {
+    "type": "reveal",
+    "title": {
+      "pt": "O que perguntar quando falta uma data?",
+      "en": "What should I ask about a missing date?"
+    },
+    "body": {
+      "pt": "Esse evento era esperado? Já aconteceu? O registro chegou? No pedido 1003, o cancelamento explica a ausência. No 1007 precisamos acompanhar a entrega.",
+      "en": "Was this event expected? Has it happened? Was it recorded? Cancellation explains the blank for 1003. Order 1007 still needs follow-up."
+    }
+  }
+}

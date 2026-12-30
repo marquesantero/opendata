@@ -114,7 +114,7 @@ const Notebook=(()=>{
    })
   }finally{db.close()}
  }
- function profile(name,onChange=()=>{},extended=false){
+ function profile(name,onChange=()=>{},extended=false,portfolio=null){
   if(!name)throw Error('session')
   const key='profile:'+name
   let state=empty(),temporary=false
@@ -180,10 +180,17 @@ const Notebook=(()=>{
    })
   }
   // A remote response may arrive after a lesson was marked in this or another tab.
-  function acceptRemote(input,change,generation,expected,requireEmpty=false){
+  function remember(key,study){
+   const summary=portfolio.join(key,study)
+   return write(old=>{
+    const courses={...old.courses,[key]:portfolio.join(key,old.courses?.[key],summary)}
+    return {...old,courses,change:old.change+1}
+   })
+  }
+  function acceptRemote(input,change,generation,expected,requireEmpty=false,received={}){
    const data=validate(structuredClone(input))
    return write(old=>{
-    if(requireEmpty&&(old.generation||old.change!==change||Object.keys(old.units).length))throw Error('occupied')
+    if(requireEmpty&&(old.generation||old.change!==change||Object.keys(old.units).length||Object.keys(old.courses||{}).length))throw Error('occupied')
     if(old.generation&&old.generation!==expected&&old.generation!==generation)throw Error('reset')
     const updated=combine(old,data)
     if(extended){
@@ -191,6 +198,10 @@ const Notebook=(()=>{
      if(old.change===change)updated.last=data.last
      updated.remoteDetails=data.details
      updated.remoteLast=data.last
+    }
+    if(portfolio){
+     updated.courses=portfolio.merge(old.courses,received)
+     updated.remoteCourses=received
     }
     return {...updated,generation,confirmed:data.units}
    },true)
@@ -212,11 +223,13 @@ const Notebook=(()=>{
     for(const id of projects)if(local.due[id]>remote.due[id])pending.add(id)
     if(moveBookmark())pending.add(state.last)
    }
+   if(portfolio)for(const id of portfolio.pending(state.courses,state.remoteCourses))pending.add(id)
    return [...pending]
   }
   const workbench=(currency,mutate)=>transaction('bench:'+key+':'+currency,mutate)
   return {mark,assess,extended,passed:id=>({...state.checks?.[id]}),merge,snapshot,workbench,schedule,due:id=>state.reviews?.[id]||0,personalize,appearance:()=>({...state.appearance}),ready:()=>queue,temporary:()=>temporary,close:()=>{closed=true;channel?.close()},
-   acceptRemote,checkpoint:()=>({change:state.change,generation:state.generation||null,move:moveBookmark(),summary:snapshot(extended)}),
+   remember,courses:()=>structuredClone(state.courses||{}),
+   acceptRemote,checkpoint:()=>({courses:structuredClone(state.courses||{}),change:state.change,generation:state.generation||null,move:moveBookmark(),summary:snapshot(extended)}),
    unsynced,
    pending:()=>unsynced().length?{change:state.change,summary:snapshot()}:null,
    acknowledge:change=>write(old=>old.change===change?{...old,confirmed:old.units}:old)}

@@ -1,0 +1,50 @@
+{
+  "pages": {
+    "type": "ingest",
+    "test": "05.03-1",
+    "hint": {
+      "pt": "O próximo token vem da resposta. None encerra a leitura.",
+      "en": "The next token comes from the response. None ends the read."
+    },
+    "starter": {
+      "pt": "import csv\nfrom pathlib import Path\n\nwith Path(\"orders.csv\").open() as stream:\n    rows = list(csv.DictReader(stream))\n\npages = {\n    \"start\": (rows[:3], \"p7k\"),\n    \"p7k\": (rows[3:6], \"x2q\"),\n    \"x2q\": (rows[6:], None)\n}\nsink = {}\ncursor = \"start\"\nwhile cursor:\n    data, after = pages[cursor]\n    for row in data:\n        sink[row[\"order_id\"]] = row\n    print(cursor, len(sink), after)\n    cursor = after",
+      "en": "import csv\nfrom pathlib import Path\n\nwith Path(\"orders.csv\").open() as stream:\n    rows = list(csv.DictReader(stream))\n\npages = {\n    \"start\": (rows[:3], \"p7k\"),\n    \"p7k\": (rows[3:6], \"x2q\"),\n    \"x2q\": (rows[6:], None)\n}\nsink = {}\ncursor = \"start\"\nwhile cursor:\n    data, after = pages[cursor]\n    for row in data:\n        sink[row[\"order_id\"]] = row\n    print(cursor, len(sink), after)\n    cursor = after"
+    }
+  },
+  "cursor": {
+    "type": "ingest",
+    "test": "05.03-2",
+    "hint": {
+      "pt": "Anote os IDs que você já tinha ao terminar a página 2. Releia a mesma página. Algum pedido novo apareceu ou você só recebeu outra cópia?",
+      "en": "Write down the IDs you had after page 2. Read that page again. Did you get any new orders or just another copy?"
+    }
+  },
+  "rate": {
+    "type": "ingest",
+    "test": "05.03-3",
+    "hint": {
+      "pt": "Escolha o maior valor entre três segundos e 2 elevado à tentativa.",
+      "en": "Take the larger of three seconds and two raised to the attempt number."
+    },
+    "starter": {
+      "pt": "def fetch(statuses):\n    waits = []\n    for attempt, status in enumerate(statuses[:3], 1):\n        if status == 200:\n            return \"ok\", waits\n        if status != 429 or attempt == 3:\n            break\n        retry_after = 3\n        waits.append(2 ** attempt)\n    return \"stop\", waits\n\nprint(fetch([429, 429, 200]))\nprint(fetch([429, 429, 429, 200]))\nprint(fetch([403, 200]))",
+      "en": "def fetch(statuses):\n    waits = []\n    for attempt, status in enumerate(statuses[:3], 1):\n        if status == 200:\n            return \"ok\", waits\n        if status != 429 or attempt == 3:\n            break\n        retry_after = 3\n        waits.append(2 ** attempt)\n    return \"stop\", waits\n\nprint(fetch([429, 429, 200]))\nprint(fetch([429, 429, 429, 200]))\nprint(fetch([403, 200]))"
+    },
+    "solution": {
+      "pt": "def fetch(statuses):\n    waits = []\n    for attempt, status in enumerate(statuses[:3], 1):\n        if status == 200:\n            return \"ok\", waits\n        if status != 429 or attempt == 3:\n            break\n        retry_after = 3\n        waits.append(max(retry_after, 2 ** attempt))\n    return \"stop\", waits\n\nprint(fetch([429, 429, 200]))\nprint(fetch([429, 429, 429, 200]))\nprint(fetch([403, 200]))",
+      "en": "def fetch(statuses):\n    waits = []\n    for attempt, status in enumerate(statuses[:3], 1):\n        if status == 200:\n            return \"ok\", waits\n        if status != 429 or attempt == 3:\n            break\n        retry_after = 3\n        waits.append(max(retry_after, 2 ** attempt))\n    return \"stop\", waits\n\nprint(fetch([429, 429, 200]))\nprint(fetch([429, 429, 429, 200]))\nprint(fetch([403, 200]))"
+    }
+  },
+  "directory": {
+    "type": "ingest",
+    "test": "05.03-4",
+    "hint": {
+      "pt": "O serviço usa números de página. A área de entrada só avança depois de conferir a página recebida.",
+      "en": "The service uses page numbers. Staging advances only after checking the response."
+    },
+    "starter": {
+      "pt": "SELECT COUNT(*) AS records, COUNT(DISTINCT id) AS ids,\n       COUNT(*) FILTER (WHERE region = 'Aggregates') AS groups_found\nFROM directory;",
+      "en": "SELECT COUNT(*) AS records, COUNT(DISTINCT id) AS ids,\n       COUNT(*) FILTER (WHERE region = 'Aggregates') AS groups_found\nFROM directory;"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "07.02-1",
+    "hint": {
+      "pt": "O intervalo inclui o início e exclui o fim. Use a hora de chegada para selecionar as linhas.",
+      "en": "Include the start and exclude the end. Use arrival time to select rows."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "07.02-2",
+    "hint": {
+      "pt": "Compare o dia dos dados com o dia em que o programa começou. Uma leitura vazia aqui pede investigação.",
+      "en": "Compare the data date with the actual start date. An empty read here needs investigation."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "07.02-3",
+    "hint": {
+      "pt": "R2 leu a edição 8. Qual edição está ativa quando ele tenta gravar? Imagine que outra publicação ocorra entre a conferência e a gravação. Por que as duas ações precisam ser atômicas, como uma única operação?",
+      "en": "R2 read edition 8. Which edition is live when R2 tries to write? Imagine another release slips in between the version check and the write. Why do the two steps need to be atomic, acting as one operation?"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "07.02-4",
+    "hint": {
+      "pt": "Troque <= por <. Confira se a linha das 10h15 saiu.",
+      "en": "Change <= to <. Check that 10:15 is gone."
+    },
+    "starter": {
+      "pt": "SELECT batch, count(*) AS n\nFROM arrivals\nWHERE arrived >= TIME '10:00:00'\n  AND arrived <= TIME '10:15:00'\nGROUP BY batch ORDER BY batch;",
+      "en": "SELECT batch, count(*) AS n\nFROM arrivals\nWHERE arrived >= TIME '10:00:00'\n  AND arrived <= TIME '10:15:00'\nGROUP BY batch ORDER BY batch;"
+    },
+    "solution": {
+      "pt": "SELECT batch, count(*) AS n\nFROM arrivals\nWHERE arrived >= TIME '10:00:00'\n  AND arrived < TIME '10:15:00'\nGROUP BY batch ORDER BY batch;",
+      "en": "SELECT batch, count(*) AS n\nFROM arrivals\nWHERE arrived >= TIME '10:00:00'\n  AND arrived < TIME '10:15:00'\nGROUP BY batch ORDER BY batch;"
+    }
+  }
+}

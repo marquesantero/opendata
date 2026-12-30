@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "11.05-1",
+    "hint": {
+      "pt": "Uma réplica é uma cópia do estado. A ausência de mensagens pode significar uma falha de comunicação, mesmo quando nada parece ter mudado.",
+      "en": "A replica holds a copy of the state. Silence can indicate a broken connection even if nothing appears to change."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "11.05-2",
+    "hint": {
+      "pt": "A chave de idempotência identifica a solicitação original. Confira a chave e o conteúdo da segunda tentativa. O serviço consegue devolver a decisão que já registrou ou recebeu um pedido diferente?",
+      "en": "The idempotency key identifies the original request. Compare the key and contents of the retry. Can the service return the decision it already recorded, or did it receive a different request?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "11.05-3",
+    "hint": {
+      "pt": "A versão prevalece sobre o horário de chegada. Mantenha o marcador de DELETE para que uma versão antiga não recrie E01. Guarde a primeira ocorrência válida de cada versão neste cenário.",
+      "en": "Version outranks arrival time. Retain the DELETE marker so an old version cannot recreate E01. Keep the first valid occurrence of each version in this case."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "11.05-4",
+    "hint": {
+      "pt": "Cada linha de `variants` representa um conteúdo distinto para o mesmo ID e versão. O campo `copies` conta quantas vezes ele chegou. O lote e a hora de chegada podem mudar em um reenvio.",
+      "en": "Each row in `variants` represents a distinct payload for a given ID and version. The `copies` field counts arrivals. The batch and arrival time may change on a retry."
+    },
+    "starter": {
+      "pt": "WITH variants AS (\n  SELECT id, version, op, amount, event_time, COUNT(*) AS copies\n  FROM events\n  GROUP BY id, version, op, amount, event_time\n)\nSELECT id, version, SUM(copies) AS arrivals, COUNT(*) AS payloads\nFROM variants\nGROUP BY id, version\nHAVING COUNT(*) > 1\nORDER BY id, version;",
+      "en": "WITH variants AS (\n  SELECT id, version, op, amount, event_time, COUNT(*) AS copies\n  FROM events\n  GROUP BY id, version, op, amount, event_time\n)\nSELECT id, version, SUM(copies) AS arrivals, COUNT(*) AS payloads\nFROM variants\nGROUP BY id, version\nHAVING COUNT(*) > 1\nORDER BY id, version;"
+    },
+    "solution": {
+      "pt": "WITH variants AS (\n  SELECT id, version, op, amount, event_time, COUNT(*) AS copies\n  FROM events\n  GROUP BY id, version, op, amount, event_time\n)\nSELECT id, version, SUM(copies) AS arrivals, COUNT(*) AS payloads\nFROM variants\nGROUP BY id, version\nHAVING SUM(copies) > 1\nORDER BY id, version;",
+      "en": "WITH variants AS (\n  SELECT id, version, op, amount, event_time, COUNT(*) AS copies\n  FROM events\n  GROUP BY id, version, op, amount, event_time\n)\nSELECT id, version, SUM(copies) AS arrivals, COUNT(*) AS payloads\nFROM variants\nGROUP BY id, version\nHAVING SUM(copies) > 1\nORDER BY id, version;"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "08.05-1",
+    "hint": {
+      "pt": "Some o custo fixo à perda dos defeitos que passaram. Em A, são oito vezes R$ 80, mais R$ 100.",
+      "en": "Add fixed cost to losses from missed defects. For A that is eight times $80 plus $100."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "08.05-2",
+    "hint": {
+      "pt": "A política B começa com uma economia de R$ 180. Desconte R$ 20 por revisão desnecessária. Em qual revisão as duas políticas empatam? O que acontece na seguinte?",
+      "en": "Policy B starts out $180 cheaper. Subtract $20 for each unnecessary review. At which review do the two policies break even? What happens on the next one?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "08.05-3",
+    "hint": {
+      "pt": "Divida o custo adicional de B pelo número de defeitos que ele evita.",
+      "en": "Divide the additional cost of B by the number of defects prevented."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "08.05-4",
+    "hint": {
+      "pt": "Multiplique alarms por review. Com zero alarmes a parcela é zero.",
+      "en": "Multiply alarms by review. With zero alarms this term is zero."
+    },
+    "starter": {
+      "pt": "def monthly(loss, alarms, review):\n    a = 100 + 8 * loss\n    b = 400 + 2 * loss + review\n    return a, b\n\nfor n in [0, 10]:\n    print(n, monthly(80, n, 20))",
+      "en": "def monthly(loss, alarms, review):\n    a = 100 + 8 * loss\n    b = 400 + 2 * loss + review\n    return a, b\n\nfor n in [0, 10]:\n    print(n, monthly(80, n, 20))"
+    },
+    "solution": {
+      "pt": "def monthly(loss, alarms, review):\n    a = 100 + 8 * loss\n    b = 400 + 2 * loss + alarms * review\n    return a, b\n\nfor n in [0, 10]:\n    print(n, monthly(80, n, 20))",
+      "en": "def monthly(loss, alarms, review):\n    a = 100 + 8 * loss\n    b = 400 + 2 * loss + alarms * review\n    return a, b\n\nfor n in [0, 10]:\n    print(n, monthly(80, n, 20))"
+    }
+  }
+}

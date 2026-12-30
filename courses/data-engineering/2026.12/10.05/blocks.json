@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "10.05-1",
+    "hint": {
+      "pt": "Siga uma execução desde a entrada na fila até a entrega. Some espera, inicialização e processamento. Se a média das três execuções ficar dentro do prazo, todas chegaram a tempo?",
+      "en": "Follow one run from the queue to delivery. Add wait time, startup and processing. If the average of three runs meets the deadline, did all three finish on time?"
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "10.05-2",
+    "hint": {
+      "pt": "Desligue a cobrança sem alterar os 25 segundos. Observe a última coluna.",
+      "en": "Switch off billing without changing the 25 seconds. Watch the last column."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "10.05-3",
+    "hint": {
+      "pt": "Manter o serviço ativo evita duas partidas, mas cobra duas pausas. O prazo de cada lote começa na chegada dele. Não há sobreposição.",
+      "en": "Keeping the service up avoids two starts but bills two idle gaps. Each deadline starts on arrival. Batches never overlap."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "10.05-4",
+    "hint": {
+      "pt": "O CROSS JOIN cria doze observações. Use seconds + startup em cada FILTER e preserve os agrupamentos.",
+      "en": "CROSS JOIN creates twelve observations. Use seconds + startup in each FILTER and preserve grouping."
+    },
+    "starter": {
+      "pt": "SELECT setup, startup,\n       COUNT(*) FILTER (WHERE seconds <= 150) AS met_150,\n       COUNT(*) FILTER (WHERE seconds <= 210) AS met_210,\n       ROUND(SUM(workers * (seconds + startup)\n                 * rate_per_worker_hour) / 3600.0, 4) AS cost\nFROM runs CROSS JOIN (VALUES (0), (25)) AS scenarios(startup)\nGROUP BY setup, startup ORDER BY setup, startup;",
+      "en": "SELECT setup, startup,\n       COUNT(*) FILTER (WHERE seconds <= 150) AS met_150,\n       COUNT(*) FILTER (WHERE seconds <= 210) AS met_210,\n       ROUND(SUM(workers * (seconds + startup)\n                 * rate_per_worker_hour) / 3600.0, 4) AS cost\nFROM runs CROSS JOIN (VALUES (0), (25)) AS scenarios(startup)\nGROUP BY setup, startup ORDER BY setup, startup;"
+    },
+    "solution": {
+      "pt": "SELECT setup, startup,\n       COUNT(*) FILTER (WHERE seconds + startup <= 150) AS met_150,\n       COUNT(*) FILTER (WHERE seconds + startup <= 210) AS met_210,\n       ROUND(SUM(workers * (seconds + startup)\n                 * rate_per_worker_hour) / 3600.0, 4) AS cost\nFROM runs CROSS JOIN (VALUES (0), (25)) AS scenarios(startup)\nGROUP BY setup, startup ORDER BY setup, startup;",
+      "en": "SELECT setup, startup,\n       COUNT(*) FILTER (WHERE seconds + startup <= 150) AS met_150,\n       COUNT(*) FILTER (WHERE seconds + startup <= 210) AS met_210,\n       ROUND(SUM(workers * (seconds + startup)\n                 * rate_per_worker_hour) / 3600.0, 4) AS cost\nFROM runs CROSS JOIN (VALUES (0), (25)) AS scenarios(startup)\nGROUP BY setup, startup ORDER BY setup, startup;"
+    }
+  }
+}

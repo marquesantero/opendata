@@ -11,6 +11,8 @@ function decodeValue(field) {
   if ('integerValue' in field) return Number(field.integerValue)
   if ('stringValue' in field) return field.stringValue
   if ('timestampValue' in field) return field.timestampValue
+  // The REST representation of an empty map omits its fields property.
+  if (field.mapValue?.constructor===Object&&!Object.keys(field.mapValue).length)return {}
   if (!field.mapValue?.fields) throw Error('format')
   return Object.fromEntries(Object.entries(field.mapValue.fields).map(([k,v])=>[k,decodeValue(v)]))
 }

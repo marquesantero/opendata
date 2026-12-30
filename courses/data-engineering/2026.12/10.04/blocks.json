@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "10.04-1",
+    "hint": {
+      "pt": "Os arquivos misturados contêm todos os dias, sem índice nem estatísticas úteis. Na terceira opção, o caminho identifica o dia antes de ler os dados.",
+      "en": "Mixed files contain every day and lack useful statistics or indexes. In the third layout, the path identifies the day before reading data."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "10.04-2",
+    "hint": {
+      "pt": "Neste teste, cada layout tem um cache próprio. Repita o mesmo filtro sobre a mesma versão e depois limpe o cache. Que parte do ganho continua na primeira leitura após a limpeza?",
+      "en": "In this test, each layout has its own cache. Repeat the same filter on the same version, then clear the cache. How much of the improvement survives the first read after clearing it?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "10.04-3",
+    "hint": {
+      "pt": "Compare os custos acumulados para a mesma quantidade de consultas. A reescrita é paga uma vez. Com cache persistente, apenas a primeira consulta vai à origem.",
+      "en": "Compare cumulative costs for the same number of queries. The rewrite is billed once. With persistent caching only the first query reaches storage."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "10.04-4",
+    "hint": {
+      "pt": "A economia é o custo antigo menos o novo. Teste uma economia de zero antes de dividir. ceil arredonda para cima.",
+      "en": "Savings equal old cost minus new cost. Check for zero before dividing. ceil rounds up."
+    },
+    "starter": {
+      "pt": "from math import ceil\n\ndef readings(before, after, setup):\n    saving = before - after\n    return int(setup / saving)\n\nprint(readings(1680, 50, 6520))\nprint(readings(1680, 600, 6520))",
+      "en": "from math import ceil\n\ndef readings(before, after, setup):\n    saving = before - after\n    return int(setup / saving)\n\nprint(readings(1680, 50, 6520))\nprint(readings(1680, 600, 6520))"
+    },
+    "solution": {
+      "pt": "from math import ceil\n\ndef readings(before, after, setup):\n    saving = before - after\n    if saving <= 0:\n        return None\n    return ceil(setup / saving)\n\nprint(readings(1680, 50, 6520))\nprint(readings(1680, 600, 6520))",
+      "en": "from math import ceil\n\ndef readings(before, after, setup):\n    saving = before - after\n    if saving <= 0:\n        return None\n    return ceil(setup / saving)\n\nprint(readings(1680, 50, 6520))\nprint(readings(1680, 600, 6520))"
+    }
+  }
+}

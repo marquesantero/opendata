@@ -51,14 +51,9 @@ async function measure(path,scale){
     return {requests:list.length,bytes:list.reduce((s,e)=>s+e.decodedBodySize,0)}
   })
   assert(!requests.some(s=>/\/(runtime|editor|runner)\.js|\/labs\/|\/(?:\d\d\.\d\d|P\d\d)\.json/.test(s)),requests.join(' '))
-  if(path.includes('portal/')){
-    assert(!requests.some(s=>/\/(?:ingest|processing|delivery|trust|security|infra|arch|product|sql|python)\/.+\.js/.test(s)))
-    assert.equal(await page.locator('.sqFurther').count(),path.endsWith('/lab')?9:0)
-  }else{
     assert(!requests.some(s=>s.endsWith('/index.json')||s.includes('/components/')))
     if(path.endsWith('/courses'))assert.equal(await page.locator('.volume').count(),Math.min(scale,6))
     else assert.equal(await page.locator('.listing').count(),labCount(scale))
-  }
   console.log(path,scale,metrics)
   await page.close()
   return metrics
@@ -190,8 +185,77 @@ async function browseCourses(lang){
   console.log(lang,'Guide, comparison, search, combined filters, history, languages and both layouts OK')
 }
 
+async function returningHome(lang){
+  const page=await tab()
+  const prefix='#/'+lang+'/',root=base+'#/'+lang
+  await page.goto(root+'/learning')
+  await page.click('.studyTrigger')
+  await page.click('[data-person=Lia]')
+  await page.waitForSelector('.studyTrigger:has-text("Lia")')
+  const seed=rows=>page.evaluate(async({lang,rows})=>{
+    const {getBook}=await import('./framework/study.mjs')
+    const tomorrow=new Date()
+    tomorrow.setHours(24,0,0,0)
+    for(const [n,[id,complete,dates]] of rows.entries()){
+      const index=await (await fetch('content/'+lang+'/'+id+'/2026.12/index.json')).json()
+      const book=await getBook(index),backup=book.backup()
+      const study=backup.study
+      study.last={unit:'01.01',activity:null}
+      study.updated=Date.now()-n*10000
+      study.units={}
+      for(const [i,[unit,rule]] of Object.entries(index.tracking.rules).entries()){
+        if(i&&!complete&&!dates[i])continue
+        study.units[unit]={level:complete?3:2,passed:complete?rule.required:[],drafts:{},submittedAt:null,
+          completedAt:complete?study.updated:null,reviewAt:dates[i]?tomorrow.getTime()+dates[i]:0}
+      }
+      await book.restore(backup)
+    }
+  },{lang,rows})
+  await seed([['logic',false,[]]])
+  await page.goto(root)
+  await page.waitForSelector('.homeSave')
+  assert.equal(await page.getAttribute('.homeShelf a','href'),prefix+'learning')
+  assert.deepEqual(await page.locator('.picks .volume').evaluateAll(cards=>cards.map(c=>c.offsetTop===cards[0].offsetTop)),[true,true,false,false])
+  await page.goto(root+'/learning')
+  await page.waitForSelector('.guideNote')
+  await seed([['logic',true,[-1,1]]])
+  await page.goto(root)
+  await page.waitForSelector('.homeNext')
+  assert.equal(await page.getAttribute('.homeNext a','href'),prefix+'courses/python-foundations/2026.12')
+  assert.equal(await page.getAttribute('.topPick a','href'),prefix+'courses/logic/2026.12')
+  assert.equal(await page.locator('.picks a[href*="python-foundations"]').count(),0)
+  assert.equal(await page.locator('.directory > .listing').count(),1)
+  await page.goto(root+'/learning')
+  await page.waitForSelector('.guideNote')
+  await seed([['logic',true,[-1,1]],['python-foundations',false,[-2]],['python-for-data',false,[-3]],['data-engineering',false,[-90000000]]])
+  await page.goto(root)
+  await page.waitForSelector('.homeSave')
+  assert.equal(await page.locator('.homeNext').count(),0)
+  assert.equal(await page.locator('.bookmark').count(),3)
+  const due=page.locator('.directory > .listing')
+  assert.equal(await due.count(),3)
+  assert.equal(await due.first().getAttribute('href'),prefix+engineering+'/01.01')
+  await page.evaluate(axe)
+  await page.setViewportSize({width:320,height:760})
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+  await audit(page)
+  await page.click('.directory > a[href$="/learning"]')
+  await page.waitForSelector('.guideNote')
+  assert.equal(await page.locator('.bookmark').count(),4)
+  assert.equal(await page.locator('.directory > .listing').count(),5)
+  await page.click('.studyTrigger')
+  await page.click('[data-person=Rui]')
+  await page.waitForSelector('.studyTrigger:has-text("Rui")')
+  await page.goto(root)
+  await page.waitForSelector('.welcome')
+  assert.equal(await page.locator('.bookmark,.homeSave,.homeNext,.directory > .listing').count(),0)
+  await page.close()
+  console.log(lang,'Home · recent courses, local dates, extra reviews, next course, profile isolation OK')
+}
+
 try{
   for(const lang of ['pt','en']){
+    await returningHome(lang)
     await largeDirectory(lang)
     await browseCourses(lang)
     const prefix='#/'+lang+'/'
@@ -209,6 +273,27 @@ try{
     assert.equal(await home.locator('.startGuide a').count(),4)
     assert.equal(await home.locator('.picks small').count(),5)
     assert.match(await home.innerText('.homeLinks'),new RegExp(String(labCount(5))))
+    const external=home.locator('.siteFooter a[href^="https:"]')
+    assert.equal(await external.count(),3)
+    assert(await external.evaluateAll(links=>links.every(a=>a.target==='_blank'&&a.relList.contains('noopener')&&
+      a.relList.contains('noreferrer')&&a.textContent.includes('↗')&&a.getAttribute('aria-label').includes('('))))
+    assert(!requests.some(r=>r.endsWith('/browse.json')))
+    const python=home.locator('.startGuide [aria-haspopup=dialog]')
+    await python.press('Enter')
+    await home.waitForSelector('.courseDialog[open] h2:focus')
+    assert.equal(await home.locator('.courseSituations button').count(),3)
+    for(const [i,id] of ['python-for-data','python-foundations','applied-python-data'].entries()){
+      await home.locator('.courseSituations button').nth(i).press('Enter')
+      assert.equal(await home.getAttribute('.guideActions a','href'),prefix+'courses/'+id+'/2026.12')
+      assert((await home.innerText('.recommendation p:last-of-type')).length>30)
+      await home.click('.guideActions button')
+    }
+    await audit(home)
+    await home.keyboard.press('Escape')
+    assert(await python.evaluate(a=>a===document.activeElement))
+    const topics=home.locator('.caseTopics button')
+    assert.equal(await topics.count(),5)
+    assert.match(await home.innerText('.caseClues'),/200/)
     const choices=home.locator('.caseOptions button')
     for(const [index,unit] of ['data-engineering/2026.12/01.01','logic/2026.12/01.01','python-foundations/2026.12/04.02','applied-python-data/2026.12/01.01','python-for-data/2026.12/02.01'].entries()){
       assert.equal(await home.getAttribute('.caseOptions a','href'),prefix+unit)
@@ -219,6 +304,7 @@ try{
         assert((await home.innerText('.caseAnswer')).length>20)
         if(index===0){
           const clues=await home.innerText('.caseClues')
+          assert.match(await home.innerText('.casePrompt'),i?/Por pedido|By order/:/Por produto|By item/)
           assert(clues.includes((lang==='pt'?'R$ ':'$')+(i?320:200)))
           assert.equal(await home.getAttribute('.caseAnswer a','href'),prefix+engineering+'/03.04')
         }
@@ -228,22 +314,60 @@ try{
     await home.click('.caseNav button:first-of-type')
     assert.match(await home.getAttribute('.caseOptions a','href'),/02.01$/)
     await home.click('.caseNav button:last-child')
+    await topics.nth(2).press('Enter')
+    assert.match(await home.innerText('.caseClues'),/append/)
+    assert.equal(await choices.first().getAttribute('aria-pressed'),'true')
+    await topics.first().click()
+    assert.match(await home.innerText('.caseClues'),/200/)
     assert(!requests.some(r=>/\/(python|sql)\/|\/(labs|paths|index)\.json/.test(r)))
     const input=home.locator('.tryCode textarea')
-    const run=async expected=>{
-      await home.click('.tryEditor .btn')
+    const run=async(expected,shortcut)=>{
+      if(shortcut)await input.press(shortcut)
+      else await home.click('.tryEditor .btn')
       await home.waitForFunction(value=>document.querySelector('.tryOutput').textContent.trim()===value,expected,{timeout:30000})
     }
     await run('1')
     await input.fill((await input.inputValue()).replace('None','0'))
-    await run('2')
+    assert.equal((await home.innerText('.tryOutput')).trim(),'1')
+    assert.match(await home.innerText('.tryResults > div:last-child strong'),/alterado|edited/)
+    await run('2','Control+Enter')
+    assert.equal((await home.innerText('.tryPrevious')).trim(),'1')
+    assert.match(await home.innerText('.tryFollow p'),/None/)
+    assert.equal(await home.getAttribute('.tryFollow a','href'),prefix+'applied-python-data/2026.12/01.01')
     await home.click('.tryCode [data-mode=sql]')
     assert(!requests.some(r=>r.includes('/sql/')))
     await run('total\n200')
     await input.fill((await input.inputValue()).replace('80','90'))
-    await run('total\n210')
+    assert.equal(await home.innerText('.tryOutput'),'total\n200')
+    await run('total\n210','Meta+Enter')
+    assert.equal(await home.innerText('.tryPrevious'),'total\n200')
+    assert.match(await home.innerText('.tryFollow p'),/210/)
+    assert.equal(await home.getAttribute('.tryFollow a','href'),prefix+engineering+'/03.04')
+    await input.fill('SELECT * FROM missing_table')
+    await home.click('.tryEditor .btn')
+    await home.waitForSelector('.tryEditor .btn:enabled')
+    assert((await home.innerText('.tryMessage')).length>0)
+    assert.equal(await home.innerText('.tryOutput'),'total\n210')
+    assert.equal(await home.innerText('.tryPrevious'),'total\n200')
+    assert.equal(await home.innerText('.tryFollow'),'')
+    await input.fill('SELECT 12 AS value')
+    await run('value\n12')
+    assert.equal(await home.innerText('.tryPrevious'),'total\n210')
+    assert.equal(await home.locator('.tryFollow p').count(),0)
     await home.click('.tryCode [data-mode=python]')
     assert(!(await input.inputValue()).includes('None'))
+    assert.equal((await home.innerText('.tryOutput')).trim(),'2')
+    for(const [theme,width] of [['light',320],['pink',760],['dark',1220]]){
+      await home.setViewportSize({width,height:800})
+      await chooseTheme(home,theme)
+      assert(await home.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+      await audit(home)
+    }
+    await input.fill('while True: pass')
+    await input.press('Control+Enter')
+    await home.click('.tryTools button:nth-of-type(2)')
+    assert.match(await home.innerText('.tryMessage'),/interrompida|stopped/)
+    assert.equal((await home.innerText('.tryOutput')).trim(),'2')
     await home.click('.tryTools button:last-child')
     assert((await input.inputValue()).includes('None'))
     assert.equal(await home.innerText('.tryOutput'),'')
@@ -460,7 +584,10 @@ try{
     }
     for(const topic of ['terms','privacy','licenses']){
       await p.click('footer a[href="'+prefix+topic+'"]')
-      await p.waitForFunction(()=>document.querySelector('.legalPage h1')?.textContent===document.querySelector('footer [aria-current]')?.textContent)
+      await p.waitForFunction(href=>{
+        const current=document.querySelector('footer [aria-current]')
+        return current?.hash===href&&document.querySelector('main:not([aria-busy]) .legalPage h1')?.textContent===current.textContent
+      },prefix+topic)
       assert.equal(await p.textContent('.legalPage h1'),await p.textContent('footer [aria-current]'))
       assert.equal(await p.locator('footer').count(),1)
       for(const [theme,width] of [['light',320],['pink',640],['dark',1220]]){
@@ -470,12 +597,7 @@ try{
         await audit(p)
       }
     }
-    const plan=await tab()
-    await plan.goto(base+'portal/navegacao.html'+prefix+'grade/plan')
-    await plan.waitForSelector('.studyPlan[open] [data-week-list] a')
-    await plan.close()
     await p.close()
-    for(const route of ['home','lab'])await measure('portal/navegacao.html'+prefix+route,1)
     for(const route of ['courses','lab']){
       const a=await measure(prefix+route,1)
       for(const scale of [2,3,4,5,16]){

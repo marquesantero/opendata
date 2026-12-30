@@ -96,6 +96,26 @@ assert.equal(migrated.units['extra-reconciliation'],undefined)
 assert.deepEqual(totals(index,migrated),{lessons:[0,66],projects:[1,12],optional:[1,8]})
 for(const k of ['bookings','revenue'])attempt(index,migrated,event(k))
 assert.equal(migrated.units['01.01'].level,3)
+// P02 has one shared source per language, with independent checks and two notes.
+const notes={units:{}}
+attempt(index,notes,{unit:'P02',activity:'notes',draft:'decision',lang:'en'})
+attempt(index,notes,{unit:'P02',activity:'inspect',draft:'inspection',lang:'en',passed:true})
+assert.deepEqual(notes.units.P02.passed,['notes'])
+assert.deepEqual(notes.last,{unit:'P02',activity:'inspect'})
+const batch=structuredClone(old)
+const start=index.tracking.legacy.ids.indexOf('P02')*5
+batch.study.units.P02=2
+batch.study.details.flags='0'.repeat(start)+'1001'+'0'.repeat(426-start)
+const resumed=decode(index,batch)
+assert.deepEqual(resumed.units.P02.passed,['validator','notes'])
+for(const [activity,lang,draft] of [
+  ['validator','pt','first'],['handoff','en','english'],['replay','pt','updated'],
+  ['inspect','en','reasons'],['notes','pt','evidence']
+])attempt(index,resumed,{unit:'P02',activity,lang,draft})
+assert.deepEqual(resumed.units.P02.drafts,{validator:{pt:'updated',en:'english'},inspect:{en:'reasons'},notes:{pt:'evidence'}})
+assert.equal(resumed.units.P02.level,2)
+for(const activity of ['replay','handoff'])attempt(index,resumed,{unit:'P02',activity,passed:true})
+assert.equal(resumed.units.P02.level,3)
 old.study.details.flags='1111'+'0'.repeat(426)
 assert.throws(()=>decode(index,old))
 for(const activity of ['incident','replay','audit'])a.record({unit:'P05',activity,passed:true})

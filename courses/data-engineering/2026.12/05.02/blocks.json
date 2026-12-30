@@ -1,0 +1,50 @@
+{
+  "manifest": {
+    "type": "ingest",
+    "test": "05.02-1",
+    "hint": {
+      "pt": "read_bytes preserva inclusive o último caractere de quebra de linha. Conte os bytes de raw.",
+      "en": "read_bytes includes even the final line break. Count the bytes in raw."
+    },
+    "starter": {
+      "pt": "from pathlib import Path\n\ndef describe(batch):\n    path = Path(batch + \".jsonl\")\n    raw = path.read_bytes()\n    return (batch, path.name, len(raw.splitlines()), 0)\n\nprint(describe(\"A\"))\nprint(describe(\"B\"))",
+      "en": "from pathlib import Path\n\ndef describe(batch):\n    path = Path(batch + \".jsonl\")\n    raw = path.read_bytes()\n    return (batch, path.name, len(raw.splitlines()), 0)\n\nprint(describe(\"A\"))\nprint(describe(\"B\"))"
+    },
+    "solution": {
+      "pt": "from pathlib import Path\n\ndef describe(batch):\n    path = Path(batch + \".jsonl\")\n    raw = path.read_bytes()\n    return (batch, path.name, len(raw.splitlines()), len(raw))\n\nprint(describe(\"A\"))\nprint(describe(\"B\"))",
+      "en": "from pathlib import Path\n\ndef describe(batch):\n    path = Path(batch + \".jsonl\")\n    raw = path.read_bytes()\n    return (batch, path.name, len(raw.splitlines()), len(raw))\n\nprint(describe(\"A\"))\nprint(describe(\"B\"))"
+    }
+  },
+  "compare": {
+    "type": "ingest",
+    "test": "05.02-2",
+    "hint": {
+      "pt": "Trocar 120 por 125 ocupa os mesmos três bytes.",
+      "en": "Changing 120 to 125 still takes three bytes."
+    }
+  },
+  "missing": {
+    "type": "ingest",
+    "test": "05.02-3",
+    "hint": {
+      "pt": "Experimente `bool(None)` e `bool(b\"\")`. Se os dois testes derem o mesmo resultado, como você vai distinguir um arquivo vazio de uma entrega que faltou?",
+      "en": "Try `bool(None)` and `bool(b\"\")`. If both tests give the same result, how can you tell an empty file from a missing delivery?"
+    },
+    "starter": {
+      "pt": "from pathlib import Path\n\ndef receive(reference, incoming):\n    if incoming is None:\n        return \"missing\"\n    if incoming != reference:\n        return \"changed\"\n    return \"empty\" if incoming == b\"\" else \"same\"\n\na = Path(\"A.jsonl\").read_bytes()\nfor candidate in [None, a, a[:-1], a.replace(b\"120\", b\"125\")]:\n    print(receive(a, candidate))\nprint(receive(b\"\", b\"\"))",
+      "en": "from pathlib import Path\n\ndef receive(reference, incoming):\n    if incoming is None:\n        return \"missing\"\n    if incoming != reference:\n        return \"changed\"\n    return \"empty\" if incoming == b\"\" else \"same\"\n\na = Path(\"A.jsonl\").read_bytes()\nfor candidate in [None, a, a[:-1], a.replace(b\"120\", b\"125\")]:\n    print(receive(a, candidate))\nprint(receive(b\"\", b\"\"))"
+    }
+  },
+  "release": {
+    "type": "ingest",
+    "test": "05.02-4",
+    "hint": {
+      "pt": "Uma edição só fica pronta quando os dois arquivos conferem.",
+      "en": "A release is ready only when both files match."
+    }
+  },
+  "publish-note": {
+    "type": "ingest-note",
+    "mode": "publish"
+  }
+}

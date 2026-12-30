@@ -3,14 +3,14 @@ import {readFileSync} from 'node:fs'
 
 // One touch viewport and one desktop. A simulated phone is not physical-device evidence.
 export async function verifyDevices(browser){
-  const base='http://127.0.0.1:19376/navegacao.html?manual#/'
+  const base='http://127.0.0.1:19376/index.html?manual#/'
   const phone=await browser.newPage({viewport:{width:360,height:800},hasTouch:true,isMobile:true,reducedMotion:'reduce'})
   const laptop=await browser.newPage({viewport:{width:1280,height:820}})
   const errors=[]
   let reads=0,writes=0
   const lesson=(page,key)=>page.locator('.recordStudy[data-unit="'+key+'"]')
   const go=async(page,key)=>{
-    await page.goto(base+(page===phone?'pt':'en')+'/grade/'+key)
+    await page.goto(base+(page===phone?'pt':'en')+'/data-engineering/2026.12/'+key)
     await lesson(page,key).waitFor()
   }
   try{
@@ -36,7 +36,7 @@ export async function verifyDevices(browser){
       assert.equal(await page.locator('.pendingMark').count(),0)
     }
     assert.deepEqual([reads,writes],[2,0])
-    await phone.tap('.pathway [data-stage="1"]')
+    await phone.selectOption('.stepBar select','1')
     await phone.waitForSelector('.pendingMark')
     assert.match(await phone.locator('.profileToggle').getAttribute('aria-label'),/Sincronização pendente/)
     await phone.tap('.profileToggle')
@@ -63,10 +63,10 @@ export async function verifyDevices(browser){
     await panel.locator('[data-lesson-sync]').tap()
     await saving
     try{
-      await phone.evaluate(()=>Learning.book.mark('01.02',1))
+      await phone.evaluate(()=>pilotTest.book.mark('01.02',1))
     }finally{release()}
     await panel.getByText(/Comecei .*Sincronizado/).waitFor()
-    assert.deepEqual(await phone.evaluate(()=>Learning.book.unsynced()),['01.02'])
+    assert.deepEqual(await phone.evaluate(()=>pilotTest.book.unsynced()),['01.02'])
     await phone.waitForSelector('.pendingMark')
     await go(phone,'01.02')
     await phone.tap('[data-lesson-sync]')
@@ -83,7 +83,7 @@ export async function verifyDevices(browser){
     assert.equal(await laptop.getAttribute('.profileStudy progress','value'),'0')
     await laptop.keyboard.press('Escape')
     await lesson(laptop,'01.01').getByText(/Started .*Synced/).waitFor()
-    assert.deepEqual(await laptop.evaluate(()=>Learning.book.snapshot().units),{'01.01':1,'01.02':1})
+    assert.deepEqual(await laptop.evaluate(()=>pilotTest.book.snapshot().units),{'01.01':1,'01.02':1})
     assert.deepEqual([reads,writes],[5,2])
     assert.deepEqual(errors,[])
     console.log('Device rehearsal OK · touch + desktop, pending per unit, in-flight edit, cooldown, 3 themes, axe, PT/EN')

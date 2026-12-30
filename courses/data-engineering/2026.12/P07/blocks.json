@@ -1,0 +1,38 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "P07-1",
+    "hint": {
+      "pt": "A versão v1 só pode aparecer uma vez no destino. A coluna de escritas conta edições gravadas, mesmo quando o job não recebeu a resposta.",
+      "en": "There must be only one v1 at the destination. Writes count saved editions even when the job missed the reply."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "P07-2",
+    "hint": {
+      "pt": "No histórico, procure a tentativa que falhou na auditoria. Que edição o consumidor ainda conseguia ler naquele instante? Compare com o que aparece depois da volta a v1.",
+      "en": "Find the failed audit in the history. Which edition could a reader still access at that point? Compare it with what readers see after the rollback to v1."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "P07-3",
+    "hint": {
+      "pt": "Se estiver acompanhando sem programar, execute como está. Abra job.py para localizar a lista de dependências e a função que grava o estado.",
+      "en": "If you are following without coding, run it as supplied. Open job.py to find the dependencies and the function that saves state."
+    },
+    "starter": {
+      "pt": "from job import run\n\nfor action in [\"before\", \"after\", \"resume\", \"backfill\", \"rollback\"]:\n    result = run(action)\n    print(result[\"attempts\"][-1])\n\nfor name, data in result[\"editions\"].items():\n    print(name, data[\"after_A\"], data[\"after_B\"], data[\"quarantine\"])\nprint(\"active\", result[\"active\"])",
+      "en": "from job import run\n\nfor action in [\"before\", \"after\", \"resume\", \"backfill\", \"rollback\"]:\n    result = run(action)\n    print(result[\"attempts\"][-1])\n\nfor name, data in result[\"editions\"].items():\n    print(name, data[\"after_A\"], data[\"after_B\"], data[\"quarantine\"])\nprint(\"active\", result[\"active\"])"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "P07-4",
+    "hint": {
+      "pt": "Inclua a chave da entrega, os totais, o local do recibo e um critério de parada. Não escreva dados pessoais nem credenciais.",
+      "en": "Include the release key, totals, receipt location and a stop condition. Keep personal information and credentials out."
+    }
+  }
+}

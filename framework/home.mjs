@@ -1,5 +1,5 @@
 import {icon} from './illustrations.mjs'
-import {el,button,link} from './dom.mjs'
+import {el,button,link,styleSheet} from './dom.mjs'
 import {ferry} from './ferry.mjs'
 import {waterfront} from './bikes.mjs'
 import {ticketOffice} from './ticket-office.mjs'
@@ -9,7 +9,7 @@ function experiments(t){
   return [
     {id:'data-engineering',name:t('Loja Farol','Farol store'),art:coast,unit:'01.01',
       title:t('Como R$ 200 viraram R$ 320?','How did $200 become $320?'),
-      prompt:t('Ana comprou dois produtos e Pedro, um. Compare as duas formas de somar as vendas.','Ana bought two items and Pedro bought one. Compare the two ways of adding up sales.'),
+      prompt:t('Ana comprou dois produtos e Pedro, um. Selecione “Por produto” e veja o que acontece com o pedido da Ana.','Ana bought two items and Pedro bought one. Select “By item” and watch what happens to Ana’s order.'),
       labels:t(['Por pedido','Por produto'],['By order','By item']),
       values:i=>[['Ana',120],...(i?[['Ana',120]]:[]),['Pedro',80],['Total',i?320:200]]
         .map(([name,value])=>[name+' ',el('b','',money(value))]),
@@ -53,7 +53,20 @@ function experiments(t){
 function showcase({t,scene,artwork,lesson,byId}){
   const cases=experiments(t).filter(c=>byId.has(c.id))
   if(!cases.length)return el('div','fallbackScene',scene(coast()))
+  const topics={
+    'data-engineering':t('Vendas','Sales'),logic:t('Lógica','Logic'),'python-foundations':'Python',
+    'applied-python-data':t('Sensores','Sensors'),'python-for-data':t('Listas','Lists')
+  }
+  const answers=new Map()
+  const shortcuts=el('div','caseTopics')
+  shortcuts.setAttribute('role','group')
+  shortcuts.setAttribute('aria-label',t('Escolha um desafio','Choose a challenge'))
   let index=0
+  cases.forEach((item,i)=>{
+    const b=button(topics[item.id]??item.name,()=>{index=i;draw()})
+    b.setAttribute('aria-label',(topics[item.id]??item.name)+' · '+item.name)
+    shortcuts.append(b)
+  })
   const label=el('span'),picture=el('div','caseScene'),body=el('div','caseBody')
   label.setAttribute('aria-live','polite')
   const turn=delta=>{index=(index+delta+cases.length)%cases.length;draw()}
@@ -63,41 +76,84 @@ function showcase({t,scene,artwork,lesson,byId}){
     b.setAttribute('aria-label',d<0?t('Desafio anterior','Previous challenge'):t('Próximo desafio','Next challenge'))
     if(cases.length>1)nav.append(b)
   }
-  const box=el('section','showcase',picture,nav,body)
+  const box=el('section','showcase',picture,nav,shortcuts,body)
   box.setAttribute('aria-label',t('Desafios rápidos','Quick challenges'))
   function draw(){
     const c=cases[index]
+    for(const [i,b] of [...shortcuts.children].entries())b.setAttribute('aria-pressed',String(index===i))
     label.textContent=t('Desafio ','Challenge ')+(index+1)+t(' de ',' of ')+cases.length+' · '+c.name
     const paint=i=>picture.replaceChildren(scene(c.art?c.art(i):artwork(byId.get(c.id))))
-    paint()
+    paint(answers.get(c.id))
     const clues=el('div',c.sql?'caseClues sales':'caseClues'),answer=el('p','caseAnswer'),options=el('div','caseOptions')
-    const choices=el('div','caseButtons')
+    const prompt=el('p','casePrompt',c.prompt)
+    const choices=el('div',c.sql?'caseButtons':'caseButtons quizChoices')
+    choices.setAttribute('role','group')
+    choices.setAttribute('aria-label',c.sql?t('Agrupar vendas','Group sales'):t('Escolha uma resposta','Choose an answer'))
     const next=link(c.action+' →',lesson(c.id,c.unit),'caseLink')
     answer.setAttribute('role','status')
     const data=i=>{
       if(c.code)clues.replaceChildren(el('code','',c.code))
       else clues.replaceChildren(...c.values(i).map(v=>el('span','',...(Array.isArray(v)?v:[v]))))
     }
-    data(0)
+    function select(i){
+      const chosen=i??(c.sql?0:null)
+      for(const [n,b] of [...choices.children].entries())b.setAttribute('aria-pressed',String(n===chosen))
+      data(chosen)
+      if(c.sql)prompt.textContent=chosen?
+        t('Ana fez um único pedido. Quantas vezes o valor dele aparece aqui? Volte a “Por pedido” para conferir.',
+          'Ana placed one order. How many times does its total appear here? Switch back to “By order” to check.'):c.prompt
+      if(i===undefined)return
+      answer.textContent=c.notes[i]
+      if(c.sql)answer.append(' ',link(t('Testar em SQL →','Try it in SQL →'),lesson(c.id,'03.04'),'caseLink'))
+    }
     c.labels.forEach((text,i)=>{
       const pick=button(text,()=>{
-        for(const b of choices.children)b.setAttribute('aria-pressed',String(b===pick))
-        if(c.sql)data(i)
+        answers.set(c.id,i)
         if(c.id==='logic'||c.id==='applied-python-data')paint(i)
-        answer.textContent=c.notes[i]
-        if(c.sql)answer.append(' ',link(t('Testar em SQL →','Try it in SQL →'),lesson(c.id,'03.04'),'caseLink'))
+        select(i)
       })
-      pick.setAttribute('aria-pressed',String(!!c.sql&&i===0))
       choices.append(pick)
     })
+    select(answers.get(c.id))
     options.append(choices,next)
-    body.replaceChildren(el('h2','',c.title),el('p','casePrompt',c.prompt),clues,options,answer)
+    body.replaceChildren(el('h2','',c.title),prompt,clues,options,answer)
   }
   draw()
   return box
 }
 
-export function landing({page,t,root,courses,recent,detail,scene,artwork,duration,signal,lang,catalog}){
+function pythonChooser({a,t,byId,page,detail,scene,artwork,duration,signal,load}){
+  const situations=[
+    ['python-for-data',t('Já entendo decisões e repetições. Quero experimentar Python numa oficina curta.','I understand decisions and loops. I’d like to try a short Python workshop.')],
+    ['python-foundations',t('Quero aprender a escrever e testar meus próprios programas em Python.','I want to learn to write and test my own Python programs.')],
+    ['applied-python-data',t('Já escrevo funções em Python e quero analisar dados.','I can write Python functions and want to analyze data.')]]
+  let dialog
+  a.setAttribute('aria-haspopup','dialog')
+  a.onclick=async e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+    e.preventDefault()
+    if(a.hasAttribute('aria-busy'))return
+    a.setAttribute('aria-busy','true')
+    try{
+      if(!dialog){
+        const [{courseGuide},meta]=await Promise.all([import('./browse.mjs'),load('browse',true),styleSheet('framework/browse.css',signal)])
+        if(signal.aborted)return
+        const guide=situations.filter(([id])=>byId.has(id)).map(([id,situation])=>{
+          const c=byId.get(id)
+          return {c,situation,prerequisites:meta[id+'/'+c.edition].prerequisites}
+        })
+        dialog=courseGuide({t,guide,detail,illustration:c=>scene(artwork(c)),description:duration,
+          question:t('Por onde começar com Python?','Where should I start with Python?')})
+        page.append(dialog.modal)
+      }
+      dialog.choose()
+    }catch{
+      if(!signal.aborted)location.href=a.href
+    }finally{a.removeAttribute('aria-busy')}
+  }
+}
+
+export function landing({page,t,root,courses,recent,detail,scene,artwork,duration,signal,lang,catalog,load,suggested}){
   const byId=new Map(courses.filter(c=>!c.demo).map(c=>[c.id,c]))
   const lesson=(id,unit='01.01')=>byId.has(id)?root+id+'/'+byId.get(id).edition+'/'+unit:root+'courses'
   const outline=id=>byId.has(id)?detail(byId.get(id)):root+'courses'
@@ -105,20 +161,22 @@ export function landing({page,t,root,courses,recent,detail,scene,artwork,duratio
     const actions=el('div','heroActions',link(t('Começar do zero','Start from scratch'),lesson('logic'),'btn'),
       link(t('Ver cursos →','Browse courses →'),root+'courses','caseLink'))
     const intro=el('div','intro',
-      el('h1','',t('Aprenda programação e dados na prática','Learn to code by working with data')),
+      el('h1','',t('Programação e engenharia de dados na prática','Hands-on coding and data engineering')),
       el('p','',t('Quem embarca na última balsa? Por que o relatório mostra vendas a mais? Resolva esses problemas com lógica, Python e SQL no navegador.',
         'Who gets on the last ferry? Why are sales too high in the report? Solve problems like these with logic, Python and SQL in your browser.')),
       actions,el('small','freeStudy',t('Cursos gratuitos, sem cadastro.','Free courses. No account required.')))
     page.append(el('div','welcome',intro,showcase({t,scene,artwork,lesson,byId})))
     const guide=el('section','startGuide',el('h2','',t('Por onde começar?','Where should I start?')))
+    const pythonPath=root+'courses?topic=python'
     const entries=[
-      [t('Nunca programei','I’m new to coding'),outline('logic')],
-      [t('Quero aprender Python','I want to learn Python'),outline('python-for-data')],
-      [t('Já trabalho com dados','I work with data'),outline('data-engineering')],
-      [t('Quero praticar','I want to practice'),root+'lab']]
-    entries.forEach(([title,path],i)=>{
+      [t('Nunca programei','I’m new to coding'),t('Lógica com blocos visuais','Logic with visual blocks'),outline('logic')],
+      [t('Quero aprender Python','I want to learn Python'),t('Escolha entre três cursos','Choose from three courses'),pythonPath],
+      [t('Já trabalho com dados','I work with data'),t('Engenharia de dados','Data Engineering'),outline('data-engineering')],
+      [t('Quero praticar','I want to practice'),t('Exercícios no laboratório','Exercises in the lab'),root+'lab']]
+    entries.forEach(([title,subtitle,path],i)=>{
       const a=link('',path)
-      a.append(icon(i),el('span','',title),el('span','direction','→'))
+      a.append(icon(i),el('span','',el('b','',title),el('small','',subtitle)),el('span','direction','→'))
+      if(path===pythonPath)pythonChooser({a,t,byId,page,detail,scene,artwork,duration,signal,load})
       guide.append(a)
     })
     page.append(guide)
@@ -131,10 +189,10 @@ export function landing({page,t,root,courses,recent,detail,scene,artwork,duratio
     ['data-engineering',t('Do básico ao avançado','Beginner to advanced'),'SQL · Python · Spark',t('Confira as vendas da loja Farol, recupere cargas com falha e investigue incidentes em pipelines.','Reconcile store sales, recover failed data loads and investigate pipeline incidents.')]
   ]
   const featured=[...new Set([...cards.map(([id])=>byId.get(id)),...byId.values()])]
-    .filter(c=>c&&!recent.some(r=>r.entry.id===c.id)).slice(0,5)
+    .filter(c=>c&&c!==suggested&&!recent.some(r=>r.entry.id===c.id)).slice(0,5)
   if(featured.length){
-    const heading=recent.length?t('Outros cursos','More courses'):t('Cursos em destaque','Featured courses')
-    page.append(el('div','subheading',el('h2','',heading),link(t('Ver catálogo →','Full catalog →'),root+'courses','returnLink')))
+    const heading=recent.length?t('Outros cursos','More courses'):t('Conheça os cursos','Browse our courses')
+    page.append(el('div','subheading',el('h2','',heading),link(t('Comparar e filtrar →','Compare and filter →'),root+'courses','returnLink')))
     const grid=el('div','collection picks')
     for(const c of featured){
       const [,level,tools,description]=cards.find(([id])=>id===c.id)??[]
@@ -147,7 +205,7 @@ export function landing({page,t,root,courses,recent,detail,scene,artwork,duratio
     }
     page.append(grid)
   }
-  page.append(playground({t,lang,signal}))
+  page.append(playground({t,lang,signal,lesson}))
   const count=catalog.reduce((n,c)=>n+(c.labs??0),0)
   const links=el('div','homeLinks')
   for(const [title,body,path] of [
@@ -163,7 +221,7 @@ export function landing({page,t,root,courses,recent,detail,scene,artwork,duratio
   return page
 }
 
-function playground({t,lang,signal}){
+function playground({t,lang,signal,lesson}){
   const initial={
     python:t('leituras = [2, 0, None, 1]\nvazias = leituras.count(0)\nprint(vazias)','readings = [2, 0, None, 1]\nempty = readings.count(0)\nprint(empty)'),
     sql:'SELECT SUM(amount) AS total\nFROM (VALUES (70), (50), (80))\n  AS items(amount);'
@@ -177,11 +235,45 @@ function playground({t,lang,signal}){
   input.rows=4
   input.maxLength=12000
   input.spellcheck=false
-  out.setAttribute('role','status')
+  const history={python:[],sql:[]}
+  const previous=el('pre','tryPrevious'),caption=el('strong')
+  const before=el('div','',el('strong','',t('Anterior','Previous run')),previous)
+  const results=el('div','tryResults',before,el('div','',caption,out))
+  const message=el('div','tryMessage'),follow=el('div','tryFollow'),download=el('small')
+  results.setAttribute('aria-live','polite')
+  results.setAttribute('aria-atomic','true')
+  message.setAttribute('role','status')
+  function compare(){
+    const [last,prior]=history[language]
+    results.hidden=!last
+    before.hidden=!prior
+    for(const [node,entry] of [[previous,prior],[out,last]]){
+      const text=entry?.text??''
+      if(node.textContent!==text)node.textContent=text
+    }
+    const edited=last&&last.source!==input.value
+    const label=edited?t('Última execução · código alterado','Last run · code edited'):t('Resultado','Result')
+    if(caption.textContent!==label)caption.textContent=label
+    follow.replaceChildren()
+    if(!last||edited)return
+    const python=language==='python'
+    const example=initial[language]
+    const change=python?example.replace('None','0'):example.replace('80','90')
+    if(last.source===change&&prior?.source===example){
+      follow.append(el('p','',python?
+        t('A contagem passou de 1 para 2. Ao trocar None por 0, você contou uma leitura que faltou como se a estação estivesse vazia.',
+          'The count went from 1 to 2. Replacing None with 0 made a missing reading count as an empty station.'):
+        t('O total passou de R$ 200 para R$ 210. Só o preço da mochila mudou, então a diferença é de R$ 10.',
+          'The total went from $200 to $210. Only the backpack price changed, so the difference is $10.')))
+    }
+    follow.append(python?link(t('Investigar os dados da estação →','Investigate the station data →'),lesson('applied-python-data'),'caseLink'):
+      link(t('Conferir as vendas em SQL →','Check the sales figures in SQL →'),lesson('data-engineering','03.04'),'caseLink'))
+  }
   const modes=el('div','caseButtons')
   const run=button(t('Executar','Run'),execute,'btn')
-  const stop=button(t('Parar','Stop'),()=>{interrupt();out.textContent=t('Execução interrompida.','Execution stopped.');run.focus()})
+  const stop=button(t('Parar','Stop'),()=>{interrupt();message.textContent=t('Execução interrompida.','Execution stopped.');run.focus()})
   const reset=button(t('Restaurar exemplo','Reset example'),()=>{
+    history[language]=[]
     input.value=initial[language]
     input.oninput()
     input.focus()
@@ -196,7 +288,7 @@ function playground({t,lang,signal}){
     cancel?.()
     cancel=null
     busy(false)
-    out.textContent=''
+    message.textContent=''
   }
   function select(id){
     interrupt()
@@ -205,8 +297,19 @@ function playground({t,lang,signal}){
     input.value=drafts[id]
     input.setAttribute('aria-label',t('Editar código em ','Edit code in ')+(id==='python'?'Python':'SQL'))
     hint.textContent=hints[id]
+    const mb=id==='python'?t('7,5','7.5'):t('8,9','8.9')
+    download.textContent=t('Na primeira execução, o download é de cerca de '+mb+' MB com compressão.',
+      'The first download is about '+mb+' MB with compression.')
+    compare()
   }
-  input.oninput=()=>{interrupt();drafts[language]=input.value}
+  input.oninput=()=>{interrupt();drafts[language]=input.value;compare()}
+  input.onkeydown=e=>{
+    if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!e.isComposing){
+      e.preventDefault()
+      execute()
+    }
+  }
+  run.setAttribute('aria-keyshortcuts','Control+Enter Meta+Enter')
   for(const id of Object.keys(initial)){
     const b=button(id==='python'?'Python':'SQL',()=>{if(language!==id)select(id)})
     b.dataset.mode=id
@@ -214,21 +317,26 @@ function playground({t,lang,signal}){
   }
   async function execute(){
     if(run.disabled||signal.aborted)return
-    if(!input.value.trim()){out.textContent=t('Escreva algo antes de executar.','Enter some code before running.');return}
+    if(!input.value.trim()){message.textContent=t('Escreva algo antes de executar.','Enter some code before running.');return}
     const rev=++revision
     const current=()=>!signal.aborted&&revision===rev
     busy(true)
-    out.textContent=t('Preparando o ambiente…','Preparing the runtime…')
+    message.textContent=t('Preparando o ambiente…','Preparing the runtime…')
     try{
       const [{prepare},{evaluate}]=await Promise.all([import('./components/scripts.mjs'),import('./components/scratch.mjs')])
       if(!current())return
       await prepare(language+'/runner.js')
       if(!current())return
       const result=await evaluate(input.value,language==='python',lang,t,fn=>{cancel=fn})
-      if(current())out.textContent=(result.text||t('O programa terminou sem mostrar valores.','The program finished without printing a value.'))+
+      if(!current())return
+      if(result.error){message.textContent=result.text;return}
+      message.textContent=''
+      const text=(result.text||t('O programa terminou sem mostrar valores.','The program finished without printing a value.'))+
         (result.partial?t('\nMostrando as primeiras 50 linhas.','\nShowing the first 50 rows.'):'')
+      history[language]=[{text,source:input.value},...history[language].slice(0,1)]
+      compare()
     }catch(error){
-      if(current())out.textContent=error.message==='timeout'?t('Tempo esgotado. Confira o código e tente de novo.','Timed out. Check your code and try again.'):t('Não foi possível executar. Verifique a conexão e tente de novo.','Could not run the code. Check your connection and try again.')
+      if(current())message.textContent=error.message==='timeout'?t('Tempo esgotado. Confira o código e tente de novo.','Timed out. Check your code and try again.'):t('Não foi possível executar. Verifique a conexão e tente de novo.','Could not run the code. Check your connection and try again.')
     }finally{
       if(current()){
         cancel=null
@@ -243,6 +351,6 @@ function playground({t,lang,signal}){
   select(language)
   return el('section','tryCode',
     el('div','tryIntro',el('h2','',t('Teste no navegador','Try it in your browser')),modes,hint,
-      el('small','',t('Na primeira execução, o navegador baixa o ambiente escolhido.','Your browser downloads the selected runtime the first time you run code.'))),
-    el('div','tryEditor',input,el('div','tryTools',run,stop,reset),out))
+      download),
+    el('div','tryEditor',input,el('div','tryTools',run,el('kbd','','Ctrl / ⌘ + Enter'),stop,reset),message,results,follow))
 }

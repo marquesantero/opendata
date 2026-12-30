@@ -1,0 +1,456 @@
+{
+  "store": {
+    "type": "variants",
+    "title": {
+      "pt": "Como a planilha lê os códigos",
+      "en": "How the spreadsheet reads each code"
+    },
+    "headers": [
+      {
+        "pt": "Pedido",
+        "en": "Order"
+      },
+      {
+        "pt": "Código original",
+        "en": "Original code"
+      },
+      {
+        "pt": "Na planilha",
+        "en": "In the spreadsheet"
+      }
+    ],
+    "rows": [
+      [
+        1001,
+        "007"
+      ],
+      [
+        1002,
+        "7"
+      ]
+    ],
+    "versions": [
+      {
+        "label": {
+          "pt": "Ler como texto",
+          "en": "Read as text"
+        },
+        "values": [
+          "007",
+          "7"
+        ],
+        "feedback": {
+          "pt": "Dois códigos, duas lojas. Como texto, cada caractere faz diferença, inclusive o zero à esquerda.",
+          "en": "Two codes, two stores. Text keeps every character, even leading zeros."
+        }
+      },
+      {
+        "label": {
+          "pt": "Ler como número",
+          "en": "Read as numbers"
+        },
+        "values": [
+          7,
+          7
+        ],
+        "feedback": {
+          "pt": "A planilha mostra uma loja só. Como número, 007 vale 7. A distinção se perdeu.",
+          "en": "The spreadsheet shows just one store. As a number, 007 equals 7. The distinction is gone."
+        }
+      }
+    ]
+  },
+  "zeros": {
+    "type": "reveal",
+    "title": {
+      "pt": "Posso pôr os zeros de volta?",
+      "en": "Can I put the zeros back?"
+    },
+    "body": {
+      "pt": "Imagine que você complete todos os códigos com zeros até chegar a três dígitos. Como distinguir as duas lojas agora? Reabra o arquivo original e escolha texto na importação.",
+      "en": "Imagine padding every code to three digits with zeros. How would you tell the stores apart now? Reopen the original file and import the codes as text."
+    }
+  },
+  "price": {
+    "type": "variants",
+    "title": {
+      "pt": "Confira o preço na etiqueta",
+      "en": "Check the price tag"
+    },
+    "headers": [
+      {
+        "pt": "Valor no caixa",
+        "en": "Register value"
+      },
+      {
+        "pt": "Preço no relatório",
+        "en": "Reported price"
+      }
+    ],
+    "rows": [
+      [
+        1250
+      ]
+    ],
+    "versions": [
+      {
+        "label": {
+          "pt": "1250 reais",
+          "en": "1250 dollars"
+        },
+        "values": [
+          {
+            "pt": "R$ 1.250,00",
+            "en": "$1,250.00"
+          }
+        ],
+        "feedback": {
+          "pt": "R$ 1.250,00. O relatório ficou cem vezes mais caro do que a etiqueta.",
+          "en": "$1,250.00. The report shows a price a hundred times too high."
+        }
+      },
+      {
+        "label": {
+          "pt": "1250 centavos",
+          "en": "1250 cents"
+        },
+        "values": [
+          {
+            "pt": "R$ 12,50",
+            "en": "$12.50"
+          }
+        ],
+        "feedback": {
+          "pt": "R$ 12,50. Dividimos 1250 por 100 porque há 100 centavos em um real.",
+          "en": "$12.50. Divide 1250 by 100 because there are 100 cents in a dollar."
+        }
+      }
+    ]
+  },
+  "fields": {
+    "type": "table",
+    "title": {
+      "pt": "Como ler o arquivo de pedidos",
+      "en": "Reading the orders file"
+    },
+    "headers": [
+      {
+        "pt": "Campo",
+        "en": "Field"
+      },
+      {
+        "pt": "Exemplo",
+        "en": "Example"
+      },
+      {
+        "pt": "Como ler",
+        "en": "Meaning"
+      }
+    ],
+    "rows": [
+      [
+        "store_id",
+        "007",
+        {
+          "pt": "Código da loja",
+          "en": "Store code"
+        }
+      ],
+      [
+        "amount",
+        {
+          "pt": "120.00",
+          "en": "120.00"
+        },
+        {
+          "pt": "R$ 120",
+          "en": "$120"
+        }
+      ],
+      [
+        "ordered_on",
+        "2026-01-30",
+        {
+          "pt": "30/01/2026",
+          "en": "Jan 30, 2026"
+        }
+      ]
+    ]
+  },
+  "q21": {
+    "type": "choice",
+    "title": {
+      "pt": "As datas seguem ano, mês e dia. Qual é 2026-02-03?",
+      "en": "Dates use year, month, day. What is 2026-02-03?"
+    },
+    "correct": 1,
+    "options": [
+      {
+        "label": {
+          "pt": "2 de março",
+          "en": "March 2"
+        },
+        "feedback": {
+          "pt": "O mês está no meio. 02 é fevereiro.",
+          "en": "The month is in the middle. 02 means February."
+        }
+      },
+      {
+        "label": {
+          "pt": "3 de fevereiro",
+          "en": "February 3"
+        },
+        "feedback": {
+          "pt": "O último par, 03, é o dia. Esse formato evita a dúvida entre 03/02 e 02/03.",
+          "en": "The last pair, 03, gives the day. Writing Feb 3 avoids confusion with Mar 2."
+        }
+      }
+    ]
+  },
+  "key": {
+    "type": "variants",
+    "title": {
+      "pt": "Uma etiqueta por item",
+      "en": "One label per item"
+    },
+    "headers": [
+      {
+        "pt": "Pedido",
+        "en": "Order"
+      },
+      {
+        "pt": "Posição",
+        "en": "Position"
+      },
+      {
+        "pt": "Item",
+        "en": "Item"
+      },
+      {
+        "pt": "Etiqueta",
+        "en": "Label"
+      }
+    ],
+    "rows": [
+      [
+        1001,
+        1,
+        {
+          "pt": "Livro",
+          "en": "Book"
+        }
+      ],
+      [
+        1001,
+        2,
+        {
+          "pt": "Estojo",
+          "en": "Case"
+        }
+      ],
+      [
+        1002,
+        1,
+        {
+          "pt": "Mochila",
+          "en": "Backpack"
+        }
+      ]
+    ],
+    "versions": [
+      {
+        "label": {
+          "pt": "Só pedido",
+          "en": "Order only"
+        },
+        "values": [
+          1001,
+          1001,
+          1002
+        ],
+        "feedback": {
+          "pt": "O livro e o estojo ficaram com a mesma etiqueta, 1001.",
+          "en": "The book and case both have label 1001."
+        }
+      },
+      {
+        "label": {
+          "pt": "Só posição",
+          "en": "Position only"
+        },
+        "values": [
+          1,
+          2,
+          1
+        ],
+        "feedback": {
+          "pt": "O livro e a mochila ficaram com a posição 1.",
+          "en": "The book and backpack both have position 1."
+        }
+      },
+      {
+        "label": {
+          "pt": "Pedido + posição",
+          "en": "Order + position"
+        },
+        "values": [
+          {
+            "pt": "1001 · 1",
+            "en": "1001 · 1"
+          },
+          {
+            "pt": "1001 · 2",
+            "en": "1001 · 2"
+          },
+          {
+            "pt": "1002 · 1",
+            "en": "1002 · 1"
+          }
+        ],
+        "feedback": {
+          "pt": "Agora só o estojo tem a etiqueta 1001 · 2.",
+          "en": "Only the pencil case has label 1001 · 2."
+        }
+      }
+    ]
+  },
+  "price-key": {
+    "type": "reveal",
+    "title": {
+      "pt": "E se o preço for único hoje?",
+      "en": "What if every price is unique today?"
+    },
+    "body": {
+      "pt": "A próxima venda pode repetir o preço. Uma chave precisa continuar funcionando quando chegarem novos dados. Confirme a regra com quem gera o arquivo.",
+      "en": "The next sale could have the same price. A key must keep working as rows arrive. Check the rule with whoever supplies the file."
+    }
+  },
+  "teams": {
+    "type": "table",
+    "title": {
+      "pt": "Escalação da partida",
+      "en": "Match lineup"
+    },
+    "headers": [
+      {
+        "pt": "Time",
+        "en": "Team"
+      },
+      {
+        "pt": "Camisa",
+        "en": "Jersey"
+      },
+      {
+        "pt": "Nome",
+        "en": "Name"
+      }
+    ],
+    "rows": [
+      [
+        {
+          "pt": "Azul",
+          "en": "Blue"
+        },
+        "10",
+        "Lia"
+      ],
+      [
+        {
+          "pt": "Verde",
+          "en": "Green"
+        },
+        "10",
+        "Ana"
+      ],
+      [
+        {
+          "pt": "Verde",
+          "en": "Green"
+        },
+        "08",
+        "Lia"
+      ]
+    ]
+  },
+  "q23": {
+    "type": "choice",
+    "title": {
+      "pt": "Que informação identifica uma jogadora nesta partida?",
+      "en": "What identifies a player in this match?"
+    },
+    "correct": 2,
+    "options": [
+      {
+        "label": {
+          "pt": "Nome",
+          "en": "Name"
+        },
+        "feedback": {
+          "pt": "Duas jogadoras se chamam Lia.",
+          "en": "Two players are named Lia."
+        }
+      },
+      {
+        "label": {
+          "pt": "Camisa",
+          "en": "Jersey"
+        },
+        "feedback": {
+          "pt": "O número 10 aparece nos dois times.",
+          "en": "Both teams have a number 10."
+        }
+      },
+      {
+        "label": {
+          "pt": "Time e camisa",
+          "en": "Team and jersey"
+        },
+        "feedback": {
+          "pt": "A camisa 10 do Verde é da Ana. No Azul, é da Lia.",
+          "en": "Green 10 is Ana. Blue 10 is Lia."
+        }
+      }
+    ]
+  },
+  "q24": {
+    "type": "choice",
+    "title": {
+      "pt": "Se o arquivo reunir vários jogos e a escalação mudar, o que falta na chave?",
+      "en": "If the lineup changes across matches, what should you add to the key?"
+    },
+    "correct": 0,
+    "options": [
+      {
+        "label": {
+          "pt": "Código da partida",
+          "en": "Match ID"
+        },
+        "feedback": {
+          "pt": "Partida, time e camisa localizam a jogadora naquela escalação.",
+          "en": "Match, team and jersey locate a player in that lineup."
+        }
+      },
+      {
+        "label": {
+          "pt": "Placar",
+          "en": "Final score"
+        },
+        "feedback": {
+          "pt": "Dois jogos podem terminar em 2 a 1. O placar não distingue as partidas.",
+          "en": "Two matches can end 2–1. The score cannot tell them apart."
+        }
+      }
+    ]
+  },
+  "recall": {
+    "type": "reveal",
+    "title": {
+      "pt": "Posso somar todas as colunas que só têm dígitos?",
+      "en": "Can I add every column made of digits?"
+    },
+    "body": {
+      "pt": "Pergunte primeiro o que o número representa. Somar preços na mesma moeda pode fazer sentido. Somar números de camisa ou códigos de loja não ajuda a identificar ninguém.",
+      "en": "Ask what the number means. Prices in one currency can add up to sales. Adding jersey numbers or store codes does not identify anyone."
+    }
+  }
+}

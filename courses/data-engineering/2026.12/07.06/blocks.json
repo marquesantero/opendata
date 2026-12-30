@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "07.06-1",
+    "hint": {
+      "pt": "A linha 5 apaga E01 na versão 2. A linha 6 traz uma versão anterior de R$ 120.",
+      "en": "Row 5 deletes E01 at version 2. Row 6 brings back an older $120 version."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "07.06-2",
+    "hint": {
+      "pt": "Use [5, 8, 8]. Cada número diz até qual linha a leitura recomeçada deve ir.",
+      "en": "Use [5, 8, 8]. Each number tells a fresh pass where to stop."
+    },
+    "starter": {
+      "pt": "from pathlib import Path\nfrom ingest import process\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nreport = process(lines, [5])\nby_id = {r[\"id\"]: r for r in report[\"state\"]}\nassert by_id[\"E01\"][\"op\"] == \"DELETE\"\nassert report[\"balance\"] == 140\nassert len(report[\"quarantine\"]) == 1\nprint(report[\"balance\"], by_id[\"E01\"])",
+      "en": "from pathlib import Path\nfrom ingest import process\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nreport = process(lines, [5])\nby_id = {r[\"id\"]: r for r in report[\"state\"]}\nassert by_id[\"E01\"][\"op\"] == \"DELETE\"\nassert report[\"balance\"] == 140\nassert len(report[\"quarantine\"]) == 1\nprint(report[\"balance\"], by_id[\"E01\"])"
+    },
+    "solution": {
+      "pt": "from pathlib import Path\nfrom ingest import process\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nreport = process(lines, [5, 8, 8])\nby_id = {r[\"id\"]: r for r in report[\"state\"]}\nassert by_id[\"E01\"][\"op\"] == \"DELETE\"\nassert report[\"balance\"] == 140\nassert len(report[\"quarantine\"]) == 1\nprint(report[\"balance\"], by_id[\"E01\"])",
+      "en": "from pathlib import Path\nfrom ingest import process\n\nlines = Path(\"events.jsonl\").read_text().splitlines()\nreport = process(lines, [5, 8, 8])\nby_id = {r[\"id\"]: r for r in report[\"state\"]}\nassert by_id[\"E01\"][\"op\"] == \"DELETE\"\nassert report[\"balance\"] == 140\nassert len(report[\"quarantine\"]) == 1\nprint(report[\"balance\"], by_id[\"E01\"])"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "07.06-3",
+    "hint": {
+      "pt": "Compare o identificador do programa aprovado com o da versão que você quer publicar. A equipe testou exatamente o que vai entregar?",
+      "en": "Compare the ID of the approved build with the ID of the one you want to release. Did the team test exactly what it is about to ship?"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "07.06-4",
+    "hint": {
+      "pt": "O painel lê a última saída materializada. Alterar o executável não muda o arquivo gravado.",
+      "en": "The dashboard reads the last materialized output. Changing the executable does not change the saved file."
+    }
+  }
+}

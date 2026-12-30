@@ -1,0 +1,54 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "06.04-1",
+    "hint": {
+      "pt": "Com 800 na primeira partição, cada uma das outras quatro recebe 50.",
+      "en": "With 800 in the first partition, the other four each receive 50."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "06.04-2",
+    "hint": {
+      "pt": "Agrupe por store. O campo worker indica quem recebeu a linha antes de reagrupar.",
+      "en": "Group by store. The worker field identifies the row’s original worker."
+    },
+    "starter": {
+      "pt": "SELECT store FROM sales LIMIT 5;",
+      "en": "SELECT store FROM sales LIMIT 5;"
+    },
+    "solution": {
+      "pt": "SELECT store, COUNT(*) AS n FROM sales\nGROUP BY store ORDER BY n DESC, store;",
+      "en": "SELECT store, COUNT(*) AS n FROM sales\nGROUP BY store ORDER BY n DESC, store;"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "06.04-3",
+    "hint": {
+      "pt": "Conte quantas lojas diferentes aparecem em um worker. Repita nos outros três. Se a mesma loja aparecer em dois workers, quantos resumos dela vão seguir pela rede?",
+      "en": "Count the distinct stores on one worker, then repeat for the other three. If a store appears on two workers, how many summaries for that store will cross the network?"
+    },
+    "starter": {
+      "pt": "WITH partial AS (\n  SELECT worker, store, SUM(amount) AS subtotal, COUNT(*) AS n\n  FROM sales GROUP BY worker, store\n)\nSELECT COUNT(*) AS partial_rows, SUM(n) AS source_rows,\n       SUM(subtotal) AS revenue\nFROM partial;",
+      "en": "WITH partial AS (\n  SELECT worker, store, SUM(amount) AS subtotal, COUNT(*) AS n\n  FROM sales GROUP BY worker, store\n)\nSELECT COUNT(*) AS partial_rows, SUM(n) AS source_rows,\n       SUM(subtotal) AS revenue\nFROM partial;"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "06.04-4",
+    "hint": {
+      "pt": "Some as receitas e divida pela soma das contagens.",
+      "en": "Divide total revenue by total count."
+    },
+    "starter": {
+      "pt": "WITH parts AS (\n SELECT store, SUM(amount) AS revenue, COUNT(*) AS n\n FROM sales GROUP BY store\n)\nSELECT ROUND(AVG(revenue/n), 2) AS avg_sale\nFROM parts;",
+      "en": "WITH parts AS (\n SELECT store, SUM(amount) AS revenue, COUNT(*) AS n\n FROM sales GROUP BY store\n)\nSELECT ROUND(AVG(revenue/n), 2) AS avg_sale\nFROM parts;"
+    },
+    "solution": {
+      "pt": "WITH parts AS (\n SELECT store, SUM(amount) AS revenue, COUNT(*) AS n\n FROM sales GROUP BY store\n)\nSELECT ROUND(SUM(revenue)/SUM(n), 2) AS avg_sale\nFROM parts;",
+      "en": "WITH parts AS (\n SELECT store, SUM(amount) AS revenue, COUNT(*) AS n\n FROM sales GROUP BY store\n)\nSELECT ROUND(SUM(revenue)/SUM(n), 2) AS avg_sale\nFROM parts;"
+    }
+  }
+}

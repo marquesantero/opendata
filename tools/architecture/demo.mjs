@@ -1,9 +1,7 @@
+import {decode,totals} from './framework/progress.mjs'
 import {lab,session,encode} from './continuity.mjs'
 let en=location.hash==='#en',clock=0
 const t=(pt,english)=>en?english:pt
-// The real dashboard renderer receives only an explicit synthetic snapshot.
-globalThis.t=t
-globalThis.url=key=>'navegacao.html#/'+(en?'en':'pt')+'/'+key
 const services=lab()
 const config={project:'demo-opendataacademy',version:1,until:86400000,progress:'pilot',enrollment:'pilot'}
 const devices=[0,1].map(()=>({client:session({edition:Edition,services,config,now:()=>clock}),uid:'',enrolled:undefined}))
@@ -19,7 +17,6 @@ const messages={
  'deleting':['Exclusão pendente. Retome a exclusão.','Deletion pending. Resume deletion.']
 }
 function draw(){
- globalThis.lang=Number(en)
  document.documentElement.lang=en?'en-US':'pt-BR'
  document.querySelector('#switch').textContent=t('English','Português')
  document.title=t('Open Data · Simulação local','Open Data · Local simulation')
@@ -27,7 +24,7 @@ function draw(){
  <label>${t('Conta fictícia','Test account')} <select><option value="">${t('Sem sessão','Signed out')}</option>
  ${['A','B'].map(x=>`<option value="student-${x}" ${d.uid==='student-'+x?'selected':''}>${x}</option>`).join('')}</select></label>
  <div class="actions"></div><output></output></article>`
- main.innerHTML=`<a href="navegacao.html#/${t('pt','en')}/learning">← ${t('Meu aprendizado','My learning')}</a>
+ main.innerHTML=`<a href="index.html#/${t('pt','en')}/learning">← ${t('Meu aprendizado','My learning')}</a>
  <h1>${t('Uma conta, dois aparelhos','One account, two devices')}</h1>
  <p>${t('Simulação local. Nada sai desta aba. Recarregar apaga os dados fictícios.','Local simulation. Nothing leaves this tab. Reload to clear the test data.')}</p>
  <p>${t('Entre como A nos dois aparelhos. Conclua a primeira aula no computador e pratique a segunda no celular. Sincronize os dois, avance o relógio e sincronize o computador novamente. Os dois devem mostrar 3200000.','Choose A on both devices. Finish the first lesson on the computer and try the second on the phone. Sync both devices, advance the clock, then sync the computer again. Both should show 3200000.')}</p>
@@ -66,8 +63,21 @@ main.onclick=async e=>{
   if(action==='view'){
    const section=document.querySelector('#snapshot')
    const {units}=d.client.snapshot()
-   section.innerHTML=Learning.page({units,last:null})
-   section.querySelector('details').open=true
+   const index=await (await fetch('content/'+t('pt','en')+'/data-engineering/'+Edition.version+'/index.json')).json()
+   const study=decode(index,{format:'open-data-study',study:{units,last:null,version:Edition.version}})
+   const counts=totals(index,study)
+   section.replaceChildren()
+   for(const [key,label] of Object.entries({lessons:t('Aulas','Lessons'),projects:t('Projetos','Projects'),optional:t('Opcionais','Optional')})){
+    const item=document.createElement('p')
+    item.textContent=label+' · '+counts[key].join(' / ')
+    section.append(item)
+   }
+   for(const {id,title} of index.units.filter(u=>units[u.id])){
+    const a=document.createElement('a')
+    a.textContent=id+' · '+title+' · '+[null,t('Iniciada','Started'),t('Em prática','Practiced'),t('Concluída','Completed')][units[id]]
+    a.href='index.html#/'+t('pt','en')+'/data-engineering/'+Edition.version+'/'+id
+    section.append(a,document.createElement('br'))
+   }
    section.tabIndex=-1
    section.focus()
    section.scrollIntoView({block:'start'})

@@ -1,0 +1,56 @@
+{
+  "batch": {
+    "type": "file-program",
+    "test": "P02-1",
+    "hint": {
+      "pt": "Considere o cabeçalho como linha 1. O pedido 1001 aparece de novo e o preço do 1009 é um ponto de interrogação.",
+      "en": "Count the header as line 1. Order 1001 repeats and the price of 1009 is a question mark."
+    },
+    "starter": {
+      "pt": "import csv\n\nwith open(\"lote.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        print(row[\"order_id\"], row[\"store_id\"], row[\"amount\"])",
+      "en": "import csv\n\nwith open(\"batch.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        print(row[\"order_id\"], row[\"store_id\"], row[\"amount\"])"
+    }
+  },
+  "inspect": {
+    "type": "batch-note",
+    "mode": "review"
+  },
+  "validator": {
+    "type": "file-program",
+    "test": "P02-2",
+    "hint": {
+      "pt": "Siga o ID repetido. Em que momento a primeira ocorrência entra em `seen`? Quando a segunda chegar, ela já deve estar em `accepted` ou ainda dá tempo de separá-la?",
+      "en": "Follow the duplicate ID. When does its first occurrence enter `seen`? By the time you spot the second one, has it already reached `accepted`?"
+    },
+    "starter": {
+      "pt": "import csv\nimport json\nimport sys\nfrom datetime import date\nfrom pathlib import Path\nfrom decimal import Decimal\nimport re\n\ndef cents(text):\n    if not re.fullmatch(r\"[0-9]{1,12}(?:[.][0-9]{1,2})?\", text):\n        raise ValueError(\"amount\")\n    return int(Decimal(text) * 100)\n\ndef parse(row):\n    if not row.get(\"order_id\") or not row.get(\"store_id\"):\n        raise ValueError(\"id\")\n    try:\n        date.fromisoformat(row[\"ordered_on\"])\n    except (TypeError, ValueError):\n        raise ValueError(\"ordered_on\")\n    return {\"id\": row[\"order_id\"], \"store\": row[\"store_id\"],\n            \"cents\": cents(row.get(\"amount\") or \"\")}\n\ndef validate(path):\n    accepted, errors = [], []\n    seen = set()\n    with open(path, encoding=\"utf-8\", newline=\"\") as f:\n        rows = csv.DictReader(f)\n        required = {\"order_id\", \"store_id\", \"ordered_on\", \"amount\"}\n        if not required.issubset(rows.fieldnames or []):\n            raise ValueError(\"header\")\n        for row in rows:\n            try:\n                item = parse(row)\n                # TODO: duplicate\n                accepted.append(item)\n            except ValueError as err:\n                errors.append({\"line\": rows.line_num, \"reason\": str(err)})\n    return accepted, errors\n\ndef main(path):\n    accepted, errors = validate(path)\n    for name, data in [(\"aceitos.json\", accepted), (\"erros.json\", errors)]:\n        Path(name).write_text(json.dumps(data, indent=2), encoding=\"utf-8\")\n    print(len(accepted), len(errors))\n\nif __name__ == \"__main__\":\n    if len(sys.argv) != 2:\n        raise SystemExit(\"python programa.py lote.csv\")\n    main(sys.argv[1])",
+      "en": "import csv\nimport json\nimport sys\nfrom datetime import date\nfrom pathlib import Path\nfrom decimal import Decimal\nimport re\n\ndef cents(text):\n    if not re.fullmatch(r\"[0-9]{1,12}(?:[.][0-9]{1,2})?\", text):\n        raise ValueError(\"amount\")\n    return int(Decimal(text) * 100)\n\ndef parse(row):\n    if not row.get(\"order_id\") or not row.get(\"store_id\"):\n        raise ValueError(\"id\")\n    try:\n        date.fromisoformat(row[\"ordered_on\"])\n    except (TypeError, ValueError):\n        raise ValueError(\"ordered_on\")\n    return {\"id\": row[\"order_id\"], \"store\": row[\"store_id\"],\n            \"cents\": cents(row.get(\"amount\") or \"\")}\n\ndef validate(path):\n    accepted, errors = [], []\n    seen = set()\n    with open(path, encoding=\"utf-8\", newline=\"\") as f:\n        rows = csv.DictReader(f)\n        required = {\"order_id\", \"store_id\", \"ordered_on\", \"amount\"}\n        if not required.issubset(rows.fieldnames or []):\n            raise ValueError(\"header\")\n        for row in rows:\n            try:\n                item = parse(row)\n                # TODO: duplicate\n                accepted.append(item)\n            except ValueError as err:\n                errors.append({\"line\": rows.line_num, \"reason\": str(err)})\n    return accepted, errors\n\ndef main(path):\n    accepted, errors = validate(path)\n    for name, data in [(\"accepted.json\", accepted), (\"errors.json\", errors)]:\n        Path(name).write_text(json.dumps(data, indent=2), encoding=\"utf-8\")\n    print(len(accepted), len(errors))\n\nif __name__ == \"__main__\":\n    if len(sys.argv) != 2:\n        raise SystemExit(\"python program.py batch.csv\")\n    main(sys.argv[1])"
+    },
+    "solution": {
+      "pt": "import csv\nimport json\nimport sys\nfrom datetime import date\nfrom pathlib import Path\nfrom decimal import Decimal\nimport re\n\ndef cents(text):\n    if not re.fullmatch(r\"[0-9]{1,12}(?:[.][0-9]{1,2})?\", text):\n        raise ValueError(\"amount\")\n    return int(Decimal(text) * 100)\n\ndef parse(row):\n    if not row.get(\"order_id\") or not row.get(\"store_id\"):\n        raise ValueError(\"id\")\n    try:\n        date.fromisoformat(row[\"ordered_on\"])\n    except (TypeError, ValueError):\n        raise ValueError(\"ordered_on\")\n    return {\"id\": row[\"order_id\"], \"store\": row[\"store_id\"],\n            \"cents\": cents(row.get(\"amount\") or \"\")}\n\ndef validate(path):\n    accepted, errors = [], []\n    seen = set()\n    with open(path, encoding=\"utf-8\", newline=\"\") as f:\n        rows = csv.DictReader(f)\n        required = {\"order_id\", \"store_id\", \"ordered_on\", \"amount\"}\n        if not required.issubset(rows.fieldnames or []):\n            raise ValueError(\"header\")\n        for row in rows:\n            try:\n                item = parse(row)\n                if item[\"id\"] in seen:\n                    raise ValueError(\"duplicate\")\n                seen.add(item[\"id\"])\n                accepted.append(item)\n            except ValueError as err:\n                errors.append({\"line\": rows.line_num, \"reason\": str(err)})\n    return accepted, errors\n\ndef main(path):\n    accepted, errors = validate(path)\n    for name, data in [(\"aceitos.json\", accepted), (\"erros.json\", errors)]:\n        Path(name).write_text(json.dumps(data, indent=2), encoding=\"utf-8\")\n    print(len(accepted), len(errors))\n\nif __name__ == \"__main__\":\n    if len(sys.argv) != 2:\n        raise SystemExit(\"python programa.py lote.csv\")\n    main(sys.argv[1])",
+      "en": "import csv\nimport json\nimport sys\nfrom datetime import date\nfrom pathlib import Path\nfrom decimal import Decimal\nimport re\n\ndef cents(text):\n    if not re.fullmatch(r\"[0-9]{1,12}(?:[.][0-9]{1,2})?\", text):\n        raise ValueError(\"amount\")\n    return int(Decimal(text) * 100)\n\ndef parse(row):\n    if not row.get(\"order_id\") or not row.get(\"store_id\"):\n        raise ValueError(\"id\")\n    try:\n        date.fromisoformat(row[\"ordered_on\"])\n    except (TypeError, ValueError):\n        raise ValueError(\"ordered_on\")\n    return {\"id\": row[\"order_id\"], \"store\": row[\"store_id\"],\n            \"cents\": cents(row.get(\"amount\") or \"\")}\n\ndef validate(path):\n    accepted, errors = [], []\n    seen = set()\n    with open(path, encoding=\"utf-8\", newline=\"\") as f:\n        rows = csv.DictReader(f)\n        required = {\"order_id\", \"store_id\", \"ordered_on\", \"amount\"}\n        if not required.issubset(rows.fieldnames or []):\n            raise ValueError(\"header\")\n        for row in rows:\n            try:\n                item = parse(row)\n                if item[\"id\"] in seen:\n                    raise ValueError(\"duplicate\")\n                seen.add(item[\"id\"])\n                accepted.append(item)\n            except ValueError as err:\n                errors.append({\"line\": rows.line_num, \"reason\": str(err)})\n    return accepted, errors\n\ndef main(path):\n    accepted, errors = validate(path)\n    for name, data in [(\"accepted.json\", accepted), (\"errors.json\", errors)]:\n        Path(name).write_text(json.dumps(data, indent=2), encoding=\"utf-8\")\n    print(len(accepted), len(errors))\n\nif __name__ == \"__main__\":\n    if len(sys.argv) != 2:\n        raise SystemExit(\"python program.py batch.csv\")\n    main(sys.argv[1])"
+    }
+  },
+  "replay": {
+    "type": "file-program",
+    "test": "P02-3",
+    "hint": {
+      "pt": "Se usar append no arquivo, a segunda execução acumula dados. Grave uma nova versão inteira a cada vez.",
+      "en": "Appending to the output duplicates data on rerun. Write a complete version each time."
+    },
+    "shared": "validator"
+  },
+  "handoff": {
+    "type": "file-program",
+    "test": "P02-4",
+    "hint": {
+      "pt": "Confira o cabeçalho e os dois arquivos JSON. Registre por que dois registros ficaram de fora e o que mudou para o 1004.",
+      "en": "Check the header and both JSON files. Explain the two exclusions and the change to 1004."
+    },
+    "shared": "validator"
+  },
+  "notes": {
+    "type": "batch-note",
+    "mode": "handoff"
+  }
+}

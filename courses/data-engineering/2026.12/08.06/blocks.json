@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "08.06-1",
+    "hint": {
+      "pt": "O indicador observado é o SLI. A meta combinada é o SLO. O orçamento de falhas é a quantidade de atrasos tolerados no período.",
+      "en": "The measured indicator is the SLI. The agreed target is the SLO. The error budget is the number of delays allowed in this period."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "08.06-2",
+    "hint": {
+      "pt": "Uma janela que acabou de passar na validação ainda está pendente? E se o prazo dela venceu ontem, em qual contagem ela continua aparecendo?",
+      "en": "Is a window still pending once it passes validation? If its deadline was yesterday, which count still includes it?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "08.06-3",
+    "hint": {
+      "pt": "Inclua impacto, última edição íntegra, responsável, próximo horário e condição para encerrar.",
+      "en": "Include impact, last safe release, owner, next update and closure condition."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "08.06-4",
+    "hint": {
+      "pt": "COUNT(*) inclui a janela com delay_min nulo. Ela precisa entrar no denominador.",
+      "en": "COUNT(*) includes the null delay_min window. It belongs in the denominator."
+    },
+    "starter": {
+      "pt": "SELECT COUNT(*) AS expected,\n       COUNT(*) FILTER (WHERE delay_min <= 0) AS on_time,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE delay_min <= 0)\n             / COUNT(*), 2) AS sli\nFROM windows WHERE delay_min IS NOT NULL;",
+      "en": "SELECT COUNT(*) AS expected,\n       COUNT(*) FILTER (WHERE delay_min <= 0) AS on_time,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE delay_min <= 0)\n             / COUNT(*), 2) AS sli\nFROM windows WHERE delay_min IS NOT NULL;"
+    },
+    "solution": {
+      "pt": "SELECT COUNT(*) AS expected,\n       COUNT(*) FILTER (WHERE delay_min <= 0) AS on_time,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE delay_min <= 0)\n             / COUNT(*), 2) AS sli\nFROM windows;",
+      "en": "SELECT COUNT(*) AS expected,\n       COUNT(*) FILTER (WHERE delay_min <= 0) AS on_time,\n       ROUND(100.0 * COUNT(*) FILTER (WHERE delay_min <= 0)\n             / COUNT(*), 2) AS sli\nFROM windows;"
+    }
+  }
+}

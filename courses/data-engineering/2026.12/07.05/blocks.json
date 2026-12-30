@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "07.05-1",
+    "hint": {
+      "pt": "O artefato é o programa empacotado. Podem mudar os parâmetros e a permissão de quem o executa.",
+      "en": "The artifact is the packaged program. Its parameters and the runner’s permissions can differ."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "07.05-2",
+    "hint": {
+      "pt": "Os dados brutos e os parâmetros entram somente para leitura. O estado do job precisa de uma saída gravável.",
+      "en": "Raw data and parameters enter read-only. Job state needs a writable destination."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "07.05-3",
+    "hint": {
+      "pt": "for_each repete a definição para cada ambiente. O destino esperado combina out/ com o nome do ambiente.",
+      "en": "for_each repeats the definition for each environment. Its expected target joins out/ with the environment name."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "07.05-4",
+    "hint": {
+      "pt": "Junte \"out/\" e env com o sinal +. Não remova a verificação de nomes.",
+      "en": "Join \"out/\" and env with +. Keep the name check."
+    },
+    "starter": {
+      "pt": "import json\nfrom pathlib import Path\n\nparams = json.loads(Path(\"params.json\").read_text())\n\ndef target(env):\n    if env not in (\"dev\", \"prod\"):\n        raise ValueError(\"unknown environment\")\n    return \"out/prod\"\n\nprint(target(params[\"env\"]))\nprint(target(\"prod\"))",
+      "en": "import json\nfrom pathlib import Path\n\nparams = json.loads(Path(\"params.json\").read_text())\n\ndef target(env):\n    if env not in (\"dev\", \"prod\"):\n        raise ValueError(\"unknown environment\")\n    return \"out/prod\"\n\nprint(target(params[\"env\"]))\nprint(target(\"prod\"))"
+    },
+    "solution": {
+      "pt": "import json\nfrom pathlib import Path\n\nparams = json.loads(Path(\"params.json\").read_text())\n\ndef target(env):\n    if env not in (\"dev\", \"prod\"):\n        raise ValueError(\"unknown environment\")\n    return \"out/\" + env\n\nprint(target(params[\"env\"]))\nprint(target(\"prod\"))",
+      "en": "import json\nfrom pathlib import Path\n\nparams = json.loads(Path(\"params.json\").read_text())\n\ndef target(env):\n    if env not in (\"dev\", \"prod\"):\n        raise ValueError(\"unknown environment\")\n    return \"out/\" + env\n\nprint(target(params[\"env\"]))\nprint(target(\"prod\"))"
+    }
+  }
+}

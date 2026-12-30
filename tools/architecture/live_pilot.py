@@ -6,7 +6,9 @@ import signal
 import subprocess
 import sys
 import time
+from pathlib import Path
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from course_site import asset, pilot_entry, pilot_module, pilot_css
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
@@ -14,7 +16,6 @@ from verify_pilot import access_token, cli, PROJECT, HERE, SERVICE, check, spark
 
 HOST='127.0.0.1'
 PORT=19377
-DOCS=HERE.parents[1]/'docs'
 APP=HERE/'sql-connect'
 AUTH='identitytoolkit.googleapis.com/admin/v2/projects/'+PROJECT+'/config'
 BASE={PROJECT+'.web.app',PROJECT+'.firebaseapp.com','marquesantero.github.io'}
@@ -75,18 +76,16 @@ def build(expected=None,*,restore_only=False,collision=None,interrupt=False):
     source+="mountGoogle("+json.dumps(public)+",options)"
     bundle=subprocess.check_output([HERE.parent/'sql-web/node_modules/.bin/esbuild','--bundle','--minify',
                             '--platform=browser'],cwd=APP,input=source.encode(),timeout=30)
-    page=(DOCS/'navegacao.html').read_text()
+    page=pilot_entry()
     for before,after in [
         ("script-src 'self'", "frame-src https://opendataacademy.firebaseapp.com; script-src 'self' https://apis.google.com"),
         ('https://servicodados.ibge.gov.br https://api.worldbank.org;',
-         'https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasedataconnect.googleapis.com https://firestore.googleapis.com;'),
-        ('</head>','<link rel="stylesheet" href="pilot.css"></head>'),
-        ('<script src="portal.js">','<script src="pilot.js"></script><script src="portal.js">')]:
+         'https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firebasedataconnect.googleapis.com https://firestore.googleapis.com;')]:
         check(page.count(before)==1,'HTML changed')
         page=page.replace(before,after)
     if restore_only:
         page=page.replace(' https://firebasedataconnect.googleapis.com','')
-    return {'pilot-window.txt':marker.encode(),'navegacao.html':page.encode(),'pilot.js':bundle,'pilot.css':(APP/'panel.css').read_bytes()}
+    return {'pilot-window.txt':marker.encode(),'index.html':page.encode(),'pilot.js':pilot_module(bundle),'pilot.css':pilot_css()}
 
 
 class PrivatePage(BaseHTTPRequestHandler):
@@ -96,14 +95,16 @@ class PrivatePage(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.headers.get('Host')!=f'{HOST}:{self.server.server_port}':
             return self.send_error(403)
-        name=urlsplit(self.path).path.lstrip('/')
+        name=urlsplit(self.path).path.lstrip('/') or 'index.html'
         data=self.server.assets.get(name)
         if data is None:
-            path=(DOCS/name).resolve()
-            if not path.is_relative_to(DOCS) or not path.is_file() or path.suffix not in {
+            path=Path(name)
+            if path.suffix not in {
                 '.css','.js','.mjs','.json','.svg','.png','.ico','.webp','.woff2','.woff','.wasm'}:
                 return self.send_error(404)
-            data=path.read_bytes()
+            data=asset(name)
+            if data is None:
+                return self.send_error(404)
         self.send_response(200)
         self.send_header('Content-Type',mimetypes.guess_type(name)[0] or 'application/octet-stream')
         self.send_header('Cache-Control','no-store')
@@ -125,7 +126,7 @@ def start():
         signal.signal(signal.SIGTERM,stop)
         try:
             local_domain(True)
-            print(f'http://{HOST}:{PORT}/navegacao.html#/pt/learning · 45 min',flush=True)
+            print(f'http://{HOST}:{PORT}/index.html#/pt/learning · 45 min',flush=True)
             deadline=time.monotonic()+2700
             while time.monotonic()<deadline:
                 server.handle_request()

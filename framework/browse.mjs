@@ -17,23 +17,7 @@ function control(name,options,initial){
   return select
 }
 
-export function browse({t,lang,root,page,catalog,courses,meta,scene,artwork,detail,duration,remember}){
-  const params=new URLSearchParams(location.hash.split('?')[1])
-  const entries=new Map(),editions=new Map()
-  for(const c of catalog)editions.set(c.id,1+(editions.get(c.id)??0))
-  for(const c of courses){
-    const info=meta[c.id+'/'+c.edition]??{}
-    const topics=info.topics??[]
-    entries.set(c.id,{c,...info,topics,words:normalize([c.title,c.goal,info.keywords,...topics.map(x=>x[1])].join(' '))})
-  }
-  const compareTitle=(a,b)=>a.c.title.localeCompare(b.c.title,lang)
-  const recommended=(a,b)=>(a.order??Infinity)-(b.order??Infinity)||compareTitle(a,b)
-  const all=[...entries.values()].sort(recommended)
-  const illustration=c=>scene(artwork(c))
-  const description=c=>duration(c)+(editions.get(c.id)>1?' · '+editions.get(c.id)+t(' edições',' editions'):'')
-  const guide=all.filter(item=>item.situation)
-  const intro=el('div','sailIntro',el('h1','catalogTop',t('Cursos','Courses')))
-  const banner=el('div','sailBanner',intro,scene(coastRoute,'xMaxYMid'))
+export function courseGuide({t,guide,detail,illustration,description,question=t('O que você quer aprender?','What do you want to learn?')}){
   const modal=el('dialog','courseDialog')
   modal.setAttribute('aria-labelledby','guideTitle')
   const close=button('×',()=>modal.close(),'closeGuide')
@@ -72,8 +56,29 @@ export function browse({t,lang,root,page,catalog,courses,meta,scene,artwork,deta
       next.disabled=start+size>=guide.length
       body.append(el('div','coursePages',prev,next))
     }
-    show(t('O que você quer aprender?','What do you want to learn?'),body)
+    show(question,body)
   }
+  return {modal,show,choose}
+}
+
+export function browse({t,lang,root,page,catalog,courses,meta,scene,artwork,detail,duration,remember}){
+  const params=new URLSearchParams(location.hash.split('?')[1])
+  const entries=new Map(),editions=new Map()
+  for(const c of catalog)editions.set(c.id,1+(editions.get(c.id)??0))
+  for(const c of courses){
+    const info=meta[c.id+'/'+c.edition]??{}
+    const topics=info.topics??[]
+    entries.set(c.id,{c,...info,topics,words:normalize([c.title,c.goal,info.keywords,...topics.map(x=>x[1])].join(' '))})
+  }
+  const compareTitle=(a,b)=>a.c.title.localeCompare(b.c.title,lang)
+  const recommended=(a,b)=>(a.order??Infinity)-(b.order??Infinity)||compareTitle(a,b)
+  const all=[...entries.values()].sort(recommended)
+  const illustration=c=>scene(artwork(c))
+  const description=c=>duration(c)+(editions.get(c.id)>1?' · '+editions.get(c.id)+t(' edições',' editions'):'')
+  const guide=all.filter(item=>item.situation)
+  const intro=el('div','sailIntro',el('h1','catalogTop',t('Cursos','Courses')))
+  const banner=el('div','sailBanner',intro,scene(coastRoute,'xMaxYMid'))
+  const {modal,show,choose}=courseGuide({t,guide,detail,illustration,description})
   if(guide.length){
     const help=button(t('Qual curso escolher?','Help me choose'),()=>choose(),'chooseCourse')
     help.prepend(icon(0))

@@ -1,12 +1,11 @@
 import {waterfront} from './bikes.mjs'
 import {ticketOffice} from './ticket-office.mjs'
-import {sandbox,examples,owner,getBook,account} from './study.mjs'
+import {sandbox,examples,owner,getBook,account,accountPage,startStep} from './study.mjs'
 import {markResumed} from './progress.mjs'
 import {registry} from './registry.mjs'
 import {el,link,button} from './dom.mjs'
 
 const header=document.querySelector('header'),main=document.querySelector('main')
-const portalRoot=sandbox?'portal/navegacao.html':document.documentElement.dataset.portal||'https://marquesantero.github.io/opendata/rc/'
 const sessions=new Map()
 const indexes=new Map()
 let controller
@@ -19,12 +18,16 @@ function footer(lang,t,route){
     if(route===topic)a.setAttribute('aria-current','page')
     links.append(a)
   }
-  links.append(link(t('Sobre o projeto','About the project'),'https://github.com/marquesantero/opendata/blob/main/'+t('README.md','README.en.md')),
-    link(t('Contribuir','Contribute'),'https://github.com/marquesantero/opendata/blob/main/CONTRIBUTING.md'))
-  const repo=link('GitHub ↗','https://github.com/marquesantero/opendata')
-  repo.target='_blank'
-  repo.rel='noopener noreferrer'
-  repo.setAttribute('aria-label',t('GitHub do Open Data (nova aba)','Open Data on GitHub (new tab)'))
+  const external=(label,path='')=>{
+    const a=link(label+' ↗','https://github.com/marquesantero/opendata'+path)
+    a.target='_blank'
+    a.rel='noopener noreferrer'
+    a.setAttribute('aria-label',label+t(' (nova aba)',' (new tab)'))
+    return a
+  }
+  links.append(external(t('Sobre o projeto','About the project'),'/blob/main/'+t('README.pt.md','README.md')),
+    external(t('Contribuir','Contribute'),'/blob/main/CONTRIBUTING.md'))
+  const repo=external('GitHub')
   document.querySelector('.siteFooter').replaceChildren(
     el('span','','© 2026 Open Data'),links,repo)
 }
@@ -38,8 +41,10 @@ function navigation(lang,t){
   // The shared illustration contains only fixed theme labels and SVG assets.
   const theme=new DOMParser().parseFromString(appearance.control(t),'text/html').body.firstElementChild
   const languages=el('div','lang')
-  for(const code of ['pt','en']){
+  for(const code of ['en','pt']){
     const control=button(code.toUpperCase(),()=>{location.hash='#/'+code+location.hash.split('/').slice(2).map(v=>'/'+v).join('')})
+    control.dataset.lang=code
+    control.setAttribute('aria-label',code==='en'?'EN · English':'PT · Português')
     control.setAttribute('aria-pressed',String(code===lang))
     languages.append(control)
   }
@@ -70,10 +75,10 @@ function navigation(lang,t){
   appearance.apply()
   if(authorPreview)header.insertBefore(link(t('Componentes','Components'),'#/'+lang+'/@blocks/chart','galleryLink'),header.lastChild)
 }
-function sidebar(index,unit,base,t,lang){
+function sidebar(index,unit,base,t,lang,illustration){
   const art=el('div','shore')
   // These illustrations are trusted local SVGs.
-  art.append(new DOMParser().parseFromString(index.id==='applied-python-data'?waterfront():index.id==='python-foundations'?ticketOffice:coast(),'image/svg+xml').documentElement)
+  art.append(new DOMParser().parseFromString(index.id==='applied-python-data'?waterfront():index.id==='python-foundations'?ticketOffice:illustration??coast(),'image/svg+xml').documentElement)
   const rail=el('aside','rail',art,link(index.title,'#/'+lang+'/courses/'+index.id+'/'+index.edition,'courseName'))
   const nav=el('nav','lessons')
   nav.setAttribute('aria-label',t('Práticas','Practice'))
@@ -98,13 +103,27 @@ function sidebar(index,unit,base,t,lang){
   rail.append(toggle,nav,el('p','notice',t('Suas tentativas ficam nesta página até você recarregá-la.','Your attempts stay on this page until you reload it.')))
   const u=index.units.find(u=>u.id===unit)
   if(u.criteria)rail.append(el('details','goals',el('summary','',t('Objetivo','Goal')+' · '+u.minutes+' min'),el('p','',u.criteria)))
-  if(u.reference){
-    const a=link(t('Abrir a aula no portal ↗','Open in the portal ↗'),portalRoot+'#/'+lang+'/grade/'+unit,'portalLink')
-    a.target='_blank'
-    a.rel='noopener noreferrer'
-    rail.append(a)
-  }
+  if(active.area&&active.area<=5)rail.append(link(t('Ver no mapa','Show on map'),'#/'+lang+'/courses/map/area-'+index.areas[active.area-1].key,'portalLink mapLink'))
   return rail
+}
+
+// Guest drafts may be copied into a fresh editor on sign-in. Never copy an
+// account's answers or draft text back to a guest or to the next account.
+const transferred=new WeakSet()
+function changeAccount(previous){
+  const [,,course,edition,unit]=location.hash.split('?')[0].split('/')
+  if(previous===undefined)sessions.clear()
+  else for(const [scope,values] of [...sessions]){
+    const key=JSON.parse(scope)
+    if(key[0])sessions.delete(scope)
+    else if(!previous&&owner()&&key.length===4&&key[1]===course&&key[2]===edition&&key[3]===unit&&!transferred.has(values)){
+      // Carry only the current guest editor into the first account that signs in.
+      transferred.add(values)
+      const text=[...values].filter(([,item])=>typeof item?.source==='string')
+      if(text.length)sessions.set(JSON.stringify([owner(),...key.slice(1)]),new Map(text.map(([id,{source}])=>[id,{source}])))
+    }
+  }
+  render()
 }
 
 async function render(reuse){
@@ -112,7 +131,7 @@ async function render(reuse){
   controller=new AbortController()
   const {signal}=controller
   const [,language,course,edition,unit,...extra]=location.hash.split('?')[0].split('/')
-  const lang=language==='en'?'en':'pt'
+  const lang=language==='pt'?'pt':'en'
   const t=(pt,en)=>lang==='en'?en:pt
   if(course==='library'&&edition!==undefined){
     // Old notebook and path bookmarks now open the materials shelf.
@@ -132,7 +151,6 @@ async function render(reuse){
     if(cache)indexes.set(key,value)
     return value
   }
-  let fallback
   try{
     if(course==='@blocks'&&authorPreview){
       const {gallery}=await import('./gallery.mjs')
@@ -145,6 +163,7 @@ async function render(reuse){
       if(signal.aborted)return
       const page=legalPage(course,t,sandbox)
       main.replaceChildren(page)
+      accountPage({page,route:course,edition,lang,t,signal,rerender:()=>render()})
       document.title=page.querySelector('h1').textContent+' · Open Data'
       return
     }
@@ -168,10 +187,10 @@ async function render(reuse){
       const {directory}=await import('./catalog.mjs')
       if(signal.aborted)return
       if(sandbox){
-        const controls=account({lang,t,signal,catalog,reset(){sessions.clear();render()}})
+        const controls=account({lang,t,signal,catalog,reset:changeAccount})
         header.querySelector('.tools').append(controls.trigger)
       }
-      const page=await directory({lang,t,signal,catalog,load,portalRoot,route:course||'home',edition,unit,extra})
+      const page=await directory({lang,t,signal,catalog,load,route:course||'home',edition,unit,extra})
       if(signal.aborted)return
       for(const a of page.querySelectorAll('a[href]')){
         if(a.hasAttribute('download')||a.getAttribute('href').startsWith('#'))continue
@@ -180,13 +199,9 @@ async function render(reuse){
         a.title=t('Abre em outra aba','Opens in a new tab')
       }
       main.replaceChildren(page)
+      accountPage({page,route:course||'home',edition,lang,t,signal,rerender:()=>render()})
       document.title=page.querySelector('h1').textContent+' · Open Data'
       if(course==='search')page.querySelector('input').focus()
-      return
-    }
-    // Bookmarks from the original engineering portal keep their language and step.
-    if(!entry&&document.documentElement.dataset.portal&&/^[a-z][a-z0-9-]*$/.test(course??'')){
-      location.replace(portalRoot+location.hash)
       return
     }
     if(!entry||extra.length>1||(!course&&(edition||unit)))throw Error('Course unavailable')
@@ -208,49 +223,74 @@ async function render(reuse){
     const pos=unit?index.units.findIndex(u=>u.id===unit):0
     if(pos<0)throw Error('Unit unavailable')
     const current=index.units[pos]
-    if(current.area)fallback=portalRoot+'#/'+lang+'/grade/'+current.id
     const base='#/'+lang+'/'+prefix
     const parts=Array.isArray(reuse)?reuse:await load(prefix+current.id)
     if(signal.aborted)return
-    const rail=current.workshop?null:sidebar(index,current.id,base,t,lang)
+    const ingestion=current.area===5?await import('./components/ingestion-labs.mjs'):null
+    const modeling=current.area===4?(await import('./model-data.mjs')).modelAssets:null
+    if(signal.aborted)return
+    const simulation=parts.find(b=>b.type==='engineering')
+    const lab=simulation?await (await registry.get('engineering')()).prepare(simulation,signal):null
+    if(signal.aborted)return
+    const rail=sidebar(index,current.id,base,t,lang,modeling?.art??ingestion?.art??lab?.art)
     const article=el('article','lesson',el('h1','',current.title))
     const book=await getBook(index)
     if(signal.aborted)return
     const unitKey=current.progressKey
-    const previous=book?.snapshot().units[unitKey]
+    const savedUnits=book?.snapshot().units
+    const previous=savedUnits?.[unitKey]
     const session=JSON.stringify([owner(),entry.id,entry.edition,unitKey??current.id])
     let live
     if(sandbox&&index.tracking){
       const controls=account({book,index,unit:current,base,lang,t,signal,catalog,
-        reset(){sessions.clear();render()},
+        reset:changeAccount,
         resume(){location.hash=base+'resume'}})
       header.querySelector('.tools').append(controls.trigger)
       live=controls.live
       if(book&&rail){
-        rail.querySelector('.notice').textContent=t('Perfil de teste · '+owner()+'. Progresso local por curso e edição.','Test profile · '+owner()+'. Progress is local to this course and edition.')
+        rail.querySelector('.notice').textContent=controls.notice??t('Perfil de teste · '+owner()+'. Progresso local por curso e edição.','Test profile · '+owner()+'. Progress is local to this course and edition.')
         article.append(controls.live)
       }
     }
-    if(current.workshop){
-      const {mountWorkshop}=await import('./workshop.mjs')
+    if(ingestion&&extra[0]==='files'){
+      const key=JSON.stringify([owner(),entry.id,entry.edition,'ingestion',lang])
+      if(!sessions.has(key))sessions.set(key,new Map())
+      const lab=await ingestion.fileLab({index,book,profile:owner(),lang,t,signal,base,id:current.id,memory:sessions.get(key)})
       if(signal.aborted)return
-      const scope=JSON.stringify([owner(),entry.id,entry.edition,'workshops',lang])
-      if(!sessions.has(scope))sessions.set(scope,new Map())
-      const node=await mountWorkshop({index,unit:current,part:parts[0],signal,lang,t,book,profile:owner(),
-        memory:sessions.get(scope),base,portalRoot,extra,live})
+      main.replaceChildren(el('div','layout',rail,lab))
+      document.title=lab.querySelector('h1').textContent+' · Open Data'
+      return
+    }
+    if(ingestion&&current.id==='05.03'&&extra[0]==='api')extra[0]='step-4'
+    const projectLab=current.area>=5&&current.id.startsWith('P')&&['labs','servers'].includes(extra[0])
+    const sqlLab=(current.area===3||modeling)&&['lab','world','ibge'].includes(extra[0])
+    if(sqlLab){
+      const {openLab}=await import('./components/sql-labs.mjs')
       if(signal.aborted)return
-      main.replaceChildren(node)
-      document.title=current.title+' · '+index.title+' · Open Data'
+      const key=JSON.stringify([owner(),entry.id,entry.edition,'sql-labs',current.area,lang])
+      if(!sessions.has(key))sessions.set(key,new Map())
+      const lab=await openLab(extra[0],{lang,t,signal,modeling,href:base+current.id,memory:sessions.get(key)})
+      if(signal.aborted)return
+      main.replaceChildren(el('div','layout',rail,lab))
+      document.title=lab.querySelector('h1').textContent+' · Open Data'
       return
     }
     if(!sessions.has(session))sessions.set(session,new Map())
     const records=sessions.get(session)
     const steps=[]
     for(const block of parts){
+      if(block.seedUnit){
+        const key=block.id+':'+lang
+        const scope=JSON.stringify([owner(),entry.id,entry.edition,block.seedUnit])
+        const seed=sessions.get(scope)?.get(key)?.source??savedUnits?.[block.seedUnit]?.drafts[block.id]?.[lang]
+        if(!records.has(key)&&previous?.drafts[block.id]?.[lang]===undefined&&seed!==undefined){
+          records.set(key,{source:seed,seeded:true})
+        }
+      }
       if(!steps.length||current.guided&&block.type==='heading')steps.push([])
       steps.at(-1).push(block)
     }
-    if(extra.length){
+    if(extra.length&&!projectLab){
       const match=/^step-([1-9][0-9]*)$/.exec(extra[0])
       const target=/^at-([a-z][a-z0-9-]*)$/.exec(extra[0])
       const requested=target?steps.findIndex(blocks=>blocks.some(b=>b.id===target[1])):match&&current.guided?Number(match[1])-1:-1
@@ -264,7 +304,7 @@ async function render(reuse){
     const checks=parts.filter(b=>b.assessed||['choice','number','order','sql','python','compare'].includes(b.type))
     const count=el('span','')
     function recordKey(b){
-      const separate=b.kind||b.type==='sandbox'||b.scenarios||['collection','desk','python','sql','logic','algorithm'].includes(b.type)
+      const separate=b.type==='engineering'||b.type==='ingest'||b.draft||b.kind||b.type==='sandbox'||b.scenarios||['collection','desk','python','sql','logic','algorithm'].includes(b.type)
       return separate?b.id+':'+lang:b.id
     }
     const earned=new Set(previous?.passed??[])
@@ -292,6 +332,7 @@ async function render(reuse){
     }
     function openStep(i){
       history.replaceState(null,'',base+current.id+'/step-'+(i+1))
+      startStep(index,unitKey)
       records.set('@step',i)
       render(parts)
     }
@@ -304,6 +345,12 @@ async function render(reuse){
       for(let i=0;i<steps.length;i++)track.append(el('span',i===step?'here':i<step?'earlier':''))
       article.append(el('div','stepBar',picker,el('span','',t('Etapa ','Step ')+(step+1)+' / '+steps.length),track))
     }
+    const execution={}
+    if(simulation){
+      const scope=JSON.stringify([owner(),entry.id,entry.edition,'engineering',current.area,lang])
+      if(!sessions.has(scope))sessions.set(scope,new Map())
+      execution.evidence=sessions.get(scope)
+    }
     shown.forEach((block,i)=>{
       const key=recordKey(block)
       if(block.id&&!records.has(key)){
@@ -311,14 +358,26 @@ async function render(reuse){
         const draft=previous?.drafts[block.id]?.[lang]??seed
         records.set(key,typeof draft==='string'?{source:draft}:{})
       }
+      if(block.shared){
+        const original=records.get(block.shared+':'+lang)?.source??previous?.drafts[block.shared]?.[lang]
+        if(records.get(key)?.source!==original)records.set(key,{source:original})
+      }
       const state=records.get(key)
       if(block.preset==='handoff'&&previous?.drafts[block.id]?.[lang])state[lang]??=previous.drafts[block.id][lang]
       let mounting=true
-      const context={lang,t,signal,state,records,course:index.id,edition:index.edition,report(pass,options={}){
+      const context={lang,t,signal,state,records,openStep,execution,base,index,current,prepared:lab,completed:passed(block),
+        draftFor:id=>records.get(id+':'+lang)?.source??previous?.drafts[id]?.[lang],course:index.id,edition:index.edition,report(pass,options={}){
         if(signal.aborted)return
-        state.passed=pass
+        const paired=!block.assessed&&block.pair
+        const credit=paired||block.id
+        const target=paired?records.get(paired+':'+lang):state
+        if(target)target.passed=pass
+        if(block.shared&&state.source!==undefined){
+          const original=block.shared+':'+lang
+          if(records.get(original)?.source!==state.source)records.set(original,{source:state.source})
+        }
         if(book&&!mounting){
-          if(pass)earned.add(block.id)
+          if(pass)earned.add(credit)
           const draft=block.preset==='handoff'?Array.from({length:4},(_,n)=>state[lang][n]??''):state.source
           book.record({unit:unitKey,activity:block.id,lang,draft,passed:pass,submit:options.submit})
         }
@@ -338,18 +397,35 @@ async function render(reuse){
     else bottom.append(link(t('Ver o curso','Course outline'),'#/'+lang+'/courses/'+prefix.slice(0,-1),'btn'))
     const ref=current.reference
     if(ref){
-      const related=(label,id)=>{
-        if(index.units.some(u=>u.id===id))return link(label,base+id,'portalLink')
-        const a=link(label+' ↗',portalRoot+'#/'+lang+'/grade/'+id,'portalLink')
-        a.target='_blank'
-        a.rel='noopener noreferrer'
-        return a
-      }
+      const related=(label,id)=>link(label,base+id,'portalLink')
       const details=el('details','reveal',el('summary','',t('Para praticar e revisar','Practice and review')))
       for(const value of [ref.goal,ref.practice,ref.challenge,ref.criteria])details.append(el('p','',value))
       for(const id of ref.previous)details.append(related(t('Antes desta aula · ','Before this lesson · ')+id,id))
       if(ref.next)details.append(related(ref.next.id+' · '+ref.next.title,ref.next.id))
       article.append(details)
+    }
+    if(execution.note)article.append(execution.note)
+    if(execution.resources)article.append(execution.resources)
+    if(ingestion)article.append(ingestion.guide({base,id:current.id,lang,t}))
+    if(current.area===3||modeling){
+      const {links,guide}=await import('./components/sql-labs.mjs')
+      if(signal.aborted)return
+      article.append(links(base+current.id,lang,t),guide(t))
+    }
+    if(current.area===2){
+      const {guide}=await import('./components/program-guide.mjs')
+      if(signal.aborted)return
+      article.append(guide(base,t))
+    }
+    if(current.area===1){
+      const files=el('details','reveal',el('summary','',t('Arquivos da loja para praticar fora do site','Store files for offline practice')),
+        el('p','',t('Os dados da Farol são fictícios. Você pode fazer tudo aqui ou abrir os arquivos em um editor de texto. Em um CSV, cada linha é um registro e, nestes arquivos, a vírgula separa as colunas. Se usar uma planilha, importe store_id como texto.','Farol data is fictional. Work here or open the files in a text editor. Each CSV line is a record. In these files, commas separate columns. If using a spreadsheet, import store_id as text.')))
+      for(const name of ['orders.csv','items.csv']){
+        const a=link('↓ '+name,'caso/'+name,'portalLink')
+        a.download=name
+        files.append(a)
+      }
+      article.append(files)
     }
     if(diagnosis)article.append(diagnosis)
     article.append(bottom)
@@ -361,12 +437,19 @@ async function render(reuse){
       select.onchange=()=>{location.hash='#/'+lang+'/'+select.value}
       rail.prepend(select)
     }
-    if(current.id==='P05'&&current.area===5){
-      const {projectPractice}=await import('./workshop.mjs')
+    const scenarios=parts.find(b=>b.review?.samples)?.review
+    if(scenarios){
+      const {review}=await import('./components/review.mjs')
       if(signal.aborted)return
-      const support=await projectPractice({index,lang,t,signal,base,memory:records})
+      const key='@review:'+lang
+      if(!records.has(key))records.set(key,{})
+      article.append(review(scenarios,{base,t,index,state:records.get(key)}))
+    }
+    if(current.area>=5&&(current.id.startsWith('P')||['08.06','09.05','11.05'].includes(current.id))){
+      const {practice}=await import('./engineering/practice.mjs')
       if(signal.aborted)return
-      article.append(support)
+      await practice({article,key:current.id,lang,t,signal,base,records})
+      if(signal.aborted)return
     }
     main.replaceChildren(el('div','layout',rail,article))
     document.title=current.title+' · '+index.title+' · Open Data'
@@ -375,15 +458,18 @@ async function render(reuse){
     if(sandbox)console.warn(error.message)
     document.title=t('Prática indisponível','Practice unavailable')+' · Open Data'
     main.replaceChildren(el('h1','',t('Não conseguimos abrir a prática.','We couldn’t load the activity.')),
-      button(t('Tentar novamente','Retry'),render,'btn'),link(t('Voltar ao início','Back to the start'),'#/'+lang))
-    if(fallback)main.append(link(t('Abrir a aula de referência','Open the reference lesson'),fallback,'portalLink'))
+      button(t('Tentar novamente','Retry'),()=>location.reload(),'btn'),link(t('Voltar ao início','Back to the start'),'#/'+lang))
   }finally{
     if(!signal.aborted){
       main.removeAttribute('aria-busy')
       document.querySelector('.routeName').textContent=document.title
-      if(!document.querySelector('dialog[open]')&&!main.contains(document.activeElement))main.focus({preventScroll:true})
+      if(!document.querySelector('dialog[open],header [aria-expanded=true]')&&!main.contains(document.activeElement))main.focus({preventScroll:true})
       const lab=['labs','servers'].includes(extra[0])&&main.querySelector('.labAccess')
-      if(lab){
+      const area=course==='courses'&&edition==='map'&&unit&&document.getElementById(unit)
+      if(area&&main.contains(area)){
+        area.querySelector('summary')?.focus({preventScroll:true})
+        area.scrollIntoView({block:'start'})
+      }else if(lab){
         lab.querySelector('[data-mode][aria-pressed=true]')?.focus({preventScroll:true})
         lab.scrollIntoView({block:'start'})
       }else scrollTo(0,0)

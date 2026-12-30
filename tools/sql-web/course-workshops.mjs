@@ -1,87 +1,71 @@
-// Compare actual rendered teaching material, not just the curriculum counts.
+// Exercise every published engineering step in the same renderer used in lessons.
 import assert from 'node:assert/strict'
 import {chromium} from 'playwright-core'
 import {curriculum} from '../courses/syllabus.mjs'
+import {chooseTheme} from './choose-theme.mjs'
 
 const base=process.argv[2],course='data-engineering/2026.12/'
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM})
-const errors=[],requests=[]
-const context=await browser.newContext({reducedMotion:'reduce'})
-context.setDefaultTimeout(7000)
-await context.route('**/*',r=>{
-  const url=r.request().url()
-  if(/^https?:/.test(url)&&!url.startsWith(base)){errors.push(url);return r.abort()}
-  // Exercise the no-editor fallback to compare the full starter programs.
-  // CodeMirror itself is exercised in course-rehearsal.
-  if(url.endsWith('/editor.js'))return r.abort()
-  return r.continue()
-})
-const old=await context.newPage(),current=await context.newPage()
-for(const page of [old,current])page.on('pageerror',e=>errors.push(page.url()+' '+e.message))
-current.on('request',r=>requests.push(new URL(r.url()).pathname))
-const go=async(lang,id)=>{
-  await Promise.all([old.goto(base+'portal/navegacao.html#/'+lang+'/grade/'+id),current.goto(base+'#/'+lang+'/'+course+id)])
-  await Promise.all([old.waitForSelector('main .unit-index a[aria-current][href$="/'+id+'"]',{state:'attached'}),
-    current.waitForSelector('main:not([aria-busy]) .unit-index a[aria-current][href$="/'+id+'"]',{state:'attached'})])
-}
-const snapshot=async(page,step)=>page.evaluate(i=>{
-  const article=()=>document.querySelector('.study article')
-  const tabs=()=>[...article().querySelectorAll('.pathway button')]
-  if(i!==0)tabs()[i].click()
-  const a=article().cloneNode(true)
-  const position=tabs().findIndex(b=>b.getAttribute('aria-current')==='step')
-  const starters=[...article().querySelectorAll('textarea')].map(n=>n.value)
-  a.querySelectorAll('.recordStudy,.saved,.lessonReferences,.workshopNotes,.reflection,.cm-editor,textarea,[data-continue-step]').forEach(n=>n.remove())
-  const text=a.textContent.replace(/\s+/g,' ').trim()
-  return {position,starters,count:tabs().length,text,links:[...a.querySelectorAll('a[download]')].map(a=>a.getAttribute('href')),
-    controls:[...a.querySelectorAll('button,select,input')].map(n=>n.tagName+':'+n.type),
-    width:document.documentElement.scrollWidth-innerWidth}
-},step)
-let count=0
 try{
-  for(const lang of ['pt','en']){
-    if(lang==='en'){
-      await old.evaluate(()=>sessionStorage.clear())
-      await old.goto('about:blank')
+ for(const lang of ['pt','en']){
+  const p=await browser.newPage({viewport:{width:lang==='pt'?320:1180,height:890},reducedMotion:'reduce'})
+  const requests=[],errors=[]
+  p.setDefaultTimeout(6500)
+  p.on('pageerror',e=>errors.push([p.url(),e.message]))
+  await p.route('**/*',r=>{
+    const url=r.request().url()
+    if(/^https?:/.test(url)&&(!url.startsWith(base)||/\/(portal|workshops)\/|\/runtime\.js/.test(url))){
+      requests.push(url)
+      return r.abort()
     }
-    const index=await (await current.request.get(base+'content/'+lang+'/'+course+'index.json')).json()
-    const graded=index.units.filter(u=>u.id!=='X01')
-    assert.deepEqual(graded.map(u=>u.id),[...curriculum.keys()])
-    assert.equal(graded.filter(u=>u.optional).length,8)
-    assert.equal(graded.filter(u=>u.id.startsWith('P')).length,12)
-    assert.equal(graded.filter(u=>!u.optional).length,78)
-    const size={width:lang==='pt'?1180:375,height:850}
-    for(const page of [current,old])await page.setViewportSize(size)
-    for(const u of graded){
-      const source=curriculum.get(u.id)
-      assert.deepEqual(u.requires,[...source.requires])
-      if(!u.workshop)continue
-      const data=await (await current.request.get(base+'content/'+lang+'/'+course+u.id+'.json')).json()
-      assert.deepEqual([data[0].title,data[0].goal,data[0].practice,data[0].challenge,data[0].criteria],[...source[lang]])
-      await go(lang,u.id)
-      for(let step=0;step<4;step++){
-        const [a,b]=await Promise.all([snapshot(old,step),snapshot(current,step)])
-        const label=lang+' '+u.id+' '+(step+1)
-        if(a.text!==b.text){
-          let at=0
-          while(a.text[at]===b.text[at])at++
-          console.log('DIFF',label,JSON.stringify([a.text.slice(at,at+90),b.text.slice(at,at+90)]))
-          errors.push(label)
+    return url.endsWith('/editor.js')?r.abort():r.continue()
+  })
+  const read=async name=>(await p.request.get(base+'content/'+lang+'/'+course+name+'.json')).json()
+  const {units}=await read('index')
+  assert.deepEqual(units.filter(u=>u.id!=='X01').map(u=>u.id),[...curriculum.keys()])
+  assert.equal(units.filter(u=>u.optional).length,8)
+  let total=0
+  for(const u of units){
+    assert(!u.workshop)
+    if(!(u.area>=6))continue
+    const parts=await read(u.id)
+    const steps=parts.filter(b=>b.type==='engineering')
+    assert.equal(steps.length,4)
+    for(const b of steps){
+      await p.goto(base+'#/'+lang+'/'+course+u.id+'/'+b.id)
+      await p.waitForSelector('main:not([aria-busy]) [data-activity="'+b.id+'"]',{state:'attached'})
+      if(!b.i)await chooseTheme(p,['light','dark','pink'][total%3])
+      const info=await p.evaluate(()=>{
+        const text=document.querySelector('.lesson')
+        for(const d of text.querySelectorAll('.resources details,.skillGuide,.igPanel details'))d.open=true
+        return {
+          position:document.querySelector('.stepBar select').selectedIndex,
+          title:text.querySelector('h1').textContent,
+          code:text.querySelector('.codeSurface textarea')?.value,
+          panel:text.querySelector('.igPanel')?.textContent,
+          overflow:document.documentElement.scrollWidth-innerWidth,
+          broken:text.innerText.includes('undefined'),
+          review:!!text.querySelector('.reviewCase'),kit:!!text.querySelector('[data-pack]'),
+          files:[...text.querySelectorAll('.resources a[download]')].map(a=>a.getAttribute('href'))
         }
-        if(a.controls.join()!==b.controls.join())errors.push(label+' controls '+a.controls.length+' vs '+b.controls.length)
-        assert.deepEqual(b.links,a.links,label)
-        assert.deepEqual(b.starters,a.starters,label)
-        assert.equal(b.position,step,label)
-        assert.equal(b.count,4,label)
-        if(b.width>0)errors.push(label+' overflow '+b.width)
-        count++
-      }
+      })
+      assert.equal(info.position,b.i,b.test)
+      assert.equal(info.title,u.title,b.test)
+      assert.equal(info.code,b.starter,b.test)
+      if(b.panel)assert(info.panel?.trim(),b.test)
+      assert(!info.broken,b.test)
+      assert.equal(info.overflow,0,b.test)
+      assert.equal(info.review,b.n===6,b.test)
+      assert.equal(info.kit,b.n===6,b.test)
+      if(u.area>6)assert(info.files.some(h=>h.endsWith('/P'+String(u.area).padStart(2,'0')+'.zip')),b.test)
+      total++
     }
-    console.log(lang,count,'steps checked')
   }
-  assert(!requests.some(path=>/\/runtime\.js$/.test(path)))
-  assert.deepEqual(await current.evaluate(async()=>[await indexedDB.databases(),Object.keys(sessionStorage)]),[[],[]])
-  if(errors.length)console.log(errors.length,errors.slice(0,20))
-  assert.equal(errors.length,0)
-  console.log('86 units in order, PT/EN, 82 adapted workshops, 656 rendered steps, controls, kit links and guest isolation OK')
+  assert.equal(total,196)
+  assert.deepEqual(errors,[])
+  assert.deepEqual(requests,[])
+  assert.deepEqual(await p.evaluate(async()=>[await indexedDB.databases(),Object.keys(sessionStorage)]),[[],[]])
+  console.log(lang,total,'native steps, panels, starters, review, navigation, downloads, guest isolation and on-demand runtimes OK')
+  await p.close()
+ }
 }finally{await browser.close()}

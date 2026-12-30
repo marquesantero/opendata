@@ -73,8 +73,8 @@ export function mountRestore({verifyWindow,project,origin,getUser,login,logout,i
         owner=maskedAccount(user.email)
         await study.start(user)
         if(turn!==generation)return
-        const local=Learning.book.checkpoint()
-        if(local.generation||Object.keys(local.summary.units).length)return show('occupied')
+        const local=pilotSession.book.checkpoint()
+        if(local.generation||Object.keys(local.summary.units).length||Object.keys(local.courses).length)return show('occupied')
         nextTry=await study.availableAt()
         if(turn===generation)show(nextTry?'budget':'ready')
         return

@@ -1,0 +1,50 @@
+{
+  "read": {
+    "type": "file-program",
+    "test": "02.05-1",
+    "hint": {
+      "pt": "No último `print`, confira qual campo fornece o código da loja. Que outro campo da mesma linha guarda o valor da venda?",
+      "en": "In the last `print`, find the field that supplies the store code. Which other field in the same row holds the sale amount?"
+    },
+    "starter": {
+      "pt": "import csv\n\nwith open(\"orders.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    rows = csv.DictReader(f)\n    print(rows.fieldnames)\n    for row in rows:\n        print(row[\"order_id\"], row[\"store_id\"])",
+      "en": "import csv\n\nwith open(\"orders.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    rows = csv.DictReader(f)\n    print(rows.fieldnames)\n    for row in rows:\n        print(row[\"order_id\"], row[\"store_id\"])"
+    }
+  },
+  "money": {
+    "type": "file-program",
+    "test": "02.05-2",
+    "hint": {
+      "pt": "int remove a parte fracionária. Decimal(\"0.29\") preserva o valor decimal exato.",
+      "en": "int drops the fractional part. Decimal(\"0.29\") preserves the exact decimal value."
+    },
+    "starter": {
+      "pt": "from decimal import Decimal\n\ntext = \"0.29\"\nprint(float(text) * 100)\nprint(int(float(text) * 100))\nprint(int(Decimal(text) * 100))",
+      "en": "from decimal import Decimal\n\ntext = \"0.29\"\nprint(float(text) * 100)\nprint(int(float(text) * 100))\nprint(int(Decimal(text) * 100))"
+    }
+  },
+  "errors": {
+    "type": "file-program",
+    "test": "02.05-3",
+    "hint": {
+      "pt": "Rode o exemplo original. Verifique se os valores com três casas e caracteres inválidos são recusados.",
+      "en": "Run the original example. Check that excess precision and invalid characters are rejected."
+    },
+    "starter": {
+      "pt": "from decimal import Decimal\nimport re\n\ndef cents(text):\n    if not re.fullmatch(r\"[0-9]{1,12}(?:[.][0-9]{1,2})?\", text):\n        raise ValueError(\"amount\")\n    return int(Decimal(text) * 100)\n\nfor price in [\"12.50\", \"?\", \"12.505\", \"0\"]:\n    try:\n        print(price, cents(price))\n    except ValueError as err:\n        print(price, err)",
+      "en": "from decimal import Decimal\nimport re\n\ndef cents(text):\n    if not re.fullmatch(r\"[0-9]{1,12}(?:[.][0-9]{1,2})?\", text):\n        raise ValueError(\"amount\")\n    return int(Decimal(text) * 100)\n\nfor price in [\"12.50\", \"?\", \"12.505\", \"0\"]:\n    try:\n        print(price, cents(price))\n    except ValueError as err:\n        print(price, err)"
+    }
+  },
+  "output": {
+    "type": "file-program",
+    "test": "02.05-4",
+    "hint": {
+      "pt": "A linha 1 é o cabeçalho. A data 30/02 está na linha 3 e o preço inválido na 6.",
+      "en": "Line 1 is the header. February 30 is on line 3 and the bad price on line 6."
+    },
+    "starter": {
+      "pt": "import csv\nimport json\nfrom datetime import date\nfrom pathlib import Path\nfrom decimal import Decimal\nimport re\n\ndef cents(text):\n    if not re.fullmatch(r\"[0-9]{1,12}(?:[.][0-9]{1,2})?\", text):\n        raise ValueError(\"amount\")\n    return int(Decimal(text) * 100)\n\nvalid, errors = [], []\nwith open(\"falhas.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    rows = csv.DictReader(f)\n    for row in rows:\n        field = \"ordered_on\"\n        try:\n            date.fromisoformat(row[field])\n            field = \"amount\"\n            value = cents(row[field])\n        except ValueError:\n            errors.append({\"line\": rows.line_num, \"field\": field})\n            continue\n        valid.append({\"id\": row[\"order_id\"], \"cents\": value})\n\nPath(\"pedidos.json\").write_text(json.dumps(valid), encoding=\"utf-8\")\nprint(len(valid), errors)",
+      "en": "import csv\nimport json\nfrom datetime import date\nfrom pathlib import Path\nfrom decimal import Decimal\nimport re\n\ndef cents(text):\n    if not re.fullmatch(r\"[0-9]{1,12}(?:[.][0-9]{1,2})?\", text):\n        raise ValueError(\"amount\")\n    return int(Decimal(text) * 100)\n\nvalid, errors = [], []\nwith open(\"invalid.csv\", encoding=\"utf-8\", newline=\"\") as f:\n    rows = csv.DictReader(f)\n    for row in rows:\n        field = \"ordered_on\"\n        try:\n            date.fromisoformat(row[field])\n            field = \"amount\"\n            value = cents(row[field])\n        except ValueError:\n            errors.append({\"line\": rows.line_num, \"field\": field})\n            continue\n        valid.append({\"id\": row[\"order_id\"], \"cents\": value})\n\nPath(\"orders.json\").write_text(json.dumps(valid), encoding=\"utf-8\")\nprint(len(valid), errors)"
+    }
+  }
+}

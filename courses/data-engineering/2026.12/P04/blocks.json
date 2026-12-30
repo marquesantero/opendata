@@ -1,0 +1,78 @@
+{
+  "keys": {
+    "type": "model-note",
+    "mode": "keys"
+  },
+  "facts": {
+    "type": "model",
+    "test": "P04-1",
+    "hint": {
+      "pt": "Use UNION ALL. A chave de f_item inclui order_id e line_id.",
+      "en": "Use UNION ALL. The f_item key includes order_id and line_id."
+    },
+    "starter": {
+      "pt": "SELECT 'orders' AS fact, COUNT(*) AS n FROM f_order;",
+      "en": "SELECT 'orders' AS fact, COUNT(*) AS n FROM f_order;"
+    },
+    "answer": {
+      "pt": "SELECT 'orders' AS fact, COUNT(*) AS n, COUNT(DISTINCT order_id) AS keys_found FROM f_order\nUNION ALL\nSELECT 'items', COUNT(*), COUNT(DISTINCT (order_id,line_id)) FROM f_item\nUNION ALL\nSELECT 'cash', COUNT(*), COUNT(DISTINCT event_id) FROM f_cash\nORDER BY fact;",
+      "en": "SELECT 'orders' AS fact, COUNT(*) AS n, COUNT(DISTINCT order_id) AS keys_found FROM f_order\nUNION ALL\nSELECT 'items', COUNT(*), COUNT(DISTINCT (order_id,line_id)) FROM f_item\nUNION ALL\nSELECT 'cash', COUNT(*), COUNT(DISTINCT event_id) FROM f_cash\nORDER BY fact;"
+    }
+  },
+  "model-contract-note": {
+    "type": "model-note",
+    "mode": "contract"
+  },
+  "months": {
+    "type": "model",
+    "test": "P04-2",
+    "hint": {
+      "pt": "Quantas linhas cada tabela tem em fevereiro? Se combinar os registros um a um, quantas vezes cada valor vai aparecer? Use `d_day.period` para comparar os meses.",
+      "en": "How many February rows does each table hold? If you join the individual rows, how often will each amount appear? Use `d_day.period` to compare months."
+    },
+    "starter": {
+      "pt": "SELECT * FROM d_day ORDER BY day_id;",
+      "en": "SELECT * FROM d_day ORDER BY day_id;"
+    },
+    "answer": {
+      "pt": "WITH sold AS (\n SELECT d.period, SUM(o.sales) AS sales\n FROM f_order o JOIN d_day d ON d.day_id = o.ordered_on\n GROUP BY d.period\n), paid AS (\n SELECT d.period, SUM(c.cash) AS cash\n FROM f_cash c JOIN d_day d ON d.day_id = c.posted_on\n GROUP BY d.period\n)\nSELECT period, sales, cash, cash - sales AS difference\nFROM sold FULL JOIN paid USING (period)\nORDER BY period;",
+      "en": "WITH sold AS (\n SELECT d.period, SUM(o.sales) AS sales\n FROM f_order o JOIN d_day d ON d.day_id = o.ordered_on\n GROUP BY d.period\n), paid AS (\n SELECT d.period, SUM(c.cash) AS cash\n FROM f_cash c JOIN d_day d ON d.day_id = c.posted_on\n GROUP BY d.period\n)\nSELECT period, sales, cash, cash - sales AS difference\nFROM sold FULL JOIN paid USING (period)\nORDER BY period;"
+    }
+  },
+  "bridge": {
+    "type": "model",
+    "test": "P04-3",
+    "hint": {
+      "pt": "Filtre fevereiro por posted_on. Entre parênteses, use OR para unir as duas razões.",
+      "en": "Filter February by posted_on. Use OR inside parentheses to combine both reasons."
+    },
+    "starter": {
+      "pt": "SELECT * FROM f_cash ORDER BY event_id;",
+      "en": "SELECT * FROM f_cash ORDER BY event_id;"
+    },
+    "answer": {
+      "pt": "SELECT c.event_id, c.order_id, o.ordered_on, c.posted_on, c.cash\nFROM f_cash c JOIN f_order o USING (order_id)\nWHERE c.posted_on >= DATE '2026-02-01'\n  AND c.posted_on < DATE '2026-03-01'\n  AND (o.ordered_on < DATE '2026-02-01' OR c.cash < 0)\nORDER BY c.event_id;",
+      "en": "SELECT c.event_id, c.order_id, o.ordered_on, c.posted_on, c.cash\nFROM f_cash c JOIN f_order o USING (order_id)\nWHERE c.posted_on >= DATE '2026-02-01'\n  AND c.posted_on < DATE '2026-03-01'\n  AND (o.ordered_on < DATE '2026-02-01' OR c.cash < 0)\nORDER BY c.event_id;"
+    }
+  },
+  "releases": {
+    "type": "model",
+    "test": "P04-4",
+    "hint": {
+      "pt": "Use published, agrupe por edition e filtre o mês do lançamento.",
+      "en": "Use published, group by edition and filter the posting month."
+    },
+    "starter": {
+      "pt": "SELECT * FROM releases ORDER BY edition;",
+      "en": "SELECT * FROM releases ORDER BY edition;"
+    },
+    "answer": {
+      "pt": "SELECT edition, SUM(cash) AS feb_cash\nFROM published WHERE posted_on >= DATE '2026-02-01'\n  AND posted_on < DATE '2026-03-01'\nGROUP BY edition ORDER BY edition;",
+      "en": "SELECT edition, SUM(cash) AS feb_cash\nFROM published WHERE posted_on >= DATE '2026-02-01'\n  AND posted_on < DATE '2026-03-01'\nGROUP BY edition ORDER BY edition;"
+    }
+  },
+  "delivery": {
+    "type": "model-note",
+    "mode": "handoff"
+  }
+}

@@ -28,7 +28,7 @@ function fixture(){
   let pending=false,watch,fail='',count=0
   const states=[]
   const book={pending:()=>pending,temporary:()=>false}
-  globalThis.Learning={book}
+  globalThis.pilotSession={book}
   const study={
     active:()=>true,emulated:true,watch:fn=>{watch=fn},
     availableAt:async()=>now+900000,

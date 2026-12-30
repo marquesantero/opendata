@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "11.06-1",
+    "hint": {
+      "pt": "O RPO limita a janela de dados que podemos perder. O RTO limita a duração da interrupção. Aqui o serviço só volta a valer após a conferência.",
+      "en": "The recovery point objective (RPO) limits tolerable data loss in time. The recovery time objective (RTO) limits downtime. Here service resumes after verification."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "11.06-2",
+    "hint": {
+      "pt": "Marque a hora da falha. Volte até o último dado recuperável para medir a perda. Depois avance da falha até o fim da validação para medir a indisponibilidade. Qual ensaio respeita os dois limites?",
+      "en": "Mark the time of failure. Look back to the latest recoverable data to measure the loss. Then count forward from the failure to the end of validation to measure downtime. Which drill stays within both limits?"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "11.06-3",
+    "hint": {
+      "pt": "Use a falha como início do segundo intervalo. As datas compartilham o mesmo fuso e as medições são em minutos inteiros.",
+      "en": "Use failure time as the start of the second interval. All times share one time zone and are measured in whole minutes."
+    },
+    "starter": {
+      "pt": "from datetime import datetime\n\ndef minutes(start, end):\n    return int((end - start).total_seconds() / 60)\n\ndef meets(point, failure, verified):\n    return (minutes(point, failure) <= 15,\n            minutes(point, verified) <= 45)\n\ntimes = [datetime(2026, 2, 1, h, m)\n         for h, m in [(10,10), (10,30), (11,5)]]\nprint(meets(*times))",
+      "en": "from datetime import datetime\n\ndef minutes(start, end):\n    return int((end - start).total_seconds() / 60)\n\ndef meets(point, failure, verified):\n    return (minutes(point, failure) <= 15,\n            minutes(point, verified) <= 45)\n\ntimes = [datetime(2026, 2, 1, h, m)\n         for h, m in [(10,10), (10,30), (11,5)]]\nprint(meets(*times))"
+    },
+    "solution": {
+      "pt": "from datetime import datetime\n\ndef minutes(start, end):\n    return int((end - start).total_seconds() / 60)\n\ndef meets(point, failure, verified):\n    return (minutes(point, failure) <= 15,\n            minutes(failure, verified) <= 45)\n\ntimes = [datetime(2026, 2, 1, h, m)\n         for h, m in [(10,10), (10,30), (11,5)]]\nprint(meets(*times))",
+      "en": "from datetime import datetime\n\ndef minutes(start, end):\n    return int((end - start).total_seconds() / 60)\n\ndef meets(point, failure, verified):\n    return (minutes(point, failure) <= 15,\n            minutes(failure, verified) <= 45)\n\ntimes = [datetime(2026, 2, 1, h, m)\n         for h, m in [(10,10), (10,30), (11,5)]]\nprint(meets(*times))"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "11.06-4",
+    "hint": {
+      "pt": "Uma justificativa útil mostra qual alternativa quase venceu e o que faria a equipe mudar de ideia. Quem confirma que o saldo recuperado está correto?",
+      "en": "A useful record names the runner-up and what would change the team’s mind. Who verifies the restored balance?"
+    }
+  }
+}

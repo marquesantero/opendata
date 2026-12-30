@@ -1,20 +1,14 @@
 // Valide com node tools/grade.cjs. Use --write para regenerar os documentos.
-const {readFileSync:read,readdirSync,writeFileSync:write}=require('node:fs')
+const {readFileSync,readdirSync,writeFileSync:write}=require('node:fs')
 const {resolve}=require('node:path')
 const vm=require('node:vm')
 const assert=require('node:assert/strict')
 const docs=resolve(__dirname,'../docs')
-const src=f=>read(resolve(docs,f),'utf8')
-const scripts=['mapa.js','curriculo.js','modulos.js','grade/base.js',...readdirSync(resolve(docs,'grade')).filter(f=>/^\d\d-.*\.js$/.test(f)).sort().map(f=>'grade/'+f),'grade/edition.js','grade/ui.js','grade/navigation.js','grade/study.js']
-const html=src('navegacao.html')
-let last=-1
-for(const f of scripts){
- const ix=html.indexOf('src="'+f+'"')
- assert(ix>last,'Ordem de scripts incorreta em '+f)
- last=ix
-}
+const src=name=>readFileSync(resolve(docs,name),'utf8')
+const {schedule}=require('../framework/planner.mjs')
+const scripts=['mapa.js','curriculo.js','modulos.js','grade/base.js',...readdirSync(resolve(docs,'grade')).filter(f=>/^\d\d-.*\.js$/.test(f)).sort().map(f=>'grade/'+f),'grade/edition.js','grade/study.js']
 const {areas,phases,outline,sequence,caseNotes,method,environments,guidedLinks,progression,fieldCases,Edition,Study,tracks,modulesByCourse}=vm.runInNewContext(
- scripts.map(src).join('\n')+'\n;({areas:fields,phases,outline,sequence,caseNotes,method,environments,guidedLinks,progression,fieldCases,Edition,Study,tracks,modulesByCourse})')
+ scripts.map(src).join('\n')+'\n;const outline=fields.map(([key],index)=>({key,index,...syllabus[key]})),sequence=outline.flatMap(a=>a.units)\n;({areas:fields,phases,outline,sequence,caseNotes,method,environments,guidedLinks,progression,fieldCases,Edition,Study,tracks,modulesByCourse})')
 const ids=new Map()
 const optional=new Set(Edition.extensions)
 assert.equal(Edition.version,'2026.12')
@@ -84,7 +78,10 @@ for(const id of optional){
 }
 console.log('Minutos · essencial com projetos / completo',sums)
 for(const hours of [2,4,6,8])for(const track of ['sql','core','all']){
- const {weeks,min,max}=Study.plan(track,hours)
+ const plan=Array.from(outline).flatMap(({index,units})=>Array.from(units,u=>({
+   id:u.id,requires:u.requires,optional:optional.has(u.id),range:Study.time(index,u.id.startsWith('P'))
+ })))
+ const {weeks,min,max}=schedule(plan,track,hours)
  const done=new Set()
  let minutes=0
  for(const week of weeks){
@@ -103,7 +100,7 @@ for(const hours of [2,4,6,8])for(const track of ['sql','core','all']){
  assert.equal([...done].at(-1),track==='sql'?'P03':'P12')
 }
 for(const [k,v] of Object.entries(guidedLinks)){
- assert(ids.has(k)&&[html,src('portal.js'),src('curriculo.js')].some(s=>s.includes("'"+v+"'")||s.includes(' '+v+':[')),k)
+ assert(ids.has(k)&&v.trim(),k)
 }
 for(const lang of ['pt','en']){
  const l=lang==='pt'?0:1,t=(pt,en)=>l?en:pt
@@ -111,10 +108,11 @@ for(const lang of ['pt','en']){
  const out=[]
  const add=(...lines)=>out.push(...lines,'')
  const ref=id=>'['+id+' · '+ids.get(id)[lang][0]+'](#u-'+id.toLowerCase().replace('.','-')+')'
- const root='navegacao.html#/'+lang+'/grade'
+ const root='https://marquesantero.github.io/opendata/#/'+lang+'/'
+ const course='data-engineering/2026.12'
  add('# Open Data · '+t('Grade curricular de engenharia de dados','Data engineering curriculum'))
  add(t('São 12 áreas com 74 aulas interativas, 148 exercícios e 12 projetos. Você pode executar Python e SQL no navegador e reproduzir a entrega final em uma pasta limpa.','The 12 areas cover 74 interactive lessons, 148 exercises and 12 projects. Run Python and SQL in the browser and reproduce the capstone in a clean folder.'))
- add('['+t('Abrir a grade interativa','Open interactive curriculum')+']('+root+') · '+t('[English](curriculum.md)','[Português](grade-curricular.md)'))
+ add('['+t('Abrir a grade interativa','Open interactive curriculum')+']('+root+'courses/'+course+') · '+t('[English](curriculum.md)','[Português](grade-curricular.md)'))
  add(t('A numeração sugere uma ordem. Depois de P01, programação e SQL podem avançar em paralelo. Para entrar em outra área diretamente, consulte os projetos indicados como pré-requisitos. As oito extensões são opcionais. Você pode ir de 03.05 ao projeto P03 e voltar às extensões depois.','Numbering suggests a sequence. After P01 you may study programming and SQL in parallel. Enter another area through its prerequisite projects. The eight extensions are optional. You can go straight from 03.05 to P03 and revisit the extensions later.'))
  for(const a of outline)add('- ['+pad(a.index+1)+' · '+areas[a.index][1+l]+'](#'+a.key+') — '+ref(a.units.at(-1).id))
  add('## '+t('Como estudar e avaliar os projetos','How to study and assess projects'))
@@ -132,7 +130,7 @@ for(const lang of ['pt','en']){
      const [title,goal,guide,task,check]=u[lang],project=u.id.startsWith('P')
      const labels=project?[t('Entrega','Deliverable'),t('Mudança de cenário','Change of scenario'),t('Critérios de aceite','Acceptance criteria')]:[t('Prática guiada','Guided practice'),t('Desafio individual','Independent problem'),t('Conferência','Check')]
      add('<a id="u-'+u.id.toLowerCase().replace('.','-')+'"></a>','','#### '+u.id+' · '+title+(optional.has(u.id)?t(' (extensão)',' (extension)'):''))
-     add('**'+t('Pré-requisitos','Prerequisites')+'** — '+(u.requires.map(ref).join(' + ')||t('Nenhum','None'))+' · ['+t('Ver no portal','View on portal')+']('+root+'/'+u.id+')')
+     add('**'+t('Pré-requisitos','Prerequisites')+'** — '+(u.requires.map(ref).join(' + ')||t('Nenhum','None'))+' · ['+t('Ver no portal','View on portal')+']('+root+course+'/'+u.id+')')
      if(u.recommended)add(t('Leitura opcional','Optional reading')+' · '+u.recommended.map(ref).join(' + '))
      add(goal)
      if(['P07','P09','P11','P12'].includes(u.id))add(t(

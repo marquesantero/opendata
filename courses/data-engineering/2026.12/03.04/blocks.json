@@ -1,0 +1,62 @@
+{
+  "items": {
+    "type": "query",
+    "test": "03.04-1",
+    "hint": {
+      "pt": "O pedido 1001 encontra A e B. O 1002 encontra C.",
+      "en": "1001 matches A and B. 1002 matches C."
+    },
+    "starter": {
+      "pt": "SELECT o.order_id, i.sku, o.amount\nFROM orders o\nJOIN items i ON i.order_id = o.order_id\nWHERE o.order_id IN (1001, 1002)\nORDER BY o.order_id, i.line_id;",
+      "en": "SELECT o.order_id, i.sku, o.amount\nFROM orders o\nJOIN items i ON i.order_id = o.order_id\nWHERE o.order_id IN (1001, 1002)\nORDER BY o.order_id, i.line_id;"
+    }
+  },
+  "doubled": {
+    "type": "query",
+    "test": "03.04-2",
+    "hint": {
+      "pt": "Compare as parcelas. Os itens somam 70 + 50 + 80. Nos totais dos pedidos, aparecem 120 + 120 + 80. A quais produtos correspondem os dois valores de 120?",
+      "en": "Compare the amounts. The items add up to 70 + 50 + 80. The order totals show 120 + 120 + 80. Which products sit beside the two 120s?"
+    },
+    "starter": {
+      "pt": "SELECT SUM(o.amount) AS total\nFROM orders o\nJOIN items i ON i.order_id = o.order_id\nWHERE o.order_id IN (1001, 1002);",
+      "en": "SELECT SUM(o.amount) AS total\nFROM orders o\nJOIN items i ON i.order_id = o.order_id\nWHERE o.order_id IN (1001, 1002);"
+    },
+    "answer": {
+      "pt": "SELECT SUM(i.amount) AS total\nFROM orders o\nJOIN items i ON i.order_id = o.order_id\nWHERE o.order_id IN (1001, 1002);",
+      "en": "SELECT SUM(i.amount) AS total\nFROM orders o\nJOIN items i ON i.order_id = o.order_id\nWHERE o.order_id IN (1001, 1002);"
+    }
+  },
+  "grain": {
+    "type": "query",
+    "test": "03.04-3",
+    "hint": {
+      "pt": "Troque a condição depois de WHERE por o.canceled = 0.",
+      "en": "Change the WHERE condition to o.canceled = 0."
+    },
+    "starter": {
+      "pt": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o JOIN lines l ON l.order_id = o.order_id\nWHERE o.order_id IN (1001,1002)\nORDER BY o.order_id;",
+      "en": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o JOIN lines l ON l.order_id = o.order_id\nWHERE o.order_id IN (1001,1002)\nORDER BY o.order_id;"
+    },
+    "answer": {
+      "pt": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o JOIN lines l ON l.order_id = o.order_id\nWHERE o.canceled = 0 ORDER BY o.order_id;",
+      "en": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o JOIN lines l ON l.order_id = o.order_id\nWHERE o.canceled = 0 ORDER BY o.order_id;"
+    }
+  },
+  "unmatched": {
+    "type": "query",
+    "test": "03.04-4",
+    "hint": {
+      "pt": "Com orders à esquerda, mantenha todas as vendas mesmo quando não houver um grupo de itens correspondente.",
+      "en": "Keep every row on the orders side even if no item group matches."
+    },
+    "starter": {
+      "pt": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o\nJOIN lines l ON o.order_id = l.order_id\nWHERE o.canceled = 0\n  AND (l.order_id IS NULL OR l.line_total <> o.amount)\nORDER BY o.order_id;",
+      "en": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o\nJOIN lines l ON o.order_id = l.order_id\nWHERE o.canceled = 0\n  AND (l.order_id IS NULL OR l.line_total <> o.amount)\nORDER BY o.order_id;"
+    },
+    "answer": {
+      "pt": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o\nLEFT JOIN lines l ON o.order_id = l.order_id\nWHERE o.canceled = 0\n  AND (l.order_id IS NULL OR l.line_total <> o.amount)\nORDER BY o.order_id;",
+      "en": "WITH lines AS (\n  SELECT order_id, SUM(amount) AS line_total\n  FROM items\n  GROUP BY order_id\n)\nSELECT o.order_id, o.amount, l.line_total\nFROM orders o\nLEFT JOIN lines l ON o.order_id = l.order_id\nWHERE o.canceled = 0\n  AND (l.order_id IS NULL OR l.line_total <> o.amount)\nORDER BY o.order_id;"
+    }
+  }
+}

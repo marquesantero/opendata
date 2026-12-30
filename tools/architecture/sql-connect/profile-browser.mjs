@@ -37,7 +37,7 @@ export async function verifyPreferences(browser){
       }
       return route.continue()
     })
-    await page.goto('http://127.0.0.1:19376/navegacao.html?manual#/'+lang+'/home')
+    await page.goto('http://127.0.0.1:19376/index.html?manual#/'+lang+'/home')
     const pop=page.locator('.profilePanel')
     const click=action=>pop.locator('[data-profile='+action+']').click()
     const name=()=>pop.locator('.profileWho h2').innerText()
@@ -57,7 +57,7 @@ export async function verifyPreferences(browser){
   try{
     const a=await device('pt'),b=await device('en')
     assert.equal(await a.pop.locator('[data-profile=edit],progress').count(),0)
-    assert.equal(await a.page.evaluate(()=>Learning.book),null)
+    assert.equal(await a.page.evaluate(()=>pilotTest.book),null)
     assert.equal(reads+writes,0)
     await a.login('second')
     assert.equal(await a.name(),'Sam')
@@ -87,8 +87,8 @@ export async function verifyPreferences(browser){
     assert.equal(await a.name(),'Visitante')
     await a.login('second')
     assert.equal(await a.name(),'Sammy')
-    assert.equal(await a.page.evaluate(()=>Learning.book.pending()),null)
-    assert.ok(!JSON.stringify(await a.page.evaluate(()=>Progress.backup())).includes('Sammy'))
+    assert.equal(await a.page.evaluate(()=>pilotTest.book.pending()),null)
+    assert.ok(!JSON.stringify(await a.page.evaluate(()=>pilotTest.backup())).includes('Sammy'))
     await b.click('leave')
     await b.pop.locator('[data-profile=login-first]').waitFor()
     await b.page.route('**/documents:batchGet',route=>route.abort('failed'),{times:1})
@@ -107,7 +107,7 @@ export async function verifyPreferences(browser){
     await a.submit('Extra',1)
     await a.pop.getByText(/limite de consultas ou edições/).waitFor()
     assert.equal(writes,8) // Six from A, two from B (including the stale edit).
-    assert.equal(await a.page.evaluate(()=>Learning.book.appearance().nickname),'Sam 6')
+    assert.equal(await a.page.evaluate(()=>pilotTest.book.appearance().nickname),'Sam 6')
     await a.pop.locator('button[type=button]').first().click()
     const before=reads
     for(let i=0;i<11;i++){

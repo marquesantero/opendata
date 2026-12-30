@@ -70,10 +70,10 @@ for(const [key,course] of build()){
     const parts=index.units.flatMap(({id})=>units[id])
     const choices=parts.filter(b=>b.type==='choice')
     const binaryCount=choices.filter(b=>b.options.length===2).length
-    const workshops=index.units.filter(({id})=>units[id].some(b=>b.type==='workshop')).length
+    const simulations=parts.filter(b=>b.type==='engineering'&&b.panel).length
     const scenarios=parts.filter(b=>b.type==='python'&&b.scenarios).flatMap(b=>b.scenarios).length
     const run=alternating(choices)
-    console.log(key,lang,'· unidades',index.units.length,'· oficinas adaptadas',workshops,
+    console.log(key,lang,'· unidades',index.units.length,'· painéis de engenharia',simulations,
       '· escolhas',choices.length,'· binárias',binaryCount,'· alternância máxima',run,'· casos com pista',scenarios)
     for(const group of repeatedFeedback(units)){
       console.warn(key+'/'+lang+' · confira a mesma mensagem de acerto em '+group.join(', '))

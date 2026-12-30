@@ -2,7 +2,7 @@
 
 [Arquitetura](ARQUITETURA.md) · [Roadmap](ROADMAP.md) · Referências conferidas em 27/12/2026
 
-O [guia do SQL Connect](tools/architecture/sql-connect/README.md) registra o destino, as verificações e o vencimento estimado do PostgreSQL ativo no Spark. A versão candidata em `/rc/` funciona sem login e sem acesso aos bancos. As seções sobre Supabase e PostgREST documentam o experimento anterior e não se aplicam ao banco hospedado. As franquias são condições dos provedores, sujeitas a mudanças. Nenhum limite operacional autoriza despesa.
+O [guia do SQL Connect](tools/architecture/sql-connect/README.md) registra o destino, as verificações e o vencimento estimado do PostgreSQL ativo no Spark. O pacote público para visitantes funciona sem login e sem acesso aos bancos. As seções sobre Supabase e PostgREST documentam o experimento anterior e não se aplicam ao banco hospedado. As franquias são condições dos provedores, sujeitas a mudanças. Nenhum limite operacional autoriza despesa.
 
 ## Preparação do navegador no CI
 
@@ -28,7 +28,7 @@ Os cinco grupos de testes continuam separados. Compare a mediana de preparação
 
 O [percurso leve](docs/field/light/PT.md) usa os mesmos CSVs da Giro e do Porto. O ZIP gerado no navegador tem cerca de 11 KiB e inclui o programa, os dados, o guia e a licença. Não depende de credenciais ou de instalação de pacotes. Os extratos, os valores em centavos e os checkpoints são verificados contra as evidências dos serviços reais.
 
-Para conferir o kit, execute `python3 tools/check_light.py`. Para conferir um ZIP baixado do portal, acrescente `--zip caminho/do/kit.zip --lang PT` ou use `EN` para o kit em inglês. A opção `--shells` testa os comandos do guia se PowerShell e zsh estiverem instalados. O [teste de navegador](tools/sql-web/check-light.mjs) faz o download em PT e EN e executa o Python extraído. O teste também recusa requisições externas e downloads de runtimes durante a simulação.
+Para conferir o kit, execute `python3 tools/check_light.py`. Para conferir um ZIP baixado do portal, acrescente `--zip caminho/do/kit.zip --lang PT` ou use `EN` para o kit em inglês. A opção `--shells` testa os comandos do guia se PowerShell e zsh estiverem instalados. O [teste de navegador](tools/sql-web/course-light.mjs) faz o download em PT e EN e executa o Python extraído. O teste também recusa requisições externas e downloads de runtimes durante a simulação.
 
 **Compatibilidade em 28/12/2026.** No Linux, os dois pacotes funcionaram com pastas acentuadas e espaços, CSVs LF e CRLF, PowerShell e zsh. A execução de `practice.py --mismatch` em rede isolada com Python 3.14 e `ulimit -v 131072` passou com 128 MiB de espaço virtual. A tentativa com 64 MiB falhou ao mapear a biblioteca SQLite neste host. Essa medida vale para o processo Python desta instalação. Não estima o consumo do navegador nem define um requisito universal de RAM.
 
@@ -48,17 +48,17 @@ Em 28/12/2026, o ensaio completo levou 52,7 s na Giro e 156,7 s no Porto. Sem VM
 
 ## Publicação para visitantes · edição 2026.12
 
-A raiz abre a plataforma. O catálogo fica em `#/pt/courses` e `#/en/courses`. O endereço `navegacao.html` preserva a referência de Engenharia de Dados, inclusive o plano semanal. No Pages, `/rc/` mantém os links anteriores e `/anterior/` guarda a versão de `c8f4cbb`.
+A raiz abre a plataforma. O catálogo fica em `#/pt/courses` e `#/en/courses`. Planeje uma semana de estudos em `#/pt/courses/plan` ou `#/en/courses/plan`. A compilação gera um único aplicativo. Os caminhos experimentais `/rc/`, `/anterior/` e `navegacao.html` deixam de existir no pacote, sem redirecionamentos. A interface de referência fica restrita aos testes locais.
 
-Rode `make setup`, `python3 tools/pages.py _site` e `python3 tools/browser.py --candidate` em um clone com histórico completo. A pasta de destino deve ser nova. Use `--staged` para ensaiar o índice do Git. Para o Hosting, use `python3 tools/pages.py --intentus /tmp/opendata-site` com outra pasta livre. A compilação não envia dados à nuvem.
+Rode `make setup`, `python3 tools/pages.py _site` e `python3 tools/browser.py --candidate` a partir do commit a validar. Um clone raso basta. A pasta de destino deve ser nova. Use `--staged` para ensaiar o índice do Git. Para o Hosting, use `python3 tools/pages.py --intentus /tmp/opendata-site` com outra pasta livre e confira o resultado com `python3 tools/browser.py --candidate /tmp/opendata-site`. A compilação não envia dados à nuvem.
 
-O [empacotador](tools/pages.py) compila o conteúdo com `--public`, verifica os arquivos e mantém contas e autoria fora da entrega. Confirme as duas línguas, uma aula de cada curso, a busca e os links antigos. O Pages segue o fluxo de PR. A publicação do Hosting deve usar somente o site e projeto `opendataacademy`. Para reverter, restaure a versão anterior do Hosting e reverta a alteração no Pages via PR.
+O [empacotador](tools/pages.py) compila o conteúdo com `--public`, verifica os arquivos e mantém contas e autoria fora da entrega. Confirme as duas línguas, os links de todas as unidades, a busca, as trilhas e os planos semanais. O Pages segue o fluxo de PR. A publicação do Hosting deve usar somente o site e projeto `opendataacademy`. Para reverter, restaure a versão anterior do Hosting e reverta a alteração no Pages via PR.
 
 ### Teclado e leitor de tela
 
 Em 28/12/2026, abrimos a candidata no Edge com o Orca em uma sessão Linux isolada, em português e inglês. O registro de fala mostrou que a busca vazia anunciava 42 resultados concatenados. Depois do ajuste, o leitor apresentou uma dica curta e o nome do campo. A tecla Esc devolveu o foco ao controle de origem. O ensaio conferiu os eventos de fala e o foco, sem avaliação humana do áudio.
 
-Para repetir, use Tab até um link do menu e pressione `/`. Confira se o leitor anuncia a dica e o campo. Procure `03.01`, limpe o campo, pressione Enter e verifique se a página continua aberta. Pressione Esc e confira onde está o foco. Repita em inglês e experimente uma busca sem correspondências. O [teste de navegador](tools/sql-web/check-portal.mjs) cobre sugestões, posição do campo e prevenção de navegação acidental. A avaliação com participantes continua pendente.
+Para repetir, use Tab até um link do menu e pressione `/`. Confira se o leitor anuncia a dica e o campo. Procure `03.01`, limpe o campo, pressione Enter e verifique se a página continua aberta. Pressione Esc e confira onde está o foco. Repita em inglês e experimente uma busca sem correspondências. O [teste de navegador](tools/sql-web/course-catalog.mjs) cobre sugestões, posição do campo e prevenção de navegação acidental. A avaliação com participantes continua pendente.
 
 ### Continuidade das contas
 
@@ -77,11 +77,11 @@ O [guia de execução](tools/architecture/README.md) indica versões, restriçõ
 - V01 a V03 · Validador curricular, duas línguas, recarga, cópias antigas e novas, cancelamento, importação repetida, retomada após interrupção, BRL, USD e segunda origem. Teste de navegador com simulação de espaço esgotado e IndexedDB inacessível.
 - V04 e V05 · CLI em diretório temporário, projeto de demonstração fixo e namespace de rede com apenas loopback. Os testes executam Auth e Firestore, incluindo perfis fora da lista, regras de leitura, exclusão, suspensão e bloqueio. Os IDs divergentes são fictícios.
 - V06 a V09 · Simulação determinística de concorrência, exclusão interrompida, fila e limites. O [teste de continuidade](tools/architecture/check-continuity.mjs) roda no check normal. O retorno entre origens é conferido por transferência de arquivo. Uma mudança de domínio real permanece fora deste ensaio.
-- V10, V10a e V10b · Acesso por perfil, inspeção das chamadas nos fluxos de estudo, regras de matrícula, privilégios por coluna e falhas independentes. O [teste de navegador](tools/sql-web/check-learning.mjs) percorre as 86 unidades e verifica as prévias, os três temas, o caso de indisponibilidade e a ausência de chamadas a terceiros nesses fluxos.
+- V10, V10a e V10b · Acesso por perfil, inspeção das chamadas nos fluxos de estudo, regras de matrícula, privilégios por coluna e falhas independentes. O [teste do piloto](tools/architecture/sql-connect/browser.mjs) verifica o isolamento com contas fictícias. O [percurso público](tools/sql-web/course-survey.mjs) percorre os cinco cursos e recusa chamadas a terceiros.
 
 ### Privacidade nesta edição local
 
-A candidata do GitHub Pages e o site da Intentus abrem para visitantes. Não há login público, backup de conta nem histórico permanente de aulas nessa versão. O navegador pode manter o tema e rascunhos da sessão. A cópia em `/anterior/` do GitHub Pages usa um modelo anterior de armazenamento local. Perfis e progresso individual estão em teste separado com emuladores descartáveis. Na falta de IndexedDB, o modo em memória perde os registros ao recarregar ou fechar a aba.
+A candidata do GitHub Pages e o site da Intentus abrem para visitantes. Não há login público, backup de conta nem histórico permanente de aulas nessa versão. O navegador pode manter o tema e rascunhos da sessão. Perfis e progresso individual estão em teste separado com emuladores descartáveis. Na falta de IndexedDB, o modo em memória perde os registros ao recarregar ou fechar a aba.
 
 Em computador compartilhado, usar um perfil separado. Fazer uma cópia antes de limpar o armazenamento. A limpeza pelo navegador afeta a origem inteira, inclusive outros projetos do mesmo host. As APIs públicas do IBGE e do Banco Mundial continuam opcionais e recebem a consulta e o IP quando acionadas. O acesso ao host de conteúdo também produz requisições normais de rede. A hospedagem real precisará de nova avaliação de contas, retenção, exclusão, contato do responsável e transferências antes de H1.
 

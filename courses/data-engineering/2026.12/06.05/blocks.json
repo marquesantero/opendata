@@ -1,0 +1,46 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "06.05-1",
+    "hint": {
+      "pt": "A posição 5 é uma mensagem, mesmo sem valor de venda.",
+      "en": "Position 5 is a message even without a sales amount."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "06.05-2",
+    "hint": {
+      "pt": "O início entra na janela e o fim pertence à seguinte. Neste arquivo todos os horários são da mesma hora.",
+      "en": "The start is included and the end belongs to the next window. All timestamps in this file share one hour."
+    },
+    "starter": {
+      "pt": "SELECT (minute(event_time::TIME) // 10) * 10 AS start_min,\n       COUNT(*) AS messages\nFROM events GROUP BY start_min ORDER BY start_min;",
+      "en": "SELECT (minute(event_time::TIME) // 10) * 10 AS start_min,\n       COUNT(*) AS messages\nFROM events GROUP BY start_min ORDER BY start_min;"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "06.05-3",
+    "hint": {
+      "pt": "O evento E03 ocorreu às 10h05 e chegou às 10h28. Localize esses dois horários na régua. Em qual janela você o contaria para medir o movimento da loja? E para medir o trabalho de quem recebe os dados?",
+      "en": "E03 happened at 10:05 a.m. and arrived at 10:28 a.m. Find both times on the timeline. Which window measures store activity? Which one measures the receiving system’s workload?"
+    },
+    "starter": {
+      "pt": "SELECT (minute(event_time::TIME) // 10) * 10 AS start_min,\n       COUNT(*) AS messages\nFROM events GROUP BY start_min ORDER BY start_min;",
+      "en": "SELECT (minute(event_time::TIME) // 10) * 10 AS start_min,\n       COUNT(*) AS messages\nFROM events GROUP BY start_min ORDER BY start_min;"
+    },
+    "solution": {
+      "pt": "SELECT (minute(arrival::TIME) // 10) * 10 AS start_min,\n       COUNT(*) AS messages\nFROM events GROUP BY start_min ORDER BY start_min;",
+      "en": "SELECT (minute(arrival::TIME) // 10) * 10 AS start_min,\n       COUNT(*) AS messages\nFROM events GROUP BY start_min ORDER BY start_min;"
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "06.05-4",
+    "hint": {
+      "pt": "A primeira linha de um grupo espera a chegada da última.",
+      "en": "The first record in a group waits for its last record."
+    }
+  }
+}

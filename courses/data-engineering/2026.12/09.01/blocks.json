@@ -1,0 +1,42 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "09.01-1",
+    "hint": {
+      "pt": "A loja separa os grupos. O cancelamento define quem entra na conta. Compare o prazo com a entrega, inclusive no último dia.",
+      "en": "The store defines the groups. The cancellation flag determines eligibility. Compare delivery with the deadline, including the due date itself."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "09.01-2",
+    "hint": {
+      "pt": "Imagine que uma pessoa do atendimento receba só o número do pedido. Que outras informações ela consegue consultar com esse número? A resposta depende do acesso que ela tem.",
+      "en": "Suppose a support agent receives only the order number. What else can they look up with it? The answer depends on what the agent can access."
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "09.01-3",
+    "hint": {
+      "pt": "Para atendimento, limite o contato ao chamado ativo. Para análise, teste o cálculo sem o campo.",
+      "en": "For support, scope contact to an open case. For analytics, try the metric without the field."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "09.01-4",
+    "hint": {
+      "pt": "Inclua WHERE canceled = 0 antes de GROUP BY. O filtro dentro de COUNT conta apenas quem chegou no prazo.",
+      "en": "Add WHERE canceled = 0 before GROUP BY. The filter inside COUNT counts only on-time deliveries."
+    },
+    "starter": {
+      "pt": "SELECT store_id, COUNT(*) AS eligible,\n       COUNT(*) FILTER (WHERE delivered_on <= due_on\n                  AND delivered_on <= DATE '2026-02-08') AS on_time\nFROM orders\nGROUP BY store_id\nORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS eligible,\n       COUNT(*) FILTER (WHERE delivered_on <= due_on\n                  AND delivered_on <= DATE '2026-02-08') AS on_time\nFROM orders\nGROUP BY store_id\nORDER BY store_id;"
+    },
+    "solution": {
+      "pt": "SELECT store_id, COUNT(*) AS eligible,\n       COUNT(*) FILTER (WHERE delivered_on <= due_on\n                  AND delivered_on <= DATE '2026-02-08') AS on_time\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nORDER BY store_id;",
+      "en": "SELECT store_id, COUNT(*) AS eligible,\n       COUNT(*) FILTER (WHERE delivered_on <= due_on\n                  AND delivered_on <= DATE '2026-02-08') AS on_time\nFROM orders\nWHERE canceled = 0\nGROUP BY store_id\nORDER BY store_id;"
+    }
+  }
+}

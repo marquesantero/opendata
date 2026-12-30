@@ -1,0 +1,70 @@
+{
+  "json": {
+    "type": "query",
+    "test": "03.08-1",
+    "hint": {
+      "pt": "Procure `007` no JSON. As aspas indicam que o código é texto. Como ele apareceria se tivesse sido convertido em número antes de montar o documento?",
+      "en": "Find `007` in the JSON. The quotes tell you it is text. What would the code look like if the program had converted it to a number first?"
+    },
+    "starter": {
+      "pt": "LOAD json;\nSELECT json_object(\n  'order_id', order_id, 'store', store_id,\n  'amount', amount\n) AS document\nFROM orders WHERE order_id = 1001;",
+      "en": "LOAD json;\nSELECT json_object(\n  'order_id', order_id, 'store', store_id,\n  'amount', amount\n) AS document\nFROM orders WHERE order_id = 1001;"
+    },
+    "moreSQL": {
+      "pt": "LOAD json;\nSELECT json_object(\n  'order_id', order_id, 'store', store_id,\n  'amount', amount\n) AS document\nFROM orders WHERE order_id = 1002;",
+      "en": "LOAD json;\nSELECT json_object(\n  'order_id', order_id, 'store', store_id,\n  'amount', amount\n) AS document\nFROM orders WHERE order_id = 1002;"
+    },
+    "moreLabel": {
+      "pt": "Consultar 1002",
+      "en": "Look up 1002"
+    }
+  },
+  "month": {
+    "type": "query",
+    "test": "03.08-2",
+    "hint": {
+      "pt": "Use a data do pedido, não a de entrega.",
+      "en": "Use order date instead of delivery date."
+    },
+    "starter": {
+      "pt": "SELECT strftime(ordered_on, '%Y-%m') AS period,\n       SUM(amount) AS sales\nFROM read_csv('orders.csv', types = {'store_id':'VARCHAR', 'amount':'DECIMAL(12,2)'})\nWHERE canceled = 0\nGROUP BY period\nORDER BY period;",
+      "en": "SELECT strftime(ordered_on, '%Y-%m') AS period,\n       SUM(amount) AS sales\nFROM read_csv('orders.csv', types = {'store_id':'VARCHAR', 'amount':'DECIMAL(12,2)'})\nWHERE canceled = 0\nGROUP BY period\nORDER BY period;"
+    }
+  },
+  "files": {
+    "type": "query",
+    "test": "03.08-3",
+    "hint": {
+      "pt": "A loja espera 200 em janeiro e 450 em fevereiro nos dois formatos.",
+      "en": "Both formats should return 200 in January and 450 in February."
+    },
+    "starter": {
+      "pt": "LOAD parquet;\nSELECT strftime(ordered_on, '%Y-%m') AS period,\n       SUM(amount) AS sales\nFROM read_parquet('orders.parquet')\nWHERE canceled = 0\nGROUP BY period\nORDER BY period;",
+      "en": "LOAD parquet;\nSELECT strftime(ordered_on, '%Y-%m') AS period,\n       SUM(amount) AS sales\nFROM read_parquet('orders.parquet')\nWHERE canceled = 0\nGROUP BY period\nORDER BY period;"
+    },
+    "moreSQL": {
+      "pt": "SELECT strftime(ordered_on, '%Y-%m') AS period,\n       SUM(amount) AS sales\nFROM read_csv('orders.csv', types = {'store_id':'VARCHAR', 'amount':'DECIMAL(12,2)'})\nWHERE canceled = 0\nGROUP BY period\nORDER BY period;",
+      "en": "SELECT strftime(ordered_on, '%Y-%m') AS period,\n       SUM(amount) AS sales\nFROM read_csv('orders.csv', types = {'store_id':'VARCHAR', 'amount':'DECIMAL(12,2)'})\nWHERE canceled = 0\nGROUP BY period\nORDER BY period;"
+    },
+    "moreLabel": {
+      "pt": "Comparar com CSV",
+      "en": "Compare CSV"
+    }
+  },
+  "partitions": {
+    "type": "query",
+    "test": "03.08-4",
+    "hint": {
+      "pt": "Aqui queremos todos os registros da origem, inclusive o cancelado.",
+      "en": "Here we keep all source rows including the cancellation."
+    },
+    "starter": {
+      "pt": "SELECT strftime(ordered_on,'orders/year=%Y/month=%m/') AS prefix,\n       COUNT(*) AS records\nFROM orders GROUP BY prefix ORDER BY prefix;",
+      "en": "SELECT strftime(ordered_on,'orders/year=%Y/month=%m/') AS prefix,\n       COUNT(*) AS records\nFROM orders GROUP BY prefix ORDER BY prefix;"
+    }
+  },
+  "prefix-note": {
+    "type": "query-note",
+    "mode": "prefix"
+  }
+}

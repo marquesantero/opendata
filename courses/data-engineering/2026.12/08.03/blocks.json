@@ -1,0 +1,50 @@
+{
+  "step-1": {
+    "type": "engineering",
+    "test": "08.03-1",
+    "hint": {
+      "pt": "Faça duas listas. Que IDs o banco enviou e a cópia perdeu? Que IDs só existem na cópia? Compare as listas mesmo quando o número de chaves distintas coincide.",
+      "en": "Make two lists. Which IDs did the bank send that the copy lost? Which IDs appear only in the copy? Compare the lists even when the distinct counts match."
+    }
+  },
+  "step-2": {
+    "type": "engineering",
+    "test": "08.03-2",
+    "hint": {
+      "pt": "O sinal importa. A primeira linha deve mostrar +10. Neste cenário todas as chaves existem uma vez em cada lado.",
+      "en": "The sign matters. The first row should show +10. Here all keys occur once on both sides."
+    },
+    "starter": {
+      "pt": "SELECT SUM(amount) FROM candidate;",
+      "en": "SELECT SUM(amount) FROM candidate;"
+    },
+    "solution": {
+      "pt": "SELECT event_id, c.amount - b.amount AS delta\nFROM bank b JOIN candidate c USING (event_id)\nWHERE c.amount <> b.amount\nORDER BY event_id;",
+      "en": "SELECT event_id, c.amount - b.amount AS delta\nFROM bank b JOIN candidate c USING (event_id)\nWHERE c.amount <> b.amount\nORDER BY event_id;"
+    }
+  },
+  "step-3": {
+    "type": "engineering",
+    "test": "08.03-3",
+    "hint": {
+      "pt": "No campo de valor, use ponto decimal e até duas casas. Os IDs de eventos começam com E e têm de dois a doze dígitos.",
+      "en": "Use a decimal point and at most two decimal places. Event IDs start with E followed by two to twelve digits."
+    }
+  },
+  "step-4": {
+    "type": "engineering",
+    "test": "08.03-4",
+    "hint": {
+      "pt": "FULL OUTER JOIN preserva as chaves que só existem em um dos lados. Teste o ID qualificado de cada tabela.",
+      "en": "FULL OUTER JOIN keeps keys present on only one side. Check the qualified ID of each table."
+    },
+    "starter": {
+      "pt": "SELECT event_id,\n       CASE WHEN b.event_id IS NULL THEN 'unexpected'\n            ELSE 'missing' END AS issue\nFROM bank b INNER JOIN changed c USING (event_id)\nWHERE b.event_id IS NULL OR c.event_id IS NULL\nORDER BY event_id;",
+      "en": "SELECT event_id,\n       CASE WHEN b.event_id IS NULL THEN 'unexpected'\n            ELSE 'missing' END AS issue\nFROM bank b INNER JOIN changed c USING (event_id)\nWHERE b.event_id IS NULL OR c.event_id IS NULL\nORDER BY event_id;"
+    },
+    "solution": {
+      "pt": "SELECT event_id,\n       CASE WHEN b.event_id IS NULL THEN 'unexpected'\n            ELSE 'missing' END AS issue\nFROM bank b FULL OUTER JOIN changed c USING (event_id)\nWHERE b.event_id IS NULL OR c.event_id IS NULL\nORDER BY event_id;",
+      "en": "SELECT event_id,\n       CASE WHEN b.event_id IS NULL THEN 'unexpected'\n            ELSE 'missing' END AS issue\nFROM bank b FULL OUTER JOIN changed c USING (event_id)\nWHERE b.event_id IS NULL OR c.event_id IS NULL\nORDER BY event_id;"
+    }
+  }
+}

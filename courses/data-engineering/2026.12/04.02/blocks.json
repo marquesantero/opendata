@@ -1,0 +1,62 @@
+{
+  "grain": {
+    "type": "model",
+    "test": "04.02-1",
+    "hint": {
+      "pt": "Os itens do pedido cancelado ficaram fora de f_item. Cada posição é única dentro de um pedido.",
+      "en": "The canceled order’s items are excluded from f_item. Each position is unique within an order."
+    },
+    "starter": {
+      "pt": "SELECT 'orders' AS fact, COUNT(*) AS n, COUNT(DISTINCT order_id) AS keys_found FROM f_order\nUNION ALL\nSELECT 'items', COUNT(*), COUNT(DISTINCT (order_id,line_id)) FROM f_item\nUNION ALL\nSELECT 'cash', COUNT(*), COUNT(DISTINCT event_id) FROM f_cash\nORDER BY fact;",
+      "en": "SELECT 'orders' AS fact, COUNT(*) AS n, COUNT(DISTINCT order_id) AS keys_found FROM f_order\nUNION ALL\nSELECT 'items', COUNT(*), COUNT(DISTINCT (order_id,line_id)) FROM f_item\nUNION ALL\nSELECT 'cash', COUNT(*), COUNT(DISTINCT event_id) FROM f_cash\nORDER BY fact;"
+    }
+  },
+  "pairs": {
+    "type": "model",
+    "test": "04.02-2",
+    "hint": {
+      "pt": "Localize os itens A e B. Compare o código do lançamento que aparece ao lado de cada um. Quantas vezes o caixa recebeu esse pagamento?",
+      "en": "Find items A and B. Compare the payment ID beside each item. How many times did the store receive that payment?"
+    },
+    "starter": {
+      "pt": "SELECT i.sku, c.event_id, o.sales, c.cash\nFROM f_order o JOIN f_item i USING (order_id)\nJOIN f_cash c USING (order_id)\nWHERE o.order_id = 1001 ORDER BY i.sku, c.event_id;",
+      "en": "SELECT i.sku, c.event_id, o.sales, c.cash\nFROM f_order o JOIN f_item i USING (order_id)\nJOIN f_cash c USING (order_id)\nWHERE o.order_id = 1001 ORDER BY i.sku, c.event_id;"
+    },
+    "moreSQL": {
+      "pt": "SELECT o.order_id, SUM(o.sales) AS sales, SUM(c.cash) AS cash\nFROM f_order o JOIN f_item i USING (order_id)\nJOIN f_cash c USING (order_id)\nWHERE o.order_id = 1001 GROUP BY o.order_id;",
+      "en": "SELECT o.order_id, SUM(o.sales) AS sales, SUM(c.cash) AS cash\nFROM f_order o JOIN f_item i USING (order_id)\nJOIN f_cash c USING (order_id)\nWHERE o.order_id = 1001 GROUP BY o.order_id;"
+    },
+    "moreLabel": {
+      "pt": "Somar os pares",
+      "en": "Sum the pairs"
+    }
+  },
+  "facts": {
+    "type": "model",
+    "test": "04.02-3",
+    "hint": {
+      "pt": "Observe as duas cláusulas GROUP BY order_id.",
+      "en": "Look for both GROUP BY order_id clauses."
+    },
+    "starter": {
+      "pt": "WITH receipts AS (\n SELECT order_id, SUM(cash) AS cash FROM f_cash GROUP BY order_id\n), lines AS (\n SELECT order_id, SUM(line_amount) AS subtotal FROM f_item GROUP BY order_id\n)\nSELECT o.order_id, o.sales, l.subtotal, r.cash\nFROM f_order o LEFT JOIN lines l USING (order_id)\nLEFT JOIN receipts r USING (order_id)\nWHERE o.order_id = 1001;",
+      "en": "WITH receipts AS (\n SELECT order_id, SUM(cash) AS cash FROM f_cash GROUP BY order_id\n), lines AS (\n SELECT order_id, SUM(line_amount) AS subtotal FROM f_item GROUP BY order_id\n)\nSELECT o.order_id, o.sales, l.subtotal, r.cash\nFROM f_order o LEFT JOIN lines l USING (order_id)\nLEFT JOIN receipts r USING (order_id)\nWHERE o.order_id = 1001;"
+    }
+  },
+  "unknown": {
+    "type": "model",
+    "test": "04.02-4",
+    "hint": {
+      "pt": "Preserve a tabela batch à esquerda.",
+      "en": "Keep batch on the left."
+    },
+    "starter": {
+      "pt": "WITH batch(order_id, store_id, sales) AS (VALUES (1011,'009',35))\nSELECT b.order_id, b.store_id, COALESCE(d.store_id,'?') AS store_key, b.sales\nFROM batch b JOIN d_store d ON b.store_id = d.store_id;",
+      "en": "WITH batch(order_id, store_id, sales) AS (VALUES (1011,'009',35))\nSELECT b.order_id, b.store_id, COALESCE(d.store_id,'?') AS store_key, b.sales\nFROM batch b JOIN d_store d ON b.store_id = d.store_id;"
+    },
+    "answer": {
+      "pt": "WITH batch(order_id, store_id, sales) AS (VALUES (1011,'009',35))\nSELECT b.order_id, b.store_id, COALESCE(d.store_id,'?') AS store_key, b.sales\nFROM batch b LEFT JOIN d_store d ON b.store_id = d.store_id;",
+      "en": "WITH batch(order_id, store_id, sales) AS (VALUES (1011,'009',35))\nSELECT b.order_id, b.store_id, COALESCE(d.store_id,'?') AS store_key, b.sales\nFROM batch b LEFT JOIN d_store d ON b.store_id = d.store_id;"
+    }
+  }
+}

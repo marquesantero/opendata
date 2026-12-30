@@ -10,8 +10,8 @@ O [guia de matrículas e progresso](sql-connect/README.md) explica como abrir a 
 
 Na raiz do repositório, execute `make preview` com Python 3.10 ou posterior. O servidor escuta somente em `127.0.0.1:19375`. Pare com Ctrl+C.
 
-- [Meu aprendizado](http://127.0.0.1:19375/navegacao.html#/pt/learning) · [My learning](http://127.0.0.1:19375/navegacao.html#/en/learning) — acesso de visitante. Abra uma aula e pratique sem criar histórico. Para testar o perfil e o progresso, use a [prévia com contas fictícias](http://127.0.0.1:19376/navegacao.html#/pt/learning).
-- [Caso de indisponibilidade](http://127.0.0.1:19375/navegacao.html#/pt/grade/11.05) — abra o caso extra ao final da aula. Compare os dois volumes de gravação.
+- [Meu aprendizado](http://127.0.0.1:19375/index.html#/pt/learning) · [My learning](http://127.0.0.1:19375/index.html#/en/learning) — acesso de visitante. Abra uma aula e pratique sem criar histórico. Para testar o perfil e o progresso, use a [prévia com contas fictícias](http://127.0.0.1:19376/index.html#/pt/learning).
+- [Caso de indisponibilidade](http://127.0.0.1:19375/index.html#/pt/data-engineering/2026.12/11.05) — abra o caso extra ao final da aula. Compare os dois volumes de gravação.
 - [Dois aparelhos](http://127.0.0.1:19375/) · [Two devices](http://127.0.0.1:19375/#en) — laboratório separado da área pessoal. Use exclusivamente A e B. Os estados dos dois aparelhos e dos serviços são simulados em memória. Recarregar reinicia o cenário. O cabeçalho HTTP proíbe conexões de dados nessa página. A simulação não integra as credenciais nem os arquivos do visitante.
 
 ### Roteiro de falhas
@@ -24,7 +24,7 @@ Na raiz do repositório, execute `make preview` com Python 3.10 ou posterior. O 
 
 ## Verificações automatizadas
 
-O teste `node tools/architecture/check-continuity.mjs` faz parte de `bash tools/check.sh`. Exercita as transições em memória, as cotas, os conflitos e a recuperação. A suíte de navegador inclui [check-learning.mjs](../sql-web/check-learning.mjs) e usa o servidor temporário de `python3 tools/browser.py`. A publicação continua limitada a `docs/`.
+O teste `node tools/architecture/check-continuity.mjs` faz parte de `bash tools/check.sh`. Exercita as transições em memória, as cotas, os conflitos e a recuperação. O [teste do progresso](../sql-web/course-progress.mjs) usa o servidor temporário de `make course-check`. A prévia de contas carrega o mesmo motor com um [adaptador privado](sql-connect/driver.mjs). O pacote de visitantes é gerado pelo [empacotador](../pages.py) e não inclui o piloto.
 
 O ensaio SQL isolado usa `python3 tools/architecture/check_rls.py`, sem Docker. É possível indicar os binários com `--bindir /usr/lib/postgresql/17/bin`. A instância tem socket privado, sem TCP, e termina após rollback. O arquivo SQL contém usuários e funções simulados. **Nunca o aplique como migração.**
 
